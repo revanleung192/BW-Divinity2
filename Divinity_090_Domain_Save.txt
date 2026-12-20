@@ -1,0 +1,655 @@
+DIVINITY 090 · NATIVE DOMAIN AND SAVE
+
+// radiusAt071
+function radiusAt071(angle){
+ const d=domain070;
+ const u=((angle%TAU+TAU)%TAU)*d.sectors/TAU;
+ const k=Math.floor(u),f=u-k;
+ return d.current[k%d.sectors]*(1-f)+
+  d.current[(k+1)%d.sectors]*f;
+}
+
+// inside070
+function inside070(x,z){
+ if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+ const c=center070(),dx=x-c.x,dz=z-c.z;
+ return Math.hypot(dx,dz)<=radiusAt071(Math.atan2(dz,dx))+.0001;
+}
+
+// domainPoints070
+function domainPoints070(){
+ const d=domain070,c=center070(),out=[];
+ const segments=d.sectors*2;
+ for(let i=0;i<=segments;i++){
+  const a=i/segments*TAU;
+  const r=radiusAt071(a);
+  const x=c.x+Math.cos(a)*r;
+  const z=c.z+Math.sin(a)*r;
+  out.push(new THREE.Vector3(x,Math.max(.15,terrain(x,z))+.24,z));
+ }
+ return out;
+}
+
+// updateDomain070
+function updateDomain070(force=false){
+ const d=domain070;
+ const now=performance.now();
+ if(force||now-d.lastCheck>=650){
+  d.lastCheck=now;
+  baseline070();
+  if(d.initial)recalculate071(homeKeys071());
+ }
+ if(force||d.dirty||d.moving){
+  if(!force&&now-d.lastDraw<45)return;
+  const elapsed=d.previousTime?
+   Math.min(.15,Math.max(0,(now-d.previousTime)/1000)):.05;
+  d.previousTime=now;
+  d.lastDraw=now;
+  let moving=false;
+  if(d.options.smooth){
+   const blend=1-Math.exp(-elapsed*2.35);
+   for(let i=0;i<d.sectors;i++){
+    const diff=d.target[i]-d.current[i];
+    if(Math.abs(diff)<.02)d.current[i]=d.target[i];
+    else{
+     d.current[i]+=diff*blend;
+     moving=true;
+    }
+   }
+  }
+  d.moving=moving;
+  let sq=0;
+  for(const r of d.current)sq+=r*r;
+  d.radius=Math.sqrt(sq/d.sectors);
+  redraw071();
+  information071();
+ }else{
+  d.previousTime=now;
+ }
+}
+
+// drawInfluenceMap071
+function drawInfluenceMap071(){
+ const d=domain070;
+ if(!d.options.map||!state.influence)return;
+ const v=center070();
+ ctx.save();
+ ctx.beginPath();
+ for(let i=0;i<=d.sectors;i++){
+  const a=i*TAU/d.sectors;
+  const r=d.current[i%d.sectors];
+  const x=v.x+Math.cos(a)*r+HW;
+  const z=v.z+Math.sin(a)*r+HH;
+  if(!i)ctx.moveTo(x,z);else ctx.lineTo(x,z);
+ }
+ ctx.closePath();
+ ctx.fillStyle="rgba(47,170,255,.075)";
+ ctx.fill();
+ ctx.strokeStyle="rgba(102,218,255,.9)";
+ ctx.lineWidth=2.8;
+ ctx.stroke();
+ ctx.restore();
+}
+
+// drawMarker053
+function drawMarker053(tribe){
+  clearMarker053(tribe);
+
+  const plan=expansion053.plans[tribe];
+
+  if(!plan)return;
+
+  const preview=plan.stage==="preview"&&!(tribe===0&&supply053A.early);
+
+  if(preview&&(tribe!==0||!expansion053.showPreview))return;
+
+  const g=new THREE.Group();
+  g.name=preview?"住宅預備土地":"住宅建築計劃";
+  g.userData.planning053=true;
+  g.userData.fixed=true;
+
+  const co=Math.cos(plan.angle);
+  const si=Math.sin(plan.angle);
+
+  function pos(u,v){
+   return {
+    x:plan.x+u*co+v*si,
+    z:plan.z-u*si+v*co
+   };
+  }
+
+  function item(u,v,height,w,h,d,color,opacity=1,bearing=0){
+   const pt=pos(u,v);
+   const y=terrain(pt.x,pt.z);
+
+   if(!Number.isFinite(y))return;
+
+   const mesh=new THREE.Mesh(
+    planningGeometry053,planningMaterial053(color,opacity)
+   );
+
+   mesh.position.set(pt.x,y+height,pt.z);
+   mesh.scale.set(w,h,d);
+   mesh.rotation.y=plan.angle+bearing;
+   mesh.userData.planning053=true;
+   mesh.raycast=()=>{};
+   mesh.castShadow=!preview&&h>.18;
+   mesh.receiveShadow=true;
+
+   g.add(mesh);
+  }
+
+  const radius=2.37;
+  const color=preview?0xd1dfac:0xc3985e;
+  const opacity=preview?.60:.93;
+
+  for(const x of [-radius,radius]){
+   for(const z of [-radius,radius]){
+    item(x,z,preview?.17:.35,.13,
+     preview?.34:.70,.13,0x88603b,opacity);
+
+    item(x,z,preview?.34:.70,.16,.07,.16,
+     preview?0xe0dbab:0xf1bf68,opacity);
+   }
+  }
+
+  for(let i=0;i<8;i++){
+   const q=-radius+(i+.5)*radius/4;
+   const length=preview?.34:.58;
+
+   item(q,-radius,.085,length,.065,.085,color,opacity);
+
+   if(Math.abs(q)>.80){
+    item(q,radius,.085,length,.065,.085,color,opacity);
+   }
+
+   item(-radius,q,.085,.085,.065,length,color,opacity);
+   item(radius,q,.085,.085,.065,length,color,opacity);
+  }
+
+  item(-.35,2.75,.08,.10,.045,.63,
+   0xb9d7a2,opacity,.65);
+
+  item(.35,2.75,.08,.10,.045,.63,
+   0xb9d7a2,opacity,-.65);
+
+  if(!preview){
+   item(-radius,-radius,1.05,.105,2.10,.105,0x765031);
+
+   const village=villageCenter053(tribe);
+
+   item(-radius+.42,-radius,1.85,.84,.46,.065,
+    Number.isFinite(village.color)?village.color:0xe5b455);
+
+   item(-radius+.42,-radius,2.075,.84,.045,.073,0xffda85);
+   item(-radius+.42,-radius,1.625,.84,.045,.073,0xffda85);
+  }
+
+  expansion053.marker[tribe]=g;
+  planningRoot053.add(g);
+ }
+
+// siteScore074
+function siteScore074(tribe,x,z,distance,slope){
+ const c=villageCenter053(tribe);
+ const hs=homes074(tribe);
+ let nearest=Infinity;
+ let close=0,neighbours=0;
+ let edge=0;
+ const a=Math.atan2(z-c.z,x-c.x);
+ let local=0;
+ for(const h of hs){
+  const d=Math.hypot(h.x-x,h.z-z);
+  nearest=Math.min(nearest,d);
+  if(d<10.5)close++;
+  if(d<16)neighbours++;
+  const dx=h.x-c.x,dz=h.z-c.z;
+  const angle=Math.atan2(dz,dx);
+  if(Math.cos(angle-a)>.84){
+   edge=Math.max(edge,Math.hypot(dx,dz));
+   local++;
+  }
+ }
+ if(!hs.length)nearest=8.5;
+ if(hs.length&&nearest>settlement074.maxLink&&distance>24)
+  return null;
+
+ const outside=Math.max(0,distance-edge);
+ const outward=edge>0?Math.max(0,1-Math.abs(outside-6)/8):0;
+ const spacing=Math.abs(nearest-8.5);
+ return 100-slope*42-distance*.12-spacing*2.7+
+  outward*12+Math.min(neighbours,3)*2-
+  Math.max(0,close-2)*4-
+  Math.max(0,local-hs.length*.24)*.65;
+}
+
+// access074
+function access074(tribe,site){
+ const store=storage051D.sites[tribe];
+ if(!store||!Number.isFinite(store.pickupX)||
+    !Number.isFinite(store.pickupZ))return false;
+ const origin={x:store.pickupX,z:store.pickupZ};
+ if(!walkable051A(origin.x,origin.z,.28))return false;
+ const goal={
+  x:site.x+Math.sin(site.angle)*3.38,
+  z:site.z+Math.cos(site.angle)*3.38
+ };
+ const path=route051A(origin,goal,.85);
+ if(!Array.isArray(path))return false;
+ if(!path.length&&Math.hypot(origin.x-goal.x,origin.z-goal.z)>1.08)
+  return false;
+ let length=0,prev=origin;
+ for(const p of path){
+  if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))return false;
+  length+=Math.hypot(p.x-prev.x,p.z-prev.z);
+  const dx=p.x-prev.x,dz=p.z-prev.z;
+  const t=Math.max(0,Math.min(1,
+   ((site.x-prev.x)*dx+(site.z-prev.z)*dz)/
+   Math.max(.000001,dx*dx+dz*dz)));
+  if(Math.hypot(prev.x+dx*t-site.x,prev.z+dz*t-site.z)<2.65)
+   return false;
+  prev=p;
+ }
+ const straight=Math.hypot(origin.x-goal.x,origin.z-goal.z);
+ return length<=Math.max(65,straight*2.6+24);
+}
+
+// stepScan053
+function stepScan053(tribe){
+  const scan=expansion053.scans[tribe];
+  if(!scan)return;
+
+  const demand=housingDemand053(tribe);
+
+  if(demand.level===0){
+   expansion053.scans[tribe]=null;
+   expansion053.reasons[tribe]="住宅供應充裕";
+   return;
+  }
+
+  const end=Math.min(scan.candidates.length,scan.cursor+12);
+
+  while(scan.cursor<end){
+   const q=scan.candidates[scan.cursor++];
+
+   const result=inspectSite053(
+    tribe,q.x,q.z,scan.points
+   );
+
+   if(!result)continue;
+
+   scan.best.push(result);
+   scan.best.sort((a,b)=>b.score-a.score);
+
+   if(scan.best.length>36)scan.best.length=36;
+  }
+
+  if(scan.cursor<scan.candidates.length)return;
+
+  if(scan.best.length){
+   const candidate=scan.best.shift();
+   scan.routes++;
+
+   const valid=inspectSite053(
+    tribe,candidate.x,candidate.z,storePoints053()
+   );
+
+   if(valid&&accessibleSite053(tribe,valid)){
+    expansion053.plans[tribe]={
+     kind:"house",
+     tribe,
+     x:valid.x,
+     z:valid.z,
+     angle:valid.angle,
+     stage:demand.level>=2?"planned":"preview"
+    };
+
+    expansion053.scans[tribe]=null;
+    expansion053.next[tribe]=expansion053.clock+20;
+
+    expansion053.reasons[tribe]=demand.level>=2?
+     "已建立住宅建築計劃":"已找到住宅預備土地";
+
+    drawMarker053(tribe);
+
+    if(tribe===0&&demand.level>=2&&typeof notify==="function"){
+     notify("🏗️ 文明已自主規劃新住宅用地");
+    }
+
+    return;
+   }
+
+   if(scan.routes<24&&scan.best.length)return;
+  }
+
+  expansion053.scans[tribe]=null;
+  expansion053.next[tribe]=expansion053.clock+24;
+  expansion053.reasons[tribe]="未找到合適土地，稍後重新勘察";
+ }
+
+// snapshotExpansion053
+function snapshotExpansion053(){
+  return {
+   version:1,
+   showPreview:expansion053.showPreview,
+   plans:expansion053.plans.map(p=>p?{
+    kind:"house",
+    tribe:p.tribe,
+    stage:p.stage,
+    x:p.x,
+    z:p.z,
+    angle:p.angle
+   }:null)
+  };
+ }
+
+// validateExpansion053
+function validateExpansion053(data){
+  if(data===undefined)return true;
+
+  const fail=()=>{throw Error("文明建築計劃存檔格式無效。")};
+
+  if(!data||data.version!==1||
+     typeof data.showPreview!=="boolean"||
+     !Array.isArray(data.plans)||data.plans.length!==2)fail();
+
+  data.plans.forEach((p,i)=>{
+   if(p===null)return;
+
+   if(!p||p.kind!=="house"||p.tribe!==i||
+      !["preview","planned"].includes(p.stage)||
+      !Number.isFinite(p.x)||!Number.isFinite(p.z)||
+      !Number.isFinite(p.angle)||
+      Math.abs(p.angle)>Math.PI+.001||
+      Math.abs(p.x)>HW-5||Math.abs(p.z)>HH-5){
+    fail();
+   }
+
+   const v=villageCenter053(i);
+   const d=Math.hypot(p.x-v.x,p.z-v.z);
+
+   if(d<11.8||d>96.01)fail();
+  });
+
+  const a=data.plans[0],b=data.plans[1];
+
+  if(a&&b&&Math.hypot(a.x-b.x,a.z-b.z)<7)fail();
+
+  return true;
+ }
+
+// restoreExpansion053
+function restoreExpansion053(data){
+  validateExpansion053(data);
+
+  for(let i=0;i<2;i++)clearMarker053(i);
+
+  expansion053.plans=[null,null];
+  expansion053.scans=[null,null];
+  expansion053.errors=["",""];
+  expansion053.reasons=["等待重新評估","等待重新評估"];
+  expansion053.next=[.25,.50];
+  expansion053.clock=0;
+  expansion053.timer=0;
+  expansion053.turn=0;
+  expansion053.showPreview=data?.showPreview??true;
+
+  if(data){
+   for(let i=0;i<2;i++){
+    const plan=data.plans[i];
+
+    if(plan){
+     const center=villageCenter053(i);
+
+     expansion053.plans[i]={
+      kind:"house",
+      tribe:i,
+      stage:plan.stage,
+      x:plan.x,
+      z:plan.z,
+      angle:Math.atan2(center.x-plan.x,center.z-plan.z)
+     };
+    }
+   }
+  }
+ }
+
+// snapshotSupply053A
+function snapshotSupply053A(){
+  const transit=[{wood:0,stone:0},{wood:0,stone:0}];
+
+  for(const j of supply053A.jobs.values()){
+   if(j.loaded)transit[j.tribe][j.kind]++;
+  }
+
+  return {
+   version:1,
+   early:supply053A.early,
+   transit,
+   sites:supply053A.sites.map(s=>s?{
+    tribe:s.tribe,
+    x:s.x,z:s.z,
+    wood:s.wood,stone:s.stone,
+    handWood:s.handWood,handStone:s.handStone
+   }:null)
+  };
+ }
+
+// validateSupply053A
+function validateSupply053A(data,plans){
+  if(data===undefined)return true;
+
+  const integer=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+
+  const fail=()=>{throw Error("住宅工地及搬運材料存檔格式無效。")};
+
+  if(!data||data.version!==1||
+     typeof data.early!=="boolean"||
+     !Array.isArray(data.transit)||data.transit.length!==2||
+     !Array.isArray(data.sites)||data.sites.length!==2)fail();
+
+  if(data.early&&!plans?.[0])fail();
+
+  for(let i=0;i<2;i++){
+   const s=data.sites[i],t=data.transit[i];
+   const plan=plans?.[i];
+
+   if(!t||!integer(t.wood,2)||
+      !integer(t.stone,2)||t.wood+t.stone>2)fail();
+
+   if(s===null){
+    if(t.wood||t.stone)fail();
+    continue;
+   }
+
+   if(!plan||!s||s.tribe!==i||
+      !Number.isFinite(s.x)||!Number.isFinite(s.z)||
+      Math.hypot(s.x-plan.x,s.z-plan.z)>.01||
+      !integer(s.wood,12)||!integer(s.stone,6)||
+      !integer(s.handWood,s.wood)||
+      !integer(s.handStone,s.stone)||
+      s.wood+t.wood>12||s.stone+t.stone>6)fail();
+
+   if(plan.stage!=="planned"&&!(i===0&&data.early))fail();
+  }
+
+  return true;
+ }
+
+// restoreSupply053A
+function restoreSupply053A(data){
+  validateSupply053A(data,expansion053.plans);
+
+  for(const p of Array.from(supply053A.jobs.keys())){
+   cancelSupply053A(p,false);
+  }
+
+  for(const s of supply053A.sites)removeSupplyVisual053A(s);
+
+  supply053A.sites=[null,null];
+  supply053A.jobs.clear();
+  supply053A.handCandidates.clear();
+  supply053A.lastHeld=null;
+  supply053A.early=data?.early??false;
+  supply053A.timer=0;
+  supply053A.clock=0;
+  supply053A.turn=0;
+  supply053A.errors=["",""];
+
+  for(const p of civ051.people){
+   p.agent.construction053A=false;
+   p.agent.constructionCarry053A=false;
+  }
+
+  if(data){
+   for(let i=0;i<2;i++){
+    const p=expansion053.plans[i];
+    const saved=data.sites[i];
+    const transit=data.transit[i];
+
+    civ051.stocks[i].wood+=transit.wood;
+    civ051.stocks[i].stone=0;
+
+    if(saved&&p){
+     const s=makeSite053A(i,p);
+
+     s.wood=saved.wood;
+     s.stone=0;
+     s.handWood=saved.handWood;
+     s.handStone=0;
+
+     supply053A.sites[i]=s;
+    }
+   }
+  }
+
+  refreshStore051D();
+
+  for(let i=0;i<2;i++){
+   syncSupplySite053A(i);
+   drawMarker053(i);
+  }
+ }
+
+// lockedBuild053B
+function lockedBuild053B(tribe){
+  const pr=build053B.projects[tribe];
+  return !!(pr&&pr.seconds>0);
+ }
+
+===== USAGE =====
+L565 scene.background=new THREE.Color(0xa7d9ee);
+L566 scene.fog=new THREE.Fog(0xa7d9ee,105,310);
+L567 
+L568 const camera=new THREE.PerspectiveCamera(
+L569  48,innerWidth/innerHeight,.15,900
+L570 );
+L571 
+L3106 
+L3107 
+L3108 // DIVINITY_LIVING_INFLUENCE_071
+L3109 const domain070={
+L3110  radius:65,
+L3111  initial:null,
+L3112  added:0,
+L3129 }
+L3130 
+L3131 function radiusAt071(angle){
+L3132  const d=domain070;
+L3133  const u=((angle%TAU+TAU)%TAU)*d.sectors/TAU;
+L3134  const k=Math.floor(u),f=u-k;
+L3135  return d.current[k%d.sectors]*(1-f)+
+L3143 }
+L3144 
+L3145 function domainPoints070(){
+L3146  const d=domain070,c=center070(),out=[];
+L3147  const segments=d.sectors*2;
+L3148  for(let i=0;i<=segments;i++){
+L3149   const a=i/segments*TAU;
+L3186 }
+L3187 
+L3188 function baseline070(){
+L3189  if(domain070.initial!==null)return;
+L3190  const homes=homeKeys071();
+L3191  if(homes.size)domain070.initial=new Set(homes.keys());
+L3192 }
+L3193 
+L3194 function recalculate071(homes){
+L3195  const d=domain070,c=center070(),n=d.sectors;
+L3196  const additions=[];
+L3197  if(d.options.dynamic){
+L3198      const permanent074=registeredHomes074();
+L3235 }
+L3236 
+L3237 function redraw071(){
+L3238  const d=domain070;
+L3239  if(!border||!border.geometry)return;
+L3240  const points=domainPoints070();
+L3241  const geo=border.geometry;
+L3257 }
+L3258 
+L3259 function information071(){
+L3260  const d=domain070;
+L3261  if(!d.options.hud||!document.body)return;
+L3262  if(!d.ui||!d.ui.isConnected){
+L3263   const ui=document.createElement("div");
+L3284 }
+L3285 
+L3286 function updateDomain070(force=false){
+L3287  const d=domain070;
+L3288  const now=performance.now();
+L3289  if(force||now-d.lastCheck>=650){
+L3290   d.lastCheck=now;
+L3321 }
+L3322 
+L3323 function drawInfluenceMap071(){
+L3324  const d=domain070;
+L3325  if(!d.options.map||!state.influence)return;
+L3326  const v=center070();
+L3327  ctx.save();
+L3510 
+L3511 function getGround(){
+L3512 
+L3513  ray.setFromCamera(pointer,camera);
+L3514 
+L3515  const hit=ray.intersectObject(land,false)[0];
+L3516 
+L3566 
+L3567  if(e.button!==0||state.paused)return;
+L3568 
+L3569  ray.setFromCamera(pointer,camera);
+L3570 
+L3571  if(state.power===0){
+L3572 
+L4412 }
+L4413 
+L4414 function drawMap(){
+L4415     if(!domain070.firstMap){
+L4416      domain070.firstMap=true;
+L4417      const home070=center070();
+L4418      if(Math.hypot(focus.x-home070.x,focus.z-home070.z)>100&&
+L4419         Math.hypot(focus.x+62,focus.z-36)<90){
+L4726 
+L4727    break;
+L4728 
+L4729   case "KeyH":
+L4730 
+L4731    state.influence=!state.influence;
+L4732 
+L5220   }else{
+L5221    pickPos046.copy(pointer);
+L5222   }
+L5223   pickRay046.setFromCamera(pickPos046,camera);
+L5224  }
+L5225 
+L5226  function hitGround046(){
+L23115  try{
+L23116   const entries=registeredHomes074();
+L23117   if(!entries)return;
+L23118   domain070.signature=null;
+L23119   domain070.lastCheck=-Infinity;
+L23120   recalculate071(homeKeys071());
+L23121   domain070.dirty=true;
+L23122  }catch(e){
+L23123   console.warn("Settlement influence 074",e);
+L23124  }
