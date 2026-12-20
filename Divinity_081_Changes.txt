@@ -1,0 +1,261 @@
+===== 玩家初始食物85→240 · L536 =====
+原始：
+85
+
+修改：
+240
+
+===== 原生住宅布局5→7 · L1215 =====
+原始：
+[
+ {x:-12,z:-7},
+ {x:1,z:-14},
+ {x:14,z:-6},
+ {x:12,z:10},
+ {x:-12,z:11}
+]
+
+修改：
+[
+  {
+    "x": -13,
+    "z": -8
+  },
+  {
+    "x": 1,
+    "z": -17
+  },
+  {
+    "x": 14,
+    "z": -5
+  },
+  {
+    "x": 12,
+    "z": 11
+  },
+  {
+    "x": -13,
+    "z": 12
+  },
+  {
+    "x": -22,
+    "z": 3
+  },
+  {
+    "x": -3,
+    "z": 22
+  }
+]
+
+===== 住宅地形、間距及原生登記檢查 · L1227 =====
+原始：
+for(const offset of villageLayout){
+
+  const x=v.x+offset.x;
+  const z=v.z+offset.z;
+
+  const angle=Math.atan2(
+   v.x-x,v.z-z
+  );
+
+  house(x,z,angle,v.color);
+ }
+
+修改：
+
+{
+  const planned081=[];
+  const houseSafe081=(x,z)=>{
+    if(Math.abs(x)>HW-5||Math.abs(z)>HH-5)return false;
+    const h=terrain(x,z);
+    if(!Number.isFinite(h)||h<1.2||h>12)return false;
+    if(waterDistance(x,z)<3.5)return false;
+    if(initialLots062A.some(q=>Math.hypot(q.x-x,q.z-z)<q.r+3.6))return false;
+    if(planned081.some(q=>Math.hypot(q.x-x,q.z-z)<7))return false;
+    if(blocked(x,z,3.1))return false;
+    for(const dx of [-2,0,2]){
+      for(const dz of [-2,0,2]){
+        const y=terrain(x+dx,z+dz);
+        if(!Number.isFinite(y)||Math.abs(y-h)>.38)return false;
+      }
+    }
+    const a=Math.atan2(v.x-x,v.z-z);
+    const ex=x+Math.sin(a)*3.5,ez=z+Math.cos(a)*3.5;
+    if(blocked(ex,ez,.75))return false;
+    if(initialLots062A.some(q=>Math.hypot(q.x-ex,q.z-ez)<q.r+1.4))return false;
+    return true;
+  };
+  for(const offset of villageLayout){
+    let point081=null;
+    const wanted081={x:v.x+offset.x,z:v.z+offset.z};
+    if(houseSafe081(wanted081.x,wanted081.z))point081=wanted081;
+    if(!point081){
+      for(const radius081 of [17,20,23,26,29]){
+        for(let k081=0;k081<48;k081++){
+          const a081=k081*Math.PI/24;
+          const x=v.x+Math.cos(a081)*radius081;
+          const z=v.z+Math.sin(a081)*radius081;
+          if(houseSafe081(x,z)){
+            point081={x,z};break;
+          }
+        }
+        if(point081)break;
+      }
+    }
+    if(!point081)throw Error("V081：找不到安全的初始住宅位置。");
+    const {x,z}=point081;
+    const angle=Math.atan2(v.x-x,v.z-z);
+    const before081=house.registered051G3?.length||0;
+    house(x,z,angle,v.color);
+    if(house.registered051G3?.length!==before081+1)
+      throw Error("V081：原生住宅登記失敗。");
+    planned081.push(point081);
+  }
+  if(planned081.length!==7)throw Error("V081：住宅生成數量不足。");
+}
+
+===== 分離初始村民與成年村民生成 · L2466 =====
+原始：
+function createVillager(v)
+
+修改：
+function createVillager(v,initial081=false)
+
+===== 初始村民生成半徑6–22 · L2469 =====
+原始：
+r=rnd(4,13)
+
+修改：
+r=initial081?rnd(6,22):rnd(4,13)
+
+===== 初始生成間距及預留地檢查 · L2475 =====
+原始：
+if(agents.some(o=>dist(o,p)<o.radius+.55))continue;
+
+修改：
+if(agents.some(o=>dist(o,p)<o.radius+(initial081?1.25:.55)))continue;
+   if(initial081&&initialLots062A.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<q.r+1.5))continue;
+
+===== 每村13→24人及生成失敗重試 · L2492 =====
+原始：
+for(const v of villages){
+
+ for(let i=0;i<13;i++)createVillager(v);
+}
+
+修改：
+
+for(const v of villages){
+  let made081=0;
+  for(let attempt081=0;attempt081<192&&made081<24;attempt081++){
+    const before081=agents.length;
+    const a081=createVillager(v,true);
+    if(!a081){
+      if(agents.length!==before081)
+        throw Error("V081：生成失敗後角色名冊異常。");
+      continue;
+    }
+    if(agents.length!==before081+1||
+       agents[before081]!==a081||a081.type!=="human")
+      throw Error("V081：初始村民名冊不同步。");
+    made081++;
+  }
+  if(made081!==24)
+    throw Error("V081：初始村民位置不足，成功生成"+made081+"人。");
+}
+
+===== 村民自由活動半徑13→26 · L2509 =====
+原始：
+const radius=a===beast?
+  (state.mode==="guard"?5:13):13;
+
+修改：
+const radius=a===beast?
+     (state.mode==="guard"?5:13):(a.type==="human"?26:13);
+
+===== 自由活動位置避開人群及住宅出入口 · L2529 =====
+原始：
+if(dist(a,p)>2){
+
+修改：
+if(a!==beast&&a.type==="human"&&i<9){
+      let density081=0;
+      for(const other081 of agents){
+        if(other081===a||other081.type!=="human"||
+           other081.grabbed046||other081.sleeping051G3)continue;
+        const d081=Math.hypot(other081.x-p.x,other081.z-p.z);
+        if(d081<1.6){density081=99;break;}
+        if(d081<3.4)density081++;
+      }
+      if(density081>=3)continue;
+      if(initialLots062A.some(q=>
+        Math.hypot(q.x-p.x,q.z-p.z)<q.r+1.7))continue;
+      if((house.registered051G3||[]).some(h=>
+        Math.hypot(h.x+Math.sin(h.angle)*3.5-p.x,
+                   h.z+Math.cos(h.angle)*3.5-p.z)<1.9))continue;
+    }
+    if(dist(a,p)>2){
+
+===== 其他文明初始食物85→240 · L3554 =====
+原始：
+85
+
+修改：
+240
+
+===== 農田3→5及外圍位置檢查 · L3677 =====
+原始：
+for(const p of candidates){
+   if(made>=3)break;
+   if(!farmSuitable(p.x,p.z))continue;
+   createFarm(v,p.x,p.z);
+   made++;
+  }
+
+修改：
+
+{
+  const outer081=[];
+  for(const radius081 of [23,26,29,32,35,39,43]){
+    for(let k081=0;k081<64;k081++){
+      const angle081=k081*Math.PI/32+radius081*.11;
+      outer081.push({
+        x:v.x+Math.cos(angle081)*radius081,
+        z:v.z+Math.sin(angle081)*radius081
+      });
+    }
+  }
+  for(const p of [...candidates,...outer081]){
+    if(made>=5)break;
+    if(!Number.isFinite(p.x)||!Number.isFinite(p.z))continue;
+    if(initialLots062A.some(q=>
+      Math.hypot(q.x-p.x,q.z-p.z)<q.r+5.1))continue;
+    if((house.registered051G3||[]).some(h=>{
+      const x=h.x+Math.sin(h.angle)*3.5;
+      const z=h.z+Math.cos(h.angle)*3.5;
+      return Math.abs(x-p.x)<4.5&&Math.abs(z-p.z)<3.8;
+    }))continue;
+    if(!farmSuitable(p.x,p.z))continue;
+    const before081=farms.length;
+    createFarm(v,p.x,p.z);
+    if(farms.length!==before081+1)
+      throw Error("V081：農田原生登記失敗。");
+    made++;
+  }
+  if(made!==5)
+    console.warn("DIVINITY 081：安全農田位置不足",made);
+}
+
+===== 24人初始職業配置 · L9123 =====
+原始：
+const job=distribution051[order%distribution051.length];
+
+修改：
+const job=[0,1,3,4,5,7,0,1,4,3,5,6,0,1,4,7,0,3,5,6,1,4,0,7][order%24];
+
+===== 職業重設13→24人循環 · L9760 =====
+原始：
+p.job=distribution051[counts[p.tribe]++%13];
+
+修改：
+p.job=[0,1,3,4,5,7,0,1,4,3,5,6,0,1,4,7,0,3,5,6,1,4,0,7][counts[p.tribe]++%24];
