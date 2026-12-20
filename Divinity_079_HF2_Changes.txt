@@ -1,0 +1,96 @@
+
+
+adultRoster056B · 原始L9334
+原始：data.generations054B.day-c.bornDay<540
+修改：data.generations054B.day-c.bornDay<54
+
+validateLegacy054H · 原始L31331
+原始：r.day-c.bornDay<540
+修改：r.day-c.bornDay<54
+
+adultInfo056B · 原始L9606
+原始：c.bornDay+540-g.day
+修改：c.bornDay+54-g.day
+
+processNewDay054E · 原始L30228
+原始：if(days<=0||days%30!==0)continue;
+
+   const age=days/30;
+修改：if(days<=0||days>54||days%3!==0)continue;
+    const age=days/3;
+
+beginPregnancy054E · 原始L30123
+原始：due:day+22
+修改：due:day+8
+
+validateNewLife054E · 原始L30694
+原始：p.due!==p.start+22
+修改：(p.due!==p.start+8&&p.due!==p.start+22)
+
+===== 實際修改函式 =====
+validateLegacy054H L31331
+validateNewLife054E L30694
+processNewDay054E L30228
+beginPregnancy054E L30123
+childAge054E L30047
+advanceCalendar054B L28916
+currentAge054B L28816
+housingPanel078D4 L24076
+adultInfo056B L9606
+adultRoster056B L9334
+
+===== 年齡計算 =====
+function ageFromBirth079(bornDay,day){
+ const elapsed=Math.max(0,day-bornDay);
+ return elapsed<54?Math.floor(elapsed/3):18+Math.floor((elapsed-54)/10);
+}
+
+function ageAtDay079(life,day){
+ if(life?.origin056B&&Number.isSafeInteger(life.origin056B.bornDay)){
+  return ageFromBirth079(life.origin056B.bornDay,day);
+ }
+ const birthday=Number.isSafeInteger(life.birthday)?life.birthday:0;
+ const phase=Math.floor(Math.max(0,Math.min(29,birthday))/3);
+ return life.initialAge+Math.floor((day+((10-phase)%10))/10);
+}
+
+
+function currentAge054B(life){
+  return ageAtDay079(life,getGeneration054B().day);
+}
+
+
+===== 子女年齡 =====
+
+function childAge054E(c){
+  return ageFromBirth079(c.bornDay,getGeneration054B().day);
+}
+
+
+===== 生日系統 =====
+
+function advanceCalendar054B(){
+  const g=getGeneration054B();
+  const raw=Number(hour051());
+  if(!Number.isFinite(raw))return;
+  const hour=((raw%24)+24)%24;
+  if(g.previous!==null){
+    const delta=(hour-g.previous+24)%24;
+    if(hour<g.previous&&g.previous>=18&&hour<6&&delta<6){
+      g.day++;
+      for(const p of civ051.people){
+        const life=lifeRecord054B(p);
+        if(!life)continue;
+        const age=ageAtDay079(life,g.day);
+        const previous=ageAtDay079(life,g.day-1);
+        if(age<=previous)continue;
+        eventLife054B(
+          p.tribe,
+          "🎂 "+lifeName054B(p)+" 今天滿 "+age+" 歲。",
+          [p],true
+        );
+      }
+    }
+  }
+  g.previous=hour;
+}
