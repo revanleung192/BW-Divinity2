@@ -1,0 +1,680 @@
+DIVINITY V0.7.9 · INITIAL SETTLEMENT SOURCE
+
+// createVillager
+function createVillager(v){
+ let point=null;
+ for(let attempt=0;attempt<80;attempt++){
+  const angle=rnd(0,TAU),r=rnd(4,13);
+  const x=v.x+Math.cos(angle)*r;
+  const z=v.z+Math.sin(angle)*r;
+  const id=nearestCell(x,z,.42);
+  if(id<0)continue;
+  const p={x:cellX(id),z:cellZ(id)};
+  if(agents.some(o=>dist(o,p)<o.radius+.55))continue;
+  point=p;
+  break;
+ }
+ if(!point)return;
+ const g=group();
+ const parts=modelSystem.human(g,v.color,agents.length);
+ const a=makeAgent(
+  g,point.x,point.z,.42,rnd(1,1.65),"human",v
+ );
+ if(!a){scene.remove(g);return}
+ Object.assign(a,parts);
+ a.animation=new modelSystem.CharacterAnimation(a);
+ return a;
+}
+
+// startVillage062A
+function startVillage062A(){
+ if(village062A.busy||village062A.complete)return;
+ village062A.busy=true;
+ try{
+  village062A.attempts++;
+  const builders=[
+   ["factory",factory062A],
+   ["ranch",ranch062A],
+   ["cemetery",grave062A]
+  ];
+  let made=0;
+  for(let tribe=0;tribe<2;tribe++){
+   for(const [kind,fn] of builders){
+    try{
+     const r=fn(tribe);
+     if(!r||!attached062A(r.root))
+      throw Error("模型沒有加入場景");
+     village062A.errors[tribe].delete(kind);
+     made++;
+    }catch(e){
+     const message=String(e.message||e);
+     if(village062A.errors[tribe].get(kind)!==message)
+      console.warn("DIVINITY 062a",tribe,kind,message);
+     village062A.errors[tribe].set(kind,message);
+    }
+   }
+  }
+  village062A.complete=made===6;
+  display062A();
+ }finally{
+  village062A.busy=false;
+ }
+}
+
+// resetVillage062A
+function resetVillage062A(){
+ for(const r of village062A.factories){
+  if(!r)continue;
+  if(r.root&&r.root.parent)r.root.parent.remove(r.root);
+  for(const g of r.geometries||[])g.dispose();
+  if(r.materials)
+   for(const m of r.materials.values())m.dispose();
+ }
+ village062A.factories=[null,null];
+ village062A.attempts=0;
+ village062A.complete=false;
+ village062A.busy=false;
+ village062A.nextCheck=0;
+ for(const m of village062A.errors)m.clear();
+ if(village062A.panel)village062A.panel.root.remove();
+ village062A.panel=null;
+}
+
+// adultRoster056B
+function adultRoster056B(data){
+  const base=humans050.length;
+  const ext=data?.adult056B;
+  if(ext===undefined)return civ051.people.slice(0,base);
+  const bad=()=>{throw Error("新增成年村民身份資料無效。")};
+  if(!ext||ext.version!==1||!Array.isArray(ext.members)||
+    ext.members.length>128||!Array.isArray(data.people)||
+    data.people.length!==base+ext.members.length)bad();
+  const roster=data.people;
+  if(!Array.isArray(data.generations054B?.people)||
+     !Number.isSafeInteger(data.generations054B.day))bad();
+  const ids=new Set();
+  const life=new Map(data.generations054B.people.map(r=>[r.id,r]));
+  const children=data.newLife054E?.children;
+  if(!Array.isArray(children))bad();
+  for(let i=0;i<base;i++){
+    if(!roster[i]||roster[i].id!==i||
+       roster[i].tribe!==tribeOf051(humans050[i]))bad();
+  }
+  ext.members.forEach((m,i)=>{
+    const id=base+i;
+    const p=roster[id],c=m?.origin,l=life.get(id);
+    if(!p||p.id!==id||!m||m.id!==id||
+       !c||typeof c.id!=="string"||
+       !Number.isSafeInteger(c.serial)||c.serial<1||
+       c.serial>=data.newLife054E.next||
+       c.id!=="child-"+c.serial||ids.has(c.id)||
+       children.some(k=>k.id===c.id)||
+       !["M","F"].includes(c.sex)||
+       !Number.isSafeInteger(c.bornDay)||c.bornDay<0||
+       data.generations054B.day-c.bornDay<540||
+       typeof c.name!=="string"||!c.name.length||c.name.length>50||
+       ![0,1].includes(c.tribe)||c.tribe!==p.tribe||
+       !Number.isSafeInteger(c.mother)||!Number.isSafeInteger(c.father)||
+       c.mother<0||c.father<0||c.mother>=id||c.father>=id||
+       c.mother===c.father||
+       roster[c.mother]?.tribe!==c.tribe||
+       roster[c.father]?.tribe!==c.tribe||
+       life.get(c.mother)?.sex!=="F"||
+       life.get(c.father)?.sex!=="M"||
+       !l||l.sex!==c.sex||
+       l.origin056B?.id!==c.id||
+       l.origin056B?.mother!==c.mother||
+       l.origin056B?.father!==c.father||
+       l.origin056B?.bornDay!==c.bornDay||
+       !data.generations054B.relations.some(r=>
+         r.status===2&&r.family===c.family&&
+         [r.a,r.b].includes(c.mother)&&
+         [r.a,r.b].includes(c.father))||
+       !m.agent||!finite050(m.agent.x,-HW,HW)||
+       !finite050(m.agent.z,-HH,HH)||
+       !validVector050(m.agent.rotation))bad();
+    ids.add(c.id);
+  });
+  for(let i=0;i<base;i++){
+    if(life.get(i)?.origin056B)bad();
+  }
+  return checkRoster056BP1(roster);
+}
+
+// adultCreate056B
+function adultCreate056B(c,position,job){
+  const s=adultState056B();
+  const id=civ051.people.length;
+  if(id!==humans050.length+s.members.length)
+    throw Error("正式名冊與新世代名冊不同步。");
+  const v=villages051[c.tribe];
+  if(!v)throw Error("找不到所屬村莊。");
+  const before=agents.length;
+  let a=null,badge=null;
+  try{
+    a=createVillager(v);
+    if(!a||agents.length!==before+1||agents[before]!==a||
+       a.type!=="human"||!a.g)
+      throw Error("未能建立唯一正式村民模型。");
+    if(tribeOf051(a)!==c.tribe)
+      throw Error("新模型所屬村莊不符。");
+    restoreAgent050(a,position);
+    const template=civ051.people.find(p=>
+      p.tribe===c.tribe&&p.badge&&p.agent?.g
+    );
+    if(!template)throw Error("找不到職業標記模板。");
+    badge=template.badge.clone();
+    badge.material=badgeMaterials051[job];
+    badge.visible=false;
+    if(!template.badge.parent)throw Error("職業標記尚未初始化。");
+    template.badge.parent.add(badge);
+    const p={
+      agent:a,id,tribe:c.tribe,job,
+      name:c.name,hunger:80,energy:90,
+      activity:"成年生活",lastMeal:-1,
+      badge,height:template.height,
+      origin056B:{...c}
+    };
+    a.health=100;
+    civ051.people.push(p);
+    s.members.push(p);
+    return p;
+  }catch(e){
+    if(badge?.parent)badge.parent.remove(badge);
+    while(agents.length>before){
+      const x=agents.pop();
+      if(x?.g?.parent)x.g.parent.remove(x.g);
+    }
+    throw e;
+  }
+}
+
+// validateNewLife054E
+function validateNewLife054E(data,generations,people){
+  if(data===undefined)return true;
+
+  const fail=s=>{throw Error("家庭人口存檔無效："+s)};
+
+  const integer=(n,min,max)=>
+   Number.isSafeInteger(n)&&n>=min&&n<=max;
+
+  if(!data||data.version!==1||!generations||
+     !Array.isArray(people)||
+     !Array.isArray(data.children)||
+     !Array.isArray(data.pregnancies)||
+     !Array.isArray(data.lastBirth)||
+     !Array.isArray(data.history)||
+     !integer(data.next,1,1000000)||
+     data.children.length+data.pregnancies.length>128||
+     data.history.length>160||
+     data.lastBirth.length>128){
+   fail("基本格式");
+  }
+
+  const day=generations.day;
+
+  const families=new Map(
+   generations.relations.filter(r=>r.status===2)
+    .map(r=>[r.family,r])
+  );
+
+  const lives=new Map(generations.people.map(p=>[p.id,p]));
+  const roster=new Map(people.map(p=>[p.id,p]));
+
+  const ids=new Set(),pregnant=new Set(),births=new Set();
+  const counts=new Map();
+
+  function validateParents(c){
+   const r=families.get(c.family);
+
+   if(!r||!roster.has(c.mother)||!roster.has(c.father)||
+      c.mother===c.father||
+      ![r.a,r.b].includes(c.mother)||
+      ![r.a,r.b].includes(c.father)||
+      lives.get(c.mother)?.sex!=="F"||
+      lives.get(c.father)?.sex!=="M"||
+      roster.get(c.mother).tribe!==c.tribe||
+      roster.get(c.father).tribe!==c.tribe||
+      typeof c.home!=="string"||
+      c.home.length>60||
+      !/^-?\d+:-?\d+$/.test(c.home)){
+    fail("父母及住宅關係");
+   }
+
+   const n=(counts.get(c.family)||0)+1;
+   if(n>2)fail("家庭子女上限");
+
+   counts.set(c.family,n);
+  }
+
+  for(const c of data.children){
+   if(!c||!integer(c.serial,1,data.next-1)||
+      c.id!=="child-"+c.serial||ids.has(c.id)||
+      typeof c.name!=="string"||!c.name.length||c.name.length>50||
+      !["M","F"].includes(c.sex)||
+      !integer(c.bornDay,0,day)||
+      typeof c.aspiration!=="string"||c.aspiration.length>40){
+    fail("子女身份");
+   }
+
+   ids.add(c.id);
+   validateParents(c);
+  }
+
+  for(const p of data.pregnancies){
+   if(!p||pregnant.has(p.family)||
+      !integer(p.start,0,day)||
+      p.due!==p.start+22||p.due<=day){
+    fail("懷孕記錄");
+   }
+
+   pregnant.add(p.family);
+   validateParents(p);
+  }
+
+  for(const item of data.lastBirth){
+   if(!Array.isArray(item)||item.length!==2||
+      !families.has(item[0])||births.has(item[0])||
+      !integer(item[1],0,day)){
+    fail("生育間隔");
+   }
+
+   births.add(item[0]);
+
+   const recent=data.children.filter(c=>c.family===item[0])
+    .reduce((n,c)=>Math.max(n,c.bornDay),-1);
+
+   if(recent!==item[1])fail("最近出生日期");
+  }
+
+  for(const c of data.children){
+   if(!births.has(c.family))fail("缺少家庭出生記錄");
+  }
+
+  for(const e of data.history){
+   if(!e||![0,1].includes(e.tribe)||
+      !integer(e.day,0,day)||
+      typeof e.message!=="string"||e.message.length>240){
+    fail("成長歷史");
+   }
+  }
+
+  return true;
+ }
+
+// validateGenerations054B
+function validateGenerations054B(data,people){
+  if(data===undefined)return true;
+
+  const fail=s=>{throw Error("人生系統存檔無效："+s)};
+  const integer=(n,min,max)=>
+   Number.isSafeInteger(n)&&n>=min&&n<=max;
+  const score=n=>Number.isFinite(n)&&n>=0&&n<=100;
+
+  if(!data||data.version!==1||
+     !integer(data.day,0,10000000)||
+     !integer(data.nextFamily,1,10000000)||
+     !Array.isArray(people)||
+     !Array.isArray(data.people)||
+     data.people.length!==people.length||
+     !Array.isArray(data.relations)||
+     data.relations.length>people.length*(people.length-1)/2||
+     !Array.isArray(data.history)||data.history.length>180){
+   fail("基本格式");
+  }
+
+  const roster=new Map(people.map(p=>[p.id,p]));
+  const lives=new Map();
+
+  function validateEvent(e){
+   return !!e&&integer(e.day,0,data.day)&&
+    [0,1].includes(e.tribe)&&
+    typeof e.message==="string"&&e.message.length<=240;
+  }
+
+  for(const life of data.people){
+   if(!life||!roster.has(life.id)||lives.has(life.id)||
+      !["M","F"].includes(life.sex)||
+      !integer(life.initialAge,18,57)||
+      !integer(life.birthday,0,29)||
+      life.partner!==null&&(!roster.has(life.partner)||
+      life.partner===life.id)||
+      life.family!==null&&!integer(life.family,1,data.nextFamily-1)||
+      !Array.isArray(life.events)||life.events.length>32||
+      !life.events.every(validateEvent)){
+    fail("村民身份");
+   }
+
+   lives.set(life.id,life);
+  }
+
+  const keys=new Set(),coupled=new Set(),families=new Set();
+
+  for(const r of data.relations){
+   if(!r||!roster.has(r.a)||!roster.has(r.b)||
+      r.a>=r.b||
+      roster.get(r.a).tribe!==roster.get(r.b).tribe||
+      !score(r.friendship)||!score(r.ab)||!score(r.ba)||
+      !integer(r.first,0,data.day)||
+      !integer(r.last,r.first,data.day)||
+      !integer(r.since,0,data.day)||
+      !integer(r.status,0,2)||
+      !Number.isFinite(r.today)||r.today<0||r.today>20.00001||
+      !integer(r.contacts,0,100000000)){
+    fail("關係資料");
+   }
+
+   const key=pairKey054B(r.a,r.b);
+   if(keys.has(key))fail("重複關係");
+   keys.add(key);
+
+   const a=lives.get(r.a),b=lives.get(r.b);
+
+   if(r.status>0){
+    if(coupled.has(r.a)||coupled.has(r.b)||
+       a.partner!==r.b||b.partner!==r.a||
+       a.sex===b.sex||r.since<r.first){
+     fail("伴侶關係");
+    }
+
+    coupled.add(r.a);
+    coupled.add(r.b);
+   }
+
+   if(r.status===2){
+    if(!integer(r.family,1,data.nextFamily-1)||
+       families.has(r.family)||
+       a.family!==r.family||b.family!==r.family){
+     fail("家庭識別");
+    }
+
+    families.add(r.family);
+   }else if(r.family!==null){
+    fail("未婚家庭資料");
+   }
+
+   if(r.status===1&&(a.family!==null||b.family!==null)){
+    fail("戀愛及婚姻狀態");
+   }
+  }
+
+  for(const life of lives.values()){
+   if((life.partner!==null)!==coupled.has(life.id)){
+    fail("伴侶資料不同步");
+   }
+
+   if(life.partner===null&&life.family!==null){
+    fail("缺少配偶");
+   }
+  }
+
+  if(!data.history.every(validateEvent)){
+   fail("人生歷史");
+  }
+
+  return true;
+ }
+
+// adultUpdate056B
+function adultUpdate056B(dt){
+  const s=adultState056B();
+  if(s.busy||s.stopped||state.paused||document.hidden||
+     !Number.isFinite(dt)||dt<=0||!home051G3.ready||
+     !getGeneration054B().ready||memory050.open)return;
+  s.timer+=Math.min(dt,.2);
+  if(s.timer<3)return;
+  s.timer=0;
+  const h=hour051();
+  if(h<7||h>=18||!safeWorld050()||s.members.length>=128)return;
+  const list=lifeWorld054E().children.filter(c=>childAge054E(c)>=18);
+  if(!list.length)return;
+  s.busy=true;
+  try{
+    for(const c of list){
+      if(adultPromote056B(c))break;
+    }
+  }catch(e){
+    s.error=String(e?.message||e);
+    s.stopped=true;
+    console.error("DIVINITY Adult Employment",e);
+    try{notify("⚠ 成年轉換暫停，請查看職業管理面板。")}catch(_){}
+  }finally{
+    s.busy=false;
+  }
+}
+
+===== INITIAL SPAWN & INDEX =====
+L201     #beast{transform:scale(.76);transform-origin:left bottom}
+L202    }
+L203    </style><meta name="divinity-integrated-workforce" content="0.5.6c-integration">
+L204 <meta name="divinity-construction-industry" content="0.5.7">
+L205 <meta name="divinity-village-livestock" content="0.5.8">
+L206 <meta name="divinity-instant-village" content="0.5.9">
+L207 <meta name="divinity-village-restructure" content="0.6.1-dev">
+L208 <meta name="divinity-initial-village" content="0.6.2a-dev">
+L209 <meta name="divinity-world-expansion" content="0.7.0-dev">
+L210 <meta name="divinity-living-influence" content="0.7.1-dev">
+L211 <meta name="divinity-living-ecosystem" content="0.7.2-dev">
+L212 <meta name="divinity-natural-landscape" content="0.7.3-dev">
+L213 <meta name="divinity-living-settlement" content="0.7.4-dev">
+L214 <meta name="divinity-resource-reform" content="0.7.5-dev">
+L215 <meta name="divinity-workforce-077" content="0.7.7-rc2">
+L216 <meta name="divinity-workforce-077-rc3" content="0.7.7-rc3">
+L217 <meta name="divinity-078-dev3" content="workforce-candidate">
+L218 <meta name="divinity-078-dev4" content="family-candidate">
+L2458     a.animation=new AwakeningMotion(a);
+L2459     return a;
+L2460    }
+L2461 
+L2462 
+L2463 const beast=createWolf();
+L2464 
+L2465 function createVillager(v){
+L2466  let point=null;
+L2467  for(let attempt=0;attempt<80;attempt++){
+L2468   const angle=rnd(0,TAU),r=rnd(4,13);
+L2469   const x=v.x+Math.cos(angle)*r;
+L2470   const z=v.z+Math.sin(angle)*r;
+L2471   const id=nearestCell(x,z,.42);
+L2472   if(id<0)continue;
+L2473   const p={x:cellX(id),z:cellZ(id)};
+L2474   if(agents.some(o=>dist(o,p)<o.radius+.55))continue;
+L2475   point=p;
+L2486  a.animation=new modelSystem.CharacterAnimation(a);
+L2487  return a;
+L2488 }
+L2489 
+L2490 
+L2491 for(const v of villages){
+L2492 
+L2493  for(let i=0;i<13;i++)createVillager(v);
+L2494 }
+L2495 
+L2496 // ==========================================
+L2497 // DYNAMIC COLLISION AND MOVEMENT
+L2498 // ==========================================
+L2499 
+L2500 let guard={x:beast.x,z:beast.z};
+L2501 
+L2502 function chooseTarget(a){
+L2503 
+L3576   if(farms.some(f=>Math.abs(f.x-x)<7.2&&Math.abs(f.z-z)<5.8))return false;
+L3577   return true;
+L3578  }
+L3579 
+L3580  const stalkGeometry=new THREE.CylinderGeometry(.031,.043,1,4);
+L3581  const headGeometry=new THREE.DodecahedronGeometry(.105,0);
+L3582  const farmDummy=new THREE.Object3D();
+L3583  function createFarm(v,x,z){
+L3584   const g=group();
+L3585   const y=terrain(x,z);
+L3586   g.position.set(x,y+.05,z);
+L3587   box(g,0,-.055,0,6.25,.17,4.5,0x68422d);
+L3588   for(let row=0;row<4;row++){
+L3589    box(g,0,.04,(row-1.5)*1.01,6,.12,.65,0x845337);
+L3590   }
+L3591   for(const side of [-1,1]){
+L3592    for(const end of [-1,1]){
+L3593     box(g,side*3,.27,end*2.16,.13,.61,.13,0x785137);
+L3672      z:v.z+Math.sin(angle)*r
+L3673     });
+L3674    }
+L3675   }
+L3676   for(const p of candidates){
+L3677    if(made>=3)break;
+L3678    if(!farmSuitable(p.x,p.z))continue;
+L3679    createFarm(v,p.x,p.z);
+L3680    made++;
+L3681   }
+L3682  }
+L3683 
+L3684  function insideFarm(x,z,margin=0){
+L3685   return farms.some(f=>
+L3686    Math.abs(x-f.x)<3.25+margin&&
+L3687    Math.abs(z-f.z)<2.4+margin);
+L3688  }
+L3689 
+L9410   if(id!==humans050.length+s.members.length)
+L9411     throw Error("正式名冊與新世代名冊不同步。");
+L9412   const v=villages051[c.tribe];
+L9413   if(!v)throw Error("找不到所屬村莊。");
+L9414   const before=agents.length;
+L9415   let a=null,badge=null;
+L9416   try{
+L9417     a=createVillager(v);
+L9418     if(!a||agents.length!==before+1||agents[before]!==a||
+L9419        a.type!=="human"||!a.g)
+L9420       throw Error("未能建立唯一正式村民模型。");
+L9421     if(tribeOf051(a)!==c.tribe)
+L9422       throw Error("新模型所屬村莊不符。");
+L9423     restoreAgent050(a,position);
+L9424     const template=civ051.people.find(p=>
+L9425       p.tribe===c.tribe&&p.badge&&p.agent?.g
+L9426     );
+L9427     if(!template)throw Error("找不到職業標記模板。");
+L12910 
+L12911   for(const f of industry051C.flames){
+L12912    const t=industry051C.time;
+L12913    const k=Math.sin(t*11+f.phase);
+L12914    f.fire.scale.y=.29+.06*k;
+L12915    f.fire.position.x+=0;
+L12916    f.fire.rotation.z=.16*Math.sin(t*6.7+f.phase);
+L12917    f.inner.scale.y=.17+.035*Math.cos(t*13+f.phase);
+L12918   }
+L12919 
+L12920   for(const [p,t] of Array.from(industry051C.workers.entries())){
+L12921    updateIndustryWorker051C(p,t,dt);
+L12922   }
+L12923 
+L12924   industry051C.scan+=dt;
+L12925 
+L12926   if(industry051C.scan>=1.5){
+L12927    industry051C.scan=0;
+L24996  if(p>=80){
+L24997   wood=9+Math.min(3,Math.floor((p-80)/20*3+1e-7));
+L24998  }
+L24999 
+L25000  return {wood,stone};
+L25001 }
+L25002 
+L25003 function buildHouseStages053B(T,roofColor){
+L25004  const root=new T.Group();
+L25005  root.name="Residential Construction 053B";
+L25006  root.userData.fixed=true;
+L25007 
+L25008  const materials=new Map();
+L25009  const parts=[];
+L25010 
+L25011  const boxGeo=new T.BoxGeometry(1,1,1);
+L25012  const roofGeo=new T.ConeGeometry(2.26,1.70,4);
+L25013 
+L25290 
+L25291   if(current&&current.site===site)return current;
+L25292 
+L25293   destroyBuild053B(tribe);
+L25294 
+L25295   const village=villageCenter053(tribe);
+L25296 
+L25297   const model=buildHouseStages053B(
+L25298    THREE,Number.isFinite(village.color)?
+L25299     village.color:tribe===0?0x9e583a:0xb36d36
+L25300   );
+L25301 
+L25302   model.root.position.set(site.x,terrain(site.x,site.z),site.z);
+L25303   model.root.rotation.y=site.angle;
+L25304 
+L25305   buildRoot053B.add(model.root);
+L25306 
+L25307   const pr={
+L26786   lines.push("死亡接駁：尚未啟用");
+L26787  }
+L26788  village061.ui.retry.disabled=!!c;
+L26789  village061.ui.info.textContent=lines.join("\n");
+L26790 }
+L26791 
+L26792 function boot061(){
+L26793     startVillage062A();
+L26794     return;
+L26795   
+L26796  if(village061.active||!instant059.started||!worldReady059())return;
+L26797  village061.active=true;
+L26798  const epoch=village061.epoch;
+L26799  let tribe=0;
+L26800  function next(){
+L26801   if(epoch!==village061.epoch)return;
+L26802   try{
+L26803    if(!village061.cemeteries[tribe]){
+L26938  return false;
+L26939 }
+L26940 
+L26941 function display062A(){
+L26942  if(!document.body)return;
+L26943  if(!village062A.panel){
+L26944   const root=document.createElement("div");
+L26945   root.id="divinityInitialVillage062A";
+L26946   root.style.cssText="position:fixed;right:12px;top:145px;"+
+L26947    "z-index:9450;background:#102932ee;"+
+L26948    "border:1px solid #b99e64;border-radius:11px;"+
+L26949    "color:#e5eddd;padding:9px;width:228px;"+
+L26950    "max-height:42vh;overflow:auto;pointer-events:auto;"+
+L26951    "font:12px/1.7 Microsoft JhengHei,sans-serif";
+L26952   const head=document.createElement("button");
+L26953   head.style.cssText="width:100%;padding:7px;color:#ecd29a";
+L26954   head.textContent="🏘️ 初始村莊 · V0.6.2a ＋";
+L26955   const info=document.createElement("div");
+L26988    lines.push("✗ "+label+"："+(
+L26989     village062A.errors[0].get(kind)||"未建立"));
+L26990   }
+L26991  }
+L26992  village062A.panel.info.textContent=lines.join("\n");
+L26993 }
+L26994 
+L26995 function startVillage062A(){
+L26996  if(village062A.busy||village062A.complete)return;
+L26997  village062A.busy=true;
+L26998  try{
+L26999   village062A.attempts++;
+L27000   const builders=[
+L27001    ["factory",factory062A],
+L27002    ["ranch",ranch062A],
+L27003    ["cemetery",grave062A]
+L27004   ];
+L27005   let made=0;
+L27052    previous.apply(this,arguments);
+L27053   try{
+L27054    if(village062A.complete||village062A.busy||
+L27055      village062A.attempts>=3)return;
+L27056    const now=performance.now();
+L27057    if(now<village062A.nextCheck)return;
+L27058    village062A.nextCheck=now+250;
+L27059    startVillage062A();
+L27060   }catch(e){
+L27061    console.warn("DIVINITY 062a render initialization",e);
+L27062   }
+L27063  };
+L27064  scene.userData.hook062A=true;
+L27065 }
+L27066 installSceneHook062A();
+L27067 
+L27068 function assignBuilder053B(tribe){
+L27069  const site=supply053A.sites[tribe];
