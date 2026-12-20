@@ -1,0 +1,702 @@
+DIVINITY 0.9.1 · NATIVE CHECK
+
+function inside070(x,z){
+ if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+ const c=center070(),dx=x-c.x,dz=z-c.z;
+ return Math.hypot(dx,dz)<=radiusAt071(Math.atan2(dz,dx))+.0001;
+}
+
+function radiusAt071(angle){
+ const d=domain070;
+ const u=((angle%TAU+TAU)%TAU)*d.sectors/TAU;
+ const k=Math.floor(u),f=u-k;
+ return d.current[k%d.sectors]*(1-f)+
+  d.current[(k+1)%d.sectors]*f;
+}
+
+function center070(){
+ return villages.find(v=>v.faction==="player")||villages[0];
+}
+
+// stepScan053
+function stepScan053(tribe){
+  const scan=expansion053.scans[tribe];
+  if(!scan)return;
+
+  const demand=housingDemand053(tribe);
+
+  if(demand.level===0){
+   expansion053.scans[tribe]=null;
+   expansion053.reasons[tribe]="住宅供應充裕";
+   return;
+  }
+
+  const end=Math.min(scan.candidates.length,scan.cursor+12);
+
+  while(scan.cursor<end){
+   const q=scan.candidates[scan.cursor++];
+
+   const result=inspectSite053(
+    tribe,q.x,q.z,scan.points
+   );
+
+   if(!result)continue;
+
+   scan.best.push(result);
+   scan.best.sort((a,b)=>b.score-a.score);
+
+   if(scan.best.length>36)scan.best.length=36;
+  }
+
+  if(scan.cursor<scan.candidates.length)return;
+
+  if(scan.best.length){
+   const candidate=scan.best.shift();
+   scan.routes++;
+
+   const valid=inspectSite053(
+    tribe,candidate.x,candidate.z,storePoints053()
+   );
+
+   if(valid&&accessibleSite053(tribe,valid)){
+    expansion053.plans[tribe]={
+     kind:"house",
+     tribe,
+     x:valid.x,
+     z:valid.z,
+     angle:valid.angle,
+     stage:demand.level>=2?"planned":"preview"
+    };
+
+    expansion053.scans[tribe]=null;
+    expansion053.next[tribe]=expansion053.clock+20;
+
+    expansion053.reasons[tribe]=demand.level>=2?
+     "已建立住宅建築計劃":"已找到住宅預備土地";
+
+    drawMarker053(tribe);
+
+    if(tribe===0&&demand.level>=2&&typeof notify==="function"){
+     notify("🏗️ 文明已自主規劃新住宅用地");
+    }
+
+    return;
+   }
+
+   if(scan.routes<24&&scan.best.length)return;
+  }
+
+  expansion053.scans[tribe]=null;
+  expansion053.next[tribe]=expansion053.clock+24;
+  expansion053.reasons[tribe]="未找到合適土地，稍後重新勘察";
+ }
+
+// snapshotExpansion053
+function snapshotExpansion053(){
+  return {
+   version:1,
+   showPreview:expansion053.showPreview,
+   plans:expansion053.plans.map(p=>p?{
+    kind:"house",
+    tribe:p.tribe,
+    stage:p.stage,
+    x:p.x,
+    z:p.z,
+    angle:p.angle
+   }:null)
+  };
+ }
+
+// validateExpansion053
+function validateExpansion053(data){
+  if(data===undefined)return true;
+
+  const fail=()=>{throw Error("文明建築計劃存檔格式無效。")};
+
+  if(!data||data.version!==1||
+     typeof data.showPreview!=="boolean"||
+     !Array.isArray(data.plans)||data.plans.length!==2)fail();
+
+  data.plans.forEach((p,i)=>{
+   if(p===null)return;
+
+   if(!p||p.kind!=="house"||p.tribe!==i||
+      !["preview","planned"].includes(p.stage)||
+      !Number.isFinite(p.x)||!Number.isFinite(p.z)||
+      !Number.isFinite(p.angle)||
+      Math.abs(p.angle)>Math.PI+.001||
+      Math.abs(p.x)>HW-5||Math.abs(p.z)>HH-5){
+    fail();
+   }
+
+   const v=villageCenter053(i);
+   const d=Math.hypot(p.x-v.x,p.z-v.z);
+
+   if(d<11.8||d>96.01)fail();
+  });
+
+  const a=data.plans[0],b=data.plans[1];
+
+  if(a&&b&&Math.hypot(a.x-b.x,a.z-b.z)<7)fail();
+
+  return true;
+ }
+
+// restoreExpansion053
+function restoreExpansion053(data){
+  validateExpansion053(data);
+
+  for(let i=0;i<2;i++)clearMarker053(i);
+
+  expansion053.plans=[null,null];
+  expansion053.scans=[null,null];
+  expansion053.errors=["",""];
+  expansion053.reasons=["等待重新評估","等待重新評估"];
+  expansion053.next=[.25,.50];
+  expansion053.clock=0;
+  expansion053.timer=0;
+  expansion053.turn=0;
+  expansion053.showPreview=data?.showPreview??true;
+
+  if(data){
+   for(let i=0;i<2;i++){
+    const plan=data.plans[i];
+
+    if(plan){
+     const center=villageCenter053(i);
+
+     expansion053.plans[i]={
+      kind:"house",
+      tribe:i,
+      stage:plan.stage,
+      x:plan.x,
+      z:plan.z,
+      angle:Math.atan2(center.x-plan.x,center.z-plan.z)
+     };
+    }
+   }
+  }
+ }
+
+// snapshotSupply053A
+function snapshotSupply053A(){
+  const transit=[{wood:0,stone:0},{wood:0,stone:0}];
+
+  for(const j of supply053A.jobs.values()){
+   if(j.loaded)transit[j.tribe][j.kind]++;
+  }
+
+  return {
+   version:1,
+   early:supply053A.early,
+   transit,
+   sites:supply053A.sites.map(s=>s?{
+    tribe:s.tribe,
+    x:s.x,z:s.z,
+    wood:s.wood,stone:s.stone,
+    handWood:s.handWood,handStone:s.handStone
+   }:null)
+  };
+ }
+
+// restoreSupply053A
+function restoreSupply053A(data){
+  validateSupply053A(data,expansion053.plans);
+
+  for(const p of Array.from(supply053A.jobs.keys())){
+   cancelSupply053A(p,false);
+  }
+
+  for(const s of supply053A.sites)removeSupplyVisual053A(s);
+
+  supply053A.sites=[null,null];
+  supply053A.jobs.clear();
+  supply053A.handCandidates.clear();
+  supply053A.lastHeld=null;
+  supply053A.early=data?.early??false;
+  supply053A.timer=0;
+  supply053A.clock=0;
+  supply053A.turn=0;
+  supply053A.errors=["",""];
+
+  for(const p of civ051.people){
+   p.agent.construction053A=false;
+   p.agent.constructionCarry053A=false;
+  }
+
+  if(data){
+   for(let i=0;i<2;i++){
+    const p=expansion053.plans[i];
+    const saved=data.sites[i];
+    const transit=data.transit[i];
+
+    civ051.stocks[i].wood+=transit.wood;
+    civ051.stocks[i].stone=0;
+
+    if(saved&&p){
+     const s=makeSite053A(i,p);
+
+     s.wood=saved.wood;
+     s.stone=0;
+     s.handWood=saved.handWood;
+     s.handStone=0;
+
+     supply053A.sites[i]=s;
+    }
+   }
+  }
+
+  refreshStore051D();
+
+  for(let i=0;i<2;i++){
+   syncSupplySite053A(i);
+   drawMarker053(i);
+  }
+ }
+
+// lockedBuild053B
+function lockedBuild053B(tribe){
+  const pr=build053B.projects[tribe];
+  return !!(pr&&pr.seconds>0);
+ }
+
+// constructionProgress053B
+function constructionProgress053B(site){
+  if(!site)return 0;
+
+  const pr=build053B.projects[site.tribe];
+
+  return pr&&pr.site===site?
+   Math.max(0,Math.min(100,pr.seconds/build053B.seconds*100)):0;
+ }
+
+// captureWorld050
+function captureWorld050(){
+  invariant050(safeWorld050(),
+   "請等待物件落地、村民起身，並先放下手上的物件。");
+
+  const staticObjects=obstacles.filter(o=>
+   o.type==="tree"||o.type==="rock"
+  );
+
+  return {
+   format:memory050.format,
+     schema:memory050.schema,
+     civilization051:snapshotCiv051(),
+   version:"0.5.1e1",savedAt:new Date().toISOString(),
+   fingerprint:fingerprint050,
+
+   summary:{
+    humans:humans050.length,
+    animals:wild049.animals.length,
+    trees:staticObjects.filter(o=>o.type==="tree").length,
+    time:state.time,
+    love:state.love,
+    food:state.food
+   },
+
+   state:numeric050(state,numericStateKeys050),
+   hand:!!showHand,
+   enemyFood:foodByFaction.enemy,
+
+   beast:packAgent050(beast),
+   mind:numeric050(mind,mindKeys050),
+   humans:humans050.map(packAgent050),
+
+   farms:farms.map(f=>({
+    x:f.x,z:f.z,
+    growth:f.growth,health:f.health,
+    water:f.water,ripe:f.ripe,
+    picked:Array.from(f.picked046||[])
+   })),
+
+   batches:Object.fromEntries(
+    Object.entries(batches050).map(([k,b])=>[k,packBatch050(b)])
+   ),
+
+   objects:staticObjects.map(o=>({
+    type:o.type,x:o.x,z:o.z,r:o.r
+   })),
+
+   nature:{
+    time:nature048.time,
+    seed:nature048.seed,
+    totalBorn:nature048.totalBorn,
+    forestTimer:nature048.forestTimer,
+    flowers:nature048.flowers.map(f=>({
+     x:f.x,z:f.z,
+     kind:f.kind,
+     position:vector050(f.g.position),
+     rotation:vector050(f.g.rotation)
+    })),
+    youngTrees:nature048.youngTrees.map(t=>({
+     obstacle:staticObjects.indexOf(t.obstacle),
+     x:t.x,z:t.z,ground:t.ground,progress:t.progress,
+     parts:t.parts.map(p=>({
+      batch:batchName050(p.batch),
+      index:p.index,
+      matrix:p.original.toArray()
+     }))
+    }))
+   },
+
+   loose:looseCrops046.filter(
+     f=>!f.flower048&&!f.wood051B&&!f.resource051C
+    ).map(packLoose050),
+
+   wildlife:{
+    time:wild049.time,
+    seed:wild049.seed,
+    animals:wild049.animals.map(a=>({
+     kind:a.kind,
+     mode:a.mode,
+     values:numeric050(a,animalKeys050),
+     position:vector050(a.g.position),
+     rotation:vector050(a.g.rotation)
+    }))
+   },
+
+   ratios:typeof animalRatios049A!=="undefined"?
+    {...animalRatios049A}:null
+  };
+ }
+
+// applyWorld050
+function applyWorld050(d){
+     validateWorld050(d);
+
+  applyNumeric050(state,d.state,numericStateKeys050);
+  showHand=d.hand;
+  godHand.root.visible=false;
+  foodByFaction.enemy=d.enemyFood;
+
+  for(const [key,b] of Object.entries(batches050)){
+   const saved=d.batches[key];
+   b.count=saved.count;
+   b.instanceMatrix.array.set(saved.matrix,0);
+   b.instanceMatrix.needsUpdate=true;
+   b.computeBoundingSphere();
+  }
+
+  const currentObjects=obstacles.filter(o=>
+   o.type==="tree"||o.type==="rock"
+  );
+
+  const pool={
+   tree:currentObjects.filter(o=>o.type==="tree"),
+   rock:currentObjects.filter(o=>o.type==="rock")
+  };
+
+  for(const o of currentObjects)removeObstacle046(o);
+
+  const restored=[];
+  for(const saved of d.objects){
+   const o=pool[saved.type].shift()||
+    {type:saved.type,x:saved.x,z:saved.z,r:saved.r};
+   o.type=saved.type;
+   o.r=saved.r;
+   restoreObstacle046(o,saved.x,saved.z);
+   restored.push(o);
+  }
+
+  rebuildGrabIndex046();
+  navigation046();
+
+  restoreAgent050(beast,d.beast);
+  applyNumeric050(mind,d.mind,mindKeys050);
+  mind.action="observe";
+  mind.label="觀察周圍環境";
+  mind.remaining=2;
+
+   adultPrepare056B(d.civilization051);
+humans050.forEach((a,i)=>restoreAgent050(a,d.humans[i]));
+
+  farms.forEach((f,i)=>{
+   const s=d.farms[i];
+   f.growth=s.growth;
+   f.health=s.health;
+   f.water=s.water;
+   f.ripe=s.ripe;
+   f.picked046=new Set(s.picked);
+   refreshFarm(f);
+  });
+
+  nature048.time=d.nature.time;
+  nature048.seed=d.nature.seed>>>0;
+  nature048.totalBorn=d.nature.totalBorn;
+  nature048.forestTimer=d.nature.forestTimer;
+  nature048.growthTimer=0;
+
+  nature048.flowers.forEach((f,i)=>{
+   const s=d.nature.flowers[i];
+   f.x=s.x;f.z=s.z;
+   f.g.position.set(...s.position);
+   f.g.rotation.set(...s.rotation);
+  });
+
+  nature048.youngTrees.length=0;
+  for(const s of d.nature.youngTrees){
+   nature048.youngTrees.push({
+    x:s.x,z:s.z,
+    ground:s.ground,progress:s.progress,
+    obstacle:restored[s.obstacle],
+    parts:s.parts.map(p=>({
+     batch:batches050[p.batch],
+     index:p.index,
+     original:new THREE.Matrix4().fromArray(p.matrix)
+    }))
+   });
+  }
+
+  if(typeof leafSeeds048!=="undefined"){
+   const trees=restored.filter(o=>o.type==="tree");
+   leafSeeds048.forEach((seed,i)=>{
+    seed.tree=trees.length?trees[i%trees.length]:null;
+   });
+  }
+
+  restoreLoose050(d.loose);
+
+  wild049.time=d.wildlife.time;
+  wild049.seed=d.wildlife.seed>>>0;
+
+  wild049.animals.forEach((a,i)=>{
+   const s=d.wildlife.animals[i];
+   applyNumeric050(a,s.values,animalKeys050);
+   a.mode=s.mode;
+   a.held=false;
+   a.air=false;
+   a.g.position.set(...s.position);
+   a.g.rotation.set(...s.rotation);
+   a.g.visible=true;
+  });
+
+  if(d.ratios&&typeof animalRatios049A!=="undefined"&&
+     typeof applyWorldScale049A==="function"){
+   for(const key of Object.keys(limits050)){
+    animalRatios049A[key]=d.ratios[key];
+   }
+   applyWorldScale049A();
+
+   const panel=document.getElementById("scalePanel049A");
+   if(panel){
+    const list=panel.querySelectorAll('input[type="range"]');
+    const keys=["cow","deer","boar","sheep","rabbit","bird","fish"];
+    list.forEach((input,i)=>{
+     const k=keys[i];
+     if(!k)return;
+     input.value=animalRatios049A[k];
+     const label=input.parentElement.querySelector("strong");
+     if(label)label.textContent=animalRatios049A[k]+"%";
+    });
+   }
+  }
+
+  grab046.hover=null;
+  grabInfo046.style.display="none";
+  restoreCiv051(d.civilization051);
+    memory050.timer=0;
+  if(typeof updateHUD==="function")updateHUD();
+  if(typeof drawMap==="function")drawMap();
+ }
+
+// validateWorld050
+function validateWorld050(d){
+     validateCiv051(d?.civilization051);
+  invariant050(d&&typeof d==="object","存檔不是有效物件。");
+  invariant050(d.format===memory050.format,"不是 DIVINITY 世界存檔。");
+  invariant050(d.schema===1,"存檔格式版本不兼容。");
+  invariant050(d.fingerprint===fingerprint050,
+   "世界地形、村莊或人口結構不同，暫時不能直接匯入。");
+
+  invariant050(d.state&&d.mind&&d.nature&&d.wildlife,
+   "缺少世界核心資料。");
+
+  for(const k of numericStateKeys050){
+   invariant050(finite050(d.state[k],-1e6,1e12),
+    "世界數值無效："+k);
+  }
+
+  if("power" in d.state){
+   invariant050(Number.isInteger(d.state.power)&&
+    d.state.power>=0&&d.state.power<=4,"神蹟選擇無效。");
+  }
+
+  invariant050(finite050(d.enemyFood,0,1e12),"敵方糧食資料無效。");
+  invariant050(typeof d.hand==="boolean","神之手設定無效。");
+
+  for(const k of mindKeys050){
+   invariant050(finite050(d.mind[k],-1,1e12),
+    "神獸狀態無效："+k);
+  }
+
+  function checkAgent(a){
+   invariant050(a&&finite050(a.x,-HW,HW)&&finite050(a.z,-HH,HH)&&
+    validVector050(a.rotation),"角色位置或朝向無效。");
+  }
+
+  checkAgent(d.beast);
+  invariant050(Array.isArray(d.humans)&&
+   d.humans.length===humans050.length,"村民人數不一致。");
+  d.humans.forEach(checkAgent);
+
+  invariant050(Array.isArray(d.farms)&&d.farms.length===farms.length,
+   "農田數量不兼容。");
+
+  d.farms.forEach((s,i)=>{
+   const f=farms[i];
+   invariant050(finite050(s.x,-HW,HW)&&finite050(s.z,-HH,HH)&&
+    Math.hypot(f.x-s.x,f.z-s.z)<.25,"農田位置不一致。");
+   for(const k of ["growth","health","water"]){
+    invariant050(finite050(s[k],0,1),"農田數值無效。");
+   }
+   invariant050(finite050(s.ripe,0,1000000),"成熟時間無效。");
+   invariant050(Array.isArray(s.picked)&&s.picked.length<=24&&
+    s.picked.every(n=>Number.isInteger(n)&&n>=0&&n<24),
+    "農作物索引無效。");
+  });
+
+  invariant050(d.batches&&typeof d.batches==="object",
+   "缺少自然物件資料。");
+
+  for(const [k,b] of Object.entries(batches050)){
+   const saved=d.batches[k];
+   invariant050(saved&&Number.isInteger(saved.count)&&
+    saved.count>=0&&saved.count<=b.instanceMatrix.count,
+    "物件容量不兼容："+k);
+   invariant050(Array.isArray(saved.matrix)&&
+    saved.matrix.length===saved.count*16&&
+    saved.matrix.every(n=>finite050(n,-100000,100000)),
+    "模型矩陣錯誤："+k);
+   for(let i=0;i<saved.count;i++){
+    const m=i*16;
+    invariant050(
+     Math.abs(saved.matrix[m+12])<=HW+5&&
+     Math.abs(saved.matrix[m+14])<=HH+5&&
+     Math.abs(saved.matrix[m+13])<1000&&
+     Math.abs(saved.matrix[m+15]-1)<.01,
+     "模型的位置資料超出世界範圍："+k
+    );
+   }
+  }
+
+  invariant050(Array.isArray(d.objects)&&d.objects.length<=30000,
+   "自然障礙資料過多或無效。");
+
+  const treeCount=d.objects.filter(o=>o.type==="tree").length;
+  const rockCount=d.objects.filter(o=>o.type==="rock").length;
+
+  invariant050(treeCount===d.batches.trunks.count,
+   "樹木及樹幹數量不一致。");
+  invariant050(treeCount===d.batches.pines.count+d.batches.leaves.count,
+   "樹木及樹冠數量不一致。");
+  invariant050(rockCount===d.batches.rocks.count,
+   "岩石模型數量不一致。");
+
+  for(const o of d.objects){
+   invariant050(["tree","rock"].includes(o.type)&&
+    finite050(o.x,-HW,HW)&&finite050(o.z,-HH,HH)&&
+    finite050(o.r,.001,30),"障礙物資料無效。");
+  }
+
+  invariant050(Array.isArray(d.nature.flowers)&&
+   d.nature.flowers.length===nature048.flowers.length,
+   "野花數量與目前世界不同。");
+
+  d.nature.flowers.forEach((f,i)=>{
+   invariant050(finite050(f.x,-HW,HW)&&finite050(f.z,-HH,HH)&&
+    f.kind===nature048.flowers[i].kind&&
+    validVector050(f.position)&&validVector050(f.rotation),
+    "野花資料不兼容。");
+  });
+
+  invariant050(Array.isArray(d.nature.youngTrees)&&
+   d.nature.youngTrees.length<=32,"樹苗資料無效。");
+
+  for(const t of d.nature.youngTrees){
+   invariant050(Number.isInteger(t.obstacle)&&
+    d.objects[t.obstacle]?.type==="tree"&&
+    finite050(t.progress,0,1)&&finite050(t.x,-HW,HW)&&
+    finite050(t.z,-HH,HH)&&finite050(t.ground,-100,500),
+    "樹苗位置或成長資料無效。");
+   invariant050(Array.isArray(t.parts)&&t.parts.length===2,
+    "樹苗模型資料無效。");
+   for(const p of t.parts){
+    invariant050(["trunks","pines","leaves"].includes(p.batch)&&
+     Number.isInteger(p.index)&&p.index>=0&&
+     p.index<d.batches[p.batch].count&&
+     Array.isArray(p.matrix)&&p.matrix.length===16&&
+     p.matrix.every(n=>finite050(n,-10000,10000)),
+     "樹苗矩陣無效。");
+   }
+  }
+
+  for(const k of ["time","seed","totalBorn","forestTimer"]){
+   invariant050(finite050(d.nature[k],0,1e12),
+    "自然狀態無效："+k);
+  }
+
+  invariant050(Array.isArray(d.loose)&&d.loose.length<=5000,
+   "散落物件數量無效。");
+
+  for(const item of d.loose){
+   invariant050(finite050(item.x,-HW,HW)&&finite050(item.z,-HH,HH)&&
+    validVector050(item.position)&&validVector050(item.rotation)&&
+    Array.isArray(item.parts)&&item.parts.length<=4,
+    "散落作物資料無效。");
+   for(const p of item.parts){
+    invariant050(["stem","ear"].includes(p.geometry)&&
+     validVector050(p.position)&&validVector050(p.rotation)&&
+     validVector050(p.scale)&&p.scale.every(n=>n>=0&&n<100)&&
+     Number.isInteger(p.color)&&p.color>=0&&p.color<=16777215,
+     "散落作物模型資料無效。");
+   }
+  }
+
+  invariant050(Array.isArray(d.wildlife.animals)&&
+   d.wildlife.animals.length===wild049.animals.length,
+   "動物數量不兼容。");
+
+  invariant050(finite050(d.wildlife.time,0,1e12)&&
+   finite050(d.wildlife.seed,0,4294967295),
+   "動物環境資料無效。");
+
+  d.wildlife.animals.forEach((s,i)=>{
+   invariant050(s.kind===wild049.animals[i].kind&&
+    ["walk","flee","rest","eat"].includes(s.mode)&&
+    validVector050(s.position)&&validVector050(s.rotation),
+    "動物種類或行為資料無效。");
+
+   for(const k of animalKeys050){
+    invariant050(finite050(s.values[k],-100000,100000),
+     "動物數值錯誤："+k);
+   }
+
+   invariant050(Math.abs(s.values.x)<=HW&&Math.abs(s.values.z)<=HH,
+    "動物位置超出世界。");
+  });
+
+  if(d.ratios!==null&&d.ratios!==undefined){
+   for(const [key,range] of Object.entries(limits050)){
+    invariant050(finite050(d.ratios[key],range[0],range[1]),
+     "動物尺寸設定無效："+key);
+   }
+  }
+
+  return true;
+ }
+
+Camera declarations:
+[
+  {
+    "name": "camera",
+    "init": "new THREE.PerspectiveCamera(\n 48,innerWidth/innerHeight,.15,900\n)"
+  }
+]
+Scene declarations:
+[
+  {
+    "name": "scene",
+    "init": "new THREE.Scene()"
+  }
+]
