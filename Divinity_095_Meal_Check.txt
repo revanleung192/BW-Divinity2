@@ -1,0 +1,651 @@
+DIVINITY 095 · MEAL EXACT CHECK
+
+// ===== issueMeal051G4 =====
+function issueMeal051G4(r,store){
+  if(r.held||!store)return false;
+
+  const p=r.p,a=p.agent;
+  if(mealUnavailable051G4(p)||mealNight051G4(p))return false;
+
+  if(Math.hypot(a.x-store.x,a.z-store.z)>2.28)return false;
+
+  const kind=chooseMeal051G4(p);
+  if(!kind)return false;
+
+  const amount=kind==="fish"?2:1;
+  const tribe=p.tribe;
+  const food=food051(tribe);
+
+  if(!Number.isFinite(food)||food<amount)return false;
+  if(kind==="fish"&&storage051D.fish[tribe]<1)return false;
+
+  const model=foodModel051G4(kind);
+
+  if(tribe===0)state.food=food-amount;
+  else foodByFaction.enemy=food-amount;
+
+  if(kind==="fish")storage051D.fish[tribe]--;
+
+  normalizeFish051D(tribe);
+
+  r.model=model;
+  r.kind=kind;
+  r.held=true;
+  r.reserved=false;
+  r.served=r.stamp;
+  r.eatTime=0;
+  r.clock=0;
+  r.trip=0;
+  r.route=[];
+  r.target=null;
+
+  p.lastMeal=r.slot>=0?r.slot:-1;
+
+  const stats=meals051G4.stats[tribe];
+
+  if(r.slot===0)stats.breakfast++;
+  else if(r.slot===1)stats.lunch++;
+  else if(r.slot===2)stats.dinner++;
+  else stats.emergency++;
+
+  stats[kind]++;
+  stats.units+=amount;
+
+  meals051G4.refresh=true;
+
+  r.mode="eat";
+
+  if(meals051G4.routeBudget>0){
+   const pos=diningPoint051G4(r,store);
+
+   if(pos){
+    meals051G4.routeBudget--;
+
+    const route=route051A(a,pos,.72);
+
+    if(Array.isArray(route)&&route.length){
+     r.target=pos;
+     r.route=route;
+     r.mode="carry";
+    }
+   }
+  }
+
+  drawMeal051G4(r);
+  return true;
+ }
+
+// ===== finishMeal051G4 =====
+function finishMeal051G4(r){
+  if(!r.held||!r.kind)return;
+
+  const p=r.p;
+  const fish=r.kind==="fish";
+
+  const beforeMealEmotion052=p.hunger;
+p.hunger=Math.min(100,p.hunger+(fish?56:28));
+emotionMeal052(p,fish,beforeMealEmotion052);
+  p.energy=Math.min(100,p.energy+(fish?7:3));
+
+  r.lastKind=r.kind;
+  r.lastHour=hour051();
+  r.lastDay=mealDay051G4();
+
+  meals051G4.stats[p.tribe].completed++;
+
+  if(typeof particles==="function"){
+   try{
+    particles(p.agent.x,terrain(p.agent.x,p.agent.z)+.72,
+     p.agent.z,fish?0x9ec9cd:0xe6c577,3);
+   }catch(e){}
+  }
+
+  clearMeal051G4(r);
+  r.retry=8;
+  p.activity="完成進食";
+ }
+
+// ===== updateOneMeal051G4 =====
+function updateOneMeal051G4(r,dt,h,day){
+  const p=r.p,a=p.agent;
+
+  if(mealUnavailable051G4(p)||mealNight051G4(p)){
+   if(r.mode!=="idle"&&r.mode!=="paused"){
+    pauseMeal051G4(r);
+   }
+
+   if(r.model)r.model.visible=false;
+   return;
+  }
+
+  if(r.mode==="paused"){
+   if(r.held&&!workBusy051G4(p)){
+    r.mode="eat";
+    r.clock=0;
+    drawMeal051G4(r);
+   }
+   return;
+  }
+
+  if(workBusy051G4(p)){
+   if(r.mode!=="idle")pauseMeal051G4(r);
+   return;
+  }
+
+  r.retry=Math.max(0,r.retry-dt);
+
+  const slot=mealSlot051G4(h);
+
+  if(slot<0&&!r.held)p.lastMeal=-1;
+
+  if(r.mode==="idle"){
+   if(r.retry>0)return;
+
+   const emergency=p.hunger<20&&h>=5&&h<21;
+   const regular=slot>=0&&p.hunger<82&&
+    h>=[6,12,18][slot]+r.offset;
+
+   if(!regular&&!emergency)return;
+
+   if(!storage051D.sites[p.tribe]){
+    r.reason="尚未建立中央倉庫";
+    r.retry=5;
+    return;
+   }
+
+   const actualSlot=slot>=0?slot:-1;
+   const stamp=actualSlot>=0?day*3+actualSlot:-2;
+
+   if(actualSlot>=0&&
+      (r.served===stamp||p.lastMeal===actualSlot))return;
+
+   if(chooseMeal051G4(p)===null){
+    r.reason="中央倉庫糧食不足";
+    r.retry=3;
+    p.activity=r.reason;
+    return;
+   }
+
+   requestMeal051G4(r,actualSlot,stamp);
+  }
+
+  r.clock+=dt;
+  r.trip+=dt;
+
+  if(!r.held&&r.trip>65){
+   clearMeal051G4(r);
+   r.retry=5;
+   r.reason="取食行程逾時";
+   return;
+  }
+
+  const store=storage051D.sites[p.tribe];
+
+  if(!store&&!r.held){
+   clearMeal051G4(r);
+   r.retry=5;
+   return;
+  }
+
+  if(r.mode==="retry"){
+   if(r.clock>=1.2+r.attempts*.4){
+    r.mode="plan";
+    r.clock=0;
+   }
+  }
+
+  if(r.mode==="plan"&&meals051G4.routeBudget>0){
+   const target=opening051G4(r,store);
+
+   if(!target){
+    if(r.clock>3)retryMeal051G4(r);
+    return;
+   }
+
+   meals051G4.routeBudget--;
+
+   let path=route051A(a,target,.66);
+
+   if(!path&&Math.hypot(a.x-target.x,a.z-target.z)>48){
+    const far=findPath(a,target);
+    if(Array.isArray(far)&&far.length)path=far;
+   }
+
+   if(!Array.isArray(path)){
+    retryMeal051G4(r);
+    return;
+   }
+
+   r.target=target;
+   r.route=path;
+   r.reserved=true;
+   r.mode="walk";
+   r.clock=0;
+  }
+
+  if(r.mode==="walk"){
+   const result=moveMeal051G4(r,dt);
+
+   if(result===1){
+    if(Math.hypot(a.x-store.x,a.z-store.z)>2.28){
+     retryMeal051G4(r);
+     return;
+    }
+
+    r.mode="queue";
+    r.clock=0;
+
+    a.g.rotation.y=Math.atan2(
+     store.cx-a.x,store.cz-a.z
+    );
+   }else if(result<0){
+    retryMeal051G4(r);
+    return;
+   }
+  }else if(r.mode==="queue"&&r.clock>.65){
+   if(!issueMeal051G4(r,store)){
+    r.mode="empty";
+    r.clock=0;
+   }
+  }else if(r.mode==="empty"){
+   if(r.clock>3.5){
+    clearMeal051G4(r);
+    r.retry=4;
+    r.reason="中央倉庫糧食不足";
+    return;
+   }
+
+   if(chooseMeal051G4(p)&&r.clock>1){
+    r.mode="queue";
+    r.clock=0;
+   }
+  }else if(r.mode==="carry"){
+   const result=moveMeal051G4(r,dt);
+
+   if(result!==0||r.clock>12){
+    r.mode="eat";
+    r.clock=0;
+    r.route=[];
+    r.blocked=0;
+   }
+  }else if(r.mode==="eat"){
+   r.eatTime+=dt;
+
+   const duration=r.kind==="fish"?5.4:4.2;
+
+   if(r.eatTime>=duration){
+    finishMeal051G4(r);
+    return;
+   }
+  }
+
+  if(r.held)drawMeal051G4(r);
+
+  const status=mealStatus051G4(r);
+  if(status)p.activity=status;
+
+  const equip=labor051B.equipment.get(p);
+  if(equip?.root&&r.held) equip.root.visible=false;
+ }
+
+// ===== mealBusy051G4 =====
+function mealBusy051G4(p){
+  const r=mealRecord051G4(p);
+  return !!r&&r.mode!=="idle";
+ }
+
+// ===== drawMeal051G4 =====
+function drawMeal051G4(r){
+  if(!r.held||!r.kind)return;
+
+  const p=r.p,a=p.agent;
+
+  if(!r.model)r.model=foodModel051G4(r.kind);
+
+  const g=r.model;
+
+  g.visible=a.g.visible&&!a.grabbed046&&!a.recovering047&&
+   !a.sleeping051G3;
+
+  if(!g.visible)return;
+
+  const h=Number.isFinite(p.height)?
+   Math.max(.65,Math.min(2.1,p.height)):1.1;
+
+  const angle=a.g.rotation.y;
+  const sin=Math.sin(angle),cos=Math.cos(angle);
+
+  const bite=r.mode==="eat"?
+   Math.pow(Math.max(0,Math.sin(r.eatTime*4.8)),2):0;
+
+  const reach=.26-.09*bite;
+  const side=.13;
+  const y=terrain(a.x,a.z)+h*(.52+.29*bite);
+
+  g.position.set(
+   a.x+sin*reach+cos*side,
+   y,
+   a.z+cos*reach-sin*side
+  );
+
+  g.rotation.set(.15+.42*bite,angle,.05*Math.sin(r.clock*3));
+
+  const size=Math.max(.7,Math.min(1.15,h));
+  g.scale.setScalar(size);
+ }
+
+// ===== removeMealModel051G4 =====
+function removeMealModel051G4(r){
+  if(r.model?.parent)r.model.parent.remove(r.model);
+  r.model=null;
+ }
+
+// ===== restoreCiv051 =====
+function restoreCiv051(data){
+restoreLogistics051A(data);
+
+  validateCiv051(data);
+
+  if(data){
+   data.people.forEach((s,i)=>{
+    const p=civ051.people[i];
+    p.tribe=s.tribe;p.job=s.job;
+    p.hunger=s.hunger;p.energy=s.energy;
+    p.lastMeal=s.lastMeal;
+    p.badge.material=badgeMaterials051[p.job];
+   });
+
+   civ051.stocks=data.stocks.map(s=>({
+    wood:s.wood,stone:s.stone
+   }));
+  }else{
+   const counts=[0,0];
+
+   civ051.people.forEach((p,i)=>{
+    p.tribe=tribeOf051(p.agent);
+    p.job=[0,1,3,4,5,7,0,1,4,3,5,6,0,1,4,7,0,3,5,6,1,4,0,7][counts[p.tribe]++%24];
+    p.hunger=80+(i*7)%19;
+    p.energy=78+(i*11)%21;
+    p.lastMeal=-1;
+    p.badge.material=badgeMaterials051[p.job];
+   });
+
+   civ051.stocks=[
+    {wood:0,stone:0},{wood:0,stone:0}
+   ];
+  }
+
+  restoreLabor051B(data?.labor051B);
+    restoreIndustry051C(data?.industry051C);
+     restoreStore051D(data?.store051D);
+    restoreGrowth051E(data?.growth051E);
+restoreTimber051G1(data?.timber051G1);
+restoreForest051G2(data?.forest051G2);
+restoreLife051G(data?.life051G);
+    civ051.previousTime=Number(state.time)||0;
+  for(const p of civ051.people){
+   p.activity=schedule051(p,hour051());
+  }
+  restoreHousing053C(data?.housing053C);
+restoreHome051G3(data?.home051G3);
+clearBuild053B();
+restoreExpansion053(data?.expansion053);
+restoreSupply053A(data?.supply053A);
+restoreBuild053B(data?.build053B);
+     restoreMeals051G4(data?.meals051G4);
+restoreLeisure051G5(data?.leisure051G5);
+restoreEmotions052(data?.emotions052);
+restoreGenerations054B(data?.generations054B);
+restoreNewLife054E(data?.newLife054E);
+restoreLegacy054H(data?.legacy054H);
+restoreEconomy055C(data?.economy055C);
+resetInfluence052A();
+resetVillage051G6();
+if(civ051.show)renderPanel051();
+ 
+ normalizeResources075();
+}
+
+===== INITIAL STOCK =====
+civ051={
+  people:[],show:false,selected:0,
+  previousTime:Number(state.time)||0,
+  hudTimer:0,showBadges:false,
+  stocks:[
+   {wood:0,stone:0},
+   {wood:0,stone:0}
+  ]
+ }
+
+===== RESTORE CALLS =====
+L8716   restoreCiv051(d.civilization051);
+L9865  function restoreCiv051(data){
+L9879    civ051.stocks=data.stocks.map(s=>({
+L9894    civ051.stocks=[
+
+===== 095 CANDIDATE MEAL =====
+function updateOneMeal051G4(r,dt,h,day){
+  /* Warehouse095: preserve normal trip and original issueMeal. */
+  const meal095=r;
+  const heldBefore095=!!meal095?.held;
+  try {
+ 
+  const p=r.p,a=p.agent;
+
+  if(mealUnavailable051G4(p)||mealNight051G4(p)){
+   if(r.mode!=="idle"&&r.mode!=="paused"){
+    pauseMeal051G4(r);
+   }
+
+   if(r.model)r.model.visible=false;
+   return;
+  }
+
+  if(r.mode==="paused"){
+   if(r.held&&!workBusy051G4(p)){
+    r.mode="eat";
+    r.clock=0;
+    drawMeal051G4(r);
+   }
+   return;
+  }
+
+  if(workBusy051G4(p)){
+   if(r.mode!=="idle")pauseMeal051G4(r);
+   return;
+  }
+
+  r.retry=Math.max(0,r.retry-dt);
+
+  const slot=mealSlot051G4(h);
+
+  if(slot<0&&!r.held)p.lastMeal=-1;
+
+  if(r.mode==="idle"){
+   if(r.retry>0)return;
+
+   const emergency=p.hunger<20&&h>=5&&h<21;
+   const regular=slot>=0&&p.hunger<82&&
+    h>=[6,12,18][slot]+r.offset;
+
+   if(!regular&&!emergency)return;
+
+   if(!storage051D.sites[p.tribe]){
+    r.reason="尚未建立中央倉庫";
+    r.retry=5;
+    return;
+   }
+
+   const actualSlot=slot>=0?slot:-1;
+   const stamp=actualSlot>=0?day*3+actualSlot:-2;
+
+   if(actualSlot>=0&&
+      (r.served===stamp||p.lastMeal===actualSlot))return;
+
+   if(chooseMeal051G4(p)===null){
+    r.reason="中央倉庫糧食不足";
+    r.retry=3;
+    p.activity=r.reason;
+    return;
+   }
+
+   requestMeal051G4(r,actualSlot,stamp);
+  }
+
+  r.clock+=dt;
+  r.trip+=dt;
+
+  if(!r.held&&r.trip>65){
+   clearMeal051G4(r);
+   r.retry=5;
+   r.reason="取食行程逾時";
+   return;
+  }
+
+  const store=storage051D.sites[p.tribe];
+
+  if(!store&&!r.held){
+   clearMeal051G4(r);
+   r.retry=5;
+   return;
+  }
+
+  if(r.mode==="retry"){
+   if(r.clock>=1.2+r.attempts*.4){
+    r.mode="plan";
+    r.clock=0;
+   }
+  }
+
+  if(r.mode==="plan"&&meals051G4.routeBudget>0){
+   const target=opening051G4(r,store);
+
+   if(!target){
+    if(r.clock>3)retryMeal051G4(r);
+    return;
+   }
+
+   meals051G4.routeBudget--;
+
+   let path=route051A(a,target,.66);
+
+   if(!path&&Math.hypot(a.x-target.x,a.z-target.z)>48){
+    const far=findPath(a,target);
+    if(Array.isArray(far)&&far.length)path=far;
+   }
+
+   if(!Array.isArray(path)){
+    retryMeal051G4(r);
+    return;
+   }
+
+   r.target=target;
+   r.route=path;
+   r.reserved=true;
+   r.mode="walk";
+   r.clock=0;
+  }
+
+  if(r.mode==="walk"){
+   const result=moveMeal051G4(r,dt);
+
+   if(result===1){
+    if(Math.hypot(a.x-store.x,a.z-store.z)>2.28){
+     retryMeal051G4(r);
+     return;
+    }
+
+    r.mode="queue";
+    r.clock=0;
+
+    a.g.rotation.y=Math.atan2(
+     store.cx-a.x,store.cz-a.z
+    );
+   }else if(result<0){
+    retryMeal051G4(r);
+    return;
+   }
+  }else if(r.mode==="queue"&&r.clock>.65){
+   if(!issueMeal051G4(r,store)){
+    r.mode="empty";
+    r.clock=0;
+   }
+  }else if(r.mode==="empty"){
+   if(r.clock>3.5){
+    clearMeal051G4(r);
+    r.retry=4;
+    r.reason="中央倉庫糧食不足";
+    return;
+   }
+
+   if(chooseMeal051G4(p)&&r.clock>1){
+    r.mode="queue";
+    r.clock=0;
+   }
+  }else if(r.mode==="carry"){
+   const result=moveMeal051G4(r,dt);
+
+   if(result!==0||r.clock>12){
+    r.mode="eat";
+    r.clock=0;
+    r.route=[];
+    r.blocked=0;
+   }
+  }else if(r.mode==="eat"){
+   r.eatTime+=dt;
+
+   const duration=r.kind==="fish"?5.4:4.2;
+
+   if(r.eatTime>=duration){
+    finishMeal051G4(r);
+    return;
+   }
+  }
+
+  if(r.held)drawMeal051G4(r);
+
+  const status=mealStatus051G4(r);
+  if(status)p.activity=status;
+
+  const equip=labor051B.equipment.get(p);
+  if(equip?.root&&r.held) equip.root.visible=false;
+ 
+  } finally {
+   if(meal095 && !heldBefore095 && meal095.held &&
+      meal095.kind && meal095.p &&
+      meal095.p.agent && !meal095.p.agent.grabbed046 &&
+      !meal095.p.agent.recovering047){
+    meal095.mode="eat";
+    finishMeal051G4(meal095);
+   }
+  }
+ }
+
+function finishMeal051G4(r){
+  if(!r.held||!r.kind)return;
+
+  const p=r.p;
+  const fish=r.kind==="fish";
+
+  const beforeMealEmotion052=p.hunger;
+p.hunger=100; /* warehouse095 */
+emotionMeal052(p,fish,beforeMealEmotion052);
+  p.energy=Math.min(100,p.energy+(fish?7:3));
+
+  r.lastKind=r.kind;
+  r.lastHour=hour051();
+  r.lastDay=mealDay051G4();
+
+  meals051G4.stats[p.tribe].completed++;
+
+  if(typeof particles==="function"){
+   try{
+    particles(p.agent.x,terrain(p.agent.x,p.agent.z)+.72,
+     p.agent.z,fish?0x9ec9cd:0xe6c577,3);
+   }catch(e){}
+  }
+
+  clearMeal051G4(r);
+  r.retry=8;
+  p.activity="完成進食";
+ }
