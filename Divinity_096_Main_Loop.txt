@@ -1,0 +1,1452 @@
+DIVINITY 096 · MAIN LOOP EXACT SOURCE
+BASE: 0.9.5 DEV
+
+===== REQUEST ANIMATION FRAME =====
+L404 [anonymous_L403] requestAnimationFrame(()=>
+   requestAnimationFrame(resolve)
+  )
+L405 [anonymous_L404] requestAnimationFrame(resolve)
+L4949 [animate] requestAnimationFrame(animate)
+L20823 [observeKey] requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const after=panels();
+
+    const added=Array.from(after).filter(el=>!before.has(el));
+
+    added.sort((a,b)=>{
+     const x=a.getBoundingClientRect();
+     const y=b.getBoundingClientRect();
+     return y.width*y.height-x.width*x.height;
+    });
+
+    if(added.length){
+     tracked.set(key,added[0]);
+    }else if(tracked.has(key)&&!visible(tracked.get(key))){
+     tracked.delete(key);
+    }
+
+    paint();
+   }))
+L20823 [anonymous_L20823] requestAnimationFrame(()=>{
+    const after=panels();
+
+    const added=Array.from(after).filter(el=>!before.has(el));
+
+    added.sort((a,b)=>{
+     const x=a.getBoundingClientRect();
+     const y=b.getBoundingClientRect();
+     return y.width*y.height-x.width*x.height;
+    });
+
+    if(added.length){
+     tracked.set(key,added[0]);
+    }else if(tracked.has(key)&&!visible(tracked.get(key))){
+     tracked.delete(key);
+    }
+
+    paint();
+   })
+L20945 [refresh] requestAnimationFrame(refresh)
+L20950 [setupHotbar052B] requestAnimationFrame(refresh)
+L23822 [anonymous_L23820] requestAnimationFrame(()=>{
+    raf=0;
+    try{updatePreview()}catch(e){say(e.message)}
+   })
+L27169 [scheduleInstant059] requestAnimationFrame(tryStart)
+L27537 [next] requestAnimationFrame(next)
+L27539 [boot061] requestAnimationFrame(next)
+L34165 [startDivinity] requestAnimationFrame(animate)
+
+===== MAIN LOOP FUNCTIONS =====
+
+// ===== L4947 · animate =====
+function animate(now){
+
+ requestAnimationFrame(animate);
+
+ const dt=Math.min(
+  .05,(now-previous)/1000
+ );
+
+ previous=now;
+
+ frame++;
+ fpsFrames++;
+
+ if(now-fpsStart>=1000){
+
+  fps=Math.round(
+   fpsFrames*1000/(now-fpsStart)
+  );
+
+  fpsFrames=0;
+  fpsStart=now;
+ }
+
+ const speed=dt*
+ Math.max(7,distance*.55)*
+ (keys.ShiftLeft||keys.ShiftRight?2.8:1);
+
+ const forward=(keys.KeyW?1:0)-(keys.KeyS?1:0);
+
+ const side=(keys.KeyD?1:0)-(keys.KeyA?1:0);
+
+ focus.x+=(
+  -Math.sin(yaw)*forward+
+  Math.cos(yaw)*side
+ )*speed;
+
+ focus.z+=(
+  -Math.cos(yaw)*forward-
+  Math.sin(yaw)*side
+ )*speed;
+
+ focus.x=clamp(focus.x,-HW,HW);
+ focus.z=clamp(focus.z,-HH,HH);
+
+ moveCamera();
+
+ if(hasPointer&&frame%4===0){
+
+  mousePoint=getGround();
+ }
+
+ if(mousePoint&&hasPointer){
+
+  cursor.visible=mousePoint.y>.1;
+
+  cursor.position.copy(mousePoint);
+  cursor.position.y+=.13;
+
+  cursor.scale.setScalar(
+   state.power===0?1:3.2
+  );
+
+ }else{
+
+  cursor.visible=false;
+ }
+
+ if(!state.paused){
+
+  elapsed+=dt;
+
+  state.time+=dt*.055;
+
+  state.mana=Math.min(100,state.mana+dt*manaRate052D());
+
+  pathBudget=2;
+
+  for(const a of agents){
+     if(a===beast){
+      updateSpirit(dt);
+     }else{
+      updateAgent(a,dt);
+      if(a.animation)a.animation.update(dt);
+     }
+    }
+    
+updateFarms(dt);
+  updateEnvironment(dt);
+
+  updateParticles(dt);
+
+  saveTimer+=dt;
+
+  if(saveTimer>30){
+
+   saveTimer=0;
+   save();
+  }
+ }
+
+ leash.visible=false;
+mapTimer+=dt;
+ hudTimer+=dt;
+
+ if(mapTimer>.14){
+
+  mapTimer=0;
+  drawMap();
+
+  if(state.showBounds)updateDebugPath();
+ }
+
+ if(hudTimer>.3){
+
+  hudTimer=0;
+  updateHUD();
+ }
+
+ updateHand(dt);
+    updateGrab046(dt);
+    updatePhysics047(dt);
+    updateNature048(dt);
+    updateWildlife049(dt);
+    updateCivilization051(dt);
+    updateLogistics051A(dt);
+    updateLabor051B(dt);
+    updateIndustry051C(dt);
+    updateStore051D(dt);
+    updateGrowth051E(dt);
+updateTimber051G1(dt);
+updateForest051G2(dt);
+updateHome051G3(dt);
+updateMeals051G4(dt);
+updateLeisure051G5(dt);
+updateVillage051G6(dt);
+updateEmotions052(dt);
+updateInfluence052A(dt);
+updateFaith052C(dt);
+updateSacred052D(dt);
+updateExpansion053(dt);
+updateSupply053A(dt);
+updateBuild053B(dt);
+updateGenerations054B(dt);
+updateNewLife054E(dt);
+updateLegacy054H(dt);
+updateEconomy055C(dt);
+updateHousing053C(dt);
+updateSettlement053D(dt);
+updateLife051G(dt);
+updateMemory050(dt);
+    renderer.render(scene,camera);
+}
+
+// ===== L403 · anonymous_L403 =====
+resolve=>
+  requestAnimationFrame(()=>
+   requestAnimationFrame(resolve)
+  )
+
+// ===== L404 · anonymous_L404 =====
+()=>
+   requestAnimationFrame(resolve)
+
+// ===== L20820 · observeKey =====
+function observeKey(key){
+   const before=panels();
+
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const after=panels();
+
+    const added=Array.from(after).filter(el=>!before.has(el));
+
+    added.sort((a,b)=>{
+     const x=a.getBoundingClientRect();
+     const y=b.getBoundingClientRect();
+     return y.width*y.height-x.width*x.height;
+    });
+
+    if(added.length){
+     tracked.set(key,added[0]);
+    }else if(tracked.has(key)&&!visible(tracked.get(key))){
+     tracked.delete(key);
+    }
+
+    paint();
+   }));
+  }
+
+// ===== L20823 · anonymous_L20823 =====
+()=>requestAnimationFrame(()=>{
+    const after=panels();
+
+    const added=Array.from(after).filter(el=>!before.has(el));
+
+    added.sort((a,b)=>{
+     const x=a.getBoundingClientRect();
+     const y=b.getBoundingClientRect();
+     return y.width*y.height-x.width*x.height;
+    });
+
+    if(added.length){
+     tracked.set(key,added[0]);
+    }else if(tracked.has(key)&&!visible(tracked.get(key))){
+     tracked.delete(key);
+    }
+
+    paint();
+   })
+
+// ===== L20940 · refresh =====
+function refresh(now){
+   if(now-last>400){
+    last=now;
+    paint();
+   }
+   requestAnimationFrame(refresh);
+  }
+
+// ===== L20741 · setupHotbar052B =====
+function setupHotbar052B(){
+  if(document.getElementById("divinity-hotbar-052b"))return;
+
+  const definitions=[
+   ["N","自然"],["T","森林"],["B","動物"],
+   ["K","神獸"],["P","文明"],["L","村民"],["M","存檔"]
+  ];
+
+  const nodes=Array.from(document.querySelectorAll("div,span,p,small,section"));
+
+  const original=nodes.filter(el=>{
+   const s=(el.textContent||"").replace(/\s/g,"");
+   return s.length<65&&
+    /N自然/.test(s)&&/B動物/.test(s)&&
+    /P文明/.test(s)&&/M存檔/.test(s);
+  }).sort((a,b)=>a.textContent.length-b.textContent.length)[0];
+
+  const bar=document.createElement("div");
+  bar.id="divinity-hotbar-052b";
+  bar.setAttribute("aria-label","遊戲功能快捷欄");
+
+  bar.style.cssText=
+   "display:flex;align-items:center;justify-content:center;"+
+   "flex-wrap:wrap;gap:3px;padding:5px 7px;"+
+   "background:#142832ed;border:1px solid #8da5a044;"+
+   "border-radius:11px;box-sizing:border-box;"+
+   "box-shadow:0 3px 10px #0003;pointer-events:auto;"+
+   "user-select:none;white-space:nowrap;"+
+   "font-family:Microsoft JhengHei,sans-serif;"+
+   "width:max-content;max-width:calc(100vw - 18px);"+
+   "touch-action:manipulation;";
+
+  const buttons=new Map();
+  const tracked=witness052B.active;
+
+  function visible(el){
+   if(!el||!el.isConnected||!el.getClientRects().length)return false;
+   const style=getComputedStyle(el);
+   return style.visibility!=="hidden"&&style.display!=="none"&&
+    Number(style.opacity)!==0;
+  }
+
+  function panels(){
+   const list=new Set();
+
+   for(const el of document.querySelectorAll(
+    "aside,section,dialog,[role=dialog],div[id],div[class]"
+   )){
+    if(el===bar||bar.contains(el)||el.contains(bar))continue;
+    if(!visible(el))continue;
+
+    const rect=el.getBoundingClientRect();
+    if(rect.width<125||rect.height<75)continue;
+
+    if(rect.width>innerWidth*.95&&rect.height>innerHeight*.95)continue;
+    if(el.querySelector("canvas")&&rect.width>innerWidth*.8)continue;
+
+    list.add(el);
+   }
+
+   return list;
+  }
+
+  function paint(){
+   for(const [key,b] of buttons){
+    let active=visible(tracked.get(key));
+
+    if(key==="L"){
+     active=visible(summaryLife051G)||visible(detailsLife051G);
+    }
+
+    b.dataset.active=active?"1":"0";
+    b.setAttribute("aria-pressed",String(active));
+    b.style.background=active?"#69522f":"transparent";
+    b.style.color=active?"#fff0c1":"#e6daba";
+    b.style.borderColor=active?"#e0b96b":"transparent";
+   }
+  }
+
+  function observeKey(key){
+   const before=panels();
+
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const after=panels();
+
+    const added=Array.from(after).filter(el=>!before.has(el));
+
+    added.sort((a,b)=>{
+     const x=a.getBoundingClientRect();
+     const y=b.getBoundingClientRect();
+     return y.width*y.height-x.width*x.height;
+    });
+
+    if(added.length){
+     tracked.set(key,added[0]);
+    }else if(tracked.has(key)&&!visible(tracked.get(key))){
+     tracked.delete(key);
+    }
+
+    paint();
+   }));
+  }
+
+  for(const [key,label] of definitions){
+   const button=document.createElement("button");
+   button.type="button";
+   button.textContent=key+" "+label;
+   button.title=label+"（"+key+"）";
+
+   button.style.cssText=
+    "box-sizing:border-box;display:block;margin:0;"+
+    "min-width:0;width:auto;height:auto;"+
+    "padding:5px clamp(4px,.65vw,9px);"+
+    "border:1px solid transparent;border-radius:6px;"+
+    "background:transparent;color:#e6daba;"+
+    "font:600 clamp(10px,1.1vw,12px) Microsoft JhengHei,sans-serif;"+
+    "line-height:1.35;cursor:pointer;pointer-events:auto;"+
+    "transition:background .12s,color .12s;";
+
+   button.addEventListener("mouseenter",()=>{
+    button.style.background="#725a38";
+    button.style.color="#fff1c9";
+   });
+
+   button.addEventListener("mouseleave",paint);
+
+   button.addEventListener("click",e=>{
+    e.preventDefault();
+    e.stopPropagation();
+
+    button.blur();
+
+    const options={
+     key:key.toLowerCase(),
+     code:"Key"+key,
+     bubbles:true,
+     cancelable:true,
+     composed:true,
+     repeat:false
+    };
+
+    document.body.dispatchEvent(new KeyboardEvent("keydown",options));
+    document.body.dispatchEvent(new KeyboardEvent("keyup",options));
+   });
+
+   buttons.set(key,button);
+   bar.appendChild(button);
+  }
+
+  for(const name of [
+   "pointerdown","pointerup","mousedown","mouseup",
+   "dblclick","contextmenu","touchstart","touchend","wheel"
+  ]){
+   bar.addEventListener(name,e=>e.stopPropagation());
+  }
+
+  if(original){
+   const oldStyle=getComputedStyle(original);
+   const position=oldStyle.position;
+
+   if(position==="fixed"||position==="absolute"){
+    bar.style.position=position;
+    bar.style.left="50%";
+    bar.style.transform="translateX(-50%)";
+
+    if(original.style.bottom||oldStyle.bottom!=="auto"){
+     bar.style.bottom=original.style.bottom||oldStyle.bottom;
+    }else{
+     bar.style.top=original.style.top||oldStyle.top;
+    }
+
+    bar.style.zIndex=oldStyle.zIndex==="auto"?"35":oldStyle.zIndex;
+   }else{
+    bar.style.margin="0 auto 6px";
+    bar.style.position="relative";
+   }
+
+   original.parentNode.insertBefore(bar,original);
+   original.style.setProperty("display","none","important");
+  }else{
+   bar.style.position="fixed";
+   bar.style.left="50%";
+   bar.style.transform="translateX(-50%)";
+   bar.style.bottom="108px";
+   bar.style.zIndex="35";
+   document.body.appendChild(bar);
+
+   console.warn("Witness: using fallback shortcut bar position.");
+  }
+
+  window.addEventListener("keydown",e=>{
+   if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+   const key=String(e.key||"").toUpperCase();
+
+   if(buttons.has(key))observeKey(key);
+  },true);
+
+  let last=0;
+
+  function refresh(now){
+   if(now-last>400){
+    last=now;
+    paint();
+   }
+   requestAnimationFrame(refresh);
+  }
+
+  witness052B.bar=bar;
+  paint();
+  requestAnimationFrame(refresh);
+ }
+
+// ===== L23820 · anonymous_L23820 =====
+e=>{
+   ui.mouse={clientX:e.clientX,clientY:e.clientY};
+   if(!raf)raf=requestAnimationFrame(()=>{
+    raf=0;
+    try{updatePreview()}catch(e){say(e.message)}
+   });
+  }
+
+// ===== L27155 · scheduleInstant059 =====
+function scheduleInstant059(){
+ const generation=++instant059.generation;
+ let start=performance.now();
+ function tryStart(){
+  if(generation!==instant059.generation)return;
+  try{
+   if(worldReady059()){
+    bootInstant059();
+    if(instant059.started)return;
+   }
+  }catch(e){console.warn("V059 initialization",e);}
+  if(performance.now()-start<15000)
+   setTimeout(tryStart,180);
+ }
+ requestAnimationFrame(tryStart);
+}
+
+// ===== L27525 · next =====
+function next(){
+  if(epoch!==village061.epoch)return;
+  try{
+   if(!village061.cemeteries[tribe]){
+    village061.attempts[tribe]++;
+    cemetery061(tribe);
+   }
+   refreshPanel061();
+  }catch(e){
+   console.warn("DIVINITY 061 initialization",e);
+  }
+  tribe++;
+  if(tribe<2)requestAnimationFrame(next);
+ }
+
+// ===== L27517 · boot061 =====
+function boot061(){
+    startVillage062A();
+    return;
+  
+ if(village061.active||!instant059.started||!worldReady059())return;
+ village061.active=true;
+ const epoch=village061.epoch;
+ let tribe=0;
+ function next(){
+  if(epoch!==village061.epoch)return;
+  try{
+   if(!village061.cemeteries[tribe]){
+    village061.attempts[tribe]++;
+    cemetery061(tribe);
+   }
+   refreshPanel061();
+  }catch(e){
+   console.warn("DIVINITY 061 initialization",e);
+  }
+  tribe++;
+  if(tribe<2)requestAnimationFrame(next);
+ }
+ requestAnimationFrame(next);
+}
+
+// ===== L33405 · set =====
+function set(i,n){
+    draft[i]=Math.max(0,Math.min(9999,Math.trunc(n)||0));
+    entries[i].input.value=String(draft[i]);
+    render();
+  }
+
+// ===== L33432 · input.oninput =====
+()=>{
+        const n=input.valueAsNumber;
+        if(Number.isSafeInteger(n)&&n>=0&&n<=9999){
+          draft[i]=n;
+        }
+        render();
+      }
+
+// ===== L33453 · install =====
+function install(v){
+    draft=v.slice();
+    for(let i=0;i<7;i++)entries[i].input.value=String(draft[i]);
+    render();
+  }
+
+// ===== L33331 · quotaOpen056A =====
+function quotaOpen056A(){
+  const old=document.getElementById("workforcePanel056A");
+  if(old){old.remove();return;}
+  const e=getEconomy055C();
+  const q=quotaState056A();
+  const people=quotaPeople056A();
+  let draft=q.active?q.target.slice():
+    quotaCounts056A(people).slice(0,7);
+
+  function el(tag,text,css){
+    const n=document.createElement(tag);
+    if(text!==undefined)n.textContent=text;
+    if(css)n.style.cssText=css;
+    return n;
+  }
+  function btn(label,fn,main=false){
+    const b=el("button",label,
+      "font:inherit;font-size:12px;cursor:pointer;padding:8px 10px;"+
+      "border-radius:7px;border:1px solid "+
+      (main?"#e1bc79":"#517468")+";"+
+      "background:"+(main?"#e4bf83":"#24463c")+";"+
+      "color:"+(main?"#192d2b":"#e0eddd")+";"+
+      "line-height:1.4;min-height:32px");
+    b.type="button";b.onclick=fn;
+    return b;
+  }
+  const dlg=el("div",undefined,
+    "position:fixed;inset:0;z-index:500;display:flex;"+
+    "align-items:center;justify-content:center;background:#020b1399;"+
+    "pointer-events:auto;padding:12px;box-sizing:border-box;"+
+    "font:13px/1.6 Microsoft JhengHei,sans-serif;color:#dbe8dc");
+  dlg.id="workforcePanel056A";
+  const panel=el("div",undefined,
+    "width:min(460px,96vw);max-height:92vh;overflow:auto;"+
+    "border:1px solid #d4b77888;background:linear-gradient(155deg,#1b3c36,#10232b);"+
+    "border-radius:16px;box-shadow:0 18px 70px #0009;"+
+    "padding:18px;box-sizing:border-box;overscroll-behavior:contain");
+  dlg.appendChild(panel);
+  const head=el("div",undefined,
+    "display:flex;justify-content:space-between;align-items:center;gap:8px");
+  head.appendChild(el("div","🏘️ 曙光部族 · 職業管理",
+    "font-weight:bold;font-size:18px;color:#efd296"));
+  head.appendChild(btn("✕",()=>dlg.remove()));
+  panel.appendChild(head);
+    adultInfo056B(panel);
+  panel.appendChild(el("div","VILLAGE WORKFORCE MANAGEMENT",
+    "font-size:10px;letter-spacing:2px;color:#91b5b5;margin:3px 0 12px"));
+  const mode=el("div","","font-size:12px;color:#a6d9b3;margin:8px 0");
+  panel.appendChild(mode);
+  const cards=el("div",undefined,
+    "display:grid;grid-template-columns:repeat(3,1fr);gap:7px");
+  const values=[];
+  for(const label of ["工作人口","目標合計","剩餘／空缺"]){
+    const cell=el("div",undefined,
+      "text-align:center;padding:10px 3px;border-radius:9px;"+
+      "border:1px solid #44645f;background:#0b1d26");
+    cell.appendChild(el("div",label,"font-size:11px;color:#9ebbbd"));
+    const v=el("div","0","font-size:22px;color:#e8ce9c;font-weight:bold");
+    values.push(v);cell.appendChild(v);cards.appendChild(cell);
+  }
+  panel.appendChild(cards);
+  const bar=el("div",undefined,
+    "display:flex;overflow:hidden;height:8px;border-radius:7px;"+
+    "background:#071921;margin:13px 0");
+  panel.appendChild(bar);
+  const heading=el("div",undefined,
+    "display:grid;grid-template-columns:1fr 47px 135px;"+
+    "color:#93b6b5;font-size:11px;padding:4px 3px");
+  for(const label of ["職業","現有","目標人數"]){
+    heading.appendChild(el("span",label));
+  }
+  panel.appendChild(heading);
+
+  const entries=[];
+  function set(i,n){
+    draft[i]=Math.max(0,Math.min(9999,Math.trunc(n)||0));
+    entries[i].input.value=String(draft[i]);
+    render();
+  }
+  for(let i=0;i<8;i++){
+    const j=jobs051[i];
+    const row=el("div",undefined,
+      "display:grid;grid-template-columns:1fr 47px 135px;"+
+      "align-items:center;min-height:43px;gap:2px;"+
+      "border-bottom:1px solid #3b57584d;padding:4px 0");
+    row.appendChild(el("div",j.icon+" "+j.name,
+      "font-size:13px;color:#e0e9dc"));
+    const actual=el("div","0","font-size:15px;color:#b7daba");
+    row.appendChild(actual);
+    const controls=el("div",undefined,
+      "display:flex;gap:5px;align-items:center;justify-content:center");
+    let input=null;
+    if(i<7){
+      const minus=btn("−",()=>set(i,draft[i]-1));
+      const plus=btn("+",()=>set(i,draft[i]+1));
+      input=el("input",undefined,
+        "width:54px;box-sizing:border-box;font:14px Microsoft JhengHei;"+
+        "text-align:center;color:#ebd5a9;background:#071b24;"+
+        "border:1px solid #54736c;border-radius:6px;padding:6px 1px");
+      input.type="number";input.min="0";input.max="9999";
+      input.step="1";input.value=String(draft[i]);
+      input.oninput=()=>{
+        const n=input.valueAsNumber;
+        if(Number.isSafeInteger(n)&&n>=0&&n<=9999){
+          draft[i]=n;
+        }
+        render();
+      };
+      input.onchange=()=>set(i,input.valueAsNumber);
+      controls.append(minus,input,plus);
+    }
+    row.appendChild(controls);
+    panel.appendChild(row);
+    entries.push({actual,input,controls});
+  }
+
+  const summary=el("div","",
+    "white-space:pre-line;font-size:12px;line-height:1.85;"+
+    "padding:10px;background:#0a1b24;border-radius:8px;margin:12px 0");
+  panel.appendChild(summary);
+  const presets=el("div",undefined,
+    "display:flex;flex-wrap:wrap;gap:6px;margin:12px 0");
+  function install(v){
+    draft=v.slice();
+    for(let i=0;i<7;i++)entries[i].input.value=String(draft[i]);
+    render();
+  }
+  presets.append(
+    btn("平均分配",()=>install(quotaPreset056A(
+      quotaPeople056A().length,[0,1,2,3,4,5,6]))),
+    btn("資源型",()=>install(quotaPreset056A(
+      quotaPeople056A().length,[1,2,3]))),
+    btn("目前配置",()=>install(
+      quotaCounts056A(quotaPeople056A()).slice(0,7))),
+    btn("清空",()=>install(Array(7).fill(0)))
+  );
+  panel.appendChild(presets);
+
+  const message=el("div","",
+    "font-size:12px;white-space:pre-line;color:#e8c187;margin:8px 0");
+  panel.appendChild(message);
+  const actions=el("div",undefined,
+    "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px");
+  const auto=btn("恢復自主經濟",()=>{
+    q.active=false;e.enabled[0]=true;
+    q.timer=0;
+    notify("🧠 已停止固定職業配置，恢復自主經濟。");
+    dlg.remove();
+  });
+  const apply=btn("確認職業分配",()=>{
+    try{
+      const next=entries.slice(0,7).map(x=>x.input.valueAsNumber);
+      quotaSet056A(next);
+      notify("🏘️ 職業配置已保存，村民將在安全時段陸續轉職。");
+      dlg.remove();
+    }catch(err){
+      message.textContent=String(err.message||err);
+    }
+  },true);
+  auto.style.flex="1";apply.style.flex="1";
+  actions.append(auto,apply);panel.appendChild(actions);
+
+  panel.appendChild(el("div",
+    "工作時段：07:00–18:00。正在工作、休息或進食的村民會等待安全時機轉職。目標可超過目前工作人口，空缺將保留。",
+    "font-size:11px;color:#93b5b8;line-height:1.7;margin-top:13px"));
+
+  function render(){
+    const list=quotaPeople056A();
+    const n=list.length;
+    const counts=quotaCounts056A(list);
+    const total=draft.reduce((a,b)=>a+b,0);
+    const remaining=n-total;
+    const target=quotaTargets056A(draft,n);
+    const plan=quotaPlan056A(counts,target);
+    values[0].textContent=n;
+    values[1].textContent=total;
+    values[2].textContent=remaining<0?
+      "缺 "+(-remaining):String(remaining);
+    values[2].style.color=remaining<0?"#f0a77c":"#afdfb1";
+    mode.textContent=q.active?"👑 玩家指定職業人數":
+      e.enabled[0]?"🧠 原有自主經濟":"👤 未啟用固定配置";
+    bar.replaceChildren();
+    for(let i=0;i<8;i++){
+      const count=target[i];
+      if(count){
+        const segment=el("div");
+        const color="#"+jobs051[i].color.toString(16).padStart(6,"0");
+        segment.style.cssText="flex:"+count+";background:"+color;
+        segment.title=jobs051[i].name+"："+count;
+        bar.appendChild(segment);
+      }
+      entries[i].actual.textContent=counts[i];
+      entries[i].actual.style.color=counts[i]<target[i]?
+        "#f0b588":counts[i]>target[i]?"#a7c8e5":"#a8dbad";
+    }
+    entries[7].controls.textContent="自動："+target[7]+" 人";
+    const pending=plan.excess.reduce((a,b)=>a+b.count,0);
+    const h=hour051();
+    const lines=[
+      "按目前草稿需轉職："+pending+" 人",
+      "已完成職業轉換："+q.changes+" 次"
+    ];
+    if(remaining<0)lines.push("預留未來職業空缺："+(-remaining)+" 人");
+    if(h<7||h>=18)lines.push("目前非轉職時段，等待日間工作時間。");
+    if(q.active&&draft.some((v,i)=>v!==q.target[i]))
+      lines.push("目前為未確認的配置草稿。");
+    if(q.error)lines.push("轉職提示："+q.error);
+    summary.textContent=lines.join("\n");
+    const warnings=[];
+    if(draft[0]+draft[3]===0)
+      warnings.push("⚠ 未安排農夫或漁夫，請留意糧食供應。");
+    if(draft[4]===0)
+      warnings.push("⚠ 未安排搬運工，部分物資可能無法入庫。");
+    if(draft[5]===0)
+      warnings.push("⚠ 未安排建築工，住宅施工可能停頓。");
+    message.textContent=warnings.join("\n");
+  }
+  for(const name of ["pointerdown","pointerup","mousedown",
+    "mouseup","click","dblclick","wheel","contextmenu","keyup"]){
+    dlg.addEventListener(name,event=>event.stopPropagation());
+  }
+  dlg.addEventListener("keydown",event=>{
+    event.stopPropagation();
+    if(event.key==="Escape")dlg.remove();
+  });
+  dlg.addEventListener("click",event=>{
+    if(event.target===dlg)dlg.remove();
+  });
+  document.body.appendChild(dlg);
+  render();
+  head.querySelector("button").focus();
+  const tick=setInterval(()=>{
+    if(!dlg.isConnected||e!==getEconomy055C()||
+      typeof memory050!=="undefined"&&memory050?.open){
+      clearInterval(tick);
+      if(dlg.isConnected)dlg.remove();
+      return;
+    }
+    render();
+  },700);
+}
+
+// ===== L33562 · anonymous_L33562 =====
+()=>{
+    if(!dlg.isConnected||e!==getEconomy055C()||
+      typeof memory050!=="undefined"&&memory050?.open){
+      clearInterval(tick);
+      if(dlg.isConnected)dlg.remove();
+      return;
+    }
+    render();
+  }
+
+// ===== L4520 · load =====
+function load(){
+
+ try{
+
+  const raw=localStorage.getItem(SAVEKEY);
+
+  if(!raw)return;
+
+  const d=JSON.parse(raw);
+    if(d.spiritMind&&typeof d.spiritMind==="object"){
+     const s=d.spiritMind;
+     for(const k of ["energy","happiness","loneliness"]){
+      if(Number.isFinite(s[k]))mind[k]=clamp(s[k],0,100);
+     }
+     for(const k of ["attention","lastMorning","lastHowl"]){
+      if(Number.isFinite(s[k]))mind[k]=s[k];
+     }
+    }
+  if(Array.isArray(d.farmData)){
+   for(const f of farms){
+    const item=d.farmData.find(k=>k&&
+     Number.isFinite(k.x)&&Number.isFinite(k.z)&&
+     Math.hypot(k.x-f.x,k.z-f.z)<.2);
+    if(!item)continue;
+    for(const k of ["growth","water","health","ripe"]){
+     if(Number.isFinite(item[k])){
+      f[k]=clamp(item[k],0,k==="ripe"?25:1);
+     }
+    }
+    refreshFarm(f);
+   }
+  }
+  if(Number.isFinite(d.enemyFood)){
+   foodByFaction.enemy=Math.max(0,d.enemyFood);
+  }
+  if(typeof d.showHand==="boolean")showHand=d.showHand;
+
+  for(const k of ["mana","love","moral","time","food"]){
+
+   if(Number.isFinite(d[k]))state[k]=d[k];
+  }
+
+  if(Number.isFinite(d.beastX)&&
+  Number.isFinite(d.beastZ)){
+
+   const p=nearestCell(
+    d.beastX,d.beastZ,beast.radius
+   );
+
+   if(p>=0){
+
+    const x=cellX(p),z=cellZ(p);
+
+    if(!agents.some(a=>
+     a!==beast&&Math.hypot(a.x-x,a.z-z)<
+     a.radius+beast.radius
+    )){
+
+     beast.x=x;
+     beast.z=z;
+
+     beast.g.position.set(x,terrain(x,z),z);
+    }
+   }
+  }
+
+  if(
+   Number.isFinite(d.focusX)&&
+   Number.isFinite(d.focusZ)
+  ){
+
+   focus.x=clamp(d.focusX,-HW,HW);
+   focus.z=clamp(d.focusZ,-HH,HH);
+  }
+
+  if(Number.isFinite(d.distance)){
+
+   distance=clamp(d.distance,7,390);
+  }
+
+  if(Number.isFinite(d.yaw)){
+
+   yaw=d.yaw;
+  }
+
+  if(Number.isFinite(d.pitch)){
+
+   pitch=clamp(d.pitch,.18,1.5);
+  }
+
+  state.mana=clamp(state.mana,0,100);
+
+  state.love=clamp(state.love,0,100);
+
+  state.moral=clamp(state.moral,-100,100);
+
+  state.food=Math.max(0,state.food);
+
+  state.time=Math.max(0,state.time);
+
+ }catch(e){
+
+  console.warn("存檔載入失敗",e);
+ }
+}
+
+// ===== L21927 · animate =====
+function animate(dt,moving=false,resting=false){
+  dt=Math.min(.15,Math.max(0,dt));
+  time+=dt;
+  phase+=dt*(moving?6.4:1.1);
+
+  const stride=moving?Math.sin(phase):0;
+  const relax=resting?.22:0;
+
+  torso.position.y=1.43+
+   (moving?.055*Math.abs(Math.sin(phase)):.019*Math.sin(time*2.1))-relax*.55;
+
+  torso.rotation.x=.035+(resting?.12:0);
+  torso.rotation.z=stride*.045;
+  head.rotation.x=.025*Math.sin(time*1.8)+(resting?.17:0);
+  head.rotation.y=moving?.044*Math.sin(phase):.21*Math.sin(time*.95);
+  head.rotation.z=.035*Math.sin(time*1.3);
+
+  legs.forEach((leg,i)=>{
+   const s=i===0?1:-1;
+   leg.rotation.x=s*stride*.42-relax;
+  });
+
+  arms.forEach((arm,i)=>{
+   const s=i===0?1:-1;
+   arm.rotation.x=-s*stride*.39-.14-(resting?.24:0);
+   arm.rotation.z=-s*(.065+.025*Math.sin(time*2));
+  });
+
+  const blink=time%4.35;
+  const closing=blink<.16?Math.sin(blink/.16*Math.PI):0;
+
+  eyes.forEach(eye=>{
+   eye.scale.y=Math.max(.075,1-closing*.96-(resting?.24:0));
+  });
+
+  animateFlatTail052E(tail,time,moving,resting);
+
+ }
+
+// ===== L27158 · tryStart =====
+function tryStart(){
+  if(generation!==instant059.generation)return;
+  try{
+   if(worldReady059()){
+    bootInstant059();
+    if(instant059.started)return;
+   }
+  }catch(e){console.warn("V059 initialization",e);}
+  if(performance.now()-start<15000)
+   setTimeout(tryStart,180);
+ }
+
+// ===== L23740 · tick =====
+function tick(){
+  try{
+   if(!ui.prepared)prepare();
+   if(!ui.prepared)return;
+   if(typeof memory050!=="undefined"&&memory050?.open){
+    ui.lastMemory=true;closePlacement();return;
+   }
+   if(ui.lastMemory){
+    ui.lastMemory=false;
+    if(ui.active&&expansion053.plans[0]!==ui.active.plan){
+     clearSession();
+    }
+   }
+   const t=performance.now();
+   if(t-ui.lastDraw>700){
+    ui.lastDraw=t;drawQueue();
+   }
+   if(state.paused||document.hidden)return;
+   if(t-ui.lastCheck>1200){
+    ui.lastCheck=t;dispatch();
+   }
+  }catch(e){
+   if(ui.error!==String(e)){
+    ui.error=String(e);
+    say("建設系統："+e.message);
+    console.error("DIVINITY 090",e);
+   }
+  }
+ }
+
+
+===== WORLD TIME WRITES =====
+L4618 [load] state.time=Math.max(0,state.time)
+L5018 [animate] state.time+=dt*.055
+
+===== MAIN LOOP AI CALLS =====
+L5026 [animate] updateSpirit(dt)
+L5028 [animate] updateAgent(a,dt)
+L5033 [animate] updateFarms(dt)
+L5034 [animate] updateEnvironment(dt)
+L5036 [animate] updateParticles(dt)
+L5056 [animate] updateDebugPath()
+L5062 [animate] updateHUD()
+L5065 [animate] updateHand(dt)
+L5066 [animate] updateGrab046(dt)
+L5067 [animate] updatePhysics047(dt)
+L5068 [animate] updateNature048(dt)
+L5069 [animate] updateWildlife049(dt)
+L5070 [animate] updateCivilization051(dt)
+L5071 [animate] updateLogistics051A(dt)
+L5072 [animate] updateLabor051B(dt)
+L5073 [animate] updateIndustry051C(dt)
+L5074 [animate] updateStore051D(dt)
+L5075 [animate] updateGrowth051E(dt)
+L5076 [animate] updateTimber051G1(dt)
+L5077 [animate] updateForest051G2(dt)
+L5078 [animate] updateHome051G3(dt)
+L5079 [animate] updateMeals051G4(dt)
+L5080 [animate] updateLeisure051G5(dt)
+L5081 [animate] updateVillage051G6(dt)
+L5082 [animate] updateEmotions052(dt)
+L5083 [animate] updateInfluence052A(dt)
+L5084 [animate] updateFaith052C(dt)
+L5085 [animate] updateSacred052D(dt)
+L5086 [animate] updateExpansion053(dt)
+L5087 [animate] updateSupply053A(dt)
+L5088 [animate] updateBuild053B(dt)
+L5089 [animate] updateGenerations054B(dt)
+L5090 [animate] updateNewLife054E(dt)
+L5091 [animate] updateLegacy054H(dt)
+L5092 [animate] updateEconomy055C(dt)
+L5093 [animate] updateHousing053C(dt)
+L5094 [animate] updateSettlement053D(dt)
+L5095 [animate] updateLife051G(dt)
+L5096 [animate] updateMemory050(dt)
+
+===== RENDER CALLS =====
+L5097 [animate] renderer.render(scene,camera)
+L33408 [set] render()
+L33437 [input.oninput] render()
+L33456 [install] render()
+L33560 [quotaOpen056A] render()
+L33569 [anonymous_L33562] render()
+
+===== CLOCK VARIABLES =====
+
+// ===== L1662 · last =====
+last=a.pop()
+
+// ===== L3302 · elapsed =====
+elapsed=d.previousTime?
+   Math.min(.15,Math.max(0,(now-d.previousTime)/1000)):.05
+
+// ===== L3506 · lastFollow =====
+lastFollow=null
+
+// ===== L4790 · frame =====
+frame=0
+
+// ===== L4791 · elapsed =====
+elapsed=0
+
+// ===== L4970 · speed =====
+speed=dt*
+ Math.max(7,distance*.55)*
+ (keys.ShiftLeft||keys.ShiftRight?2.8:1)
+
+// ===== L7952 · speedFactor049A =====
+speedFactor049A={
+  cow:.86,deer:.95,boar:.91,
+  sheep:.88,rabbit:.88,bird:1,fish:.94
+ }
+
+// ===== L9935 · elapsed =====
+elapsed=now-civ051.previousTime
+
+// ===== L10886 · last =====
+last=terrain(x,z)
+
+// ===== L11270 · clock =====
+clock=String(Math.floor(h)).padStart(2,"0")+":"+
+   String(Math.floor((h%1)*60)).padStart(2,"0")
+
+// ===== L13516 · elapsed =====
+elapsed=Math.min(.5,realElapsed)
+
+// ===== L13904 · elapsed =====
+elapsed=(now-life051G.last)/1000
+
+// ===== L15215 · delta =====
+delta=forest051G2.scan
+
+// ===== L16984 · clock =====
+clock=String(Math.floor(hour)).padStart(2,"0")+":"+
+    String(Math.floor(hour%1*60)).padStart(2,"0")
+
+// ===== L17785 · elapsed =====
+elapsed=now-leisure051G5.previousTime
+
+// ===== L18750 · speed =====
+speed=Math.abs(Number(dot)||0)
+
+// ===== L18819 · last =====
+last=r.cooldown.healReward
+
+// ===== L18964 · elapsed =====
+elapsed=now-emotion052.previous
+
+// ===== L20938 · last =====
+last=0
+
+// ===== L21199 · elapsed =====
+elapsed=now-faith052C.last
+
+// ===== L21602 · lastCenter =====
+lastCenter=positions.length/3
+
+// ===== L21603 · last =====
+last=rings[rings.length-1]
+
+// ===== L23819 · raf =====
+raf=0
+
+// ===== L24970 · delta =====
+delta=Number(b.dataset.d)
+
+// ===== L25084 · lastError077RC2 =====
+lastError077RC2=""
+
+// ===== L25234 · speed =====
+speed=Math.max(.75,
+   (Number(a.speed)||1.5)*(j.loaded?1.30:1.50)
+  )
+
+// ===== L26673 · delta =====
+delta=Math.atan2(
+     Math.sin(target-a.g.rotation.y),
+     Math.cos(target-a.g.rotation.y)
+    )
+
+// ===== L29542 · elapsed =====
+elapsed=Math.max(0,day-bornDay)
+
+// ===== L29660 · delta =====
+delta=(hour-g.previous+24)%24
+
+// ===== L31305 · speed =====
+speed=[0,.60,.84,1.03,1.12][m.index]*speedEconomy055C(c)
+
+// ===== L31652 · elapsed =====
+elapsed=g.day-p.start
+
+// ===== L33114 · delta =====
+delta=t.food3
+
+// ===== L33562 · tick =====
+tick=setInterval(()=>{
+    if(!dlg.isConnected||e!==getEconomy055C()||
+      typeof memory050!=="undefined"&&memory050?.open){
+      clearInterval(tick);
+      if(dlg.isConnected)dlg.remove();
+      return;
+    }
+    render();
+  },700)
+
+
+===== CLOCK REFERENCES =====
+L401  // Give the browser time to paint progress.
+L402 
+L403  await new Promise(resolve=>
+L404   requestAnimationFrame(()=>
+L405    requestAnimationFrame(resolve)
+L406   )
+L407  );
+L408 }
+L1419  trees:0,rocks:0,grass:0,
+L1420  starter:[],beast:null,falls:0,
+L1421  wildlife:{},requested:{},
+L1422  started:performance.now()
+L1423 };
+L1424 
+L1425 function capacity072(batch){
+L1558 eco072.trees=trunks.count-ecoTreeStart072;
+L1559 eco072.rocks=rocks.count-ecoRockStart072;
+L1560 eco072.grass=grass.count-ecoGrassStart072;
+L1561 eco072.generationMs=performance.now()-eco072.started;
+L1562 
+L1563 // ==========================================
+L1564 // NAVIGATION GRID
+L3291 
+L3292 function updateDomain070(force=false){
+L3293  const d=domain070;
+L3294  const now=performance.now();
+L3295  if(force||now-d.lastCheck>=650){
+L3296   d.lastCheck=now;
+L3297   baseline070();
+L4786 // GAME LOOP
+L4787 // ==========================================
+L4788 
+L4789 let previous=performance.now();
+L4790 let frame=0;
+L4791 let elapsed=0;
+L4792 let hudTimer=0;
+L4793 let mapTimer=0;
+L4794 let saveTimer=0;
+L4795 let fps=0;
+L4796 let fpsStart=performance.now();
+L4797 let fpsFrames=0;
+L4798 
+L4799 function updateHUD(){
+L4946 
+L4947 function animate(now){
+L4948 
+L4949  requestAnimationFrame(animate);
+L4950 
+L4951  const dt=Math.min(
+L4952   .05,(now-previous)/1000
+L5015 
+L5016   elapsed+=dt;
+L5017 
+L5018   state.time+=dt*.055;
+L5019 
+L5020   state.mana=Math.min(100,state.mana+dt*manaRate052D());
+L5021 
+L5856 
+L5857  function measure047(e){
+L5858   if(!grab046.held||state.paused||force047.flight)return;
+L5859   const now=performance.now();
+L5860   const x=e.clientX,z=e.clientY;
+L5861 
+L5862   if(force047.last){
+L5897  }
+L5898 
+L5899  function strength047(){
+L5900   const age=(performance.now()-force047.lastMove)/1000;
+L5901   const decay=age<.065?1:Math.exp(-(age-.065)*17);
+L5902   return clamp(Math.hypot(force047.vx,force047.vz)*decay,0,1);
+L5903  }
+L6449 
+L6450   resetMeasure047();
+L6451   force047.last={
+L6452    x:e.clientX,z:e.clientY,time:performance.now()
+L6453   };
+L6454  },true);
+L6455 
+L13113   originalHeight:0,
+L13114   originalScale:null,
+L13115   lastMultiplier:1,
+L13116   previousFrame:performance.now(),
+L13117   lastStage:0,
+L13118   lastRatio:3.5,
+L13119   uiTimer:0,
+L13264   growth051E.originalScale=scale;
+L13265   growth051E.ready=true;
+L13266   growth051E.error="";
+L13267   growth051E.previousFrame=performance.now();
+L13268 
+L13269   return true;
+L13270  }
+L13334 
+L13335   growth051E.age=data?.age??0;
+L13336   growth051E.development=data?.development??0;
+L13337   growth051E.previousFrame=performance.now();
+L13338 
+L13339   const stage=growthAt051E(growth051E.development);
+L13340 
+L13501  }
+L13502 
+L13503  function updateGrowth051E(dt){
+L13504   const now=performance.now();
+L13505   const realElapsed=(now-growth051E.previousFrame)/1000;
+L13506 
+L13507   growth051E.previousFrame=now;
+L13549  }
+L13550 
+L13551  document.addEventListener("visibilitychange",()=>{
+L13552   growth051E.previousFrame=performance.now();
+L13553  });
+L13554 
+L13555  window.addEventListener("focus",()=>{
+L13556   growth051E.previousFrame=performance.now();
+L13557  });
+L13558 
+L13559  if(initializeGrowth051E()){
+L13569   version:1,
+L13570   people:[],
+L13571   elapsed:0,
+L13572   last:performance.now(),
+L13573   visible:false,
+L13574   renderTimer:0,
+L13575   sample:0,
+L13707    return fresh;
+L13708   });
+L13709   life051G.sample=0;
+L13710   life051G.last=performance.now();
+L13711   if(life051G.visible)renderLife051G();
+L13712  }
+L13713 
+L13900  });
+L13901 
+L13902  function updateLife051G(dt){
+L13903   const now=performance.now();
+L13904   const elapsed=(now-life051G.last)/1000;
+L13905   life051G.last=now;
+L13906 
+L14014  }
+L14015 
+L14016  document.addEventListener("visibilitychange",()=>{
+L14017   life051G.last=performance.now();
+L14018  });
+L14019 
+L14020  syncLife051G();
+L20820   function observeKey(key){
+L20821    const before=panels();
+L20822 
+L20823    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+L20824     const after=panels();
+L20825 
+L20826     const added=Array.from(after).filter(el=>!before.has(el));
+L20942     last=now;
+L20943     paint();
+L20944    }
+L20945    requestAnimationFrame(refresh);
+L20946   }
+L20947 
+L20948   witness052B.bar=bar;
+L20949   paint();
+L20950   requestAnimationFrame(refresh);
+L20951  }
+L20952 
+L20953  try{
+L23750      clearSession();
+L23751     }
+L23752    }
+L23753    const t=performance.now();
+L23754    if(t-ui.lastDraw>700){
+L23755     ui.lastDraw=t;drawQueue();
+L23756    }
+L23819   let raf=0;
+L23820   layer.addEventListener("pointermove",e=>{
+L23821    ui.mouse={clientX:e.clientX,clientY:e.clientY};
+L23822    if(!raf)raf=requestAnimationFrame(()=>{
+L23823     raf=0;
+L23824     try{updatePreview()}catch(e){say(e.message)}
+L23825    });
+L26986 function spawnInstant059(force=false,playerOnly=false){
+L26987  if(instant059.scanning)return;
+L26988  if(!worldReady059())return;
+L26989  const now=performance.now();
+L26990  if(!force&&instant059.started&&now<instant059.nextAttempt)return;
+L26991  instant059.scanning=true;
+L26992  try{
+L27108 
+L27109 function refreshPanel059(force=false){
+L27110  if(!instant059.config.panel)return;
+L27111  const now=performance.now();
+L27112  if(!force&&now-instant059.lastPanel<500)return;
+L27113  instant059.lastPanel=now;
+L27114  createPanel059();
+L27145 function bootInstant059(){
+L27146   if(instant059.started)boot061();
+L27147  if(!worldReady059())return;
+L27148  const now=performance.now();
+L27149  if(!instant059.started||now>=instant059.nextAttempt){
+L27150   spawnInstant059();
+L27151  }
+L27154 
+L27155 function scheduleInstant059(){
+L27156  const generation=++instant059.generation;
+L27157  let start=performance.now();
+L27158  function tryStart(){
+L27159   if(generation!==instant059.generation)return;
+L27160   try{
+L27163     if(instant059.started)return;
+L27164    }
+L27165   }catch(e){console.warn("V059 initialization",e);}
+L27166   if(performance.now()-start<15000)
+L27167    setTimeout(tryStart,180);
+L27168  }
+L27169  requestAnimationFrame(tryStart);
+L27170 }
+L27171 
+L27172 function resetInstant059(){
+L27534    console.warn("DIVINITY 061 initialization",e);
+L27535   }
+L27536   tribe++;
+L27537   if(tribe<2)requestAnimationFrame(next);
+L27538  }
+L27539  requestAnimationFrame(next);
+L27540 }
+L27541 
+L27542 function reset061(){
+L27778   try{
+L27779    if(village062A.complete||village062A.busy||
+L27780      village062A.attempts>=3)return;
+L27781    const now=performance.now();
+L27782    if(now<village062A.nextCheck)return;
+L27783    village062A.nextCheck=now+250;
+L27784    startVillage062A();
+L34156 );
+L34157 
+L34158 $("loading").style.display="none";
+L34159 previous=performance.now();
+L34160 
+L34161 fpsStart=previous;
+L34162 
+L34163 notify("🐾 月影狼初生體型已調整至 3.5 倍！按 K 查看成長。");
+L34164 
+L34165 requestAnimationFrame(animate);
+L34166 
+L34167 } // End startDivinity
+L34168 

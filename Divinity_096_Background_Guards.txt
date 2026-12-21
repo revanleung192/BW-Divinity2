@@ -1,0 +1,375 @@
+DIVINITY 096 · BACKGROUND GUARDS
+
+===== VISIBILITY AND FOCUS EVENT HANDLERS =====
+L4778 [startDivinity] window.addEventListener("blur",()=>{
+
+ rotating=false;
+
+ for(const k in keys)keys[k]=false;
+})
+L5668 [startDivinity] window.addEventListener("blur",()=>{
+  if(grab046.held)endGrab046(true);
+ })
+L13551 [startDivinity] document.addEventListener("visibilitychange",()=>{
+  growth051E.previousFrame=performance.now();
+ })
+L13555 [startDivinity] window.addEventListener("focus",()=>{
+  growth051E.previousFrame=performance.now();
+ })
+L14016 [startDivinity] document.addEventListener("visibilitychange",()=>{
+  life051G.last=performance.now();
+ })
+
+===== BACKGROUND STOP INDEX =====
+L9708 adultUpdate056B
+L13503 updateGrowth051E
+L497 startDivinity
+L13902 updateLife051G
+L15203 updateForest051G2
+L15702 updateHome051G3
+L16745 updateMeals051G4
+L17754 updateLeisure051G5
+L18381 updateVillage051G6
+L18943 updateEmotions052
+L19489 updateInfluence052A
+L21191 updateFaith052C
+L22518 updateSacred052D
+L23740 tick
+L23919 updateExpansion053
+L25085 anonymous_L25085
+L25425 updateSupply053A
+L27995 updateBuild053B
+L28666 updateHousing053C
+L29355 updateSettlement053D
+L30341 updateGenerations054B
+L31348 updateNewLife054E
+L31994 updateLegacy054H
+L33245 quotaUpdate056A
+L33701 updateEconomy055C
+
+===== BACKGROUND STOP EXACT CONTEXT =====
+L9706 }
+L9707 
+L9708 function adultUpdate056B(dt){
+L9709   const s=adultState056B();
+L9710   if(s.busy||s.stopped||state.paused||document.hidden||
+L9711      !Number.isFinite(dt)||dt<=0||!home051G3.ready||
+L9712      !getGeneration054B().ready||memory050.open)return;
+L9713   s.timer+=Math.min(dt,.2);
+L9714   if(s.timer<3)return;
+L13505   const realElapsed=(now-growth051E.previousFrame)/1000;
+L13506 
+L13507   growth051E.previousFrame=now;
+L13508 
+L13509   if(state.paused||document.hidden||
+L13510      !Number.isFinite(dt)||dt<=0||
+L13511      !Number.isFinite(realElapsed)||
+L13512      realElapsed<=0||realElapsed>1.5)return;
+L13513 
+L13547    renderGrowth051E();
+L13548   }
+L13549  }
+L13550 
+L13551  document.addEventListener("visibilitychange",()=>{
+L13552   growth051E.previousFrame=performance.now();
+L13553  });
+L13554 
+L13555  window.addEventListener("focus",()=>{
+L13903   const now=performance.now();
+L13904   const elapsed=(now-life051G.last)/1000;
+L13905   life051G.last=now;
+L13906 
+L13907   if(state.paused||document.hidden||!Number.isFinite(dt)||
+L13908      dt<=0||elapsed<=0||elapsed>1.5)return;
+L13909   if(typeof memory050!=="undefined"&&memory050?.open)return;
+L13910 
+L13911   const real=Math.min(.5,elapsed);
+L14012    renderLife051G();
+L14013   }
+L14014  }
+L14015 
+L14016  document.addEventListener("visibilitychange",()=>{
+L14017   life051G.last=performance.now();
+L14018  });
+L14019 
+L14020  syncLife051G();
+L15200   }
+L15201  }
+L15202 
+L15203  function updateForest051G2(dt){
+L15204   if(state.paused||document.hidden||
+L15205      !Number.isFinite(dt)||dt<=0)return;
+L15206 
+L15207   if(typeof memory050!=="undefined"&&memory050?.open)return;
+L15208 
+L15699   }
+L15700  }
+L15701 
+L15702  function updateHome051G3(dt){
+L15703   if(state.paused||document.hidden||
+L15704      !Number.isFinite(dt)||dt<=0)return;
+L15705 
+L15706   if(typeof memory050!=="undefined"&&memory050?.open)return;
+L15707 
+L16742   }
+L16743  }
+L16744 
+L16745  function updateMeals051G4(dt){
+L16746   if(state.paused||document.hidden||
+L16747      !Number.isFinite(dt)||dt<=0)return;
+L16748   if(typeof memory050!=="undefined"&&memory050?.open)return;
+L16749 
+L16750   if(!meals051G4.initialized||
+L17753 
+L17754  function updateLeisure051G5(dt){
+L17755   const now=Number(state.time)||0;
+L17756 
+L17757   if(state.paused||document.hidden||
+L17758      !Number.isFinite(dt)||dt<=0||
+L17759      typeof memory050!=="undefined"&&memory050?.open){
+L17760    leisure051G5.previousTime=now;
+L17761    return;
+L18378   }
+L18379  }
+L18380 
+L18381  function updateVillage051G6(dt){
+L18382   if(state.paused||document.hidden||
+L18383      !Number.isFinite(dt)||dt<=0)return;
+L18384 
+L18385   if(typeof memory050!=="undefined"&&memory050?.open)return;
+L18386 
+L18943  function updateEmotions052(dt){
+L18944   const now=Number(state.time)||0;
+L18945   const hour=hour051();
+L18946 
+L18947   if(state.paused||document.hidden||
+L18948      !Number.isFinite(dt)||dt<=0||
+L18949      typeof memory050!=="undefined"&&memory050?.open){
+L18950    emotion052.previous=now;
+L18951    emotion052.lastHour=hour;
+L19488 
+L19489  function updateInfluence052A(dt){
+L19490     updateDomain070();
+L19491   
+L19492   if(state.paused||document.hidden||
+L19493      !Number.isFinite(dt)||dt<=0)return;
+L19494 
+L19495   if(typeof memory050!=="undefined"&&memory050?.open)return;
+L19496 
+L21188   }
+L21189  }
+L21190 
+L21191  function updateFaith052C(dt){
+L21192   if(state.paused||document.hidden||
+L21193      !Number.isFinite(dt)||dt<=0)return;
+L21194 
+L21195   if(typeof memory050!=="undefined"&&memory050?.open)return;
+L21196 
+L22515   g.model.animate(step,moving,g.action==="rest");
+L22516  }
+L22517 
+L22518  function updateSacred052D(dt){
+L22519   if(state.paused||document.hidden||
+L22520      !Number.isFinite(dt)||dt<=0||
+L22521      typeof memory050!=="undefined"&&memory050?.open)return;
+L22522 
+L22523   try{
+L23753    const t=performance.now();
+L23754    if(t-ui.lastDraw>700){
+L23755     ui.lastDraw=t;drawQueue();
+L23756    }
+L23757    if(state.paused||document.hidden)return;
+L23758    if(t-ui.lastCheck>1200){
+L23759     ui.lastCheck=t;dispatch();
+L23760    }
+L23761   }catch(e){
+L23918 
+L23919  function updateExpansion053(dt){
+L23920  try{getDivineHousing090().tick()}catch(e){if(!updateExpansion053.error090){updateExpansion053.error090=true;console.error('DIVINITY 090 integration',e)}}
+L23921 
+L23922   if(state.paused||document.hidden||
+L23923      !Number.isFinite(dt)||dt<=0)return;
+L23924 
+L23925   if(typeof memory050!=="undefined"&&memory050?.open)return;
+L23926 
+L25083 
+L25084 let lastError077RC2="";
+L25085 setInterval(()=>{
+L25086  try{
+L25087   if(document.hidden)return;
+L25088   if(!Array.isArray(civ051.people)||!civ051.people.length)return;
+L25089   const w=workforce077RC2;
+L25090   if(!w.ready&&!load077RC2())return;
+L25091   init077RC2();
+L25422   }
+L25423  }
+L25424 
+L25425  function updateSupply053A(dt){
+L25426   if(state.paused||document.hidden||
+L25427      !Number.isFinite(dt)||dt<=0||
+L25428      typeof memory050!=="undefined"&&memory050?.open)return;
+L25429 
+L25430   if(!home051G3.ready)return;
+L27994 
+L27995  function updateBuild053B(dt){
+L27996     try{bootInstant059();}
+L27997     catch(e){console.warn("Instant village initialization",e);}
+L27998   if(state.paused||document.hidden||
+L27999      !Number.isFinite(dt)||dt<=0||
+L28000      typeof memory050!=="undefined"&&memory050?.open)return;
+L28001 
+L28002   if(!home051G3.ready)return;
+L28663   }
+L28664  }
+L28665 
+L28666  function updateHousing053C(dt){
+L28667   if(state.paused||document.hidden||
+L28668      !Number.isFinite(dt)||dt<=0||
+L28669      !home051G3.ready||housing053C.processing||
+L28670      typeof memory050!=="undefined"&&memory050?.open)return;
+L28671 
+L29353  }
+L29354 
+L29355  function updateSettlement053D(dt){
+L29356   if(!home051G3.ready||settlement053D.disabled||
+L29357      state.paused||document.hidden||
+L29358      !Number.isFinite(dt)||dt<=0||
+L29359      typeof memory050!=="undefined"&&memory050?.open)return;
+L29360 
+L29361   try{
+L30339  }
+L30340 
+L30341  function updateGenerations054B(dt){
+L30342   if(!Number.isFinite(dt)||dt<=0||
+L30343      state.paused||document.hidden||!home051G3.ready||
+L30344      typeof memory050!=="undefined"&&memory050?.open)return;
+L30345 
+L30346   const g=getGeneration054B();
+L30347 
+L31345   }
+L31346  }
+L31347 
+L31348  function updateNewLife054E(dt){
+L31349   if(state.paused||document.hidden||
+L31350      !Number.isFinite(dt)||dt<=0||
+L31351      !home051G3.ready||
+L31352      typeof memory050!=="undefined"&&memory050?.open)return;
+L31353 
+L31992  }
+L31993 
+L31994  function updateLegacy054H(dt){
+L31995   if(!Number.isFinite(dt)||dt<=0||
+L31996      state.paused||document.hidden||!home051G3.ready||
+L31997      typeof memory050!=="undefined"&&memory050?.open)return;
+L31998 
+L31999   const g=getGeneration054B();
+L32000 
+L33244 
+L33245 function quotaUpdate056A(dt){
+L33246   const q=quotaState056A();
+L33247   if(!q.active||!Number.isFinite(dt)||dt<=0||
+L33248      state.paused||document.hidden||!home051G3.ready||
+L33249      typeof memory050!=="undefined"&&memory050?.open)return;
+L33250   q.timer+=Math.min(.2,dt);
+L33251   if(q.timer<.8)return;
+L33252   q.timer=0;
+L33699  }
+L33700 
+L33701  function updateEconomy055C(dt){
+L33702   if(!Number.isFinite(dt)||dt<=0||
+L33703      state.paused||document.hidden||
+L33704      !home051G3.ready||
+L33705      typeof memory050!=="undefined"&&memory050?.open)return;
+L33706 
+L33707   const g=getGeneration054B();
+
+===== PAUSE WRITES =====
+L4745 [anonymous_L4681] state.paused=!state.paused
+L9075 [openMemory050] state.paused=true
+L9087 [closeMemory050] state.paused=memory050.previousPause
+L9701 [adultPromote056B] state.paused=true
+
+===== BACKGROUND AND PAUSE REFERENCES =====
+L4741    break;
+L4742 
+L4743   case "Space":
+L4744 
+L4745    state.paused=!state.paused;
+L4746 
+L4747    $("pause").style.display=
+L4748     state.paused?"block":"none";
+L4749 
+L9071    return;
+L9072   }
+L9073 
+L9074   memory050.previousPause=state.paused;
+L9075   state.paused=true;
+L9076   memory050.open=true;
+L9077   overlay050.style.display="grid";
+L9078   el050("mAuto050").checked=memory050.auto;
+L9079 
+L9083  function closeMemory050(){
+L9084   if(!memory050.open||memory050.busy)return;
+L9085   overlay050.style.display="none";
+L9086   memory050.open=false;
+L9087   state.paused=memory050.previousPause;
+L9088  }
+L9089 
+L9090  el050("mAuto050").onchange=e=>{
+L9091   memory050.auto=e.target.checked;
+L9697   }catch(e){
+L9698     try{
+L9699       applyWorld050(backup);
+L9700     }catch(rollback){
+L9701       state.paused=true;
+L9702       throw Error("成年轉換及回復失敗，請重新載入原有備份："+rollback.message);
+L9703     }
+L9704     throw Error("成年轉換未能通過驗證，已嘗試回復："+e.message);
+L9705   }
+L13547    renderGrowth051E();
+L13548   }
+L13549  }
+L13550 
+L13551  document.addEventListener("visibilitychange",()=>{
+L13552   growth051E.previousFrame=performance.now();
+L13553  });
+L13554 
+L13555  window.addEventListener("focus",()=>{
+L14012    renderLife051G();
+L14013   }
+L14014  }
+L14015 
+L14016  document.addEventListener("visibilitychange",()=>{
+L14017   life051G.last=performance.now();
+L14018  });
+L14019 
+L14020  syncLife051G();
+
+===== TIMER REFERENCES =====
+L669 [notify] setTimeout(()=>{
+  $("msg").style.opacity=0;
+ }, 2700)
+L3103 [lightning] setTimeout(()=>{
+
+  scene.remove(line,light);
+  line.geometry.dispose();
+  line.material.dispose();
+
+ }, 260)
+L8821 [exportWorld050] setTimeout(()=>URL.revokeObjectURL(url), 30000)
+L23260 [startDivinity] setInterval(renderSettlement074, 1000)
+L25085 [startDivinity] setInterval(()=>{
+ try{
+  if(document.hidden)return;
+  if(!Array.isArray(civ051.people)||!civ051.people.length)return;
+  const w=workforce077RC2;
+  if(!w.ready&&!load077RC2, 1200)
+L27167 [tryStart] setTimeout(tryStart, 180)
+L30082 [anonymous_L30075] setTimeout(()=>URL.revokeObjectURL(url), 10000)
+L33562 [quotaOpen056A] setInterval(()=>{
+    if(!dlg.isConnected||e!==getEconomy055C()||
+      typeof memory050!=="undefined"&&memory050?.open){
+      clearInterval(tick);
+      if(dlg.isConnecte, 700)
+L33565 [anonymous_L33562] clearInterval(tick)
+L34155 [anonymous_L34155] setTimeout(resolve, 350)
