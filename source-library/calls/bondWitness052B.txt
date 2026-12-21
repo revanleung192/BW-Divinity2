@@ -1,7 +1,7 @@
 Function: bondWitness052B
 File ID: bondWitness052B
 Kind: FunctionDeclaration
-Lines: 20394-20401
+Lines: 20463-20470
 Parent: startDivinity
 Bytes: 298
 Parts: 1

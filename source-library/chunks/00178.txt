@@ -1,4 +1,50 @@
-)*distance;
+=="undefined")
+  collect061(list,village058.ranches,6.5);
+ if(typeof houses!=="undefined")
+  collect061(list,houses,3.6);
+ if(typeof homes!=="undefined")
+  collect061(list,homes,3.6);
+ if(typeof villages051!=="undefined"&&Array.isArray(villages051)){
+  collect061(list,villages051,7.2);
+  for(const v of villages051){
+   if(!v)continue;
+   collect061(list,v.houses,3.6);
+   collect061(list,v.homes,3.6);
+  }
+ }
+ for(const [key,p] of village061.reservations){
+  if(key!==ignoredKey)list.push({x:p.x,z:p.z,r:p.r});
+ }
+ return list;
+}
+
+function plot061(tribe,kind){
+    if(kind==="cemetery"||kind==="ranch")
+     return getLot062A(tribe,kind);
+  
+ const spec=specs061[kind];
+ const origin=point061(centerVillage059(tribe));
+ if(!origin||!spec)return null;
+ const key=tribe+":"+kind;
+ const obstacles=obstacles061(key);
+ const r=spec.radius;
+ const angle=spec.angle+tribe*Math.PI;
+ let best=null,bestScore=Infinity;
+ const offsets=[];
+ for(let ring=1;ring<=3;ring++){
+  const count=ring*8;
+  for(let j=0;j<count;j++){
+   const a=j*Math.PI*2/count;
+   offsets.push([Math.cos(a)*r*ring/3,
+    Math.sin(a)*r*ring/3]);
+  }
+ }
+ for(let distance=spec.min;distance<=spec.max;distance+=2.5){
+  for(let i=0;i<36;i++){
+   const n=i%2===0?i/2:-(i+1)/2;
+   const a=angle+n*Math.PI/18;
+   const x=origin.x+Math.sin(a)*distance;
+   const z=origin.z+Math.cos(a)*distance;
    if(Math.abs(x)>HW-r-3||Math.abs(z)>HH-r-3)continue;
    if(obstacles.some(o=>{
     const gap=kind==="cemetery"?3:2;
@@ -87,48 +133,4 @@ function cemetery061(tribe){
    m.castShadow=true;
    m.receiveShadow=true;
    root.add(m);
-   return m;
-  }
-  box(0,-.14,0,7.5,.44,7.3,0x78866a);
-  box(0,.09,0,7.34,.06,7.14,0x82946c);
-  const stone=0x93978b;
-  const cap=0xb1b2a0;
-  for(const side of [-1,1]){
-   box(side*3.65,.46,0,.25,.75,7.25,stone);
-   box(side*3.65,.87,0,.31,.11,7.29,cap);
-   box(side*2.32,.46,3.54,2.76,.75,.25,stone);
-   box(side*2.32,.87,3.54,2.84,.11,.31,cap);
-   for(const z of [-3.54,3.54]){
-    box(side*3.65,.66,z,.4,1.15,.4,stone);
-    box(side*3.65,1.29,z,.53,.15,.53,cap);
-   }
-   box(side*.98,.95,3.54,.36,1.77,.36,stone);
-   box(side*.98,1.89,3.54,.51,.17,.51,cap);
-  }
-  box(0,.46,-3.54,7.3,.75,.25,stone);
-  box(0,.87,-3.54,7.36,.11,.31,cap);
-  box(0,.145,.12,1.24,.055,6.84,0xb9a98a);
-  for(let i=0;i<9;i++){
-   box(0,.19,3.1-i*.69,1.05,.055,.57,
-    i%2===0?0xb7b19d:0xaaa691);
-  }
-  box(0,.37,-2.88,1.25,.44,.92,stone);
-  box(0,.7,-2.88,.98,.24,.76,cap);
-  box(0,1.39,-2.88,.65,1.21,.52,0xa3a89c);
-  const top=box(0,2.06,-2.88,.41,.36,.41,
-   0xbfc2b3,g.stone);
-  top.rotation.y=.6;
-  for(const side of [-1,1]){
-   for(let col=0;col<2;col++){
-    for(let row=0;row<3;row++){
-     const x=side*(1.39+col*1.39);
-     const z=-1.95+row*1.88;
-     sites.push({
-      index:sites.length,
-      localX:x,localZ:z,
-      occupied:false,personId:null
-     });
-     box(x,.14,z,1.04,.045,1.44,0x8c9c76);
-     box(x,.18,z-.7,1.08,.07,.09,0xa2a996);
-    }
-  
+   ret

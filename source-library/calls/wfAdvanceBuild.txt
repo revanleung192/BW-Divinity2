@@ -1,7 +1,7 @@
 Function: wfAdvanceBuild
 File ID: wfAdvanceBuild
 Kind: FunctionDeclaration
-Lines: 28620-28656
+Lines: 28689-28725
 Parent: startDivinity
 Bytes: 1437
 Parts: 1

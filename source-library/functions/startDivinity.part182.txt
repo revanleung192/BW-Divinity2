@@ -1,4 +1,62 @@
 
+  const beforeRaw=house.registered051G3.length;
+  const beforeObstacle=obstacles.length;
+
+  const entry={
+   raw:null,h:null,obstacle:null,effect:null
+  };
+
+  try{
+   house(record.x,record.z,record.angle,village.color);
+
+   if(house.registered051G3.length!==beforeRaw+1){
+    throw Error("原有住宅生成函式沒有正常登記。");
+   }
+
+   const raw=house.registered051G3[beforeRaw];
+
+   entry.raw=raw;
+
+   const obstacle=obstacles.slice(beforeObstacle).find(o=>
+    o.type==="house"&&o.object===raw.g
+   );
+
+   if(!obstacle)throw Error("找不到新住宅永久碰撞。");
+
+   entry.obstacle=obstacle;
+
+   const windows=[];
+
+   raw.g.traverse(m=>{
+    if(!m.isMesh||!m.material||
+       Array.isArray(m.material)||!m.material.color)return;
+
+    if(Math.abs(Math.abs(m.position.x)-.85)>.02||
+       Math.abs(m.position.y-1.09)>.02||
+       Math.abs(m.position.z-1.15)>.02)return;
+
+    const mat=m.material.clone();
+    m.material=mat;
+
+    windows.push({
+     material:mat,
+     original:mat.color.clone(),
+     emissive:mat.emissive?.clone()||null,
+     intensity:Number.isFinite(mat.emissiveIntensity)?
+      mat.emissiveIntensity:0,
+     private053C:true
+    });
+   });
+
+   const h={
+    ...raw,
+    tribe,
+    key,
+    number:home051G3.houses.filter(q=>q.tribe===tribe).length+1,
+    capacity:4,
+    residents:[],
+    windows,
+    inside:0,
     dynamic053C:true
    };
 
@@ -116,58 +174,4 @@ h.completedHour053D=Number.isFinite(record.completedHour053D)?record.completedHo
   ).sort((a,b)=>b.residents.length-a.residents.length);
 
   for(const source of sources){
-   const candidate=source.residents.filter(r=>
-    residentAvailable053C(r)&&
-    !housing053C.transferred.has(r)&&!keepCouple054B(r)
-   ).sort((a,b)=>
-    Math.hypot(a.p.agent.x-dest.x,a.p.agent.z-dest.z)-
-    Math.hypot(b.p.agent.x-dest.x,b.p.agent.z-dest.z)
-   )[0];
-
-   if(candidate&&moveResident053C(candidate,dest)){
-    housing053C.transferred.add(candidate);
-    break;
-   }
-  }
- }
-
- function canFinish053C(site){
-  if(!site||!Number.isFinite(site.x)||
-     !Number.isFinite(site.z)||!Number.isFinite(site.angle)){
-   return "住宅位置資料無效";
-  }
-
-  const y=terrain(site.x,site.z);
-
-  if(!Number.isFinite(y)||y<.52||y>25){
-   return "住宅地形不適合";
-  }
-
-  for(const o of obstacles){
-   if(Math.hypot(o.x-site.x,o.z-site.z)<
-      2.28+o.r+.03){
-    return "住宅範圍有其他障礙物";
-   }
-  }
-
-  const x=site.x+Math.sin(site.angle)*3.38;
-  const z=site.z+Math.cos(site.angle)*3.38;
-
-  if(!walkable051A(x,z,.32)){
-   return "住宅正門通道受到阻擋";
-  }
-
-  for(const a of agents){
-   if(!a||a.sleeping051G3||a.grabbed046||
-      !Number.isFinite(a.x)||!Number.isFinite(a.z))continue;
-
-   const radius=Number.isFinite(a.radius)?a.radius:.40;
-
-   if(Math.hypot(a.x-site.x,a.z-site.z)<
-      2.28+Math.max(.36,radius)+.06){
-    return "等待住宅範圍內的活動實體離開";
-   }
-  }
-
-  if(grab046.held||force047.flight){
-   ret
+   const candidate

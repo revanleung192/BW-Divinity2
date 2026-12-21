@@ -1,7 +1,7 @@
 Function: number
 File ID: number
 Kind: ArrowFunctionExpression
-Lines: 34587-34587
+Lines: 34656-34656
 Parent: validateEconomy055C
 Bytes: 47
 Parts: 1
@@ -10,6 +10,6 @@ Direct call names:
 .isFinite
 
 Possible callers by name:
-anonymous_L34660
-anonymous_L34672
+anonymous_L34729
+anonymous_L34741
 validateEconomy055C

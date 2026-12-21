@@ -1,0 +1,19 @@
+Function: anonymous_L20792
+File ID: anonymous_L20792
+Kind: ArrowFunctionExpression
+Lines: 20792-20817
+Parent: validateWitness052B
+Bytes: 788
+Parts: 1
+
+Direct call names:
+.add
+.every
+.has
+.hasOwn
+.isArray
+fail
+integer
+ok
+
+Possible callers by name:

@@ -1,7 +1,7 @@
 Function: validateLegacy054H
 File ID: validateLegacy054H
 Kind: FunctionDeclaration
-Lines: 32828-32879
+Lines: 32897-32948
 Parent: startDivinity
 Bytes: 1280
 Parts: 1

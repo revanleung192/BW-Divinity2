@@ -1,4 +1,67 @@
-omy055C){
+istory");
+
+  const events=[
+   ...g.history,
+   ...s.history
+  ].filter(e=>e.tribe===0)
+   .sort((a,b)=>b.day-a.day)
+   .slice(0,50);
+
+  for(const event of events){
+   info(history,dateLife054B(event.day)+"\n"+event.message);
+  }
+
+  if(!events.length)info(history,"暫時沒有重要人生事件。");
+
+  root.appendChild(history);
+
+  if(s.error)info(root,"世代系統提示："+s.error,"#eeac8a");
+
+  nodes.push(root);
+ }
+
+
+// DIVINITY_ECONOMY_055C
+function foodLevel055C(food,daily){
+ const days=daily>0?food/daily:Infinity;
+ let level=0,label="🟢 糧食充裕";
+
+ if(food<=0&&daily>0){
+  level=5;label="🚨 糧食耗盡";
+ }else if(days<1){
+  level=4;label="🔴 飢荒風險";
+ }else if(days<2){
+  level=3;label="🟠 糧食短缺";
+ }else if(days<4){
+  level=2;label="🟡 需要補充";
+ }else if(days<7){
+  level=1;label="🟢 糧食穩定";
+ }
+
+ return {days,level,label};
+}
+function mealSlots055C(age){
+ return age<7?[1]:age<18?[0,2]:[0,1,2];
+}
+function budget055C(wood,stone,deliveredWood,deliveredStone,
+ transitWood,transitStone,planned){
+ const needWood=planned?
+  Math.max(0,12-deliveredWood-transitWood):0;
+ const needStone=0;
+
+ return {
+  needWood,needStone,
+  missingWood:Math.max(0,needWood-wood),
+  missingStone:0,
+  targetWood:24+needWood,
+  targetStone:0
+ };
+}
+
+ var economy055C;
+
+ function getEconomy055C(){
+  if(!economy055C){
    economy055C={
     enabled:[false,true],
     children:new Map(),
@@ -143,50 +206,4 @@ omy055C){
    for(const slot of slots){
     const t=day*24+hours[slot];
 
-    if(t<=start||t>to)continue;
-
-    r.hunger=Math.max(0,r.hunger-(t-cursor)*1.25);
-    consumeMeal055C(c,r,day,slot,t);
-    cursor=t;
-   }
-
-   r.hunger=Math.max(0,r.hunger-(to-cursor)*1.25);
-   r.lastTime=to;
-  }
- }
-
- // DIVINITY_LEDGER_055E
-function ledgerEmpty055E(day,base,partial){
-  return {
-    day,
-    partial:!!partial,
-    start:{food:base.food,wood:base.wood,stone:base.stone},
-    previous:{food:base.food,wood:base.wood,stone:base.stone},
-    incoming:{food:0,wood:0,stone:0},
-    outgoing:{food:0,wood:0,stone:0},
-    served:0,
-    samples:0
-  };
-}
-
-function ledgerValid055E(r){
-  if(!r||typeof r!=="object"||
-    !Number.isSafeInteger(r.day)||r.day<0||
-    typeof r.partial!=="boolean"||
-    !Number.isSafeInteger(r.samples)||r.samples<0||
-    !Number.isSafeInteger(r.served)||r.served<0||
-    r.served>10000)return false;
-  for(const name of ["start","previous","incoming","outgoing"]){
-    if(!r[name]||typeof r[name]!=="object")return false;
-    for(const key of ["food","wood","stone"]){
-      const n=r[name][key];
-      if(!Number.isFinite(n)||n<0||n>1e14)return false;
-    }
-  }
-  for(const key of ["food","wood","stone"]){
-    const actual=r.previous[key]-r.start[key];
-    const expected=r.incoming[key]-r.outgoing[key]-
-      (key==="food"?r.served:0);
-    if(Math.abs(expected-actual)>.0001*Math.max(1,Math.abs(actual)))
-      return false;
-  }
+    if(t<=start||t>to)conti

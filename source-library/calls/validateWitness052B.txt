@@ -1,7 +1,7 @@
 Function: validateWitness052B
 File ID: validateWitness052B
 Kind: FunctionDeclaration
-Lines: 20697-20749
+Lines: 20766-20818
 Parent: startDivinity
 Bytes: 1652
 Parts: 1
@@ -18,7 +18,7 @@ integer
 ok
 
 Possible callers by name:
-anonymous_L30739
-anonymous_L30766
+anonymous_L30808
+anonymous_L30835
 restoreWitness052B
 validateEmotions052

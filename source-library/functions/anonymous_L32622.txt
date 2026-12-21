@@ -1,0 +1,2 @@
+c=>
+   c.tribe===h.tribe&&c.home===h.key

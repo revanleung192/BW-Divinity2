@@ -1,4 +1,62 @@
-lter(h=>h.tribe===0);
+D.timer=0;
+
+    const signature=home051G3.houses.map(h=>
+     h.tribe+":"+h.key+":"+h.angle
+    ).join("|");
+
+    if(settlement053D.force||
+       signature!==settlement053D.signature){
+     settlement053D.signature=signature;
+     settlement053D.force=false;
+     refreshSettlement053D();
+    }
+   }
+
+   if(!settlement053D.active&&settlement053D.queue.length){
+    const task=settlement053D.queue.shift();
+
+    settlement053D.active=roadJob053D(task);
+
+    if(!settlement053D.active){
+     settlement053D.skipped[task.tribe]++;
+     return;
+    }
+   }
+
+   const job=settlement053D.active;
+
+   if(job){
+    const result=advanceRoad053D(job,8);
+
+    if(result!==0){
+     const tribe=job.task.tribe;
+
+     if(result===1)settlement053D.counts[tribe]++;
+     else settlement053D.skipped[tribe]++;
+
+     settlement053D.active=null;
+    }
+   }
+
+  }catch(e){
+   settlement053D.disabled=true;
+   settlement053D.errors[0]=String(e.message||e);
+   console.warn("DIVINITY settlement presentation",e);
+  }
+ }
+
+ function settlementTime053D(value){
+  if(!Number.isFinite(value))return "舊世界，時間未記錄";
+
+  const n=((value%24)+24)%24;
+  const minute=Math.floor(n*60);
+
+  return String(Math.floor(minute/60)).padStart(2,"0")+
+   ":"+String(minute%60).padStart(2,"0");
+ }
+
+ function settlementOverview053D(nodes,line,text){
+  const homes=home051G3.houses.filter(h=>h.tribe===0);
   const added=homes.filter(h=>h.dynamic053C);
 
   text("🏘️ 村莊發展","#e6ce98");
@@ -99,58 +157,4 @@ lter(h=>h.tribe===0);
  }
 
  function lifeName054B(p){
-  return String(p.name||p.agent?.name||("村民 "+(Number(p.id)+1)));
- }
-
- function createLife054B(p){
-  const id=Number(p.id);
-
-  return {
-   id,
-   sex:seedLife054B(id,4)<.5?"M":"F",
-   initialAge:18+Math.floor(seedLife054B(id,8)*40),
-   birthday:Math.floor(seedLife054B(id,11)*30),
-   partner:null,
-   family:null,
-   events:[]
-  };
- }
-
- function ageFromBirth079(bornDay,day){
- const elapsed=Math.max(0,day-bornDay);
- return elapsed<54?Math.floor(elapsed/3):18+Math.floor((elapsed-54)/10);
-}
-
-function ageAtDay079(life,day){
- if(life?.origin056B&&Number.isSafeInteger(life.origin056B.bornDay)){
-  return ageFromBirth079(life.origin056B.bornDay,day);
- }
- const birthday=Number.isSafeInteger(life.birthday)?life.birthday:0;
- const phase=Math.floor(Math.max(0,Math.min(29,birthday))/3);
- return life.initialAge+Math.floor((day+((10-phase)%10))/10);
-}
-
-
-function currentAge054B(life){
-  return ageAtDay079(life,getGeneration054B().day);
-}
-
-
- function ageStage054B(age){
-  if(age<3)return "嬰兒";
-  if(age<7)return "幼童";
-  if(age<13)return "兒童";
-  if(age<18)return "少年";
-  if(age<30)return "青年成年";
-  if(age<45)return "成年";
-  if(age<65)return "中年";
-  if(age<80)return "老年";
-  return "高齡";
- }
-
- function friendStage054B(value){
-  if(value>=85)return "摯友";
-  if(value>=65)return "好友";
-  if(value>=45)return "朋友";
-  if(value>=25)return "熟人";
-  i
+  return String(p.name||p.agent?.name||(

@@ -1,7 +1,7 @@
 Function: runtimeB06
 File ID: runtimeB06
 Kind: FunctionDeclaration
-Lines: 25370-25482
+Lines: 25439-25551
 Parent: startDivinity
 Bytes: 3979
 Parts: 1

@@ -1,4 +1,50 @@
-events.slice(-12).reverse()){
+(r.b));
+
+   return a?.house&&a.house===b?.house;
+  }).length;
+
+  info(root,"❤️ 戀人："+relations.filter(r=>r.status===1).length+
+   " 對　💍 已婚："+married.length+" 對");
+
+  info(root,"🏠 共同居住："+together+" 戶");
+
+  const persons=section("👤 村民人生資料（"+people.length+"）","persons");
+
+  for(const p of people){
+   const life=lifeRecord054B(p);
+   const age=currentAge054B(life);
+
+   const individual=section(
+    (life.sex==="M"?"👨 ":"👩 ")+lifeName054B(p)+
+    " · "+age+" 歲","person"+p.id
+   );
+
+   const home=homeRecord051G3(p)?.house;
+
+   info(individual,
+    "性別："+(life.sex==="M"?"男性":"女性")+
+    "\n人生階段："+ageStage054B(age)+
+    "\n生日：每年第 "+(life.birthday+1)+" 日"+
+    "\n住所："+(home?"住宅 "+home.number:"暫無住宅")
+   );
+
+   const partner=byId.get(life.partner);
+
+   info(individual,life.family!==null?
+    "💍 配偶："+(partner?lifeName054B(partner):"未顯示"):
+    life.partner!==null?
+    "❤️ 戀人："+(partner?lifeName054B(partner):"未顯示"):
+    "目前單身","#e5b4af");
+
+   const friends=relations.filter(r=>
+    (r.a===p.id||r.b===p.id)&&r.friendship>=45
+   );
+
+   info(individual,"👥 朋友："+friends.length+" 人");
+
+   const personal=section("📜 人生記錄","events"+p.id);
+
+   for(const event of life.events.slice(-12).reverse()){
     if(event.tribe===0){
      info(personal,dateLife054B(event.day)+"\n"+event.message);
     }
@@ -113,58 +159,4 @@ function childAge054E(c){
 
 
  function childIndex054E(age){
-  return age<3?0:age<7?1:age<13?2:age<18?3:4;
- }
-
- function recordNewLife054E(tribe,message,parents=[]){
-  const w=lifeWorld054E();
-  const g=getGeneration054B();
-
-  w.history.push({
-   tribe,day:g.day,message:String(message).slice(0,240)
-  });
-
-  if(w.history.length>160)w.history.shift();
-
-  eventLife054B(tribe,message,parents,true);
- }
-
- function familyParents054E(relation){
-  const a=personLife054B(relation.a);
-  const b=personLife054B(relation.b);
-
-  if(!a||!b||a.tribe!==b.tribe)return null;
-
-  const la=lifeRecord054B(a),lb=lifeRecord054B(b);
-
-  if(!la||!lb||la.family!==relation.family||
-     lb.family!==relation.family||la.sex===lb.sex)return null;
-
-  const mother=la.sex==="F"?a:b;
-  const father=la.sex==="M"?a:b;
-
-  return {mother,father,tribe:a.tribe};
- }
-
- function household054E(mother,father){
-  const a=homeRecord051G3(mother)?.house;
-  const b=homeRecord051G3(father)?.house;
-
-  return a&&a===b?a:null;
- }
-
- function childBeds054E(key){
-  const w=lifeWorld054E();
-
-  return w.children.filter(c=>c.home===key).length+
-   w.pregnancies.filter(p=>p.home===key).length;
- }
-
- function availableBed054E(h){
-  return h.capacity-h.residents.length-childBeds054E(h.key);
- }
-
- function childName054E(id,sex){
-  const names=sex==="F"?
-   ["安娜","伊芙","莉娜","艾莉","露西","希雅","梅雅","米娜","芙蕾","娜拉","艾拉","索菲"]:
-   ["里奧","
+  return age<3?0:age<7?1:age<13

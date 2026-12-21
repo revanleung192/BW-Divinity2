@@ -1,7 +1,7 @@
 Function: startShade051G5
 File ID: startShade051G5
 Kind: FunctionDeclaration
-Lines: 17750-17801
+Lines: 17819-17870
 Parent: startDivinity
 Bytes: 1244
 Parts: 1

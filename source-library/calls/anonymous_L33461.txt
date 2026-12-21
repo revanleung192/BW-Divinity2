@@ -1,0 +1,12 @@
+Function: anonymous_L33461
+File ID: anonymous_L33461
+Kind: ArrowFunctionExpression
+Lines: 33461-33462
+Parent: ledgerObserve055E
+Bytes: 54
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:

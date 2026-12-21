@@ -1,7 +1,7 @@
 Function: toggle
 File ID: toggle__2
 Kind: ArrowFunctionExpression
-Lines: 25242-25249
+Lines: 25311-25318
 Parent: init077RC2
 Bytes: 230
 Parts: 1
@@ -11,10 +11,10 @@ draw077RC2
 load077RC2
 
 Possible callers by name:
-anonymous_L24043
-anonymous_L25255
-anonymous_L25288
-anonymous_L25734
-anonymous_L25745
-anonymous_L25857
+anonymous_L24112
+anonymous_L25324
+anonymous_L25357
+anonymous_L25803
+anonymous_L25814
+anonymous_L25926
 onclick__11

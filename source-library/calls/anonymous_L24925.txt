@@ -1,0 +1,12 @@
+Function: anonymous_L24925
+File ID: anonymous_L24925
+Kind: ArrowFunctionExpression
+Lines: 24925-24925
+Parent: capacity077RC3
+Bytes: 24
+Parts: 1
+
+Direct call names:
+.includes
+
+Possible callers by name:

@@ -1,4 +1,64 @@
- r.clock=0;
+ry"?.83:.72;
+
+  if(remaining<=threshold)return 1;
+
+  if(!r.route.length)return -1;
+
+  const n=r.route[0];
+  const dx=n.x-a.x,dz=n.z-a.z;
+  const d=Math.hypot(dx,dz);
+
+  if(d<.07){
+   r.route.shift();
+   return 0;
+  }
+
+  const amount=Math.min(d,(r.held?1.48:1.86)*Math.min(dt,.09));
+  const x=a.x+dx/d*amount;
+  const z=a.z+dz/d*amount;
+
+  if(!walkable051A(x,z,.24)||
+     Math.abs(terrain(x,z)-terrain(a.x,a.z))>.45){
+   return -1;
+  }
+
+  const occupied=agents.some(b=>{
+   if(a===b||b.grabbed046||b.sleeping051G3)return false;
+
+   const before=Math.hypot(a.x-b.x,a.z-b.z);
+   const after=Math.hypot(x-b.x,z-b.z);
+   const radius=b.type==="human"?.49:
+    Math.max(.45,Math.min(2.5,(b.radius||.4)+.2));
+
+   return after<radius&&after<before;
+  });
+
+  if(occupied){
+   r.blocked+=dt;
+   return r.blocked>2.8?-1:0;
+  }
+
+  r.blocked=0;
+  a.x=x;
+  a.z=z;
+  a.g.position.set(x,terrain(x,z),z);
+  a.g.rotation.y=Math.atan2(dx,dz);
+
+  if(d<=amount+.07)r.route.shift();
+
+  return 0;
+ }
+
+ function retryMeal051G4(r){
+  r.reserved=false;
+  r.target=null;
+  r.route=[];
+  r.blocked=0;
+  r.attempts++;
+
+  if(r.held){
+   r.mode="eat";
+   r.clock=0;
    return;
   }
 
@@ -157,58 +217,4 @@
   }else if(r.mode==="queue"&&r.clock>.65){
    if(!issueMeal051G4(r,store)){
     r.mode="empty";
-    r.clock=0;
-   }
-  }else if(r.mode==="empty"){
-   if(r.clock>3.5){
-    clearMeal051G4(r);
-    r.retry=4;
-    r.reason="中央倉庫糧食不足";
-    return;
-   }
-
-   if(chooseMeal051G4(p)&&r.clock>1){
-    r.mode="queue";
-    r.clock=0;
-   }
-  }else if(r.mode==="carry"){
-   const result=moveMeal051G4(r,dt);
-
-   if(result!==0||r.clock>12){
-    r.mode="eat";
-    r.clock=0;
-    r.route=[];
-    r.blocked=0;
-   }
-  }else if(r.mode==="eat"){
-   r.eatTime+=dt;
-
-   const duration=r.kind==="fish"?5.4:4.2;
-
-   if(r.eatTime>=duration){
-    finishMeal051G4(r);
-    return;
-   }
-  }
-
-  if(r.held)drawMeal051G4(r);
-
-  const status=mealStatus051G4(r);
-  if(status)p.activity=status;
-
-  const equip=labor051B.equipment.get(p);
-  if(equip?.root&&r.held) equip.root.visible=false;
- 
-  } finally {
-   if(meal095 && !heldBefore095 && meal095.held &&
-      meal095.kind && meal095.p &&
-      meal095.p.agent && !meal095.p.agent.grabbed046 &&
-      !meal095.p.agent.recovering047){
-    meal095.mode="eat";
-    finishMeal051G4(meal095);
-   }
-  }
- }
-
- function updateMeals051G4(dt){
-  if(state.paused||(document.hidden&&!living096?.active)||
+   

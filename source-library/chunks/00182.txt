@@ -1,4 +1,42 @@
-f(attempts>=12)break;
+料";return;
+ }
+ const pr=createBuild053B(site);
+ if(pr.completed){
+  build053B.status[tribe]="住宅施工完成，正在安全登記";return;
+ }
+ const crew=Array.from(build053B.jobs.values())
+  .filter(j=>j.tribe===tribe&&j.site===site);
+ if(crew.length>=5)return;
+ const population=civ051.people.filter(p=>
+  p.tribe===tribe&&isBuilder053B(p));
+ if(!population.length){
+  build053B.status[tribe]="文明目前沒有建築工";return;
+ }
+ const available=population.filter(p=>
+  !build053B.jobs.has(p)&&eligibleBuilder053B(p)
+ ).sort((a,b)=>
+  Math.hypot(a.agent.x-site.x,a.agent.z-site.z)-
+  Math.hypot(b.agent.x-site.x,b.agent.z-site.z));
+ if(!available.length){
+  if(!crew.length)build053B.status[tribe]="等待建築工或工作時段";
+  return;
+ }
+ let attempts=0,added=0;
+ for(const p of available){
+  if(attempts>=12||added>=3||crew.length>=5)break;
+  const a=p.agent;
+  for(const offset of [.48,-.48,1.57,-1.57,Math.PI,2.35,-2.35,0]){
+   const angle=site.angle+offset;
+   const target={
+    x:site.x+Math.sin(angle)*2.85,
+    z:site.z+Math.cos(angle)*2.85
+   };
+   if(!walkable051A(target.x,target.z,.38))continue;
+   if(crew.some(j=>Math.hypot(j.target.x-target.x,
+    j.target.z-target.z)<1.65))continue;
+   if(agents.some(b=>b!==a&&!b.grabbed046&&!b.sleeping051G3&&
+    Math.hypot(b.x-target.x,b.z-target.z)<.85))continue;
+   if(attempts>=12)break;
    attempts++;
    const path=route051A(a,target,.62);
    if(!path)continue;
@@ -88,76 +126,3 @@ function builderPose053B(a,target){
   j.age+=dt;
 
   if(j.phase==="walk"){
-   if(j.age>travelBudget074(j,a,Math.max(.8,(a.speed||1.5)*.90),55)){
-    stopBuilder053B(p);
-    return;
-   }
-
-   const result=moveLeisure051G5(
-    j,dt,Math.max(.8,(a.speed||1.5)*.90),.62
-   );
-
-   p.activity="前往住宅工地";
-
-   if(result<0){
-    stopBuilder053B(p);
-    return;
-   }
-
-   if(result!==1)return;
-
-   if(Math.hypot(a.x-j.target.x,a.z-j.target.z)>.82){
-    stopBuilder053B(p);
-    return;
-   }
-
-   j.phase="work";
-   j.age=0;
-
-   j.hammer=hammer053B();
-   j.hammer.position.set(.33,1.03,.40);
-   a.g.add(j.hammer);
-
-   a.path=[];
-   a.target=null;
-
-   build053B.status[j.tribe]="正在進行住宅施工";
-   return;
-  }
-
-  const distance=Math.hypot(a.x-site.x,a.z-site.z);
-
-  if(distance<1.7||distance>3.75||
-     Math.hypot(a.x-j.target.x,a.z-j.target.z)>.94){
-   stopBuilder053B(p);
-   return;
-  }
-
-  a.g.rotation.y=Math.atan2(site.x-a.x,site.z-a.z);
-
-  /* Shared project progress */
-
-  const oldCycle=Math.floor(j.swing/(Math.PI*2));
-
-  j.swing+=dt*5.1;
-
-  const swing=.5+.5*Math.sin(j.swing);
-
-  a.buildSwing053B=swing;
-
-  if(j.hammer){
-   j.hammer.rotation.x=.48+1.67*(1-swing);
-   j.hammer.rotation.z=-.13;
-   j.hammer.position.y=.94+swing*.30;
-   j.hammer.position.z=.40+(1-swing)*.17;
-  }
-
-  if(Math.floor(j.swing/(Math.PI*2))!==oldCycle){
-   emitDust053B(j);
-  }
-
-  
- }
-
- function updateBuild053B(dt){
-    try{

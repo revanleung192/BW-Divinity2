@@ -1,7 +1,7 @@
 Function: personalPanelFaith052C
 File ID: personalPanelFaith052C
 Kind: FunctionDeclaration
-Lines: 21586-21603
+Lines: 21655-21672
 Parent: startDivinity
 Bytes: 611
 Parts: 1

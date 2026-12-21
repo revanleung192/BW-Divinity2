@@ -1,7 +1,7 @@
 Function: getLegacy054H
 File ID: getLegacy054H
 Kind: FunctionDeclaration
-Lines: 32524-32537
+Lines: 32593-32606
 Parent: startDivinity
 Bytes: 202
 Parts: 1

@@ -1,0 +1,12 @@
+Function: anonymous_L34593
+File ID: anonymous_L34593
+Kind: ArrowFunctionExpression
+Lines: 34593-34593
+Parent: updateEconomy055C
+Bytes: 23
+Parts: 1
+
+Direct call names:
+ledgerSample055E
+
+Possible callers by name:

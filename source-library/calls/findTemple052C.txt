@@ -1,7 +1,7 @@
 Function: findTemple052C
 File ID: findTemple052C
 Kind: FunctionDeclaration
-Lines: 21251-21268
+Lines: 21320-21337
 Parent: startDivinity
 Bytes: 405
 Parts: 1

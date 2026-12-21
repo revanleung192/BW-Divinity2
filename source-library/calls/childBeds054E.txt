@@ -1,7 +1,7 @@
 Function: childBeds054E
 File ID: childBeds054E
 Kind: FunctionDeclaration
-Lines: 31592-31597
+Lines: 31661-31666
 Parent: startDivinity
 Bytes: 160
 Parts: 1

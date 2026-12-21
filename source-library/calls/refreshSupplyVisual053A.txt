@@ -1,7 +1,7 @@
 Function: refreshSupplyVisual053A
 File ID: refreshSupplyVisual053A
 Kind: FunctionDeclaration
-Lines: 24449-24495
+Lines: 24518-24564
 Parent: startDivinity
 Bytes: 1099
 Parts: 1

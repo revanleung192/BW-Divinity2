@@ -1,0 +1,23 @@
+Function: anonymous_L25324
+File ID: anonymous_L25324
+Kind: ArrowFunctionExpression
+Lines: 25324-25356
+Parent: init077RC2
+Bytes: 1139
+Parts: 1
+
+Direct call names:
+.closest
+.filter
+.isInteger
+.reduce
+.slice
+.stopPropagation
+Number
+count077RC2
+draw077RC2
+people077RC2
+persist077RC2
+toggle
+
+Possible callers by name:

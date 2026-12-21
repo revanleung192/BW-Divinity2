@@ -1,7 +1,7 @@
 Function: finishHouse053C
 File ID: finishHouse053C
 Kind: FunctionDeclaration
-Lines: 29312-29403
+Lines: 29381-29472
 Parent: startDivinity
 Bytes: 2040
 Parts: 1

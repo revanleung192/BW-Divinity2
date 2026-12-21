@@ -1,4 +1,53 @@
-supply053A.lastHeld=null;
+t integer=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+
+  const fail=()=>{throw Error("住宅工地及搬運材料存檔格式無效。")};
+
+  if(!data||data.version!==1||
+     typeof data.early!=="boolean"||
+     !Array.isArray(data.transit)||data.transit.length!==2||
+     !Array.isArray(data.sites)||data.sites.length!==2)fail();
+
+  if(data.early&&!plans?.[0])fail();
+
+  for(let i=0;i<2;i++){
+   const s=data.sites[i],t=data.transit[i];
+   const plan=plans?.[i];
+
+   if(!t||!integer(t.wood,6)||
+      !integer(t.stone,2)||t.wood+t.stone>6)fail();
+
+   if(s===null){
+    if(t.wood||t.stone)fail();
+    continue;
+   }
+
+   if(!plan||!s||s.tribe!==i||
+      !Number.isFinite(s.x)||!Number.isFinite(s.z)||
+      Math.hypot(s.x-plan.x,s.z-plan.z)>.01||
+      !integer(s.wood,12)||!integer(s.stone,6)||
+      !integer(s.handWood,s.wood)||
+      !integer(s.handStone,s.stone)||
+      s.wood+t.wood>12||s.stone+t.stone>6)fail();
+
+   if(plan.stage!=="planned"&&!(i===0&&data.early))fail();
+  }
+
+  return true;
+ }
+
+ function restoreSupply053A(data){
+  validateSupply053A(data,expansion053.plans);
+
+  for(const p of Array.from(supply053A.jobs.keys())){
+   cancelSupply053A(p,false);
+  }
+
+  for(const s of supply053A.sites)removeSupplyVisual053A(s);
+
+  supply053A.sites=[null,null];
+  supply053A.jobs.clear();
+  supply053A.handCandidates.clear();
+  supply053A.lastHeld=null;
   supply053A.early=data?.early??false;
   supply053A.timer=0;
   supply053A.clock=0;
@@ -132,58 +181,4 @@ function buildHouseStages053B(T,roofColor){
   [1.17,1.025],[-1.17,1.025]
  ];
 
- corners.forEach(([x,z],i)=>{
-  piece(30+i*3,33+i*3,
-   x,1.16,z,.15,1.68,.15,0x83502e);
- });
-
- for(const side of [-1,1]){
-  const n=side===-1?0:1;
-
-  piece(42+n*3,45+n*3,
-   0,1.99,side*1.03,2.57,.16,.16,0x8e5932,"x");
-
-  piece(48+n*3,51+n*3,
-   side*1.18,1.99,0,.16,.16,2.21,0x8e5932,"z");
- }
-
- piece(53,55,0,2.05,0,2.5,.10,2.17,0xb1814c,"x");
-
- piece(55,61,0,1.14,-1.055,2.55,1.64,.14,0xe7cda4);
-
- piece(60,66,-1.21,1.14,0,.13,1.64,2.18,0xe6c79d);
-
- piece(65,71,1.21,1.14,0,.13,1.64,2.18,0xe6c79d);
-
- piece(70,76,-.82,1.14,1.055,.91,1.64,.14,0xe7cda4);
- piece(70,76,.82,1.14,1.055,.91,1.64,.14,0xe7cda4);
-
- piece(76,80,0,1.82,1.055,.74,.29,.14,0xe7cda4);
-
- const roof=piece(
-  80,93,0,2.88,0,1,1,1,
-  Number.isFinite(roofColor)?roofColor:0x9d5a3f,
-  "roof",roofGeo
- );
-
- roof.rotation.y=Math.PI/4;
-
- piece(89,94,0,.99,1.14,.65,1.43,.09,0x714529);
-
- for(const s of [-1,1]){
-  piece(92,96,s*.85,1.09,1.14,.54,.61,.09,0x765039);
-
-  piece(94,97,s*.85,1.09,1.195,.44,.50,.05,0x394e51);
-
-  piece(96,98,s*.85,1.09,1.226,.045,.50,.03,0x956942);
-  piece(96,98,s*.85,1.09,1.226,.44,.045,.03,0x956942);
- }
-
- piece(94,99,.78,2.67,-.45,.36,1.20,.36,0x876d5a);
- piece(98,100,.78,3.30,-.45,.46,.15,.46,0xa18c78);
-
- function setProgress(value){
-  const p=Math.max(0,Math.min(100,value));
-
-  for(const item of parts){
-   const {m,axis,start,end,baseY,fullX,fullY,full
+ corners.for

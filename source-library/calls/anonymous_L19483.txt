@@ -1,0 +1,14 @@
+Function: anonymous_L19483
+File ID: anonymous_L19483
+Kind: ArrowFunctionExpression
+Lines: 19483-19486
+Parent: renderEmotions052
+Bytes: 132
+Parts: 1
+
+Direct call names:
+.toFixed
+bar
+line
+
+Possible callers by name:

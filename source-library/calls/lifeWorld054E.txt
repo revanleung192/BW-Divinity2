@@ -1,7 +1,7 @@
 Function: lifeWorld054E
 File ID: lifeWorld054E
 Kind: FunctionDeclaration
-Lines: 31518-31543
+Lines: 31587-31612
 Parent: startDivinity
 Bytes: 436
 Parts: 1

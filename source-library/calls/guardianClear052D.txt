@@ -1,7 +1,7 @@
 Function: guardianClear052D
 File ID: guardianClear052D
 Kind: FunctionDeclaration
-Lines: 22487-22501
+Lines: 22556-22570
 Parent: startDivinity
 Bytes: 313
 Parts: 1
@@ -12,7 +12,7 @@ insideFarm
 walkable051A
 
 Possible callers by name:
-anonymous_L22567
+anonymous_L22636
 guardianRoute052D
 guardianSpawn052D
 restoreSacred052D

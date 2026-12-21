@@ -1,0 +1,12 @@
+Function: anonymous_L34160
+File ID: anonymous_L34160
+Kind: ArrowFunctionExpression
+Lines: 34160-34162
+Parent: quotaPreset056A
+Bytes: 75
+Parts: 1
+
+Direct call names:
+.floor
+
+Possible callers by name:

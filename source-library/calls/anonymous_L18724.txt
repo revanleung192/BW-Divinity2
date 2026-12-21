@@ -1,0 +1,11 @@
+Function: anonymous_L18724
+File ID: anonymous_L18724
+Kind: ArrowFunctionExpression
+Lines: 18724-18724
+Parent: renderVillage051G6
+Bytes: 13
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

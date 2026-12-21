@@ -1,7 +1,7 @@
 Function: animateFlatTail052E
 File ID: animateFlatTail052E
 Kind: FunctionDeclaration
-Lines: 21967-21977
+Lines: 22036-22046
 Parent: startDivinity
 Bytes: 349
 Parts: 1

@@ -1,7 +1,7 @@
 Function: chooseGuardian052D
 File ID: chooseGuardian052D
 Kind: FunctionDeclaration
-Lines: 22576-22645
+Lines: 22645-22714
 Parent: startDivinity
 Bytes: 1407
 Parts: 1

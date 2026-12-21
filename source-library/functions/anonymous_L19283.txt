@@ -1,3 +1,0 @@
-k=>
-       !["meal","chat","walk","shade","sleep","hungry","healReward","gift"].includes(k)||
-       !valid(r.cooldown[k],0,data.clock)

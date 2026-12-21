@@ -1,7 +1,7 @@
 Function: snapshotNewLife054E
 File ID: snapshotNewLife054E
 Kind: FunctionDeclaration
-Lines: 32178-32189
+Lines: 32247-32258
 Parent: startDivinity
 Bytes: 282
 Parts: 1

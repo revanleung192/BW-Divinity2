@@ -1,7 +1,7 @@
 Function: updateAnimal058
 File ID: updateAnimal058
 Kind: FunctionDeclaration
-Lines: 27405-27459
+Lines: 27474-27528
 Parent: startDivinity
 Bytes: 1410
 Parts: 1

@@ -1,7 +1,7 @@
 Function: recordNewLife054E
 File ID: recordNewLife054E
 Kind: FunctionDeclaration
-Lines: 31555-31566
+Lines: 31624-31635
 Parent: startDivinity
 Bytes: 288
 Parts: 1

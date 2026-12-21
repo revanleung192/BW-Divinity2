@@ -2,11 +2,11 @@ Function: anonymous_L19324
 File ID: anonymous_L19324
 Kind: ArrowFunctionExpression
 Lines: 19324-19324
-Parent: anonymous_L19308
-Bytes: 37
+Parent: checkMemories
+Bytes: 20
 Parts: 1
 
 Direct call names:
-.slice
+valid
 
 Possible callers by name:

@@ -1,7 +1,7 @@
 Function: overviewFaith052C
 File ID: overviewFaith052C
 Kind: FunctionDeclaration
-Lines: 21528-21584
+Lines: 21597-21653
 Parent: startDivinity
 Bytes: 1832
 Parts: 1

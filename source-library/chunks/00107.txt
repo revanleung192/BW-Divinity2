@@ -1,4 +1,58 @@
-scene.add(leisureRoot051G5);
+
+
+  if(r.lastKind){
+   const hour=r.lastHour;
+   const clock=String(Math.floor(hour)).padStart(2,"0")+":"+
+    String(Math.floor(hour%1*60)).padStart(2,"0");
+
+   line(details,"上一次用餐","第 "+(r.lastDay+1)+" 日 "+clock);
+   line(details,"食物種類",r.lastKind==="fish"?"漁獲":"穀物");
+  }
+
+  if(r.mode==="eat"){
+   const duration=r.kind==="fish"?5.4:4.2;
+
+   line(details,"進食進度",
+    Math.min(100,Math.floor(r.eatTime/duration*100))+"%");
+  }
+
+  if(r.reason&&r.mode==="idle"&&r.retry>0){
+   line(details,"取食提示",r.reason);
+  }
+
+  if(meals051G4.error){
+   const warning=document.createElement("div");
+   warning.style.cssText="font-size:11px;color:#efae8d;margin-top:8px";
+   warning.textContent="用餐系統提示："+meals051G4.error;
+   details.appendChild(warning);
+  }
+ }
+
+ meals051G4.stats=[mealStats051G4(),mealStats051G4()];
+ meals051G4.day=mealDay051G4();
+ syncMeals051G4();
+
+
+// DIVINITY_VILLAGE_LEISURE_051G5
+
+ const leisure051G5={
+  records:new Map(),
+  byId:new Map(),
+  byAgent:new Map(),
+  bonds:new Map(),
+  sessions:new Set(),
+  traits:["外向","安靜","活躍","友善","悠閒","自然型"],
+  clock:0,
+  nextScan:0,
+  previousTime:Number(state.time)||0,
+  ready:false,
+  error:"",
+  routeBudget:0
+ };
+
+ const leisureRoot051G5=new THREE.Group();
+ leisureRoot051G5.name="Village Leisure 051G5";
+ scene.add(leisureRoot051G5);
 
  const bubbleTextures051G5=[];
 
@@ -120,62 +174,4 @@ scene.add(leisureRoot051G5);
    p,
    id:p.id,
    tribe:p.tribe,
-   trait:(i*5+Math.floor(i/3)+2)%6,
-   social:55+(i*13)%29,
-   chats:0,
-   walks:0,
-   rests:0,
-   mode:"idle",
-   session:null,
-   target:null,
-   tree:null,
-   path:[],
-   clock:0,
-   retry:(i*7)%5,
-   blocked:0,
-   duration:0,
-   bubble:null,
-   baseTilt:null,
-   last:"尚未進行休閒活動"
-  };
- }
-
- function syncLeisure051G5(){
-  const records=new Map(),byId=new Map(),byAgent=new Map();
-
-  civ051.people.forEach((p,i)=>{
-   const old=leisure051G5.records.get(p);
-   const r=old&&old.tribe===p.tribe?old:newLeisure051G5(p,i);
-
-   records.set(p,r);
-   byId.set(p.id,r);
-   byAgent.set(p.agent,r);
-  });
-
-  leisure051G5.records=records;
-  leisure051G5.byId=byId;
-  leisure051G5.byAgent=byAgent;
-  leisure051G5.ready=true;
- }
-
- function leisureHours051G5(h){
-  return h>=17&&h<18||h>=19&&h<20.5;
- }
-
- function statusLeisure051G5(r){
-  if(!r)return "";
-
-  switch(r.mode){
-case "templeWalk052D":return "前往神殿朝拜";
-case "templePray052D":return "在神殿前朝拜";
-
-
-   case "meet":return "前往與村民交談";
-   case "wait":return "等待聊天同伴";
-   case "chat":return "與村民聊天";
-   case "walk":return "在村莊附近散步";
-   case "arrive":return "散步後短暫停留";
-   case "tree":return "前往樹下乘涼";
-   case "shade":return "在樹下休息";
-   case "rest":return "放鬆及休息";
-   default:return ""
+   trait:(

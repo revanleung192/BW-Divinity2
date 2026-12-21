@@ -1,0 +1,13 @@
+Function: anonymous_L20355
+File ID: anonymous_L20355
+Kind: ArrowFunctionExpression
+Lines: 20355-20356
+Parent: renderLife051G
+Bytes: 60
+Parts: 1
+
+Direct call names:
+.find
+lifeEntries051G
+
+Possible callers by name:

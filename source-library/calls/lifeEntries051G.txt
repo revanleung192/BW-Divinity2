@@ -11,7 +11,7 @@ Direct call names:
 .map
 
 Possible callers by name:
-anonymous_L20286
+anonymous_L20355
 renderLife051G
 renderOriginalLife052A
 restoreLife051G

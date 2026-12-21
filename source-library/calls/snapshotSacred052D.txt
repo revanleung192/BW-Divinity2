@@ -1,7 +1,7 @@
 Function: snapshotSacred052D
 File ID: snapshotSacred052D
 Kind: FunctionDeclaration
-Lines: 22755-22768
+Lines: 22824-22837
 Parent: startDivinity
 Bytes: 209
 Parts: 1

@@ -1,7 +1,7 @@
 Function: clampEmotion052
 File ID: clampEmotion052
 Kind: FunctionDeclaration
-Lines: 18717-18719
+Lines: 18786-18788
 Parent: startDivinity
 Bytes: 90
 Parts: 1
@@ -12,7 +12,7 @@ Direct call names:
 .min
 
 Possible callers by name:
-anonymous_L19210
+anonymous_L19279
 approach
 bar__2
 eventEmotion052

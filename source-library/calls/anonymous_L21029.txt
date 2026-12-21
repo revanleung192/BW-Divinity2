@@ -1,0 +1,13 @@
+Function: anonymous_L21029
+File ID: anonymous_L21029
+Kind: ArrowFunctionExpression
+Lines: 21029-21034
+Parent: setupHotbar052B
+Bytes: 169
+Parts: 1
+
+Direct call names:
+.replace
+.test
+
+Possible callers by name:

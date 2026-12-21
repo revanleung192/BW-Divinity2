@@ -1,4 +1,61 @@
- DIVINITY_INITIAL_BUILDINGS_062A
+.push("預留墓位："+c.sites.length);
+  lines.push("死亡接駁：尚未啟用");
+ }
+ village061.ui.retry.disabled=!!c;
+ village061.ui.info.textContent=lines.join("\n");
+}
+
+function boot061(){
+    startVillage062A();
+    return;
+  
+ if(village061.active||!instant059.started||!worldReady059())return;
+ village061.active=true;
+ const epoch=village061.epoch;
+ let tribe=0;
+ function next(){
+  if(epoch!==village061.epoch)return;
+  try{
+   if(!village061.cemeteries[tribe]){
+    village061.attempts[tribe]++;
+    cemetery061(tribe);
+   }
+   refreshPanel061();
+  }catch(e){
+   console.warn("DIVINITY 061 initialization",e);
+  }
+  tribe++;
+  if(tribe<2)requestAnimationFrame(next);
+ }
+ requestAnimationFrame(next);
+}
+
+function reset061(){
+    resetVillage062A();
+  
+ village061.epoch++;
+ village061.active=false;
+ village061.reservations.clear();
+ for(let i=0;i<2;i++){
+  const c=village061.cemeteries[i];
+  if(c&&c.root.parent)c.root.parent.remove(c.root);
+  village061.cemeteries[i]=null;
+  village061.errors[i].clear();
+  village061.attempts[i]=0;
+ }
+ if(village061.geometries){
+  for(const geo of Object.values(village061.geometries))geo.dispose();
+  village061.geometries=null;
+ }
+ for(const m of village061.materials.values())m.dispose();
+ village061.materials.clear();
+ if(village061.ui)village061.ui.root.remove();
+ village061.ui=null;
+}
+
+
+ 
+// DIVINITY_INITIAL_BUILDINGS_062A
 const village062A={
  factories:[null,null],
  busy:false,
@@ -103,38 +160,4 @@ function display062A(){
   const root=document.createElement("div");
   root.id="divinityInitialVillage062A";
   root.style.cssText="position:fixed;right:12px;top:145px;"+
-   "z-index:9450;background:#102932ee;"+
-   "border:1px solid #b99e64;border-radius:11px;"+
-   "color:#e5eddd;padding:9px;width:228px;"+
-   "max-height:42vh;overflow:auto;pointer-events:auto;"+
-   "font:12px/1.7 Microsoft JhengHei,sans-serif";
-  const head=document.createElement("button");
-  head.style.cssText="width:100%;padding:7px;color:#ecd29a";
-  head.textContent="🏘️ 初始村莊 · V0.6.2a ＋";
-  const info=document.createElement("div");
-  info.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0";
-  info.hidden=true;
-  head.onclick=()=>{
-   info.hidden=!info.hidden;
-   head.textContent="🏘️ 初始村莊 · V0.6.2a "+
-    (info.hidden?"＋":"－");
-   if(!info.hidden)display062A();
-  };
-  root.append(head,info);
-  for(const t of ["pointerdown","pointerup","mousedown",
-    "mouseup","click","wheel"])
-   root.addEventListener(t,e=>e.stopPropagation());
-  document.body.append(root);
-  village062A.panel={root,info};
- }
- const lines=["曙光文明 · 初始建築",""];
- const list=[
-  ["建築廠","factory",village062A.factories[0]],
-  ["牧場","ranch",village058.ranches[0]],
-  ["墳場","cemetery",village061.cemeteries[0]]
- ];
- for(const [label,kind,r] of list){
-  if(r&&attached062A(r.root)){
-   lines.push("✓ "+label+" 已加入場景");
-   if(Number.isFinite(r.x)&&Number.isFinite(r.z))
-    lines.push("   "+r.x
+   "z-index:945

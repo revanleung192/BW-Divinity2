@@ -1,4 +1,51 @@
-.042,.064,"small");
+ahedronGeometry(1,0),
+  eye:new T.SphereGeometry(1,16,12)
+ };
+
+ function part(parent,name,x,y,z,sx,sy,sz,kind="main"){
+  const m=new T.Mesh(shapes[kind],mat(name));
+  m.position.set(x,y,z);
+  m.scale.set(sx,sy,sz);
+  m.castShadow=true;
+  m.receiveShadow=true;
+  parent.add(m);
+  return m;
+ }
+
+ function group(parent,x,y,z){
+  const g=new T.Group();
+  g.position.set(x,y,z);
+  parent.add(g);
+  return g;
+ }
+
+ part(torso,"skin",0,.08,0,.77,.96,.57);
+ part(torso,"light",0,.60,-.03,.77,.58,.53);
+ part(torso,"belly",0,.03,.25,.64,.87,.40);
+ part(torso,"cream",0,.53,.28,.57,.46,.34);
+
+ const neck=part(torso,"light",0,.93,.005,.54,.48,.46);
+ const head=group(torso,0,1.34,.07);
+
+ part(head,"skin",0,.08,-.07,1.04,.70,.79);
+ part(head,"light",0,.04,.16,1.03,.65,.73);
+ part(head,"belly",0,-.24,.31,.92,.35,.72);
+ part(head,"light",0,-.015,.56,.82,.37,.59);
+ part(head,"cream",0,-.245,.65,.78,.19,.48);
+
+ const eyes=[],arms=[],legs=[];
+
+ for(const side of [-1,1]){
+  part(head,"amber",side*.67,.22,.49,.416,.434,.34);
+  const eye=group(head,side*.69,.22,.565);
+  eyes.push(eye);
+
+  part(eye,"iris",0,0,.045,.351,.38,.325,"eye");
+  part(eye,"black",side*.012,.005,.105,.303,.337,.296,"eye");
+  part(eye,"white",-.074,.136,.366,.069,.078,.037,"eye");
+  part(eye,"white",.093,-.06,.389,.027,.029,.015,"eye");
+
+  part(head,"dark",side*.29,.046,1.068,.063,.042,.064,"small");
 
   const mouth=part(head,"brown",side*.301,-.185,1.018,.313,.019,.043,"small");
   mouth.rotation.z=side*.08;
@@ -110,71 +157,4 @@ let phase=0,time=0;
   visits:new Map(),
   guardian:null,
   temple:null,
-  rate:.2,
-  clock:0,
-  routeWait:0
- };
-
- function manaRate052D(){
-  let faith=0;
-
-  for(const p of civ051.people){
-   if(p.tribe!==0||p.agent.health<=0)continue;
-   const r=emotion052.records.get(p);
-   if(!r||!Number.isFinite(r.values[7]))continue;
-   faith+=Math.max(0,Math.min(100,r.values[7]));
-  }
-
-  return Math.min(1.5,.20+faith*.0008);
- }
-
- function sacredSlots052D(){
-  const t=faith052C.temple;
-  if(!t)return [];
-
-  const result=[];
-
-  for(let i=0;i<8;i++){
-   const angle=i*Math.PI/4;
-
-   for(const radius of [4.7,5.4,6.1]){
-    const x=t.x+Math.sin(angle)*radius;
-    const z=t.z+Math.cos(angle)*radius;
-
-    if(!walkable051A(x,z,.48))continue;
-    if(insideFarm(x,z,.42))continue;
-
-    if(result.some(q=>Math.hypot(q.x-x,q.z-z)<1.75))continue;
-
-    result.push({index:i,x,z});
-    break;
-   }
-  }
-
-  return result;
- }
-
- function freeSlot052D(p,s){
-  if(sacred052D.slotOwners.has(s.index))return false;
-
-  for(const a of agents){
-   if(a===p.agent||a.grabbed046||a.sleeping051G3)continue;
-
-   if(Math.hypot(a.x-s.x,a.z-s.z)<1.05)return false;
-  }
-
-  return true;
- }
-
- function releaseVisit052D(r){
-  const visit=sacred052D.visits.get(r);
-  if(!visit)return;
-
-  sacred052D.visits.delete(r);
-
-  if(sacred052D.slotOwners.get(visit.slot.index)===r){
-   sacred052D.slotOwners.delete(visit.slot.index);
-  }
-
-  const p=r.p,a=p.agent;
-  const
+  

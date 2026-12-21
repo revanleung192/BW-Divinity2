@@ -1,0 +1,11 @@
+Function: anonymous_L30268
+File ID: anonymous_L30268
+Kind: ArrowFunctionExpression
+Lines: 30268-30268
+Parent: settlementOverview053D
+Bytes: 14
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

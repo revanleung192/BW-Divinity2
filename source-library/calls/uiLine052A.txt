@@ -1,7 +1,7 @@
 Function: uiLine052A
 File ID: uiLine052A
 Kind: FunctionDeclaration
-Lines: 19892-19902
+Lines: 19961-19971
 Parent: startDivinity
 Bytes: 389
 Parts: 1

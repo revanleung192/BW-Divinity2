@@ -1,7 +1,7 @@
 Function: removeSupplyVisual053A
 File ID: removeSupplyVisual053A
 Kind: FunctionDeclaration
-Lines: 24441-24447
+Lines: 24510-24516
 Parent: startDivinity
 Bytes: 141
 Parts: 1

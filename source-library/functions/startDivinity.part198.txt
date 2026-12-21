@@ -1,4 +1,69 @@
-ometry(1,1,1),
+ancies.length-1;i>=0;i--){
+   const p=w.pregnancies[i];
+
+   if(day>=p.due&&birth054E(p,day)){
+    w.pregnancies.splice(i,1);
+   }
+  }
+
+  for(const c of w.children){
+   const days=day-c.bornDay;
+
+   if(days<=0||days>54||days%3!==0)continue;
+    const age=days/3;
+
+   if([3,7,13,18].includes(age)){
+    recordNewLife054E(
+     c.tribe,
+     (age===18?"🎓 ":"🎂 ")+c.name+
+     " 已滿 "+age+" 歲，進入"+stage054E(age)+"階段。"
+    );
+   }
+  }
+
+  for(const r of g.relations.values()){
+   beginPregnancy054E(r,day);
+  }
+ }
+
+ function syncFamilyHomes054E(){
+  const w=lifeWorld054E();
+
+  for(const item of [...w.children,...w.pregnancies]){
+if(item.id&&independent054H(item))continue;
+   const mother=personLife054B(item.mother);
+   const father=personLife054B(item.father);
+
+   if(!mother||!father)continue;
+
+   const target=household054E(mother,father);
+
+   if(!target||target.key===item.home)continue;
+
+   if(availableBed054E(target)>=1){
+    item.home=target.key;
+   }
+  }
+ }
+
+ function materialChild054E(color){
+  const w=lifeWorld054E();
+
+  if(!w.materials.has(color)){
+   w.materials.set(color,new THREE.MeshStandardMaterial({
+    color,roughness:.97,flatShading:true
+   }));
+  }
+
+  return w.materials.get(color);
+ }
+
+ function buildChild054E(c,index){
+  const w=lifeWorld054E();
+
+  if(!w.geometry){
+   w.geometry={
+    box:new THREE.BoxGeometry(1,1,1),
     head:new THREE.DodecahedronGeometry(1,0)
    };
   }
@@ -115,67 +180,4 @@ ometry(1,1,1),
    target:null,
    home:null,
    floor:0,
-   wait:0,
-   phase:seedLife054B(c.serial,115)*6.28,
-   active:false,
-   activity:"在住宅內休息"
-  };
- }
-
- function childSafe054E(x,z){
-  if(!Number.isFinite(x)||!Number.isFinite(z))return false;
-
-  const y=terrain(x,z);
-
-  return Number.isFinite(y)&&y>.60&&y<25&&
-   !blocked(x,z,.24);
- }
-
- function safeSegment054E(a,b){
-  const d=Math.hypot(a.x-b.x,a.z-b.z);
-  const n=Math.max(1,Math.ceil(d/.28));
-
-  let previous=terrain(a.x,a.z);
-
-  for(let i=1;i<=n;i++){
-   const f=i/n;
-   const x=a.x+(b.x-a.x)*f;
-   const z=a.z+(b.z-a.z)*f;
-
-   if(!childSafe054E(x,z))return false;
-
-   const y=terrain(x,z);
-   if(Math.abs(previous-y)>.20)return false;
-   previous=y;
-  }
-
-  return true;
- }
-
- function childPoint054E(home,angle,distance){
-  return {
-   x:home.x+Math.sin(angle)*distance,
-   z:home.z+Math.cos(angle)*distance
-  };
- }
-
- function entrance054E(home,c){
-  const offset=(seedLife054B(c.serial,122)-.5)*.62;
-
-  for(const side of [offset,0,.42,-.42,.80,-.80]){
-   const p=childPoint054E(home,home.angle+side,3.18);
-
-   if(childSafe054E(p.x,p.z))return p;
-  }
-
-  return null;
- }
-
- function childTarget054E(h,m,c){
-  const radius=[3.4,5,7,9,10][m.index];
-  const a=m.root.position;
-
-  for(let i=0;i<8;i++){
-   const angle=h.angle+(Math.random()-.5)*2.70;
-   const distance=2.95+Math.random()*(radius-2.95);
-   const p=childPoint054E(h,angle,distance)
+   

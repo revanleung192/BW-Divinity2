@@ -1,7 +1,7 @@
 Function: ok
 File ID: ok
 Kind: ArrowFunctionExpression
-Lines: 20700-20700
+Lines: 20769-20769
 Parent: validateWitness052B
 Bytes: 47
 Parts: 1
@@ -10,6 +10,6 @@ Direct call names:
 .isFinite
 
 Possible callers by name:
-anonymous_L20723
-anonymous_L20746
+anonymous_L20792
+anonymous_L20815
 validateWitness052B

@@ -1,0 +1,12 @@
+Function: anonymous_L25814
+File ID: anonymous_L25814
+Kind: ArrowFunctionExpression
+Lines: 25814-25814
+Parent: mount__3
+Bytes: 17
+Parts: 1
+
+Direct call names:
+toggle
+
+Possible callers by name:

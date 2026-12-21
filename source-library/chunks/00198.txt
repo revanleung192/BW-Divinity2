@@ -1,4 +1,59 @@
-alidateEvent)){
+).tribe||
+      !score(r.friendship)||!score(r.ab)||!score(r.ba)||
+      !integer(r.first,0,data.day)||
+      !integer(r.last,r.first,data.day)||
+      !integer(r.since,0,data.day)||
+      !integer(r.status,0,2)||
+      !Number.isFinite(r.today)||r.today<0||r.today>20.00001||
+      !integer(r.contacts,0,100000000)){
+    fail("關係資料");
+   }
+
+   const key=pairKey054B(r.a,r.b);
+   if(keys.has(key))fail("重複關係");
+   keys.add(key);
+
+   const a=lives.get(r.a),b=lives.get(r.b);
+
+   if(r.status>0){
+    if(coupled.has(r.a)||coupled.has(r.b)||
+       a.partner!==r.b||b.partner!==r.a||
+       a.sex===b.sex||r.since<r.first){
+     fail("伴侶關係");
+    }
+
+    coupled.add(r.a);
+    coupled.add(r.b);
+   }
+
+   if(r.status===2){
+    if(!integer(r.family,1,data.nextFamily-1)||
+       families.has(r.family)||
+       a.family!==r.family||b.family!==r.family){
+     fail("家庭識別");
+    }
+
+    families.add(r.family);
+   }else if(r.family!==null){
+    fail("未婚家庭資料");
+   }
+
+   if(r.status===1&&(a.family!==null||b.family!==null)){
+    fail("戀愛及婚姻狀態");
+   }
+  }
+
+  for(const life of lives.values()){
+   if((life.partner!==null)!==coupled.has(life.id)){
+    fail("伴侶資料不同步");
+   }
+
+   if(life.partner===null&&life.family!==null){
+    fail("缺少配偶");
+   }
+  }
+
+  if(!data.history.every(validateEvent)){
    fail("人生歷史");
   }
 
@@ -115,50 +170,4 @@ alidateEvent)){
 
   const together=married.filter(r=>{
    const a=homeRecord051G3(byId.get(r.a));
-   const b=homeRecord051G3(byId.get(r.b));
-
-   return a?.house&&a.house===b?.house;
-  }).length;
-
-  info(root,"❤️ 戀人："+relations.filter(r=>r.status===1).length+
-   " 對　💍 已婚："+married.length+" 對");
-
-  info(root,"🏠 共同居住："+together+" 戶");
-
-  const persons=section("👤 村民人生資料（"+people.length+"）","persons");
-
-  for(const p of people){
-   const life=lifeRecord054B(p);
-   const age=currentAge054B(life);
-
-   const individual=section(
-    (life.sex==="M"?"👨 ":"👩 ")+lifeName054B(p)+
-    " · "+age+" 歲","person"+p.id
-   );
-
-   const home=homeRecord051G3(p)?.house;
-
-   info(individual,
-    "性別："+(life.sex==="M"?"男性":"女性")+
-    "\n人生階段："+ageStage054B(age)+
-    "\n生日：每年第 "+(life.birthday+1)+" 日"+
-    "\n住所："+(home?"住宅 "+home.number:"暫無住宅")
-   );
-
-   const partner=byId.get(life.partner);
-
-   info(individual,life.family!==null?
-    "💍 配偶："+(partner?lifeName054B(partner):"未顯示"):
-    life.partner!==null?
-    "❤️ 戀人："+(partner?lifeName054B(partner):"未顯示"):
-    "目前單身","#e5b4af");
-
-   const friends=relations.filter(r=>
-    (r.a===p.id||r.b===p.id)&&r.friendship>=45
-   );
-
-   info(individual,"👥 朋友："+friends.length+" 人");
-
-   const personal=section("📜 人生記錄","events"+p.id);
-
-   for(const event of life.
+   const b=homeRecord051G3(byId.get

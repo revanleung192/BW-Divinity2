@@ -1,0 +1,12 @@
+Function: anonymous_L32470
+File ID: anonymous_L32470
+Kind: ArrowFunctionExpression
+Lines: 32470-32470
+Parent: overviewNewLife054E
+Bytes: 24
+Parts: 1
+
+Direct call names:
+availableBed054E
+
+Possible callers by name:

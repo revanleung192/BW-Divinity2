@@ -1,4 +1,76 @@
-sacred052D.slotOwners.get(visit.slot.index)===r){
+nimate};
+}
+
+ const sacred052D={
+  ready:false,
+  error:"",
+  slotOwners:new Map(),
+  visits:new Map(),
+  guardian:null,
+  temple:null,
+  rate:.2,
+  clock:0,
+  routeWait:0
+ };
+
+ function manaRate052D(){
+  let faith=0;
+
+  for(const p of civ051.people){
+   if(p.tribe!==0||p.agent.health<=0)continue;
+   const r=emotion052.records.get(p);
+   if(!r||!Number.isFinite(r.values[7]))continue;
+   faith+=Math.max(0,Math.min(100,r.values[7]));
+  }
+
+  return Math.min(1.5,.20+faith*.0008);
+ }
+
+ function sacredSlots052D(){
+  const t=faith052C.temple;
+  if(!t)return [];
+
+  const result=[];
+
+  for(let i=0;i<8;i++){
+   const angle=i*Math.PI/4;
+
+   for(const radius of [4.7,5.4,6.1]){
+    const x=t.x+Math.sin(angle)*radius;
+    const z=t.z+Math.cos(angle)*radius;
+
+    if(!walkable051A(x,z,.48))continue;
+    if(insideFarm(x,z,.42))continue;
+
+    if(result.some(q=>Math.hypot(q.x-x,q.z-z)<1.75))continue;
+
+    result.push({index:i,x,z});
+    break;
+   }
+  }
+
+  return result;
+ }
+
+ function freeSlot052D(p,s){
+  if(sacred052D.slotOwners.has(s.index))return false;
+
+  for(const a of agents){
+   if(a===p.agent||a.grabbed046||a.sleeping051G3)continue;
+
+   if(Math.hypot(a.x-s.x,a.z-s.z)<1.05)return false;
+  }
+
+  return true;
+ }
+
+ function releaseVisit052D(r){
+  const visit=sacred052D.visits.get(r);
+  if(!visit)return;
+
+  sacred052D.visits.delete(r);
+
+  if(sacred052D.slotOwners.get(visit.slot.index)===r){
    sacred052D.slotOwners.delete(visit.slot.index);
   }
 
@@ -123,78 +195,3 @@ sacred052D.slotOwners.get(visit.slot.index)===r){
 
   if(visit.duration>28){
    abort();
-   return;
-  }
-
-  if(visit.phase==="walk"){
-   if(visit.duration>23){
-    abort();
-    return;
-   }
-
-   const result=moveLeisure051G5(
-    r,dt,Math.max(.85,a.speed*.78),.65
-   );
-
-   if(result<0){
-    abort();
-    return;
-   }
-
-   p.activity="前往神殿朝拜";
-
-   if(result!==1)return;
-
-   if(Math.hypot(a.x-visit.slot.x,a.z-visit.slot.z)>1.12){
-    abort();
-    return;
-   }
-
-   if(f.action||f.today>=3||emotion052.clock<f.next){
-    abort();
-    return;
-   }
-
-   const t=faith052C.temple;
-
-   a.g.rotation.y=Math.atan2(t.x-a.x,t.z-a.z);
-
-   visit.phase="worship";
-   r.mode="templePray052D";
-   r.path=[];
-   r.clock=0;
-
-   beginFaith052C(p,f,personalFaith052C(emotion),true);
-
-   f.action.sacred052D=true;
-   f.action.duration=3.15;
-
-   p.activity="在神殿前朝拜";
-
-   return;
-  }
-
-  if(visit.phase==="worship"){
-   if(!f.action?.sacred052D||
-      Math.hypot(a.x-visit.slot.x,a.z-visit.slot.z)>1.15){
-    abort();
-    return;
-   }
-
-   const t=faith052C.temple;
-
-   a.g.rotation.y=Math.atan2(t.x-a.x,t.z-a.z);
-
-   const action=f.action;
-
-   action.elapsed=Math.min(action.duration,action.elapsed+dt);
-
-   const q=action.elapsed/action.duration;
-   const bow=Math.sin(q*Math.PI);
-
-   a.g.rotation.x=visit.tilt+.27*bow;
-   p.activity="在神殿前朝拜";
-
-   if(action.elapsed>=action.duration){
-    completeFaith052C(p,f,emotion);
- 

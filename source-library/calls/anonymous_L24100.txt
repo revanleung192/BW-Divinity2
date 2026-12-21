@@ -1,0 +1,13 @@
+Function: anonymous_L24100
+File ID: anonymous_L24100
+Kind: ArrowFunctionExpression
+Lines: 24100-24103
+Parent: anonymous_L24098
+Bytes: 70
+Parts: 1
+
+Direct call names:
+say
+updatePreview
+
+Possible callers by name:

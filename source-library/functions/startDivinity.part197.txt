@@ -1,4 +1,53 @@
-)*names.length);
+ w.history.push({
+   tribe,day:g.day,message:String(message).slice(0,240)
+  });
+
+  if(w.history.length>160)w.history.shift();
+
+  eventLife054B(tribe,message,parents,true);
+ }
+
+ function familyParents054E(relation){
+  const a=personLife054B(relation.a);
+  const b=personLife054B(relation.b);
+
+  if(!a||!b||a.tribe!==b.tribe)return null;
+
+  const la=lifeRecord054B(a),lb=lifeRecord054B(b);
+
+  if(!la||!lb||la.family!==relation.family||
+     lb.family!==relation.family||la.sex===lb.sex)return null;
+
+  const mother=la.sex==="F"?a:b;
+  const father=la.sex==="M"?a:b;
+
+  return {mother,father,tribe:a.tribe};
+ }
+
+ function household054E(mother,father){
+  const a=homeRecord051G3(mother)?.house;
+  const b=homeRecord051G3(father)?.house;
+
+  return a&&a===b?a:null;
+ }
+
+ function childBeds054E(key){
+  const w=lifeWorld054E();
+
+  return w.children.filter(c=>c.home===key).length+
+   w.pregnancies.filter(p=>p.home===key).length;
+ }
+
+ function availableBed054E(h){
+  return h.capacity-h.residents.length-childBeds054E(h.key);
+ }
+
+ function childName054E(id,sex){
+  const names=sex==="F"?
+   ["安娜","伊芙","莉娜","艾莉","露西","希雅","梅雅","米娜","芙蕾","娜拉","艾拉","索菲"]:
+   ["里奧","艾文","諾亞","伊恩","洛克","凱恩","雷恩","亞倫","米洛","奧斯","卡爾","羅恩"];
+
+  const index=Math.floor(seedLife054B(id,64)*names.length);
 
   let value=names[index];
 
@@ -120,69 +169,4 @@
   const w=lifeWorld054E();
   const g=getGeneration054B();
 
-  for(let i=w.pregnancies.length-1;i>=0;i--){
-   const p=w.pregnancies[i];
-
-   if(day>=p.due&&birth054E(p,day)){
-    w.pregnancies.splice(i,1);
-   }
-  }
-
-  for(const c of w.children){
-   const days=day-c.bornDay;
-
-   if(days<=0||days>54||days%3!==0)continue;
-    const age=days/3;
-
-   if([3,7,13,18].includes(age)){
-    recordNewLife054E(
-     c.tribe,
-     (age===18?"🎓 ":"🎂 ")+c.name+
-     " 已滿 "+age+" 歲，進入"+stage054E(age)+"階段。"
-    );
-   }
-  }
-
-  for(const r of g.relations.values()){
-   beginPregnancy054E(r,day);
-  }
- }
-
- function syncFamilyHomes054E(){
-  const w=lifeWorld054E();
-
-  for(const item of [...w.children,...w.pregnancies]){
-if(item.id&&independent054H(item))continue;
-   const mother=personLife054B(item.mother);
-   const father=personLife054B(item.father);
-
-   if(!mother||!father)continue;
-
-   const target=household054E(mother,father);
-
-   if(!target||target.key===item.home)continue;
-
-   if(availableBed054E(target)>=1){
-    item.home=target.key;
-   }
-  }
- }
-
- function materialChild054E(color){
-  const w=lifeWorld054E();
-
-  if(!w.materials.has(color)){
-   w.materials.set(color,new THREE.MeshStandardMaterial({
-    color,roughness:.97,flatShading:true
-   }));
-  }
-
-  return w.materials.get(color);
- }
-
- function buildChild054E(c,index){
-  const w=lifeWorld054E();
-
-  if(!w.geometry){
-   w.geometry={
-    box:new THREE.BoxGe
+  for(let i=w.pregn

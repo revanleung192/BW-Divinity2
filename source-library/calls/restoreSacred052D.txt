@@ -1,7 +1,7 @@
 Function: restoreSacred052D
 File ID: restoreSacred052D
 Kind: FunctionDeclaration
-Lines: 22791-22828
+Lines: 22860-22897
 Parent: startDivinity
 Bytes: 890
 Parts: 1

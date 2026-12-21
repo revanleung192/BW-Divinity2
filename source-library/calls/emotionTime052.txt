@@ -1,7 +1,7 @@
 Function: emotionTime052
 File ID: emotionTime052
 Kind: FunctionDeclaration
-Lines: 18762-18782
+Lines: 18831-18851
 Parent: startDivinity
 Bytes: 383
 Parts: 1
@@ -15,7 +15,7 @@ hour051
 mealDay051G4
 
 Possible callers by name:
-anonymous_L21212
+anonymous_L21281
 eventEmotion052
 receiveWitness052B
 restoreFaith052C

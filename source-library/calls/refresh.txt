@@ -1,7 +1,7 @@
 Function: refresh
 File ID: refresh
 Kind: FunctionDeclaration
-Lines: 21149-21155
+Lines: 21218-21224
 Parent: setupHotbar052B
 Bytes: 114
 Parts: 1
@@ -11,8 +11,8 @@ paint
 requestAnimationFrame
 
 Possible callers by name:
-anonymous_L25753__2
-anonymous_L25769
+anonymous_L25822__2
+anonymous_L25838
 mount
 mount__2
 onclick__12

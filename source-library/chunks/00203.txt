@@ -1,4 +1,70 @@
-ew Life",e);
+近":
+    m.index===4?"成年，等待職業登記":
+    m.index===3?"觀察及學習生活技能":
+    moving?"在住宅附近玩耍":"休息及觀察";
+  }
+ }
+
+ function updateNewLife054E(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     !home051G3.ready||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const g=getGeneration054B();
+  if(!g.ready)return;
+
+  const w=lifeWorld054E();
+
+  try{
+      adultUpdate056B(dt);
+const step=Math.min(.15,dt);
+
+   w.clock+=step;
+   w.timer+=step;
+
+   if(w.lastDay===null)w.lastDay=g.day;
+
+   if(g.day>w.lastDay){
+    const previous=w.lastDay;
+    w.lastDay=g.day;
+
+    for(let day=previous+1;day<=g.day;day++){
+     processNewDay054E(day);
+    }
+   }
+
+   if(w.timer>=3){
+    w.timer=0;
+    syncFamilyHomes054E();
+   }
+
+   const hour=hour051();
+
+   for(const c of w.children){
+    const age=childAge054E(c);
+    const index=childIndex054E(age);
+
+    let m=w.models.get(c.id);
+
+    if(!m||m.index!==index){
+     if(m)w.root.remove(m.root);
+
+     m=buildChild054E(c,index);
+     w.models.set(c.id,m);
+    }
+
+    const home=home051G3.houses.find(h=>
+     h.key===c.home&&h.tribe===c.tribe
+    );
+
+    updateChild054E(c,m,home,step,hour);
+   }
+
+  }catch(e){
+   const msg=String(e.message||e);
+
+   if(w.error!==msg)console.warn("DIVINITY New Life",e);
    w.error=msg;
   }
  }
@@ -99,65 +165,4 @@ ew Life",e);
   }
 
   for(const item of data.lastBirth){
-   if(!Array.isArray(item)||item.length!==2||
-      !families.has(item[0])||births.has(item[0])||
-      !integer(item[1],0,day)){
-    fail("生育間隔");
-   }
-
-   births.add(item[0]);
-
-   const recent=data.children.filter(c=>c.family===item[0])
-    .reduce((n,c)=>Math.max(n,c.bornDay),-1);
-
-   if(recent!==item[1])fail("最近出生日期");
-  }
-
-  for(const c of data.children){
-   if(!births.has(c.family))fail("缺少家庭出生記錄");
-  }
-
-  for(const e of data.history){
-   if(!e||![0,1].includes(e.tribe)||
-      !integer(e.day,0,day)||
-      typeof e.message!=="string"||e.message.length>240){
-    fail("成長歷史");
-   }
-  }
-
-  return true;
- }
-
- function restoreNewLife054E(data){
-  const w=lifeWorld054E();
-  const g=getGeneration054B();
-
-  validateNewLife054E(
-   data,snapshotGenerations054B(),civ051.people
-  );
-
-  for(const m of w.models.values())w.root.remove(m.root);
-
-  w.models.clear();
-  w.opened.clear();
-  w.children=[];
-  w.pregnancies=[];
-  w.lastBirth.clear();
-  w.history=[];
-  w.next=1;
-  w.timer=0;
-  w.clock=0;
-  w.error="";
-  w.lastDay=g.day;
-
-  if(!data)return;
-
-  w.next=data.next;
-  w.children=data.children.map(c=>({...c}));
-  w.pregnancies=data.pregnancies.map(p=>({...p}));
-  w.lastBirth=new Map(data.lastBirth);
-  w.history=data.history.map(e=>({...e}));
- }
-
- function overviewNewLife054E(nodes,line,text){
-  const w=lifeW
+   if(!Array.isArray(it

@@ -1,4 +1,60 @@
-Integer(p.job)&&p.job>=0&&p.job<=7&&
+dSupply053A(tribe,kind,except)<
+    expansion053.types.house[kind]);
+ }
+
+ function suitableCarrier053A(p){
+if(p?.agent?.builder053B)return false;
+
+  const a=p.agent;
+  const h=hour051();
+
+  if(!a||p.job!==4||p.tribe<0||p.tribe>1||
+     !a.g?.visible||a.grabbed046||
+     a.recovering047||a.sleeping051G3||
+     a.health<=0||p.energy<20||p.hunger<27||
+     a.leisure051G5||a.praying052C||
+     a.reaction052A)return false;
+
+  if(!((h>=7&&h<11.8)||(h>=13&&h<16.8)))return false;
+
+  if(logistics051A.workers.has(p)||
+     labor051B.workers.has(p)||
+     industry051C.workers.has(p))return false;
+
+  if(mealBusy051G4(p)||mealNight051G4(p))return false;
+
+  const home=homeRecord051G3(p);
+
+  if(home&&(home.inside||home.hold||home.mode!=="day"))return false;
+
+  const leisure=leisure051G5.records.get(p);
+
+  if(leisure&&leisure.mode!=="idle")return false;
+
+  return true;
+ }
+
+ 
+// DIVINITY_WORKFORCE_077_RC2
+const workforce077RC2={
+ manual:false,
+ ids:[0,1,3,4,5,6],
+ labels:["🌾 農夫","🪓 伐木工","🎣 漁夫","📦 搬運工","🔨 建築工","🙏 信徒"],
+ targets:[0,0,0,0,0,0],
+ draft:null,
+ lastClock:-1,
+ next:0,
+ panel:null,
+ body:null,
+ ready:false,
+ changed:0,
+ message:"沿用原有自動就業",
+ key:"divinity_workforce077_rc2_preferences"
+};
+
+function people077RC2(){
+ return civ051.people.filter(p=>p&&p.tribe===0&&
+  Number.isInteger(p.job)&&p.job>=0&&p.job<=7&&
   p.dead!==true&&p.alive!==false);
 }
 
@@ -89,61 +145,4 @@ function load077RC2(){
      saved.targets.length===6&&saved.targets.every(n=>
       Number.isSafeInteger(n)&&n>=0&&n<=100000)){
    w.targets=saved.targets.slice();
-   w.message="已讀取之前的目標配額；目前仍為自動模式";
-  }
- }catch(e){}
- w.ready=true;
- return true;
-}
-
-
-// DIVINITY_WORKFORCE_077_RC3
-
-function nativeAge077RC3(p){
- const original=age077RC2(p);
- if(original!==null)return original;
- const secondary=[
-  p.life054B?.age,
-  p.life054B?.years,
-  p.age054B,
-  p.agent?.age054B,
-  p.agent?.life054B?.age,
-  p.profile?.age,
-  p.demographics?.age
- ];
- for(const value of secondary){
-  if(typeof value==="number"&&Number.isFinite(value)&&
-     value>=0&&value<=130)return value;
- }
- return null;
-}
-
-
-// DIVINITY DEV3 native workforce bridge
-function roster078D3(){
- const all=people077RC2().filter(p=>
-  p&&p.tribe===0&&p.alive!==false&&p.dead!==true
- );
- const allowed=new Set(all);
- let result=null;
- try{
-  if(typeof quotaPeople056A==="function"){
-   const original=quotaPeople056A(0);
-   if(Array.isArray(original)){
-    const people=original.filter(p=>allowed.has(p));
-    if(people.length>0||original.length===0){
-     result=new Set(people);
-    }
-   }
-  }
- }catch(e){}
- return {all,native:result};
-}
-
-function eligibility078D3(p,data){
- if(!p||p.tribe!==0||p.dead===true||p.alive===false||
-    p.child===true||p.isChild===true||p.infant===true||
-    p.isBaby===true||p.job===2)return false;
- if(data.native!==null&&!data.native.has(p))return false;
- const age=nativeAge077RC3(p);
- if(typeof age==="numbe
+   w.message="已讀取

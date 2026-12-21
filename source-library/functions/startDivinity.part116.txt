@@ -1,4 +1,40 @@
-|
+|!Number.isSafeInteger(m.day)||m.day<0||m.day>1e9||
+       typeof m.relative!=="boolean"||
+       !Number.isInteger(m.minute)||m.minute<0||m.minute>=1440||
+       typeof m.text!=="string"||m.text.length>180||
+       !["meal","chat","walk","shade","sleep","hungry",
+        "grab","release","throw","heal","thunder","gift","prayer"].includes(m.kind)||
+       !Array.isArray(m.changes)||m.changes.length!==8||
+       !m.changes.every(n=>valid(n,-100,100))){
+     throw Error("村民事件記憶資料無效。");
+    }
+   }
+  }
+
+  data.people.forEach((r,i)=>{
+   if(!r||r.id!==roster056BP1[i].id||
+      ![0,1].includes(r.tribe)||
+      peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
+      !valid(r.health,0,100)||
+      !Array.isArray(r.values)||r.values.length!==8||
+      !r.values.every(n=>valid(n,0,100))){
+    throw Error("村民情緒資料無效："+(i+1));
+   }
+
+   checkMemories(r.daily,24);
+   checkMemories(r.important,12);
+
+   if(!r.counts||!["throws","heals","thunder"].every(k=>
+    Number.isSafeInteger(r.counts[k])&&
+    r.counts[k]>=0&&r.counts[k]<1e9
+   )){
+    throw Error("村民神明互動統計無效。");
+   }
+
+   if(!r.cooldown||typeof r.cooldown!=="object"||
+      Array.isArray(r.cooldown)||
+      Object.keys(r.cooldown).some(k=>
+       !["meal","chat","walk","shade","sleep","hungry","healReward","gift"].includes(k)||
        !valid(r.cooldown[k],0,data.clock)
       )){
     throw Error("村民情緒事件冷卻資料無效。");
@@ -101,41 +137,4 @@ restoreFaith052C(data?.faith052C);
     "%;background:"+color+";border-radius:8px";
 
    track.appendChild(fill);
-   parent.appendChild(track);
-  }
-
-  function mean(i){
-   return records.reduce((sum,q)=>sum+q.values[i],0)/records.length;
-  }
-
-  section(summary,"❤️ 我方村民情緒");
-
-  line(summary,"平均快樂",mean(0).toFixed(1)+"%");
-  line(summary,"平均恐懼",mean(1).toFixed(1)+"%");
-  line(summary,"平均信任",mean(2).toFixed(1)+"%");
-  line(summary,"平均安全感",mean(6).toFixed(1)+"%");
-  line(summary,"平均個人信仰",mean(7).toFixed(1)+"%");
-
-  line(summary,"感到害怕",records.filter(q=>q.values[1]>=55).length+" 人");
-  line(summary,"感到憤怒",records.filter(q=>q.values[4]>=60).length+" 人");
-  line(summary,"受傷村民",records.filter(q=>q.p.agent.health<100).length+" 人");
-
-  section(details,"❤️ 個人精神狀態");
-
-  line(details,"當前心情",moodEmotion052(r));
-  line(details,"對神明的看法",opinionEmotion052(r));
-  line(details,"實際健康",person.agent.health.toFixed(1)+"%");
-
-  bar(details,person.agent.health,"#df8f82");
-
-  r.values.forEach((n,i)=>{
-   line(details,emotion052.icons[i]+" "+emotion052.labels[i],n.toFixed(1)+"%");
-   bar(details,n,emotion052.colors[i]);
-  });
-
-  section(details,"🖐️ 神明互動記錄");
-  line(details,"被神明拋擲",r.counts.throws+" 次");
-  line(details,"接受治療",r.counts.heals+" 次");
-  line(details,"受到神罰",r.counts.thunder+" 次");
-
-  funct
+   parent.appendC

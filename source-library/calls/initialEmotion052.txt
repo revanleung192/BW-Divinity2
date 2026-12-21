@@ -1,7 +1,7 @@
 Function: initialEmotion052
 File ID: initialEmotion052
 Kind: FunctionDeclaration
-Lines: 18721-18746
+Lines: 18790-18815
 Parent: startDivinity
 Bytes: 411
 Parts: 1
@@ -10,5 +10,5 @@ Direct call names:
 homeRecord051G3
 
 Possible callers by name:
-anonymous_L19210
+anonymous_L19279
 syncEmotion052

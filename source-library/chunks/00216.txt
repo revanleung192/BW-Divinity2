@@ -1,4 +1,30 @@
-x solid #44645f;background:#0b1d26");
+;padding:12px;box-sizing:border-box;"+
+    "font:13px/1.6 Microsoft JhengHei,sans-serif;color:#dbe8dc");
+  dlg.id="workforcePanel056A";
+  const panel=el("div",undefined,
+    "width:min(460px,96vw);max-height:92vh;overflow:auto;"+
+    "border:1px solid #d4b77888;background:linear-gradient(155deg,#1b3c36,#10232b);"+
+    "border-radius:16px;box-shadow:0 18px 70px #0009;"+
+    "padding:18px;box-sizing:border-box;overscroll-behavior:contain");
+  dlg.appendChild(panel);
+  const head=el("div",undefined,
+    "display:flex;justify-content:space-between;align-items:center;gap:8px");
+  head.appendChild(el("div","🏘️ 曙光部族 · 職業管理",
+    "font-weight:bold;font-size:18px;color:#efd296"));
+  head.appendChild(btn("✕",()=>dlg.remove()));
+  panel.appendChild(head);
+    adultInfo056B(panel);
+  panel.appendChild(el("div","VILLAGE WORKFORCE MANAGEMENT",
+    "font-size:10px;letter-spacing:2px;color:#91b5b5;margin:3px 0 12px"));
+  const mode=el("div","","font-size:12px;color:#a6d9b3;margin:8px 0");
+  panel.appendChild(mode);
+  const cards=el("div",undefined,
+    "display:grid;grid-template-columns:repeat(3,1fr);gap:7px");
+  const values=[];
+  for(const label of ["工作人口","目標合計","剩餘／空缺"]){
+    const cell=el("div",undefined,
+      "text-align:center;padding:10px 3px;border-radius:9px;"+
+      "border:1px solid #44645f;background:#0b1d26");
     cell.appendChild(el("div",label,"font-size:11px;color:#9ebbbd"));
     const v=el("div","0","font-size:22px;color:#e8ce9c;font-weight:bold");
     values.push(v);cell.appendChild(v);cards.appendChild(cell);
@@ -67,43 +93,4 @@ x solid #44645f;background:#0b1d26");
     "display:flex;flex-wrap:wrap;gap:6px;margin:12px 0");
   function install(v){
     draft=v.slice();
-    for(let i=0;i<7;i++)entries[i].input.value=String(draft[i]);
-    render();
-  }
-  presets.append(
-    btn("平均分配",()=>install(quotaPreset056A(
-      quotaPeople056A().length,[0,1,2,3,4,5,6]))),
-    btn("資源型",()=>install(quotaPreset056A(
-      quotaPeople056A().length,[1,2,3]))),
-    btn("目前配置",()=>install(
-      quotaCounts056A(quotaPeople056A()).slice(0,7))),
-    btn("清空",()=>install(Array(7).fill(0)))
-  );
-  panel.appendChild(presets);
-
-  const message=el("div","",
-    "font-size:12px;white-space:pre-line;color:#e8c187;margin:8px 0");
-  panel.appendChild(message);
-  const actions=el("div",undefined,
-    "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px");
-  const auto=btn("恢復自主經濟",()=>{
-    q.active=false;e.enabled[0]=true;
-    q.timer=0;
-    notify("🧠 已停止固定職業配置，恢復自主經濟。");
-    dlg.remove();
-  });
-  const apply=btn("確認職業分配",()=>{
-    try{
-      const next=entries.slice(0,7).map(x=>x.input.valueAsNumber);
-      quotaSet056A(next);
-      notify("🏘️ 職業配置已保存，村民將在安全時段陸續轉職。");
-      dlg.remove();
-    }catch(err){
-      message.textContent=String(err.message||err);
-    }
-  },true);
-  auto.style.flex="1";apply.style.flex="1";
-  actions.append(auto,apply);panel.appendChild(actions);
-
-  panel.appendChild(el("div",
-    "
+    for(let i=0;i<7;i++)en

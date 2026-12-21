@@ -1,7 +1,7 @@
 Function: lockedBuild053B
 File ID: lockedBuild053B
 Kind: FunctionDeclaration
-Lines: 26688-26691
+Lines: 26757-26760
 Parent: startDivinity
 Bytes: 104
 Parts: 1
@@ -9,7 +9,7 @@ Parts: 1
 Direct call names:
 
 Possible callers by name:
-anonymous_L26288
+anonymous_L26357
 dispatch
 releaseSite053A
 reviewExpansion053

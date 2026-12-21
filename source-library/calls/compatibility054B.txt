@@ -1,7 +1,7 @@
 Function: compatibility054B
 File ID: compatibility054B
 Kind: FunctionDeclaration
-Lines: 30504-30508
+Lines: 30573-30577
 Parent: startDivinity
 Bytes: 108
 Parts: 1

@@ -1,4 +1,36 @@
-anel.style.cssText=
+nst lookup=id=>relatives.get(id);
+      require(related056BP1(0,4,lookup),"父母未受保護");
+      require(related056BP1(4,5,lookup),"兄弟姊妹未受保護");
+      require(related056BP1(0,6,lookup),"祖父母未受保護");
+      require(related056BP1(4,7,lookup),"同母親屬未受保護");
+      require(!related056BP1(1,2,lookup),"非親屬被誤判");
+    });
+    test("正式工作名冊未被替換",()=>{
+      require(civ051.people===original&&
+        civ051.people.length===initialLength,
+        "正式名冊出現意外變化");
+    });
+  }catch(e){
+    failed++;
+    lines.push("✗ 測試初始化："+String(e?.message||e));
+  }
+  lines.push("","通過："+passed+"　失敗："+failed);
+  lines.push("此為資料驗證測試，不代表已完成成年就業。");
+  return {lines,passed,failed};
+}
+
+function showPopulationTest056BP1(){
+  const old=document.getElementById("populationTest056BP1");
+  if(old){old.remove();return;}
+  const result=populationTest056BP1();
+  const overlay=document.createElement("div");
+  overlay.id="populationTest056BP1";
+  overlay.style.cssText=
+    "position:fixed;inset:0;z-index:10000;display:flex;"+
+    "align-items:center;justify-content:center;background:#020b13aa;"+
+    "padding:14px;box-sizing:border-box;pointer-events:auto;";
+  const panel=document.createElement("div");
+  panel.style.cssText=
     "width:min(490px,96vw);max-height:90vh;overflow:auto;"+
     "background:linear-gradient(155deg,#1d3c37,#10232c);"+
     "border:1px solid #d5b77588;border-radius:15px;padding:19px;"+
@@ -59,51 +91,4 @@ function populationButton056BP1(root){
     "cursor:pointer;background:#244a42;color:#d4e9d8;"+
     "border:1px solid #638a77;border-radius:7px;font-size:12px";
   btn.onclick=e=>{
-    e.stopPropagation();showPopulationTest056BP1();
-  };
-  root.appendChild(btn);
-}
-window.addEventListener('keydown',function(e){if(e.code!=='KeyU'||!e.altKey||!e.shiftKey||e.ctrlKey||e.metaKey||e.repeat)return;if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;if(typeof memory050!=='undefined'&&memory050?.open)return;e.preventDefault();showPopulationTest056BP1();});
-
-function progressRelation054B(p,q,r){
-  const g=getGeneration054B();
-  const a=lifeRecord054B(p),b=lifeRecord054B(q);
-
-  if(!a||!b)return;
-
-  const adult=currentAge054B(a)>=18&&currentAge054B(b)>=18;
-  const compatible=adult&&a.sex!==b.sex&&p.tribe===q.tribe&&!kinGuard056BP1(p,q);
-
-  if(r.last!==g.day){
-   r.last=g.day;
-   r.today=0;
-  }
-
-  const chatting=/聊天|交談|社交|談話/.test(
-   String(p.activity||"")+" "+String(q.activity||"")
-  );
-
-  const amount=chatting?2.0:.48;
-  const gain=Math.max(0,Math.min(amount,20-r.today));
-
-  if(gain>0){
-   const before=r.friendship;
-
-   r.friendship=Math.min(100,r.friendship+gain);
-   r.today+=gain;
-   r.contacts++;
-
-   if(before<45&&r.friendship>=45){
-    eventLife054B(
-     p.tribe,
-     "👥 "+lifeName054B(p)+" 與 "+lifeName054B(q)+" 成為朋友。",
-     [p,q]
-    );
-   }
-
-   if(compatible&&
-      (a.partner===null||a.partner===q.id)&&
-      (b.partner===null||b.partner===p.id)){
-    const factor=compatibility054B(p.id,q.id);
-
-    r.ab=Math.
+    e.stopPropagation();showPopulationTest056BP

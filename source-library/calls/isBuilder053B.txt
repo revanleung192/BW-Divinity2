@@ -1,7 +1,7 @@
 Function: isBuilder053B
 File ID: isBuilder053B
 Kind: FunctionDeclaration
-Lines: 26693-26695
+Lines: 26762-26764
 Parent: startDivinity
 Bytes: 75
 Parts: 1
@@ -9,5 +9,5 @@ Parts: 1
 Direct call names:
 
 Possible callers by name:
-anonymous_L28571
+anonymous_L28640
 eligibleBuilder053B

@@ -1,4 +1,70 @@
-anger,sad,safe,faith]=r.values;
+e.top||oldStyle.top;
+    }
+
+    bar.style.zIndex=oldStyle.zIndex==="auto"?"35":oldStyle.zIndex;
+   }else{
+    bar.style.margin="0 auto 6px";
+    bar.style.position="relative";
+   }
+
+   original.parentNode.insertBefore(bar,original);
+   original.style.setProperty("display","none","important");
+  }else{
+   bar.style.position="fixed";
+   bar.style.left="50%";
+   bar.style.transform="translateX(-50%)";
+   bar.style.bottom="108px";
+   bar.style.zIndex="35";
+   document.body.appendChild(bar);
+
+   console.warn("Witness: using fallback shortcut bar position.");
+  }
+
+  window.addEventListener("keydown",e=>{
+   if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+   const key=String(e.key||"").toUpperCase();
+
+   if(buttons.has(key))observeKey(key);
+  },true);
+
+  let last=0;
+
+  function refresh(now){
+   if(now-last>400){
+    last=now;
+    paint();
+   }
+   requestAnimationFrame(refresh);
+  }
+
+  witness052B.bar=bar;
+  paint();
+  requestAnimationFrame(refresh);
+ }
+
+ try{
+  setupHotbar052B();
+ }catch(err){
+  console.warn("Witness hotbar",err);
+  witness052B.error=String(err.message||err);
+ }
+
+
+// DIVINITY_FAITH_FEAR_052C
+
+ const faith052C={
+  records:new Map(),
+  temple:null,
+  day:emotionTime052().day,
+  last:emotion052.clock,
+  pulse:0,
+  check:0,
+  error:"",
+  manaCap:100
+ };
+
+ function personalFaith052C(r){
+  const [joy,fear,trust,thanks,anger,sad,safe,faith]=r.values;
 
   const love=clampEmotion052(
    trust*.52+thanks*.28+safe*.12+joy*.08-anger*.18
@@ -125,71 +191,4 @@ anger,sad,safe,faith]=r.values;
   return Number.isFinite(a.x)&&Number.isFinite(a.z);
  }
 
- function cancelFaith052C(p,f){
-  f.action=null;
-
-  if(p.agent?.praying052C)p.agent.praying052C=null;
- }
-
- function beginFaith052C(p,f,d,near){
-  const a=p.agent;
-
-  f.action={
-   x:a.x,
-   z:a.z,
-   elapsed:0,
-   duration:near?2.2:1.55,
-   temple:near,
-   type:d.type
-  };
-
-  a.praying052C=f.action;
-  f.last=near?"🏛️ 神殿附近祈禱中":"🙏 個人祈禱中";
-
-  try{showIcon052A(p,"🙏",near?2.3:1.7)}catch(e){}
- }
-
- function completeFaith052C(p,f,r){
-  const action=f.action;
-  if(!action)return;
-
-  const near=action.temple;
-  const d=personalFaith052C(r);
-
-  const raw=near?
-   .45+.0095*d.faith:
-   .15+.0045*d.faith;
-
-  const factor=d.dread>d.love?
-   Math.max(.70,1-r.values[4]*.003):1;
-
-  const requested=raw*factor;
-  const before=Number(state.mana);
-
-  let gained=0;
-
-  if(Number.isFinite(before)&&before>=0&&before<faith052C.manaCap){
-   const after=Math.min(faith052C.manaCap,before+requested);
-   state.mana=after;
-   gained=after-before;
-  }
-
-  f.total++;
-  f.today++;
-  f.mana+=gained;
-  f.todayMana+=gained;
-
-  if(near)f.templeTotal++;
-
-  f.last=near?"🏛️ 完成神殿附近祈禱":"🙏 完成個人祈禱";
-
-  const text=f.last+"・"+
-   (gained>.0001?"貢獻神力 +"+gained.toFixed(2):"神力已滿");
-
-  eventEmotion052(
-   r,"prayer",text,
-   [near?.6:.3,-.2,0,0,0,-.15,.25,near?.22:.10],
-   false
-  );
-
-  f.next=emotion
+ function 

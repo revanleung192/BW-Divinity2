@@ -1,7 +1,7 @@
 Function: canFinish053C
 File ID: canFinish053C
 Kind: FunctionDeclaration
-Lines: 29251-29294
+Lines: 29320-29363
 Parent: startDivinity
 Bytes: 1034
 Parts: 1

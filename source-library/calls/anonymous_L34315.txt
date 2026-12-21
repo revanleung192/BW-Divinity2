@@ -1,0 +1,17 @@
+Function: anonymous_L34315
+File ID: anonymous_L34315
+Kind: ArrowFunctionExpression
+Lines: 34315-34324
+Parent: quotaOpen056A
+Bytes: 295
+Parts: 1
+
+Direct call names:
+.map
+.remove
+.slice
+String
+notify
+quotaSet056A
+
+Possible callers by name:

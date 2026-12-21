@@ -1,0 +1,13 @@
+Function: anonymous_L27922
+File ID: anonymous_L27922
+Kind: ArrowFunctionExpression
+Lines: 27922-27925
+Parent: createPanel059
+Bytes: 63
+Parts: 1
+
+Direct call names:
+refreshPanel059
+spawnInstant059
+
+Possible callers by name:

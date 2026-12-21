@@ -1,4 +1,61 @@
-scale*Math.pow(.55,hops)*distanceFactor*social
+sparent&&mat.opacity<.86||
+      mat.depthWrite===false)continue;
+
+   const geo=mesh.geometry;
+
+   if(geo){
+    if(!geo.boundingBox)geo.computeBoundingBox();
+
+    if(geo.boundingBox){
+     const box=geo.boundingBox.clone().applyMatrix4(mesh.matrixWorld);
+     const size=box.getSize(new THREE.Vector3());
+
+     if(size.y<.65||Math.max(size.x,size.z)<.22)continue;
+    }
+   }
+
+   witness052B.blocked++;
+   return false;
+  }
+
+  return true;
+ }
+
+ function trimWitness052B(){
+  const now=emotion052.clock;
+
+  witness052B.events=witness052B.events.filter(e=>
+   now>=e.at&&now-e.at<=72
+  ).slice(-96);
+
+  const live=new Set(witness052B.events.map(e=>e.id));
+
+  for(const r of witness052B.records.values()){
+   for(const id of r.known.keys()){
+    if(!live.has(id))r.known.delete(id);
+   }
+  }
+ }
+
+ function receiveWitness052B(p,e,hops,from,distanceFactor=1){
+  const r=witnessRecord052B(p);
+  const emotion=emotion052.records.get(p);
+
+  if(!emotion||r.known.has(e.id)||p.id===e.subject)return false;
+
+  const subject=civ051.people.find(x=>x.id===e.subject);
+  const definition=witnessDefs052B[e.kind];
+
+  if(!subject||!definition)return false;
+
+  const friend=bondWitness052B(p,subject);
+  const relation=friendWeight052B(friend);
+
+  const social=from?
+   .75+.25*Math.min(1,bondWitness052B(p,from)/60):1;
+
+  const weight=Math.min(1.7,
+   relation*e.scale*Math.pow(.55,hops)*distanceFactor*social
   );
 
   const changes=[];
@@ -121,63 +178,4 @@ scale*Math.pow(.55,hops)*distanceFactor*social
     }
    }
 
-   if(!candidates.length)return;
-
-   const friendship=bondWitness052B(a,b);
-   const chance=.45+.35*Math.min(1,friendship/80);
-
-   if(Math.random()>chance)return;
-
-   candidates.sort((u,v)=>
-    (u.hops-v.hops)||(v.e.at-u.e.at)
-   );
-
-   const pick=candidates[0];
-
-   receiveWitness052B(
-    pick.to,pick.e,pick.hops,pick.from,1
-   );
-  }catch(err){
-   witness052B.error=String(err.message||err);
-   console.warn("Witness chat",err);
-  }
- }
-
- function saveWitness052B(){
-  trimWitness052B();
-
-  return {
-   version:1,
-   next:witness052B.next,
-   events:witness052B.events.map(e=>({...e})),
-   people:civ051.people.map(p=>{
-    const r=witnessRecord052B(p);
-
-    return {
-     id:p.id,
-     known:Array.from(r.known,([id,data])=>({
-      id,hops:data.hops
-     })),
-     news:r.news.map(n=>({
-      ...n,
-      changes:n.changes.slice(),
-      time:{...n.time}
-     }))
-    };
-   })
-  };
- }
-
- function validateWitness052B(data,clock,roster056BP1=civ051.people){
-  if(data===undefined)return;
-
-  const ok=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
-  const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
-
-  const fail=()=>{throw Error("目擊事件及傳聞存檔格式無效。")};
-
-  if(!data||data.version!==1||
-     !integer(data.next,1,1e12)||
-     !Array.isArray(data.events)||data.events.length>96||
-     !Array.isArray(data.people)||
-     da
+   if(!candidates.lengt

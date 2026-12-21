@@ -1,7 +1,7 @@
 Function: moveLeisure051G5
 File ID: moveLeisure051G5
 Kind: FunctionDeclaration
-Lines: 17560-17612
+Lines: 17629-17681
 Parent: startDivinity
 Bytes: 1062
 Parts: 1

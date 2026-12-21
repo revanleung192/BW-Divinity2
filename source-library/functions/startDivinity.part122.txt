@@ -1,4 +1,59 @@
-={root,tabs,picker,buttons};
+4c79644"
+  );
+
+  const tabs=uiNode052A("div",
+   "display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px"
+  );
+
+  const buttons=[];
+
+  ["總覽","生活","社交","情緒","記憶"].forEach((label,i)=>{
+   const b=uiButton052A(label,()=>{
+    ui.tab=i;
+    ui.page=0;
+    renderLife051G();
+
+    const scroll=root.parentElement;
+    if(scroll)scroll.scrollTop=0;
+   });
+
+   buttons.push(b);
+   tabs.appendChild(b);
+  });
+
+  const picker=uiNode052A("div",
+   "display:grid;grid-template-columns:31px minmax(0,1fr) 31px;gap:6px;align-items:center;margin-top:8px"
+  );
+
+  function move(direction){
+   const count=selectLife051G.options.length;
+   if(!count)return;
+
+   life051G.selected=(life051G.selected+direction+count)%count;
+   selectLife051G.value=String(life051G.selected);
+
+   ui.page=0;
+   renderLife051G();
+  }
+
+  const prev=uiButton052A("◀",()=>move(-1));
+  const next=uiButton052A("▶",()=>move(1));
+
+  selectLife051G.style.width="100%";
+  selectLife051G.style.minWidth="0";
+  selectLife051G.style.margin="0";
+  selectLife051G.style.fontSize="12px";
+
+  picker.append(prev,selectLife051G,next);
+  root.append(tabs,picker);
+
+  summaryLife051G.parentNode.insertBefore(root,summaryLife051G);
+
+  for(const event of ["pointerdown","pointerup","click","wheel"]){
+   root.addEventListener(event,e=>e.stopPropagation());
+  }
+
+  ui.nav={root,tabs,picker,buttons};
   return ui.nav;
  }
 
@@ -101,62 +156,4 @@ overviewExpansion053(summaryLife051G);
    uiFold052A(body,"📖 活動及移動紀錄",
     subset("base","details"),"base");
 
-   uiFold052A(body,"🏘️ 村莊住宅及飲食統計",
-    [...subset("home","summary"),
-     ...subset("meals","summary"),
-     ...subset("village","summary")],"village");
-  }
-
-  if(ui.tab===2){
-   const social=subset("social","details");
-
-   if(social.length){
-    for(const el of social)body.appendChild(el);
-   }else{
-    const record=leisure051G5.records.get(person);
-
-    if(record){
-     uiLine052A(body,"個人性格",leisure051G5.traits[record.trait]);
-     uiMeter052A(body,"社交滿足",record.social,"#9bcf8b");
-     uiLine052A(body,"聊天次數",record.chats);
-    }
-   }
-
-   uiFold052A(body,"👥 村莊社交統計",
-    subset("social","summary"),"social");
-  }
-
-  if(ui.tab===3){uiEmotion052A(body,r);personalPanelFaith052C(body,r);}
-  if(ui.tab===4)uiMemories052A(body,r);
-
-  if(influence052A.error){
-   body.appendChild(uiNode052A("div",
-    "font-size:11px;color:#e9ad82;margin:8px 0",
-    "互動提示："+influence052A.error
-   ));
-  }
-
-  if(emotion052.error){
-   body.appendChild(uiNode052A("div",
-    "font-size:11px;color:#e9ad82;margin:8px 0",
-    "情緒提示："+emotion052.error
-   ));
-  }
-
-  if(parent)parent.scrollTop=scroll;
- }
-
-
-// DIVINITY_WITNESS_052B
-
- const witness052B={
-  next:1,
-  events:[],
-  records:new Map(),
-  error:"",
-  visibleTest:0,
-  blocked:0,
-  bar:null,
-  active:new Map(),
-  newsMode:false,
-  ne
+   uiFol

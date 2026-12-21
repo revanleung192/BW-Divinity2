@@ -1,7 +1,7 @@
 Function: ranch062A
 File ID: ranch062A
 Kind: FunctionDeclaration
-Lines: 28385-28403
+Lines: 28454-28472
 Parent: startDivinity
 Bytes: 564
 Parts: 1

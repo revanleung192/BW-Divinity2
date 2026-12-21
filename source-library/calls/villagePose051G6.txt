@@ -1,7 +1,7 @@
 Function: villagePose051G6
 File ID: villagePose051G6
 Kind: FunctionDeclaration
-Lines: 18548-18588
+Lines: 18617-18657
 Parent: startDivinity
 Bytes: 852
 Parts: 1

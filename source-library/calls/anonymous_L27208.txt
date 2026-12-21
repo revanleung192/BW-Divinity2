@@ -1,0 +1,11 @@
+Function: anonymous_L27208
+File ID: anonymous_L27208
+Kind: ArrowFunctionExpression
+Lines: 27208-27208
+Parent: overviewIndustry057
+Bytes: 19
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

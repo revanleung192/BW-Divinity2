@@ -1,0 +1,13 @@
+Function: anonymous_L33555
+File ID: anonymous_L33555
+Kind: ArrowFunctionExpression
+Lines: 33555-33561
+Parent: ledgerSnapshot055E
+Bytes: 165
+Parts: 1
+
+Direct call names:
+.map
+ledgerSample055E
+
+Possible callers by name:

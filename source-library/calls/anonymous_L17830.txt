@@ -1,0 +1,12 @@
+Function: anonymous_L17830
+File ID: anonymous_L17830
+Kind: ArrowFunctionExpression
+Lines: 17830-17831
+Parent: startShade051G5
+Bytes: 66
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

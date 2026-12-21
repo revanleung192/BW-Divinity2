@@ -1,4 +1,67 @@
-;
+wait:0,
+   phase:seedLife054B(c.serial,115)*6.28,
+   active:false,
+   activity:"在住宅內休息"
+  };
+ }
+
+ function childSafe054E(x,z){
+  if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+
+  const y=terrain(x,z);
+
+  return Number.isFinite(y)&&y>.60&&y<25&&
+   !blocked(x,z,.24);
+ }
+
+ function safeSegment054E(a,b){
+  const d=Math.hypot(a.x-b.x,a.z-b.z);
+  const n=Math.max(1,Math.ceil(d/.28));
+
+  let previous=terrain(a.x,a.z);
+
+  for(let i=1;i<=n;i++){
+   const f=i/n;
+   const x=a.x+(b.x-a.x)*f;
+   const z=a.z+(b.z-a.z)*f;
+
+   if(!childSafe054E(x,z))return false;
+
+   const y=terrain(x,z);
+   if(Math.abs(previous-y)>.20)return false;
+   previous=y;
+  }
+
+  return true;
+ }
+
+ function childPoint054E(home,angle,distance){
+  return {
+   x:home.x+Math.sin(angle)*distance,
+   z:home.z+Math.cos(angle)*distance
+  };
+ }
+
+ function entrance054E(home,c){
+  const offset=(seedLife054B(c.serial,122)-.5)*.62;
+
+  for(const side of [offset,0,.42,-.42,.80,-.80]){
+   const p=childPoint054E(home,home.angle+side,3.18);
+
+   if(childSafe054E(p.x,p.z))return p;
+  }
+
+  return null;
+ }
+
+ function childTarget054E(h,m,c){
+  const radius=[3.4,5,7,9,10][m.index];
+  const a=m.root.position;
+
+  for(let i=0;i<8;i++){
+   const angle=h.angle+(Math.random()-.5)*2.70;
+   const distance=2.95+Math.random()*(radius-2.95);
+   const p=childPoint054E(h,angle,distance);
 
    if(Math.hypot(a.x-p.x,a.z-p.z)<.40)continue;
    if(!safeSegment054E(a,p))continue;
@@ -133,78 +196,4 @@
    m.activity=evening?"返回住宅附近":
     m.index===4?"成年，等待職業登記":
     m.index===3?"觀察及學習生活技能":
-    moving?"在住宅附近玩耍":"休息及觀察";
-  }
- }
-
- function updateNewLife054E(dt){
-  if(state.paused||(document.hidden&&!living096?.active)||
-     !Number.isFinite(dt)||dt<=0||
-     !home051G3.ready||
-     typeof memory050!=="undefined"&&memory050?.open)return;
-
-  const g=getGeneration054B();
-  if(!g.ready)return;
-
-  const w=lifeWorld054E();
-
-  try{
-      adultUpdate056B(dt);
-const step=Math.min(.15,dt);
-
-   w.clock+=step;
-   w.timer+=step;
-
-   if(w.lastDay===null)w.lastDay=g.day;
-
-   if(g.day>w.lastDay){
-    const previous=w.lastDay;
-    w.lastDay=g.day;
-
-    for(let day=previous+1;day<=g.day;day++){
-     processNewDay054E(day);
-    }
-   }
-
-   if(w.timer>=3){
-    w.timer=0;
-    syncFamilyHomes054E();
-   }
-
-   const hour=hour051();
-
-   for(const c of w.children){
-    const age=childAge054E(c);
-    const index=childIndex054E(age);
-
-    let m=w.models.get(c.id);
-
-    if(!m||m.index!==index){
-     if(m)w.root.remove(m.root);
-
-     m=buildChild054E(c,index);
-     w.models.set(c.id,m);
-    }
-
-    const home=home051G3.houses.find(h=>
-     h.key===c.home&&h.tribe===c.tribe
-    );
-
-    updateChild054E(c,m,home,step,hour);
-   }
-
-  }catch(e){
-   const msg=String(e.message||e);
-
-   if(w.error!==msg)console.warn("DIVINITY New Life",e);
-   w.error=msg;
-  }
- }
-
- function snapshotNewLife054E(){
-  const w=lifeWorld054E();
-
-  return {
-   version:1,
-   next:w.next,
-   ch
+    moving?"在住宅附近玩耍"

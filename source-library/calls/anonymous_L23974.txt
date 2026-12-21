@@ -1,0 +1,11 @@
+Function: anonymous_L23974
+File ID: anonymous_L23974
+Kind: ArrowFunctionExpression
+Lines: 23974-23974
+Parent: dispatch
+Bytes: 14
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

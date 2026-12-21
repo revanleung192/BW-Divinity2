@@ -1,0 +1,11 @@
+Function: anonymous_L23886
+File ID: anonymous_L23886
+Kind: ArrowFunctionExpression
+Lines: 23886-23886
+Parent: renderInfo091
+Bytes: 12
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

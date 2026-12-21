@@ -1,4 +1,70 @@
-ild053B.projects[tribe]=pr;
+t053B.push({
+    m,age:0,
+    dx:(Math.random()-.5)*.45,
+    dz:(Math.random()-.5)*.45,
+    up:.40+Math.random()*.39
+   });
+  }
+ }
+
+ function updateDust053B(dt){
+  for(let i=dust053B.length-1;i>=0;i--){
+   const q=dust053B[i];
+
+   q.age+=dt;
+   q.m.position.x+=q.dx*dt;
+   q.m.position.z+=q.dz*dt;
+   q.m.position.y+=q.up*dt;
+
+   q.m.scale.setScalar(Math.max(.01,1-q.age/.55));
+
+   if(q.age>=.55){
+    buildRoot053B.remove(q.m);
+    dust053B.splice(i,1);
+   }
+  }
+ }
+
+ function destroyBuild053B(tribe){
+  const pr=build053B.projects[tribe];
+
+  if(!pr)return;
+
+  for(const [p,j] of Array.from(build053B.jobs)){
+   if(j.tribe===tribe)stopBuilder053B(p);
+  }
+
+  buildRoot053B.remove(pr.model.root);
+  pr.model.dispose();
+  build053B.projects[tribe]=null;
+ }
+
+ function createBuild053B(site,seconds=0){
+  const tribe=site.tribe;
+  const current=build053B.projects[tribe];
+
+  if(current&&current.site===site)return current;
+
+  destroyBuild053B(tribe);
+
+  const village=villageCenter053(tribe);
+
+  const model=buildHouseStages053B(
+   THREE,Number.isFinite(village.color)?
+    village.color:tribe===0?0x9e583a:0xb36d36
+  );
+
+  model.root.position.set(site.x,terrain(site.x,site.z),site.z);
+  model.root.rotation.y=site.angle;
+
+  buildRoot053B.add(model.root);
+
+  const pr={
+   site,model,seconds,
+   completed:seconds>=build053B.seconds
+  };
+
+  build053B.projects[tribe]=pr;
   model.setProgress(constructionProgress053B(site));
 
   site.visualKey="";
@@ -113,57 +179,4 @@ function factoryPosition057(site,tribe){
  function part(parent,geometry,x,y,z,w,h,d,color){
   const m=new THREE.Mesh(geometry,material(color));
   m.position.set(x,y,z);
-  m.scale.set(w,h,d);
-  m.castShadow=true;
-  m.receiveShadow=true;
-  parent.add(m);
-  return m;
- }
- function box(parent,x,y,z,w,h,d,color){
-  return part(parent,boxGeometry,x,y,z,w,h,d,color);
- }
-
- const timber=0x815630,light=0xb3804a,dark=0x59402b;
- box(root,0,.035,0,3.5,.09,2.18,0x9b774d);
- for(let i=0;i<8;i++){
-  box(root,-1.54+i*.44,.095,0,.42,.045,2.12,
-   i%2?0x9d794e:0xab8658);
- }
-
- for(const x of [-1.52,1.52]){
-  for(const z of [-.88,.88]){
-   box(root,x,1.07,z,.15,2.12,.15,timber);
-   box(root,x,.19,z,.22,.3,.22,0x6a736e);
-   const brace=box(root,x*.91,1.83,z,.12,.55,.13,light);
-   brace.rotation.z=x<0?-.72:.72;
-  }
- }
-
- for(const z of [-.88,.88]){
-  box(root,0,2.09,z,3.42,.17,.17,dark);
- }
- for(const x of [-1.52,1.52]){
-  box(root,x,2.09,0,.15,.15,2.13,timber);
- }
-
- for(const side of [-1,1]){
-  const roof=box(root,0,2.39,side*.63,3.94,.15,1.48,
-   side<0?0x8c5336:0xa86940);
-  roof.rotation.x=side*.39;
-  for(let i=0;i<7;i++){
-   const line=box(root,-1.68+i*.56,2.47,side*.63,
-     .045,.045,1.48,0x745037);
-   line.rotation.x=side*.39;
-  }
- }
- box(root,0,2.71,0,4.02,.14,.16,0x674329);
-
- for(const x of [-.69,.69]){
-  for(const z of [-.22,.22]){
-   box(root,x,.48,z,.12,.78,.12,dark);
-  }
- }
- box(root,0,.88,0,1.72,.15,.74,light);
- box(root,0,.36,0,1.46,.08,.42,timber);
- box(root,-.32,1.005,.01,.92,.11,.23,0xc9975e);
- box(root
+  m.scale.

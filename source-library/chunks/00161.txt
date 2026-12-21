@@ -1,4 +1,34 @@
-隊工程的材料承諾）';
+    child.style.display='none';
+  }
+  panel.append(box);
+  refresh();
+ }
+ function refresh(){
+  if(!statusNode)return;
+  const p=core().readB05();
+  const wood=civ051.stocks?.[0]?.wood;
+  const cost=expansion053.types?.house?.wood;
+  const capacity=expansion053.types?.house?.capacity;
+  const available=Number.isFinite(wood)?Math.max(0,wood-p.reserve):null;
+  const possible=available!==null&&Number.isFinite(cost)&&cost>0?
+   Math.floor(available/cost):null;
+  bufferButton.textContent='自動供應緩衝：'+(buffer?'開啟':'關閉');
+  bufferButton.style.background=buffer?'#285944':'#244550';
+  if(housingButton){
+   housingButton.textContent='住宅模式：'+(manual?'神明規劃':'自主發展');
+   housingButton.style.background=manual?'#765b32':'#244550';
+  }
+  const state=economy(0,wood,p.reserve,p.paused,buffer,latch);
+  statusNode.textContent=p.paused?'建材供應已手動暫停':
+   state.blocked&&p.reserve>0?
+   '供應等待：木材達到 '+(p.reserve+(buffer&&state.latch?12:6))+' 後恢復':
+   '建材供應政策：允許原生派工';
+  estimateNode.textContent=
+   '可支配木材：'+(available??'—')+
+   '\n住宅材料上限估算：'+(possible??'—')+' 間'+
+   '\n相應床位上限估算：'+
+   (possible!==null&&Number.isFinite(capacity)?possible*capacity:'—')+
+   '\n（未扣除在途及已排隊工程的材料承諾）';
  }
  function release(p){if(p)claims.delete(p)}
  function occupied(p,x,z){
@@ -75,46 +105,3 @@ function divinity100B04(){
  let panel=null,launcher=null,elapsed=0;
  let lastError='',disabled=false;
  let refs={},buttons=[];
- function stock(){
-  const n=civ051.stocks?.[0]?.wood;
-  return Number.isFinite(n)?n:null;
- }
- function block(t){
-  if(disabled||t!==0)return false;
-  return divinity100B05().block(t,stock(),reserve,paused);
- }
- function reset(){
-  reserve=0;paused=false;disabled=false;
-  elapsed=0;lastError='';
-  if(open)refresh();
- }
- function warn(e){
-  const message=String(e.message||e);
-  if(message!==lastError){
-   lastError=message;
-   console.warn('DIVINITY B04',e);
-  }
- }
- function node(tag,parent,text,style){
-  const e=document.createElement(tag);
-  if(text!=null)e.textContent=text;
-  if(style)e.style.cssText=style;
-  if(parent)parent.append(e);
-  return e;
- }
- function stopEvents(e){
-  for(const n of ['pointerdown','pointerup','pointermove','mousedown','mouseup','click','dblclick','touchstart','touchend','wheel','contextmenu']){
-   e.addEventListener(n,ev=>{
-    ev.stopPropagation();
-    if(n==='contextmenu')ev.preventDefault();
-   });
-  }
- }
- function button(parent,label,fn){
-  const e=node('button',parent,label,
-   'font:13px Microsoft JhengHei,sans-serif;color:#f4dfb6;background:#24434e;border:1px solid #52717b;padding:8px 10px;border-radius:7px;cursor:pointer;width:auto;height:auto;line-height:1.4');
-  e.type='button';
-  e.onclick=ev=>{ev.stopPropagation();try{fn()}catch(error){warn(error)}};
-  return e;
- }
- function line

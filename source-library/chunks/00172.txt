@@ -1,4 +1,52 @@
-,
+unction ranchSite058(tribe){
+    return getLot062A(tribe,"ranch");
+   }
+
+   function createRanch058(tribe,position){
+ const root=new THREE.Group();
+ root.name="V058 畜牧場";
+ root.position.set(position.x,position.y,position.z);
+
+ const geometry=new THREE.BoxGeometry(1,1,1);
+ const stoneGeometry=new THREE.DodecahedronGeometry(1,0);
+ const mats=new Map();
+
+ function mat(color){
+  if(!mats.has(color))
+   mats.set(color,new THREE.MeshStandardMaterial({
+    color,roughness:.92,flatShading:true
+   }));
+  return mats.get(color);
+ }
+ function box(parent,x,y,z,w,h,d,color,geo=geometry){
+  const m=new THREE.Mesh(geo,mat(color));
+  m.position.set(x,y,z);
+  m.scale.set(w,h,d);
+  m.castShadow=true;
+  m.receiveShadow=true;
+  parent.add(m);
+  return m;
+ }
+ function ground(x,z){
+  return terrain(position.x+x,position.z+z)-position.y;
+ }
+
+ function fence(x1,z1,x2,z2,n,gate){
+  const points=[];
+  for(let i=0;i<=n;i++){
+   const x=x1+(x2-x1)*i/n;
+   const z=z1+(z2-z1)*i/n;
+   const y=ground(x,z);
+   points.push({x,y,z});
+   box(root,x,y+.53,z,.13,1.12,.13,0x795334);
+   box(root,x,y+1.09,z,.15,.07,.15,0xa57b4b);
+  }
+  for(let i=0;i<n;i++){
+   if(gate&&i===Math.floor(n/2))continue;
+   const a=points[i],b=points[i+1];
+   const dx=b.x-a.x,dz=b.z-a.z,dy=b.y-a.y;
+   for(const h of [.38,.80]){
+    const rail=box(root,(a.x+b.x)/2,(a.y+b.y)/2+h,
      (a.z+b.z)/2,.095,.105,Math.hypot(dx,dy,dz)+.04,
      h>.5?0xb18452:0x966b40);
     rail.rotation.order="YXZ";
@@ -86,55 +134,4 @@
    box(g,0,.61,0,.47,.48,.8,coat);
    for(const side of [-1,1]){
     for(const row of [-1,1]){
-     box(g,side*.175,.67,row*.2,.265,.29,.29,
-      row>0?0xf0eadd:0xe8e1cb,stoneGeometry);
-    }
-   }
-   box(head,0,-.025,.14,.32,.32,.38,dark);
-   for(const side of [-1,1]){
-    box(head,side*.2,.04,.08,.15,.078,.12,dark);
-    box(head,side*.105,.012,.34,.035,.045,.03,0x232423);
-   }
-  }
-  for(const side of [-1,1]){
-   for(const end of [-1,1]){
-    const leg=new THREE.Group();
-    leg.position.set(side*(cow?.22:.15),cow?.56:.4,
-     end*(cow?.38:.24));
-    g.add(leg);
-    const h=cow?.54:.38;
-    box(leg,0,-h/2,0,cow?.11:.085,h,cow?.12:.09,dark);
-    box(leg,0,-h+.025,0,cow?.13:.095,.09,cow?.14:.11,0x45382c);
-    legs.push(leg);
-   }
-  }
-  g.position.set(x,ground(x,z),z);
-  g.rotation.y=index*1.7;
-  animals.push({
-   g,head,legs,kind,x,z,tx:x,tz:z,
-   mode:"rest",timer:1+index*.8,
-   phase:index*2.1,speed:cow?.47:.62,
-   radius:cow?.65:.47,
-   seed:(tribe+1)*4001+index*7919+17
-  });
- }
- animal("cow",-2.3,.5,0);
- animal("cow",1.9,1.25,1);
- animal("sheep",-.2,-1.25,2);
- animal("sheep",-1.1,1.8,3);
- animal("sheep",.75,.15,4);
-
- scene.add(root);
- return {
-  root,tribe,x:position.x,z:position.z,y:position.y,
-  animals,geometry,stoneGeometry,mats,ground
- };
-}
-
-function random058(a){
- a.seed=(Math.imul(a.seed,1664525)+1013904223)>>>0;
- return a.seed/4294967296;
-}
-
-function animalSpace058(r,a,x,z){
- if(Math.abs(x)>4.25-a.radius||Math.abs(
+     box(g,si

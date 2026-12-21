@@ -1,4 +1,64 @@
-te053A(0);
+lSupply053A(p,true);
+     supply053A.errors[j.tribe]=String(e.message||e);
+     console.warn("Construction carrier",e);
+    }
+   }
+
+   acceptHandSupply053A(step);
+
+   supply053A.timer+=step;
+
+   if(supply053A.timer>=.85){
+    supply053A.timer=0;
+
+    const tribe=supply053A.turn;
+    supply053A.turn=1-tribe;
+
+    if(!grab046.held&&!force047.flight){
+     assignSupply053A(tribe);
+    }
+   }
+  }catch(e){
+   const message=String(e.message||e);
+
+   if(supply053A.errors[0]!==message){
+    console.warn("Construction logistics",e);
+   }
+
+   supply053A.errors[0]=message;
+  }
+ }
+
+ function supplyOverview053A(nodes,line,text,plan){
+  const site=supply053A.sites[0];
+  const stock=civ051.stocks[0];
+  const type=expansion053.types.house;
+
+  const wood=site?.wood||0;
+  const stone=site?.stone||0;
+
+  const workers=civ051.people.filter(p=>
+   p.tribe===0&&p.job===4
+  );
+
+  const assigned=Array.from(supply053A.jobs.values())
+   .filter(j=>j.tribe===0);
+
+  const inWood=assigned.filter(j=>
+   j.loaded&&j.kind==="wood").length;
+
+  const inStone=assigned.filter(j=>
+   j.loaded&&j.kind==="stone").length;
+
+  text("📦 工地建築材料");
+
+  if(plan&&plan.stage==="preview"&&!supply053A.early){
+   const start=uiButton052A("🏗️ 提前籌備住宅材料",()=>{
+    if(expansion053.plans[0]!==plan)return;
+
+    supply053A.early=true;
+
+    syncSupplySite053A(0);
     drawMarker053(0);
 
     notify("🏗️ 已開啟我方住宅提前籌備");
@@ -98,56 +158,4 @@ overviewBuild053B(nodes,line,text);
 
   const integer=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
 
-  const fail=()=>{throw Error("住宅工地及搬運材料存檔格式無效。")};
-
-  if(!data||data.version!==1||
-     typeof data.early!=="boolean"||
-     !Array.isArray(data.transit)||data.transit.length!==2||
-     !Array.isArray(data.sites)||data.sites.length!==2)fail();
-
-  if(data.early&&!plans?.[0])fail();
-
-  for(let i=0;i<2;i++){
-   const s=data.sites[i],t=data.transit[i];
-   const plan=plans?.[i];
-
-   if(!t||!integer(t.wood,6)||
-      !integer(t.stone,2)||t.wood+t.stone>6)fail();
-
-   if(s===null){
-    if(t.wood||t.stone)fail();
-    continue;
-   }
-
-   if(!plan||!s||s.tribe!==i||
-      !Number.isFinite(s.x)||!Number.isFinite(s.z)||
-      Math.hypot(s.x-plan.x,s.z-plan.z)>.01||
-      !integer(s.wood,12)||!integer(s.stone,6)||
-      !integer(s.handWood,s.wood)||
-      !integer(s.handStone,s.stone)||
-      s.wood+t.wood>12||s.stone+t.stone>6)fail();
-
-   if(plan.stage!=="planned"&&!(i===0&&data.early))fail();
-  }
-
-  return true;
- }
-
- function restoreSupply053A(data){
-  validateSupply053A(data,expansion053.plans);
-
-  for(const p of Array.from(supply053A.jobs.keys())){
-   cancelSupply053A(p,false);
-  }
-
-  for(const s of supply053A.sites)removeSupplyVisual053A(s);
-
-  supply053A.sites=[null,null];
-  supply053A.jobs.clear();
-  supply053A.handCandidates.clear();
-  supply053A.lastHeld=null;
-  supply053A.early=data?.early??false;
-  supply053A.timer=0;
-  supply053A.clock=0;
-  supply053A.turn=0;
-  supply053A
+  const fail=()=>{throw Error("住宅工地及搬運材料存檔格式無

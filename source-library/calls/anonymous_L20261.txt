@@ -1,0 +1,12 @@
+Function: anonymous_L20261
+File ID: anonymous_L20261
+Kind: ArrowFunctionExpression
+Lines: 20261-20261
+Parent: ensureNav052A
+Bytes: 12
+Parts: 1
+
+Direct call names:
+move
+
+Possible callers by name:

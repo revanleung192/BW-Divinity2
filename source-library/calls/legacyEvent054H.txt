@@ -1,7 +1,7 @@
 Function: legacyEvent054H
 File ID: legacyEvent054H
 Kind: FunctionDeclaration
-Lines: 32624-32640
+Lines: 32693-32709
 Parent: startDivinity
 Bytes: 320
 Parts: 1

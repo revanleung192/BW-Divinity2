@@ -1,1 +1,1 @@
-m=>({...m,changes:m.changes.slice()})
+n=>valid(n,-100,100)

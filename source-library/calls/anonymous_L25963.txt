@@ -1,0 +1,11 @@
+Function: anonymous_L25963
+File ID: anonymous_L25963
+Kind: ArrowFunctionExpression
+Lines: 25963-25964
+Parent: assignSupply053A
+Bytes: 33
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

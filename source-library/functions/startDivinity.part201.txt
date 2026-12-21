@@ -1,4 +1,67 @@
-ren.filter(c=>c.tribe===0);
+  }
+
+   births.add(item[0]);
+
+   const recent=data.children.filter(c=>c.family===item[0])
+    .reduce((n,c)=>Math.max(n,c.bornDay),-1);
+
+   if(recent!==item[1])fail("最近出生日期");
+  }
+
+  for(const c of data.children){
+   if(!births.has(c.family))fail("缺少家庭出生記錄");
+  }
+
+  for(const e of data.history){
+   if(!e||![0,1].includes(e.tribe)||
+      !integer(e.day,0,day)||
+      typeof e.message!=="string"||e.message.length>240){
+    fail("成長歷史");
+   }
+  }
+
+  return true;
+ }
+
+ function restoreNewLife054E(data){
+  const w=lifeWorld054E();
+  const g=getGeneration054B();
+
+  validateNewLife054E(
+   data,snapshotGenerations054B(),civ051.people
+  );
+
+  for(const m of w.models.values())w.root.remove(m.root);
+
+  w.models.clear();
+  w.opened.clear();
+  w.children=[];
+  w.pregnancies=[];
+  w.lastBirth.clear();
+  w.history=[];
+  w.next=1;
+  w.timer=0;
+  w.clock=0;
+  w.error="";
+  w.lastDay=g.day;
+
+  if(!data)return;
+
+  w.next=data.next;
+  w.children=data.children.map(c=>({...c}));
+  w.pregnancies=data.pregnancies.map(p=>({...p}));
+  w.lastBirth=new Map(data.lastBirth);
+  w.history=data.history.map(e=>({...e}));
+ }
+
+ function overviewNewLife054E(nodes,line,text){
+  const w=lifeWorld054E();
+  const g=getGeneration054B();
+
+  if(!g.ready)return;
+
+  const people=civ051.people.filter(p=>p.tribe===0);
+  const children=w.children.filter(c=>c.tribe===0);
   const pregnancies=w.pregnancies.filter(p=>p.tribe===0);
 
   const homes=home051G3.houses.filter(h=>h.tribe===0);
@@ -91,54 +154,4 @@ ren.filter(c=>c.tribe===0);
   root.appendChild(maternity);
 
   const persons=section(
-   "👶 子女人生資料（"+children.length+"）","children"
-  );
-
-  for(const c of children){
-   const age=childAge054E(c);
-   const mother=personLife054B(c.mother);
-   const father=personLife054B(c.father);
-   const model=w.models.get(c.id);
-
-   const d=section(
-    c.name+" · "+age+" 歲 · "+stage054E(age),c.id
-   );
-
-   info(d,
-    "性別："+(c.sex==="M"?"男性":"女性")+
-    "\n出生："+dateLife054B(c.bornDay)+
-    "\n家庭："+c.family+
-    "\n父親："+(father?lifeName054B(father):"未知")+
-    "\n母親："+(mother?lifeName054B(mother):"未知")+
-    "\n活動："+(model?.activity||"等待住宅初始化")
-   );
-
-   if(age>=7)info(d,"職業興趣："+c.aspiration,"#e3c78f");
-
-   if(age>=18)info(d,"成年身份已登記，等待正式工作系統。","#e6b580");
-
-   persons.appendChild(d);
-  }
-
-  if(!children.length)info(persons,"文明尚未迎來第一名子女。");
-
-  root.appendChild(persons);
-
-  const tree=section("👨‍👩‍👧‍👦 家庭族譜","tree");
-
-  const married=Array.from(g.relations.values()).filter(r=>
-   r.status===2&&personLife054B(r.a)?.tribe===0
-  );
-
-  for(const r of married){
-   const parents=familyParents054E(r);
-
-   if(!parents)continue;
-
-   const list=children.filter(c=>c.family===r.family);
-
-   info(tree,
-    "家庭 "+r.family+
-    "\n"+lifeName054B(parents.father)+" ❤️ "+
-    lifeName054B(parents.mother)+
-    (list.length?"\
+   "👶 子女人生資料（"+children.length+"）","chi

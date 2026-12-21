@@ -1,7 +1,7 @@
 Function: emotionLaunch052
 File ID: emotionLaunch052
 Kind: FunctionDeclaration
-Lines: 18946-18954
+Lines: 19015-19023
 Parent: startDivinity
 Bytes: 194
 Parts: 1

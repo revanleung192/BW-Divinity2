@@ -1,4 +1,61 @@
-se;
+
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.fillText(icon,64,62);
+
+  const texture=new THREE.CanvasTexture(canvas);
+
+  if(THREE.SRGBColorSpace)texture.colorSpace=THREE.SRGBColorSpace;
+
+  texture.needsUpdate=true;
+  influence052A.textures.set(icon,texture);
+
+  return texture;
+ }
+
+ function showIcon052A(p,icon,duration=1.8){
+  if(!p||p.tribe!==0||!p.agent)return;
+
+  let entry=influence052A.icons.get(p);
+
+  if(!entry){
+   const mat=new THREE.SpriteMaterial({
+    transparent:true,
+    depthWrite:false,
+    depthTest:true,
+    toneMapped:false,
+    map:reactionTexture052A(icon)
+   });
+
+   const sprite=new THREE.Sprite(mat);
+   sprite.scale.setScalar(.89);
+   sprite.visible=false;
+
+   iconRoot052A.add(sprite);
+
+   entry={sprite,until:0,start:0,duration:0};
+   influence052A.icons.set(p,entry);
+  }
+
+  const now=influence052A.time;
+
+  entry.sprite.material.map=reactionTexture052A(icon);
+  entry.sprite.material.needsUpdate=true;
+  entry.start=now;
+  entry.duration=duration;
+  entry.until=now+duration;
+ }
+
+ function reactionAllowed052A(p){
+  if(!p||p.tribe!==0)return false;
+
+  const a=p.agent;
+  if(!a||a.type!=="human"||!a.g.visible||
+     a.grabbed046||a.recovering047||a.sleeping051G3||
+     (Number.isFinite(a.health)&&a.health<=0))return false;
+
+  const home=homeRecord051G3(p);
+  if(home?.inside||home?.hold)return false;
 
   const meal=mealRecord051G4(p);
 
@@ -116,61 +173,4 @@ se;
  function updateInfluence052A(dt){
     updateDomain070();
   
-  if(state.paused||(document.hidden&&!living096?.active)||
-     !Number.isFinite(dt)||dt<=0)return;
-
-  if(typeof memory050!=="undefined"&&memory050?.open)return;
-
-  const step=Math.min(.2,dt);
-  influence052A.time+=step;
-
-  try{
-   const hover=grab046.hover;
-
-   const a=!grab046.held&&!force047.flight&&
-    state.power===0&&hasPointer&&!rotating&&
-    hover?.type==="human"?hover.agent:null;
-
-   const p=a?emotion052.byAgent.get(a)?.p:null;
-
-   if(p!==influence052A.hover){
-    influence052A.hover=p||null;
-    influence052A.dwell=0;
-    influence052A.reacted=false;
-   }
-
-   if(p&&!influence052A.reacted&&reactionAllowed052A(p)){
-    influence052A.dwell+=step;
-
-    if(influence052A.dwell>=.52){
-     influence052A.reacted=true;
-     beginReaction052A(p);
-    }
-   }else if(!p){
-    influence052A.dwell=0;
-   }
-
-   for(const p of civ051.people){
-    const a=p.agent;
-
-    if(a.reaction052A&&
-       (influence052A.time>=a.reaction052A.until||
-        !reactionAllowed052A(p))){
-     a.reaction052A=null;
-    }
-   }
-
-   for(const [p,entry] of influence052A.icons){
-    const a=p.agent,m=entry.sprite;
-
-    m.visible=false;
-
-    if(influence052A.time>=entry.until||
-       p.tribe!==0||!a||a.grabbed046||
-       a.sleeping051G3||!a.g.visible)continue;
-
-    const f=Math.max(0,Math.min(1,
-     (influence052A.time-entry.start)/entry.duration
-    ));
-
-    a.g.getWorldPosition(
+  if(state.paused||(document

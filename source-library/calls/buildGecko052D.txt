@@ -1,7 +1,7 @@
 Function: buildGecko052D
 File ID: buildGecko052D
 Kind: FunctionDeclaration
-Lines: 21979-22176
+Lines: 22048-22245
 Parent: startDivinity
 Bytes: 4741
 Parts: 2

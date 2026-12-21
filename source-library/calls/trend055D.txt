@@ -1,7 +1,7 @@
 Function: trend055D
 File ID: trend055D
 Kind: FunctionDeclaration
-Lines: 33801-33813
+Lines: 33870-33882
 Parent: startDivinity
 Bytes: 331
 Parts: 1

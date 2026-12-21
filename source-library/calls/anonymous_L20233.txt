@@ -1,11 +1,12 @@
 Function: anonymous_L20233
 File ID: anonymous_L20233
 Kind: ArrowFunctionExpression
-Lines: 20233-20233
-Parent: anonymous_L20231
-Bytes: 16
+Lines: 20233-20240
+Parent: anonymous_L20232
+Bytes: 133
 Parts: 1
 
 Direct call names:
+renderLife051G
 
 Possible callers by name:

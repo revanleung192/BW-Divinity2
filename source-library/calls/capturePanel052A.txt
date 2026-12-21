@@ -1,7 +1,7 @@
 Function: capturePanel052A
 File ID: capturePanel052A
 Kind: FunctionDeclaration
-Lines: 20213-20219
+Lines: 20282-20288
 Parent: startDivinity
 Bytes: 167
 Parts: 1

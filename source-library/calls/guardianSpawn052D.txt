@@ -1,7 +1,7 @@
 Function: guardianSpawn052D
 File ID: guardianSpawn052D
 Kind: FunctionDeclaration
-Lines: 22503-22518
+Lines: 22572-22587
 Parent: startDivinity
 Bytes: 337
 Parts: 1

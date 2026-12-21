@@ -1,1 +1,22 @@
-q=>q.mode==="eat"
+(saved,i)=>{
+   const p=civ051.people[i];
+   const r=mealRecord051G4(p);
+
+   r.served=saved.served;
+   r.lastKind=saved.lastKind;
+   r.lastHour=saved.lastHour;
+   r.lastDay=saved.lastDay;
+
+   if(saved.kind){
+    r.kind=saved.kind;
+    r.held=true;
+    r.slot=saved.slot;
+    r.stamp=saved.stamp;
+    r.eatTime=saved.eatTime;
+    r.mode=mealNight051G4(p)?"paused":"eat";
+
+    if(r.mode==="eat"&&!mealUnavailable051G4(p)){
+     drawMeal051G4(r);
+    }
+   }
+  }

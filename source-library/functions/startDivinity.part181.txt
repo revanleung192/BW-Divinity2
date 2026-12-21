@@ -1,4 +1,64 @@
+apshotBuild053B(){
+  return {
+   version:1,
+   projects:build053B.projects.map(pr=>pr?{
+    tribe:pr.site.tribe,
+    x:pr.site.x,z:pr.site.z,
+    seconds:pr.seconds
+   }:null)
+  };
+ }
 
+ function validateBuild053B(data,sites){
+  if(data===undefined)return true;
+
+  const fail=()=>{throw Error("住宅施工進度存檔格式無效。")};
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.projects)||
+     data.projects.length!==2)fail();
+
+  data.projects.forEach((pr,i)=>{
+   if(pr===null)return;
+
+   const s=sites?.[i];
+
+   if(!pr||!s||pr.tribe!==i||
+      !Number.isFinite(pr.x)||!Number.isFinite(pr.z)||
+      !Number.isFinite(pr.seconds)||
+      pr.seconds<0||pr.seconds>120||
+      Math.hypot(pr.x-s.x,pr.z-s.z)>.01||
+      s.wood!==12)fail();
+  });
+
+  return true;
+ }
+
+ function clearBuild053B(){
+  queueMicrotask(()=>scheduleInstant059());
+  resetVillage058();
+  resetIndustry057();
+  for(const p of Array.from(build053B.jobs.keys())){
+   stopBuilder053B(p);
+  }
+
+  for(let i=0;i<2;i++)destroyBuild053B(i);
+
+  for(const d of dust053B)buildRoot053B.remove(d.m);
+
+  dust053B.length=0;
+  build053B.timer=0;
+  build053B.turn=0;
+  build053B.errors=["",""];
+  build053B.status=["等待材料","等待材料"];
+ }
+
+ function restoreBuild053B(data){
+  validateBuild053B(data,supply053A.sites);
+
+  clearBuild053B();
+
+  for(const p of civ051.people){
    p.agent.builder053B=null;
    p.agent.buildSwing053B=0;
   }
@@ -132,62 +192,3 @@
   if(!village||!Number.isFinite(village.color)){
    throw Error("無法識別住宅所屬文明。");
   }
-
-  const beforeRaw=house.registered051G3.length;
-  const beforeObstacle=obstacles.length;
-
-  const entry={
-   raw:null,h:null,obstacle:null,effect:null
-  };
-
-  try{
-   house(record.x,record.z,record.angle,village.color);
-
-   if(house.registered051G3.length!==beforeRaw+1){
-    throw Error("原有住宅生成函式沒有正常登記。");
-   }
-
-   const raw=house.registered051G3[beforeRaw];
-
-   entry.raw=raw;
-
-   const obstacle=obstacles.slice(beforeObstacle).find(o=>
-    o.type==="house"&&o.object===raw.g
-   );
-
-   if(!obstacle)throw Error("找不到新住宅永久碰撞。");
-
-   entry.obstacle=obstacle;
-
-   const windows=[];
-
-   raw.g.traverse(m=>{
-    if(!m.isMesh||!m.material||
-       Array.isArray(m.material)||!m.material.color)return;
-
-    if(Math.abs(Math.abs(m.position.x)-.85)>.02||
-       Math.abs(m.position.y-1.09)>.02||
-       Math.abs(m.position.z-1.15)>.02)return;
-
-    const mat=m.material.clone();
-    m.material=mat;
-
-    windows.push({
-     material:mat,
-     original:mat.color.clone(),
-     emissive:mat.emissive?.clone()||null,
-     intensity:Number.isFinite(mat.emissiveIntensity)?
-      mat.emissiveIntensity:0,
-     private053C:true
-    });
-   });
-
-   const h={
-    ...raw,
-    tribe,
-    key,
-    number:home051G3.houses.filter(q=>q.tribe===tribe).length+1,
-    capacity:4,
-    residents:[],
-    windows,
-    inside:0,

@@ -1,4 +1,39 @@
-Content="等待文明初始化："+e.message;}
+1)+"%",
+   d.label,
+   "────────────────",
+   "規劃半徑："+scanRadius074(0).toFixed(1),
+   "規劃上限："+settlement074.maxRadius,
+   "新增住宅："+(registeredHomes074()?.size??0),
+   expansion053.reasons[0]||""
+  ];
+  if(scan){
+   lines.push("勘察："+scan.cursor+" / "+scan.candidates.length);
+   lines.push("合適候選："+scan.best.length);
+  }
+  if(plan){
+   lines.push("工地距離："+Math.hypot(plan.x-c.x,plan.z-c.z).toFixed(1));
+   lines.push("狀態："+(plan.stage==="planned"?"正式擴建":"預備土地"));
+  }
+  if(site){
+   lines.push("木材："+site.wood+" / 12");
+   
+   lines.push("施工："+constructionProgress053B(site).toFixed(1)+"%");
+   lines.push("搬運工："+Array.from(supply053A.jobs.values()).filter(j=>j.tribe===0).length);
+   lines.push("建築工："+Array.from(build053B.jobs.values()).filter(j=>j.tribe===0).length);
+  }
+  lines.push("────────────────");
+  lines.push(supply053A.status[0]||"");
+  lines.push(build053B.status[0]||"");
+  lines.push(housing053C.status[0]||"");
+  for(const msg of [
+   expansion053.errors[0],supply053A.errors[0],
+   build053B.errors[0],housing053C.errors[0]
+  ]){
+   if(msg)lines.push("注意："+msg);
+  }
+  lines.push("F9 關閉");
+  panel.textContent=lines.join("\n");
+ }catch(e){panel.textContent="等待文明初始化："+e.message;}
 }
 
 if(settlement074.diagnostic){
@@ -107,51 +142,4 @@ function beginScan053(tribe){
      stage:demand.level>=2?"planned":"preview"
     };
 
-    expansion053.scans[tribe]=null;
-    expansion053.next[tribe]=expansion053.clock+20;
-
-    expansion053.reasons[tribe]=demand.level>=2?
-     "已建立住宅建築計劃":"已找到住宅預備土地";
-
-    drawMarker053(tribe);
-
-    if(tribe===0&&demand.level>=2&&typeof notify==="function"){
-     notify("🏗️ 文明已自主規劃新住宅用地");
-    }
-
-    return;
-   }
-
-   if(scan.routes<24&&scan.best.length)return;
-  }
-
-  expansion053.scans[tribe]=null;
-  expansion053.next[tribe]=expansion053.clock+24;
-  expansion053.reasons[tribe]="未找到合適土地，稍後重新勘察";
- }
-
- 
-function getDivineHousing090(){
- if(!getDivineHousing090.instance){
- const create090=function installDivineHousing090(domainCheck090){
- const state090={
-  queue:[],active:null,serial:0,placing:false,turn:0,
-  mouse:null,panel:null,box:null,preview:null,
-  lastCheck:0,lastDraw:0,prepared:false,
-  error:"",lastStatus:"",visuals:new Map(),
-  lastMemory:false,keyboardG:false
- };
- const ui=state090;
- const canvas=document.getElementById("game");
- const say=s=>{
-  ui.lastStatus=s;
-  if(ui.message)ui.message.textContent=s;
- };
- function safeDomain(x,z){
-  if(!domainCheck090)return false;
-  try{return domainCheck090(x,z)===true}catch(e){return false}
- }
- function ready(){
-  return home051G3.ready&&
-    home051G3.records.size===civ051.people.length&&
-    !(typeo
+    expansion053.s

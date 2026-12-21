@@ -1,0 +1,13 @@
+Function: anonymous_L32785
+File ID: anonymous_L32785
+Kind: ArrowFunctionExpression
+Lines: 32785-32788
+Parent: moveIndependent054H
+Bytes: 127
+Parts: 1
+
+Direct call names:
+.hypot
+homeLoad054H
+
+Possible callers by name:

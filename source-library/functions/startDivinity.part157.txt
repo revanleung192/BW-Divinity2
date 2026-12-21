@@ -1,3 +1,50 @@
+px;color:#a8d8c5;margin-top:10px';
+  box.append(panelInfo);
+  const note=document.createElement('div');
+  note.textContent='B06 · 用餐位置密度分配已載入';
+  note.style.cssText='font-size:11px;color:#8eb8c6;margin:8px 0';
+  box.append(note);
+  parent.append(box);
+  refresh();
+ }
+ function tick(dt){
+  if(!Number.isFinite(dt)||dt<=0)return;
+  lastMount+=dt;
+  if(lastMount<.5)return;
+  lastMount=0;
+  try{
+   if(!panelInfo?.isConnected)mount();
+   if(panelInfo?.offsetParent!==null&&panelInfo)refresh();
+  }catch(e){
+   if(!tick.warned){
+    tick.warned=true;console.warn('DIVINITY B06 UI',e);
+   }
+  }
+ }
+ return {choose,tick};
+}
+function divinity100B06(){
+ if(!divinity100B06.instance)divinity100B06.instance=runtimeB06();
+ return divinity100B06.instance;
+}
+function divinity100B05(){
+ if(!divinity100B05.instance){
+ divinity100B05.instance=(function extensionB05(opt,economy,normalize){
+ 'use strict';
+ let buffer=false,manual=false,latch=false;
+ let clock=0,acc=0;
+ let statusNode=null,estimateNode=null,bufferButton=null,housingButton=null;
+ let lastReserve=null;
+ const claims=new Map();
+ function core(){
+  return divinity100B04();
+ }
+ function block(t,wood,reserve,paused){
+  if(t!==0)return false;
+  if(reserve!==lastReserve){
+   latch=false;lastReserve=reserve;
+  }
+  const decision=economy(t,wood,reserve,paused,buffer,latch);
   latch=decision.latch;
   return decision.blocked;
  }
@@ -73,31 +120,4 @@
  }
  function refresh(){
   if(!statusNode)return;
-  const p=core().readB05();
-  const wood=civ051.stocks?.[0]?.wood;
-  const cost=expansion053.types?.house?.wood;
-  const capacity=expansion053.types?.house?.capacity;
-  const available=Number.isFinite(wood)?Math.max(0,wood-p.reserve):null;
-  const possible=available!==null&&Number.isFinite(cost)&&cost>0?
-   Math.floor(available/cost):null;
-  bufferButton.textContent='自動供應緩衝：'+(buffer?'開啟':'關閉');
-  bufferButton.style.background=buffer?'#285944':'#244550';
-  if(housingButton){
-   housingButton.textContent='住宅模式：'+(manual?'神明規劃':'自主發展');
-   housingButton.style.background=manual?'#765b32':'#244550';
-  }
-  const state=economy(0,wood,p.reserve,p.paused,buffer,latch);
-  statusNode.textContent=p.paused?'建材供應已手動暫停':
-   state.blocked&&p.reserve>0?
-   '供應等待：木材達到 '+(p.reserve+(buffer&&state.latch?12:6))+' 後恢復':
-   '建材供應政策：允許原生派工';
-  estimateNode.textContent=
-   '可支配木材：'+(available??'—')+
-   '\n住宅材料上限估算：'+(possible??'—')+' 間'+
-   '\n相應床位上限估算：'+
-   (possible!==null&&Number.isFinite(capacity)?possible*capacity:'—')+
-   '\n（未扣除在途及已排隊工程的材料承諾）';
- }
- function release(p){if(p)claims.delete(p)}
- function occupied(p,x,z){
-  if(!opt.traffic||!p?.agent||!Number.
+  const p=core(

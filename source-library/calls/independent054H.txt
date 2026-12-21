@@ -1,7 +1,7 @@
 Function: independent054H
 File ID: independent054H
 Kind: FunctionDeclaration
-Lines: 32539-32541
+Lines: 32608-32610
 Parent: startDivinity
 Bytes: 79
 Parts: 1
@@ -11,7 +11,7 @@ Direct call names:
 getLegacy054H
 
 Possible callers by name:
-anonymous_L32786
+anonymous_L32855
 moveIndependent054H
 overviewLegacy054H
 syncFamilyHomes054E

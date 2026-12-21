@@ -1,7 +1,7 @@
 Function: extensionB05
 File ID: extensionB05
 Kind: FunctionExpression
-Lines: 25489-25648
+Lines: 25558-25717
 Parent: divinity100B05
 Bytes: 5831
 Parts: 2

@@ -1,7 +1,7 @@
 Function: emotionSettle052
 File ID: emotionSettle052
 Kind: FunctionDeclaration
-Lines: 18976-19018
+Lines: 19045-19087
 Parent: startDivinity
 Bytes: 1102
 Parts: 1

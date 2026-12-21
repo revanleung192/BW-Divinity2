@@ -2,10 +2,11 @@ Function: anonymous_L34385
 File ID: anonymous_L34385
 Kind: ArrowFunctionExpression
 Lines: 34385-34385
-Parent: adjustWork055C
-Bytes: 12
+Parent: quotaOpen056A
+Bytes: 30
 Parts: 1
 
 Direct call names:
+.stopPropagation
 
 Possible callers by name:

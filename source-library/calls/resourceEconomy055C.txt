@@ -1,7 +1,7 @@
 Function: resourceEconomy055C
 File ID: resourceEconomy055C
 Kind: FunctionDeclaration
-Lines: 33212-33220
+Lines: 33281-33289
 Parent: startDivinity
 Bytes: 193
 Parts: 1

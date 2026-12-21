@@ -1,4 +1,51 @@
-Panel059(){
+stant059.started=true;
+    boot061();
+  instant059.nextAttempt=now+(complete?10000:
+   instant059.attempts<3?1800:15000);
+ }finally{
+  instant059.scanning=false;
+ }
+}
+
+function cameraPair059(){
+ try{
+  const list=[];
+  if(typeof controls!=="undefined")list.push(controls);
+  if(typeof orbitControls!=="undefined")list.push(orbitControls);
+  if(typeof cameraControls!=="undefined")list.push(cameraControls);
+  for(const control of list){
+   if(!control||!control.target||!control.target.isVector3||
+      typeof control.update!=="function")continue;
+   const cam=control.object||
+    (typeof camera!=="undefined"?camera:null);
+   if(cam&&cam.isCamera&&cam.position&&cam.position.isVector3)
+    return {control,cam};
+  }
+ }catch(e){}
+ return null;
+}
+
+function focusBuilding059(kind){
+ const record=kind==="factory"?
+  industry057.records[0]:village058.ranches[0];
+ if(!record)return;
+ const pair=cameraPair059();
+ if(!pair)return;
+ try{
+  const {control,cam}=pair;
+  const offset=cam.position.clone().sub(control.target);
+  if(offset.lengthSq()<.01)offset.set(12,16,12);
+  offset.setLength(kind==="factory"?15:21);
+  const point=new THREE.Vector3(
+   record.x,terrain(record.x,record.z)+1,record.z
+  );
+  control.target.copy(point);
+  cam.position.copy(point).add(offset);
+  control.update();
+ }catch(e){console.warn("V059 focus",e);}
+}
+
+function createPanel059(){
  if(!instant059.config.panel||instant059.panel||
     !document.body)return;
  const root=document.createElement("div");
@@ -61,46 +108,4 @@ function refreshPanel059(force=false){
  const now=performance.now();
  if(!force&&now-instant059.lastPanel<500)return;
  instant059.lastPanel=now;
- createPanel059();
- const ui=instant059.panel;
- if(!ui)return;
- const f=industry057.records[0];
- const r=village058.ranches[0];
- const state=instant059.status[0];
- const errors=instant059.errors[0];
- function location(q){
-  return q?" ("+q.x.toFixed(1)+", "+q.z.toFixed(1)+")":"";
- }
- const lines=[
-  "🏭 工場："+(f?"已建立":state.factory)+location(f),
-  "🐄 牧場："+(r?"已建立":state.ranch)+location(r)
- ];
- if(r){
-  lines.push("牛 "+r.animals.filter(a=>a.kind==="cow").length+
-   " 隻　羊 "+r.animals.filter(a=>a.kind==="sheep").length+" 隻");
- }
- if(!f&&errors.factory)lines.push("工場："+errors.factory);
- if(!r&&errors.ranch)lines.push("牧場："+errors.ranch);
- ui.info.textContent=lines.join("\n");
- const compatible=!!cameraPair059();
- ui.factory.disabled=!compatible||!f;
- ui.ranch.disabled=!compatible||!r;
- ui.factory.style.opacity=ui.factory.disabled?".4":"1";
- ui.ranch.style.opacity=ui.ranch.disabled?".4":"1";
- ui.note.textContent=compatible?
-  "開發模式 · 不消耗初始物資":
-  "開發模式 · 鏡頭接口未匹配，可按座標查看";
-}
-
-function bootInstant059(){
-  if(instant059.started)boot061();
- if(!worldReady059())return;
- const now=performance.now();
- if(!instant059.started||now>=instant059.nextAttempt){
-  spawnInstant059();
- }
- refreshPanel059();
-}
-
-function scheduleInstant059(){
- const generation=++
+ createPanel059(

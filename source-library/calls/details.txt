@@ -1,7 +1,7 @@
 Function: details
 File ID: details
 Kind: FunctionDeclaration
-Lines: 21902-21928
+Lines: 21971-21997
 Parent: buildFlatTail052E
 Bytes: 564
 Parts: 1

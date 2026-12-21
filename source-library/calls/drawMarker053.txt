@@ -1,7 +1,7 @@
 Function: drawMarker053
 File ID: drawMarker053
 Kind: FunctionDeclaration
-Lines: 23151-23246
+Lines: 23220-23315
 Parent: startDivinity
 Bytes: 2279
 Parts: 1
@@ -17,9 +17,9 @@ item
 villageCenter053
 
 Possible callers by name:
-anonymous_L24247
-anonymous_L26267
-anonymous_L26288
+anonymous_L24316
+anonymous_L26336
+anonymous_L26357
 dispatch
 hideConstructionMarker053C
 restoreSupply053A

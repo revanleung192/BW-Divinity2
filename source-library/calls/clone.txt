@@ -1,7 +1,7 @@
 Function: clone
 File ID: clone
 Kind: FunctionDeclaration
-Lines: 30669-30672
+Lines: 30738-30741
 Parent: populationTest056BP1
 Bytes: 126
 Parts: 1
@@ -12,8 +12,8 @@ Direct call names:
 structuredClone
 
 Possible callers by name:
-anonymous_L30748
-anonymous_L30753
-anonymous_L30758
-anonymous_L30763
-anonymous_L30768
+anonymous_L30817
+anonymous_L30822
+anonymous_L30827
+anonymous_L30832
+anonymous_L30837

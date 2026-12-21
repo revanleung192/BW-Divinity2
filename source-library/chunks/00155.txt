@@ -1,4 +1,41 @@
-展</b>'+
+essage="已保存目標，等待有資格且閒置的村民。";
+  return;
+ }
+
+ if(![0,1,3,4,5,6,7].includes(worker.job)||
+    ![0,1,3,4,5,6,7].includes(to))return;
+ if(worker.job===to)return;
+ if(eligibility077RC3(worker)!==true||busy077RC2(worker))return;
+ worker.job=to;
+ w.changed++;
+ w.message="已調整一名合資格閒置村民，等候原有系統分派工作。";
+}
+
+
+function housingOriginal079(){
+ let demand;
+ try{
+  demand=housingDemand053(0);
+ }catch(e){return "";}
+ if(!demand)return "";
+ const pop=Number(demand.population);
+ const beds=Number(demand.capacity);
+ const houses=Number(demand.houses);
+ if(!Number.isFinite(pop)||!Number.isFinite(beds)||
+    !Number.isFinite(houses)||pop<0||beds<0||houses<0)return "";
+ const rate=beds>0?100*pop/beds:0;
+ const remaining=Math.max(0,beds-pop);
+ const shortage=Math.max(0,pop-beds);
+ const trigger=Math.ceil(beds*0.8);
+ const need=Math.max(0,trigger-pop);
+ let color=rate>=100?"#ec9b83":rate>=80?"#e8c378":"#99cda5";
+ let desc=beds===0?"目前沒有可用住宅床位。":
+  shortage>0?"住宅床位不足："+shortage+"人。":
+  need>0?"距離80%使用率尚欠 "+need+" 人。":
+  "已達80%住宅使用率參考線。";
+ const rateText=beds>0?rate.toFixed(1)+"%":"—";
+ return '<div class="wf077card" id="housing078D4">'+
+  '<b style="color:#eed29c">🏠 住宅與人口發展</b>'+
   '<div>住宅：'+houses+' 間</div>'+
   '<div>住宅需求人口：'+pop+' 人</div>'+
   '<div>總床位：'+beds+' 個</div>'+
@@ -54,46 +91,4 @@ function familyPanel079(){
      '<div>最近預產日：'+date(nextBirth)+'</div>'+
      '<div>最快成年：'+date(nextAdult)+'</div>'+
      (waiting?'<div style="color:#efc582">等待成年登記：'+waiting+' 人</div>':'')+
-     '<div style="border-top:1px solid #ffffff22;margin-top:7px;padding-top:7px">'+
-     '住宅狀態：'+d.label+'</div>'+
-     '<div>未獲安置：'+d.homeless+' 人</div>'+
-     '<div>建築工：'+d.builders+' 人</div>'+
-     '</div>';
-  }catch(e){
-    return '<div class="wf077card">家庭資料尚未就緒。</div>';
-  }
-}
-
-function housingPanel078D4(){
-  return familyPanel079()+housingOriginal079();
-}
-
-
-function draw077RC2(){
- const w=workforce077RC2;
- if(!w.body||w.panel.style.display==="none")return;
- controls077RC3();
- const d=capacity077RC3();
- const res=resource077RC2();
- const counts=d.counts;
- if(!w.editing&&!w.manual){
-  w.draft=counts.slice();
-  w.targets=counts.slice();
- }
- if(!Array.isArray(w.draft))w.draft=counts.slice();
- const target=w.draft;
- const used=target.reduce((a,b)=>a+b,0);
- const remaining=d.capacity-used;
- const disabled=!w.editing;
- const scroll=w.panel.scrollTop;
- let build="";
- try{
-  const site=supply053A.sites[0];
-  const demand=housingDemand053(0);
-  const plan=expansion053.plans[0];
-  build='<div class="wf077card"><b>🏠 住宅發展</b>'+
-   '<div>住宅：'+demand.houses+' 間 · 床位：'+demand.capacity+'</div>'+
-   '<div>住宅需求：'+demand.population+'</div>'+
-   '<div>建築計劃：'+(!plan?"未建立":
-    plan.stage==="planned"?"正式建造":"預備用地")+'</div>'+
-   '<div>工地木材：'+(site?
+     '<div style="border-top:1px soli

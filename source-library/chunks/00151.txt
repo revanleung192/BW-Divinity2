@@ -1,4 +1,62 @@
-rker053(i);
+xt("建築規劃提示："+expansion053.errors[0],"#edab87");
+  }
+
+  uiFold052A(parent,"🏗️ 文明建築及擴張",nodes,"expansion053");
+ }
+
+ function snapshotExpansion053(){
+  return {
+   version:1,
+   showPreview:expansion053.showPreview,
+   plans:expansion053.plans.map(p=>p?{
+    kind:"house",
+    tribe:p.tribe,
+    stage:p.stage,
+    x:p.x,
+    z:p.z,
+    angle:p.angle
+   }:null)
+  };
+ }
+
+ function validateExpansion053(data){
+  if(data===undefined)return true;
+
+  const fail=()=>{throw Error("文明建築計劃存檔格式無效。")};
+
+  if(!data||data.version!==1||
+     typeof data.showPreview!=="boolean"||
+     !Array.isArray(data.plans)||data.plans.length!==2)fail();
+
+  data.plans.forEach((p,i)=>{
+   if(p===null)return;
+
+   if(!p||p.kind!=="house"||p.tribe!==i||
+      !["preview","planned"].includes(p.stage)||
+      !Number.isFinite(p.x)||!Number.isFinite(p.z)||
+      !Number.isFinite(p.angle)||
+      Math.abs(p.angle)>Math.PI+.001||
+      Math.abs(p.x)>HW-5||Math.abs(p.z)>HH-5){
+    fail();
+   }
+
+   const v=villageCenter053(i);
+   const d=Math.hypot(p.x-v.x,p.z-v.z);
+
+   if(d<11.8||d>96.01)fail();
+  });
+
+  const a=data.plans[0],b=data.plans[1];
+
+  if(a&&b&&Math.hypot(a.x-b.x,a.z-b.z)<7)fail();
+
+  return true;
+ }
+
+ function restoreExpansion053(data){
+  validateExpansion053(data);
+
+  for(let i=0;i<2;i++)clearMarker053(i);
 
   expansion053.plans=[null,null];
   expansion053.scans=[null,null];
@@ -125,64 +183,4 @@ rker053(i);
  function removeSupplyVisual053A(site){
   if(site?.root){
    supplyRoot053A.remove(site.root);
-   site.root=null;
-   site.visualKey="";
-  }
- }
-
- function refreshSupplyVisual053A(site){
-  const used053B=constructionUsed053B(site);
-const remainWood053B=Math.max(0,site.wood-used053B.wood);
-const remainStone053B=0;
-const key=remainWood053B+":"+remainStone053B;
-
-  if(site.root&&site.visualKey===key)return;
-
-  removeSupplyVisual053A(site);
-
-  const root=new THREE.Group();
-  root.name="住宅工地已交付材料";
-  root.userData.fixed=true;
-
-  const co=Math.cos(site.angle),si=Math.sin(site.angle);
-
-  function place(kind,u,v,h,rotation=0){
-   const x=site.x+u*co+v*si;
-   const z=site.z-u*si+v*co;
-   const y=terrain(x,z);
-
-   const item=materialModel053A(kind);
-
-   item.position.set(x,y+h,z);
-   item.rotation.y=site.angle+rotation;
-   root.add(item);
-  }
-
-  for(let i=0;i<remainWood053B;i++){
-   const layer=Math.floor(i/4);
-   const row=i%4;
-
-   place("wood",-1.25,-1.60+row*.28,
-    .135+layer*.245,layer%2?.045:0);
-  }
-
-  for(let i=0;i<remainStone053B;i++){
-   const row=i%3,layer=Math.floor(i/3);
-
-   place("stone",.74+row*.49,-1.30,
-    .21+layer*.35,i*.54);
-  }
-
-  supplyRoot053A.add(root);
-  site.root=root;
-  site.visualKey=key;
- }
-
- 
-function cargo093(j){
- return Number.isInteger(j?.amount093)&&j.amount093>=1&&j.amount093<=3?
-  j.amount093:1;
-}
-function assignBatch093(tribe,kind,site){
- if(kind!=="wood"||!site)return 0;
- let pe
+   site

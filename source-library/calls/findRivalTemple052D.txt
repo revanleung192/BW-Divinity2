@@ -1,7 +1,7 @@
 Function: findRivalTemple052D
 File ID: findRivalTemple052D
 Kind: FunctionDeclaration
-Lines: 22466-22485
+Lines: 22535-22554
 Parent: startDivinity
 Bytes: 532
 Parts: 1

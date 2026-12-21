@@ -1,4 +1,58 @@
- resources.wood,resources.stone,
+   e.history[tribe].push({
+    day,
+    food:end.food-start.food,
+    wood:end.wood-start.wood,
+    stone:end.stone-start.stone,
+    served:meals.served,
+    missed:meals.missed
+   });
+
+   ledgerSafe055E(e,()=>ledgerClose055E(e,tribe,day));
+if(e.history[tribe].length>14)e.history[tribe].shift();
+
+   e.baseline[tribe]=end;
+   e.daily[tribe]={served:0,missed:0};
+   ledgerSafe055E(e,()=>ledgerNext055E(e,tribe,day,end));
+  }
+
+  for(const r of e.children.values()){
+   r.day=day+1;
+   r.served=0;
+   r.missed=0;
+  }
+ }
+
+ function economicStats055C(tribe){
+  const e=getEconomy055C();
+  const w=lifeWorld054E();
+
+  const people=civ051.people.filter(p=>p.tribe===tribe);
+  const children=w.children.filter(c=>c.tribe===tribe);
+  const resources=resourceEconomy055C(tribe);
+
+  const familyDemand=children.reduce((sum,c)=>
+   sum+mealSlots055C(childAge054E(c)).length,0
+  );
+
+  const daily=people.length*3+familyDemand;
+  const status=foodLevel055C(resources.food,daily);
+
+  const site=supply053A.sites[tribe];
+  const plan=expansion053.plans[tribe];
+
+  let transitWood=0,transitStone=0;
+
+  for(const job of supply053A.jobs.values()){
+   if(job.tribe!==tribe||!job.loaded)continue;
+
+   if(job.kind==="wood")transitWood++;
+   if(job.kind==="stone")transitStone++;
+  }
+
+  const planned=!!site||plan?.stage==="planned";
+
+  const materials=budget055C(
+   resources.wood,resources.stone,
    site?.wood||0,site?.stone||0,
    transitWood,transitStone,planned
   );
@@ -100,45 +154,4 @@ function scores055D(tribe,s){
     if(s.planned&&s.porters===0&&
       ((m.needWood>0&&s.resources.wood>=1)||
        false)){
-      add(4,82,"住宅工程等待搬運");
-    }
-    if(m.missingWood>0){
-      add(1,65+15*Math.min(1,m.missingWood/12),"住宅木材不足");
-    }else if(s.resources.wood<m.targetWood){
-      add(1,20+30*(1-s.resources.wood/m.targetWood),"補充木材儲備");
-    }
     
-  }
-  return list.sort((a,b)=>b.score-a.score||a.job-b.job);
-}
-
-function ensureAdaptive055D(e){
-  if(!e.cooldown055D)e.cooldown055D=new Map();
-  if(!e.started055D)e.started055D=new Map();
-}
-
-function adaptivePanel055D(root,fold,info,s,e){
-  const t=trend055D(0);
-  const rows=scores055D(0,s);
-  const list=Array.from(e.temporary.values()).filter(r=>r.tribe===0);
-  const capacity=limit055D(s.people.length);
-  const signed=value=>value===null?"資料不足":
-    (value>0?"+":"")+value.toFixed(2)+"／日";
-
-  const trends=fold("📈 經濟趨勢及預測","trend055D");
-  info(trends,
-    "近 3 日糧食平均："+signed(t.food3)+
-    "\n近 7 日糧食平均："+signed(t.food7)+
-    "\n近 3 日木材平均："+signed(t.wood3)+
-    ""
-  );
-
-  const delta=t.food3;
-  let forecast="需要至少 3 日完整結餘。";
-  if(s.resources.food<=0&&s.daily>0){
-    forecast="目前糧食已耗盡。";
-  }else if(delta!==null){
-    forecast=delta<0?
-      "按近期淨消耗估算：約 "+
-      (s.resources.food/-delta).toFixed(1)+" 日後耗盡。":
-      "近期糧食

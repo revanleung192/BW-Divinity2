@@ -1,4 +1,45 @@
-ory050!=="undefined"&&memory050?.open){
+;
+   const oldScan=expansion053.scans[0];
+   const oldReason=expansion053.reasons[0];
+   const oldNext=expansion053.next[0];
+   const plan={...result.spot,stage:"planned"};
+   try{
+    expansion053.scans[0]=null;
+    expansion053.plans[0]=plan;
+    ui.active={plan,id:q.id};
+    expansion053.next[0]=expansion053.clock+10;
+    expansion053.reasons[0]="玩家指定住宅工程";
+    syncSupplySite053A(0);
+    const site=supply053A.sites[0];
+    if(!site||Math.hypot(site.x-q.x,site.z-q.z)>.01)
+     throw Error("原生工地沒有正確登記");
+    ui.queue.splice(ui.queue.indexOf(q),1);
+    removeVisual(q);
+    say("住宅 #"+q.id+" 已建立工地，等待村民運送材料。");
+    drawQueue();return;
+   }catch(e){
+    const site=supply053A.sites[0];
+    if(site&&Math.hypot(site.x-q.x,site.z-q.z)<=.01){
+     try{releaseSite053A(0)}catch(_){}
+    }
+    ui.active=null;
+    expansion053.plans[0]=oldPlan;
+    expansion053.scans[0]=oldScan;
+    expansion053.reasons[0]=oldReason;
+    expansion053.next[0]=oldNext;
+    try{clearMarker053(0);if(oldPlan)drawMarker053(0)}catch(_){}
+    q.paused=true;q.reason=String(e.message||e);
+    say("工程已暫停："+q.reason);
+    console.error("DIVINITY 090",e);
+    drawQueue();return;
+   }
+  }
+ }
+ function tick(){
+  try{
+   if(!ui.prepared)prepare();
+   if(!ui.prepared)return;
+   if(typeof memory050!=="undefined"&&memory050?.open){
     ui.lastMemory=true;closePlacement();return;
    }
    if(ui.lastMemory){
@@ -48,31 +89,4 @@ ory050!=="undefined"&&memory050?.open){
   ui.place=panel.querySelector("[data-place]");
   const layer=document.createElement("div");
   layer.style.cssText="position:fixed;inset:0;display:none;z-index:19000;background:transparent;cursor:crosshair;touch-action:none";
-  document.body.appendChild(layer);ui.layer=layer;
-  const button=document.createElement("button");
-  button.textContent=ui.keyboardG?"🏗️ G 建設":"🏗️ 建設";
-  button.style.cssText="position:fixed;right:18px;bottom:235px;z-index:19002;pointer-events:auto;background:#183a39ed;border:1px solid #c4a76f;color:#eed7ab;border-radius:9px;padding:10px 14px;font:13px Microsoft JhengHei,sans-serif";
-  document.body.appendChild(button);
-  function toggle(){
-   const opening=panel.style.display==="none";
-   panel.style.display=opening?"block":"none";
-   if(!opening)closePlacement();
-   drawQueue();
-  }
-  button.onclick=toggle;
-  panel.querySelector("[data-close]").onclick=toggle;
-  ui.place.onclick=()=>ui.placing?closePlacement():startPlacement();
-  ui.preview=ghost();
-  function updatePreview(){
-   if(!ui.placing||!ui.mouse)return;
-   const p=ground(ui.mouse);
-   if(!p){ui.preview.visible=false;say("找不到地面或遊戲相機。");return}
-   const result=validate(p.x,p.z,ui.turn,null,false);
-   const center=villageCenter053(0);
-   const angle=Math.atan2(center.x-p.x,center.z-p.z)+ui.turn*Math.PI/2;
-   showGhost(ui.preview,p.x,p.z,angle,result.spot?0x83f2a0:0xff6868);
-   say(result.spot?"🟢 地形及神力檢查通過，左鍵確認村民通行。":result.reason);
-  }
-  let raf=0;
-  layer.addEventListener("pointermove",e=>{
-   ui.mouse={client
+  document.body.appendCh

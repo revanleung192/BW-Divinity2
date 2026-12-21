@@ -1,7 +1,7 @@
 Function: validateFaith052C
 File ID: validateFaith052C
 Kind: FunctionDeclaration
-Lines: 21630-21659
+Lines: 21699-21728
 Parent: startDivinity
 Bytes: 980
 Parts: 1
@@ -14,7 +14,7 @@ integer
 validateSacred052D
 
 Possible callers by name:
-anonymous_L30745
-anonymous_L30771
+anonymous_L30814
+anonymous_L30840
 restoreFaith052C
 validateEmotions052

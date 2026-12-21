@@ -1,4 +1,49 @@
-ery");
+;
+  for(const side of [-1,1]){
+   box(side*3.65,.46,0,.25,.75,7.25,stone);
+   box(side*3.65,.87,0,.31,.11,7.29,cap);
+   box(side*2.32,.46,3.54,2.76,.75,.25,stone);
+   box(side*2.32,.87,3.54,2.84,.11,.31,cap);
+   for(const z of [-3.54,3.54]){
+    box(side*3.65,.66,z,.4,1.15,.4,stone);
+    box(side*3.65,1.29,z,.53,.15,.53,cap);
+   }
+   box(side*.98,.95,3.54,.36,1.77,.36,stone);
+   box(side*.98,1.89,3.54,.51,.17,.51,cap);
+  }
+  box(0,.46,-3.54,7.3,.75,.25,stone);
+  box(0,.87,-3.54,7.36,.11,.31,cap);
+  box(0,.145,.12,1.24,.055,6.84,0xb9a98a);
+  for(let i=0;i<9;i++){
+   box(0,.19,3.1-i*.69,1.05,.055,.57,
+    i%2===0?0xb7b19d:0xaaa691);
+  }
+  box(0,.37,-2.88,1.25,.44,.92,stone);
+  box(0,.7,-2.88,.98,.24,.76,cap);
+  box(0,1.39,-2.88,.65,1.21,.52,0xa3a89c);
+  const top=box(0,2.06,-2.88,.41,.36,.41,
+   0xbfc2b3,g.stone);
+  top.rotation.y=.6;
+  for(const side of [-1,1]){
+   for(let col=0;col<2;col++){
+    for(let row=0;row<3;row++){
+     const x=side*(1.39+col*1.39);
+     const z=-1.95+row*1.88;
+     sites.push({
+      index:sites.length,
+      localX:x,localZ:z,
+      occupied:false,personId:null
+     });
+     box(x,.14,z,1.04,.045,1.44,0x8c9c76);
+     box(x,.18,z-.7,1.08,.07,.09,0xa2a996);
+    }
+   }
+  }
+  scene.add(root);
+  village061.cemeteries[tribe]={
+   root,x:p.x,z:p.z,tribe,sites,r:p.r
+  };
+  village061.errors[tribe].delete("cemetery");
   return true;
  }catch(e){
   village061.reservations.delete(key);
@@ -69,61 +114,4 @@ function refreshPanel061(){
  const c=village061.cemeteries[0];
  if(c){
   lines.push("");
-  lines.push("預留墓位："+c.sites.length);
-  lines.push("死亡接駁：尚未啟用");
- }
- village061.ui.retry.disabled=!!c;
- village061.ui.info.textContent=lines.join("\n");
-}
-
-function boot061(){
-    startVillage062A();
-    return;
-  
- if(village061.active||!instant059.started||!worldReady059())return;
- village061.active=true;
- const epoch=village061.epoch;
- let tribe=0;
- function next(){
-  if(epoch!==village061.epoch)return;
-  try{
-   if(!village061.cemeteries[tribe]){
-    village061.attempts[tribe]++;
-    cemetery061(tribe);
-   }
-   refreshPanel061();
-  }catch(e){
-   console.warn("DIVINITY 061 initialization",e);
-  }
-  tribe++;
-  if(tribe<2)requestAnimationFrame(next);
- }
- requestAnimationFrame(next);
-}
-
-function reset061(){
-    resetVillage062A();
-  
- village061.epoch++;
- village061.active=false;
- village061.reservations.clear();
- for(let i=0;i<2;i++){
-  const c=village061.cemeteries[i];
-  if(c&&c.root.parent)c.root.parent.remove(c.root);
-  village061.cemeteries[i]=null;
-  village061.errors[i].clear();
-  village061.attempts[i]=0;
- }
- if(village061.geometries){
-  for(const geo of Object.values(village061.geometries))geo.dispose();
-  village061.geometries=null;
- }
- for(const m of village061.materials.values())m.dispose();
- village061.materials.clear();
- if(village061.ui)village061.ui.root.remove();
- village061.ui=null;
-}
-
-
- 
-//
+  lines

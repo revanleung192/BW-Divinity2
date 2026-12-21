@@ -1,7 +1,7 @@
 Function: worldReady059
 File ID: worldReady059
 Kind: FunctionDeclaration
-Lines: 27652-27667
+Lines: 27721-27736
 Parent: startDivinity
 Bytes: 543
 Parts: 1

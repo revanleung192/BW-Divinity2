@@ -1,7 +1,7 @@
 Function: restoreExpansion053
 File ID: restoreExpansion053
 Kind: FunctionDeclaration
-Lines: 24314-24347
+Lines: 24383-24416
 Parent: startDivinity
 Bytes: 754
 Parts: 1

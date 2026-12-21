@@ -1,7 +1,7 @@
 Function: freeBed054H
 File ID: freeBed054H
 Kind: FunctionDeclaration
-Lines: 32571-32579
+Lines: 32640-32648
 Parent: startDivinity
 Bytes: 177
 Parts: 1
@@ -10,10 +10,10 @@ Direct call names:
 homeLoad054H
 
 Possible callers by name:
-anonymous_L29210
-anonymous_L29225
-anonymous_L31043
-anonymous_L32620
-anonymous_L32711
+anonymous_L29279
+anonymous_L29294
+anonymous_L31112
+anonymous_L32689
+anonymous_L32780
 balanceResidents053C
 moveResident053C

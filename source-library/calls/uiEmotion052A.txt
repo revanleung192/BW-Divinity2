@@ -1,7 +1,7 @@
 Function: uiEmotion052A
 File ID: uiEmotion052A
 Kind: FunctionDeclaration
-Lines: 20023-20049
+Lines: 20092-20118
 Parent: startDivinity
 Bytes: 948
 Parts: 1

@@ -1,7 +1,7 @@
 Function: average
 File ID: average
 Kind: FunctionDeclaration
-Lines: 33803-33806
+Lines: 33872-33875
 Parent: trend055D
 Bytes: 121
 Parts: 1

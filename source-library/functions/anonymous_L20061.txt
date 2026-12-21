@@ -1,5 +1,1 @@
-()=>{
-    ui.memoryType=kind;
-    ui.page=0;
-    renderLife051G();
-   }
+p=>p.energy<20

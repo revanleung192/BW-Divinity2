@@ -1,0 +1,12 @@
+Function: anonymous_L19288
+File ID: anonymous_L19288
+Kind: ArrowFunctionExpression
+Lines: 19288-19288
+Parent: anonymous_L19279
+Bytes: 37
+Parts: 1
+
+Direct call names:
+.slice
+
+Possible callers by name:

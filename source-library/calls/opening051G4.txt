@@ -1,14 +1,18 @@
 Function: opening051G4
 File ID: opening051G4
 Kind: FunctionDeclaration
-Lines: 16489-16516
+Lines: 16489-16575
 Parent: startDivinity
-Bytes: 699
+Bytes: 1823
 Parts: 1
 
 Direct call names:
-.from
-.some
+.abs
+.hypot
+.isFinite
+.max
+.min
+.push
 .values
 walkable051A
 

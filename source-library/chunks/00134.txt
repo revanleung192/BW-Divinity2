@@ -1,4 +1,64 @@
-052D
+052D(data.sacred052D);
+data.people.forEach((f,i)=>{
+   if(!f||f.id!==roster056BP1[i].id||
+      ![0,1].includes(f.tribe)||
+      people?.[i]&&people[i].tribe!==f.tribe||
+      !integer(f.total,1e9)||
+      !integer(f.templeTotal,f.total)||
+      !integer(f.today,3)||f.today>f.total||
+      !valid(f.mana,0,2e9)||
+      !valid(f.todayMana,0,f.mana+.000001)||
+      !valid(f.next,0,clock+20)||
+      typeof f.last!=="string"||f.last.length>80){
+    throw Error("村民信仰資料無效："+(i+1));
+   }
+  });
+
+  return true;
+ }
+
+ function restoreFaith052C(data){
+  validateFaith052C(data,emotion052.clock);
+
+  faith052C.records.clear();
+  faith052C.day=data?.day??emotionTime052().day;
+  faith052C.last=emotion052.clock;
+  faith052C.check=0;
+  faith052C.pulse=0;
+  faith052C.error="";
+
+  findTemple052C();
+
+  civ051.people.forEach((p,i)=>{
+   p.agent.praying052C=null;
+
+   const f=recordFaith052C(p);
+   const s=data?.people?.[i];
+
+   if(!s)return;
+
+   if(s.tribe!==p.tribe)throw Error("村民信仰身份不符。");
+
+   f.total=s.total;
+   f.templeTotal=s.templeTotal;
+   f.mana=s.mana;
+   f.today=s.today;
+   f.todayMana=s.todayMana;
+   f.next=s.next;
+   f.last=s.last;
+  });
+
+  syncDayFaith052C();
+ 
+restoreSacred052D(data?.sacred052D);
+}
+
+ findTemple052C();
+
+ for(const p of civ051.people)recordFaith052C(p);
+
+
+// DIVINITY_SACRED_GUARDIANS_052D
 
 // DIVINITY_EMBERTAIL_052E
 function buildFlatTail052E(T){
@@ -121,67 +181,4 @@ function buildFlatTail052E(T){
   indices.push(lastCenter,a+k,a+j);
  }
 
- const geometry=new T.BufferGeometry();
-
- geometry.setAttribute("position",
-  new T.Float32BufferAttribute(positions,3));
-
- geometry.setAttribute("color",
-  new T.Float32BufferAttribute(colors,3));
-
- geometry.setIndex(indices);
- geometry.computeVertexNormals();
- geometry.computeBoundingBox();
- geometry.computeBoundingSphere();
-
- const material=new T.MeshStandardMaterial({
-  vertexColors:true,
-  flatShading:true,
-  roughness:.91,
-  metalness:0
- });
-
- const body=new T.Mesh(geometry,material);
- body.name="Flat fleshy paddle";
- body.castShadow=true;
- body.receiveShadow=true;
- tail.add(body);
-
- const detailGeometry=new T.IcosahedronGeometry(1,0);
-
- const spots=[];
- const patches=[];
-
- function surface(i,factor){
-  const [length,width,height,centerY]=rings[i];
-  const c=Math.sign(factor)*Math.pow(Math.abs(factor),1/.91);
-  const s=Math.sqrt(Math.max(0,1-c*c));
-
-  return {
-   x:width*factor,
-   y:centerY+height*Math.pow(s,.79),
-   z:-length
-  };
- }
-
- for(let i=2;i<=11;i++){
-  const factors=i%2?
-   [-.76,-.35,.08,.51,.78]:
-   [-.64,-.16,.30,.67];
-
-  for(let j=0;j<factors.length;j++){
-   if((i+j*3)%7===0)continue;
-
-   const f=factors[j]+.034*Math.sin(i*1.4+j*.6);
-   const p=surface(i,f);
-
-   const rad=.024+.016*(.5+.5*Math.sin(i*2.62+j*1.41));
-
-   spots.push({
-    x:p.x,y:p.y+.004,z:p.z,
-    sx:rad,sy:rad*.65,sz:rad*.95
-   });
-  }
- }
-
- for(
+ const g

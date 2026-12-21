@@ -1,7 +1,7 @@
 Function: publishWitness052B
 File ID: publishWitness052B
 Kind: FunctionDeclaration
-Lines: 20570-20625
+Lines: 20639-20694
 Parent: startDivinity
 Bytes: 1252
 Parts: 1

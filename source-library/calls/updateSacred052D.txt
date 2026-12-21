@@ -1,7 +1,7 @@
 Function: updateSacred052D
 File ID: updateSacred052D
 Kind: FunctionDeclaration
-Lines: 22727-22753
+Lines: 22796-22822
 Parent: startDivinity
 Bytes: 596
 Parts: 1

@@ -1,3 +1,57 @@
+    subset("meals","details"),"meals");
+
+   uiFold052A(body,"📖 活動及移動紀錄",
+    subset("base","details"),"base");
+
+   uiFold052A(body,"🏘️ 村莊住宅及飲食統計",
+    [...subset("home","summary"),
+     ...subset("meals","summary"),
+     ...subset("village","summary")],"village");
+  }
+
+  if(ui.tab===2){
+   const social=subset("social","details");
+
+   if(social.length){
+    for(const el of social)body.appendChild(el);
+   }else{
+    const record=leisure051G5.records.get(person);
+
+    if(record){
+     uiLine052A(body,"個人性格",leisure051G5.traits[record.trait]);
+     uiMeter052A(body,"社交滿足",record.social,"#9bcf8b");
+     uiLine052A(body,"聊天次數",record.chats);
+    }
+   }
+
+   uiFold052A(body,"👥 村莊社交統計",
+    subset("social","summary"),"social");
+  }
+
+  if(ui.tab===3){uiEmotion052A(body,r);personalPanelFaith052C(body,r);}
+  if(ui.tab===4)uiMemories052A(body,r);
+
+  if(influence052A.error){
+   body.appendChild(uiNode052A("div",
+    "font-size:11px;color:#e9ad82;margin:8px 0",
+    "互動提示："+influence052A.error
+   ));
+  }
+
+  if(emotion052.error){
+   body.appendChild(uiNode052A("div",
+    "font-size:11px;color:#e9ad82;margin:8px 0",
+    "情緒提示："+emotion052.error
+   ));
+  }
+
+  if(parent)parent.scrollTop=scroll;
+ }
+
+
+// DIVINITY_WITNESS_052B
+
+ const witness052B={
   next:1,
   events:[],
   records:new Map(),
@@ -107,61 +161,4 @@
     mesh.material[hit.face?.materialIndex||0]:mesh.material;
 
    if(!mat||mat.visible===false||
-      mat.transparent&&mat.opacity<.86||
-      mat.depthWrite===false)continue;
-
-   const geo=mesh.geometry;
-
-   if(geo){
-    if(!geo.boundingBox)geo.computeBoundingBox();
-
-    if(geo.boundingBox){
-     const box=geo.boundingBox.clone().applyMatrix4(mesh.matrixWorld);
-     const size=box.getSize(new THREE.Vector3());
-
-     if(size.y<.65||Math.max(size.x,size.z)<.22)continue;
-    }
-   }
-
-   witness052B.blocked++;
-   return false;
-  }
-
-  return true;
- }
-
- function trimWitness052B(){
-  const now=emotion052.clock;
-
-  witness052B.events=witness052B.events.filter(e=>
-   now>=e.at&&now-e.at<=72
-  ).slice(-96);
-
-  const live=new Set(witness052B.events.map(e=>e.id));
-
-  for(const r of witness052B.records.values()){
-   for(const id of r.known.keys()){
-    if(!live.has(id))r.known.delete(id);
-   }
-  }
- }
-
- function receiveWitness052B(p,e,hops,from,distanceFactor=1){
-  const r=witnessRecord052B(p);
-  const emotion=emotion052.records.get(p);
-
-  if(!emotion||r.known.has(e.id)||p.id===e.subject)return false;
-
-  const subject=civ051.people.find(x=>x.id===e.subject);
-  const definition=witnessDefs052B[e.kind];
-
-  if(!subject||!definition)return false;
-
-  const friend=bondWitness052B(p,subject);
-  const relation=friendWeight052B(friend);
-
-  const social=from?
-   .75+.25*Math.min(1,bondWitness052B(p,from)/60):1;
-
-  const weight=Math.min(1.7,
-   relation*e.
+      mat.tran

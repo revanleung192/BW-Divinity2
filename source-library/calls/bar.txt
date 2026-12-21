@@ -1,7 +1,7 @@
 Function: bar
 File ID: bar
 Kind: FunctionDeclaration
-Lines: 18214-18224
+Lines: 18283-18293
 Parent: renderLeisure051G5
 Bytes: 391
 Parts: 1
@@ -13,6 +13,6 @@ Direct call names:
 .min
 
 Possible callers by name:
-anonymous_L19414
+anonymous_L19483
 renderEmotions052
 renderLeisure051G5

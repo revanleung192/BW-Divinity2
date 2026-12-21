@@ -1,0 +1,11 @@
+Function: anonymous_L24992
+File ID: anonymous_L24992
+Kind: ArrowFunctionExpression
+Lines: 24992-24992
+Parent: apply077RC2
+Bytes: 20
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

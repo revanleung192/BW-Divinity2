@@ -1,7 +1,7 @@
 Function: section
 File ID: section__5
 Kind: FunctionDeclaration
-Lines: 19356-19361
+Lines: 19425-19430
 Parent: renderEmotions052
 Bytes: 270
 Parts: 1

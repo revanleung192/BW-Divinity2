@@ -1,4 +1,61 @@
-",visits.filter(v=>v.phase==="walk").length+" 人");
+boolean"){
+   throw Error("第二文明神獸存檔資料無效。");
+  }
+ }
+
+ function restoreSacred052D(data){
+  validateSacred052D(data);
+  resetVisits052D();
+
+  sacred052D.temple=findRivalTemple052D();
+
+  try{
+   const g=sacred052D.guardian||createRival052D();
+   const saved=data?.guardian;
+
+   const valid=saved&&guardianClear052D(saved.x,saved.z)&&
+    Math.hypot(
+     saved.x-sacred052D.temple.x,
+     saved.z-sacred052D.temple.z
+    )<=30;
+
+   const position=valid?saved:guardianSpawn052D();
+
+   if(!position)throw Error("找不到神獸安全讀檔位置。");
+
+   g.x=position.x;
+   g.z=position.z;
+   g.energy=saved?.energy??86;
+   g.yaw=saved?.yaw??0;
+   g.action=saved?.resting?"rest":"observe";
+   g.remaining=3;
+   g.path=[];
+   g.target=null;
+   g.blocked=0;
+
+   g.model.root.position.set(g.x,terrain(g.x,g.z),g.z);
+   g.model.root.rotation.y=g.yaw;
+
+  }catch(e){
+   sacred052D.error=String(e.message||e);
+   console.warn("Guardian restore",e);
+  }
+ }
+
+ function overviewSacred052D(parent){
+  const nodes=[];
+
+  function line(label,value){
+   const el=uiNode052A("div","");
+   uiLine052A(el,label,value);
+   nodes.push(el);
+  }
+
+  const visits=Array.from(sacred052D.visits.values());
+
+  line("可用地形位置",sacredSlots052D().length+" / 8");
+  line("已預約位置",sacred052D.slotOwners.size+" / 8");
+  line("前往神殿",visits.filter(v=>v.phase==="walk").length+" 人");
   line("正在朝拜",visits.filter(v=>v.phase==="worship").length+" 人");
 
   line("基礎神力","0.20 / 秒");
@@ -113,65 +170,4 @@
    houses:houses.length,
    population,
    capacity,
-   available:Math.max(0,capacity-population),
-   homeless,builders,rate,level,label
-  };
- }
-
- function villageCenter053(tribe){
-  const v=villages051[tribe];
-
-  if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.z)){
-   throw Error("未找到文明中心。");
-  }
-
-  return v;
- }
-
- function storePoints053(){
-  const points=[];
-
-  function add(obj,depth=0){
-   if(!obj||typeof obj!=="object"||depth>2)return;
-
-   if(Number.isFinite(obj.x)&&Number.isFinite(obj.z)){
-    points.push({
-     x:obj.x,
-     z:obj.z,
-     r:Math.max(.8,Math.min(6,
-      Number(obj.buildingRadius)||Number(obj.r)||1.2
-     ))
-    });
-   }
-
-   if(obj.position&&Number.isFinite(obj.position.x)&&
-      Number.isFinite(obj.position.z)){
-    points.push({
-     x:obj.position.x,z:obj.position.z,r:2.5
-    });
-   }
-
-   for(const key of [
-    "entrance","pickup","drop","front","center",
-    "door","point","target","building","g"
-   ]){
-    if(obj[key]&&obj[key]!==obj)add(obj[key],depth+1);
-   }
-
-   for(const [x,z] of [
-    ["entranceX","entranceZ"],
-    ["pickupX","pickupZ"],
-    ["frontX","frontZ"]
-   ]){
-    if(Number.isFinite(obj[x])&&Number.isFinite(obj[z])){
-     points.push({x:obj[x],z:obj[z],r:1.2});
-    }
-   }
-  }
-
-  if(Array.isArray(logistics051A.depots)){
-   for(const d of logistics051A.depots)add(d);
-  }
-
-  if(typeof storage051D!=="undefined"){
-   for(const key of ["sites","stores",
+   available:Math.max(0,capa

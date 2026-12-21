@@ -1,4 +1,63 @@
-data.events){
+n;
+
+   candidates.sort((u,v)=>
+    (u.hops-v.hops)||(v.e.at-u.e.at)
+   );
+
+   const pick=candidates[0];
+
+   receiveWitness052B(
+    pick.to,pick.e,pick.hops,pick.from,1
+   );
+  }catch(err){
+   witness052B.error=String(err.message||err);
+   console.warn("Witness chat",err);
+  }
+ }
+
+ function saveWitness052B(){
+  trimWitness052B();
+
+  return {
+   version:1,
+   next:witness052B.next,
+   events:witness052B.events.map(e=>({...e})),
+   people:civ051.people.map(p=>{
+    const r=witnessRecord052B(p);
+
+    return {
+     id:p.id,
+     known:Array.from(r.known,([id,data])=>({
+      id,hops:data.hops
+     })),
+     news:r.news.map(n=>({
+      ...n,
+      changes:n.changes.slice(),
+      time:{...n.time}
+     }))
+    };
+   })
+  };
+ }
+
+ function validateWitness052B(data,clock,roster056BP1=civ051.people){
+  if(data===undefined)return;
+
+  const ok=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
+  const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+
+  const fail=()=>{throw Error("目擊事件及傳聞存檔格式無效。")};
+
+  if(!data||data.version!==1||
+     !integer(data.next,1,1e12)||
+     !Array.isArray(data.events)||data.events.length>96||
+     !Array.isArray(data.people)||
+     data.people.length!==roster056BP1.length)fail();
+
+  const ids=new Set();
+  const people=new Set(roster056BP1.map(p=>p.id));
+
+  for(const e of data.events){
    if(!e||!integer(e.id,1,data.next-1)||ids.has(e.id)||
       !people.has(e.subject)||
       !Object.hasOwn(witnessDefs052B,e.kind)||
@@ -108,57 +167,4 @@ data.events){
    "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px 0"
   );
 
-  for(const [kind,title,n] of [
-   ["important","⭐重要",r.important.length],
-   ["daily","📖日常",r.daily.length],
-   ["news","👁️見聞",news.length]
-  ]){
-   const button=uiButton052A(title+" "+n,()=>{
-    w.newsMode=kind==="news";
-    w.newsPage=0;
-
-    if(!w.newsMode){
-     influence052A.memoryType=kind;
-     influence052A.page=0;
-    }
-
-    renderLife051G();
-   });
-
-   button.style.fontSize="11px";
-   button.style.padding="7px 1px";
-
-   if(kind==="news"){
-    button.style.background="#795c35";
-    button.style.borderColor="#d2b476";
-   }
-
-   tabs.appendChild(button);
-  }
-
-  parent.appendChild(tabs);
-
-  uiLine052A(parent,"👁️ 親眼目擊",
-   news.filter(n=>n.hops===0).length+" 項");
-
-  uiLine052A(parent,"💬 聽聞消息",
-   news.filter(n=>n.hops>0).length+" 項");
-
-  const pages=Math.max(1,Math.ceil(news.length/4));
-  w.newsPage=Math.max(0,Math.min(pages-1,w.newsPage));
-
-  if(!news.length){
-   parent.appendChild(uiNode052A("div",
-    "font-size:12px;color:#aec9af;text-align:center;padding:20px 0",
-    "尚未目擊或聽聞相關事件。"
-   ));
-  }
-
-  for(const n of news.slice(w.newsPage*4,w.newsPage*4+4)){
-   const box=uiNode052A("div",
-    "padding:10px;background:#0c231a99;border-left:3px solid "+
-    (n.hops?"#77abc3":"#c8a266")+
-    ";margin:9px 0;border-radius:6px;font-size:12px;line-height:1.7"
-   );
-
-   c
+  for(const [k

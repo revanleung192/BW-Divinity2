@@ -2,10 +2,11 @@ Function: anonymous_L20262
 File ID: anonymous_L20262
 Kind: ArrowFunctionExpression
 Lines: 20262-20262
-Parent: subset
-Bytes: 14
+Parent: ensureNav052A
+Bytes: 11
 Parts: 1
 
 Direct call names:
+move
 
 Possible callers by name:

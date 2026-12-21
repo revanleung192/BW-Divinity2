@@ -1,0 +1,11 @@
+Function: anonymous_L23515
+File ID: anonymous_L23515
+Kind: ArrowFunctionExpression
+Lines: 23515-23515
+Parent: renderSettlement074
+Bytes: 14
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

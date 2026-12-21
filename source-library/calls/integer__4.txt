@@ -1,7 +1,7 @@
 Function: integer
 File ID: integer__4
 Kind: ArrowFunctionExpression
-Lines: 31173-31174
+Lines: 31242-31243
 Parent: validateGenerations054B
 Bytes: 56
 Parts: 1
@@ -10,8 +10,8 @@ Direct call names:
 .isSafeInteger
 
 Possible callers by name:
-anonymous_L20723
-anonymous_L21643
+anonymous_L20792
+anonymous_L21712
 validateEconomy055C
 validateEvent
 validateFaith052C

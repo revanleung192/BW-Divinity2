@@ -1,0 +1,14 @@
+Function: anonymous_L19944
+File ID: anonymous_L19944
+Kind: ArrowFunctionExpression
+Lines: 19944-19948
+Parent: uiButton052A
+Bytes: 64
+Parts: 1
+
+Direct call names:
+.preventDefault
+.stopPropagation
+fn
+
+Possible callers by name:

@@ -1,7 +1,7 @@
 Function: residentAvailable053C
 File ID: residentAvailable053C
 Kind: FunctionDeclaration
-Lines: 29175-29188
+Lines: 29244-29257
 Parent: startDivinity
 Bytes: 307
 Parts: 1
@@ -11,5 +11,5 @@ hasTask051G3
 unavailable051G3
 
 Possible callers by name:
-anonymous_L29236
+anonymous_L29305
 balanceResidents053C

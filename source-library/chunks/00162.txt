@@ -1,4 +1,46 @@
-(parent,label,key){
+ function stock(){
+  const n=civ051.stocks?.[0]?.wood;
+  return Number.isFinite(n)?n:null;
+ }
+ function block(t){
+  if(disabled||t!==0)return false;
+  return divinity100B05().block(t,stock(),reserve,paused);
+ }
+ function reset(){
+  reserve=0;paused=false;disabled=false;
+  elapsed=0;lastError='';
+  if(open)refresh();
+ }
+ function warn(e){
+  const message=String(e.message||e);
+  if(message!==lastError){
+   lastError=message;
+   console.warn('DIVINITY B04',e);
+  }
+ }
+ function node(tag,parent,text,style){
+  const e=document.createElement(tag);
+  if(text!=null)e.textContent=text;
+  if(style)e.style.cssText=style;
+  if(parent)parent.append(e);
+  return e;
+ }
+ function stopEvents(e){
+  for(const n of ['pointerdown','pointerup','pointermove','mousedown','mouseup','click','dblclick','touchstart','touchend','wheel','contextmenu']){
+   e.addEventListener(n,ev=>{
+    ev.stopPropagation();
+    if(n==='contextmenu')ev.preventDefault();
+   });
+  }
+ }
+ function button(parent,label,fn){
+  const e=node('button',parent,label,
+   'font:13px Microsoft JhengHei,sans-serif;color:#f4dfb6;background:#24434e;border:1px solid #52717b;padding:8px 10px;border-radius:7px;cursor:pointer;width:auto;height:auto;line-height:1.4');
+  e.type='button';
+  e.onclick=ev=>{ev.stopPropagation();try{fn()}catch(error){warn(error)}};
+  return e;
+ }
+ function line(parent,label,key){
   const row=node('div',parent,null,
    'display:flex;justify-content:space-between;gap:10px;align-items:center;margin:7px 0;color:#bbd1d5');
   node('span',row,label);
@@ -42,38 +84,4 @@
    'height:8px;background:#071822;border-radius:7px;overflow:hidden;margin:10px 0');
   refs.fill=node('div',track,null,
    'height:100%;width:0;background:linear-gradient(90deg,#498e85,#c7d286);transition:width .25s');
-  line(panel,'在途木材（可辨認）','transit');
-  line(panel,'尚欠木材','missing');
-  line(panel,'施工工作記錄','builders');
-  refs.pause=button(panel,'暫停新增建材供應',()=>{
-   paused=!paused;refresh();
-  });
-  refs.pause.style.width='100%';
-  refs.pause.style.marginTop='9px';
-  divider();
-  refs.status=node('div',panel,'正常供應',
-   'font-size:13px;text-align:center;border-radius:8px;padding:10px;background:#1b463b;color:#a7edbd');
-  node('div',panel,'只管理自己的文明。政策於重新讀檔後重設，不改寫世界存檔。',
-   'font-size:11px;color:#8fb0bc;margin-top:10px');
-  node('div',panel,'V1.0.0 DEV B04 · Candidate',
-   'font:10px monospace;letter-spacing:1px;color:#7298a5;margin-top:11px;text-align:center');
- }
- function toggle(value){
-  if(!panel)mount();
-  if(!panel)return;
-  open=typeof value==='boolean'?value:!open;
-  panel.style.display=open?'block':'none';
-  if(open)refresh();
- }
- function transit(){
-  let sum=0,known=true;
-  for(const [p,j] of supply053A.jobs){
-   if(!j)continue;
-   const t=Number.isInteger(j.tribe)?j.tribe:p?.tribe;
-   if(t!==0)continue;
-   if(j.kind!=='wood')continue;
-   if(typeof j.loaded!=='boolean'){known=false;continue}
-   if(!j.loaded)continue;
-   if(typeof cargo093!=='function'){known=false;continue}
-   const n=cargo093(j);
-   if(Number.isFinite(n)&&n>=0)sum+=n
+  line(panel,'在途木材

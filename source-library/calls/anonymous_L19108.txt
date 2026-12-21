@@ -1,0 +1,11 @@
+Function: anonymous_L19108
+File ID: anonymous_L19108
+Kind: ArrowFunctionExpression
+Lines: 19108-19108
+Parent: emotionHealing052
+Bytes: 10
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

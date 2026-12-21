@@ -1,4 +1,49 @@
+root,"懷孕預留："+p.births.length+" 個床位");
+  info(root,"預計住宅需求："+p.projected+" / "+p.capacity);
 
+  info(root,p.demand.label+" · "+
+   (p.capacity?(p.demand.rate*100).toFixed(1)+"%":"沒有住宅"),
+   "#edd19a"
+  );
+
+  if(p.conflicts.length){
+   info(root,"⚠ "+p.conflicts.length+
+    " 間住宅有超額家庭床位，請留意住宅分配。","#f1aa7b");
+  }
+
+  const families=section("🌳 家庭族譜","families");
+
+  const married=Array.from(g.relations.values()).filter(r=>
+   r.status===2&&personLife054B(r.a)?.tribe===0
+  );
+
+  for(const relation of married){
+   const parents=familyParents054E(relation);
+   if(!parents)continue;
+
+   const list=p.children.filter(c=>c.family===relation.family)
+    .sort((a,b)=>a.bornDay-b.bornDay);
+
+   const group=section(
+    "家庭 "+relation.family+" · "+(list.length+2)+" 人",
+    "family"+relation.family
+   );
+
+   const father=parents.father,mother=parents.mother;
+
+   info(group,
+    "👨 "+lifeName054B(father)+"　"+
+    currentAge054B(lifeRecord054B(father))+" 歲"+
+    "\n❤️"+
+    "\n👩 "+lifeName054B(mother)+"　"+
+    currentAge054B(lifeRecord054B(mother))+" 歲"+
+    "\n結婚："+dateLife054B(relation.since)
+   );
+
+   for(const c of list){
+    const member=section(
+     "└ "+c.name+" · "+childAge054E(c)+" 歲",
+     "family-child-"+c.id
     );
 
     const home=p.homes.find(h=>h.key===c.home);
@@ -101,67 +146,4 @@
 
   root.appendChild(elders);
 
-  const history=section("📜 人生里程碑","history");
-
-  const events=[
-   ...g.history,
-   ...s.history
-  ].filter(e=>e.tribe===0)
-   .sort((a,b)=>b.day-a.day)
-   .slice(0,50);
-
-  for(const event of events){
-   info(history,dateLife054B(event.day)+"\n"+event.message);
-  }
-
-  if(!events.length)info(history,"暫時沒有重要人生事件。");
-
-  root.appendChild(history);
-
-  if(s.error)info(root,"世代系統提示："+s.error,"#eeac8a");
-
-  nodes.push(root);
- }
-
-
-// DIVINITY_ECONOMY_055C
-function foodLevel055C(food,daily){
- const days=daily>0?food/daily:Infinity;
- let level=0,label="🟢 糧食充裕";
-
- if(food<=0&&daily>0){
-  level=5;label="🚨 糧食耗盡";
- }else if(days<1){
-  level=4;label="🔴 飢荒風險";
- }else if(days<2){
-  level=3;label="🟠 糧食短缺";
- }else if(days<4){
-  level=2;label="🟡 需要補充";
- }else if(days<7){
-  level=1;label="🟢 糧食穩定";
- }
-
- return {days,level,label};
-}
-function mealSlots055C(age){
- return age<7?[1]:age<18?[0,2]:[0,1,2];
-}
-function budget055C(wood,stone,deliveredWood,deliveredStone,
- transitWood,transitStone,planned){
- const needWood=planned?
-  Math.max(0,12-deliveredWood-transitWood):0;
- const needStone=0;
-
- return {
-  needWood,needStone,
-  missingWood:Math.max(0,needWood-wood),
-  missingStone:0,
-  targetWood:24+needWood,
-  targetStone:0
- };
-}
-
- var economy055C;
-
- function getEconomy055C(){
-  if(!econ
+  const history=section("📜 人生里程碑","h

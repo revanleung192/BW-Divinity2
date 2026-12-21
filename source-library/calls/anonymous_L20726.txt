@@ -1,0 +1,11 @@
+Function: anonymous_L20726
+File ID: anonymous_L20726
+Kind: ArrowFunctionExpression
+Lines: 20726-20727
+Parent: chatWitness052B
+Bytes: 44
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

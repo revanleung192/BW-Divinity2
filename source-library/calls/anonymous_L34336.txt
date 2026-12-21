@@ -1,0 +1,11 @@
+Function: anonymous_L34336
+File ID: anonymous_L34336
+Kind: ArrowFunctionExpression
+Lines: 34336-34336
+Parent: render
+Bytes: 10
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

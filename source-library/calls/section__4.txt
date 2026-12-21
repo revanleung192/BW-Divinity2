@@ -1,7 +1,7 @@
 Function: section
 File ID: section__4
 Kind: FunctionDeclaration
-Lines: 18627-18632
+Lines: 18696-18701
 Parent: renderVillage051G6
 Bytes: 259
 Parts: 1

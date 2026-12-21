@@ -1,7 +1,7 @@
 Function: restoreFaith052C
 File ID: restoreFaith052C
 Kind: FunctionDeclaration
-Lines: 21661-21695
+Lines: 21730-21764
 Parent: startDivinity
 Bytes: 712
 Parts: 1

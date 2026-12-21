@@ -1,1 +1,1 @@
-other=>other.id!==c.id
+a=>a.age>=min&&a.age<max

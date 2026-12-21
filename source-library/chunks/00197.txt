@@ -1,4 +1,63 @@
-0?.open)return;
+sort((u,v)=>{
+   const rank=h=>(h===a.house||h===b.house)?0:1;
+
+   return rank(u)-rank(v)||
+    u.residents.length-v.residents.length;
+  });
+
+  const target=available[0];
+
+  if(!target)return;
+
+  if(a.house&&!a.house.residents.includes(a))return;
+  if(b.house&&!b.house.residents.includes(b))return;
+  if(a.house!==target&&target.residents.includes(a))return;
+  if(b.house!==target&&target.residents.includes(b))return;
+
+  for(const r of [a,b]){
+   if(r.house===target)continue;
+
+   if(r.house){
+    const index=r.house.residents.indexOf(r);
+    r.house.residents.splice(index,1);
+   }
+
+   r.house=target;
+   target.residents.push(r);
+  }
+
+  eventLife054B(
+   p.tribe,
+   "🏠 家庭 "+family+" 搬入住宅 "+target.number+"。",
+   [p,q],true
+  );
+
+  updateLights051G3(true);
+ }
+
+ function householdTick054B(){
+  const h=hour051();
+
+  if(h<7||h>=18)return;
+
+  const g=getGeneration054B();
+
+  for(const relation of g.relations.values()){
+   if(relation.status!==2)continue;
+
+   const p=personLife054B(relation.a);
+   const q=personLife054B(relation.b);
+
+   if(!p||!q||p.tribe!==q.tribe)continue;
+
+   joinHousehold054B(p,q,relation.family);
+  }
+ }
+
+ function updateGenerations054B(dt){
+  if(!Number.isFinite(dt)||dt<=0||
+     state.paused||(document.hidden&&!living096?.active)||!home051G3.ready||
+     typeof memory050!=="undefined"&&memory050?.open)return;
 
   const g=getGeneration054B();
 
@@ -107,59 +166,4 @@
   for(const r of data.relations){
    if(!r||!roster.has(r.a)||!roster.has(r.b)||
       r.a>=r.b||
-      roster.get(r.a).tribe!==roster.get(r.b).tribe||
-      !score(r.friendship)||!score(r.ab)||!score(r.ba)||
-      !integer(r.first,0,data.day)||
-      !integer(r.last,r.first,data.day)||
-      !integer(r.since,0,data.day)||
-      !integer(r.status,0,2)||
-      !Number.isFinite(r.today)||r.today<0||r.today>20.00001||
-      !integer(r.contacts,0,100000000)){
-    fail("關係資料");
-   }
-
-   const key=pairKey054B(r.a,r.b);
-   if(keys.has(key))fail("重複關係");
-   keys.add(key);
-
-   const a=lives.get(r.a),b=lives.get(r.b);
-
-   if(r.status>0){
-    if(coupled.has(r.a)||coupled.has(r.b)||
-       a.partner!==r.b||b.partner!==r.a||
-       a.sex===b.sex||r.since<r.first){
-     fail("伴侶關係");
-    }
-
-    coupled.add(r.a);
-    coupled.add(r.b);
-   }
-
-   if(r.status===2){
-    if(!integer(r.family,1,data.nextFamily-1)||
-       families.has(r.family)||
-       a.family!==r.family||b.family!==r.family){
-     fail("家庭識別");
-    }
-
-    families.add(r.family);
-   }else if(r.family!==null){
-    fail("未婚家庭資料");
-   }
-
-   if(r.status===1&&(a.family!==null||b.family!==null)){
-    fail("戀愛及婚姻狀態");
-   }
-  }
-
-  for(const life of lives.values()){
-   if((life.partner!==null)!==coupled.has(life.id)){
-    fail("伴侶資料不同步");
-   }
-
-   if(life.partner===null&&life.family!==null){
-    fail("缺少配偶");
-   }
-  }
-
-  if(!data.history.every(v
+      roster.get(r.a).tribe!==roster.get(r.b

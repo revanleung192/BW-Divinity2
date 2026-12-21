@@ -186,11 +186,21 @@ function updateOneMeal051G4(r,dt,h,day){
  
   } finally {
    if(meal095 && !heldBefore095 && meal095.held &&
-      meal095.kind && meal095.p &&
-      meal095.p.agent && !meal095.p.agent.grabbed046 &&
-      !meal095.p.agent.recovering047){
+    meal095.kind && meal095.p &&
+    meal095.p.agent && !meal095.p.agent.grabbed046 &&
+    !meal095.p.agent.recovering047){
+
+   /* DIVINITY B07: preserve valid native departure route */
+   const leaving100B07=
+    meal095.mode==="carry"&&
+    !!meal095.target&&
+    Array.isArray(meal095.route)&&
+    meal095.route.length>0;
+
+   if(!leaving100B07){
     meal095.mode="eat";
     finishMeal051G4(meal095);
    }
+  }
   }
  }

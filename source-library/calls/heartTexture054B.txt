@@ -1,7 +1,7 @@
 Function: heartTexture054B
 File ID: heartTexture054B
 Kind: FunctionDeclaration
-Lines: 30510-30536
+Lines: 30579-30605
 Parent: startDivinity
 Bytes: 613
 Parts: 1

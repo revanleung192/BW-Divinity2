@@ -1,4 +1,53 @@
-;
+正在懷孕。");
+
+  root.appendChild(maternity);
+
+  const persons=section(
+   "👶 子女人生資料（"+children.length+"）","children"
+  );
+
+  for(const c of children){
+   const age=childAge054E(c);
+   const mother=personLife054B(c.mother);
+   const father=personLife054B(c.father);
+   const model=w.models.get(c.id);
+
+   const d=section(
+    c.name+" · "+age+" 歲 · "+stage054E(age),c.id
+   );
+
+   info(d,
+    "性別："+(c.sex==="M"?"男性":"女性")+
+    "\n出生："+dateLife054B(c.bornDay)+
+    "\n家庭："+c.family+
+    "\n父親："+(father?lifeName054B(father):"未知")+
+    "\n母親："+(mother?lifeName054B(mother):"未知")+
+    "\n活動："+(model?.activity||"等待住宅初始化")
+   );
+
+   if(age>=7)info(d,"職業興趣："+c.aspiration,"#e3c78f");
+
+   if(age>=18)info(d,"成年身份已登記，等待正式工作系統。","#e6b580");
+
+   persons.appendChild(d);
+  }
+
+  if(!children.length)info(persons,"文明尚未迎來第一名子女。");
+
+  root.appendChild(persons);
+
+  const tree=section("👨‍👩‍👧‍👦 家庭族譜","tree");
+
+  const married=Array.from(g.relations.values()).filter(r=>
+   r.status===2&&personLife054B(r.a)?.tribe===0
+  );
+
+  for(const r of married){
+   const parents=familyParents054E(r);
+
+   if(!parents)continue;
+
+   const list=children.filter(c=>c.family===r.family);
 
    info(tree,
     "家庭 "+r.family+
@@ -115,75 +164,4 @@ function pressure054H(population,beds){
 
   const ages=[];
 
-  for(const p of people){
-   const life=lifeRecord054B(p);
-
-   if(life){
-    ages.push({
-     name:lifeName054B(p),
-     age:currentAge054B(life),
-     source:"adult"
-    });
-   }
-  }
-
-  for(const c of children){
-   ages.push({
-    name:c.name,
-    age:childAge054E(c),
-    source:"family"
-   });
-  }
-
-  return {
-   people,children,homes,births,
-   capacity,actual,projected,ages,
-   average:ages.reduce((n,p)=>n+p.age,0)/Math.max(1,ages.length),
-   demand:pressure054H(projected,capacity),
-   conflicts:homes.filter(h=>freeBed054H(h)<0)
-  };
- }
-
- function legacyEvent054H(tribe,message){
-  const s=getLegacy054H();
-  const g=getGeneration054B();
-
-  const record={
-   tribe,day:g.day,
-   message:String(message).slice(0,240)
-  };
-
-  s.history.push(record);
-
-  if(s.history.length>180)s.history.shift();
-
-  if(tribe===0){
-   try{notify(record.message)}catch(e){}
-  }
- }
-
- function checkMilestones054H(){
-  const s=getLegacy054H();
-  const g=getGeneration054B();
-
-  if(s.lastDay===null){
-   s.lastDay=g.day;
-   return;
-  }
-
-  if(s.lastDay>=g.day)return;
-
-  s.lastDay=g.day;
-
-  const labels={
-   30:"進入成熟成年階段",
-   45:"進入中年階段",
-   65:"成為文明長者",
-   80:"進入高齡階段",
-   100:"迎來百歲生日"
-  };
-
-  for(const p of civ051.people){
-   const life=lifeRecord054B(p);
-
-   if(!life||life.birthday!==g.day%30)contin
+  for(con

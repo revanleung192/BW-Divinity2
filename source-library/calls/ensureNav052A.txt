@@ -1,7 +1,7 @@
 Function: ensureNav052A
 File ID: ensureNav052A
 Kind: FunctionDeclaration
-Lines: 20148-20211
+Lines: 20217-20280
 Parent: startDivinity
 Bytes: 1643
 Parts: 1

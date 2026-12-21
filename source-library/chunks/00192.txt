@@ -1,4 +1,61 @@
-54B(value){
+
+ }
+
+ function pairKey054B(a,b){
+  return a<b?a+":"+b:b+":"+a;
+ }
+
+ function lifeName054B(p){
+  return String(p.name||p.agent?.name||("村民 "+(Number(p.id)+1)));
+ }
+
+ function createLife054B(p){
+  const id=Number(p.id);
+
+  return {
+   id,
+   sex:seedLife054B(id,4)<.5?"M":"F",
+   initialAge:18+Math.floor(seedLife054B(id,8)*40),
+   birthday:Math.floor(seedLife054B(id,11)*30),
+   partner:null,
+   family:null,
+   events:[]
+  };
+ }
+
+ function ageFromBirth079(bornDay,day){
+ const elapsed=Math.max(0,day-bornDay);
+ return elapsed<54?Math.floor(elapsed/3):18+Math.floor((elapsed-54)/10);
+}
+
+function ageAtDay079(life,day){
+ if(life?.origin056B&&Number.isSafeInteger(life.origin056B.bornDay)){
+  return ageFromBirth079(life.origin056B.bornDay,day);
+ }
+ const birthday=Number.isSafeInteger(life.birthday)?life.birthday:0;
+ const phase=Math.floor(Math.max(0,Math.min(29,birthday))/3);
+ return life.initialAge+Math.floor((day+((10-phase)%10))/10);
+}
+
+
+function currentAge054B(life){
+  return ageAtDay079(life,getGeneration054B().day);
+}
+
+
+ function ageStage054B(age){
+  if(age<3)return "嬰兒";
+  if(age<7)return "幼童";
+  if(age<13)return "兒童";
+  if(age<18)return "少年";
+  if(age<30)return "青年成年";
+  if(age<45)return "成年";
+  if(age<65)return "中年";
+  if(age<80)return "老年";
+  return "高齡";
+ }
+
+ function friendStage054B(value){
   if(value>=85)return "摯友";
   if(value>=65)return "好友";
   if(value>=45)return "朋友";
@@ -122,70 +179,4 @@ function advanceCalendar054B(){
     last:g.day,
     today:0,
     status:0,
-    since:0,
-    family:null,
-    contacts:0,
-    heartCooldown:0
-   };
-
-   g.relations.set(key,r);
-  }
-
-  return r;
- }
-
- function eligibleSocial054B(p){
-  const a=p.agent;
-
-  return !!(a&&a.g?.visible&&
-   !a.grabbed046&&!a.recovering047&&
-   !a.sleeping051G3&&!a.construction053A&&
-   !a.praying052C&&!a.reaction052A&&
-   Number.isFinite(a.x)&&Number.isFinite(a.z)&&
-   p.hunger>20&&p.energy>15&&
-   !(Number.isFinite(a.health)&&a.health<=0));
- }
-
- function closeSocial054B(p,q){
-  const a=p.agent,b=q.agent;
-
-  if(Math.hypot(a.x-b.x,a.z-b.z)>2.75)return false;
-
-  const d=Math.hypot(a.x-b.x,a.z-b.z);
-
-  for(let i=1;i<4;i++){
-   const f=i/4;
-   const x=a.x+(b.x-a.x)*f,z=a.z+(b.z-a.z)*f;
-
-   if(blocked(x,z,.08))return false;
-  }
-
-  return d>=.12;
- }
-
- function compatibility054B(a,b){
-  return .65+.70*seedLife054B(
-   Math.min(a,b)*97+Math.max(a,b),19
-  );
- }
-
- function heartTexture054B(){
-  const g=getGeneration054B();
-  if(g.texture)return g.texture;
-
-  const c=document.createElement("canvas");
-  c.width=128;c.height=128;
-
-  const ctx=c.getContext("2d");
-
-  ctx.beginPath();
-  ctx.moveTo(64,110);
-  ctx.bezierCurveTo(49,96,8,70,8,39);
-  ctx.bezierCurveTo(8,9,48,5,64,31);
-  ctx.bezierCurveTo(80,5,120,9,120,39);
-  ctx.bezierCurveTo(120,70,79,96,64,110);
-
-  ctx.fillStyle="#f4899c";
-  ctx.fill();
-  ctx.lineWidth=6;
-  ctx.strokeStyle="
+ 

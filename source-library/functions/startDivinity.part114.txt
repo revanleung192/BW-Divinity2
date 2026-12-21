@@ -1,4 +1,70 @@
-f){
+0,0,-1,1,0],false,.5);
+  }
+ }
+
+ function emotionGrab052(h){
+  if(!h||h.type!=="human")return;
+  const r=emotion052.byAgent.get(h.agent);
+
+  if(!r||r.held)return;
+  r.held=true;
+
+  h.emotionThrow052=false;
+
+  eventEmotion052(
+   r,"grab","🖐️ 突然被神之手拿起",
+   [0,3,0,0,0,0,-2,0]
+  );
+ }
+
+ function emotionRelease052(h,valid,cancel){
+  if(!h||h.type!=="human")return;
+
+  const r=emotion052.byAgent.get(h.agent);
+  if(!r||!r.held)return;
+
+  if(h.emotionThrow052)return;
+
+  r.held=false;
+
+  eventEmotion052(
+   r,"release",
+   valid&&!cancel?"🖐️ 神明將我安全放下":"🖐️ 回到原來的位置",
+   [0,-2,0,0,0,0,2,0]
+  );
+ }
+
+ function emotionLaunch052(f){
+  if(!f||f.h.type!=="human")return;
+
+  f.h.emotionThrow052=true;
+  f.emotionImpact052=0;
+  f.emotionFall052=0;
+  f.emotionHit052="";
+  f.emotionSettled052=false;
+ }
+
+ function emotionCollision052(f,o,dot){
+  if(f.h.type!=="human")return;
+
+  const speed=Math.abs(Number(dot)||0);
+
+  if(speed>(f.emotionImpact052||0)){
+   f.emotionImpact052=speed;
+
+   f.emotionHit052=o.type==="tree"?"樹木":
+    o.type==="rock"?"岩石":
+    o.type==="house"?"住宅":
+    o.type==="temple"?"神殿":"障礙物";
+  }
+ }
+
+ function emotionFall052(f,vy){
+  if(f.h.type!=="human")return;
+  f.emotionFall052=Math.max(f.emotionFall052||0,Math.abs(vy));
+ }
+
+ function emotionSettle052(f){
   if(!f||f.h.type!=="human"||f.emotionSettled052)return;
 
   f.emotionSettled052=true;
@@ -103,64 +169,4 @@ f){
   if(inside&&!r.wasInside){
    eventEmotion052(
     r,"sleep","🏠 回到住宅內睡眠",
-    [2,-1,0,0,0,-1,3,0],false,8
-   );
-  }
-
-  r.wasInside=inside;
-
-  if(food<20&&!r.hungry){
-   eventEmotion052(
-    r,"hungry","🍞 我開始感到非常飢餓",
-    [-3,1,0,0,0,3,-2,0],false,5
-   );
-  }
-
-  if(food<20)r.hungry=true;
-  if(food>28)r.hungry=false;
-
-  if(elapsed<=0)return;
-
-  const v=r.values;
-
-  const lonely=Math.max(0,40-social)/40;
-  const hungry=Math.max(0,40-food)/40;
-  const tired=Math.max(0,35-energy)/35;
-  const hurt=Math.max(0,100-health)/100;
-
-  const lonelyFactor=trait===0?1.35:trait===1?.55:1;
-
-  const joyTarget=clampEmotion052(
-   31+food*.20+energy*.16+social*.18+
-   (home?.house?9:-5)+health*.08-
-   lonely*10*lonelyFactor-
-   hungry*18-tired*(trait===4?14:7)-
-   v[1]*.13-v[4]*.10-v[5]*.08
-  );
-
-  const securityTarget=clampEmotion052(
-   33+(home?.house?23:0)+(inside?12:0)+
-   health*.22+food*.08-
-   hungry*13-hurt*12-v[1]*.18
-  );
-
-  const sadTarget=clampEmotion052(
-   3+lonely*38*lonelyFactor+
-   hungry*23+tired*8+hurt*22+
-   (home?.house?0:8)
-  );
-
-  function approach(index,target,rate){
-   v[index]=clampEmotion052(
-    v[index]+(target-v[index])*(1-Math.exp(-rate*elapsed))
-   );
-  }
-
-  approach(0,joyTarget,.105);
-  approach(5,sadTarget,.060);
-  approach(6,securityTarget,.075);
-
-  if(!a.grabbed046&&!a.recovering047){
-   const normalFear=3+hurt*12+hungry*7;
-   approach(1,normalFear,inside?.115:.056);
- 
+    [

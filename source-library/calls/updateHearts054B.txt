@@ -1,7 +1,7 @@
 Function: updateHearts054B
 File ID: updateHearts054B
 Kind: FunctionDeclaration
-Lines: 30579-30600
+Lines: 30648-30669
 Parent: startDivinity
 Bytes: 453
 Parts: 1

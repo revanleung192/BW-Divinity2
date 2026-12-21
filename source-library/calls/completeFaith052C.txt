@@ -1,7 +1,7 @@
 Function: completeFaith052C
 File ID: completeFaith052C
 Kind: FunctionDeclaration
-Lines: 21335-21385
+Lines: 21404-21454
 Parent: startDivinity
 Bytes: 1055
 Parts: 1

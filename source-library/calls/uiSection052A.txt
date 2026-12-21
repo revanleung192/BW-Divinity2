@@ -1,7 +1,7 @@
 Function: uiSection052A
 File ID: uiSection052A
 Kind: FunctionDeclaration
-Lines: 19884-19890
+Lines: 19953-19959
 Parent: startDivinity
 Bytes: 228
 Parts: 1

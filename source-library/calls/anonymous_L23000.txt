@@ -1,0 +1,12 @@
+Function: anonymous_L23000
+File ID: anonymous_L23000
+Kind: ArrowFunctionExpression
+Lines: 23000-23001
+Parent: housingDemand053
+Bytes: 33
+Parts: 1
+
+Direct call names:
+homeRecord051G3
+
+Possible callers by name:

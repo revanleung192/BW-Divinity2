@@ -1,7 +1,7 @@
 Function: syncHomes051G6A
 File ID: syncHomes051G6A
 Kind: FunctionDeclaration
-Lines: 18443-18464
+Lines: 18512-18533
 Parent: startDivinity
 Bytes: 399
 Parts: 1

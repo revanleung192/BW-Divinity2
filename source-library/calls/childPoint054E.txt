@@ -1,7 +1,7 @@
 Function: childPoint054E
 File ID: childPoint054E
 Kind: FunctionDeclaration
-Lines: 31949-31954
+Lines: 32018-32023
 Parent: startDivinity
 Bytes: 139
 Parts: 1

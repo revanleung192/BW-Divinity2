@@ -1,7 +1,7 @@
 Function: drawQueue
 File ID: drawQueue
 Kind: FunctionDeclaration
-Lines: 23842-23882
+Lines: 23911-23951
 Parent: installDivineHousing090
 Bytes: 1572
 Parts: 1
@@ -15,9 +15,9 @@ btn
 renderInfo091
 
 Possible callers by name:
-anonymous_L23869
-anonymous_L23873
-anonymous_L23876
+anonymous_L23938
+anonymous_L23942
+anonymous_L23945
 clearSession
 dispatch
 prepare

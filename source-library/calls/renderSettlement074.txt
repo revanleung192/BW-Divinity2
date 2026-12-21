@@ -1,7 +1,7 @@
 Function: renderSettlement074
 File ID: renderSettlement074
 Kind: FunctionDeclaration
-Lines: 23408-23461
+Lines: 23477-23530
 Parent: startDivinity
 Bytes: 2014
 Parts: 1

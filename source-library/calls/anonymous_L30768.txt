@@ -1,13 +1,11 @@
 Function: anonymous_L30768
 File ID: anonymous_L30768
 Kind: ArrowFunctionExpression
-Lines: 30768-30772
+Lines: 30768-30771
 Parent: populationTest056BP1
-Bytes: 120
+Bytes: 103
 Parts: 1
 
 Direct call names:
-clone
-reject
 
 Possible callers by name:

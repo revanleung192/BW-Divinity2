@@ -1,0 +1,15 @@
+Function: anonymous_L18516
+File ID: anonymous_L18516
+Kind: ArrowFunctionExpression
+Lines: 18516-18528
+Parent: syncHomes051G6A
+Bytes: 172
+Parts: 1
+
+Direct call names:
+.delete
+.get
+.push
+buildHomeEnvironment051G6A
+
+Possible callers by name:

@@ -1,0 +1,16 @@
+Function: anonymous_L26357
+File ID: anonymous_L26357
+Kind: ArrowFunctionExpression
+Lines: 26357-26367
+Parent: supplyOverview053A
+Bytes: 245
+Parts: 1
+
+Direct call names:
+confirm
+drawMarker053
+lockedBuild053B
+releaseSite053A
+renderLife051G
+
+Possible callers by name:

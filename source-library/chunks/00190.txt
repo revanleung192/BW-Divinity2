@@ -1,4 +1,71 @@
-])){
+D(task){
+  const from=task.from,to=task.to;
+
+  if(!roadSafe053D(from.x,from.z)||
+     !roadSafe053D(to.x,to.z))return null;
+
+  const distance=Math.hypot(to.x-from.x,to.z-from.z);
+
+  if(distance>46||distance<.20)return null;
+
+  const start={
+   i:0,j:0,x:from.x,z:from.z,
+   g:0,f:distance,parent:null
+  };
+
+  return {
+   task,
+   open:[start],
+   best:new Map([["0:0",0]]),
+   closed:new Set(),
+   attempts:0
+  };
+ }
+
+ function advanceRoad053D(job,budget){
+  const target=job.task.to;
+
+  const directions=[
+   [1,0],[-1,0],[0,1],[0,-1],
+   [1,1],[-1,1],[1,-1],[-1,-1]
+  ];
+
+  for(let k=0;k<budget;k++){
+   if(!job.open.length||job.attempts>=650)return -1;
+
+   let best=0;
+
+   for(let i=1;i<job.open.length;i++){
+    if(job.open[i].f<job.open[best].f)best=i;
+   }
+
+   const current=job.open.splice(best,1)[0];
+   const key=current.i+":"+current.j;
+
+   if(job.closed.has(key))continue;
+
+   job.closed.add(key);
+   job.attempts++;
+
+   const remaining=Math.hypot(
+    current.x-target.x,current.z-target.z
+   );
+
+   if(remaining<1.15&&roadEdge053D(current,target)){
+    const path=[target];
+
+    for(let p=current;p;p=p.parent){
+     path.push({x:p.x,z:p.z});
+    }
+
+    path.reverse();
+
+    const smooth=[path[0]];
+
+    for(let i=0;i<path.length-1;){
+     let next=Math.min(i+5,path.length-1);
+
+     while(next>i+1&&!roadEdge053D(path[i],path[next])){
       next--;
      }
 
@@ -124,63 +191,4 @@
   if(!home051G3.ready||settlement053D.disabled||
      state.paused||(document.hidden&&!living096?.active)||
      !Number.isFinite(dt)||dt<=0||
-     typeof memory050!=="undefined"&&memory050?.open)return;
-
-  try{
-   settlement053D.timer+=Math.min(.15,dt);
-
-   if(settlement053D.force||settlement053D.timer>=1.8){
-    settlement053D.timer=0;
-
-    const signature=home051G3.houses.map(h=>
-     h.tribe+":"+h.key+":"+h.angle
-    ).join("|");
-
-    if(settlement053D.force||
-       signature!==settlement053D.signature){
-     settlement053D.signature=signature;
-     settlement053D.force=false;
-     refreshSettlement053D();
-    }
-   }
-
-   if(!settlement053D.active&&settlement053D.queue.length){
-    const task=settlement053D.queue.shift();
-
-    settlement053D.active=roadJob053D(task);
-
-    if(!settlement053D.active){
-     settlement053D.skipped[task.tribe]++;
-     return;
-    }
-   }
-
-   const job=settlement053D.active;
-
-   if(job){
-    const result=advanceRoad053D(job,8);
-
-    if(result!==0){
-     const tribe=job.task.tribe;
-
-     if(result===1)settlement053D.counts[tribe]++;
-     else settlement053D.skipped[tribe]++;
-
-     settlement053D.active=null;
-    }
-   }
-
-  }catch(e){
-   settlement053D.disabled=true;
-   settlement053D.errors[0]=String(e.message||e);
-   console.warn("DIVINITY settlement presentation",e);
-  }
- }
-
- function settlementTime053D(value){
-  if(!Number.isFinite(value))return "舊世界，時間未記錄";
-
-  const n=((value%24)+24)%24;
-  const minute=Math.floor(n*60);
-
-  return String(Math.floor(minute/60)).padS
+     typeof memory050!=="undefined"&&memory050?.open

@@ -1,7 +1,7 @@
 Function: onclick
 File ID: onclick__12
 Kind: ArrowFunctionExpression
-Lines: 25444-25453
+Lines: 25513-25522
 Parent: mount
 Bytes: 257
 Parts: 1

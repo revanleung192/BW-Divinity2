@@ -1,4 +1,72 @@
-2):"神力已滿");
+turn false;
+
+  const h=hour051();
+
+  if(h<6.3||h>=20.5)return false;
+
+  return Number.isFinite(a.x)&&Number.isFinite(a.z);
+ }
+
+ function cancelFaith052C(p,f){
+  f.action=null;
+
+  if(p.agent?.praying052C)p.agent.praying052C=null;
+ }
+
+ function beginFaith052C(p,f,d,near){
+  const a=p.agent;
+
+  f.action={
+   x:a.x,
+   z:a.z,
+   elapsed:0,
+   duration:near?2.2:1.55,
+   temple:near,
+   type:d.type
+  };
+
+  a.praying052C=f.action;
+  f.last=near?"🏛️ 神殿附近祈禱中":"🙏 個人祈禱中";
+
+  try{showIcon052A(p,"🙏",near?2.3:1.7)}catch(e){}
+ }
+
+ function completeFaith052C(p,f,r){
+  const action=f.action;
+  if(!action)return;
+
+  const near=action.temple;
+  const d=personalFaith052C(r);
+
+  const raw=near?
+   .45+.0095*d.faith:
+   .15+.0045*d.faith;
+
+  const factor=d.dread>d.love?
+   Math.max(.70,1-r.values[4]*.003):1;
+
+  const requested=raw*factor;
+  const before=Number(state.mana);
+
+  let gained=0;
+
+  if(Number.isFinite(before)&&before>=0&&before<faith052C.manaCap){
+   const after=Math.min(faith052C.manaCap,before+requested);
+   state.mana=after;
+   gained=after-before;
+  }
+
+  f.total++;
+  f.today++;
+  f.mana+=gained;
+  f.todayMana+=gained;
+
+  if(near)f.templeTotal++;
+
+  f.last=near?"🏛️ 完成神殿附近祈禱":"🙏 完成個人祈禱";
+
+  const text=f.last+"・"+
+   (gained>.0001?"貢獻神力 +"+gained.toFixed(2):"神力已滿");
 
   eventEmotion052(
    r,"prayer",text,
@@ -129,54 +197,4 @@ if(f.action){
     }
    }
   }catch(e){
-   const message=String(e.message||e);
-   if(faith052C.error!==message){
-    console.warn("Faith and Fear",e);
-   }
-
-   faith052C.error=message;
-  }
- }
-
- function poseFaith052C(a,target){
-  const action=a.praying052C;
-
-  if(!action||a.grabbed046||a.recovering047||
-     a.sleeping051G3||a.villagePose051G6||
-     a.reaction052A)return;
-
-  const t=action.elapsed;
-  const rate=Math.min(1,t*4,Math.max(0,action.duration-t)*4);
-
-  target.x0=target.x0*(1-rate)-1.12*rate;
-  target.x1=target.x1*(1-rate)-1.12*rate;
-  target.z0=target.z0*(1-rate)+.29*rate;
-  target.z1=target.z1*(1-rate)-.29*rate;
-  target.head=target.head*(1-rate)+
-   (.22+.035*Math.sin(t*3))*rate;
- }
-
- function overviewFaith052C(parent,own){
-  const people=own.filter(p=>p.tribe===0&&emotion052.records.has(p));
-
-  if(!people.length)return;
-
-  const all=people.map(p=>({
-   p,
-   d:personalFaith052C(emotion052.records.get(p)),
-   f:recordFaith052C(p)
-  }));
-
-  const sum=fn=>all.reduce((n,x)=>n+fn(x),0);
-  const mean=fn=>sum(fn)/all.length;
-
-  uiSection052A(parent,"🙏 文明信仰");
-
-  uiMeter052A(parent,"✨ 信仰",mean(x=>x.d.faith),"#e4c780");
-  uiLine052A(parent,"❤️ 平均愛戴",mean(x=>x.d.love).toFixed(1)+"%");
-  uiLine052A(parent,"😨 平均畏懼",mean(x=>x.d.dread).toFixed(1)+"%");
-
-  uiLine052A(parent,"🙏 正在祈禱",
-   all.filter(x=>x.f.action).length+" 人");
-
-  
+   const message=S

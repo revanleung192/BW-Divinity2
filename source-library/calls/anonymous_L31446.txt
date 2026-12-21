@@ -1,0 +1,12 @@
+Function: anonymous_L31446
+File ID: anonymous_L31446
+Kind: ArrowFunctionExpression
+Lines: 31446-31446
+Parent: overviewGenerations054B
+Bytes: 31
+Parts: 1
+
+Direct call names:
+lifeRecord054B
+
+Possible callers by name:

@@ -1,4 +1,69 @@
-st b=other.p.agent;
+}
+
+ function moveLeisure051G5(r,dt,speed,reach){
+  const a=r.p.agent,t=r.target;
+
+  if(!t)return -1;
+
+  const distance=Math.hypot(t.x-a.x,t.z-a.z);
+  if(distance<=reach)return 1;
+  if(!r.path.length)return -1;
+
+  const point=r.path[0];
+  const dx=point.x-a.x,dz=point.z-a.z;
+  const d=Math.hypot(dx,dz);
+
+  if(d<.065){
+   r.path.shift();
+   return 0;
+  }
+
+  const k=Math.min(d,speed*Math.min(dt,.1));
+  const x=a.x+dx/d*k;
+  const z=a.z+dz/d*k;
+
+  if(!walkable051A(x,z,.28)||
+     Math.abs(terrain(x,z)-terrain(a.x,a.z))>.4){
+   return -1;
+  }
+
+  const occupied=agents.some(b=>{
+   if(b===a||b.grabbed046||b.sleeping051G3)return false;
+
+   const old=Math.hypot(b.x-a.x,b.z-a.z);
+   const next=Math.hypot(b.x-x,b.z-z);
+   const radius=b.type==="human"?.68:
+    Math.max(.55,(Number(b.radius)||.4)+.25);
+
+   return next<radius&&next<old;
+  });
+
+  if(occupied){
+   r.blocked+=dt;
+   return r.blocked>2.2?-1:0;
+  }
+
+  r.blocked=0;
+  a.x=x;
+  a.z=z;
+  a.g.position.set(x,terrain(x,z),z);
+  a.g.rotation.y=Math.atan2(dx,dz);
+
+  if(d<=k+.065)r.path.shift();
+
+  return 0;
+ }
+
+ function startChat051G5(r){
+  const a=r.p.agent;
+  const options=[];
+
+  for(const other of leisure051G5.records.values()){
+   if(other===r||other.tribe!==r.tribe||
+      other.mode!=="idle"||other.retry>0||
+      other.p.energy<18||!leisureAvailable051G5(other))continue;
+
+   const b=other.p.agent;
    const distance=Math.hypot(a.x-b.x,a.z-b.z);
 
    if(distance<.75||distance>8)continue;
@@ -125,62 +190,4 @@ st b=other.p.agent;
   return true;
  }
 
- function startShade051G5(r){
-  const a=r.p.agent;
-  const v=villages051[r.tribe];
-
-  const nearbyTrees=obstacles.filter(o=>
-   o.type==="tree"&&
-   Math.hypot(o.x-a.x,o.z-a.z)<10&&
-   Math.hypot(o.x-v.x,o.z-v.z)<26&&
-   owner051A(o)===r.tribe
-  );
-
-  nearbyTrees.sort((u,v)=>
-   Math.hypot(u.x-a.x,u.z-a.z)-Math.hypot(v.x-a.x,v.z-a.z)
-  );
-
-  for(const tree of nearbyTrees.slice(0,8)){
-   if(!validShadeTree051G5(tree))continue;
-
-   const dx=a.x-tree.x,dz=a.z-tree.z;
-   const angle=Math.atan2(dx,dz);
-
-   for(const offset of [0,.8,-.8,1.6,-1.6]){
-    const distance=(tree.r||1.2)+.85;
-    const point={
-     x:tree.x+Math.sin(angle+offset)*distance,
-     z:tree.z+Math.cos(angle+offset)*distance
-    };
-
-    if(!walkable051A(point.x,point.z,.4))continue;
-    if(insideFarm(point.x,point.z,.35))continue;
-
-    if(Array.from(leisure051G5.records.values()).some(other=>
-     other!==r&&other.target&&
-     Math.hypot(other.target.x-point.x,other.target.z-point.z)<1
-    ))continue;
-
-    const path=planLeisure051G5(r,point,.7);
-
-    if(path===null)continue;
-
-    startLeisure051G5(r,path.length?"tree":"shade");
-    r.tree=tree;
-    r.target=point;
-    r.path=path;
-    r.duration=5+Math.random()*5;
-
-    return true;
-   }
-  }
-
-  return false;
- }
-
- function startWalk051G5(r){
-  const a=r.p.agent;
-  const v=villages051[r.tribe];
-
-  for(let i=0;i<10;i++){
-   co
+ function st

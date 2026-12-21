@@ -1,7 +1,7 @@
 Function: disposeGhost
 File ID: disposeGhost
 Kind: FunctionDeclaration
-Lines: 23725-23730
+Lines: 23794-23799
 Parent: installDivineHousing090
 Bytes: 157
 Parts: 1

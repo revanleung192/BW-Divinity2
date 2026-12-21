@@ -1,7 +1,7 @@
 Function: onBeforeRender
 File ID: onBeforeRender__2
 Kind: FunctionExpression
-Lines: 28541-28554
+Lines: 28610-28623
 Parent: installSceneHook062A
 Bytes: 379
 Parts: 1

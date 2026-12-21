@@ -1,7 +1,7 @@
 Function: refresh
 File ID: refresh__3
 Kind: FunctionDeclaration
-Lines: 25578-25604
+Lines: 25647-25673
 Parent: extensionB05
 Bytes: 1299
 Parts: 1
@@ -15,8 +15,8 @@ core
 economy
 
 Possible callers by name:
-anonymous_L25753__2
-anonymous_L25769
+anonymous_L25822__2
+anonymous_L25838
 mount
 mount__2
 onclick__12

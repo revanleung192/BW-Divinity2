@@ -1,4 +1,47 @@
-療",r.counts.heals+" 次");
+on052(r);
+   opinions.set(name,(opinions.get(name)||0)+1);
+  }
+
+  for(const [name,n] of opinions){
+   uiLine052A(parent,name,n+" 人");
+  }
+
+  const houses=village051G6.homes.filter(e=>e.h.tribe===0);
+
+  uiSection052A(parent,"🕯️ 住宅近況");
+
+  uiLine052A(parent,"已登記住宅",houses.length+" 座");
+  uiLine052A(parent,"正在亮燈",
+   houses.filter(e=>e.light>.1).length+" 座");
+  uiLine052A(parent,"正在冒煙",
+   houses.filter(e=>e.intensity>.1).length+" 座");
+ }
+
+ function uiEmotion052A(parent,r){
+  const card=uiNode052A("div",
+   "text-align:center;background:linear-gradient(135deg,#284b3b,#203c31);border:1px solid #a3c19144;border-radius:11px;padding:14px 5px;margin:10px 0 13px"
+  );
+
+  card.append(
+   uiNode052A("div","color:#abc7ad;font-size:11px","對神明的看法"),
+   uiNode052A("div","color:#f0d5a1;font-weight:bold;font-size:19px;margin:9px 0",opinionEmotion052(r)),
+   uiNode052A("div","color:#cae0c4;font-size:12px","目前心情："+moodEmotion052(r))
+  );
+
+  parent.appendChild(card);
+
+  for(let i=0;i<8;i++){
+   uiMeter052A(
+    parent,
+    emotion052.icons[i]+" "+(i===7?"信仰":emotion052.labels[i]),
+    r.values[i],
+    emotion052.colors[i]
+   );
+  }
+
+  uiSection052A(parent,"🖐️ 神明互動");
+  uiLine052A(parent,"被神明拋擲",r.counts.throws+" 次");
+  uiLine052A(parent,"接受治療",r.counts.heals+" 次");
   uiLine052A(parent,"受到神罰",r.counts.thunder+" 次");
  }
 
@@ -104,54 +147,4 @@
 
   if(ui.nav?.root.isConnected)return ui.nav;
 
-  const root=uiNode052A("div",
-   "position:sticky;top:0;z-index:5;background:#163226;padding:7px 0 9px;margin-bottom:8px;border-bottom:1px solid #b4c79644"
-  );
-
-  const tabs=uiNode052A("div",
-   "display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px"
-  );
-
-  const buttons=[];
-
-  ["總覽","生活","社交","情緒","記憶"].forEach((label,i)=>{
-   const b=uiButton052A(label,()=>{
-    ui.tab=i;
-    ui.page=0;
-    renderLife051G();
-
-    const scroll=root.parentElement;
-    if(scroll)scroll.scrollTop=0;
-   });
-
-   buttons.push(b);
-   tabs.appendChild(b);
-  });
-
-  const picker=uiNode052A("div",
-   "display:grid;grid-template-columns:31px minmax(0,1fr) 31px;gap:6px;align-items:center;margin-top:8px"
-  );
-
-  function move(direction){
-   const count=selectLife051G.options.length;
-   if(!count)return;
-
-   life051G.selected=(life051G.selected+direction+count)%count;
-   selectLife051G.value=String(life051G.selected);
-
-   ui.page=0;
-   renderLife051G();
-  }
-
-  const prev=uiButton052A("◀",()=>move(-1));
-  const next=uiButton052A("▶",()=>move(1));
-
-  selectLife051G.style.width="100%";
-  selectLife051G.style.minWidth="0";
-  selectLife051G.style.margin="0";
-  selectLife051G.style.fontSize="12px";
-
-  picker.append(prev,selectLife051G,next);
-  root.append(tabs,picker);
-
-  summaryLife051G.parentNode.insertBefore(root,summaryLife051G
+  const roo

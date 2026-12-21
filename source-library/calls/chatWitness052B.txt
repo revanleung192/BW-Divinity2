@@ -1,7 +1,7 @@
 Function: chatWitness052B
 File ID: chatWitness052B
 Kind: FunctionDeclaration
-Lines: 20627-20670
+Lines: 20696-20739
 Parent: startDivinity
 Bytes: 953
 Parts: 1

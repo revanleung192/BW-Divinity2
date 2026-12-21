@@ -1,4 +1,61 @@
-ue||p.job===2)return false;
+&saved.targets.every(n=>
+      Number.isSafeInteger(n)&&n>=0&&n<=100000)){
+   w.targets=saved.targets.slice();
+   w.message="已讀取之前的目標配額；目前仍為自動模式";
+  }
+ }catch(e){}
+ w.ready=true;
+ return true;
+}
+
+
+// DIVINITY_WORKFORCE_077_RC3
+
+function nativeAge077RC3(p){
+ const original=age077RC2(p);
+ if(original!==null)return original;
+ const secondary=[
+  p.life054B?.age,
+  p.life054B?.years,
+  p.age054B,
+  p.agent?.age054B,
+  p.agent?.life054B?.age,
+  p.profile?.age,
+  p.demographics?.age
+ ];
+ for(const value of secondary){
+  if(typeof value==="number"&&Number.isFinite(value)&&
+     value>=0&&value<=130)return value;
+ }
+ return null;
+}
+
+
+// DIVINITY DEV3 native workforce bridge
+function roster078D3(){
+ const all=people077RC2().filter(p=>
+  p&&p.tribe===0&&p.alive!==false&&p.dead!==true
+ );
+ const allowed=new Set(all);
+ let result=null;
+ try{
+  if(typeof quotaPeople056A==="function"){
+   const original=quotaPeople056A(0);
+   if(Array.isArray(original)){
+    const people=original.filter(p=>allowed.has(p));
+    if(people.length>0||original.length===0){
+     result=new Set(people);
+    }
+   }
+  }
+ }catch(e){}
+ return {all,native:result};
+}
+
+function eligibility078D3(p,data){
+ if(!p||p.tribe!==0||p.dead===true||p.alive===false||
+    p.child===true||p.isChild===true||p.infant===true||
+    p.isBaby===true||p.job===2)return false;
  if(data.native!==null&&!data.native.has(p))return false;
  const age=nativeAge077RC3(p);
  if(typeof age==="number"&&Number.isFinite(age)){
@@ -93,41 +150,4 @@ function apply077RC2(){
   else if(!data.eligible.length)
    w.message="已保存目標，但原有成年資格尚未辨認，未強制轉職。";
   else
-   w.message="已保存目標，等待有資格且閒置的村民。";
-  return;
- }
-
- if(![0,1,3,4,5,6,7].includes(worker.job)||
-    ![0,1,3,4,5,6,7].includes(to))return;
- if(worker.job===to)return;
- if(eligibility077RC3(worker)!==true||busy077RC2(worker))return;
- worker.job=to;
- w.changed++;
- w.message="已調整一名合資格閒置村民，等候原有系統分派工作。";
-}
-
-
-function housingOriginal079(){
- let demand;
- try{
-  demand=housingDemand053(0);
- }catch(e){return "";}
- if(!demand)return "";
- const pop=Number(demand.population);
- const beds=Number(demand.capacity);
- const houses=Number(demand.houses);
- if(!Number.isFinite(pop)||!Number.isFinite(beds)||
-    !Number.isFinite(houses)||pop<0||beds<0||houses<0)return "";
- const rate=beds>0?100*pop/beds:0;
- const remaining=Math.max(0,beds-pop);
- const shortage=Math.max(0,pop-beds);
- const trigger=Math.ceil(beds*0.8);
- const need=Math.max(0,trigger-pop);
- let color=rate>=100?"#ec9b83":rate>=80?"#e8c378":"#99cda5";
- let desc=beds===0?"目前沒有可用住宅床位。":
-  shortage>0?"住宅床位不足："+shortage+"人。":
-  need>0?"距離80%使用率尚欠 "+need+" 人。":
-  "已達80%住宅使用率參考線。";
- const rateText=beds>0?rate.toFixed(1)+"%":"—";
- return '<div class="wf077card" id="housing078D4">'+
-  '<b style="color:#eed29c">🏠 住宅與人口發
+   w.m

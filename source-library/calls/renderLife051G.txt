@@ -1,7 +1,7 @@
 Function: renderLife051G
 File ID: renderLife051G
 Kind: FunctionDeclaration
-Lines: 20221-20355
+Lines: 20290-20424
 Parent: startDivinity
 Bytes: 3589
 Parts: 1
@@ -37,17 +37,17 @@ uiSection052A
 
 Possible callers by name:
 anonymous_L14073
-anonymous_L20061
-anonymous_L20122
-anonymous_L20127
-anonymous_L20164
-anonymous_L20803
-anonymous_L20829
-anonymous_L20918
-anonymous_L20923
-anonymous_L24247
-anonymous_L26267
-anonymous_L26288
+anonymous_L20130
+anonymous_L20191
+anonymous_L20196
+anonymous_L20233
+anonymous_L20872
+anonymous_L20898
+anonymous_L20987
+anonymous_L20992
+anonymous_L24316
+anonymous_L26336
+anonymous_L26357
 move
 restoreLife051G
 toggleLife051G

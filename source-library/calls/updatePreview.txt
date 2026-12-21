@@ -1,7 +1,7 @@
 Function: updatePreview
 File ID: updatePreview
 Kind: FunctionDeclaration
-Lines: 24018-24027
+Lines: 24087-24096
 Parent: prepare
 Bytes: 512
 Parts: 1
@@ -15,5 +15,5 @@ validate
 villageCenter053
 
 Possible callers by name:
-anonymous_L24031
-anonymous_L24043
+anonymous_L24100
+anonymous_L24112

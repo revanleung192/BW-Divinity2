@@ -1,4 +1,64 @@
-arget,.075);
+onst health=clampEmotion052(a.health);
+
+  if(inside&&!r.wasInside){
+   eventEmotion052(
+    r,"sleep","🏠 回到住宅內睡眠",
+    [2,-1,0,0,0,-1,3,0],false,8
+   );
+  }
+
+  r.wasInside=inside;
+
+  if(food<20&&!r.hungry){
+   eventEmotion052(
+    r,"hungry","🍞 我開始感到非常飢餓",
+    [-3,1,0,0,0,3,-2,0],false,5
+   );
+  }
+
+  if(food<20)r.hungry=true;
+  if(food>28)r.hungry=false;
+
+  if(elapsed<=0)return;
+
+  const v=r.values;
+
+  const lonely=Math.max(0,40-social)/40;
+  const hungry=Math.max(0,40-food)/40;
+  const tired=Math.max(0,35-energy)/35;
+  const hurt=Math.max(0,100-health)/100;
+
+  const lonelyFactor=trait===0?1.35:trait===1?.55:1;
+
+  const joyTarget=clampEmotion052(
+   31+food*.20+energy*.16+social*.18+
+   (home?.house?9:-5)+health*.08-
+   lonely*10*lonelyFactor-
+   hungry*18-tired*(trait===4?14:7)-
+   v[1]*.13-v[4]*.10-v[5]*.08
+  );
+
+  const securityTarget=clampEmotion052(
+   33+(home?.house?23:0)+(inside?12:0)+
+   health*.22+food*.08-
+   hungry*13-hurt*12-v[1]*.18
+  );
+
+  const sadTarget=clampEmotion052(
+   3+lonely*38*lonelyFactor+
+   hungry*23+tired*8+hurt*22+
+   (home?.house?0:8)
+  );
+
+  function approach(index,target,rate){
+   v[index]=clampEmotion052(
+    v[index]+(target-v[index])*(1-Math.exp(-rate*elapsed))
+   );
+  }
+
+  approach(0,joyTarget,.105);
+  approach(5,sadTarget,.060);
+  approach(6,securityTarget,.075);
 
   if(!a.grabbed046&&!a.recovering047){
    const normalFear=3+hurt*12+hungry*7;
@@ -105,43 +165,3 @@ faith052C:snapshotFaith052C(),
   validateWitness052B(data.witness052B,data.clock,roster056BP1);
 validateFaith052C(data.faith052C,data.clock,data.people,roster056BP1);
 function checkMemories(list,limit){
-   if(!Array.isArray(list)||list.length>limit){
-    throw Error("個人記憶容量無效。");
-   }
-
-   for(const m of list){
-    if(!m||!Number.isSafeInteger(m.day)||m.day<0||m.day>1e9||
-       typeof m.relative!=="boolean"||
-       !Number.isInteger(m.minute)||m.minute<0||m.minute>=1440||
-       typeof m.text!=="string"||m.text.length>180||
-       !["meal","chat","walk","shade","sleep","hungry",
-        "grab","release","throw","heal","thunder","gift","prayer"].includes(m.kind)||
-       !Array.isArray(m.changes)||m.changes.length!==8||
-       !m.changes.every(n=>valid(n,-100,100))){
-     throw Error("村民事件記憶資料無效。");
-    }
-   }
-  }
-
-  data.people.forEach((r,i)=>{
-   if(!r||r.id!==roster056BP1[i].id||
-      ![0,1].includes(r.tribe)||
-      peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
-      !valid(r.health,0,100)||
-      !Array.isArray(r.values)||r.values.length!==8||
-      !r.values.every(n=>valid(n,0,100))){
-    throw Error("村民情緒資料無效："+(i+1));
-   }
-
-   checkMemories(r.daily,24);
-   checkMemories(r.important,12);
-
-   if(!r.counts||!["throws","heals","thunder"].every(k=>
-    Number.isSafeInteger(r.counts[k])&&
-    r.counts[k]>=0&&r.counts[k]<1e9
-   )){
-    throw Error("村民神明互動統計無效。");
-   }
-
-   if(!r.cooldown||typeof r.cooldown!=="object"||
-      Array.isArray(r.c

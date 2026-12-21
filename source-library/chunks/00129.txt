@@ -1,4 +1,56 @@
-;border-left:3px solid "+
+  const tabs=uiNode052A("div",
+   "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px 0"
+  );
+
+  for(const [kind,title,n] of [
+   ["important","⭐重要",r.important.length],
+   ["daily","📖日常",r.daily.length],
+   ["news","👁️見聞",news.length]
+  ]){
+   const button=uiButton052A(title+" "+n,()=>{
+    w.newsMode=kind==="news";
+    w.newsPage=0;
+
+    if(!w.newsMode){
+     influence052A.memoryType=kind;
+     influence052A.page=0;
+    }
+
+    renderLife051G();
+   });
+
+   button.style.fontSize="11px";
+   button.style.padding="7px 1px";
+
+   if(kind==="news"){
+    button.style.background="#795c35";
+    button.style.borderColor="#d2b476";
+   }
+
+   tabs.appendChild(button);
+  }
+
+  parent.appendChild(tabs);
+
+  uiLine052A(parent,"👁️ 親眼目擊",
+   news.filter(n=>n.hops===0).length+" 項");
+
+  uiLine052A(parent,"💬 聽聞消息",
+   news.filter(n=>n.hops>0).length+" 項");
+
+  const pages=Math.max(1,Math.ceil(news.length/4));
+  w.newsPage=Math.max(0,Math.min(pages-1,w.newsPage));
+
+  if(!news.length){
+   parent.appendChild(uiNode052A("div",
+    "font-size:12px;color:#aec9af;text-align:center;padding:20px 0",
+    "尚未目擊或聽聞相關事件。"
+   ));
+  }
+
+  for(const n of news.slice(w.newsPage*4,w.newsPage*4+4)){
+   const box=uiNode052A("div",
+    "padding:10px;background:#0c231a99;border-left:3px solid "+
     (n.hops?"#77abc3":"#c8a266")+
     ";margin:9px 0;border-radius:6px;font-size:12px;line-height:1.7"
    );
@@ -98,47 +150,4 @@
   bar.setAttribute("aria-label","遊戲功能快捷欄");
 
   bar.style.cssText=
-   "display:flex;align-items:center;justify-content:center;"+
-   "flex-wrap:wrap;gap:3px;padding:5px 7px;"+
-   "background:#142832ed;border:1px solid #8da5a044;"+
-   "border-radius:11px;box-sizing:border-box;"+
-   "box-shadow:0 3px 10px #0003;pointer-events:auto;"+
-   "user-select:none;white-space:nowrap;"+
-   "font-family:Microsoft JhengHei,sans-serif;"+
-   "width:max-content;max-width:calc(100vw - 18px);"+
-   "touch-action:manipulation;";
-
-  const buttons=new Map();
-  const tracked=witness052B.active;
-
-  function visible(el){
-   if(!el||!el.isConnected||!el.getClientRects().length)return false;
-   const style=getComputedStyle(el);
-   return style.visibility!=="hidden"&&style.display!=="none"&&
-    Number(style.opacity)!==0;
-  }
-
-  function panels(){
-   const list=new Set();
-
-   for(const el of document.querySelectorAll(
-    "aside,section,dialog,[role=dialog],div[id],div[class]"
-   )){
-    if(el===bar||bar.contains(el)||el.contains(bar))continue;
-    if(!visible(el))continue;
-
-    const rect=el.getBoundingClientRect();
-    if(rect.width<125||rect.height<75)continue;
-
-    if(rect.width>innerWidth*.95&&rect.height>innerHeight*.95)continue;
-    if(el.querySelector("canvas")&&rect.width>innerWidth*.8)continue;
-
-    list.add(el);
-   }
-
-   return list;
-  }
-
-  function paint(){
-   for(const [key,b] of buttons){
-    let active=visible(tracked
+   "display:f

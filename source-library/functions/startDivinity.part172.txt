@@ -1,4 +1,50 @@
-nst center=centerVillage059(tribe);
+
+ ],
+ errors:[
+  {factory:"",ranch:""},
+  {factory:"",ranch:""}
+ ]
+};
+
+function centerVillage059(tribe){
+ const options=[];
+ if(typeof labor051B!=="undefined"&&labor051B.warehouses)
+  options.push(labor051B.warehouses[tribe]);
+ if(typeof logistics051A!=="undefined"&&logistics051A.depots)
+  options.push(logistics051A.depots[tribe]);
+ if(typeof storage051D!=="undefined"&&storage051D.sites)
+  options.push(storage051D.sites[tribe]);
+ if(typeof villages051!=="undefined")
+  options.push(villages051[tribe]);
+ return options.find(v=>v&&Number.isFinite(v.x)&&Number.isFinite(v.z))||null;
+}
+
+function worldReady059(){
+ try{
+  return typeof THREE!=="undefined"&&
+   typeof scene!=="undefined"&&scene&&
+   typeof terrain==="function"&&
+   typeof walkable051A==="function"&&
+   typeof owner051A==="function"&&
+   typeof industry057!=="undefined"&&
+   typeof village058!=="undefined"&&
+   typeof supply053A!=="undefined"&&
+   Array.isArray(supply053A.sites)&&
+   typeof agents!=="undefined"&&Array.isArray(agents)&&
+   typeof looseCrops046!=="undefined"&&Array.isArray(looseCrops046)&&
+   !!centerVillage059(0);
+ }catch(e){return false;}
+}
+
+function setupFactory059(tribe){
+ const status=instant059.status[tribe];
+ const errors=instant059.errors[tribe];
+ if(industry057.records[tribe]){
+  status.factory="已建立";
+  errors.factory="";
+  return true;
+ }
+ const center=centerVillage059(tribe);
  if(!center){
   status.factory="等待村莊資料";
   return false;
@@ -91,51 +137,4 @@ function spawnInstant059(force=false,playerOnly=false){
     if(!setupRanch059(tribe))complete=false;
    }else instant059.status[tribe].ranch="沿用正常建立";
   }
-  instant059.started=true;
-    boot061();
-  instant059.nextAttempt=now+(complete?10000:
-   instant059.attempts<3?1800:15000);
- }finally{
-  instant059.scanning=false;
- }
-}
-
-function cameraPair059(){
- try{
-  const list=[];
-  if(typeof controls!=="undefined")list.push(controls);
-  if(typeof orbitControls!=="undefined")list.push(orbitControls);
-  if(typeof cameraControls!=="undefined")list.push(cameraControls);
-  for(const control of list){
-   if(!control||!control.target||!control.target.isVector3||
-      typeof control.update!=="function")continue;
-   const cam=control.object||
-    (typeof camera!=="undefined"?camera:null);
-   if(cam&&cam.isCamera&&cam.position&&cam.position.isVector3)
-    return {control,cam};
-  }
- }catch(e){}
- return null;
-}
-
-function focusBuilding059(kind){
- const record=kind==="factory"?
-  industry057.records[0]:village058.ranches[0];
- if(!record)return;
- const pair=cameraPair059();
- if(!pair)return;
- try{
-  const {control,cam}=pair;
-  const offset=cam.position.clone().sub(control.target);
-  if(offset.lengthSq()<.01)offset.set(12,16,12);
-  offset.setLength(kind==="factory"?15:21);
-  const point=new THREE.Vector3(
-   record.x,terrain(record.x,record.z)+1,record.z
-  );
-  control.target.copy(point);
-  cam.position.copy(point).add(offset);
-  control.update();
- }catch(e){console.warn("V059 focus",e);}
-}
-
-function create
+  in

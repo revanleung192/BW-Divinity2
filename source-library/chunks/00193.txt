@@ -1,4 +1,70 @@
-#ffe2d7";
+   since:0,
+    family:null,
+    contacts:0,
+    heartCooldown:0
+   };
+
+   g.relations.set(key,r);
+  }
+
+  return r;
+ }
+
+ function eligibleSocial054B(p){
+  const a=p.agent;
+
+  return !!(a&&a.g?.visible&&
+   !a.grabbed046&&!a.recovering047&&
+   !a.sleeping051G3&&!a.construction053A&&
+   !a.praying052C&&!a.reaction052A&&
+   Number.isFinite(a.x)&&Number.isFinite(a.z)&&
+   p.hunger>20&&p.energy>15&&
+   !(Number.isFinite(a.health)&&a.health<=0));
+ }
+
+ function closeSocial054B(p,q){
+  const a=p.agent,b=q.agent;
+
+  if(Math.hypot(a.x-b.x,a.z-b.z)>2.75)return false;
+
+  const d=Math.hypot(a.x-b.x,a.z-b.z);
+
+  for(let i=1;i<4;i++){
+   const f=i/4;
+   const x=a.x+(b.x-a.x)*f,z=a.z+(b.z-a.z)*f;
+
+   if(blocked(x,z,.08))return false;
+  }
+
+  return d>=.12;
+ }
+
+ function compatibility054B(a,b){
+  return .65+.70*seedLife054B(
+   Math.min(a,b)*97+Math.max(a,b),19
+  );
+ }
+
+ function heartTexture054B(){
+  const g=getGeneration054B();
+  if(g.texture)return g.texture;
+
+  const c=document.createElement("canvas");
+  c.width=128;c.height=128;
+
+  const ctx=c.getContext("2d");
+
+  ctx.beginPath();
+  ctx.moveTo(64,110);
+  ctx.bezierCurveTo(49,96,8,70,8,39);
+  ctx.bezierCurveTo(8,9,48,5,64,31);
+  ctx.bezierCurveTo(80,5,120,9,120,39);
+  ctx.bezierCurveTo(120,70,79,96,64,110);
+
+  ctx.fillStyle="#f4899c";
+  ctx.fill();
+  ctx.lineWidth=6;
+  ctx.strokeStyle="#ffe2d7";
   ctx.stroke();
 
   g.texture=new THREE.CanvasTexture(c);
@@ -121,51 +187,4 @@ function checkRoster056BP1(list){
 function populationTest056BP1(){
   const lines=[];
   let passed=0,failed=0;
-  function test(name,callback){
-    try{
-      callback();
-      lines.push("✓ "+name);passed++;
-    }catch(e){
-      lines.push("✗ "+name+"："+String(e?.message||e));failed++;
-    }
-  }
-  function require(ok,message){
-    if(!ok)throw Error(message);
-  }
-  function reject(fn){
-    let error=null;
-    try{fn()}catch(e){error=e}
-    if(!error)throw Error("錯誤資料未被拒絕");
-    if(error.name!=="Error")throw error;
-  }
-  function clone(v){
-    return typeof structuredClone==="function"?
-      structuredClone(v):JSON.parse(JSON.stringify(v));
-  }
-  try{
-    if(!home051G3.ready||!getGeneration054B().ready||
-      !civ051.people.length)
-      throw Error("文明尚未完成初始化，請稍後再試。");
-
-    const original=civ051.people;
-    const initialLength=original.length;
-    const base=checkRoster056BP1(
-      original.map(p=>({id:p.id,tribe:p.tribe}))
-    );
-    const roster=base.map(p=>({...p}));
-    const id=roster.length;
-    roster.push({id,tribe:0});
-    checkRoster056BP1(roster);
-
-    const meals={
-      version:1,day:0,
-      stats:[mealStats051G4(),mealStats051G4()],
-      people:roster.map(p=>({
-        id:p.id,tribe:p.tribe,served:-1,
-        kind:null,slot:-1,stamp:-1,eatTime:0,
-        lastKind:"",lastHour:-1,lastDay:-1
-      }))
-    };
-    const leisure={
-      version:1,bonds:[],
-      people:roster.map
+  function tes

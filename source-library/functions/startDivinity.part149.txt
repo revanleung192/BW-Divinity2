@@ -1,4 +1,62 @@
-=Math.floor(Number(civ051.stocks[tribe][kind])||0);
+emainWood053B=Math.max(0,site.wood-used053B.wood);
+const remainStone053B=0;
+const key=remainWood053B+":"+remainStone053B;
+
+  if(site.root&&site.visualKey===key)return;
+
+  removeSupplyVisual053A(site);
+
+  const root=new THREE.Group();
+  root.name="住宅工地已交付材料";
+  root.userData.fixed=true;
+
+  const co=Math.cos(site.angle),si=Math.sin(site.angle);
+
+  function place(kind,u,v,h,rotation=0){
+   const x=site.x+u*co+v*si;
+   const z=site.z-u*si+v*co;
+   const y=terrain(x,z);
+
+   const item=materialModel053A(kind);
+
+   item.position.set(x,y+h,z);
+   item.rotation.y=site.angle+rotation;
+   root.add(item);
+  }
+
+  for(let i=0;i<remainWood053B;i++){
+   const layer=Math.floor(i/4);
+   const row=i%4;
+
+   place("wood",-1.25,-1.60+row*.28,
+    .135+layer*.245,layer%2?.045:0);
+  }
+
+  for(let i=0;i<remainStone053B;i++){
+   const row=i%3,layer=Math.floor(i/3);
+
+   place("stone",.74+row*.49,-1.30,
+    .21+layer*.35,i*.54);
+  }
+
+  supplyRoot053A.add(root);
+  site.root=root;
+  site.visualKey=key;
+ }
+
+ 
+function cargo093(j){
+ return Number.isInteger(j?.amount093)&&j.amount093>=1&&j.amount093<=3?
+  j.amount093:1;
+}
+function assignBatch093(tribe,kind,site){
+ if(kind!=="wood"||!site)return 0;
+ let pending=0;
+ for(const j of supply053A.jobs.values()){
+  if(j.tribe===tribe&&j.kind===kind&&!j.loaded)
+   pending+=cargo093(j);
+ }
+ const stock=Math.floor(Number(civ051.stocks[tribe][kind])||0);
  const missing=expansion053.types.house[kind]-site[kind]-
   reservedSupply053A(tribe,kind);
  return Math.max(0,Math.min(3,stock-pending,Math.floor(missing)));
@@ -121,60 +179,4 @@ if(kind!=="wood")return false;
   const s=supply053A.sites[tribe];
 
   return !!(s&&
-   s[kind]+reservedSupply053A(tribe,kind,except)<
-    expansion053.types.house[kind]);
- }
-
- function suitableCarrier053A(p){
-if(p?.agent?.builder053B)return false;
-
-  const a=p.agent;
-  const h=hour051();
-
-  if(!a||p.job!==4||p.tribe<0||p.tribe>1||
-     !a.g?.visible||a.grabbed046||
-     a.recovering047||a.sleeping051G3||
-     a.health<=0||p.energy<20||p.hunger<27||
-     a.leisure051G5||a.praying052C||
-     a.reaction052A)return false;
-
-  if(!((h>=7&&h<11.8)||(h>=13&&h<16.8)))return false;
-
-  if(logistics051A.workers.has(p)||
-     labor051B.workers.has(p)||
-     industry051C.workers.has(p))return false;
-
-  if(mealBusy051G4(p)||mealNight051G4(p))return false;
-
-  const home=homeRecord051G3(p);
-
-  if(home&&(home.inside||home.hold||home.mode!=="day"))return false;
-
-  const leisure=leisure051G5.records.get(p);
-
-  if(leisure&&leisure.mode!=="idle")return false;
-
-  return true;
- }
-
- 
-// DIVINITY_WORKFORCE_077_RC2
-const workforce077RC2={
- manual:false,
- ids:[0,1,3,4,5,6],
- labels:["🌾 農夫","🪓 伐木工","🎣 漁夫","📦 搬運工","🔨 建築工","🙏 信徒"],
- targets:[0,0,0,0,0,0],
- draft:null,
- lastClock:-1,
- next:0,
- panel:null,
- body:null,
- ready:false,
- changed:0,
- message:"沿用原有自動就業",
- key:"divinity_workforce077_rc2_preferences"
-};
-
-function people077RC2(){
- return civ051.people.filter(p=>p&&p.tribe===0&&
-  Number.is
+   s[kind]+reserve

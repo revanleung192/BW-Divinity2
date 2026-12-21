@@ -1,7 +1,7 @@
 Function: getLot062A
 File ID: getLot062A
 Kind: FunctionDeclaration
-Lines: 28344-28351
+Lines: 28413-28420
 Parent: startDivinity
 Bytes: 233
 Parts: 1

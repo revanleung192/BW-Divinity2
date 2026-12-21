@@ -1,0 +1,12 @@
+Function: anonymous_L17887
+File ID: anonymous_L17887
+Kind: ArrowFunctionExpression
+Lines: 17887-17887
+Parent: startWalk051G5
+Bytes: 26
+Parts: 1
+
+Direct call names:
+inStore051D
+
+Possible callers by name:

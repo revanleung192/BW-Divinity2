@@ -1,8 +1,0 @@
-()=>{
-    ui.tab=i;
-    ui.page=0;
-    renderLife051G();
-
-    const scroll=root.parentElement;
-    if(scroll)scroll.scrollTop=0;
-   }

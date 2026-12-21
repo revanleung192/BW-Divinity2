@@ -1,7 +1,7 @@
 Function: buildHouseStages053B
 File ID: buildHouseStages053B
 Kind: FunctionDeclaration
-Lines: 26494-26641
+Lines: 26563-26710
 Parent: startDivinity
 Bytes: 3123
 Parts: 1

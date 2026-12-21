@@ -1,4 +1,65 @@
-"depots","buildings","centers"]){
+city-population),
+   homeless,builders,rate,level,label
+  };
+ }
+
+ function villageCenter053(tribe){
+  const v=villages051[tribe];
+
+  if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.z)){
+   throw Error("未找到文明中心。");
+  }
+
+  return v;
+ }
+
+ function storePoints053(){
+  const points=[];
+
+  function add(obj,depth=0){
+   if(!obj||typeof obj!=="object"||depth>2)return;
+
+   if(Number.isFinite(obj.x)&&Number.isFinite(obj.z)){
+    points.push({
+     x:obj.x,
+     z:obj.z,
+     r:Math.max(.8,Math.min(6,
+      Number(obj.buildingRadius)||Number(obj.r)||1.2
+     ))
+    });
+   }
+
+   if(obj.position&&Number.isFinite(obj.position.x)&&
+      Number.isFinite(obj.position.z)){
+    points.push({
+     x:obj.position.x,z:obj.position.z,r:2.5
+    });
+   }
+
+   for(const key of [
+    "entrance","pickup","drop","front","center",
+    "door","point","target","building","g"
+   ]){
+    if(obj[key]&&obj[key]!==obj)add(obj[key],depth+1);
+   }
+
+   for(const [x,z] of [
+    ["entranceX","entranceZ"],
+    ["pickupX","pickupZ"],
+    ["frontX","frontZ"]
+   ]){
+    if(Number.isFinite(obj[x])&&Number.isFinite(obj[z])){
+     points.push({x:obj[x],z:obj[z],r:1.2});
+    }
+   }
+  }
+
+  if(Array.isArray(logistics051A.depots)){
+   for(const d of logistics051A.depots)add(d);
+  }
+
+  if(typeof storage051D!=="undefined"){
+   for(const key of ["sites","stores","depots","buildings","centers"]){
     const list=storage051D[key];
     if(Array.isArray(list))for(const v of list)add(v);
    }
@@ -109,69 +170,4 @@
 
    const path=route051A(start,site.entrance,.70);
 
-   if(!Array.isArray(path)||path.length>260)continue;
-
-   if(path.some(q=>Math.hypot(
-    q.x-site.x,q.z-site.z
-   )<2.75))continue;
-
-   return access074(tribe,site);
-  }
-
-  return false;
- }
-
- function clearMarker053(tribe){
-  const root=expansion053.marker[tribe];
-
-  if(root){
-   planningRoot053.remove(root);
-   expansion053.marker[tribe]=null;
-  }
- }
-
- function drawMarker053(tribe){
-  clearMarker053(tribe);
-
-  const plan=expansion053.plans[tribe];
-
-  if(!plan)return;
-
-  const preview=plan.stage==="preview"&&!(tribe===0&&supply053A.early);
-
-  if(preview&&(tribe!==0||!expansion053.showPreview))return;
-
-  const g=new THREE.Group();
-  g.name=preview?"住宅預備土地":"住宅建築計劃";
-  g.userData.planning053=true;
-  g.userData.fixed=true;
-
-  const co=Math.cos(plan.angle);
-  const si=Math.sin(plan.angle);
-
-  function pos(u,v){
-   return {
-    x:plan.x+u*co+v*si,
-    z:plan.z-u*si+v*co
-   };
-  }
-
-  function item(u,v,height,w,h,d,color,opacity=1,bearing=0){
-   const pt=pos(u,v);
-   const y=terrain(pt.x,pt.z);
-
-   if(!Number.isFinite(y))return;
-
-   const mesh=new THREE.Mesh(
-    planningGeometry053,planningMaterial053(color,opacity)
-   );
-
-   mesh.position.set(pt.x,y+height,pt.z);
-   mesh.scale.set(w,h,d);
-   mesh.rotation.y=plan.angle+bearing;
-   mesh.userData.planning053=true;
-   mesh.raycast=()=>{};
-   mesh.castShadow=!preview&&h>.18;
-   mesh.receiveShadow=true;
-
- 
+   if(!Array.isArray(path)||path.length>260)co

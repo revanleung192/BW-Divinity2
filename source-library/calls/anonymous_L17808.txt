@@ -1,0 +1,11 @@
+Function: anonymous_L17808
+File ID: anonymous_L17808
+Kind: ArrowFunctionExpression
+Lines: 17808-17808
+Parent: validShadeTree051G5
+Bytes: 17
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

@@ -1,4 +1,51 @@
-min(100,r.ab+gain*factor*
+1();
+  };
+  root.appendChild(btn);
+}
+window.addEventListener('keydown',function(e){if(e.code!=='KeyU'||!e.altKey||!e.shiftKey||e.ctrlKey||e.metaKey||e.repeat)return;if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;if(typeof memory050!=='undefined'&&memory050?.open)return;e.preventDefault();showPopulationTest056BP1();});
+
+function progressRelation054B(p,q,r){
+  const g=getGeneration054B();
+  const a=lifeRecord054B(p),b=lifeRecord054B(q);
+
+  if(!a||!b)return;
+
+  const adult=currentAge054B(a)>=18&&currentAge054B(b)>=18;
+  const compatible=adult&&a.sex!==b.sex&&p.tribe===q.tribe&&!kinGuard056BP1(p,q);
+
+  if(r.last!==g.day){
+   r.last=g.day;
+   r.today=0;
+  }
+
+  const chatting=/聊天|交談|社交|談話/.test(
+   String(p.activity||"")+" "+String(q.activity||"")
+  );
+
+  const amount=chatting?2.0:.48;
+  const gain=Math.max(0,Math.min(amount,20-r.today));
+
+  if(gain>0){
+   const before=r.friendship;
+
+   r.friendship=Math.min(100,r.friendship+gain);
+   r.today+=gain;
+   r.contacts++;
+
+   if(before<45&&r.friendship>=45){
+    eventLife054B(
+     p.tribe,
+     "👥 "+lifeName054B(p)+" 與 "+lifeName054B(q)+" 成為朋友。",
+     [p,q]
+    );
+   }
+
+   if(compatible&&
+      (a.partner===null||a.partner===q.id)&&
+      (b.partner===null||b.partner===p.id)){
+    const factor=compatibility054B(p.id,q.id);
+
+    r.ab=Math.min(100,r.ab+gain*factor*
      (.79+.28*seedLife054B(r.a,r.b+30)));
 
     r.ba=Math.min(100,r.ba+gain*factor*
@@ -125,63 +172,4 @@ min(100,r.ab+gain*factor*
    return freeBed054H(h)>=need;
   });
 
-  available.sort((u,v)=>{
-   const rank=h=>(h===a.house||h===b.house)?0:1;
-
-   return rank(u)-rank(v)||
-    u.residents.length-v.residents.length;
-  });
-
-  const target=available[0];
-
-  if(!target)return;
-
-  if(a.house&&!a.house.residents.includes(a))return;
-  if(b.house&&!b.house.residents.includes(b))return;
-  if(a.house!==target&&target.residents.includes(a))return;
-  if(b.house!==target&&target.residents.includes(b))return;
-
-  for(const r of [a,b]){
-   if(r.house===target)continue;
-
-   if(r.house){
-    const index=r.house.residents.indexOf(r);
-    r.house.residents.splice(index,1);
-   }
-
-   r.house=target;
-   target.residents.push(r);
-  }
-
-  eventLife054B(
-   p.tribe,
-   "🏠 家庭 "+family+" 搬入住宅 "+target.number+"。",
-   [p,q],true
-  );
-
-  updateLights051G3(true);
- }
-
- function householdTick054B(){
-  const h=hour051();
-
-  if(h<7||h>=18)return;
-
-  const g=getGeneration054B();
-
-  for(const relation of g.relations.values()){
-   if(relation.status!==2)continue;
-
-   const p=personLife054B(relation.a);
-   const q=personLife054B(relation.b);
-
-   if(!p||!q||p.tribe!==q.tribe)continue;
-
-   joinHousehold054B(p,q,relation.family);
-  }
- }
-
- function updateGenerations054B(dt){
-  if(!Number.isFinite(dt)||dt<=0||
-     state.paused||(document.hidden&&!living096?.active)||!home051G3.ready||
-     typeof memory050!=="undefined"&&memory05
+  available.

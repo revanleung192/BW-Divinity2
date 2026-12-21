@@ -1,0 +1,11 @@
+Function: anonymous_L29580
+File ID: anonymous_L29580
+Kind: ArrowFunctionExpression
+Lines: 29580-29580
+Parent: validateHousing053C
+Bytes: 18
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

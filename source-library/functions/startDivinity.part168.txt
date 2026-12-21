@@ -1,4 +1,51 @@
-e("工程安排","等待新工程");
+.55)return;
+ industry057.timer=0;
+
+ for(let tribe=0;tribe<2;tribe++){
+  try{
+   const site=supply053A.sites[tribe];
+   const project=build053B.projects[tribe];
+   const active=site&&activeSupply053A(tribe)&&
+    !(project&&project.site===site&&project.completed);
+   let r=industry057.records[tribe];
+
+   if(r&&(!active||r.site!==site)){
+    disposeFactory057(tribe);
+    r=null;
+    industry057.failures[tribe]=0;
+   }
+   if(!active)continue;
+   if(!r){
+    if(industry057.failures[tribe]>industry057.time)continue;
+    const position=factoryPosition057(site,tribe);
+    if(!position){
+     industry057.failures[tribe]=industry057.time+12;
+     continue;
+    }
+    r=makeFactory057(site,tribe,position);
+    industry057.records[tribe]=r;
+   }
+   refreshFactory057(r);
+   industry057.errors[tribe]="";
+  }catch(e){
+   disposeFactory057(tribe);
+   industry057.failures[tribe]=industry057.time+12;
+   const message=String(e.message||e);
+   if(industry057.errors[tribe]!==message)
+    console.warn("Construction industry 057",e);
+   industry057.errors[tribe]=message;
+  }
+ }
+}
+
+function overviewIndustry057(nodes,line,text){
+ const tribe=0,site=supply053A.sites[tribe];
+ const r=industry057.records[tribe];
+ const pr=build053B.projects[tribe];
+ text("🏭 建築產業 · V0.5.9","#e8c98c");
+ if(!site){
+  line("工程狀態","暫無住宅工程");
+  line("工程安排","等待新工程");
   return;
  }
 
@@ -79,51 +126,4 @@ function ranchSite058(tribe){
    }
 
    function createRanch058(tribe,position){
- const root=new THREE.Group();
- root.name="V058 畜牧場";
- root.position.set(position.x,position.y,position.z);
-
- const geometry=new THREE.BoxGeometry(1,1,1);
- const stoneGeometry=new THREE.DodecahedronGeometry(1,0);
- const mats=new Map();
-
- function mat(color){
-  if(!mats.has(color))
-   mats.set(color,new THREE.MeshStandardMaterial({
-    color,roughness:.92,flatShading:true
-   }));
-  return mats.get(color);
- }
- function box(parent,x,y,z,w,h,d,color,geo=geometry){
-  const m=new THREE.Mesh(geo,mat(color));
-  m.position.set(x,y,z);
-  m.scale.set(w,h,d);
-  m.castShadow=true;
-  m.receiveShadow=true;
-  parent.add(m);
-  return m;
- }
- function ground(x,z){
-  return terrain(position.x+x,position.z+z)-position.y;
- }
-
- function fence(x1,z1,x2,z2,n,gate){
-  const points=[];
-  for(let i=0;i<=n;i++){
-   const x=x1+(x2-x1)*i/n;
-   const z=z1+(z2-z1)*i/n;
-   const y=ground(x,z);
-   points.push({x,y,z});
-   box(root,x,y+.53,z,.13,1.12,.13,0x795334);
-   box(root,x,y+1.09,z,.15,.07,.15,0xa57b4b);
-  }
-  for(let i=0;i<n;i++){
-   if(gate&&i===Math.floor(n/2))continue;
-   const a=points[i],b=points[i+1];
-   const dx=b.x-a.x,dz=b.z-a.z,dy=b.y-a.y;
-   for(const h of [.38,.80]){
-    const rail=box(root,(a.x+b.x)/2,(a.y+b.y)/2+h,
-     (a.z+b.z)/2,.095,.105,Math.hypot(dx,dy,dz)+.04,
-     h>.5?0xb18452:0x966b40);
-    rail.rotation.order="YXZ";
-    rail.rotation.y=Math.a
+ const root=new

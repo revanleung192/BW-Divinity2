@@ -1,0 +1,12 @@
+Function: anonymous_L20029
+File ID: anonymous_L20029
+Kind: ArrowFunctionExpression
+Lines: 20029-20029
+Parent: mean__2
+Bytes: 18
+Parts: 1
+
+Direct call names:
+fn
+
+Possible callers by name:

@@ -1,7 +1,7 @@
 Function: leisureAvailable051G5
 File ID: leisureAvailable051G5
 Kind: FunctionDeclaration
-Lines: 17427-17449
+Lines: 17496-17518
 Parent: startDivinity
 Bytes: 611
 Parts: 1

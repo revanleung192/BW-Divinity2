@@ -1,4 +1,53 @@
-e=String(e.message||e);
+==="function"){
+     notify("🏗️ 住宅需求增加，預備土地轉為正式建築計劃");
+    }
+   }else if(!expansion053.marker[tribe]&&
+     (stage==="planned"||tribe===0&&expansion053.showPreview)){
+    drawMarker053(tribe);
+   }
+
+   expansion053.reasons[tribe]=stage==="planned"?
+    "已建立住宅建築計劃":"已找到住宅預備土地";
+
+   expansion053.next[tribe]=expansion053.clock+20;
+   return;
+  }
+
+  if(!expansion053.scans[tribe])beginScan053(tribe);
+ }
+
+ function updateExpansion053(dt){
+ try{getDivineHousing090().tick()}catch(e){if(!updateExpansion053.error090){updateExpansion053.error090=true;console.error('DIVINITY 090 integration',e)}}
+
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0)return;
+
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+
+  if(!home051G3.ready||
+     home051G3.records.size!==civ051.people.length)return;
+
+  expansion053.clock+=Math.min(dt,.2);
+  expansion053.timer+=Math.min(dt,.2);
+
+  if(expansion053.timer<.075)return;
+
+  expansion053.timer=0;
+
+  const tribe=expansion053.turn;
+  expansion053.turn=1-tribe;
+
+  try{
+   if(expansion053.scans[tribe]){
+    stepScan053(tribe);
+   }else if(expansion053.clock>=expansion053.next[tribe]){
+    reviewExpansion053(tribe);
+   }
+
+   expansion053.errors[tribe]="";
+
+  }catch(e){
+   const message=String(e.message||e);
 
    if(expansion053.errors[tribe]!==message){
     console.warn("Civilization expansion",e);
@@ -99,64 +148,4 @@ const button=uiButton052A(
    text("建築規劃提示："+expansion053.errors[0],"#edab87");
   }
 
-  uiFold052A(parent,"🏗️ 文明建築及擴張",nodes,"expansion053");
- }
-
- function snapshotExpansion053(){
-  return {
-   version:1,
-   showPreview:expansion053.showPreview,
-   plans:expansion053.plans.map(p=>p?{
-    kind:"house",
-    tribe:p.tribe,
-    stage:p.stage,
-    x:p.x,
-    z:p.z,
-    angle:p.angle
-   }:null)
-  };
- }
-
- function validateExpansion053(data){
-  if(data===undefined)return true;
-
-  const fail=()=>{throw Error("文明建築計劃存檔格式無效。")};
-
-  if(!data||data.version!==1||
-     typeof data.showPreview!=="boolean"||
-     !Array.isArray(data.plans)||data.plans.length!==2)fail();
-
-  data.plans.forEach((p,i)=>{
-   if(p===null)return;
-
-   if(!p||p.kind!=="house"||p.tribe!==i||
-      !["preview","planned"].includes(p.stage)||
-      !Number.isFinite(p.x)||!Number.isFinite(p.z)||
-      !Number.isFinite(p.angle)||
-      Math.abs(p.angle)>Math.PI+.001||
-      Math.abs(p.x)>HW-5||Math.abs(p.z)>HH-5){
-    fail();
-   }
-
-   const v=villageCenter053(i);
-   const d=Math.hypot(p.x-v.x,p.z-v.z);
-
-   if(d<11.8||d>96.01)fail();
-  });
-
-  const a=data.plans[0],b=data.plans[1];
-
-  if(a&&b&&Math.hypot(a.x-b.x,a.z-b.z)<7)fail();
-
-  return true;
- }
-
- function restoreExpansion053(data){
-  validateExpansion053(data);
-
-  for(let i=0;i<2;i++)clearMarker053(i);
-
-  expansion053.plans=[null,null];
-  expansion053.scans=[null,null];
-  expansion053.errors=["",""];
-  expansion053.reasons=["等
+  uiFold052A(parent,"🏗️ 文明建築及擴張",nodes,"expansion

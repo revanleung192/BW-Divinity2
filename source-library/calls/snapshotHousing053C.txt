@@ -1,7 +1,7 @@
 Function: snapshotHousing053C
 File ID: snapshotHousing053C
 Kind: FunctionDeclaration
-Lines: 29489-29498
+Lines: 29558-29567
 Parent: startDivinity
 Bytes: 249
 Parts: 1

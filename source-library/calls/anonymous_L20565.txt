@@ -1,0 +1,11 @@
+Function: anonymous_L20565
+File ID: anonymous_L20565
+Kind: ArrowFunctionExpression
+Lines: 20565-20566
+Parent: trimWitness052B
+Bytes: 30
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

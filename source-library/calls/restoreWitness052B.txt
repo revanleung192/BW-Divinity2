@@ -1,7 +1,7 @@
 Function: restoreWitness052B
 File ID: restoreWitness052B
 Kind: FunctionDeclaration
-Lines: 20751-20777
+Lines: 20820-20846
 Parent: startDivinity
 Bytes: 603
 Parts: 1

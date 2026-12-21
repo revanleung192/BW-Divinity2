@@ -1,7 +1,7 @@
 Function: overviewIndustry057
 File ID: overviewIndustry057
 Kind: FunctionDeclaration
-Lines: 27119-27177
+Lines: 27188-27246
 Parent: startDivinity
 Bytes: 2228
 Parts: 1

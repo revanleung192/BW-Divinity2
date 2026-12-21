@@ -1,4 +1,68 @@
+meFloorGeo051G6A,floorMat);
+  floor.rotation.x=-Math.PI/2;
+  floor.position.set(0,.075,1.78);
+  floor.renderOrder=1;
+  floor.visible=false;
+  root.add(floor);
 
+  const origin=new THREE.Vector3(.78,3.29,-.45);
+  h.g.updateWorldMatrix(true,false);
+  h.g.localToWorld(origin);
+
+  const smoke=[];
+
+  for(let i=0;i<6;i++){
+   const material=new THREE.MeshBasicMaterial({
+    color:i%2?0xd4d9d6:0xbfcaca,
+    transparent:true,
+    opacity:0,
+    depthWrite:false,
+    toneMapped:false
+   });
+
+   const m=new THREE.Mesh(homePuffGeo051G6A,material);
+   m.visible=false;
+   m.castShadow=false;
+   m.receiveShadow=false;
+   villageRoot051G6.add(m);
+
+   smoke.push({
+    m,
+    phase:(i/6+index*.137)%1,
+    seed:index*1.7+i*1.29
+   });
+  }
+
+  return {
+   h,root,windowMat,panes,
+   door,doorMat,floor,floorMat,origin,smoke,
+   intensity:0,
+   light:0,
+   phase:index*1.3,
+   count:0
+  };
+ }
+
+ function disposeHomeEnvironment051G6A(e){
+  if(e.root.parent)e.root.parent.remove(e.root);
+  e.windowMat.dispose();
+  e.doorMat.dispose();
+  e.floorMat.dispose();
+
+  for(const o of e.smoke){
+   if(o.m.parent)o.m.parent.remove(o.m);
+   o.m.material.dispose();
+  }
+ }
+
+ function syncHomes051G6A(){
+  const old=new Map(village051G6.homes.map(e=>[e.h,e]));
+  const list=[];
+
+  home051G3.houses.forEach((h,i)=>{
+   if(!h.g||!h.g.isObject3D)return;
+
+   let e=old.get(h);
 
    if(e){
     old.delete(h);
@@ -126,61 +190,4 @@ if(e?.h?.dynamic053C)e.h.nativeResidential053D=true;
 
   if(r.mode==="chat"&&r.session){
    const s=r.session;
-   const turn=Math.floor(s.clock/1.65)%2;
-
-   a.villagePose051G6={
-    mode:"chat",
-    t:s.clock,
-    speak:s.a===r?turn===0:turn===1
-   };
-  }else if(r.mode==="shade"||r.mode==="rest"){
-   a.villagePose051G6={mode:"rest",t:r.clock};
-  }
- }
-
- function updateVillage051G6(dt){
-  if(state.paused||(document.hidden&&!living096?.active)||
-     !Number.isFinite(dt)||dt<=0)return;
-
-  if(typeof memory050!=="undefined"&&memory050?.open)return;
-
-  const step=Math.min(.2,dt);
-  village051G6.clock+=step;
-
-  try{
-   if(village051G6.homes.length!==home051G3.houses.length||
-      village051G6.homes.some((e,i)=>e.h!==home051G3.houses[i])){
-    syncHomes051G6A();
-   }
-
-   for(const e of village051G6.homes){
-    updateResidential051G6A(e,step,false);
-   }
-
-   for(const p of civ051.people){
-    villagePose051G6(p,village051G6.clock);
-   }
-  }catch(e){
-   const msg=String(e.message||e);
-
-   if(village051G6.error!==msg){
-    console.warn("Lights of Home",e);
-   }
-
-   village051G6.error=msg;
-  }
- }
-
- function renderVillage051G6(){
-  const summary=summaryLife051G;
-  if(!summary)return;
-
-  function section(title){
-   const el=document.createElement("div");
-   el.style.cssText="border-top:1px solid #a9c39b44;margin:14px 0 9px;padding-top:10px;color:#ecd6a4;font-weight:bold;font-size:14px";
-   el.textContent=title;
-   summary.appendChild(el);
-  }
-
-  function line(label,value){
-   co
+   const turn=Math.floor(s.clock

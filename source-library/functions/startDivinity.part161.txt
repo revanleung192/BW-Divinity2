@@ -1,4 +1,56 @@
-e,b))/
+ false;
+ if(paused)return true;
+ if(reserve===0)return false;
+ if(!Number.isFinite(wood)||wood<0)return true;
+ return wood<reserve+6;
+});
+ }
+ return divinity100B04.instance;
+}
+
+function assignSupply053A(tribe){
+ if(tribe===0){
+  try{if(divinity100B04().block(tribe))return;}catch(err100B04){if(!divinity100B04.warned){divinity100B04.warned=true;console.warn("DIVINITY B04 policy",err100B04)}}
+ }
+
+  const site=supply053A.sites[tribe];
+  const store=storage051D.sites[tribe];
+
+  if(!site||!activeSupply053A(tribe))return;
+
+  if(!store||!Number.isFinite(store.pickupX)||
+     !Number.isFinite(store.pickupZ)){
+   supply053A.status[tribe]="找不到中央倉庫取貨位置";
+   return;
+  }
+
+  const workers=civ051.people.filter(p=>
+   p.tribe===tribe&&p.job===4
+  );
+
+  const active=Array.from(supply053A.jobs.values())
+   .filter(j=>j.tribe===tribe).length;
+
+  if(active>=Math.min(2,workers.length))return;
+
+  const stock=civ051.stocks[tribe];
+
+  const choices=["wood"].filter(kind=>{
+   if(!wantsSupply053A(tribe,kind))return false;
+
+   let pending=0;
+
+   for(const j of supply053A.jobs.values()){
+    if(j.tribe===tribe&&j.kind===kind&&!j.loaded)pending+=cargo093(j);
+   }
+
+   return stock[kind]>=1+pending;
+  });
+
+  choices.sort((a,b)=>
+   (site[a]+reservedSupply053A(tribe,a))/
+    expansion053.types.house[a]-
+   (site[b]+reservedSupply053A(tribe,b))/
     expansion053.types.house[b]
   );
 
@@ -128,58 +180,4 @@ e,b))/
    a.g.add(model);
 
    const available093=Math.floor(stock[j.kind]);
-   const need093=Math.max(0,Math.floor(expansion053.types.house[j.kind]-site[j.kind]-reservedSupply053A(j.tribe,j.kind,p)));
-   j.amount093=Math.min(cargo093(j),available093,need093);
-   if(!Number.isInteger(j.amount093)||j.amount093<1){
-    if(model.parent)model.parent.remove(model);
-    cancelSupply053A(p,true);return;
-   }
-   stock[j.kind]-=j.amount093;
-   j.loaded=true;
-   j.model=model;
-   j.phase="delivery";
-   j.target=goal;
-   j.path=path;
-   j.blocked=0;
-   j.age=0;
-
-   a.constructionCarry053A=true;
-
-   refreshStore051D();
-   return;
-  }
-
-  if(j.phase==="delivery"&&j.loaded){
-   if(site[j.kind]>=expansion053.types.house[j.kind]){
-    cancelSupply053A(p,true);
-    return;
-   }
-
-   const amount093=cargo093(j);
-   const delivered093=Math.max(0,Math.min(amount093,Math.floor(expansion053.types.house[j.kind]-site[j.kind])));
-   site[j.kind]+=delivered093;
-   j.loaded=false;
-   if(delivered093<amount093){refundBatch093(j,amount093-delivered093);refreshStore051D();}
-
-   cancelSupply053A(p,false);
-   refreshSupplyVisual053A(site);
-
-   p.activity="完成住宅工地材料運送";
-
-   if(j.tribe===0&&site.wood===12){
-    notify("🏗️ 住宅工地材料全部到齊！");
-   }
-  }
- }
-
- function trackHandSupply053A(){
-  const held=grab046.held;
-  const item=held?.loose||
-   (held&&looseCrops046.includes(held)?held:null);
-
-  if(item&&(item.wood051B)){
-   supply053A.lastHeld=item;
-  }
-
-  if(!held&&supply053A.lastHeld){
-  
+   const need093=Math.max(0,Math.floor(expansion053.types.house[j.kind]-site[j.kind]-reserve

@@ -1,0 +1,12 @@
+Function: anonymous_L34990
+File ID: anonymous_L34990
+Kind: ArrowFunctionExpression
+Lines: 34990-34990
+Parent: startDivinity
+Bytes: 32
+Parts: 1
+
+Direct call names:
+setTimeout
+
+Possible callers by name:

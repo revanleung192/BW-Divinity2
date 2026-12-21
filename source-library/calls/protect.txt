@@ -1,7 +1,7 @@
 Function: protect
 File ID: protect
 Kind: FunctionDeclaration
-Lines: 23883-23894
+Lines: 23952-23963
 Parent: installDivineHousing090
 Bytes: 334
 Parts: 1

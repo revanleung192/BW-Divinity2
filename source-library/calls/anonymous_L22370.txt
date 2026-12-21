@@ -1,0 +1,12 @@
+Function: anonymous_L22370
+File ID: anonymous_L22370
+Kind: ArrowFunctionExpression
+Lines: 22370-22372
+Parent: tryVisit052D
+Bytes: 70
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

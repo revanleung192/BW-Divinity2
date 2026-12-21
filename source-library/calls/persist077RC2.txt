@@ -1,7 +1,7 @@
 Function: persist077RC2
 File ID: persist077RC2
 Kind: FunctionDeclaration
-Lines: 24757-24766
+Lines: 24826-24835
 Parent: startDivinity
 Bytes: 234
 Parts: 1
@@ -11,5 +11,5 @@ Direct call names:
 .stringify
 
 Possible callers by name:
-anonymous_L25255
+anonymous_L25324
 click077RC3

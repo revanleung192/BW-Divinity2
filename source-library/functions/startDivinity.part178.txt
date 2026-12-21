@@ -1,4 +1,38 @@
-.toFixed(1)+", "+r.z.toFixed(1));
+0;background:#102932ee;"+
+   "border:1px solid #b99e64;border-radius:11px;"+
+   "color:#e5eddd;padding:9px;width:228px;"+
+   "max-height:42vh;overflow:auto;pointer-events:auto;"+
+   "font:12px/1.7 Microsoft JhengHei,sans-serif";
+  const head=document.createElement("button");
+  head.style.cssText="width:100%;padding:7px;color:#ecd29a";
+  head.textContent="🏘️ 初始村莊 · V0.6.2a ＋";
+  const info=document.createElement("div");
+  info.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0";
+  info.hidden=true;
+  head.onclick=()=>{
+   info.hidden=!info.hidden;
+   head.textContent="🏘️ 初始村莊 · V0.6.2a "+
+    (info.hidden?"＋":"－");
+   if(!info.hidden)display062A();
+  };
+  root.append(head,info);
+  for(const t of ["pointerdown","pointerup","mousedown",
+    "mouseup","click","wheel"])
+   root.addEventListener(t,e=>e.stopPropagation());
+  document.body.append(root);
+  village062A.panel={root,info};
+ }
+ const lines=["曙光文明 · 初始建築",""];
+ const list=[
+  ["建築廠","factory",village062A.factories[0]],
+  ["牧場","ranch",village058.ranches[0]],
+  ["墳場","cemetery",village061.cemeteries[0]]
+ ];
+ for(const [label,kind,r] of list){
+  if(r&&attached062A(r.root)){
+   lines.push("✓ "+label+" 已加入場景");
+   if(Number.isFinite(r.x)&&Number.isFinite(r.z))
+    lines.push("   "+r.x.toFixed(1)+", "+r.z.toFixed(1));
    if(kind==="ranch"&&Array.isArray(r.animals)){
     const cows=r.animals.filter(a=>a.kind==="cow").length;
     const sheep=r.animals.filter(a=>a.kind==="sheep").length;
@@ -92,43 +126,4 @@ function assignBuilder053B(tribe){
  }
  const pr=createBuild053B(site);
  if(pr.completed){
-  build053B.status[tribe]="住宅施工完成，正在安全登記";return;
- }
- const crew=Array.from(build053B.jobs.values())
-  .filter(j=>j.tribe===tribe&&j.site===site);
- if(crew.length>=5)return;
- const population=civ051.people.filter(p=>
-  p.tribe===tribe&&isBuilder053B(p));
- if(!population.length){
-  build053B.status[tribe]="文明目前沒有建築工";return;
- }
- const available=population.filter(p=>
-  !build053B.jobs.has(p)&&eligibleBuilder053B(p)
- ).sort((a,b)=>
-  Math.hypot(a.agent.x-site.x,a.agent.z-site.z)-
-  Math.hypot(b.agent.x-site.x,b.agent.z-site.z));
- if(!available.length){
-  if(!crew.length)build053B.status[tribe]="等待建築工或工作時段";
-  return;
- }
- let attempts=0,added=0;
- for(const p of available){
-  if(attempts>=12||added>=3||crew.length>=5)break;
-  const a=p.agent;
-  for(const offset of [.48,-.48,1.57,-1.57,Math.PI,2.35,-2.35,0]){
-   const angle=site.angle+offset;
-   const target={
-    x:site.x+Math.sin(angle)*2.85,
-    z:site.z+Math.cos(angle)*2.85
-   };
-   if(!walkable051A(target.x,target.z,.38))continue;
-   if(crew.some(j=>Math.hypot(j.target.x-target.x,
-    j.target.z-target.z)<1.65))continue;
-   if(agents.some(b=>b!==a&&!b.grabbed046&&!b.sleeping051G3&&
-    Math.hypot(b.x-target.x,b.z-target.z)<.85))continue;
-   if(attempts>=12)break;
-   attempts++;
-   const path=route051A(a,target,.62);
-   if(!path)continue;
-   const job={p,tribe,site,target,path,
-    
+  build053B.status[tribe]="住宅施工完成，正在安全登

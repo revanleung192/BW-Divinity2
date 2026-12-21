@@ -1,4 +1,0 @@
-p=>({
-        id:p.id,tribe:p.tribe,trait:0,social:50,
-        chats:0,walks:0,rests:0,last:""
-      })

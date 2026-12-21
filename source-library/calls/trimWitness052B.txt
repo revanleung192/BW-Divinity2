@@ -1,7 +1,7 @@
 Function: trimWitness052B
 File ID: trimWitness052B
 Kind: FunctionDeclaration
-Lines: 20493-20507
+Lines: 20562-20576
 Parent: startDivinity
 Bytes: 346
 Parts: 1

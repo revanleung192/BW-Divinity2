@@ -1,4 +1,56 @@
-r(let tribe=0;tribe<2;tribe++){
+
+  !(project&&project.site===site&&project.completed);
+
+ if(!r){
+  if(village062A.factories[tribe])return;
+  if(village058.time<village058.nextFactory[tribe])return;
+  const base=centerVillage059(tribe);
+  if(!base)return;
+  if(!village058.anchors[tribe]){
+   village058.anchors[tribe]={
+    x:base.x,z:base.z,tribe,angle:tribe===0?.4:-.4,
+    wood:0,stone:0
+   };
+  }
+  const anchor=village058.anchors[tribe];
+  const position=factoryPosition057(anchor,tribe);
+  if(!position){
+   village058.nextFactory[tribe]=village058.time+16;
+   return;
+  }
+  if(village058.ranches.some(q=>q&&
+     Math.hypot(q.x-position.x,q.z-position.z)<8.7)||
+     supply053A.sites.some(q=>q&&
+     Math.hypot(q.x-position.x,q.z-position.z)<5.8)){
+   anchor.angle+=.71;
+   village058.nextFactory[tribe]=village058.time+8;
+   return;
+  }
+  r=makeFactory057(anchor,tribe,position);
+  r.root.name="V058 常設建築工場";
+  industry057.records[tribe]=r;
+ }
+
+ const anchor=village058.anchors[tribe];
+ if(active){
+  r.site=site;
+  refreshFactory057(r);
+ }else{
+  r.site=anchor;
+  r.working=false;
+  r.wood=0;r.stone=0;
+  for(const group of r.logs)group.visible=false;
+  for(const stone of r.stones)stone.visible=false;
+ }
+}
+
+function updateVillage058(dt){
+ if(!Number.isFinite(dt)||dt<=0)return;
+ village058.time+=dt;
+ village058.scan+=dt;
+ industry057.time+=dt;
+
+ for(let tribe=0;tribe<2;tribe++){
   const r=village058.ranches[tribe];
   if(r){
    try{
@@ -85,47 +137,3 @@ const instant059={
  attempts:0,
  lastPanel:0,
  scanning:false,
- panel:null,
- status:[
-  {factory:"等待初始化",ranch:"等待初始化"},
-  {factory:"等待初始化",ranch:"等待初始化"}
- ],
- errors:[
-  {factory:"",ranch:""},
-  {factory:"",ranch:""}
- ]
-};
-
-function centerVillage059(tribe){
- const options=[];
- if(typeof labor051B!=="undefined"&&labor051B.warehouses)
-  options.push(labor051B.warehouses[tribe]);
- if(typeof logistics051A!=="undefined"&&logistics051A.depots)
-  options.push(logistics051A.depots[tribe]);
- if(typeof storage051D!=="undefined"&&storage051D.sites)
-  options.push(storage051D.sites[tribe]);
- if(typeof villages051!=="undefined")
-  options.push(villages051[tribe]);
- return options.find(v=>v&&Number.isFinite(v.x)&&Number.isFinite(v.z))||null;
-}
-
-function worldReady059(){
- try{
-  return typeof THREE!=="undefined"&&
-   typeof scene!=="undefined"&&scene&&
-   typeof terrain==="function"&&
-   typeof walkable051A==="function"&&
-   typeof owner051A==="function"&&
-   typeof industry057!=="undefined"&&
-   typeof village058!=="undefined"&&
-   typeof supply053A!=="undefined"&&
-   Array.isArray(supply053A.sites)&&
-   typeof agents!=="undefined"&&Array.isArray(agents)&&
-   typeof looseCrops046!=="undefined"&&Array.isArray(looseCrops046)&&
-   !!centerVillage059(0);
- }catch(e){return false;}
-}
-
-function setupFactory059(tribe){
- const status=instant059.status[tribe];
- co

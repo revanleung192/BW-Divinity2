@@ -1,0 +1,18 @@
+Function: anonymous_L24112
+File ID: anonymous_L24112
+Kind: ArrowFunctionExpression
+Lines: 24112-24126
+Parent: prepare
+Bytes: 646
+Parts: 1
+
+Direct call names:
+.matches
+.preventDefault
+.stopImmediatePropagation
+closePlacement
+say
+toggle
+updatePreview
+
+Possible callers by name:

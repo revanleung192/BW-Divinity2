@@ -1,7 +1,7 @@
 Function: faithGoal052C
 File ID: faithGoal052C
 Kind: FunctionDeclaration
-Lines: 21207-21228
+Lines: 21276-21297
 Parent: startDivinity
 Bytes: 481
 Parts: 1

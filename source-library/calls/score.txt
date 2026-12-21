@@ -1,7 +1,7 @@
 Function: score
 File ID: score
 Kind: ArrowFunctionExpression
-Lines: 31175-31175
+Lines: 31244-31244
 Parent: validateGenerations054B
 Bytes: 35
 Parts: 1

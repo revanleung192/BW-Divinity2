@@ -1,7 +1,7 @@
 Function: paint
 File ID: paint
 Kind: FunctionDeclaration
-Lines: 21013-21027
+Lines: 21082-21096
 Parent: setupHotbar052B
 Bytes: 438
 Parts: 1
@@ -13,6 +13,6 @@ String
 visible
 
 Possible callers by name:
-anonymous_L21032__2
+anonymous_L21101__2
 refresh
 setupHotbar052B

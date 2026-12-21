@@ -1,4 +1,71 @@
-urn;
+.14){
+   g.action="rest";
+   g.remaining=6+Math.random()*8;
+   return;
+  }
+
+  const pick=Math.random();
+
+  if(pick<.18){
+   g.action="observe";
+   g.remaining=2+Math.random()*5;
+   return;
+  }
+
+  const villagers=civ051.people.filter(p=>
+   p.tribe===1&&p.agent?.g?.visible&&
+   !p.agent.grabbed046&&!p.agent.sleeping051G3
+  );
+
+  let center=t;
+  let radius=6+Math.random()*8;
+  let mode="patrol";
+
+  if(Math.hypot(g.x-t.x,g.z-t.z)>23||pick<.35){
+   radius=5+Math.random()*3;
+   mode="return";
+  }else if(pick<.63&&villagers.length){
+   const p=villagers[Math.floor(Math.random()*villagers.length)];
+
+   if(Math.hypot(p.agent.x-t.x,p.agent.z-t.z)<20){
+    center=p.agent;
+    radius=2.5+Math.random()*1.5;
+    mode="observeVillagers";
+   }
+  }else if(pick>.79){
+   radius=13+Math.random()*8;
+   mode="explore";
+  }
+
+  for(let i=0;i<3;i++){
+   const angle=Math.random()*Math.PI*2;
+
+   const target={
+    x:center.x+Math.sin(angle)*radius,
+    z:center.z+Math.cos(angle)*radius
+   };
+
+   if(Math.hypot(target.x-t.x,target.z-t.z)>25)continue;
+
+   const path=guardianRoute052D(g,target);
+
+   if(!path||!path.length)continue;
+
+   g.action=mode;
+   g.path=path;
+   g.target=target;
+   g.remaining=22;
+   return;
+  }
+
+  g.action="observe";
+  g.remaining=2+Math.random()*3;
+ }
+
+ function updateGuardian052D(dt){
+  const g=sacred052D.guardian;
+
+  if(!g)return;
 
   const step=Math.min(.12,dt);
   const resting=g.action==="rest";
@@ -134,61 +201,4 @@ urn;
      Math.abs(g.x)>HW||Math.abs(g.z)>HH||
      !Number.isFinite(g.yaw)||Math.abs(g.yaw)>1e9||
      !Number.isFinite(g.energy)||g.energy<0||g.energy>100||
-     typeof g.resting!=="boolean"){
-   throw Error("第二文明神獸存檔資料無效。");
-  }
- }
-
- function restoreSacred052D(data){
-  validateSacred052D(data);
-  resetVisits052D();
-
-  sacred052D.temple=findRivalTemple052D();
-
-  try{
-   const g=sacred052D.guardian||createRival052D();
-   const saved=data?.guardian;
-
-   const valid=saved&&guardianClear052D(saved.x,saved.z)&&
-    Math.hypot(
-     saved.x-sacred052D.temple.x,
-     saved.z-sacred052D.temple.z
-    )<=30;
-
-   const position=valid?saved:guardianSpawn052D();
-
-   if(!position)throw Error("找不到神獸安全讀檔位置。");
-
-   g.x=position.x;
-   g.z=position.z;
-   g.energy=saved?.energy??86;
-   g.yaw=saved?.yaw??0;
-   g.action=saved?.resting?"rest":"observe";
-   g.remaining=3;
-   g.path=[];
-   g.target=null;
-   g.blocked=0;
-
-   g.model.root.position.set(g.x,terrain(g.x,g.z),g.z);
-   g.model.root.rotation.y=g.yaw;
-
-  }catch(e){
-   sacred052D.error=String(e.message||e);
-   console.warn("Guardian restore",e);
-  }
- }
-
- function overviewSacred052D(parent){
-  const nodes=[];
-
-  function line(label,value){
-   const el=uiNode052A("div","");
-   uiLine052A(el,label,value);
-   nodes.push(el);
-  }
-
-  const visits=Array.from(sacred052D.visits.values());
-
-  line("可用地形位置",sacredSlots052D().length+" / 8");
-  line("已預約位置",sacred052D.slotOwners.size+" / 8");
-  line("前往神殿
+     typeof g.resting!=="

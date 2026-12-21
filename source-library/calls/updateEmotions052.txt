@@ -1,7 +1,7 @@
 Function: updateEmotions052
 File ID: updateEmotions052
 Kind: FunctionDeclaration
-Lines: 19152-19201
+Lines: 19221-19270
 Parent: startDivinity
 Bytes: 1100
 Parts: 1

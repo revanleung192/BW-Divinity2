@@ -1,0 +1,12 @@
+Function: anonymous_L21104
+File ID: anonymous_L21104
+Kind: ArrowFunctionExpression
+Lines: 21104-21104
+Parent: anonymous_L21101__2
+Bytes: 19
+Parts: 1
+
+Direct call names:
+.has
+
+Possible callers by name:

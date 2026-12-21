@@ -1,0 +1,11 @@
+Function: anonymous_L20972
+File ID: anonymous_L20972
+Kind: ArrowFunctionExpression
+Lines: 20972-20973
+Parent: uiMemories052A
+Bytes: 68
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

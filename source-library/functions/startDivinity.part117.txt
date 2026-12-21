@@ -1,4 +1,41 @@
-ion memories(title,list,limit){
+hild(track);
+  }
+
+  function mean(i){
+   return records.reduce((sum,q)=>sum+q.values[i],0)/records.length;
+  }
+
+  section(summary,"❤️ 我方村民情緒");
+
+  line(summary,"平均快樂",mean(0).toFixed(1)+"%");
+  line(summary,"平均恐懼",mean(1).toFixed(1)+"%");
+  line(summary,"平均信任",mean(2).toFixed(1)+"%");
+  line(summary,"平均安全感",mean(6).toFixed(1)+"%");
+  line(summary,"平均個人信仰",mean(7).toFixed(1)+"%");
+
+  line(summary,"感到害怕",records.filter(q=>q.values[1]>=55).length+" 人");
+  line(summary,"感到憤怒",records.filter(q=>q.values[4]>=60).length+" 人");
+  line(summary,"受傷村民",records.filter(q=>q.p.agent.health<100).length+" 人");
+
+  section(details,"❤️ 個人精神狀態");
+
+  line(details,"當前心情",moodEmotion052(r));
+  line(details,"對神明的看法",opinionEmotion052(r));
+  line(details,"實際健康",person.agent.health.toFixed(1)+"%");
+
+  bar(details,person.agent.health,"#df8f82");
+
+  r.values.forEach((n,i)=>{
+   line(details,emotion052.icons[i]+" "+emotion052.labels[i],n.toFixed(1)+"%");
+   bar(details,n,emotion052.colors[i]);
+  });
+
+  section(details,"🖐️ 神明互動記錄");
+  line(details,"被神明拋擲",r.counts.throws+" 次");
+  line(details,"接受治療",r.counts.heals+" 次");
+  line(details,"受到神罰",r.counts.thunder+" 次");
+
+  function memories(title,list,limit){
    section(details,title+" · "+list.length);
 
    if(!list.length){
@@ -101,60 +138,3 @@ ion memories(title,list,limit){
 
   ctx.fillStyle="#ffe7ae";
   ctx.font='55px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-  ctx.textAlign="center";
-  ctx.textBaseline="middle";
-  ctx.fillText(icon,64,62);
-
-  const texture=new THREE.CanvasTexture(canvas);
-
-  if(THREE.SRGBColorSpace)texture.colorSpace=THREE.SRGBColorSpace;
-
-  texture.needsUpdate=true;
-  influence052A.textures.set(icon,texture);
-
-  return texture;
- }
-
- function showIcon052A(p,icon,duration=1.8){
-  if(!p||p.tribe!==0||!p.agent)return;
-
-  let entry=influence052A.icons.get(p);
-
-  if(!entry){
-   const mat=new THREE.SpriteMaterial({
-    transparent:true,
-    depthWrite:false,
-    depthTest:true,
-    toneMapped:false,
-    map:reactionTexture052A(icon)
-   });
-
-   const sprite=new THREE.Sprite(mat);
-   sprite.scale.setScalar(.89);
-   sprite.visible=false;
-
-   iconRoot052A.add(sprite);
-
-   entry={sprite,until:0,start:0,duration:0};
-   influence052A.icons.set(p,entry);
-  }
-
-  const now=influence052A.time;
-
-  entry.sprite.material.map=reactionTexture052A(icon);
-  entry.sprite.material.needsUpdate=true;
-  entry.start=now;
-  entry.duration=duration;
-  entry.until=now+duration;
- }
-
- function reactionAllowed052A(p){
-  if(!p||p.tribe!==0)return false;
-
-  const a=p.agent;
-  if(!a||a.type!=="human"||!a.g.visible||
-     a.grabbed046||a.recovering047||a.sleeping051G3||
-     (Number.isFinite(a.health)&&a.health<=0))return false;
-
-  const home=homeRecord051G3(p);
-  if(home?.inside||home?.hold)return fal

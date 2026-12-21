@@ -1,4 +1,51 @@
-  incoming:{...r.incoming},outgoing:{...r.outgoing},
+x(0,r.hunger-(to-cursor)*1.25);
+   r.lastTime=to;
+  }
+ }
+
+ // DIVINITY_LEDGER_055E
+function ledgerEmpty055E(day,base,partial){
+  return {
+    day,
+    partial:!!partial,
+    start:{food:base.food,wood:base.wood,stone:base.stone},
+    previous:{food:base.food,wood:base.wood,stone:base.stone},
+    incoming:{food:0,wood:0,stone:0},
+    outgoing:{food:0,wood:0,stone:0},
+    served:0,
+    samples:0
+  };
+}
+
+function ledgerValid055E(r){
+  if(!r||typeof r!=="object"||
+    !Number.isSafeInteger(r.day)||r.day<0||
+    typeof r.partial!=="boolean"||
+    !Number.isSafeInteger(r.samples)||r.samples<0||
+    !Number.isSafeInteger(r.served)||r.served<0||
+    r.served>10000)return false;
+  for(const name of ["start","previous","incoming","outgoing"]){
+    if(!r[name]||typeof r[name]!=="object")return false;
+    for(const key of ["food","wood","stone"]){
+      const n=r[name][key];
+      if(!Number.isFinite(n)||n<0||n>1e14)return false;
+    }
+  }
+  for(const key of ["food","wood","stone"]){
+    const actual=r.previous[key]-r.start[key];
+    const expected=r.incoming[key]-r.outgoing[key]-
+      (key==="food"?r.served:0);
+    if(Math.abs(expected-actual)>.0001*Math.max(1,Math.abs(actual)))
+      return false;
+  }
+  return true;
+}
+
+function ledgerCopy055E(r){
+  return {
+    day:r.day,partial:r.partial,
+    start:{...r.start},previous:{...r.previous},
+    incoming:{...r.incoming},outgoing:{...r.outgoing},
     served:r.served,samples:r.samples
   };
 }
@@ -90,45 +137,4 @@ function ledgerRestore055E(e,data){
         entry.ledger055E=ledgerCopy055E(r);
       }
     }
-    const saved=data?.ledger055E?.[tribe];
-    if(ledgerValid055E(saved)&&
-      saved.day===Math.floor(e.lastHour/24)&&
-      saved.served===e.daily[tribe].served&&
-      ["food","wood","stone"].every(k=>
-        Math.abs(saved.start[k]-e.baseline[tribe][k])<.001)){
-      e.ledger055E[tribe]=ledgerCopy055E(saved);
-    }
-  }
-}
-
-function ledgerSnapshot055E(e){
-  return ledgerSafe055E(e,()=>{
-    ledgerSample055E(e);
-    return [0,1].map(tribe=>{
-      const r=e.ledger055E?.[tribe];
-      return ledgerValid055E(r)?ledgerCopy055E(r):null;
-    });
-  })||[null,null];
-}
-
-function ledgerPanel055E(root,fold,info,s,e){
-  const names={
-    food:"🌾 糧食",wood:"🪵 木材",stone:"🪨 石材"
-  };
-  const keys=["food","wood"];
-  const fmt=n=>Number.isFinite(n)?
-    String(Number(n.toFixed(2))):"—";
-  const sign=n=>(n>0?"+":"")+fmt(n);
-  const list=e.history[0];
-  const today=e.ledger055E?.[0];
-
-  function meter(parent,label,value,total,color){
-    const track=document.createElement("div");
-    track.style.cssText="background:#06151c;border-radius:5px;"+
-      "height:7px;overflow:hidden;margin:4px 3px 10px";
-    const fill=document.createElement("div");
-    const ratio=total>0?Math.min(1,Math.max(0,value/total)):0;
-    fill.style.cssText="height:100%;border-radius:5px;background:"+color+
-      ";width:"+(ratio*100).toFixed(1)+"%";
-    track.appendChild(fill);
-    info(p
+    const saved=data?.ledger055E?.[

@@ -1,7 +1,7 @@
 Function: poseFaith052C
 File ID: poseFaith052C
 Kind: FunctionDeclaration
-Lines: 21510-21526
+Lines: 21579-21595
 Parent: startDivinity
 Bytes: 510
 Parts: 1

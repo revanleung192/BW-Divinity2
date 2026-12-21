@@ -1,4 +1,59 @@
-所");
+出生兄弟":"同日出生姊妹";
+  }
+
+  const older=other.bornDay<c.bornDay;
+
+  return other.sex==="M"?
+   older?"兄長":"弟弟":
+   older?"姊姊":"妹妹";
+ }
+
+ function snapshotLegacy054H(){
+  const s=getLegacy054H();
+
+  return {
+   version:1,
+   independent:Array.from(s.independent.values()).map(r=>({...r})),
+   history:s.history.map(e=>({...e}))
+  };
+ }
+
+ function validateLegacy054H(data,generations,newLife){
+  if(data===undefined)return true;
+
+  const fail=message=>{
+   throw Error("世代傳承資料無效："+message);
+  };
+
+  if(!data||data.version!==1||!generations||!newLife||
+     !Array.isArray(newLife.children)||
+     !Array.isArray(data.independent)||
+     data.independent.length>128||
+     !Array.isArray(data.history)||
+     data.history.length>180){
+   fail("基本格式");
+  }
+
+  const children=new Map(
+   newLife.children.map(c=>[c.id,c])
+  );
+
+  const ids=new Set();
+
+  for(const r of data.independent){
+   const c=children.get(r?.id);
+
+   if(!c||ids.has(r.id)||
+      !Number.isSafeInteger(r.day)||
+      r.day<0||r.day>generations.day||
+      r.day-c.bornDay<54||
+      typeof r.home!=="string"||
+      typeof r.from!=="string"||
+      r.home.length>60||r.from.length>60||
+      !/^-?\d+:-?\d+$/.test(r.home)||
+      !/^-?\d+:-?\d+$/.test(r.from)||
+      r.home===r.from||c.home!==r.home){
+    fail("成年子女住所");
    }
 
    ids.add(r.id);
@@ -110,53 +165,4 @@
   info(root,"懷孕預留："+p.births.length+" 個床位");
   info(root,"預計住宅需求："+p.projected+" / "+p.capacity);
 
-  info(root,p.demand.label+" · "+
-   (p.capacity?(p.demand.rate*100).toFixed(1)+"%":"沒有住宅"),
-   "#edd19a"
-  );
-
-  if(p.conflicts.length){
-   info(root,"⚠ "+p.conflicts.length+
-    " 間住宅有超額家庭床位，請留意住宅分配。","#f1aa7b");
-  }
-
-  const families=section("🌳 家庭族譜","families");
-
-  const married=Array.from(g.relations.values()).filter(r=>
-   r.status===2&&personLife054B(r.a)?.tribe===0
-  );
-
-  for(const relation of married){
-   const parents=familyParents054E(relation);
-   if(!parents)continue;
-
-   const list=p.children.filter(c=>c.family===relation.family)
-    .sort((a,b)=>a.bornDay-b.bornDay);
-
-   const group=section(
-    "家庭 "+relation.family+" · "+(list.length+2)+" 人",
-    "family"+relation.family
-   );
-
-   const father=parents.father,mother=parents.mother;
-
-   info(group,
-    "👨 "+lifeName054B(father)+"　"+
-    currentAge054B(lifeRecord054B(father))+" 歲"+
-    "\n❤️"+
-    "\n👩 "+lifeName054B(mother)+"　"+
-    currentAge054B(lifeRecord054B(mother))+" 歲"+
-    "\n結婚："+dateLife054B(relation.since)
-   );
-
-   for(const c of list){
-    const member=section(
-     "└ "+c.name+" · "+childAge054E(c)+" 歲",
-     "family-child-"+c.id
-    );
-
-    const home=p.homes.find(h=>h.key===c.home);
-    const independent=s.independent.get(c.id);
-
-    info(member,
-     "出生："+dat
+  info(root

@@ -1,1 +1,0 @@
-a=>a.age>=min&&a.age<max

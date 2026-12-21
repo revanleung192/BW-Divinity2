@@ -1,7 +1,7 @@
 Function: cancelFaith052C
 File ID: cancelFaith052C
 Kind: FunctionDeclaration
-Lines: 21311-21315
+Lines: 21380-21384
 Parent: startDivinity
 Bytes: 103
 Parts: 1

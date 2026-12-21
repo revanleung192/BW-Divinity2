@@ -1,12 +1,13 @@
 Function: anonymous_L19352
 File ID: anonymous_L19352
 Kind: ArrowFunctionExpression
-Lines: 19352-19352
-Parent: renderEmotions052
-Bytes: 28
+Lines: 19352-19354
+Parent: anonymous_L19330
+Bytes: 135
 Parts: 1
 
 Direct call names:
-.get
+.includes
+valid
 
 Possible callers by name:

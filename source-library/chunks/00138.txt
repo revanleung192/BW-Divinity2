@@ -1,4 +1,78 @@
-   f.last="🏛️ 完成神殿朝拜";
+   return;
+  }
+
+  if(visit.phase==="walk"){
+   if(visit.duration>23){
+    abort();
+    return;
+   }
+
+   const result=moveLeisure051G5(
+    r,dt,Math.max(.85,a.speed*.78),.65
+   );
+
+   if(result<0){
+    abort();
+    return;
+   }
+
+   p.activity="前往神殿朝拜";
+
+   if(result!==1)return;
+
+   if(Math.hypot(a.x-visit.slot.x,a.z-visit.slot.z)>1.12){
+    abort();
+    return;
+   }
+
+   if(f.action||f.today>=3||emotion052.clock<f.next){
+    abort();
+    return;
+   }
+
+   const t=faith052C.temple;
+
+   a.g.rotation.y=Math.atan2(t.x-a.x,t.z-a.z);
+
+   visit.phase="worship";
+   r.mode="templePray052D";
+   r.path=[];
+   r.clock=0;
+
+   beginFaith052C(p,f,personalFaith052C(emotion),true);
+
+   f.action.sacred052D=true;
+   f.action.duration=3.15;
+
+   p.activity="在神殿前朝拜";
+
+   return;
+  }
+
+  if(visit.phase==="worship"){
+   if(!f.action?.sacred052D||
+      Math.hypot(a.x-visit.slot.x,a.z-visit.slot.z)>1.15){
+    abort();
+    return;
+   }
+
+   const t=faith052C.temple;
+
+   a.g.rotation.y=Math.atan2(t.x-a.x,t.z-a.z);
+
+   const action=f.action;
+
+   action.elapsed=Math.min(action.duration,action.elapsed+dt);
+
+   const q=action.elapsed/action.duration;
+   const bow=Math.sin(q*Math.PI);
+
+   a.g.rotation.x=visit.tilt+.27*bow;
+   p.activity="在神殿前朝拜";
+
+   if(action.elapsed>=action.duration){
+    completeFaith052C(p,f,emotion);
+    f.last="🏛️ 完成神殿朝拜";
     r.last="完成神殿朝拜";
     releaseLeisure051G5(r,7+Math.random()*5);
    }
@@ -128,69 +202,4 @@
   return path;
  }
 
- function chooseGuardian052D(g){
-  const t=sacred052D.temple;
-
-  g.path=[];
-  g.blocked=0;
-  g.target=null;
-
-  if(g.energy<23||Math.random()<.14){
-   g.action="rest";
-   g.remaining=6+Math.random()*8;
-   return;
-  }
-
-  const pick=Math.random();
-
-  if(pick<.18){
-   g.action="observe";
-   g.remaining=2+Math.random()*5;
-   return;
-  }
-
-  const villagers=civ051.people.filter(p=>
-   p.tribe===1&&p.agent?.g?.visible&&
-   !p.agent.grabbed046&&!p.agent.sleeping051G3
-  );
-
-  let center=t;
-  let radius=6+Math.random()*8;
-  let mode="patrol";
-
-  if(Math.hypot(g.x-t.x,g.z-t.z)>23||pick<.35){
-   radius=5+Math.random()*3;
-   mode="return";
-  }else if(pick<.63&&villagers.length){
-   const p=villagers[Math.floor(Math.random()*villagers.length)];
-
-   if(Math.hypot(p.agent.x-t.x,p.agent.z-t.z)<20){
-    center=p.agent;
-    radius=2.5+Math.random()*1.5;
-    mode="observeVillagers";
-   }
-  }else if(pick>.79){
-   radius=13+Math.random()*8;
-   mode="explore";
-  }
-
-  for(let i=0;i<3;i++){
-   const angle=Math.random()*Math.PI*2;
-
-   const target={
-    x:center.x+Math.sin(angle)*radius,
-    z:center.z+Math.cos(angle)*radius
-   };
-
-   if(Math.hypot(target.x-t.x,target.z-t.z)>25)continue;
-
-   const path=guardianRoute052D(g,target);
-
-   if(!path||!path.length)continue;
-
-   g.action=mode;
-   g.path=path;
-   g.target=target;
-   g.remaining=22;
-   return;
-  }
+ fun

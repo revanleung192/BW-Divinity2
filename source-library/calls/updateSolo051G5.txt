@@ -1,7 +1,7 @@
 Function: updateSolo051G5
 File ID: updateSolo051G5
 Kind: FunctionDeclaration
-Lines: 17898-17961
+Lines: 17967-18030
 Parent: startDivinity
 Bytes: 1359
 Parts: 1

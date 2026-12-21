@@ -1,0 +1,13 @@
+Function: anonymous_L18044
+File ID: anonymous_L18044
+Kind: ArrowFunctionExpression
+Lines: 18044-18045
+Parent: updateLeisure051G5
+Bytes: 83
+Parts: 1
+
+Direct call names:
+.get
+.has
+
+Possible callers by name:

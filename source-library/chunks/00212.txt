@@ -1,4 +1,36 @@
-;
+："+sign(d[k]);
+        const bar=document.createElement("div");
+        bar.style.cssText="position:absolute;width:100%;border-radius:2px;"+
+          "height:"+Math.max(1,Math.abs(d[k])/max*48)+"%;"+
+          (d[k]>=0?"bottom:50%;":"top:50%;")+
+          "background:"+(d[k]>0?"#77bda0":d[k]<0?"#da8d77":"#789497");
+        cell.appendChild(bar);
+        chart.appendChild(cell);
+      }
+      trends.appendChild(chart);
+      info(trends,"綠色：增加　橙色：減少　中央：零","#91b2bd");
+    }
+
+    if(n3!==null&&n3<0&&n7!==null&&n7<0){
+      info(trends,"⚠ "+names[k]+" 的短期及中期儲備均在下降。","#efa877");
+    }
+  }
+  if(!list.length)info(trends,"等待下一個午夜建立經濟歷史。");
+  root.appendChild(trends);
+
+  const per=fold("👥 人均資源及生存","ledger-person055E");
+  const population=s.people.length+s.children.length;
+  info(per,"文明總人口："+population+" 人"+
+    "\n工作名冊："+s.people.length+" 人"+
+    "\n家庭人口："+s.children.length+" 人"+
+    "\n每日糧食預算："+fmt(s.daily)+" 份");
+  if(population>0){
+    for(const k of keys){
+      info(per,names[k]+" 人均儲備："+fmt(s.resources[k]/population));
+    }
+    info(per,"人均每日糧食預算："+fmt(s.daily/population)+" 份");
+  }else{
+    info(per,"目前沒有可統計的人口。");
   }
   meter(per,"家庭供餐進度",e.daily[0].served,
     s.familyDemand,"#93c081");
@@ -74,58 +106,3 @@ function closeEconomyDay055C(day){
    const start=e.baseline[tribe]||end;
    const meals=e.daily[tribe];
 
-   e.history[tribe].push({
-    day,
-    food:end.food-start.food,
-    wood:end.wood-start.wood,
-    stone:end.stone-start.stone,
-    served:meals.served,
-    missed:meals.missed
-   });
-
-   ledgerSafe055E(e,()=>ledgerClose055E(e,tribe,day));
-if(e.history[tribe].length>14)e.history[tribe].shift();
-
-   e.baseline[tribe]=end;
-   e.daily[tribe]={served:0,missed:0};
-   ledgerSafe055E(e,()=>ledgerNext055E(e,tribe,day,end));
-  }
-
-  for(const r of e.children.values()){
-   r.day=day+1;
-   r.served=0;
-   r.missed=0;
-  }
- }
-
- function economicStats055C(tribe){
-  const e=getEconomy055C();
-  const w=lifeWorld054E();
-
-  const people=civ051.people.filter(p=>p.tribe===tribe);
-  const children=w.children.filter(c=>c.tribe===tribe);
-  const resources=resourceEconomy055C(tribe);
-
-  const familyDemand=children.reduce((sum,c)=>
-   sum+mealSlots055C(childAge054E(c)).length,0
-  );
-
-  const daily=people.length*3+familyDemand;
-  const status=foodLevel055C(resources.food,daily);
-
-  const site=supply053A.sites[tribe];
-  const plan=expansion053.plans[tribe];
-
-  let transitWood=0,transitStone=0;
-
-  for(const job of supply053A.jobs.values()){
-   if(job.tribe!==tribe||!job.loaded)continue;
-
-   if(job.kind==="wood")transitWood++;
-   if(job.kind==="stone")transitStone++;
-  }
-
-  const planned=!!site||plan?.stage==="planned";
-
-  const materials=budget055C(
-  

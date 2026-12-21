@@ -1,7 +1,7 @@
 Function: boot061
 File ID: boot061
 Kind: FunctionDeclaration
-Lines: 28283-28306
+Lines: 28352-28375
 Parent: startDivinity
 Bytes: 538
 Parts: 1

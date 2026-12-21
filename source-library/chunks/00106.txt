@@ -1,4 +1,62 @@
-eSummary051G");
+ish"].includes(r.lastKind)||
+      !Number.isFinite(r.lastHour)||r.lastHour< -1||r.lastHour>=24||
+      !Number.isSafeInteger(r.lastDay)||r.lastDay< -1||
+      r.kind===null&&(r.eatTime!==0||r.slot!==-1||r.stamp!==-1)||
+      r.kind!==null&&r.stamp!==r.served){
+    throw Error("村民用餐資料無效："+(i+1));
+   }
+  });
+
+  return true;
+ }
+
+ function restoreMeals051G4(data){
+  validateMeals051G4(data);
+
+  for(const r of meals051G4.records.values()){
+   removeMealModel051G4(r);
+  }
+
+  meals051G4.records.clear();
+  meals051G4.byAgent.clear();
+  meals051G4.error="";
+  meals051G4.refresh=false;
+
+  syncMeals051G4();
+
+  meals051G4.day=data?.day??mealDay051G4();
+  meals051G4.stats=data?
+   data.stats.map(s=>({...s})):
+   [mealStats051G4(),mealStats051G4()];
+
+  if(!data)return;
+
+  data.people.forEach((saved,i)=>{
+   const p=civ051.people[i];
+   const r=mealRecord051G4(p);
+
+   r.served=saved.served;
+   r.lastKind=saved.lastKind;
+   r.lastHour=saved.lastHour;
+   r.lastDay=saved.lastDay;
+
+   if(saved.kind){
+    r.kind=saved.kind;
+    r.held=true;
+    r.slot=saved.slot;
+    r.stamp=saved.stamp;
+    r.eatTime=saved.eatTime;
+    r.mode=mealNight051G4(p)?"paused":"eat";
+
+    if(r.mode==="eat"&&!mealUnavailable051G4(p)){
+     drawMeal051G4(r);
+    }
+   }
+  });
+ }
+
+ function renderMeals051G4(){
+  const summary=document.getElementById("lifeSummary051G");
   const details=document.getElementById("lifeDetails051G");
   const select=document.getElementById("lifeSelect051G");
 
@@ -70,57 +128,3 @@ eSummary051G");
 
   line(details,"手持食物",r.held?
    r.kind==="fish"?"🐟 漁獲":"🌾 穀物":"沒有");
-
-  if(r.lastKind){
-   const hour=r.lastHour;
-   const clock=String(Math.floor(hour)).padStart(2,"0")+":"+
-    String(Math.floor(hour%1*60)).padStart(2,"0");
-
-   line(details,"上一次用餐","第 "+(r.lastDay+1)+" 日 "+clock);
-   line(details,"食物種類",r.lastKind==="fish"?"漁獲":"穀物");
-  }
-
-  if(r.mode==="eat"){
-   const duration=r.kind==="fish"?5.4:4.2;
-
-   line(details,"進食進度",
-    Math.min(100,Math.floor(r.eatTime/duration*100))+"%");
-  }
-
-  if(r.reason&&r.mode==="idle"&&r.retry>0){
-   line(details,"取食提示",r.reason);
-  }
-
-  if(meals051G4.error){
-   const warning=document.createElement("div");
-   warning.style.cssText="font-size:11px;color:#efae8d;margin-top:8px";
-   warning.textContent="用餐系統提示："+meals051G4.error;
-   details.appendChild(warning);
-  }
- }
-
- meals051G4.stats=[mealStats051G4(),mealStats051G4()];
- meals051G4.day=mealDay051G4();
- syncMeals051G4();
-
-
-// DIVINITY_VILLAGE_LEISURE_051G5
-
- const leisure051G5={
-  records:new Map(),
-  byId:new Map(),
-  byAgent:new Map(),
-  bonds:new Map(),
-  sessions:new Set(),
-  traits:["外向","安靜","活躍","友善","悠閒","自然型"],
-  clock:0,
-  nextScan:0,
-  previousTime:Number(state.time)||0,
-  ready:false,
-  error:"",
-  routeBudget:0
- };
-
- const leisureRoot051G5=new THREE.Group();
- leisureRoot051G5.name="Village Leisure 051G5";
- 

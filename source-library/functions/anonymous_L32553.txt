@@ -1,2 +1,2 @@
 c=>
-   c.tribe===h.tribe&&c.home===h.key
+     c.name+"（"+childAge054E(c)+" 歲）"

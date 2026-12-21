@@ -1,7 +1,7 @@
 Function: count077RC2
 File ID: count077RC2
 Kind: FunctionDeclaration
-Lines: 24709-24712
+Lines: 24778-24781
 Parent: startDivinity
 Bytes: 108
 Parts: 1
@@ -10,7 +10,7 @@ Direct call names:
 .map
 
 Possible callers by name:
-anonymous_L25255
+anonymous_L25324
 capacity077RC3
 controls077RC3
 load077RC2

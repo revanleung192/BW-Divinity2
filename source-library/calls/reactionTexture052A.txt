@@ -1,7 +1,7 @@
 Function: reactionTexture052A
 File ID: reactionTexture052A
 Kind: FunctionDeclaration
-Lines: 19505-19539
+Lines: 19574-19608
 Parent: startDivinity
 Bytes: 845
 Parts: 1

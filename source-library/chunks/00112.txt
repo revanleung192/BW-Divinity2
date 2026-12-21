@@ -1,4 +1,52 @@
-leisure051G5.bonds.clear();
+Each((r,i)=>{
+   if(!r||r.id!==roster056BP1[i].id||
+      ![0,1].includes(r.tribe)||
+      peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
+      !Number.isInteger(r.trait)||r.trait<0||r.trait>=6||
+      !Number.isFinite(r.social)||r.social<0||r.social>100||
+      ![r.chats,r.walks,r.rests].every(n=>
+       Number.isSafeInteger(n)&&n>=0&&n<1e9
+      )||
+      typeof r.last!=="string"||r.last.length>300){
+    throw Error("村民社交資料無效："+(i+1));
+   }
+
+   people.set(r.id,r);
+  });
+
+  const seen=new Set();
+
+  for(const b of data.bonds){
+   if(!b||!Number.isInteger(b.a)||!Number.isInteger(b.b)||
+      b.a>=b.b||!people.has(b.a)||!people.has(b.b)||
+      people.get(b.a).tribe!==people.get(b.b).tribe||
+      !Number.isInteger(b.value)||b.value<1||b.value>100||
+      !Number.isSafeInteger(b.chats)||b.chats<1||b.chats>1e9){
+    throw Error("人際關係資料無效。");
+   }
+
+   const key=bondKey051G5(b.a,b.b);
+
+   if(seen.has(key))throw Error("人際關係紀錄重複。");
+   seen.add(key);
+  }
+
+  return true;
+ }
+
+ function restoreLeisure051G5(data){
+  validateLeisure051G5(data);
+
+  for(const r of leisure051G5.records.values()){
+   disposeBubble051G5(r);
+   r.p.agent.leisure051G5=false;
+  }
+
+  leisure051G5.sessions.clear();
+  leisure051G5.records.clear();
+  leisure051G5.byId.clear();
+  leisure051G5.byAgent.clear();
+  leisure051G5.bonds.clear();
   leisure051G5.previousTime=Number(state.time)||0;
   leisure051G5.clock=0;
   leisure051G5.nextScan=0;
@@ -92,48 +140,4 @@ leisure051G5.bonds.clear();
 
   line(summary,"平均社交滿足度",mean.toFixed(1)+"%");
 
-  const ownIds=new Set(own.map(p=>p.id));
-
-  const friendships=Array.from(leisure051G5.bonds.values()).filter(b=>
-   ownIds.has(b.a)&&ownIds.has(b.b)&&b.value>=35
-  ).length;
-
-  line(summary,"朋友關係",friendships+" 對");
-
-  section(details,"🧠 性格及社交");
-
-  line(details,"個人性格",leisure051G5.traits[r.trait]);
-  line(details,"目前休閒活動",statusLeisure051G5(r)||"沒有");
-  line(details,"社交狀態",socialText051G5(r.social));
-  line(details,"社交滿足度",Math.round(r.social)+"%");
-
-  bar(details,r.social,r.social<25?"#df8c76":"#9ccf88");
-
-  line(details,"累計聊天",r.chats+" 次");
-  line(details,"完成散步",r.walks+" 次");
-  line(details,"完成休息",r.rests+" 次");
-  line(details,"最近休閒",r.last);
-
-  section(details,"🤝 人際關係");
-
-  const friends=own.filter(p=>p!==person)
-   .map(p=>({p,n:score051G5(person.id,p.id)}))
-   .filter(o=>o.n>0)
-   .sort((a,b)=>b.n-a.n);
-
-  if(!friends.length){
-   const tip=document.createElement("div");
-   tip.style.cssText="font-size:12px;color:#a9c4ac";
-   tip.textContent="尚未與其他村民建立友誼。";
-   details.appendChild(tip);
-  }
-
-  for(const f of friends){
-   line(details,f.p.name||"村民 "+f.p.id,
-    relation051G5(f.n)+" · "+f.n);
-
-   bar(details,f.n,
-    f.n>=85?"#e2b476":f.n>=60?"#a9d58c":"#80b8bd");
-  }
-
-  if(leisure051G5.error){
+  const ownIds=
