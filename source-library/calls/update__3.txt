@@ -1,9 +1,9 @@
 Function: update
 File ID: update__3
 Kind: FunctionDeclaration
-Lines: 33986-34030
+Lines: 34028-34075
 Parent: monitor100B15
-Bytes: 1983
+Bytes: 2187
 Parts: 1
 
 Direct call names:
@@ -12,11 +12,9 @@ Direct call names:
 .push
 .round
 .toFixed
-.values
 Number
 String
-cargo093
 reportCivilization100B10
 
 Possible callers by name:
-anonymous_L34031
+anonymous_L34076

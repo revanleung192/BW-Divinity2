@@ -1,0 +1,15 @@
+Function: ledger100B16
+File ID: ledger100B16
+Kind: FunctionDeclaration
+Lines: 33950-33965
+Parent: startDivinity
+Bytes: 787
+Parts: 1
+
+Direct call names:
+.max
+.push
+.some
+
+Possible callers by name:
+logistics100B16

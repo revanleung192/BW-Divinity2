@@ -1,4 +1,54 @@
-工作名冊："+s.people.length+" 人"+
+"住宅工程等待搬運");
+    }
+    if(m.missingWood>0){
+      add(1,65+15*Math.min(1,m.missingWood/12),"住宅木材不足");
+    }else if(s.resources.wood<m.targetWood){
+      add(1,20+30*(1-s.resources.wood/m.targetWood),"補充木材儲備");
+    }
+    
+  }
+  return list.sort((a,b)=>b.score-a.score||a.job-b.job);
+}
+
+function ensureAdaptive055D(e){
+  if(!e.cooldown055D)e.cooldown055D=new Map();
+  if(!e.started055D)e.started055D=new Map();
+}
+
+function adaptivePanel055D(root,fold,info,s,e){
+  const t=trend055D(0);
+  const rows=scores055D(0,s);
+  const list=Array.from(e.temporary.values()).filter(r=>r.tribe===0);
+  const capacity=limit055D(s.people.length);
+  const signed=value=>value===null?"資料不足":
+    (value>0?"+":"")+value.toFixed(2)+"／日";
+
+  const trends=fold("📈 經濟趨勢及預測","trend055D");
+  info(trends,
+    "近 3 日糧食平均："+signed(t.food3)+
+    "\n近 7 日糧食平均："+signed(t.food7)+
+    "\n近 3 日木材平均："+signed(t.wood3)+
+    ""
+  );
+
+  const delta=t.food3;
+  let forecast="需要至少 3 日完整結餘。";
+  if(s.resources.food<=0&&s.daily>0){
+    forecast="目前糧食已耗盡。";
+  }else if(delta!==null){
+    forecast=delta<0?
+      "按近期淨消耗估算：約 "+
+      (s.resources.food/-delta).toFixed(1)+" 日後耗盡。":
+      "近期糧食淨變化非負，暫無下降趨勢。";
+  }
+  info(trends,forecast,"#e9c68d");
+  info(trends,"估算以每日淨變化為基礎，包含生產及消耗，不保證未來收成。","#93b4b9");
+  root.appendChild(trends);
+
+  const decisions=fold("🧠 文明自主決策","decisions055D");
+  info(decisions,"目前建議政策："+policy055D(s)+
+    "\n管理模式："+(e.enabled[0]?"自主調配":"手動管理")+
+    "\n正式工作名冊："+s.people.length+" 人"+
     "\n臨時支援："+list.length+" / "+capacity+
     "\n普通村民："+s.citizens+" 人"
   );
@@ -85,65 +135,4 @@ function quotaPlan056A(counts,target){
   excess.sort((a,b)=>
     Number(b.job===7)-Number(a.job===7)||
     b.count-a.count||a.job-b.job);
-  return {shortages,excess};
-}
-
-function quotaClearTemps056A(e){
-  for(const [id,r] of Array.from(e.temporary)){
-    if(r.tribe===0){
-      e.temporary.delete(id);
-      e.started055D?.delete(id);
-      e.cooldown055D?.delete(id);
-    }
-  }
-}
-
-function quotaSet056A(values){
-  if(!Array.isArray(values)||values.length!==7||
-    values.some(n=>!Number.isSafeInteger(n)||n<0||n>9999))
-    throw Error("職業人數必須為 0 至 9999 的整數。");
-  const e=getEconomy055C();
-  const q=quotaState056A();
-  q.active=true;
-  q.target=values.slice();
-  q.timer=1;
-  q.error="";
-  e.enabled[0]=false;
-  quotaClearTemps056A(e);
-}
-
-function quotaUpdate056A(dt){
-  const q=quotaState056A();
-  if(!q.active||!Number.isFinite(dt)||dt<=0||
-     state.paused||(document.hidden&&!living096?.active)||!home051G3.ready||
-     typeof memory050!=="undefined"&&memory050?.open)return;
-  q.timer+=Math.min(.2,dt);
-  if(q.timer<.8)return;
-  q.timer=0;
-  const hour=hour051();
-  if(hour<7||hour>=18)return;
-  try{
-    const e=getEconomy055C();
-    e.enabled[0]=false;
-    const people=quotaPeople056A();
-    const counts=quotaCounts056A(people);
-    const target=quotaTargets056A(q.target,people.length);
-    const plan=quotaPlan056A(counts,target);
-    if(!plan.shortages.length||!plan.excess.length)return;
-    const job=plan.shortages[0].job;
-    for(const item of plan.excess){
-      const eligible=people.filter(p=>
-        p.job===item.job&&jobAvailable055C(p)
-      ).sort((a,b)=>b.energy-a.energy||a.id-b.id);
-      for(const p of eligible){
-        if(setJob055C(p,job)){
-          q.changes++;
-          q.error="";
-          return;
-        }
-      }
-    }
-  }catch(err){
-    const msg=String(err?.message||err);
-    if(q.error!==msg)console.warn("DIVINITY Workforce",err);
-   
+  retur

@@ -1,0 +1,12 @@
+Function: anonymous_L34948
+File ID: anonymous_L34948
+Kind: ArrowFunctionExpression
+Lines: 34948-34948
+Parent: validateEconomy055C
+Bytes: 25
+Parts: 1
+
+Direct call names:
+number
+
+Possible callers by name:

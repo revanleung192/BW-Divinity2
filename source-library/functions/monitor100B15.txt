@@ -10,45 +10,48 @@ function monitor100B15(){
   function update(){
    if(!panel||document.hidden)return;
    try{
-    const lines=["DIVINITY  B15 RC1　文明監察","F8 關閉　｜　唯讀經濟資料",""];
+    const lines=["DIVINITY  B16 RC1　文明監察","F8 關閉　｜　唯讀經濟資料",""];
     for(const tribe of [0,1]){
      const r=reportCivilization100B10(tribe);
      const f=r.agriculture;
      const h=r.housing;
-     let pending=0,loaded=0;
-     for(const j of supply053A.jobs.values()){
-      if(j.tribe!==tribe||j.kind!=="wood")continue;
-      const n=cargo093(j);
-      if(!Number.isFinite(n))continue;
-      if(j.loaded)loaded+=n;
-      else pending+=n;
-     }
+     const ledger=r.logistics;
+     const pending=ledger.pending;
+     const loaded=ledger.loaded;
      const n=Number(r.foodDays);
      const days=Number.isFinite(n)?n.toFixed(1):"—";
      const priority=r.jobPriority[0]?.reason||"維持目前分工";
      lines.push(tribe===0?"◆ 曙光部族":"◆ 赤日部族");
-     lines.push("人口 "+r.population+"　糧食儲備 "+days+" 日");
+     lines.push("成人 "+r.population+"　兒童 "+r.childCount);
+     lines.push("每日糧食需求 "+r.daily+"　儲備 "+days+" 日");
      lines.push("木材庫存 "+r.wood+"　農田 "+f.total);
      lines.push("成熟 "+f.ripe+"　即將成熟 "+f.nearRipe+"　缺水 "+f.lowWater);
      lines.push("現時可收成估算 "+f.harvestNow+" 糧食");
+     lines.push("成熟收成可供應 "+
+      (r.daily>0?(f.harvestNow/r.daily).toFixed(2):"—")+" 日");
      lines.push("平均健康度 "+Math.round(f.averageHealth*100)+"%");
      lines.push("住宅 "+(h.hasSite?
       h.deliveredWood+"/"+expansion053.types.house.wood+" 木材":"沒有工地"));
-     lines.push("待取貨 "+pending+"　已取貨 "+loaded);
+     lines.push("待取貨 "+pending+"　實際在途 "+loaded);
+     lines.push("工地扣除在途後尚欠 "+ledger.remaining);
+     lines.push("尚未預約 "+ledger.unreserved+
+      "　可用庫存 "+ledger.free);
+     lines.push("物流範圍木材合計 "+ledger.total);
      lines.push("建築工 "+h.builders+"　搬運工 "+h.porters);
      lines.push("施工保護 "+(h.locked?"已鎖定":"未鎖定"));
      lines.push("工地狀態："+(h.supplyStatus||"—"));
      lines.push("需求："+priority);
-     if(h.hasSite&&h.deliveredWood+h.reservedWood>
-        expansion053.types.house.wood){
-      lines.push("⚠ 工地材料及預約超出需求");
+     if(ledger.warnings.length){
+      for(const warning of ledger.warnings)
+       lines.push("⚠ "+warning);
+     }else{
+      lines.push("物流帳本：未發現數量異常");
      }
-     if(h.reservedWood>6)lines.push("⚠ 木材預約超出上限");
      lines.push("");
     }
     panel.textContent=lines.join("\n");
    }catch(error){
-    panel.textContent="B15 文明監察暫時未能讀取資料\n"+
+    panel.textContent="B16 文明監察暫時未能讀取資料\n"+
      String(error.message||error)+"\nF8 關閉";
    }
   }

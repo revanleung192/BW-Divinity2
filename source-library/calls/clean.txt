@@ -1,7 +1,7 @@
 Function: clean
 File ID: clean
 Kind: FunctionDeclaration
-Lines: 33980-33985
+Lines: 34022-34027
 Parent: monitor100B15
 Bytes: 120
 Parts: 1
@@ -11,4 +11,4 @@ Direct call names:
 clearInterval
 
 Possible callers by name:
-anonymous_L34031
+anonymous_L34076

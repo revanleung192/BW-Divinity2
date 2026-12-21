@@ -24,7 +24,7 @@ updateFarms : L4009-4026 / 446 bytes
 ownFarm051B : L12130-12134 / 151 bytes
 trend055D : L33897-33909 / 331 bytes
 policy055D : L33911-33916 / 180 bytes
-scores055D : L34059-34100 / 1343 bytes
+scores055D : L34104-34145 / 1343 bytes
 ledgerObserve055E : L33483-33512 / 976 bytes
 ledgerClose055E : L33522-33534 / 411 bytes
 makeFactory057 : L26989-27113 / 3456 bytes

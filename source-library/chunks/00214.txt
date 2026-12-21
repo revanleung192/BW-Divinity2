@@ -1,4 +1,4 @@
-ood",7),
+d7:average("food",7),
     wood3:average("wood",3),
     stone3:average("stone",3)
   };
@@ -43,13 +43,55 @@ function farmPressure100B09(tribe,s){
   return result;
  }
 
+ function ledger100B16(stock,delivered,pending,loaded,cost,active){
+ const remaining=active?Math.max(0,cost-delivered-loaded):0;
+ const unreserved=active?Math.max(0,remaining-pending):0;
+ const free=Math.max(0,stock-pending);
+ const total=stock+delivered+loaded;
+ const warnings=[];
+ if([stock,delivered,pending,loaded,cost].some(
+  n=>!Number.isFinite(n)||n<0))warnings.push("木材數值異常");
+ if(active&&delivered+pending+loaded>cost)
+  warnings.push("材料及預約超出住宅需求");
+ if(pending+loaded>6)warnings.push("運輸預約超出6木材");
+ if(pending>stock)warnings.push("待取貨超出庫存");
+ if(!active&&(pending||loaded))warnings.push("沒有工地但仍有運輸");
+ return {stock,delivered,pending,loaded,cost,remaining,
+  unreserved,free,total,warnings};
+}
+
+ function logistics100B16(tribe,s){
+  const site=supply053A.sites[tribe];
+  let pending=0,loaded=0;
+  let stale=0;
+  for(const job of supply053A.jobs.values()){
+   if(job.tribe!==tribe||job.kind!=="wood")continue;
+   const amount=cargo093(job);
+   if(job.loaded)loaded+=amount;
+   else pending+=amount;
+   if(!site||job.site!==site)stale++;
+  }
+  const result=ledger100B16(
+   civ051.stocks[tribe].wood,
+   site?.wood??0,pending,loaded,
+   expansion053.types.house.wood,!!site
+  );
+  if(stale)result.warnings.push("發現舊工地運輸工作："+stale);
+  if(s.transitWood!==loaded)
+   result.warnings.push("經濟帳本與實際負重不符");
+  return result;
+ }
+
  function reportCivilization100B10(tribe){
   if(tribe!==0&&tribe!==1)return null;
   const s=economicStats055C(tribe);
   const site=supply053A.sites[tribe];
   const project=build053B.projects[tribe];
   return {
-   version:"B15-RC1",
+   version:"B16-RC1",
+   daily:s.daily,
+   childCount:s.children.length,
+   logistics:logistics100B16(tribe,s),
    tribe,
    population:s.people.length,
    foodDays:s.status.days,
@@ -82,42 +124,9 @@ function monitor100B15(){
   function update(){
    if(!panel||document.hidden)return;
    try{
-    const lines=["DIVINITY  B15 RC1　文明監察","F8 關閉　｜　唯讀經濟資料",""];
+    const lines=["DIVINITY  B16 RC1　文明監察","F8 關閉　｜　唯讀經濟資料",""];
     for(const tribe of [0,1]){
      const r=reportCivilization100B10(tribe);
      const f=r.agriculture;
      const h=r.housing;
-     let pending=0,loaded=0;
-     for(const j of supply053A.jobs.values()){
-      if(j.tribe!==tribe||j.kind!=="wood")continue;
-      const n=cargo093(j);
-      if(!Number.isFinite(n))continue;
-      if(j.loaded)loaded+=n;
-      else pending+=n;
-     }
-     const n=Number(r.foodDays);
-     const days=Number.isFinite(n)?n.toFixed(1):"—";
-     const priority=r.jobPriority[0]?.reason||"維持目前分工";
-     lines.push(tribe===0?"◆ 曙光部族":"◆ 赤日部族");
-     lines.push("人口 "+r.population+"　糧食儲備 "+days+" 日");
-     lines.push("木材庫存 "+r.wood+"　農田 "+f.total);
-     lines.push("成熟 "+f.ripe+"　即將成熟 "+f.nearRipe+"　缺水 "+f.lowWater);
-     lines.push("現時可收成估算 "+f.harvestNow+" 糧食");
-     lines.push("平均健康度 "+Math.round(f.averageHealth*100)+"%");
-     lines.push("住宅 "+(h.hasSite?
-      h.deliveredWood+"/"+expansion053.types.house.wood+" 木材":"沒有工地"));
-     lines.push("待取貨 "+pending+"　已取貨 "+loaded);
-     lines.push("建築工 "+h.builders+"　搬運工 "+h.porters);
-     lines.push("施工保護 "+(h.locked?"已鎖定":"未鎖定"));
-     lines.push("工地狀態："+(h.supplyStatus||"—"));
-     lines.push("需求："+priority);
-     if(h.hasSite&&h.deliveredWood+h.reservedWood>
-        expansion053.types.house.wood){
-      lines.push("⚠ 工地材料及預約超出需求");
-     }
-     if(h.reservedWood>6)lines.push("⚠ 木材預約超出上限");
-     lines.push("");
-    }
-    panel.textContent=lines.join("\n");
-   }catch(error){
-    panel.te
+     const ledger=r.

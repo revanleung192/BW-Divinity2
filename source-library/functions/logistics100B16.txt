@@ -1,0 +1,21 @@
+function logistics100B16(tribe,s){
+  const site=supply053A.sites[tribe];
+  let pending=0,loaded=0;
+  let stale=0;
+  for(const job of supply053A.jobs.values()){
+   if(job.tribe!==tribe||job.kind!=="wood")continue;
+   const amount=cargo093(job);
+   if(job.loaded)loaded+=amount;
+   else pending+=amount;
+   if(!site||job.site!==site)stale++;
+  }
+  const result=ledger100B16(
+   civ051.stocks[tribe].wood,
+   site?.wood??0,pending,loaded,
+   expansion053.types.house.wood,!!site
+  );
+  if(stale)result.warnings.push("發現舊工地運輸工作："+stale);
+  if(s.transitWood!==loaded)
+   result.warnings.push("經濟帳本與實際負重不符");
+  return result;
+ }

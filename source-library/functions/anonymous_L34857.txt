@@ -1,1 +1,3 @@
-c=>c.id
+c=>({
+    ...childEconomy055C(c,e.lastHour)
+   })

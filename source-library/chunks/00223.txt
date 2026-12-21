@@ -1,4 +1,64 @@
-運送木材："+m.needWood+
+th:100%;cursor:pointer;padding:8px;margin:6px 0;"+
+   "border-radius:7px;border:1px solid #89ad85;"+
+   "background:#315641;color:#e4efd9;font-size:12px");
+
+  toggle.type="button";
+
+  toggle.onclick=()=>{
+   if(quotaState056A().active){quotaOpen056A();return;}
+   e.enabled[0]=!e.enabled[0];
+
+   toggle.textContent=e.enabled[0]?
+    "停止自主經濟調配":"開啟自主經濟調配";
+
+   notify(e.enabled[0]?
+    "🧠 已開啟曙光部族自主職業調配。":
+    "👥 已停止新增調配，現有臨時人員在安全時回復原職。");
+  };
+
+  quotaPanel056A(root,info);
+  if(!quotaState056A().active)root.appendChild(toggle);
+
+  adaptivePanel055D(root,fold,info,s,e);
+  ledgerSafe055E(e,()=>ledgerPanel055E(root,fold,info,s,e));
+
+  const meals=fold("🍎 家庭供餐及飽食度","meals");
+
+  for(const c of s.children){
+   const r=e.children.get(c.id);
+   const age=childAge054E(c);
+
+   const hunger=Math.round(r?.hunger??85);
+
+   const label=hunger<20?"🔴 嚴重飢餓":
+    hunger<40?"🟠 飢餓":hunger<60?"🟡 有點肚餓":
+    hunger<80?"🟢 正常":"🟢 飽足";
+
+   info(meals,
+    c.name+" · "+age+" 歲"+
+    "\n"+label+"　"+hunger+"%"+
+    "\n今日供餐："+(r?.served||0)+" / "+
+    mealSlots055C(age).length+
+    "\n未能供餐："+(r?.missed||0)+" 次",
+    hunger<40?"#efae80":"#c6dbc3"
+   );
+  }
+
+  if(!s.children.length)info(meals,"目前沒有家庭子女。");
+
+  root.appendChild(meals);
+
+  const construction=fold("🏗️ 建築材料及資源預算","construction");
+
+  info(construction,s.planned?
+   "已有住宅施工或正式計劃":"目前沒有需要供應的住宅工程");
+
+  info(construction,
+   "工地木材："+(s.site?.wood||0)+
+   
+   "\n搬運途中木材："+s.transitWood+
+   
+   "\n仍需運送木材："+m.needWood+
    
    "\n倉庫木材缺口："+m.missingWood+
    ""
@@ -100,18 +160,4 @@ startDivinity().catch(error=>{
 
  const loading=document.getElementById("loading");
 
- loading.style.display="flex";
-
- const text=document.getElementById("loadingText");
-
- text.style.color="#ff9484";
-
- text.textContent=
-  "❌ 世界建立失敗："+error.message+
-  "。請按 F12 查看詳細資料。";
-});
-
-</script>
-</body>
-</html>
-
+ loading.style.disp

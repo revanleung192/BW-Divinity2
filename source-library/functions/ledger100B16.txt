@@ -1,0 +1,16 @@
+function ledger100B16(stock,delivered,pending,loaded,cost,active){
+ const remaining=active?Math.max(0,cost-delivered-loaded):0;
+ const unreserved=active?Math.max(0,remaining-pending):0;
+ const free=Math.max(0,stock-pending);
+ const total=stock+delivered+loaded;
+ const warnings=[];
+ if([stock,delivered,pending,loaded,cost].some(
+  n=>!Number.isFinite(n)||n<0))warnings.push("木材數值異常");
+ if(active&&delivered+pending+loaded>cost)
+  warnings.push("材料及預約超出住宅需求");
+ if(pending+loaded>6)warnings.push("運輸預約超出6木材");
+ if(pending>stock)warnings.push("待取貨超出庫存");
+ if(!active&&(pending||loaded))warnings.push("沒有工地但仍有運輸");
+ return {stock,delivered,pending,loaded,cost,remaining,
+  unreserved,free,total,warnings};
+}

@@ -78,7 +78,7 @@ if(e.history[tribe].length>14)e.history[tribe].shift();
   for(const job of supply053A.jobs.values()){
    if(job.tribe!==tribe||!job.loaded)continue;
 
-   if(job.kind==="wood")transitWood++;
+   if(job.kind==="wood")transitWood+=cargo093(job);
    if(job.kind==="stone")transitStone++;
   }
 
@@ -149,4 +149,4 @@ function trend055D(tribe){
   }
   return {
     food3:average("food",3),
-    food7:average("f
+    foo

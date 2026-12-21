@@ -3,7 +3,7 @@ File ID: economicStats055C
 Kind: FunctionDeclaration
 Lines: 33811-33859
 Parent: startDivinity
-Bytes: 1298
+Bytes: 1311
 Parts: 1
 
 Direct call names:
@@ -11,6 +11,7 @@ Direct call names:
 .reduce
 .values
 budget055C
+cargo093
 count
 foodLevel055C
 getEconomy055C

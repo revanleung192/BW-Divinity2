@@ -1,0 +1,13 @@
+Function: anonymous_L34705
+File ID: anonymous_L34705
+Kind: ArrowFunctionExpression
+Lines: 34705-34712
+Parent: adjustWork055C
+Bytes: 191
+Parts: 1
+
+Direct call names:
+.filter
+.min
+
+Possible callers by name:

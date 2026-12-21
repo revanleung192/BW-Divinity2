@@ -1,0 +1,11 @@
+Function: anonymous_L35148
+File ID: anonymous_L35148
+Kind: ArrowFunctionExpression
+Lines: 35148-35148
+Parent: overviewEconomy055C
+Bytes: 14
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

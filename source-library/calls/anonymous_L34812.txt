@@ -1,12 +1,12 @@
 Function: anonymous_L34812
 File ID: anonymous_L34812
 Kind: ArrowFunctionExpression
-Lines: 34812-34814
-Parent: snapshotEconomy055C
-Bytes: 49
+Lines: 34812-34812
+Parent: updateEconomy055C
+Bytes: 23
 Parts: 1
 
 Direct call names:
-childEconomy055C
+ledgerSample055E
 
 Possible callers by name:

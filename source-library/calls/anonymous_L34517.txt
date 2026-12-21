@@ -1,0 +1,15 @@
+Function: anonymous_L34517
+File ID: anonymous_L34517
+Kind: ArrowFunctionExpression
+Lines: 34517-34518
+Parent: quotaOpen056A
+Bytes: 65
+Parts: 1
+
+Direct call names:
+.slice
+install
+quotaCounts056A
+quotaPeople056A
+
+Possible callers by name:

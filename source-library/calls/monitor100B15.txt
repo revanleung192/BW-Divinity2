@@ -1,9 +1,9 @@
 Function: monitor100B15
 File ID: monitor100B15
 Kind: FunctionDeclaration
-Lines: 33977-34056
+Lines: 34019-34101
 Parent: startDivinity
-Bytes: 3252
+Bytes: 3456
 Parts: 1
 
 Direct call names:

@@ -21,7 +21,7 @@ function economicStats055C(tribe){
   for(const job of supply053A.jobs.values()){
    if(job.tribe!==tribe||!job.loaded)continue;
 
-   if(job.kind==="wood")transitWood++;
+   if(job.kind==="wood")transitWood+=cargo093(job);
    if(job.kind==="stone")transitStone++;
   }
 

@@ -4,7 +4,10 @@ function reportCivilization100B10(tribe){
   const site=supply053A.sites[tribe];
   const project=build053B.projects[tribe];
   return {
-   version:"B15-RC1",
+   version:"B16-RC1",
+   daily:s.daily,
+   childCount:s.children.length,
+   logistics:logistics100B16(tribe,s),
    tribe,
    population:s.people.length,
    foodDays:s.status.days,

@@ -1,1 +1,1 @@
-(a,b)=>a+b.count
+x=>x.input.valueAsNumber

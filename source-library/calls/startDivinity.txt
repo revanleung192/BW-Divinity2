@@ -1,9 +1,9 @@
 Function: startDivinity
 File ID: startDivinity
 Kind: FunctionDeclaration
-Lines: 501-35180
+Lines: 501-35225
 Parent: GLOBAL
-Bytes: 877980
+Bytes: 879744
 Parts: 220
 
 Direct call names:

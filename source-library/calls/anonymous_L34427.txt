@@ -1,0 +1,12 @@
+Function: anonymous_L34427
+File ID: anonymous_L34427
+Kind: ArrowFunctionExpression
+Lines: 34427-34427
+Parent: quotaOpen056A
+Bytes: 16
+Parts: 1
+
+Direct call names:
+.remove
+
+Possible callers by name:

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DIVINITY V1.0.0 DEV B15 RC1</title>
+<title>DIVINITY V1.0.0 DEV B16 RC1</title>
 <style>
     #grabInfo046{box-shadow:0 4px 16px #0005}
     @media(max-height:760px){

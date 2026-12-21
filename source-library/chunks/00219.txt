@@ -1,4 +1,52 @@
- target=quotaTargets056A(draft,n);
+put.value=String(draft[i]);
+    render();
+  }
+  presets.append(
+    btn("平均分配",()=>install(quotaPreset056A(
+      quotaPeople056A().length,[0,1,2,3,4,5,6]))),
+    btn("資源型",()=>install(quotaPreset056A(
+      quotaPeople056A().length,[1,2,3]))),
+    btn("目前配置",()=>install(
+      quotaCounts056A(quotaPeople056A()).slice(0,7))),
+    btn("清空",()=>install(Array(7).fill(0)))
+  );
+  panel.appendChild(presets);
+
+  const message=el("div","",
+    "font-size:12px;white-space:pre-line;color:#e8c187;margin:8px 0");
+  panel.appendChild(message);
+  const actions=el("div",undefined,
+    "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px");
+  const auto=btn("恢復自主經濟",()=>{
+    q.active=false;e.enabled[0]=true;
+    q.timer=0;
+    notify("🧠 已停止固定職業配置，恢復自主經濟。");
+    dlg.remove();
+  });
+  const apply=btn("確認職業分配",()=>{
+    try{
+      const next=entries.slice(0,7).map(x=>x.input.valueAsNumber);
+      quotaSet056A(next);
+      notify("🏘️ 職業配置已保存，村民將在安全時段陸續轉職。");
+      dlg.remove();
+    }catch(err){
+      message.textContent=String(err.message||err);
+    }
+  },true);
+  auto.style.flex="1";apply.style.flex="1";
+  actions.append(auto,apply);panel.appendChild(actions);
+
+  panel.appendChild(el("div",
+    "工作時段：07:00–18:00。正在工作、休息或進食的村民會等待安全時機轉職。目標可超過目前工作人口，空缺將保留。",
+    "font-size:11px;color:#93b5b8;line-height:1.7;margin-top:13px"));
+
+  function render(){
+    const list=quotaPeople056A();
+    const n=list.length;
+    const counts=quotaCounts056A(list);
+    const total=draft.reduce((a,b)=>a+b,0);
+    const remaining=n-total;
+    const target=quotaTargets056A(draft,n);
     const plan=quotaPlan056A(counts,target);
     values[0].textContent=n;
     values[1].textContent=total;
@@ -48,65 +96,4 @@
     dlg.addEventListener(name,event=>event.stopPropagation());
   }
   dlg.addEventListener("keydown",event=>{
-    event.stopPropagation();
-    if(event.key==="Escape")dlg.remove();
-  });
-  dlg.addEventListener("click",event=>{
-    if(event.target===dlg)dlg.remove();
-  });
-  document.body.appendChild(dlg);
-  render();
-  head.querySelector("button").focus();
-  const tick=setInterval(()=>{
-    if(!dlg.isConnected||e!==getEconomy055C()||
-      typeof memory050!=="undefined"&&memory050?.open){
-      clearInterval(tick);
-      if(dlg.isConnected)dlg.remove();
-      return;
-    }
-    render();
-  },700);
-}
-
-function quotaPanel056A(root,info){
-  const q=quotaState056A();
-  const b=document.createElement("button");
-  b.type="button";
-  b.textContent="🏘️ 管理村莊職業人數";
-  b.style.cssText="display:block;width:100%;cursor:pointer;"+
-    "padding:11px;margin:8px 0;border-radius:8px;"+
-    "background:linear-gradient(115deg,#a88650,#e4c48a);"+
-    "border:1px solid #dfbc7f;font-weight:bold;color:#142923;font-size:13px";
-  b.onclick=event=>{
-    event.stopPropagation();
-    quotaOpen056A();
-  };
-  root.appendChild(b);
-    populationButton056BP1(root);
-  if(q.active){
-    const n=quotaPeople056A().length;
-    const total=q.target.reduce((a,b)=>a+b,0);
-    info(root,"👑 玩家指定職業配置"+
-      "\n正式工作人口："+n+" 人"+
-      "\n職業目標："+total+" 人"+
-      "\n預留空缺："+Math.max(0,total-n)+" 人",
-      "#e9cf98");
-  }
-}
-
-
-function adjustWork055C(tribe){
-    if(tribe===0&&quotaState056A().active)return;
-  const e=getEconomy055C();
-  ensureAdaptive055D(e);
-  const hour=hour051();
-  if(hour<7||hour>=18)return;
-  const now=timeEconomy055C();
-  if(!Number.isFinite(now))return;
-
-  for(const [id,until] of e.cooldown055D){
-    if(until<=now||until>now+24)e.cooldown055D.delete(id);
-  }
-
-  const s=economicStats055C(tribe);
-  const li
+    event.stopPro
