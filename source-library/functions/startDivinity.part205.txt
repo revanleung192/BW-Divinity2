@@ -1,4 +1,29 @@
-,p.demand.label+" · "+
+.length+" 人");
+  info(root,"家庭人口："+p.children.length+" 人");
+
+  const bands=[
+   [0,3,"👶 嬰兒"],
+   [3,7,"🧒 幼童"],
+   [7,13,"👦 兒童"],
+   [13,18,"🧑 少年"],
+   [18,45,"👨 成年"],
+   [45,65,"🧔 中年"],
+   [65,80,"👴 老年"],
+   [80,Infinity,"🌳 高齡"]
+  ];
+
+  for(const [min,max,label] of bands){
+   const n=p.ages.filter(a=>a.age>=min&&a.age<max).length;
+   info(root,label+"："+n+" 人");
+  }
+
+  info(root,"平均年齡："+p.average.toFixed(1)+" 歲");
+
+  info(root,"🏠 住宅總容量："+p.capacity+" 人");
+  info(root,"懷孕預留："+p.births.length+" 個床位");
+  info(root,"預計住宅需求："+p.projected+" / "+p.capacity);
+
+  info(root,p.demand.label+" · "+
    (p.capacity?(p.demand.rate*100).toFixed(1)+"%":"沒有住宅"),
    "#edd19a"
   );
@@ -121,33 +146,4 @@
     "\n"+(record?"獨立生活":"等待合適住宅")+
     "\n住所："+(h?"住宅 "+h.number:"未找到")+
     "\n職業方向："+c.aspiration+
-    "\n工作狀態：等待正式職業 AI 接管"
-   );
-  }
-
-  if(!grown.length)info(adults,"目前沒有已成年子女。");
-  root.appendChild(adults);
-
-  const elders=section("👴 文明長者","elders");
-  const old=p.ages.filter(a=>a.age>=65)
-   .sort((a,b)=>b.age-a.age);
-
-  for(const person of old){
-   info(elders,
-    person.name+" · "+person.age+" 歲 · "+
-    (person.age>=100?"百歲長者":person.age>=80?"高齡長者":"長者")
-   );
-  }
-
-  if(!old.length)info(elders,"目前沒有 65 歲以上的居民。");
-
-  root.appendChild(elders);
-
-  const history=section("📜 人生里程碑","history");
-
-  const events=[
-   ...g.history,
-   ...s.history
-  ].filter(e=>e.tribe===0)
-   .sort((a,b)=>b.day-a.day)
-   .slice(0,50);
+    "\n工作狀態：等待正式職業

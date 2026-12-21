@@ -1,7 +1,7 @@
 Function: stopEvents
 File ID: stopEvents
 Kind: FunctionDeclaration
-Lines: 25776-25783
+Lines: 25791-25798
 Parent: runtime100B04
 Bytes: 287
 Parts: 1

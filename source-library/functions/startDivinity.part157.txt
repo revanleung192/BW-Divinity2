@@ -1,4 +1,19 @@
-px;color:#a8d8c5;margin-top:10px';
+width:auto;min-width:0;padding:8px 3px;font-size:12px;background:#294d57;color:#f3ddb2;border:1px solid #56808b;border-radius:6px;cursor:pointer';
+   btn.onclick=e=>{
+    e.stopPropagation();
+    try{
+     const core=divinity100B04();
+     const old=core.readB05();
+     core.writeB05({reserve:n,paused:old.paused});
+     core.refreshB05();
+     refresh();
+    }catch(err){console.warn('DIVINITY B06 reserve',err)}
+   };
+   buttons.append(btn);
+  }
+  box.append(buttons);
+  panelInfo=document.createElement('div');
+  panelInfo.style.cssText='white-space:pre-line;line-height:1.65;font-size:12px;color:#a8d8c5;margin-top:10px';
   box.append(panelInfo);
   const note=document.createElement('div');
   note.textContent='B06 · 用餐位置密度分配已載入';
@@ -104,20 +119,4 @@ function divinity100B05(){
   statusNode.style.cssText='font-size:12px;color:#a8d9c5;margin:9px 0;line-height:1.7';
   estimateNode=document.createElement('div');
   estimateNode.style.cssText='font-size:12px;color:#d9c79b;margin:8px 0;white-space:pre-line';
-  box.append(statusNode,estimateNode);
-  const note=document.createElement('div');
-  note.textContent='B05 · 政策隨文明存檔保存，交通預約不寫入世界存檔。';
-  note.style.cssText='font-size:11px;color:#8aafbe;padding-top:7px';
-  box.append(note);
-  for(const child of [...panel.children]){
-   if(child.children.length===0&&
-      (child.textContent.includes('政策於重新讀檔後重設')||
-       child.textContent.includes('V1.0.0 DEV B04 · Candidate')))
-    child.style.display='none';
-  }
-  panel.append(box);
-  refresh();
- }
- function refresh(){
-  if(!statusNode)return;
-  const p=core(
+  box.append(statusNode,

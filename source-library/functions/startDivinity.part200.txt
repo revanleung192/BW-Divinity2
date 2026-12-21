@@ -1,4 +1,35 @@
-:"休息及觀察";
+&&
+       Math.abs(terrain(next.x,next.z)-pos.y)<.22){
+
+     pos.x=next.x;
+     pos.z=next.z;
+     pos.y=terrain(pos.x,pos.z);
+
+     m.root.rotation.y=Math.atan2(dx,dz);
+
+     moving=true;
+     m.phase+=dt*(m.index===1?8:6);
+    }else{
+     m.target=null;
+    }
+   }
+  }
+
+  const swing=moving?Math.sin(m.phase)*.42:0;
+
+  m.limbs[0].rotation.x=swing;
+  m.limbs[1].rotation.x=-swing;
+  m.arms[0].rotation.x=-swing*.75;
+  m.arms[1].rotation.x=swing*.75;
+
+  m.body.position.y=moving?
+   Math.abs(Math.sin(m.phase))*.026:0;
+
+  if(!noon){
+   m.activity=evening?"返回住宅附近":
+    m.index===4?"成年，等待職業登記":
+    m.index===3?"觀察及學習生活技能":
+    moving?"在住宅附近玩耍":"休息及觀察";
   }
  }
 
@@ -139,31 +170,4 @@ const step=Math.min(.15,dt);
   for(const c of data.children){
    if(!c||!integer(c.serial,1,data.next-1)||
       c.id!=="child-"+c.serial||ids.has(c.id)||
-      typeof c.name!=="string"||!c.name.length||c.name.length>50||
-      !["M","F"].includes(c.sex)||
-      !integer(c.bornDay,0,day)||
-      typeof c.aspiration!=="string"||c.aspiration.length>40){
-    fail("子女身份");
-   }
-
-   ids.add(c.id);
-   validateParents(c);
-  }
-
-  for(const p of data.pregnancies){
-   if(!p||pregnant.has(p.family)||
-      !integer(p.start,0,day)||
-      (p.due!==p.start+8&&p.due!==p.start+22)||p.due<=day){
-    fail("懷孕記錄");
-   }
-
-   pregnant.add(p.family);
-   validateParents(p);
-  }
-
-  for(const item of data.lastBirth){
-   if(!Array.isArray(item)||item.length!==2||
-      !families.has(item[0])||births.has(item[0])||
-      !integer(item[1],0,day)){
-    fail("生育間隔");
- 
+      typeof c.n

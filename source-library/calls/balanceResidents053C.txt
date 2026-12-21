@@ -1,7 +1,7 @@
 Function: balanceResidents053C
 File ID: balanceResidents053C
 Kind: FunctionDeclaration
-Lines: 29259-29318
+Lines: 29276-29335
 Parent: startDivinity
 Bytes: 1480
 Parts: 1

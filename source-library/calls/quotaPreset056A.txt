@@ -1,7 +1,7 @@
 Function: quotaPreset056A
 File ID: quotaPreset056A
 Kind: FunctionDeclaration
-Lines: 34158-34164
+Lines: 34224-34230
 Parent: startDivinity
 Bytes: 176
 Parts: 1
@@ -12,5 +12,5 @@ Direct call names:
 Array
 
 Possible callers by name:
-anonymous_L34294
-anonymous_L34296
+anonymous_L34360
+anonymous_L34362

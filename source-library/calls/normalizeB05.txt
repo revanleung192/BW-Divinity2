@@ -1,7 +1,7 @@
 Function: normalizeB05
 File ID: normalizeB05
 Kind: FunctionExpression
-Lines: 25725-25735
+Lines: 25740-25750
 Parent: divinity100B05
 Bytes: 409
 Parts: 1

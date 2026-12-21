@@ -1,1 +1,1 @@
-e=>e.tribe===0
+c=>c.family===r.family

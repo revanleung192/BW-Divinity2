@@ -1,1 +1,12 @@
-()=>scheduleInstant059()
+(pr,i)=>{
+   if(pr===null)return;
+
+   const s=sites?.[i];
+
+   if(!pr||!s||pr.tribe!==i||
+      !Number.isFinite(pr.x)||!Number.isFinite(pr.z)||
+      !Number.isFinite(pr.seconds)||
+      pr.seconds<0||pr.seconds>120||
+      Math.hypot(pr.x-s.x,pr.z-s.z)>.01||
+      s.wood!==12)fail();
+  }

@@ -1,4 +1,24 @@
-
+32,.34,dark);
+   box(g,0,1.09,-.25,.41,.025,.38,dark);
+   box(head,0,0,.18,.45,.43,.43,dark);
+   box(head,0,-.095,.43,.38,.21,.19,0xc18d76);
+   for(const side of [-1,1]){
+    box(head,side*.26,.1,.13,.18,.085,.14,dark);
+    const horn=box(head,side*.19,.26,.15,.075,.22,.075,0xd8cda8);
+    horn.rotation.z=-side*.45;
+    box(head,side*.17,.045,.398,.044,.046,.036,0x242323);
+   }
+   const tail=box(g,0,.72,-.64,.055,.46,.055,dark);
+   tail.rotation.x=.2;
+  }else{
+   box(g,0,.61,0,.47,.48,.8,coat);
+   for(const side of [-1,1]){
+    for(const row of [-1,1]){
+     box(g,side*.175,.67,row*.2,.265,.29,.29,
+      row>0?0xf0eadd:0xe8e1cb,stoneGeometry);
+    }
+   }
+   box(head,0,-.025,.14,.32,.32,.38,dark);
    for(const side of [-1,1]){
     box(head,side*.2,.04,.08,.15,.078,.12,dark);
     box(head,side*.105,.012,.34,.035,.045,.03,0x232423);
@@ -123,31 +143,4 @@ function removeRanch058(tribe){
  village058.ranches[tribe]=null;
  if(r.root.parent)r.root.parent.remove(r.root);
  r.geometry.dispose();
- r.stoneGeometry.dispose();
- for(const m of r.mats.values())m.dispose();
- r.mats.clear();
- r.animals.length=0;
-}
-
-function resetVillage058(){
-  resetInstant059();
- for(let i=0;i<2;i++)removeRanch058(i);
- village058.anchors=[null,null];
- village058.nextFactory=[0,0];
- village058.nextRanch=[0,0];
- village058.errors=["",""];
- village058.time=0;
- village058.scan=0;
- village058.turn=0;
-}
-
-function permanentFactory058(tribe){
- let r=industry057.records[tribe];
- const site=supply053A.sites[tribe];
- const project=build053B.projects[tribe];
- const active=site&&activeSupply053A(tribe)&&
-  !(project&&project.site===site&&project.completed);
-
- if(!r){
-  if(village062A.factories[tribe])return;
-  if(village058.time<vill
+ r.stoneGeo

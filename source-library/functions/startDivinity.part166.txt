@@ -1,3 +1,40 @@
+g.add(m);
+  }
+
+  piece("wood",0,.24,0,.065,.58,.065);
+  piece("head",0,.53,0,.14,.15,.34);
+
+  g.name="Builder hammer";
+  return g;
+ }
+
+ function emitDust053B(j){
+  if(dust053B.length>=28)return;
+
+  const a=j.p.agent;
+  const angle=a.g.rotation.y;
+
+  for(let i=0;i<3;i++){
+   if(dust053B.length>=28)break;
+
+   const m=new THREE.Mesh(dustGeo053B,dustMat053B);
+   const x=a.x+Math.sin(angle)*.70+(Math.random()-.5)*.34;
+   const z=a.z+Math.cos(angle)*.70+(Math.random()-.5)*.34;
+
+   m.position.set(x,terrain(x,z)+.18,z);
+   m.raycast=()=>{};
+
+   buildRoot053B.add(m);
+
+   dust053B.push({
+    m,age:0,
+    dx:(Math.random()-.5)*.45,
+    dz:(Math.random()-.5)*.45,
+    up:.40+Math.random()*.39
+   });
+  }
+ }
+
  function updateDust053B(dt){
   for(let i=dust053B.length-1;i>=0;i--){
    const q=dust053B[i];
@@ -151,30 +188,4 @@ function factoryPosition057(site,tribe){
  root.position.set(position.x,position.y+.035,position.z);
  root.rotation.y=position.yaw;
  const geometries=new Set(),materials=new Map();
- const boxGeometry=new THREE.BoxGeometry(1,1,1);
- const rockGeometry=new THREE.DodecahedronGeometry(1,0);
- const timberGeometry=new THREE.CylinderGeometry(1,1,1,7);
- geometries.add(boxGeometry);
- geometries.add(rockGeometry);
- geometries.add(timberGeometry);
-
- function material(color){
-  if(!materials.has(color)){
-   materials.set(color,new THREE.MeshStandardMaterial({
-    color,roughness:.92,flatShading:true
-   }));
-  }
-  return materials.get(color);
- }
-
- function part(parent,geometry,x,y,z,w,h,d,color){
-  const m=new THREE.Mesh(geometry,material(color));
-  m.position.set(x,y,z);
-  m.scale.set(w,h,d);
-  m.castShadow=true;
-  m.receiveShadow=true;
-  parent.add(m);
-  return m;
- }
- function box(parent,x,y,z,w,h,d,color){
-  
+ const boxGeometry=new THR

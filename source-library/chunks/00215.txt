@@ -1,4 +1,85 @@
-b);
+){
+    info(decisions,
+      jobs051[row.job].name+" · 需求 "+row.score+" / 100"+
+      "\n原因："+row.reason,
+      row.score>=90?"#f0aa82":"#d7dba1"
+    );
+  }
+  if(!rows.length)info(decisions,"目前沒有額外支援需求。");
+  if(!e.enabled[0])info(decisions,"目前只提供建議，不會自動新增調配。","#b5c9d6");
+  else if(s.citizens===0&&rows.length)
+    info(decisions,"普通村民不足，暫時未能增加支援人手。","#efae80");
+  root.appendChild(decisions);
+}
+
+function jobDemand055C(tribe){
+  const s=economicStats055C(tribe);
+  const rows=scores055D(tribe,s);
+  return rows.length?rows[0].job:-1;
+}
+
+ function shouldKeep055C(job,s){
+  if(job===0)return s.status.days<5;
+  if(job===1)return s.resources.wood<s.materials.targetWood;
+  if(job===2)return false;
+
+  if(job===4){
+   return s.planned&&
+    (s.materials.needWood>0);
+  }
+
+  if(job===5){
+   const pr=build053B.projects[s.people[0]?.tribe??0];
+   return !!s.site&&!pr?.completed;
+  }
+
+  return false;
+ }
+
+ // DIVINITY_QUOTAS_056A
+function quotaPeople056A(){
+  return civ051.people.filter(p=>p.tribe===0);
+}
+
+function quotaCounts056A(people){
+  const counts=Array(8).fill(0);
+  for(const p of people){
+    if(Number.isInteger(p.job)&&p.job>=0&&p.job<8)counts[p.job]++;
+  }
+  return counts;
+}
+
+function quotaState056A(){
+  const e=getEconomy055C();
+  if(!e.quota056A){
+    e.quota056A={
+      active:false,
+      target:quotaCounts056A(quotaPeople056A()).slice(0,7),
+      timer:0,
+      changes:0,
+      error:""
+    };
+  }
+  return e.quota056A;
+}
+
+function quotaTargets056A(target,n){
+  const total=target.reduce((a,b)=>a+b,0);
+  return [...target,Math.max(0,n-total)];
+}
+
+function quotaPlan056A(counts,target){
+  const shortages=[];
+  const excess=[];
+  for(let i=0;i<8;i++){
+    const diff=target[i]-counts[i];
+    if(diff>0)shortages.push({job:i,count:diff});
+    if(diff<0)excess.push({job:i,count:-diff});
+  }
+  shortages.sort((a,b)=>b.count-a.count||a.job-b.job);
+  excess.sort((a,b)=>
+    Number(b.job===7)-Number(a.job===7)||
+    b.count-a.count||a.job-b.job);
   return {shortages,excess};
 }
 
@@ -70,75 +151,4 @@ function quotaSnapshot056A(){
     version:1,
     active:q.active,
     target:q.target.slice(),
-    changes:q.changes
-  };
-}
-
-function quotaValidate056A(data){
-  if(data===undefined)return true;
-  if(!data||data.version!==1||
-    typeof data.active!=="boolean"||
-    !Array.isArray(data.target)||data.target.length!==7||
-    data.target.some(n=>!Number.isSafeInteger(n)||n<0||n>9999)||
-    !Number.isSafeInteger(data.changes)||data.changes<0){
-    throw Error("村莊職業目標存檔無效。");
-  }
-  return true;
-}
-
-function quotaRestore056A(data){
-  const e=getEconomy055C();
-  quotaValidate056A(data);
-  e.quota056A=undefined;
-  const q=quotaState056A();
-  if(data!==undefined){
-    q.active=data.active;
-    q.target=data.target.slice();
-    q.changes=data.changes;
-    if(q.active){
-      e.enabled[0]=false;
-      quotaClearTemps056A(e);
-    }
-  }
-  const dlg=document.getElementById("workforcePanel056A");
-  if(dlg)dlg.remove();
-}
-
-function quotaPreset056A(n,ids){
-  const values=Array(7).fill(0);
-  ids.forEach((id,i)=>{
-    values[id]=Math.floor(n/ids.length)+(i<n%ids.length?1:0);
-  });
-  return values;
-}
-
-function quotaOpen056A(){
-  const old=document.getElementById("workforcePanel056A");
-  if(old){old.remove();return;}
-  const e=getEconomy055C();
-  const q=quotaState056A();
-  const people=quotaPeople056A();
-  let draft=q.active?q.target.slice():
-    quotaCounts056A(people).slice(0,7);
-
-  function el(tag,text,css){
-    const n=document.createElement(tag);
-    if(text!==undefined)n.textContent=text;
-    if(css)n.style.cssText=css;
-    return n;
-  }
-  function btn(label,fn,main=false){
-    const b=el("button",label,
-      "font:inherit;font-size:12px;cursor:pointer;padding:8px 10px;"+
-      "border-radius:7px;border:1px solid "+
-      (main?"#e1bc79":"#517468")+";"+
-      "background:"+(main?"#e4bf83":"#24463c")+";"+
-      "color:"+(main?"#192d2b":"#e0eddd")+";"+
-      "line-height:1.4;min-height:32px");
-    b.type="button";b.onclick=fn;
-    return b;
-  }
-  const dlg=el("div",undefined,
-    "position:fixed;inset:0;z-index:500;display:flex;"+
-    "align-items:center;justify-content:center;background:#020b1399;"+
-    "pointer-events:auto
+    chang

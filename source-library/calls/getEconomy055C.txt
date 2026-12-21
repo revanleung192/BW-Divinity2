@@ -1,7 +1,7 @@
 Function: getEconomy055C
 File ID: getEconomy055C
 Kind: FunctionDeclaration
-Lines: 33251-33275
+Lines: 33268-33292
 Parent: startDivinity
 Bytes: 442
 Parts: 1
@@ -10,7 +10,7 @@ Direct call names:
 
 Possible callers by name:
 adjustWork055C
-anonymous_L34397
+anonymous_L34463
 childEconomy055C
 closeEconomyDay055C
 consumeMeal055C

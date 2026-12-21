@@ -1,7 +1,7 @@
 Function: updatePermanentSmoke053C
 File ID: updatePermanentSmoke053C
 Kind: FunctionDeclaration
-Lines: 29474-29499
+Lines: 29491-29516
 Parent: startDivinity
 Bytes: 547
 Parts: 1

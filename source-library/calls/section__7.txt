@@ -1,7 +1,7 @@
 Function: section
 File ID: section__7
 Kind: FunctionDeclaration
-Lines: 32427-32442
+Lines: 32444-32459
 Parent: overviewNewLife054E
 Bytes: 416
 Parts: 1

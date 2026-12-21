@@ -1,4 +1,22 @@
-p),"兄弟姊妹未受保護");
+"拒絕錯誤信仰身份",()=>{
+      const x=clone(faith);
+      x.people[id].id=0;
+      reject(()=>validateFaith052C(x,1,roster,roster));
+    });
+    test("保留原有固定名冊防護",()=>{
+      reject(()=>validateMeals051G4(meals,roster));
+    });
+    test("親屬關係保護演算",()=>{
+      const relatives=new Map([
+        [0,{}],[1,{}],[2,{}],[3,{}],
+        [4,{origin056B:{mother:0,father:1}}],
+        [5,{origin056B:{mother:0,father:1}}],
+        [6,{origin056B:{mother:4,father:3}}],
+        [7,{origin056B:{mother:0,father:2}}]
+      ]);
+      const lookup=id=>relatives.get(id);
+      require(related056BP1(0,4,lookup),"父母未受保護");
+      require(related056BP1(4,5,lookup),"兄弟姊妹未受保護");
       require(related056BP1(0,6,lookup),"祖父母未受保護");
       require(related056BP1(4,7,lookup),"同母親屬未受保護");
       require(!related056BP1(1,2,lookup),"非親屬被誤判");
@@ -73,24 +91,4 @@ function showPopulationTest056BP1(){
     e.stopPropagation();
     if(e.key==="Escape")overlay.remove();
   });
-  overlay.addEventListener("click",e=>{
-    if(e.target===overlay)overlay.remove();
-  });
-  document.body.appendChild(overlay);
-  close.focus();
-}
-
-function populationButton056BP1(root){
-  const btn=document.createElement("button");
-  btn.type="button";
-  btn.textContent="🧪 人口接口測試 · P1";
-  btn.style.cssText=
-    "display:block;width:100%;padding:9px;margin:6px 0;"+
-    "cursor:pointer;background:#244a42;color:#d4e9d8;"+
-    "border:1px solid #638a77;border-radius:7px;font-size:12px";
-  btn.onclick=e=>{
-    e.stopPropagation();showPopulationTest056BP1();
-  };
-  root.appendChild(btn);
-}
-window.addEventListener('keydown',function(e){if(e.code!=='KeyU'||!e.altKey||!e.shiftKey||e.ctrlK
+ 

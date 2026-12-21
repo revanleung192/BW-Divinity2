@@ -1,4 +1,34 @@
-=source.residents.filter(r=>
+ilable053C(r))continue;
+
+   const a=r.p.agent;
+
+   const candidates=homes.filter(h=>
+    freeBed054H(h)>0
+   ).sort((u,v)=>
+    u.residents.length-v.residents.length||
+    Math.hypot(a.x-u.x,a.z-u.z)-
+    Math.hypot(a.x-v.x,a.z-v.z)
+   );
+
+   if(candidates.length){
+    moveResident053C(r,candidates[0]);
+   }
+  }
+
+  if(records.some(r=>!r.house))return;
+
+  const dest=added.filter(h=>freeBed054H(h)>0).sort((a,b)=>
+   a.residents.length-b.residents.length
+  )[0];
+
+  if(!dest||freeBed054H(dest)<=0)return;
+
+  const sources=homes.filter(h=>
+   h!==dest&&h.residents.length>=dest.residents.length+2
+  ).sort((a,b)=>b.residents.length-a.residents.length);
+
+  for(const source of sources){
+   const candidate=source.residents.filter(r=>
     residentAvailable053C(r)&&
     !housing053C.transferred.has(r)&&!keepCouple054B(r)
    ).sort((a,b)=>
@@ -141,40 +171,4 @@ settlement053D.force=true;
    supply053A.status[tribe]="住宅正式落成";
    build053B.status[tribe]="等待新的建築計劃";
    housing053C.status[tribe]="住宅正式落成";
-   housing053C.errors[tribe]="";
- if(tribe===0)refreshInfluence074();
-
-   updateLights051G3(true);
-
-   if(tribe===0){
-    notify("🏠 新住宅正式落成！住宅容量增加 4 人。");
-   }
-
-  }catch(error){
-   if(!registered&&entry){
-    removeEntry053C(entry);
-    rebuildNavigation();
-   }
-
-   if(registered){
-    housing053C.status[tribe]="住宅已登記，工地清理需要檢查";
-   }
-
-   throw error;
-
-  }finally{
-   housing053C.processing=false;
-  }
- }
-
- function updatePermanentSmoke053C(dt){
-  for(const entry of housing053C.entries){
-   const e=entry.effect;
-   const h=entry.h;
-
-   if(!e||!h)continue;
-
-   if(h.nativeResidential053D===true){
-    for(const item of e.smoke)item.m.visible=false;
-    continue;
-   
+   housing053C.errors[tribe

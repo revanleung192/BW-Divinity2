@@ -1,13 +1,12 @@
 Function: anonymous_L30822
 File ID: anonymous_L30822
 Kind: ArrowFunctionExpression
-Lines: 30822-30826
+Lines: 30822-30824
 Parent: populationTest056BP1
-Bytes: 119
+Bytes: 62
 Parts: 1
 
 Direct call names:
-clone
-reject
+validateLeisure051G5
 
 Possible callers by name:

@@ -1,7 +1,7 @@
 Function: validateParents
 File ID: validateParents
 Kind: FunctionDeclaration
-Lines: 32294-32315
+Lines: 32311-32332
 Parent: validateNewLife054E
 Bytes: 640
 Parts: 1

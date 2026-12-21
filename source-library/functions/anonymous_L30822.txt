@@ -1,5 +1,3 @@
 ()=>{
-      const x=clone(meals);
-      x.people[id].id=0;
-      reject(()=>validateMeals051G4(x,roster,roster));
+      validateLeisure051G5(leisure,roster,roster);
     }

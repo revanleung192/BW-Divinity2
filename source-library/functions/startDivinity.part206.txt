@@ -1,4 +1,33 @@
+ AI 接管"
+   );
+  }
 
+  if(!grown.length)info(adults,"目前沒有已成年子女。");
+  root.appendChild(adults);
+
+  const elders=section("👴 文明長者","elders");
+  const old=p.ages.filter(a=>a.age>=65)
+   .sort((a,b)=>b.age-a.age);
+
+  for(const person of old){
+   info(elders,
+    person.name+" · "+person.age+" 歲 · "+
+    (person.age>=100?"百歲長者":person.age>=80?"高齡長者":"長者")
+   );
+  }
+
+  if(!old.length)info(elders,"目前沒有 65 歲以上的居民。");
+
+  root.appendChild(elders);
+
+  const history=section("📜 人生里程碑","history");
+
+  const events=[
+   ...g.history,
+   ...s.history
+  ].filter(e=>e.tribe===0)
+   .sort((a,b)=>b.day-a.day)
+   .slice(0,50);
 
   for(const event of events){
    info(history,dateLife054B(event.day)+"\n"+event.message);
@@ -171,39 +200,4 @@ function budget055C(wood,stone,deliveredWood,deliveredStone,
 
   const children=w.children.slice().sort((a,b)=>{
    const u=childEconomy055C(a,from);
-   const v=childEconomy055C(b,from);
-
-   return u.hunger-v.hunger||a.serial-b.serial;
-  });
-
-  const day=Math.floor(from/24);
-  const hours=[7,12,18];
-
-  for(const c of children){
-   const r=childEconomy055C(c,to);
-   const start=Math.max(from,r.lastTime,c.bornDay*24);
-
-   if(start>=to)continue;
-
-   if(r.day!==day){
-    r.day=day;
-    r.served=0;
-    r.missed=0;
-   }
-
-   const age=Math.max(0,Math.floor((day-c.bornDay)/30));
-   const slots=mealSlots055C(age);
-
-   let cursor=start;
-
-   for(const slot of slots){
-    const t=day*24+hours[slot];
-
-    if(t<=start||t>to)continue;
-
-    r.hunger=Math.max(0,r.hunger-(t-cursor)*1.25);
-    consumeMeal055C(c,r,day,slot,t);
-    cursor=t;
-   }
-
-   r.hunger=Math.ma
+   co

@@ -4,7 +4,7 @@ loadStage | L401-412 | P1 | GLOBAL
 anonymous_L407 | L407-410 | P1 | loadStage
 anonymous_L408 | L408-409 | P1 | anonymous_L407
 anonymous_L476 | L476-491 | P1 | GLOBAL
-startDivinity | L501-35006 | P218 | GLOBAL
+startDivinity | L501-35072 | P219 | GLOBAL
 livingWorld096 | L504-666 | P1 | startDivinity
 paused | L511-514 | P1 | livingWorld096
 resetClocks | L515-521 | P1 | livingWorld096

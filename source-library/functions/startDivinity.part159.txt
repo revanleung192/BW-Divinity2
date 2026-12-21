@@ -1,4 +1,26 @@
-)return false;
+ manual:!!(valid&&housing&&data.manual===true),
+  latch:!!(valid&&data.buffer===true&&data.latch===true)
+ };
+});
+ }
+ return divinity100B05.instance;
+}
+
+function divinity100B04(){
+ if(!divinity100B04.instance){
+  divinity100B04.instance=(function runtime100B04(policy){
+ 'use strict';
+ const levels=[0,12,24,36,48,60];
+ let reserve=0,paused=false,open=false;
+ let panel=null,launcher=null,elapsed=0;
+ let lastError='',disabled=false;
+ let refs={},buttons=[];
+ function stock(){
+  const n=civ051.stocks?.[0]?.wood;
+  return Number.isFinite(n)?n:null;
+ }
+ function block(t){
+  if(disabled||t!==0)return false;
   return divinity100B05().block(t,stock(),reserve,paused);
  }
  function reset(){
@@ -70,16 +92,4 @@
    reserve=n;refresh();
   }));
   node('div',panel,'儲備大於0時，新增派工需要額外6木材緩衝。已出發的任務不會取消。',
-   'font-size:11px;color:#93b5c1');
-  divider();
-  node('strong',panel,'當前住宅工程','color:#f0d294;font-size:14px');
-  line(panel,'工程階段','stage');
-  line(panel,'已交付木材','delivered');
-  const track=node('div',panel,null,
-   'height:8px;background:#071822;border-radius:7px;overflow:hidden;margin:10px 0');
-  refs.fill=node('div',track,null,
-   'height:100%;width:0;background:linear-gradient(90deg,#498e85,#c7d286);transition:width .25s');
-  line(panel,'在途木材（可辨認）','transit');
-  line(panel,'尚欠木材','missing');
-  line(panel,'施工工作記錄','builders');
-  refs.pause=butto
+   'font-size:11px;color:#93b5c1

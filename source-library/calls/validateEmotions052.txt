@@ -16,7 +16,7 @@ validateFaith052C
 validateWitness052B
 
 Possible callers by name:
-anonymous_L30811
-anonymous_L30817
+anonymous_L30828
+anonymous_L30834
 restoreEmotions052
 validateCiv051

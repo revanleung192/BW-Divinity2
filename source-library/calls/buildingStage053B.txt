@@ -1,7 +1,7 @@
 Function: buildingStage053B
 File ID: buildingStage053B
 Kind: FunctionDeclaration
-Lines: 26532-26539
+Lines: 26549-26556
 Parent: startDivinity
 Bytes: 345
 Parts: 1

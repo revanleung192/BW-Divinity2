@@ -1,0 +1,12 @@
+Function: anonymous_L26021
+File ID: anonymous_L26021
+Kind: ArrowFunctionExpression
+Lines: 26021-26023
+Parent: assignSupply053A
+Bytes: 134
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

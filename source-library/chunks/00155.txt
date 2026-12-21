@@ -1,4 +1,25 @@
-essage="已保存目標，等待有資格且閒置的村民。";
+b)=>b.n-a.n);
+ const surplus=p=>{
+  const i=w.ids.indexOf(p.job);
+  return i>=0&&counts[i]>target[i];
+ };
+ const idle=data.eligible.filter(p=>
+  eligibility077RC3(p)===true&&!busy077RC2(p));
+ let worker=null,to=7;
+ if(missing.length){
+  worker=idle.find(p=>p.job===7)||idle.find(surplus);
+  to=missing[0].job;
+ }else{
+  worker=idle.find(surplus);
+ }
+
+ if(!worker){
+  if(counts.every((v,i)=>v===target[i]))
+   w.message="實際職業已符合目前目標。";
+  else if(!data.eligible.length)
+   w.message="已保存目標，但原有成年資格尚未辨認，未強制轉職。";
+  else
+   w.message="已保存目標，等待有資格且閒置的村民。";
   return;
  }
 
@@ -82,13 +103,4 @@ function familyPanel079(){
      '<b style="color:#efd39a">👨‍👩‍👧 家庭與世代發展</b>'+
      '<div>世界日期：第 '+today+' 日</div>'+
      '<div>實際總人口：'+(people.length+children.length)+' 人</div>'+
-     '<div>正式村民：'+people.length+' 人</div>'+
-     '<div>已登記家庭：'+families.size+' 個</div>'+
-     '<div>未成年人口：'+(infant+toddler+kid+youth)+' 人</div>'+
-     '<div style="color:#b9d9c5">嬰兒 '+infant+' · 幼童 '+toddler+
-     ' · 兒童 '+kid+' · 少年 '+youth+'</div>'+
-     '<div>懷孕家庭：'+pregnancies.length+' 個</div>'+
-     '<div>最近預產日：'+date(nextBirth)+'</div>'+
-     '<div>最快成年：'+date(nextAdult)+'</div>'+
-     (waiting?'<div style="color:#efc582">等待成年登記：'+waiting+' 人</div>':'')+
-     '<div style="border-top:1px soli
+     '<div>正式

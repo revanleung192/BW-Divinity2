@@ -1,0 +1,19 @@
+Function: anonymous_L25380
+File ID: anonymous_L25380
+Kind: ArrowFunctionExpression
+Lines: 25380-25414
+Parent: startDivinity
+Bytes: 910
+Parts: 1
+
+Direct call names:
+.isArray
+.isFinite
+.warn
+String
+apply077RC2
+draw077RC2
+init077RC2
+load077RC2
+
+Possible callers by name:

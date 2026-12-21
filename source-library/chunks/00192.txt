@@ -1,4 +1,45 @@
+e.cssText="font-size:11px;color:#b9c9b3;padding:8px";
+   details.appendChild(empty);
+  }
 
+  nodes.push(details);
+ }
+
+
+// DIVINITY_GENERATIONS_054B
+
+ var generation054B;
+
+ function getGeneration054B(){
+  if(!generation054B){
+   generation054B={
+    ready:false,
+    day:0,
+    previous:null,
+    people:new Map(),
+    relations:new Map(),
+    history:[],
+    nextFamily:1,
+    timer:0,
+    housingTimer:0,
+    effectTimer:0,
+    hearts:[],
+    texture:null,
+    open:new Set(),
+    error:""
+   };
+  }
+
+  return generation054B;
+ }
+
+ function seedLife054B(n,salt=0){
+  const v=Math.sin((n+1)*127.1+(salt+1)*311.7)*43758.5453123;
+  return v-Math.floor(v);
+ }
+
+ function identityLife054B(p){
+  return String(p.id);
  }
 
  function pairKey054B(a,b){
@@ -144,39 +185,4 @@ function advanceCalendar054B(){
   if(g.previous!==null){
     const delta=(hour-g.previous+24)%24;
     if(hour<g.previous&&g.previous>=18&&hour<6&&delta<6){
-      g.day++;
-      for(const p of civ051.people){
-        const life=lifeRecord054B(p);
-        if(!life)continue;
-        const age=ageAtDay079(life,g.day);
-        const previous=ageAtDay079(life,g.day-1);
-        if(age<=previous)continue;
-        eventLife054B(
-          p.tribe,
-          "🎂 "+lifeName054B(p)+" 今天滿 "+age+" 歲。",
-          [p],true
-        );
-      }
-    }
-  }
-  g.previous=hour;
-}
-
-
- function getRelation054B(p,q){
-  const g=getGeneration054B();
-  const a=Math.min(p.id,q.id),b=Math.max(p.id,q.id);
-  const key=pairKey054B(a,b);
-
-  let r=g.relations.get(key);
-
-  if(!r){
-   r={
-    a,b,
-    friendship:0,
-    ab:0,ba:0,
-    first:g.day,
-    last:g.day,
-    today:0,
-    status:0,
- 
+      g.da

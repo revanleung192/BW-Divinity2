@@ -1,4 +1,23 @@
-登記。","#e2bf86");
+nodes.push(meter);
+
+  line("實際進度",progress.toFixed(1)+"%");
+  line("已使用木材",used.wood+" / 12");
+
+  line("工地剩餘木材",Math.max(0,(site?.wood||0)-used.wood));
+
+  line("等效施工進度",(pr?.seconds||0).toFixed(1)+" 秒");
+
+  line("實際施工",wfActive.length+" / 5 人");
+     line("前往工地",wfWalking.length+" 人");
+     line("施工效率",Math.round(wfBuilderRates[Math.min(5,wfActive.length)]*100)+"%");
+     for(const j of wfCrew){
+      line(j.phase==="work"?"🔨 施工中":"🚶 前往工地",
+       String(j.p.name||("村民 "+j.p.id)));
+     }
+     text(build053B.status[0],"#b8d8b1");
+
+  if(pr?.completed){
+   text("住宅施工完成，正在檢查永久住宅登記。","#e2bf86");
   }
 
   if(build053B.errors[0]){
@@ -154,44 +173,4 @@
   h.g.updateWorldMatrix(true,false);
 
   const origin=h.g.localToWorld(
-   new THREE.Vector3(.78,3.25,-.45)
-  );
-
-  const e={
-   h,
-   origin,
-   intensity:0,
-   phase:Math.random()*Math.PI*2,
-   smoke:[]
-  };
-
-  for(let i=0;i<6;i++){
-   const mat=new THREE.MeshBasicMaterial({
-    color:0xe3e3dc,
-    opacity:0,
-    transparent:true,
-    depthWrite:false
-   });
-
-   const m=new THREE.Mesh(housingSmokeGeo053C,mat);
-   m.visible=false;
-   m.raycast=()=>{};
-   housingSmokeRoot053C.add(m);
-
-   e.smoke.push({
-    m,
-    phase:i/6,
-    seed:Math.random()*5
-   });
-  }
-
-  return e;
- }
-
- function createPermanent053C(record){
-  const tribe=record.tribe;
-  const village=villages[tribe];
-  const key=homeKey051G3(record.x,record.z);
-
-  if(home051G3.houses.some(h=>h.key===key)){
-   throw Error("住宅座標
+   new THREE.Vector3(.7

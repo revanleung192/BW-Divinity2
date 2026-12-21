@@ -1,0 +1,12 @@
+Function: anonymous_L25853
+File ID: anonymous_L25853
+Kind: ArrowFunctionExpression
+Lines: 25853-25855
+Parent: mount__3
+Bytes: 38
+Parts: 1
+
+Direct call names:
+refresh
+
+Possible callers by name:

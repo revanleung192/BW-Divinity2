@@ -1,7 +1,7 @@
 Function: resetInstant059
 File ID: resetInstant059
 Kind: FunctionDeclaration
-Lines: 28007-28027
+Lines: 28024-28044
 Parent: startDivinity
 Bytes: 493
 Parts: 1

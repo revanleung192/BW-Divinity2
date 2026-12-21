@@ -1,4 +1,47 @@
-ibleSocial054B(p){
+fe,g.day);
+        const previous=ageAtDay079(life,g.day-1);
+        if(age<=previous)continue;
+        eventLife054B(
+          p.tribe,
+          "🎂 "+lifeName054B(p)+" 今天滿 "+age+" 歲。",
+          [p],true
+        );
+      }
+    }
+  }
+  g.previous=hour;
+}
+
+
+ function getRelation054B(p,q){
+  const g=getGeneration054B();
+  const a=Math.min(p.id,q.id),b=Math.max(p.id,q.id);
+  const key=pairKey054B(a,b);
+
+  let r=g.relations.get(key);
+
+  if(!r){
+   r={
+    a,b,
+    friendship:0,
+    ab:0,ba:0,
+    first:g.day,
+    last:g.day,
+    today:0,
+    status:0,
+    since:0,
+    family:null,
+    contacts:0,
+    heartCooldown:0
+   };
+
+   g.relations.set(key,r);
+  }
+
+  return r;
+ }
+
+ function eligibleSocial054B(p){
   const a=p.agent;
 
   return !!(a&&a.g?.visible&&
@@ -150,34 +193,4 @@ function related056BP1(a,b,lookup){
   }
   const x=ancestors(a),y=ancestors(b);
   if(x.has(b)||y.has(a))return true;
-  for(const k of x)if(y.has(k))return true;
-  return false;
-}
-
-function kinGuard056BP1(p,q){
-  const g=getGeneration054B();
-  return related056BP1(
-    p.id,q.id,id=>g.people.get(String(id))
-  );
-}
-
-function checkRoster056BP1(list){
-  if(!Array.isArray(list)||list.length>10000)
-    throw Error("人口測試名冊格式無效。");
-  for(let i=0;i<list.length;i++){
-    const p=list[i];
-    if(!p||p.id!==i||![0,1].includes(p.tribe))
-      throw Error("測試名冊身份無效："+i);
-  }
-  return list;
-}
-
-function populationTest056BP1(){
-  const lines=[];
-  let passed=0,failed=0;
-  function test(name,callback){
-    try{
-      callback();
-      lines.push("✓ "+name);passed++;
-    }catch(e){
-      lines.push("✗ "+name+"："
+  for(const k of x)if(y.has(k

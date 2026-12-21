@@ -1,7 +1,7 @@
 Function: attached062A
 File ID: attached062A
 Kind: FunctionDeclaration
-Lines: 28492-28499
+Lines: 28509-28516
 Parent: startDivinity
 Bytes: 176
 Parts: 1

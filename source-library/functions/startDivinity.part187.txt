@@ -1,4 +1,40 @@
-istance=Math.hypot(to.x-from.x,to.z-from.z);
+sh(x,y+.045,z);
+   }
+
+   if(i){
+    const k=i*2;
+    indices.push(k-2,k-1,k,k,k-1,k+1);
+   }
+  }
+
+  const geometry=new THREE.BufferGeometry();
+
+  geometry.setAttribute("position",
+   new THREE.Float32BufferAttribute(positions,3)
+  );
+
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+
+  const m=new THREE.Mesh(geometry,settlementMaterials053D.soil);
+
+  m.raycast=()=>{};
+  m.receiveShadow=true;
+  m.userData.road053D=true;
+  m.userData.fixed=true;
+
+  settlement053D.root.add(m);
+  return true;
+ }
+
+ function roadJob053D(task){
+  const from=task.from,to=task.to;
+
+  if(!roadSafe053D(from.x,from.z)||
+     !roadSafe053D(to.x,to.z))return null;
+
+  const distance=Math.hypot(to.x-from.x,to.z-from.z);
 
   if(distance>46||distance<.20)return null;
 
@@ -161,34 +197,4 @@ istance=Math.hypot(to.x-from.x,to.z-from.z);
   for(const m of settlement053D.root.children.slice()){
    settlement053D.root.remove(m);
 
-   if(m.userData.road053D)m.geometry.dispose();
-  }
-
-  settlement053D.queue.length=0;
-  settlement053D.active=null;
-  settlement053D.counts=[0,0];
-  settlement053D.skipped=[0,0];
- }
-
- function refreshSettlement053D(){
-  clearSettlement053D();
-
-  for(const h of home051G3.houses){
-   decorateSettlement053D(h);
-  }
-
-  queueRoads053D(0);
-  queueRoads053D(1);
- }
-
- function updateSettlement053D(dt){
-  if(!home051G3.ready||settlement053D.disabled||
-     state.paused||(document.hidden&&!living096?.active)||
-     !Number.isFinite(dt)||dt<=0||
-     typeof memory050!=="undefined"&&memory050?.open)return;
-
-  try{
-   settlement053D.timer+=Math.min(.15,dt);
-
-   if(settlement053D.force||settlement053D.timer>=1.8){
-    settlement053
+   if(m.userData.road0

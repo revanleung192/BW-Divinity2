@@ -1,4 +1,50 @@
-ent.stopPropagation();
+ent=remaining<0?
+      "缺 "+(-remaining):String(remaining);
+    values[2].style.color=remaining<0?"#f0a77c":"#afdfb1";
+    mode.textContent=q.active?"👑 玩家指定職業人數":
+      e.enabled[0]?"🧠 原有自主經濟":"👤 未啟用固定配置";
+    bar.replaceChildren();
+    for(let i=0;i<8;i++){
+      const count=target[i];
+      if(count){
+        const segment=el("div");
+        const color="#"+jobs051[i].color.toString(16).padStart(6,"0");
+        segment.style.cssText="flex:"+count+";background:"+color;
+        segment.title=jobs051[i].name+"："+count;
+        bar.appendChild(segment);
+      }
+      entries[i].actual.textContent=counts[i];
+      entries[i].actual.style.color=counts[i]<target[i]?
+        "#f0b588":counts[i]>target[i]?"#a7c8e5":"#a8dbad";
+    }
+    entries[7].controls.textContent="自動："+target[7]+" 人";
+    const pending=plan.excess.reduce((a,b)=>a+b.count,0);
+    const h=hour051();
+    const lines=[
+      "按目前草稿需轉職："+pending+" 人",
+      "已完成職業轉換："+q.changes+" 次"
+    ];
+    if(remaining<0)lines.push("預留未來職業空缺："+(-remaining)+" 人");
+    if(h<7||h>=18)lines.push("目前非轉職時段，等待日間工作時間。");
+    if(q.active&&draft.some((v,i)=>v!==q.target[i]))
+      lines.push("目前為未確認的配置草稿。");
+    if(q.error)lines.push("轉職提示："+q.error);
+    summary.textContent=lines.join("\n");
+    const warnings=[];
+    if(draft[0]+draft[3]===0)
+      warnings.push("⚠ 未安排農夫或漁夫，請留意糧食供應。");
+    if(draft[4]===0)
+      warnings.push("⚠ 未安排搬運工，部分物資可能無法入庫。");
+    if(draft[5]===0)
+      warnings.push("⚠ 未安排建築工，住宅施工可能停頓。");
+    message.textContent=warnings.join("\n");
+  }
+  for(const name of ["pointerdown","pointerup","mousedown",
+    "mouseup","click","dblclick","wheel","contextmenu","keyup"]){
+    dlg.addEventListener(name,event=>event.stopPropagation());
+  }
+  dlg.addEventListener("keydown",event=>{
+    event.stopPropagation();
     if(event.key==="Escape")dlg.remove();
   });
   dlg.addEventListener("click",event=>{
@@ -64,79 +110,4 @@ function adjustWork055C(tribe){
 
   for(const [id,r] of Array.from(e.temporary)){
     if(r.tribe!==tribe)continue;
-    const p=civ051.people.find(q=>q.id===id);
-    if(!p||p.tribe!==tribe||p.job!==r.job){
-      e.temporary.delete(id);
-      e.started055D.delete(id);
-    }
-  }
-
-  let active=Array.from(e.temporary.values())
-    .filter(r=>r.tribe===tribe);
-  for(const r of active){
-    const p=civ051.people.find(q=>q.id===r.id);
-    if(!p)continue;
-    const emergency=crisis&&r.job!==0;
-    const started=e.started055D.get(r.id);
-    const recent=Number.isFinite(started)&&
-      now>=started&&now-started<2;
-    if(e.enabled[tribe]&&!emergency&&active.length<=limit&&
-      (shouldKeep055C(r.job,s)||recent))continue;
-    if(!jobAvailable055C(p))continue;
-    if(setJob055C(p,r.original)){
-      e.temporary.delete(r.id);
-      e.started055D.delete(r.id);
-      e.cooldown055D.set(r.id,now+3);
-      e.adjustments[tribe]++;
-      if(tribe===0)notify("👥 "+lifeName054B(p)+" 已回復原有職業。");
-    }
-    return;
-  }
-
-  if(!e.enabled[tribe]||active.length>=limit)return;
-
-  const rows=scores055D(tribe,s);
-  const choice=rows.find(row=>{
-    const count=active.filter(a=>a.job===row.job).length;
-    if(row.job===0){
-      const need=crisis?limit:Math.min(2,limit);
-      return count<need;
-    }
-    return count===0;
-  });
-  if(!choice)return;
-
-  const candidates=s.people.filter(p=>
-    p.job===7&&!e.temporary.has(p.id)&&
-    (crisis||!e.cooldown055D.has(p.id))&&
-    jobAvailable055C(p)
-  ).sort((a,b)=>b.energy-a.energy);
-  const p=candidates[0];
-  if(!p)return;
-
-  if(setJob055C(p,choice.job)){
-    e.temporary.set(p.id,{
-      id:p.id,tribe,original:7,job:choice.job,
-      day:getGeneration054B().day
-    });
-    e.started055D.set(p.id,now);
-    e.cooldown055D.delete(p.id);
-    e.adjustments[tribe]++;
-    if(tribe===0){
-      notify("👥 "+lifeName054B(p)+" 支援"+
-        jobs051[choice.job].name+"："+choice.reason+"。");
-    }
-  }
-}
-
- function initializeEconomy055C(now){
-  const e=getEconomy055C();
-
-  e.lastHour=now;
-  e.lastDay=Math.floor(now/24);
-
-  for(let tribe=0;tribe<2;tribe++){
-   e.baseline[tribe]=resourceEconomy055C(tribe);
-  }
-
-  for(const c of lifeW
+    const p=civ051

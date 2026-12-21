@@ -1,12 +1,14 @@
 Function: anonymous_L28972
 File ID: anonymous_L28972
 Kind: ArrowFunctionExpression
-Lines: 28972-28972
-Parent: clearBuild053B
-Bytes: 24
+Lines: 28972-28983
+Parent: validateBuild053B
+Bytes: 289
 Parts: 1
 
 Direct call names:
-scheduleInstant059
+.hypot
+.isFinite
+fail
 
 Possible callers by name:

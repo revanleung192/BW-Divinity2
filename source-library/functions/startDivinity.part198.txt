@@ -1,4 +1,38 @@
-ancies.length-1;i>=0;i--){
+ child={
+   id:"child-"+id,
+   serial:id,
+   family:pregnancy.family,
+   tribe:pregnancy.tribe,
+   mother:mother.id,
+   father:father.id,
+   name:childName054E(id,sex),
+   sex,
+   bornDay:day,
+   home:pregnancy.home,
+   aspiration:occupations[
+    Math.floor(seedLife054B(id,91)*occupations.length)
+   ]
+  };
+
+  w.children.push(child);
+  w.lastBirth.set(pregnancy.family,day);
+
+  recordNewLife054E(
+   child.tribe,
+   "👶 "+lifeName054B(mother)+" 與 "+
+   lifeName054B(father)+" 迎來了"+
+   (sex==="F"?"女兒":"兒子")+" "+child.name+"！",
+   [mother,father]
+  );
+
+  return true;
+ }
+
+ function processNewDay054E(day){
+  const w=lifeWorld054E();
+  const g=getGeneration054B();
+
+  for(let i=w.pregnancies.length-1;i>=0;i--){
    const p=w.pregnancies[i];
 
    if(day>=p.due&&birth054E(p,day)){
@@ -145,39 +179,4 @@ if(item.id&&independent054H(item))continue;
     head,head*1.05,head*.94);
 
    add(body,"head",hair,0,headY+head*.48,-head*.12,
-    head*1.02,head*.72,head*.97);
-
-   if(c.sex==="F"){
-    add(body,"head",hair,0,headY+head*.08,-head*.76,
-     head*.85,head*.72,head*.42);
-   }
-
-   for(const sign of [-1,1]){
-    add(body,"box",0x32271f,
-     sign*head*.33,headY+head*.035,head*.86,
-     head*.12,head*.15,head*.13);
-
-    const arm=new THREE.Group();
-
-    arm.position.set(sign*width*.62,leg+torso*.87,0);
-    body.add(arm);
-
-    add(arm,"box",cloth,0,-torso*.25,0,
-     width*.26,torso*.55,width*.30);
-
-    add(arm,"box",skin,0,-torso*.72,0,
-     width*.235,torso*.43,width*.26);
-
-    arms.push(arm);
-   }
-  }
-
-  root.visible=false;
-  w.root.add(root);
-
-  return {
-   root,body,limbs,arms,index,
-   target:null,
-   home:null,
-   floor:0,
-   
+    he

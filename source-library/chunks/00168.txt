@@ -1,4 +1,44 @@
-Each(([x,z],i)=>{
+rials.get(color);
+ }
+
+ function piece(start,end,x,y,z,w,h,d,color,axis="y",geo=boxGeo){
+  const m=new T.Mesh(geo,material(color));
+
+  m.position.set(x,y,z);
+  m.scale.set(w,h,d);
+  m.castShadow=true;
+  m.receiveShadow=true;
+  m.raycast=()=>{};
+  m.userData.fixed=true;
+
+  root.add(m);
+
+  parts.push({
+   m,start,end,axis,
+   baseY:y,
+   fullX:w,fullY:h,fullZ:d
+  });
+
+  return m;
+ }
+
+ piece(.01,10,0,.025,0,3.45,.055,3.15,0x9a7753,"x");
+
+ for(let i=0;i<6;i++){
+  const col=i%3,row=Math.floor(i/3);
+
+  piece(10+i*20/6,10+(i+1)*20/6,
+   (col-1)*.90,.18,(row-.5)*1.20,
+   .90,.36,1.20,
+   i%2?0x8d8070:0x82756a);
+ }
+
+ const corners=[
+  [-1.17,-1.025],[1.17,-1.025],
+  [1.17,1.025],[-1.17,1.025]
+ ];
+
+ corners.forEach(([x,z],i)=>{
   piece(30+i*3,33+i*3,
    x,1.16,z,.15,1.68,.15,0x83502e);
  });
@@ -147,39 +187,4 @@ Each(([x,z],i)=>{
 
   function piece(mat,x,y,z,w,h,d){
    const m=new THREE.Mesh(
-    hammerGeo053B,hammerMat053B[mat]
-   );
-
-   m.position.set(x,y,z);
-   m.scale.set(w,h,d);
-   m.raycast=()=>{};
-   m.castShadow=true;
-   g.add(m);
-  }
-
-  piece("wood",0,.24,0,.065,.58,.065);
-  piece("head",0,.53,0,.14,.15,.34);
-
-  g.name="Builder hammer";
-  return g;
- }
-
- function emitDust053B(j){
-  if(dust053B.length>=28)return;
-
-  const a=j.p.agent;
-  const angle=a.g.rotation.y;
-
-  for(let i=0;i<3;i++){
-   if(dust053B.length>=28)break;
-
-   const m=new THREE.Mesh(dustGeo053B,dustMat053B);
-   const x=a.x+Math.sin(angle)*.70+(Math.random()-.5)*.34;
-   const z=a.z+Math.cos(angle)*.70+(Math.random()-.5)*.34;
-
-   m.position.set(x,terrain(x,z)+.18,z);
-   m.raycast=()=>{};
-
-   buildRoot053B.add(m);
-
-   dus
+  

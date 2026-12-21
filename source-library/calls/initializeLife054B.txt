@@ -1,7 +1,7 @@
 Function: initializeLife054B
 File ID: initializeLife054B
 Kind: FunctionDeclaration
-Lines: 30421-30451
+Lines: 30438-30468
 Parent: startDivinity
 Bytes: 684
 Parts: 1

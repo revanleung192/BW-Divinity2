@@ -1,0 +1,26 @@
+function reportCivilization100B10(tribe){
+  if(tribe!==0&&tribe!==1)return null;
+  const s=economicStats055C(tribe);
+  const site=supply053A.sites[tribe];
+  const project=build053B.projects[tribe];
+  return {
+   version:"B10-RC1",
+   tribe,
+   population:s.people.length,
+   foodDays:s.status.days,
+   wood:s.resources.wood,
+   agriculture:farmPressure100B09(tribe,s),
+   housing:{
+    hasSite:!!site,
+    deliveredWood:site?.wood||0,
+    reservedWood:site?reservedSupply053A(tribe,"wood"):0,
+    builders:s.builders,
+    porters:s.porters,
+    locked:lockedBuild053B(tribe),
+    projectMatches:!!site&&project?.site===site,
+    completed:!!project?.completed,
+    supplyStatus:supply053A.status[tribe]
+   },
+   jobPriority:scores055D(tribe,s)
+  };
+ }

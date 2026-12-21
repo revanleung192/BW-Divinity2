@@ -1,4 +1,30 @@
-em)||item.length!==2||
+or(const c of data.children){
+   if(!c||!integer(c.serial,1,data.next-1)||
+      c.id!=="child-"+c.serial||ids.has(c.id)||
+      typeof c.name!=="string"||!c.name.length||c.name.length>50||
+      !["M","F"].includes(c.sex)||
+      !integer(c.bornDay,0,day)||
+      typeof c.aspiration!=="string"||c.aspiration.length>40){
+    fail("子女身份");
+   }
+
+   ids.add(c.id);
+   validateParents(c);
+  }
+
+  for(const p of data.pregnancies){
+   if(!p||pregnant.has(p.family)||
+      !integer(p.start,0,day)||
+      (p.due!==p.start+8&&p.due!==p.start+22)||p.due<=day){
+    fail("懷孕記錄");
+   }
+
+   pregnant.add(p.family);
+   validateParents(p);
+  }
+
+  for(const item of data.lastBirth){
+   if(!Array.isArray(item)||item.length!==2||
       !families.has(item[0])||births.has(item[0])||
       !integer(item[1],0,day)){
     fail("生育間隔");
@@ -128,29 +154,4 @@ em)||item.length!==2||
   const conflicts=homes.filter(h=>availableBed054E(h)<0);
 
   if(conflicts.length){
-   info(root,"⚠ "+conflicts.length+
-    " 間住宅的家庭預留與原有居民分配衝突。","#e7ac80");
-  }
-
-  const maternity=section(
-   "🤰 懷孕及出生預期（"+pregnancies.length+"）","maternity"
-  );
-
-  for(const p of pregnancies){
-   const mother=personLife054B(p.mother);
-   const father=personLife054B(p.father);
-
-   if(!mother||!father)continue;
-
-   const elapsed=g.day-p.start;
-
-   info(maternity,
-    "家庭 "+p.family+" · "+lifeName054B(mother)+
-    " 與 "+lifeName054B(father)+
-    "\n進度："+elapsed+" / 22 日"+
-    "\n預期出生："+dateLife054B(p.due)+
-    "\n狀態："+(elapsed<7?"初期":elapsed<15?"中期":"後期")
-   );
-  }
-
-  if(!pregnancies.length)info(maternity,"目前沒有家庭
+   info(root,"⚠ "+con

@@ -1,4 +1,25 @@
-);
+nt-size:10px";
+ note.textContent="開發模式 · 不消耗初始物資";
+ body.append(note);
+ toggle.onclick=()=>{
+  body.hidden=!body.hidden;
+  toggle.textContent=body.hidden?"＋":"－";
+ };
+ root.append(head,body);
+ for(const key of ["pointerdown","pointerup","mousedown","mouseup",
+  "click","dblclick","wheel","touchstart","touchend","contextmenu"]){
+  root.addEventListener(key,e=>e.stopPropagation());
+ }
+ document.body.append(root);
+ instant059.panel={root,body,info,factory,ranch,retry,note};
+}
+
+function refreshPanel059(force=false){
+ if(!instant059.config.panel)return;
+ const now=performance.now();
+ if(!force&&now-instant059.lastPanel<500)return;
+ instant059.lastPanel=now;
+ createPanel059();
  const ui=instant059.panel;
  if(!ui)return;
  const f=industry057.records[0];
@@ -123,23 +144,4 @@ function collect061(list,items,r){
 }
 
 function obstacles061(ignoredKey){
- const list=[];
- if(typeof storage051D!=="undefined")
-  collect061(list,storage051D.sites,6.8);
- if(typeof logistics051A!=="undefined")
-  collect061(list,logistics051A.depots,6.2);
- if(typeof labor051B!=="undefined")
-  collect061(list,labor051B.warehouses,6.8);
- if(typeof supply053A!=="undefined")
-  collect061(list,supply053A.sites,5.5);
- if(typeof industry051C!=="undefined"){
-  collect061(list,industry051C.mines,5.5);
-  collect061(list,industry051C.shores,3.8);
- }
- if(typeof industry057!=="undefined")
-  collect061(list,industry057.records,3.8);
- if(typeof village058!=="undefined")
-  collect061(list,village058.ranches,6.5);
- if(typeof houses!=="undefined")
-  collect061(list,houses,3.6);
- if(typeof
+ c

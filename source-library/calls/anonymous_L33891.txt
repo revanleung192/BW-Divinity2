@@ -1,0 +1,11 @@
+Function: anonymous_L33891
+File ID: anonymous_L33891
+Kind: ArrowFunctionExpression
+Lines: 33891-33891
+Parent: average
+Bytes: 19
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

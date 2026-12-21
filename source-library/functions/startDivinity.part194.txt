@@ -1,4 +1,31 @@
+y"&&!a.grabbed046&&
+   !a.recovering047&&!a.sleeping051G3&&
+   !a.construction053A&&!a.praying052C&&
+   !a.reaction052A&&!unavailable051G3(a)&&
+   !hasTask051G3(r.p));
+ }
 
+ function joinHousehold054B(p,q,family){
+  const a=homeRecord051G3(p),b=homeRecord051G3(q);
+
+  if(!a||!b||!householdReady054B(a)||
+     !householdReady054B(b))return;
+
+  if(a.house&&a.house===b.house)return;
+
+  const available=home051G3.houses.filter(h=>{
+   if(h.tribe!==p.tribe)return false;
+
+   const need=(a.house===h?0:1)+(b.house===h?0:1);
+
+   return freeBed054H(h)>=need;
+  });
+
+  available.sort((u,v)=>{
+   const rank=h=>(h===a.house||h===b.house)?0:1;
+
+   return rank(u)-rank(v)||
+    u.residents.length-v.residents.length;
   });
 
   const target=available[0];
@@ -144,25 +171,4 @@
   for(const life of data.people){
    if(!life||!roster.has(life.id)||lives.has(life.id)||
       !["M","F"].includes(life.sex)||
-      !integer(life.initialAge,18,57)||
-      !integer(life.birthday,0,29)||
-      life.partner!==null&&(!roster.has(life.partner)||
-      life.partner===life.id)||
-      life.family!==null&&!integer(life.family,1,data.nextFamily-1)||
-      !Array.isArray(life.events)||life.events.length>32||
-      !life.events.every(validateEvent)){
-    fail("村民身份");
-   }
-
-   lives.set(life.id,life);
-  }
-
-  const keys=new Set(),coupled=new Set(),families=new Set();
-
-  for(const r of data.relations){
-   if(!r||!roster.has(r.a)||!roster.has(r.b)||
-      r.a>=r.b||
-      roster.get(r.a).tribe!==roster.get(r.b).tribe||
-      !score(r.friendship)||!score(r.ab)||!score(r.ba)||
-      !integer(r.first,0,data.day)||
-      !integer(r.last,r.first,
+      !integer(life.initialAge,18,5

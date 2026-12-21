@@ -1,1 +1,1 @@
-a=>a.kind==="sheep"
+e=>e.stopPropagation()

@@ -3,10 +3,10 @@ File ID: anonymous_L27938
 Kind: ArrowFunctionExpression
 Lines: 27938-27938
 Parent: createPanel059
-Bytes: 22
+Bytes: 29
 Parts: 1
 
 Direct call names:
-.stopPropagation
+focusBuilding059
 
 Possible callers by name:

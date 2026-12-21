@@ -1,4 +1,27 @@
-stant059.started=true;
+e);
+  return false;
+ }
+}
+
+function spawnInstant059(force=false,playerOnly=false){
+ if(instant059.scanning)return;
+ if(!worldReady059())return;
+ const now=performance.now();
+ if(!force&&instant059.started&&now<instant059.nextAttempt)return;
+ instant059.scanning=true;
+ try{
+  instant059.attempts++;
+  const end=playerOnly?1:(instant059.config.both?2:1);
+  let complete=true;
+  for(let tribe=0;tribe<end;tribe++){
+   if(instant059.config.factory){
+    if(!setupFactory059(tribe))complete=false;
+   }else instant059.status[tribe].factory="沿用正常建立";
+   if(instant059.config.ranch){
+    if(!setupRanch059(tribe))complete=false;
+   }else instant059.status[tribe].ranch="沿用正常建立";
+  }
+  instant059.started=true;
     boot061();
   instant059.nextAttempt=now+(complete?10000:
    instant059.attempts<3?1800:15000);
@@ -87,25 +110,4 @@ function createPanel059(){
  });
  body.append(buttons);
  const note=document.createElement("div");
- note.style.cssText="margin-top:6px;color:#a7bdb6;font-size:10px";
- note.textContent="開發模式 · 不消耗初始物資";
- body.append(note);
- toggle.onclick=()=>{
-  body.hidden=!body.hidden;
-  toggle.textContent=body.hidden?"＋":"－";
- };
- root.append(head,body);
- for(const key of ["pointerdown","pointerup","mousedown","mouseup",
-  "click","dblclick","wheel","touchstart","touchend","contextmenu"]){
-  root.addEventListener(key,e=>e.stopPropagation());
- }
- document.body.append(root);
- instant059.panel={root,body,info,factory,ranch,retry,note};
-}
-
-function refreshPanel059(force=false){
- if(!instant059.config.panel)return;
- const now=performance.now();
- if(!force&&now-instant059.lastPanel<500)return;
- instant059.lastPanel=now;
- createPanel059(
+ note.style.cssText="margin-top:6px;color:#a7bdb6;fo

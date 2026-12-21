@@ -1,4 +1,34 @@
-.55)return;
+=wood;
+  r.logs.forEach((g,i)=>g.visible=i<wood);
+ }
+ if(stone!==r.stone){
+  r.stone=stone;
+  r.stones.forEach((g,i)=>g.visible=i<stone);
+ }
+ r.working=false;
+ for(const j of build053B.jobs.values()){
+  if(j.tribe===r.tribe&&j.site===site&&j.phase==="work"){
+   r.working=true;break;
+  }
+ }
+}
+
+function updateIndustry057(dt){
+ if(!Number.isFinite(dt)||dt<=0)return;
+ industry057.time+=dt;
+ industry057.timer+=dt;
+
+ for(const r of industry057.records){
+  if(!r)continue;
+  if(r.working){
+   r.hammer.rotation.z=-.83+.74*Math.sin(industry057.time*5.1);
+   r.hammer.rotation.x=.12*Math.cos(industry057.time*5.1);
+  }else{
+   r.hammer.rotation.z=-1.25;
+   r.hammer.rotation.x=0;
+  }
+ }
+ if(industry057.timer<.55)return;
  industry057.timer=0;
 
  for(let tribe=0;tribe<2;tribe++){
@@ -95,35 +125,4 @@ function overviewIndustry057(nodes,line,text){
   }
  }
  if(industry057.errors[0])
-  text("工場顯示提示："+industry057.errors[0],"#e6ae83");
-}
-
- 
-// DIVINITY_VILLAGE_LIVESTOCK_058
-const village058={
- ranches:[null,null],
- anchors:[null,null],
- nextRanch:[0,0],
- nextFactory:[0,0],
- errors:["",""],
- time:0,
- scan:0,
- turn:0
-};
-
-function planar058(x,z,tribe,padding){
- if(!Number.isFinite(x)||!Number.isFinite(z))return false;
- if(Math.abs(x)>HW-padding||Math.abs(z)>HH-padding)return false;
- if(!walkable051A(x,z,.34))return false;
- if(insideFarm(x,z,1.2))return false;
- if(owner051A({x,z})!==tribe)return false;
- if(typeof bridgeNear048==="function"&&bridgeNear048(x,z,1.5))return false;
- return true;
-}
-
-function ranchSite058(tribe){
-    return getLot062A(tribe,"ranch");
-   }
-
-   function createRanch058(tribe,position){
- const root=new
+  text("工場顯示提示："+industry057.errors[0],"#e6ae

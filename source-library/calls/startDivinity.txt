@@ -1,10 +1,10 @@
 Function: startDivinity
 File ID: startDivinity
 Kind: FunctionDeclaration
-Lines: 501-35006
+Lines: 501-35072
 Parent: GLOBAL
-Bytes: 871715
-Parts: 218
+Bytes: 873774
+Parts: 219
 
 Direct call names:
 $

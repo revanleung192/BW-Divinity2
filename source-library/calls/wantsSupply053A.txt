@@ -1,7 +1,7 @@
 Function: wantsSupply053A
 File ID: wantsSupply053A
 Kind: FunctionDeclaration
-Lines: 24695-24703
+Lines: 24710-24718
 Parent: startDivinity
 Bytes: 223
 Parts: 1
@@ -11,5 +11,5 @@ reservedSupply053A
 
 Possible callers by name:
 acceptHandSupply053A
-anonymous_L25974
+anonymous_L25991
 updateCarrier053A

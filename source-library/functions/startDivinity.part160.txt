@@ -1,4 +1,16 @@
-n(panel,'暫停新增建材供應',()=>{
+');
+  divider();
+  node('strong',panel,'當前住宅工程','color:#f0d294;font-size:14px');
+  line(panel,'工程階段','stage');
+  line(panel,'已交付木材','delivered');
+  const track=node('div',panel,null,
+   'height:8px;background:#071822;border-radius:7px;overflow:hidden;margin:10px 0');
+  refs.fill=node('div',track,null,
+   'height:100%;width:0;background:linear-gradient(90deg,#498e85,#c7d286);transition:width .25s');
+  line(panel,'在途木材（可辨認）','transit');
+  line(panel,'尚欠木材','missing');
+  line(panel,'施工工作記錄','builders');
+  refs.pause=button(panel,'暫停新增建材供應',()=>{
    paused=!paused;refresh();
   });
   refs.pause.style.width='100%';
@@ -82,19 +94,4 @@ n(panel,'暫停新增建材供應',()=>{
   try{
    if(!panel&&!document.getElementById('divinityB04Control'))mount();
    if(!open||document.hidden)return;
-   if(Number.isFinite(dt)&&dt>0)elapsed+=dt;
-   if(elapsed>=.3){elapsed=0;refresh()}
-  }catch(e){warn(e)}
- }
- window.addEventListener('keydown',e=>{
-  if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||
-     e.target?.isContentEditable||
-     /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;
-  if(e.code==='F2'){
-   e.preventDefault();
-   try{toggle()}catch(error){warn(error)}
-  }
- });
- return {block,tick,reset,readB05(){return {reserve,paused}},writeB05(d){reserve=d.reserve;paused=d.paused;if(open)refresh()},refreshB05(){if(open)refresh()}};
-})(function policy100B04(tribe,wood,reserve,paused){
- if(tribe!==0)return
+   if(Number.isFinite(dt)&&dt>0)e

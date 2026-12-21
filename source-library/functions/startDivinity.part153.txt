@@ -1,4 +1,13 @@
-div>'+
+toddler+kid+youth)+' 人</div>'+
+     '<div style="color:#b9d9c5">嬰兒 '+infant+' · 幼童 '+toddler+
+     ' · 兒童 '+kid+' · 少年 '+youth+'</div>'+
+     '<div>懷孕家庭：'+pregnancies.length+' 個</div>'+
+     '<div>最近預產日：'+date(nextBirth)+'</div>'+
+     '<div>最快成年：'+date(nextAdult)+'</div>'+
+     (waiting?'<div style="color:#efc582">等待成年登記：'+waiting+' 人</div>':'')+
+     '<div style="border-top:1px solid #ffffff22;margin-top:7px;padding-top:7px">'+
+     '住宅狀態：'+d.label+'</div>'+
+     '<div>未獲安置：'+d.homeless+' 人</div>'+
      '<div>建築工：'+d.builders+' 人</div>'+
      '</div>';
   }catch(e){
@@ -86,13 +95,4 @@ function draw077RC2(){
   '<div class="wf077job" style="font-size:11px;color:#a5c6bb">'+
   '<span>職業</span><span>實際</span><span></span><span>目標</span><span></span></div>'+
   rows+
-  '<div class="wf077card">已分配目標：'+used+" / "+d.capacity+
-  '<br>餘下可分配名額：'+Math.max(0,remaining)+
-  '<br><small style="color:#a3c4b8">容量包括現有專職及已確認的普通成年村民。</small></div>'+
-  '<div class="wf077row">'+
-  '<button data-op="reset" '+(disabled?"disabled":"")+'>按目前人數</button>'+
-  '<button data-op="apply" class="wf077gold" '+
-  (disabled||remaining<0?"disabled":"")+'>確認調配</button></div>'+
-  '<div class="wf077card" id="wf077msg" style="color:#d9dca7"></div>'+
-  work+build+
-  '<div style="font-size:11px;color:#9ebcb0;margin-
+  '<div class

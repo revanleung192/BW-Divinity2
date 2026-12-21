@@ -1,0 +1,16 @@
+Function: reportCivilization100B10
+File ID: reportCivilization100B10
+Kind: FunctionDeclaration
+Lines: 33925-33950
+Parent: startDivinity
+Bytes: 751
+Parts: 1
+
+Direct call names:
+economicStats055C
+farmPressure100B09
+lockedBuild053B
+reservedSupply053A
+scores055D
+
+Possible callers by name:

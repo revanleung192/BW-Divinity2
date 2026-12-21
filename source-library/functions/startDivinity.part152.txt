@@ -1,4 +1,25 @@
-,4,5,6,7].includes(to))return;
+er(p=>
+  eligibility077RC3(p)===true&&!busy077RC2(p));
+ let worker=null,to=7;
+ if(missing.length){
+  worker=idle.find(p=>p.job===7)||idle.find(surplus);
+  to=missing[0].job;
+ }else{
+  worker=idle.find(surplus);
+ }
+
+ if(!worker){
+  if(counts.every((v,i)=>v===target[i]))
+   w.message="實際職業已符合目前目標。";
+  else if(!data.eligible.length)
+   w.message="已保存目標，但原有成年資格尚未辨認，未強制轉職。";
+  else
+   w.message="已保存目標，等待有資格且閒置的村民。";
+  return;
+ }
+
+ if(![0,1,3,4,5,6,7].includes(worker.job)||
+    ![0,1,3,4,5,6,7].includes(to))return;
  if(worker.job===to)return;
  if(eligibility077RC3(worker)!==true||busy077RC2(worker))return;
  worker.job=to;
@@ -79,13 +100,4 @@ function familyPanel079(){
      '<div>實際總人口：'+(people.length+children.length)+' 人</div>'+
      '<div>正式村民：'+people.length+' 人</div>'+
      '<div>已登記家庭：'+families.size+' 個</div>'+
-     '<div>未成年人口：'+(infant+toddler+kid+youth)+' 人</div>'+
-     '<div style="color:#b9d9c5">嬰兒 '+infant+' · 幼童 '+toddler+
-     ' · 兒童 '+kid+' · 少年 '+youth+'</div>'+
-     '<div>懷孕家庭：'+pregnancies.length+' 個</div>'+
-     '<div>最近預產日：'+date(nextBirth)+'</div>'+
-     '<div>最快成年：'+date(nextAdult)+'</div>'+
-     (waiting?'<div style="color:#efc582">等待成年登記：'+waiting+' 人</div>':'')+
-     '<div style="border-top:1px solid #ffffff22;margin-top:7px;padding-top:7px">'+
-     '住宅狀態：'+d.label+'</div>'+
-     '<div>未獲安置：'+d.homeless+' 人</
+     '<div>未成年人口：'+(infant+

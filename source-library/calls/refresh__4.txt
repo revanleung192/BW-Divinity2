@@ -1,7 +1,7 @@
 Function: refresh
 File ID: refresh__4
 Kind: FunctionDeclaration
-Lines: 25873-25917
+Lines: 25888-25932
 Parent: runtime100B04
 Bytes: 1981
 Parts: 1
@@ -18,8 +18,8 @@ transit
 warn
 
 Possible callers by name:
-anonymous_L25822__2
-anonymous_L25838
+anonymous_L25837__2
+anonymous_L25853
 mount
 mount__2
 onclick__12

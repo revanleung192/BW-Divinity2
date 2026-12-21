@@ -1,7 +1,7 @@
 Function: updateLegacy054H
 File ID: updateLegacy054H
 Kind: FunctionDeclaration
-Lines: 32829-32873
+Lines: 32846-32890
 Parent: startDivinity
 Bytes: 914
 Parts: 1

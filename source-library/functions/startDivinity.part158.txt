@@ -1,4 +1,20 @@
-).readB05();
+estimateNode);
+  const note=document.createElement('div');
+  note.textContent='B05 · 政策隨文明存檔保存，交通預約不寫入世界存檔。';
+  note.style.cssText='font-size:11px;color:#8aafbe;padding-top:7px';
+  box.append(note);
+  for(const child of [...panel.children]){
+   if(child.children.length===0&&
+      (child.textContent.includes('政策於重新讀檔後重設')||
+       child.textContent.includes('V1.0.0 DEV B04 · Candidate')))
+    child.style.display='none';
+  }
+  panel.append(box);
+  refresh();
+ }
+ function refresh(){
+  if(!statusNode)return;
+  const p=core().readB05();
   const wood=civ051.stocks?.[0]?.wood;
   const cost=expansion053.types?.house?.wood;
   const capacity=expansion053.types?.house?.capacity;
@@ -81,26 +97,4 @@
   reserve:valid&&[0,12,24,36,48,60].includes(data.reserve)?data.reserve:0,
   paused:!!(valid&&data.paused===true),
   buffer:!!(valid&&data.buffer===true),
-  manual:!!(valid&&housing&&data.manual===true),
-  latch:!!(valid&&data.buffer===true&&data.latch===true)
- };
-});
- }
- return divinity100B05.instance;
-}
-
-function divinity100B04(){
- if(!divinity100B04.instance){
-  divinity100B04.instance=(function runtime100B04(policy){
- 'use strict';
- const levels=[0,12,24,36,48,60];
- let reserve=0,paused=false,open=false;
- let panel=null,launcher=null,elapsed=0;
- let lastError='',disabled=false;
- let refs={},buttons=[];
- function stock(){
-  const n=civ051.stocks?.[0]?.wood;
-  return Number.isFinite(n)?n:null;
- }
- function block(t){
-  if(disabled||t!==0
+ 

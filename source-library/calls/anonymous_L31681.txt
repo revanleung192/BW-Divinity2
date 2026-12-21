@@ -1,0 +1,11 @@
+Function: anonymous_L31681
+File ID: anonymous_L31681
+Kind: ArrowFunctionExpression
+Lines: 31681-31681
+Parent: childBeds054E
+Bytes: 15
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

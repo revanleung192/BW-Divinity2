@@ -133,10 +133,22 @@ destroyBuild053B(tribe);
   const plan=expansion053.plans[tribe];
 
   let site=supply053A.sites[tribe];
+  /* DIVINITY B08: protect construction identity */
+  const locked100B08=lockedBuild053B(tribe);
+  if(site&&locked100B08&&
+     (!plan||Math.hypot(site.x-plan.x,site.z-plan.z)>.01||
+      !activeSupply053A(tribe))){
+   supply053A.status[tribe]="保留施工中住宅，等待原生工程完成";
+   return;
+  }
 
   if(site&&(!plan||
      Math.hypot(site.x-plan.x,site.z-plan.z)>.01)){
    releaseSite053A(tribe);
+   if(supply053A.sites[tribe]){
+    supply053A.status[tribe]="現有住宅工程仍在使用工地";
+    return;
+   }
    site=null;
   }
 
@@ -158,26 +170,4 @@ destroyBuild053B(tribe);
    drawMarker053(tribe);
   }
 
-  site.angle=plan.angle;
-
-  refreshSupplyVisual053A(site);
-
-  const type=expansion053.types.house;
-
-  supply053A.status[tribe]=
-   site.wood>=type.wood?
-   "✅ 建築材料全部到齊":
-   "正在籌備建築材料";
- }
-
- function reservedSupply053A(tribe,kind,except=null){
-  let count=0;
-
-  for(const [p,j] of supply053A.jobs){
-   if(p!==except&&j.tribe===tribe&&j.kind===kind)count+=cargo093(j);
-  }
-
-  return count;
- }
-
- function wantsSup
+  if(!locked100

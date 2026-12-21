@@ -1,0 +1,12 @@
+Function: anonymous_L30819
+File ID: anonymous_L30819
+Kind: ArrowFunctionExpression
+Lines: 30819-30821
+Parent: populationTest056BP1
+Bytes: 58
+Parts: 1
+
+Direct call names:
+validateMeals051G4
+
+Possible callers by name:

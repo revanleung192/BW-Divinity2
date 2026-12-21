@@ -1,7 +1,7 @@
 Function: jobAvailable055C
 File ID: jobAvailable055C
 Kind: FunctionDeclaration
-Lines: 33834-33851
+Lines: 33851-33868
 Parent: startDivinity
 Bytes: 517
 Parts: 1
@@ -14,5 +14,5 @@ mealAgentBusy051G4
 
 Possible callers by name:
 adjustWork055C
-anonymous_L34100
-anonymous_L34496
+anonymous_L34166
+anonymous_L34562

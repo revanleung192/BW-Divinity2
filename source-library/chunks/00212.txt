@@ -1,4 +1,19 @@
-："+sign(d[k]);
+(trends,names[k]+
+      "\n3 日平均："+report(n3)+
+      "\n7 日平均："+report(n7)+
+      "\n14 日平均："+report(n14),"#dce2bb");
+
+    if(data.length){
+      const chart=document.createElement("div");
+      chart.style.cssText="display:flex;gap:3px;align-items:stretch;"+
+        "height:66px;border-radius:7px;padding:4px;"+
+        "background:linear-gradient(to bottom,#091a23 49%,"+
+        "#58737a 49%,#58737a 51%,#091a23 51%);margin:4px 0 8px";
+      const max=Math.max(1,...data.map(d=>Math.abs(d[k])));
+      for(const d of data){
+        const cell=document.createElement("div");
+        cell.style.cssText="position:relative;flex:1;min-width:2px";
+        cell.title=dateLife054B(d.day)+"："+sign(d[k]);
         const bar=document.createElement("div");
         bar.style.cssText="position:absolute;width:100%;border-radius:2px;"+
           "height:"+Math.max(1,Math.abs(d[k])/max*48)+"%;"+
@@ -80,29 +95,4 @@
     const item=fold(dateLife054B(day.day)+" · 糧食 "+sign(day.food),
       "ledger-day055E-"+day.day);
     if(ledgerValid055E(day.ledger055E)){
-      showLedger(item,day.ledger055E);
-    }else{
-      info(item,"此日只有原有經濟結餘資料。"+
-        "\n🌾 糧食："+sign(day.food)+
-        "\n🪵 木材："+sign(day.wood)+
-        
-        "\n家庭供餐："+day.served+
-        "\n未能供餐："+day.missed);
-    }
-    archive.appendChild(item);
-  }
-  if(!list.length)info(archive,"尚未完成第一個經濟結算日。");
-  if(e.ledgerError055E){
-    info(archive,"帳目系統提示："+e.ledgerError055E,"#eea781");
-  }
-  root.appendChild(archive);
-}
-
-function closeEconomyDay055C(day){
-  const e=getEconomy055C();
-
-  for(let tribe=0;tribe<2;tribe++){
-   const end=resourceEconomy055C(tribe);
-   const start=e.baseline[tribe]||end;
-   const meals=e.daily[tribe];
-
+      showLedger(item,day.ledger05

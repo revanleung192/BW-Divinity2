@@ -1,4 +1,24 @@
-.push("預留墓位："+c.sites.length);
+ndustry057!=="undefined")
+   existing=industry057.records&&industry057.records[0];
+  if(kind==="ranch"&&typeof village058!=="undefined")
+   existing=village058.ranches&&village058.ranches[0];
+  if(kind==="cemetery")existing=village061.cemeteries[0];
+  const actual=point061(existing);
+  const err=village061.errors[0].get(kind);
+  const label=specs061[kind].label;
+  if(existing&&actual){
+   lines.push(label+"：有建築記錄");
+   lines.push("座標 "+actual.x.toFixed(1)+", "+actual.z.toFixed(1));
+  }else if(p){
+   lines.push(label+"：已選址，待確認");
+  }else{
+   lines.push(label+"："+(err||"等待初始化"));
+  }
+ }
+ const c=village061.cemeteries[0];
+ if(c){
+  lines.push("");
+  lines.push("預留墓位："+c.sites.length);
   lines.push("死亡接駁：尚未啟用");
  }
  village061.ui.retry.disabled=!!c;
@@ -132,32 +152,4 @@ function grave062A(tribe){
  if(c&&c.root){
   if(!c.root.parent)scene.add(c.root);
   c.root.updateMatrixWorld(true);
-  return c;
- }
- if(!getLot062A(tribe,"cemetery"))
-  throw Error("未能配置墳場乾土地皮");
- cemetery061(tribe);
- c=village061.cemeteries[tribe];
- if(!c||!c.root)
-  throw Error(village061.errors[tribe].get("cemetery")||
-   "墳場模型建立失敗");
- fixed062A(c.root);
- return c;
-}
-
-function attached062A(root){
- if(!root||!root.visible)return false;
- for(let p=root;p;p=p.parent){
-  if(!p.visible)return false;
-  if(p===scene)return true;
- }
- return false;
-}
-
-function display062A(){
- if(!document.body)return;
- if(!village062A.panel){
-  const root=document.createElement("div");
-  root.id="divinityInitialVillage062A";
-  root.style.cssText="position:fixed;right:12px;top:145px;"+
-   "z-index:945
+  r

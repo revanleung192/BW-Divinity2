@@ -1,0 +1,11 @@
+Function: anonymous_L28432
+File ID: anonymous_L28432
+Kind: ArrowFunctionExpression
+Lines: 28432-28432
+Parent: getLot062A
+Bytes: 33
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

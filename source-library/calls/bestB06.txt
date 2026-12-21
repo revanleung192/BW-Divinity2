@@ -1,7 +1,7 @@
 Function: bestB06
 File ID: bestB06
 Kind: FunctionDeclaration
-Lines: 25427-25438
+Lines: 25442-25453
 Parent: startDivinity
 Bytes: 355
 Parts: 1

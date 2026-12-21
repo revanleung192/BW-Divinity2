@@ -1,0 +1,11 @@
+Function: anonymous_L27982
+File ID: anonymous_L27982
+Kind: ArrowFunctionExpression
+Lines: 27982-27982
+Parent: refreshPanel059
+Bytes: 19
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

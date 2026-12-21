@@ -1,4 +1,25 @@
+7),
+  barrel:new THREE.CylinderGeometry(.205,.195,.51,8),
+  ring:new THREE.CylinderGeometry(.216,.216,.038,8)
+ };
 
+ const settlementMaterials053D={
+  stone:new THREE.MeshStandardMaterial({
+   color:0x968a74,roughness:1,flatShading:true
+  }),
+  soil:new THREE.MeshStandardMaterial({
+   color:0xa78a5c,roughness:1,flatShading:true,
+   side:THREE.DoubleSide,polygonOffset:true,
+   polygonOffsetFactor:-2,polygonOffsetUnits:-2
+  }),
+  wood:new THREE.MeshStandardMaterial({
+   color:0x865634,roughness:1,flatShading:true
+  }),
+  barrel:new THREE.MeshStandardMaterial({
+   color:0x99683c,roughness:1,flatShading:true
+  }),
+  iron:new THREE.MeshStandardMaterial({
+   color:0x5c5a50,roughness:.9,flatShading:true
   })
  };
 
@@ -156,40 +177,4 @@
 
     if(!Number.isFinite(y)||y<.52||y>25)return false;
 
-    positions.push(x,y+.045,z);
-   }
-
-   if(i){
-    const k=i*2;
-    indices.push(k-2,k-1,k,k,k-1,k+1);
-   }
-  }
-
-  const geometry=new THREE.BufferGeometry();
-
-  geometry.setAttribute("position",
-   new THREE.Float32BufferAttribute(positions,3)
-  );
-
-  geometry.setIndex(indices);
-  geometry.computeVertexNormals();
-  geometry.computeBoundingSphere();
-
-  const m=new THREE.Mesh(geometry,settlementMaterials053D.soil);
-
-  m.raycast=()=>{};
-  m.receiveShadow=true;
-  m.userData.road053D=true;
-  m.userData.fixed=true;
-
-  settlement053D.root.add(m);
-  return true;
- }
-
- function roadJob053D(task){
-  const from=task.from,to=task.to;
-
-  if(!roadSafe053D(from.x,from.z)||
-     !roadSafe053D(to.x,to.z))return null;
-
-  const d
+    positions.pu

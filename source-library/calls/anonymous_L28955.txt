@@ -1,14 +1,11 @@
 Function: anonymous_L28955
 File ID: anonymous_L28955
 Kind: ArrowFunctionExpression
-Lines: 28955-28966
-Parent: validateBuild053B
-Bytes: 289
+Lines: 28955-28959
+Parent: snapshotBuild053B
+Bytes: 95
 Parts: 1
 
 Direct call names:
-.hypot
-.isFinite
-fail
 
 Possible callers by name:

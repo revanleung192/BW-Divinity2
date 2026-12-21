@@ -1,0 +1,11 @@
+Function: anonymous_L32273
+File ID: anonymous_L32273
+Kind: ArrowFunctionExpression
+Lines: 32273-32273
+Parent: snapshotNewLife054E
+Bytes: 11
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

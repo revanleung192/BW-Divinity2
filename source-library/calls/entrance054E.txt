@@ -1,7 +1,7 @@
 Function: entrance054E
 File ID: entrance054E
 Kind: FunctionDeclaration
-Lines: 32025-32035
+Lines: 32042-32052
 Parent: startDivinity
 Bytes: 251
 Parts: 1

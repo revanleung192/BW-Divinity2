@@ -1,11 +1,14 @@
 Function: anonymous_L34362
 File ID: anonymous_L34362
 Kind: ArrowFunctionExpression
-Lines: 34362-34362
-Parent: render
-Bytes: 16
+Lines: 34362-34363
+Parent: quotaOpen056A
+Bytes: 69
 Parts: 1
 
 Direct call names:
+install
+quotaPeople056A
+quotaPreset056A
 
 Possible callers by name:

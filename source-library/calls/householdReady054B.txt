@@ -1,7 +1,7 @@
 Function: householdReady054B
 File ID: householdReady054B
 Kind: FunctionDeclaration
-Lines: 31093-31102
+Lines: 31110-31119
 Parent: startDivinity
 Bytes: 280
 Parts: 1

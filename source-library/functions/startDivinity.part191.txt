@@ -1,4 +1,34 @@
-+String(e?.message||e));failed++;
+))return true;
+  return false;
+}
+
+function kinGuard056BP1(p,q){
+  const g=getGeneration054B();
+  return related056BP1(
+    p.id,q.id,id=>g.people.get(String(id))
+  );
+}
+
+function checkRoster056BP1(list){
+  if(!Array.isArray(list)||list.length>10000)
+    throw Error("人口測試名冊格式無效。");
+  for(let i=0;i<list.length;i++){
+    const p=list[i];
+    if(!p||p.id!==i||![0,1].includes(p.tribe))
+      throw Error("測試名冊身份無效："+i);
+  }
+  return list;
+}
+
+function populationTest056BP1(){
+  const lines=[];
+  let passed=0,failed=0;
+  function test(name,callback){
+    try{
+      callback();
+      lines.push("✓ "+name);passed++;
+    }catch(e){
+      lines.push("✗ "+name+"："+String(e?.message||e));failed++;
     }
   }
   function require(ok,message){
@@ -109,22 +139,4 @@
       x.people.pop();
       reject(()=>validateWitness052B(x,1,roster));
     });
-    test("拒絕錯誤信仰身份",()=>{
-      const x=clone(faith);
-      x.people[id].id=0;
-      reject(()=>validateFaith052C(x,1,roster,roster));
-    });
-    test("保留原有固定名冊防護",()=>{
-      reject(()=>validateMeals051G4(meals,roster));
-    });
-    test("親屬關係保護演算",()=>{
-      const relatives=new Map([
-        [0,{}],[1,{}],[2,{}],[3,{}],
-        [4,{origin056B:{mother:0,father:1}}],
-        [5,{origin056B:{mother:0,father:1}}],
-        [6,{origin056B:{mother:4,father:3}}],
-        [7,{origin056B:{mother:0,father:2}}]
-      ]);
-      const lookup=id=>relatives.get(id);
-      require(related056BP1(0,4,lookup),"父母未受保護");
-      require(related056BP1(4,5,looku
+    test(

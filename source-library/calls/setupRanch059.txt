@@ -1,7 +1,7 @@
 Function: setupRanch059
 File ID: setupRanch059
 Kind: FunctionDeclaration
-Lines: 27792-27819
+Lines: 27809-27836
 Parent: startDivinity
 Bytes: 699
 Parts: 1

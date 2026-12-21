@@ -1,0 +1,11 @@
+Function: anonymous_L28702
+File ID: anonymous_L28702
+Kind: ArrowFunctionExpression
+Lines: 28702-28702
+Parent: assignBuilder053B
+Bytes: 19
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

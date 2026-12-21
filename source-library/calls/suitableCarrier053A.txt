@@ -1,7 +1,7 @@
 Function: suitableCarrier053A
 File ID: suitableCarrier053A
 Kind: FunctionDeclaration
-Lines: 24705-24735
+Lines: 24720-24750
 Parent: startDivinity
 Bytes: 794
 Parts: 1
@@ -15,5 +15,5 @@ mealBusy051G4
 mealNight051G4
 
 Possible callers by name:
-anonymous_L26000
+anonymous_L26017
 updateCarrier053A

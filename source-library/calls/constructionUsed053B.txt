@@ -1,7 +1,7 @@
 Function: constructionUsed053B
 File ID: constructionUsed053B
 Kind: FunctionDeclaration
-Lines: 26753-26755
+Lines: 26770-26772
 Parent: startDivinity
 Bytes: 97
 Parts: 1

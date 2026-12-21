@@ -1,4 +1,40 @@
-}
+]="";
+ if(tribe===0)refreshInfluence074();
+
+   updateLights051G3(true);
+
+   if(tribe===0){
+    notify("🏠 新住宅正式落成！住宅容量增加 4 人。");
+   }
+
+  }catch(error){
+   if(!registered&&entry){
+    removeEntry053C(entry);
+    rebuildNavigation();
+   }
+
+   if(registered){
+    housing053C.status[tribe]="住宅已登記，工地清理需要檢查";
+   }
+
+   throw error;
+
+  }finally{
+   housing053C.processing=false;
+  }
+ }
+
+ function updatePermanentSmoke053C(dt){
+  for(const entry of housing053C.entries){
+   const e=entry.effect;
+   const h=entry.h;
+
+   if(!e||!h)continue;
+
+   if(h.nativeResidential053D===true){
+    for(const item of e.smoke)item.m.visible=false;
+    continue;
+   }
 
    const count=h.residents.filter(r=>
     r.inside&&r.house===h
@@ -139,40 +175,4 @@ if(h&&h.completedHour053D!=null&&(!Number.isFinite(h.completedHour053D)||h.compl
    if(!r.home)continue;
 
    if(!keys.has(r.home)){
-    throw Error("村民所屬住宅不存在："+r.home);
-   }
-
-   if(String(r.key).split(":")[0]!==String(keys.get(r.home))){
-    throw Error("村民與住宅所屬文明不一致。");
-   }
-  }
-
-  return true;
- }
-
- function restoreHousing053C(data){
-  validateHousing053C(data);
-
-  const previous=snapshotHousing053C();
-
-  for(const e of housing053C.entries.slice()){
-   removeEntry053C(e);
-  }
-
-  housing053C.transferred.clear();
-  housing053C.nativeEffect=new WeakSet();
-
-  try{
-   for(const h of data?.houses||[]){
-    createPermanent053C(h);
-   }
-
-   rebuildNavigation();
-
-  }catch(error){
-   for(const e of housing053C.entries.slice()){
-    removeEntry053C(e);
-   }
-
-   for(const h of previous.houses){
-    createPermanent053C
+    throw Error("村民所屬

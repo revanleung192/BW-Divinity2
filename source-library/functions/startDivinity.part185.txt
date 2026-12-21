@@ -1,4 +1,40 @@
-(h);
+住宅不存在："+r.home);
+   }
+
+   if(String(r.key).split(":")[0]!==String(keys.get(r.home))){
+    throw Error("村民與住宅所屬文明不一致。");
+   }
+  }
+
+  return true;
+ }
+
+ function restoreHousing053C(data){
+  validateHousing053C(data);
+
+  const previous=snapshotHousing053C();
+
+  for(const e of housing053C.entries.slice()){
+   removeEntry053C(e);
+  }
+
+  housing053C.transferred.clear();
+  housing053C.nativeEffect=new WeakSet();
+
+  try{
+   for(const h of data?.houses||[]){
+    createPermanent053C(h);
+   }
+
+   rebuildNavigation();
+
+  }catch(error){
+   for(const e of housing053C.entries.slice()){
+    removeEntry053C(e);
+   }
+
+   for(const h of previous.houses){
+    createPermanent053C(h);
    }
 
    rebuildNavigation();
@@ -129,25 +165,4 @@ settlement053D.force=true;
 
  const settlementGeometry053D={
   box:new THREE.BoxGeometry(1,1,1),
-  log:new THREE.CylinderGeometry(.085,.095,.63,7),
-  barrel:new THREE.CylinderGeometry(.205,.195,.51,8),
-  ring:new THREE.CylinderGeometry(.216,.216,.038,8)
- };
-
- const settlementMaterials053D={
-  stone:new THREE.MeshStandardMaterial({
-   color:0x968a74,roughness:1,flatShading:true
-  }),
-  soil:new THREE.MeshStandardMaterial({
-   color:0xa78a5c,roughness:1,flatShading:true,
-   side:THREE.DoubleSide,polygonOffset:true,
-   polygonOffsetFactor:-2,polygonOffsetUnits:-2
-  }),
-  wood:new THREE.MeshStandardMaterial({
-   color:0x865634,roughness:1,flatShading:true
-  }),
-  barrel:new THREE.MeshStandardMaterial({
-   color:0x99683c,roughness:1,flatShading:true
-  }),
-  iron:new THREE.MeshStandardMaterial({
-   color:0x5c5a50,roughness:.9,flatShading:true
+  log:new THREE.CylinderGeometry(.085,.095,.63,

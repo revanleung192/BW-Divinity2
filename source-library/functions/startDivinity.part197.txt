@@ -1,4 +1,45 @@
- w.history.push({
+(){
+  if(!newLife054E){
+   const root=new THREE.Group();
+   root.name="Family population 054E";
+   scene.add(root);
+
+   newLife054E={
+    root,
+    children:[],
+    pregnancies:[],
+    lastBirth:new Map(),
+    models:new Map(),
+    history:[],
+    opened:new Set(),
+    next:1,
+    lastDay:null,
+    timer:0,
+    clock:0,
+    error:"",
+    geometry:null,
+    materials:new Map()
+   };
+  }
+
+  return newLife054E;
+ }
+
+ 
+function childAge054E(c){
+  return ageFromBirth079(c.bornDay,getGeneration054B().day);
+}
+
+
+ function childIndex054E(age){
+  return age<3?0:age<7?1:age<13?2:age<18?3:4;
+ }
+
+ function recordNewLife054E(tribe,message,parents=[]){
+  const w=lifeWorld054E();
+  const g=getGeneration054B();
+
+  w.history.push({
    tribe,day:g.day,message:String(message).slice(0,240)
   });
 
@@ -135,38 +176,4 @@
    "採集者","農夫","伐木工","採礦者","搬運工","建築工","祭司"
   ];
 
-  const child={
-   id:"child-"+id,
-   serial:id,
-   family:pregnancy.family,
-   tribe:pregnancy.tribe,
-   mother:mother.id,
-   father:father.id,
-   name:childName054E(id,sex),
-   sex,
-   bornDay:day,
-   home:pregnancy.home,
-   aspiration:occupations[
-    Math.floor(seedLife054B(id,91)*occupations.length)
-   ]
-  };
-
-  w.children.push(child);
-  w.lastBirth.set(pregnancy.family,day);
-
-  recordNewLife054E(
-   child.tribe,
-   "👶 "+lifeName054B(mother)+" 與 "+
-   lifeName054B(father)+" 迎來了"+
-   (sex==="F"?"女兒":"兒子")+" "+child.name+"！",
-   [mother,father]
-  );
-
-  return true;
- }
-
- function processNewDay054E(day){
-  const w=lifeWorld054E();
-  const g=getGeneration054B();
-
-  for(let i=w.pregn
+  const

@@ -1,7 +1,7 @@
 Function: restoreHousing053C
 File ID: restoreHousing053C
 Kind: FunctionDeclaration
-Lines: 29636-29677
+Lines: 29653-29694
 Parent: startDivinity
 Bytes: 794
 Parts: 1

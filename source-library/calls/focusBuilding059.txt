@@ -1,7 +1,7 @@
 Function: focusBuilding059
 File ID: focusBuilding059
 Kind: FunctionDeclaration
-Lines: 27866-27884
+Lines: 27883-27901
 Parent: startDivinity
 Bytes: 585
 Parts: 1
@@ -20,5 +20,5 @@ cameraPair059
 terrain
 
 Possible callers by name:
-anonymous_L27920
-anonymous_L27921
+anonymous_L27937
+anonymous_L27938

@@ -1,4 +1,24 @@
+r(a=>a.kind==="cow").length+" 隻");
+  line("🐑 羊群",animals.filter(a=>a.kind==="sheep").length+" 隻");
+  line("低頭吃草",animals.filter(a=>a.mode==="graze").length+" 隻");
+  line("自由活動",animals.filter(a=>a.mode==="walk").length+" 隻");
+  line("休息中",animals.filter(a=>a.mode==="rest").length+" 隻");
+  text("牧場目前為生活模擬，尚未計算牲畜糧食產出。","#a6c9b1");
+ }
+ if(village058.errors[0])
+  text("設施提示："+village058.errors[0],"#ebbc86");
+}
 
+ 
+// DIVINITY_INSTANT_VILLAGE_059
+const instant059={
+ config:{"factory":true,"ranch":true,"both":true,"panel":true},
+ started:false,
+ generation:0,
+ nextAttempt:0,
+ attempts:0,
+ lastPanel:0,
+ scanning:false,
  panel:null,
  status:[
   {factory:"等待初始化",ranch:"等待初始化"},
@@ -113,28 +133,4 @@ function setupRanch059(tribe){
   ranch.root.name="V059 初始畜牧場";
   village058.ranches[tribe]=ranch;
   status.ranch="已建立";
-  errors.ranch="";
-  return true;
- }catch(e){
-  status.ranch="建立失敗";
-  errors.ranch=String(e.message||e);
-  console.warn("V059 ranch",e);
-  return false;
- }
-}
-
-function spawnInstant059(force=false,playerOnly=false){
- if(instant059.scanning)return;
- if(!worldReady059())return;
- const now=performance.now();
- if(!force&&instant059.started&&now<instant059.nextAttempt)return;
- instant059.scanning=true;
- try{
-  instant059.attempts++;
-  const end=playerOnly?1:(instant059.config.both?2:1);
-  let complete=true;
-  for(let tribe=0;tribe<end;tribe++){
-   if(instant059.config.factory){
-    if(!setupFactory059(tribe))complete=false;
-   }else instant059.status[tribe].factory="沿用正常建立";
-   if(instant05
+  err

@@ -1,4 +1,39 @@
+宅施工完成，正在進行落成檢查。");
+ }
+}
 
+function builderPose053B(a,target){
+  const j=a.builder053B;
+
+  if(!j||j.phase!=="work"||
+     a.grabbed046||a.recovering047||
+     a.sleeping051G3)return;
+
+  const swing=a.buildSwing053B||0;
+
+  target.x0=-.36;
+  target.x1=-.65-swing*1.26;
+  target.z0=.12;
+  target.z1=-.16;
+  target.head=.12+swing*.09;
+ }
+
+ function updateBuilder053B(p,j,dt){
+  const a=p.agent;
+  const site=supply053A.sites[j.tribe];
+  const pr=build053B.projects[j.tribe];
+
+  if(!pr||pr.site!==j.site||site!==j.site||
+     pr.completed||p.tribe!==j.tribe||
+     site.wood<12||
+     !eligibleBuilder053B(p)){
+   stopBuilder053B(p);
+   return;
+  }
+
+  j.age+=dt;
+
+  if(j.phase==="walk"){
    if(j.age>travelBudget074(j,a,Math.max(.8,(a.speed||1.5)*.90),55)){
     stopBuilder053B(p);
     return;
@@ -148,23 +183,4 @@
   const meter=uiNode052A("div","");
 
   uiMeter052A(meter,"建築進度",progress,"#deb06f");
-  nodes.push(meter);
-
-  line("實際進度",progress.toFixed(1)+"%");
-  line("已使用木材",used.wood+" / 12");
-
-  line("工地剩餘木材",Math.max(0,(site?.wood||0)-used.wood));
-
-  line("等效施工進度",(pr?.seconds||0).toFixed(1)+" 秒");
-
-  line("實際施工",wfActive.length+" / 5 人");
-     line("前往工地",wfWalking.length+" 人");
-     line("施工效率",Math.round(wfBuilderRates[Math.min(5,wfActive.length)]*100)+"%");
-     for(const j of wfCrew){
-      line(j.phase==="work"?"🔨 施工中":"🚶 前往工地",
-       String(j.p.name||("村民 "+j.p.id)));
-     }
-     text(build053B.status[0],"#b8d8b1");
-
-  if(pr?.completed){
-   text("住宅施工完成，正在檢查永久住宅
+  

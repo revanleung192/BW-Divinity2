@@ -3,9 +3,10 @@ File ID: anonymous_L28544
 Kind: ArrowFunctionExpression
 Lines: 28544-28544
 Parent: display062A
-Bytes: 19
+Bytes: 22
 Parts: 1
 
 Direct call names:
+.stopPropagation
 
 Possible callers by name:

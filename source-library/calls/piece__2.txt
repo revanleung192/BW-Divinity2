@@ -1,7 +1,7 @@
 Function: piece
 File ID: piece__2
 Kind: FunctionDeclaration
-Lines: 26769-26779
+Lines: 26786-26796
 Parent: hammer053B
 Bytes: 212
 Parts: 1
@@ -11,6 +11,6 @@ Direct call names:
 .set
 
 Possible callers by name:
-anonymous_L26622
+anonymous_L26639
 buildHouseStages053B
 hammer053B

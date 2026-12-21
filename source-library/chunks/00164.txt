@@ -1,4 +1,19 @@
-.paused;if(open)refresh()},refreshB05(){if(open)refresh()}};
+if(!panel&&!document.getElementById('divinityB04Control'))mount();
+   if(!open||document.hidden)return;
+   if(Number.isFinite(dt)&&dt>0)elapsed+=dt;
+   if(elapsed>=.3){elapsed=0;refresh()}
+  }catch(e){warn(e)}
+ }
+ window.addEventListener('keydown',e=>{
+  if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||
+     e.target?.isContentEditable||
+     /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;
+  if(e.code==='F2'){
+   e.preventDefault();
+   try{toggle()}catch(error){warn(error)}
+  }
+ });
+ return {block,tick,reset,readB05(){return {reserve,paused}},writeB05(d){reserve=d.reserve;paused=d.paused;if(open)refresh()},refreshB05(){if(open)refresh()}};
 })(function policy100B04(tribe,wood,reserve,paused){
  if(tribe!==0)return false;
  if(paused)return true;
@@ -19,6 +34,8 @@ function assignSupply053A(tribe){
   const store=storage051D.sites[tribe];
 
   if(!site||!activeSupply053A(tribe))return;
+  /* DIVINITY B08: full sites do not need new deliveries */
+  if(site.wood>=expansion053.types.house.wood)return;
 
   if(!store||!Number.isFinite(store.pickupX)||
      !Number.isFinite(store.pickupZ)){
@@ -141,44 +158,4 @@ function assignSupply053A(tribe){
   const label="木材";
 
   p.activity=j.loaded?
-   "搬運 "+cargo093(j)+" 份"+label+"至住宅工地":
-   "前往中央倉庫領取"+label;
-
-  if(result!==1)return;
-
-  if(Math.hypot(
-   a.x-j.target.x,a.z-j.target.z
-  )>1.08){
-   cancelSupply053A(p,true);
-   return;
-  }
-
-  if(j.phase==="pickup"){
-   const stock=civ051.stocks[j.tribe];
-
-   if(stock[j.kind]<1){
-    cancelSupply053A(p,true);
-    return;
-   }
-
-   const goal={
-    x:site.x+Math.sin(site.angle)*3.38,
-    z:site.z+Math.cos(site.angle)*3.38
-   };
-
-   const path=route051A(a,goal,.85);
-
-   if(!path){
-    cancelSupply053A(p,true);
-    return;
-   }
-
-   const model=materialModel053A(j.kind);
-
-   model.position.set(0,1.02,.47);
-
-   if(j.kind==="wood")model.scale.setScalar(.88);
-
-   a.g.add(model);
-
-   cons
+   "搬運 "+c

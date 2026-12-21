@@ -1,7 +1,7 @@
 Function: integer
 File ID: integer__4
 Kind: ArrowFunctionExpression
-Lines: 31242-31243
+Lines: 31259-31260
 Parent: validateGenerations054B
 Bytes: 56
 Parts: 1

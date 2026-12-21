@@ -1,7 +1,7 @@
 Function: fixed062A
 File ID: fixed062A
 Kind: FunctionDeclaration
-Lines: 28422-28429
+Lines: 28439-28446
 Parent: startDivinity
 Bytes: 188
 Parts: 1

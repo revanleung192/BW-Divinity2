@@ -1,7 +1,7 @@
 Function: updateHousing053C
 File ID: updateHousing053C
 Kind: FunctionDeclaration
-Lines: 29501-29556
+Lines: 29518-29573
 Parent: startDivinity
 Bytes: 1228
 Parts: 1

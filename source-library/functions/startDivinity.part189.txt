@@ -1,4 +1,45 @@
-"村民 "+(Number(p.id)+1)));
+NS_054B
+
+ var generation054B;
+
+ function getGeneration054B(){
+  if(!generation054B){
+   generation054B={
+    ready:false,
+    day:0,
+    previous:null,
+    people:new Map(),
+    relations:new Map(),
+    history:[],
+    nextFamily:1,
+    timer:0,
+    housingTimer:0,
+    effectTimer:0,
+    hearts:[],
+    texture:null,
+    open:new Set(),
+    error:""
+   };
+  }
+
+  return generation054B;
+ }
+
+ function seedLife054B(n,salt=0){
+  const v=Math.sin((n+1)*127.1+(salt+1)*311.7)*43758.5453123;
+  return v-Math.floor(v);
+ }
+
+ function identityLife054B(p){
+  return String(p.id);
+ }
+
+ function pairKey054B(a,b){
+  return a<b?a+":"+b:b+":"+a;
+ }
+
+ function lifeName054B(p){
+  return String(p.name||p.agent?.name||("村民 "+(Number(p.id)+1)));
  }
 
  function createLife054B(p){
@@ -140,47 +181,4 @@ function advanceCalendar054B(){
       for(const p of civ051.people){
         const life=lifeRecord054B(p);
         if(!life)continue;
-        const age=ageAtDay079(life,g.day);
-        const previous=ageAtDay079(life,g.day-1);
-        if(age<=previous)continue;
-        eventLife054B(
-          p.tribe,
-          "🎂 "+lifeName054B(p)+" 今天滿 "+age+" 歲。",
-          [p],true
-        );
-      }
-    }
-  }
-  g.previous=hour;
-}
-
-
- function getRelation054B(p,q){
-  const g=getGeneration054B();
-  const a=Math.min(p.id,q.id),b=Math.max(p.id,q.id);
-  const key=pairKey054B(a,b);
-
-  let r=g.relations.get(key);
-
-  if(!r){
-   r={
-    a,b,
-    friendship:0,
-    ab:0,ba:0,
-    first:g.day,
-    last:g.day,
-    today:0,
-    status:0,
-    since:0,
-    family:null,
-    contacts:0,
-    heartCooldown:0
-   };
-
-   g.relations.set(key,r);
-  }
-
-  return r;
- }
-
- function elig
+        const age=ageAtDay079(li

@@ -1,4 +1,29 @@
-ply053A(tribe,kind,except=null){
+B08)site.angle=plan.angle;
+
+  refreshSupplyVisual053A(site);
+
+  const type=expansion053.types.house;
+
+  supply053A.status[tribe]=
+   site.wood>=type.wood?
+   (locked100B08?
+     (build053B.projects[tribe]?.completed?
+      "住宅施工完成，等待落成登記":"住宅施工進行中"):
+     "建材全部到齊，等待建築工"):
+   "正在籌備建築材料";
+ }
+
+ function reservedSupply053A(tribe,kind,except=null){
+  let count=0;
+
+  for(const [p,j] of supply053A.jobs){
+   if(p!==except&&j.tribe===tribe&&j.kind===kind)count+=cargo093(j);
+  }
+
+  return count;
+ }
+
+ function wantsSupply053A(tribe,kind,except=null){
 if(kind!=="wood")return false;
 
   const s=supply053A.sites[tribe];
@@ -124,28 +149,4 @@ function busy077RC2(p){
  if(!activity)return true;
  if(!/等待|閒置|休息|短暫停留|自由活動|待命|沒有工作|散步/.test(activity))
   return true;
- if(/睡|進食|早餐|午餐|晚餐|搬運|運送|砍伐|伐木|採集|捕魚|施工|收割|祈禱/.test(activity))
-  return true;
- return false;
-}
-
-function persist077RC2(){
- const w=workforce077RC2;
- try{
-  localStorage.setItem(w.key,JSON.stringify({
-   targets:w.targets,version:1
-  }));
- }catch(e){
-  w.message="本機儲存不可用；本次設定只在目前遊戲有效";
- }
-}
-
-function load077RC2(){
- const w=workforce077RC2;
- const p=people077RC2();
- if(!p.length)return false;
- w.targets=count077RC2(p);
- try{
-  const saved=JSON.parse(localStorage.getItem(w.key)||"null");
-  if(saved&&saved.version===1&&Array.isArray(saved.targets)&&
-     saved.targets.length===6&
+ if(/睡|進食|早餐|午餐|晚餐|搬運|運送|砍伐|伐木|採集|捕魚|施

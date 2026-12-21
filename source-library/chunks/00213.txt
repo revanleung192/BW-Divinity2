@@ -1,3 +1,29 @@
+5E);
+    }else{
+      info(item,"此日只有原有經濟結餘資料。"+
+        "\n🌾 糧食："+sign(day.food)+
+        "\n🪵 木材："+sign(day.wood)+
+        
+        "\n家庭供餐："+day.served+
+        "\n未能供餐："+day.missed);
+    }
+    archive.appendChild(item);
+  }
+  if(!list.length)info(archive,"尚未完成第一個經濟結算日。");
+  if(e.ledgerError055E){
+    info(archive,"帳目系統提示："+e.ledgerError055E,"#eea781");
+  }
+  root.appendChild(archive);
+}
+
+function closeEconomyDay055C(day){
+  const e=getEconomy055C();
+
+  for(let tribe=0;tribe<2;tribe++){
+   const end=resourceEconomy055C(tribe);
+   const start=e.baseline[tribe]||end;
+   const meals=e.daily[tribe];
+
    e.history[tribe].push({
     day,
     food:end.food-start.food,
@@ -129,29 +155,6 @@ function policy055D(s){
     days<4?"🟡 糧食補充":"🟢 正常發展";
 }
 
-function scores055D(tribe,s){
-  const m=s.materials;
-  const t=trend055D(tribe);
-  const days=s.status.days;
-  const list=[];
-  const add=(job,score,reason)=>{
-    if(score>0)list.push({job,score:Math.round(score),reason});
-  };
-  if(days<1){
-    add(0,100,"糧食不足一日");
-  }else if(days<2){
-    add(0,98,"糧食不足兩日");
-  }else{
-    if(days<4)add(0,90,"增加日常糧食供應");
-    else if(days<5&&t.food3!==null&&t.food3<0)
-      add(0,65,"近期糧食儲備下降");
-
-    const project=build053B.projects[tribe];
-    if(s.site&&s.site.wood>=12&&
-      s.builders===0&&!project?.completed){
-      add(5,86,"住宅建材齊備，需要建築工");
-    }
-    if(s.planned&&s.porters===0&&
-      ((m.needWood>0&&s.resources.wood>=1)||
-       false)){
-    
+function farmPressure100B09(tribe,s){
+  const result={
+   tot

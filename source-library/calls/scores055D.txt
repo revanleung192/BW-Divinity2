@@ -1,18 +1,20 @@
 Function: scores055D
 File ID: scores055D
 Kind: FunctionDeclaration
-Lines: 33891-33926
+Lines: 33952-33992
 Parent: startDivinity
-Bytes: 1106
+Bytes: 1288
 Parts: 1
 
 Direct call names:
 .min
 .sort
 add
+farmPressure100B09
 trend055D
 
 Possible callers by name:
 adaptivePanel055D
 adjustWork055C
 jobDemand055C
+reportCivilization100B10

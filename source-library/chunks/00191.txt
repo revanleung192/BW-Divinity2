@@ -1,4 +1,32 @@
-)return;
+on clearSettlement053D(){
+  for(const m of settlement053D.root.children.slice()){
+   settlement053D.root.remove(m);
+
+   if(m.userData.road053D)m.geometry.dispose();
+  }
+
+  settlement053D.queue.length=0;
+  settlement053D.active=null;
+  settlement053D.counts=[0,0];
+  settlement053D.skipped=[0,0];
+ }
+
+ function refreshSettlement053D(){
+  clearSettlement053D();
+
+  for(const h of home051G3.houses){
+   decorateSettlement053D(h);
+  }
+
+  queueRoads053D(0);
+  queueRoads053D(1);
+ }
+
+ function updateSettlement053D(dt){
+  if(!home051G3.ready||settlement053D.disabled||
+     state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     typeof memory050!=="undefined"&&memory050?.open)return;
 
   try{
    settlement053D.timer+=Math.min(.15,dt);
@@ -114,45 +142,4 @@
   if(!added.length){
    const empty=document.createElement("div");
    empty.textContent="暫時沒有自主興建的住宅。";
-   empty.style.cssText="font-size:11px;color:#b9c9b3;padding:8px";
-   details.appendChild(empty);
-  }
-
-  nodes.push(details);
- }
-
-
-// DIVINITY_GENERATIONS_054B
-
- var generation054B;
-
- function getGeneration054B(){
-  if(!generation054B){
-   generation054B={
-    ready:false,
-    day:0,
-    previous:null,
-    people:new Map(),
-    relations:new Map(),
-    history:[],
-    nextFamily:1,
-    timer:0,
-    housingTimer:0,
-    effectTimer:0,
-    hearts:[],
-    texture:null,
-    open:new Set(),
-    error:""
-   };
-  }
-
-  return generation054B;
- }
-
- function seedLife054B(n,salt=0){
-  const v=Math.sin((n+1)*127.1+(salt+1)*311.7)*43758.5453123;
-  return v-Math.floor(v);
- }
-
- function identityLife054B(p){
-  return String(p.id);
+   empty.styl

@@ -1,4 +1,25 @@
-+
+生、關係及家庭","root");
+
+  const males=people.filter(p=>lifeRecord054B(p)?.sex==="M").length;
+
+  const average=people.reduce((sum,p)=>
+   sum+currentAge054B(lifeRecord054B(p)),0
+  )/Math.max(1,people.length);
+
+  info(root,"🗓️ 人生曆："+dateLife054B(g.day),"#ecd09b");
+  info(root,"👥 人口："+people.length+
+   " 人　男性："+males+"　女性："+(people.length-males));
+
+  info(root,"平均年齡："+average.toFixed(1)+" 歲");
+
+  const together=married.filter(r=>{
+   const a=homeRecord051G3(byId.get(r.a));
+   const b=homeRecord051G3(byId.get(r.b));
+
+   return a?.house&&a.house===b?.house;
+  }).length;
+
+  info(root,"❤️ 戀人："+relations.filter(r=>r.status===1).length+
    " 對　💍 已婚："+married.length+" 對");
 
   info(root,"🏠 共同居住："+together+" 戶");
@@ -120,45 +141,4 @@ function stage054E(age){
 
  var newLife054E;
 
- function lifeWorld054E(){
-  if(!newLife054E){
-   const root=new THREE.Group();
-   root.name="Family population 054E";
-   scene.add(root);
-
-   newLife054E={
-    root,
-    children:[],
-    pregnancies:[],
-    lastBirth:new Map(),
-    models:new Map(),
-    history:[],
-    opened:new Set(),
-    next:1,
-    lastDay:null,
-    timer:0,
-    clock:0,
-    error:"",
-    geometry:null,
-    materials:new Map()
-   };
-  }
-
-  return newLife054E;
- }
-
- 
-function childAge054E(c){
-  return ageFromBirth079(c.bornDay,getGeneration054B().day);
-}
-
-
- function childIndex054E(age){
-  return age<3?0:age<7?1:age<13?2:age<18?3:4;
- }
-
- function recordNewLife054E(tribe,message,parents=[]){
-  const w=lifeWorld054E();
-  const g=getGeneration054B();
-
- 
+ function lifeWorld054E

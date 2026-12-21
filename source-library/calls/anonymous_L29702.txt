@@ -1,0 +1,11 @@
+Function: anonymous_L29702
+File ID: anonymous_L29702
+Kind: ArrowFunctionExpression
+Lines: 29702-29702
+Parent: overviewHousing053C
+Bytes: 19
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

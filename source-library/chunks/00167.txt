@@ -1,4 +1,29 @@
-t integer=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+otSupply053A(){
+  const transit=[{wood:0,stone:0},{wood:0,stone:0}];
+
+  for(const j of supply053A.jobs.values()){
+   if(j.loaded)transit[j.tribe][j.kind]+=cargo093(j);
+  }
+
+  return {
+   version:1,
+   early:supply053A.early,
+   transit,
+   sites:supply053A.sites.map(s=>s?{
+    tribe:s.tribe,
+    x:s.x,z:s.z,
+    wood:s.wood,stone:s.stone,
+    handWood:s.handWood,handStone:s.handStone
+   }:null)
+  };
+ }
+
+ function validateSupply053A(data,plans){
+ if(data!==undefined&&data!==null&&(!Array.isArray(data.transit)||data.transit.length!==2||!validTransit093HF2(data.transit[0])||!validTransit093HF2(data.transit[1])))throw Error("建築在途材料數量無效。");
+
+  if(data===undefined)return true;
+
+  const integer=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
 
   const fail=()=>{throw Error("住宅工地及搬運材料存檔格式無效。")};
 
@@ -141,44 +166,4 @@ function buildHouseStages053B(T,roofColor){
     flatShading:true
    }));
   }
-  return materials.get(color);
- }
-
- function piece(start,end,x,y,z,w,h,d,color,axis="y",geo=boxGeo){
-  const m=new T.Mesh(geo,material(color));
-
-  m.position.set(x,y,z);
-  m.scale.set(w,h,d);
-  m.castShadow=true;
-  m.receiveShadow=true;
-  m.raycast=()=>{};
-  m.userData.fixed=true;
-
-  root.add(m);
-
-  parts.push({
-   m,start,end,axis,
-   baseY:y,
-   fullX:w,fullY:h,fullZ:d
-  });
-
-  return m;
- }
-
- piece(.01,10,0,.025,0,3.45,.055,3.15,0x9a7753,"x");
-
- for(let i=0;i<6;i++){
-  const col=i%3,row=Math.floor(i/3);
-
-  piece(10+i*20/6,10+(i+1)*20/6,
-   (col-1)*.90,.18,(row-.5)*1.20,
-   .90,.36,1.20,
-   i%2?0x8d8070:0x82756a);
- }
-
- const corners=[
-  [-1.17,-1.025],[1.17,-1.025],
-  [1.17,1.025],[-1.17,1.025]
- ];
-
- corners.for
+  return mate

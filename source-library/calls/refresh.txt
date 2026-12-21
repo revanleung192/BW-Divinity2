@@ -11,8 +11,8 @@ paint
 requestAnimationFrame
 
 Possible callers by name:
-anonymous_L25822__2
-anonymous_L25838
+anonymous_L25837__2
+anonymous_L25853
 mount
 mount__2
 onclick__12

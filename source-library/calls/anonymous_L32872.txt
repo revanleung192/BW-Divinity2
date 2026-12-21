@@ -1,0 +1,13 @@
+Function: anonymous_L32872
+File ID: anonymous_L32872
+Kind: ArrowFunctionExpression
+Lines: 32872-32874
+Parent: updateLegacy054H
+Bytes: 72
+Parts: 1
+
+Direct call names:
+childAge054E
+independent054H
+
+Possible callers by name:

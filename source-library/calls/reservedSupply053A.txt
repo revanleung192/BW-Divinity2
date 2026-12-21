@@ -1,7 +1,7 @@
 Function: reservedSupply053A
 File ID: reservedSupply053A
 Kind: FunctionDeclaration
-Lines: 24685-24693
+Lines: 24700-24708
 Parent: startDivinity
 Bytes: 200
 Parts: 1
@@ -10,7 +10,8 @@ Direct call names:
 cargo093
 
 Possible callers by name:
-anonymous_L25986
+anonymous_L26003
 assignBatch093
+reportCivilization100B10
 updateCarrier053A
 wantsSupply053A

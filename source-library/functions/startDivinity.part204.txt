@@ -1,4 +1,40 @@
-出生兄弟":"同日出生姊妹";
+H();
+
+   s.timer+=Math.min(.15,dt);
+
+   if(s.timer<7)return;
+
+   s.timer=0;
+   const hour=hour051();
+
+   if(hour<7||hour>=18)return;
+
+   const children=lifeWorld054E().children;
+
+   for(let tribe=0;tribe<2;tribe++){
+    const candidates=children.filter(c=>
+     c.tribe===tribe&&childAge054E(c)>=18&&
+     !independent054H(c)
+    ).sort((a,b)=>a.bornDay-b.bornDay);
+
+    for(const c of candidates){
+     if(moveIndependent054H(c))break;
+    }
+   }
+  }catch(e){
+   const message=String(e.message||e);
+
+   if(s.error!==message){
+    console.warn("DIVINITY Legacy",e);
+   }
+
+   s.error=message;
+  }
+ }
+
+ function siblingLabel054H(c,other){
+  if(c.bornDay===other.bornDay){
+   return other.sex==="M"?"同日出生兄弟":"同日出生姊妹";
   }
 
   const older=other.bornDay<c.bornDay;
@@ -140,29 +176,4 @@
 
   info(root,"🗓️ "+dateLife054B(g.day),"#e3c78f");
   info(root,"👥 文明總人口："+p.actual+" 人");
-  info(root,"原有工作人口："+p.people.length+" 人");
-  info(root,"家庭人口："+p.children.length+" 人");
-
-  const bands=[
-   [0,3,"👶 嬰兒"],
-   [3,7,"🧒 幼童"],
-   [7,13,"👦 兒童"],
-   [13,18,"🧑 少年"],
-   [18,45,"👨 成年"],
-   [45,65,"🧔 中年"],
-   [65,80,"👴 老年"],
-   [80,Infinity,"🌳 高齡"]
-  ];
-
-  for(const [min,max,label] of bands){
-   const n=p.ages.filter(a=>a.age>=min&&a.age<max).length;
-   info(root,label+"："+n+" 人");
-  }
-
-  info(root,"平均年齡："+p.average.toFixed(1)+" 歲");
-
-  info(root,"🏠 住宅總容量："+p.capacity+" 人");
-  info(root,"懷孕預留："+p.births.length+" 個床位");
-  info(root,"預計住宅需求："+p.projected+" / "+p.capacity);
-
-  info(root
+  info(root,"原有工作人口："+p.people

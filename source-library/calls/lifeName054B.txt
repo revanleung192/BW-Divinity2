@@ -1,7 +1,7 @@
 Function: lifeName054B
 File ID: lifeName054B
 Kind: FunctionDeclaration
-Lines: 30358-30360
+Lines: 30375-30377
 Parent: startDivinity
 Bytes: 98
 Parts: 1

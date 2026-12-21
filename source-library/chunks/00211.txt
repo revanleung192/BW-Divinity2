@@ -1,4 +1,31 @@
-  delete entry.ledger055E;
+tribe]=ledgerEmpty055E(day+1,end,false);
+}
+
+function ledgerSafe055E(e,fn){
+  try{
+    return fn();
+  }catch(err){
+    const message=String(err?.message||err);
+    if(e.ledgerError055E!==message){
+      console.warn("DIVINITY Ledger",err);
+    }
+    e.ledgerError055E=message;
+    return null;
+  }
+}
+
+function ledgerRestore055E(e,data){
+  e.ledger055E=[null,null];
+  for(let tribe=0;tribe<2;tribe++){
+    const list=e.history[tribe];
+    for(const entry of list){
+      const r=entry.ledger055E;
+      if(!r)continue;
+      if(!ledgerValid055E(r)||r.day!==entry.day||
+        r.served!==entry.served||
+        ["food","wood","stone"].some(k=>
+          Math.abs(entry[k]-(r.previous[k]-r.start[k]))>.001)){
+        delete entry.ledger055E;
       }else{
         entry.ledger055E=ledgerCopy055E(r);
       }
@@ -97,19 +124,4 @@ function ledgerPanel055E(root,fold,info,s,e){
     const data=list.slice(-14);
     const n3=averages(k,3),n7=averages(k,7),n14=averages(k,14);
     const report=n=>n===null?"資料不足":sign(n)+"／日";
-    info(trends,names[k]+
-      "\n3 日平均："+report(n3)+
-      "\n7 日平均："+report(n7)+
-      "\n14 日平均："+report(n14),"#dce2bb");
-
-    if(data.length){
-      const chart=document.createElement("div");
-      chart.style.cssText="display:flex;gap:3px;align-items:stretch;"+
-        "height:66px;border-radius:7px;padding:4px;"+
-        "background:linear-gradient(to bottom,#091a23 49%,"+
-        "#58737a 49%,#58737a 51%,#091a23 51%);margin:4px 0 8px";
-      const max=Math.max(1,...data.map(d=>Math.abs(d[k])));
-      for(const d of data){
-        const cell=document.createElement("div");
-        cell.style.cssText="position:relative;flex:1;min-width:2px";
-        cell.title=dateLife054B(d.day)+"
+    info

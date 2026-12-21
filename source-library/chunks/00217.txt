@@ -1,4 +1,60 @@
-tries[i].input.value=String(draft[i]);
+for(const label of ["職業","現有","目標人數"]){
+    heading.appendChild(el("span",label));
+  }
+  panel.appendChild(heading);
+
+  const entries=[];
+  function set(i,n){
+    draft[i]=Math.max(0,Math.min(9999,Math.trunc(n)||0));
+    entries[i].input.value=String(draft[i]);
+    render();
+  }
+  for(let i=0;i<8;i++){
+    const j=jobs051[i];
+    const row=el("div",undefined,
+      "display:grid;grid-template-columns:1fr 47px 135px;"+
+      "align-items:center;min-height:43px;gap:2px;"+
+      "border-bottom:1px solid #3b57584d;padding:4px 0");
+    row.appendChild(el("div",j.icon+" "+j.name,
+      "font-size:13px;color:#e0e9dc"));
+    const actual=el("div","0","font-size:15px;color:#b7daba");
+    row.appendChild(actual);
+    const controls=el("div",undefined,
+      "display:flex;gap:5px;align-items:center;justify-content:center");
+    let input=null;
+    if(i<7){
+      const minus=btn("−",()=>set(i,draft[i]-1));
+      const plus=btn("+",()=>set(i,draft[i]+1));
+      input=el("input",undefined,
+        "width:54px;box-sizing:border-box;font:14px Microsoft JhengHei;"+
+        "text-align:center;color:#ebd5a9;background:#071b24;"+
+        "border:1px solid #54736c;border-radius:6px;padding:6px 1px");
+      input.type="number";input.min="0";input.max="9999";
+      input.step="1";input.value=String(draft[i]);
+      input.oninput=()=>{
+        const n=input.valueAsNumber;
+        if(Number.isSafeInteger(n)&&n>=0&&n<=9999){
+          draft[i]=n;
+        }
+        render();
+      };
+      input.onchange=()=>set(i,input.valueAsNumber);
+      controls.append(minus,input,plus);
+    }
+    row.appendChild(controls);
+    panel.appendChild(row);
+    entries.push({actual,input,controls});
+  }
+
+  const summary=el("div","",
+    "white-space:pre-line;font-size:12px;line-height:1.85;"+
+    "padding:10px;background:#0a1b24;border-radius:8px;margin:12px 0");
+  panel.appendChild(summary);
+  const presets=el("div",undefined,
+    "display:flex;flex-wrap:wrap;gap:6px;margin:12px 0");
+  function install(v){
+    draft=v.slice();
+    for(let i=0;i<7;i++)entries[i].input.value=String(draft[i]);
     render();
   }
   presets.append(
@@ -50,50 +106,4 @@ tries[i].input.value=String(draft[i]);
     const plan=quotaPlan056A(counts,target);
     values[0].textContent=n;
     values[1].textContent=total;
-    values[2].textContent=remaining<0?
-      "缺 "+(-remaining):String(remaining);
-    values[2].style.color=remaining<0?"#f0a77c":"#afdfb1";
-    mode.textContent=q.active?"👑 玩家指定職業人數":
-      e.enabled[0]?"🧠 原有自主經濟":"👤 未啟用固定配置";
-    bar.replaceChildren();
-    for(let i=0;i<8;i++){
-      const count=target[i];
-      if(count){
-        const segment=el("div");
-        const color="#"+jobs051[i].color.toString(16).padStart(6,"0");
-        segment.style.cssText="flex:"+count+";background:"+color;
-        segment.title=jobs051[i].name+"："+count;
-        bar.appendChild(segment);
-      }
-      entries[i].actual.textContent=counts[i];
-      entries[i].actual.style.color=counts[i]<target[i]?
-        "#f0b588":counts[i]>target[i]?"#a7c8e5":"#a8dbad";
-    }
-    entries[7].controls.textContent="自動："+target[7]+" 人";
-    const pending=plan.excess.reduce((a,b)=>a+b.count,0);
-    const h=hour051();
-    const lines=[
-      "按目前草稿需轉職："+pending+" 人",
-      "已完成職業轉換："+q.changes+" 次"
-    ];
-    if(remaining<0)lines.push("預留未來職業空缺："+(-remaining)+" 人");
-    if(h<7||h>=18)lines.push("目前非轉職時段，等待日間工作時間。");
-    if(q.active&&draft.some((v,i)=>v!==q.target[i]))
-      lines.push("目前為未確認的配置草稿。");
-    if(q.error)lines.push("轉職提示："+q.error);
-    summary.textContent=lines.join("\n");
-    const warnings=[];
-    if(draft[0]+draft[3]===0)
-      warnings.push("⚠ 未安排農夫或漁夫，請留意糧食供應。");
-    if(draft[4]===0)
-      warnings.push("⚠ 未安排搬運工，部分物資可能無法入庫。");
-    if(draft[5]===0)
-      warnings.push("⚠ 未安排建築工，住宅施工可能停頓。");
-    message.textContent=warnings.join("\n");
-  }
-  for(const name of ["pointerdown","pointerup","mousedown",
-    "mouseup","click","dblclick","wheel","contextmenu","keyup"]){
-    dlg.addEventListener(name,event=>event.stopPropagation());
-  }
-  dlg.addEventListener("keydown",event=>{
-    ev
+    values[2].textCont

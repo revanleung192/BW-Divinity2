@@ -1,0 +1,12 @@
+Function: anonymous_L28657
+File ID: anonymous_L28657
+Kind: ArrowFunctionExpression
+Lines: 28657-28658
+Parent: assignBuilder053B
+Bytes: 39
+Parts: 1
+
+Direct call names:
+isBuilder053B
+
+Possible callers by name:

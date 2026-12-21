@@ -1,4 +1,24 @@
-ey||e.metaKey||e.repeat)return;if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;if(typeof memory050!=='undefined'&&memory050?.open)return;e.preventDefault();showPopulationTest056BP1();});
+ overlay.addEventListener("click",e=>{
+    if(e.target===overlay)overlay.remove();
+  });
+  document.body.appendChild(overlay);
+  close.focus();
+}
+
+function populationButton056BP1(root){
+  const btn=document.createElement("button");
+  btn.type="button";
+  btn.textContent="🧪 人口接口測試 · P1";
+  btn.style.cssText=
+    "display:block;width:100%;padding:9px;margin:6px 0;"+
+    "cursor:pointer;background:#244a42;color:#d4e9d8;"+
+    "border:1px solid #638a77;border-radius:7px;font-size:12px";
+  btn.onclick=e=>{
+    e.stopPropagation();showPopulationTest056BP1();
+  };
+  root.appendChild(btn);
+}
+window.addEventListener('keydown',function(e){if(e.code!=='KeyU'||!e.altKey||!e.shiftKey||e.ctrlKey||e.metaKey||e.repeat)return;if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;if(typeof memory050!=='undefined'&&memory050?.open)return;e.preventDefault();showPopulationTest056BP1();});
 
 function progressRelation054B(p,q,r){
   const g=getGeneration054B();
@@ -145,31 +165,4 @@ function progressRelation054B(p,q,r){
   const a=r?.p?.agent;
 
   return !!(r&&a&&!r.inside&&!r.hold&&
-   r.mode==="day"&&!a.grabbed046&&
-   !a.recovering047&&!a.sleeping051G3&&
-   !a.construction053A&&!a.praying052C&&
-   !a.reaction052A&&!unavailable051G3(a)&&
-   !hasTask051G3(r.p));
- }
-
- function joinHousehold054B(p,q,family){
-  const a=homeRecord051G3(p),b=homeRecord051G3(q);
-
-  if(!a||!b||!householdReady054B(a)||
-     !householdReady054B(b))return;
-
-  if(a.house&&a.house===b.house)return;
-
-  const available=home051G3.houses.filter(h=>{
-   if(h.tribe!==p.tribe)return false;
-
-   const need=(a.house===h?0:1)+(b.house===h?0:1);
-
-   return freeBed054H(h)>=need;
-  });
-
-  available.sort((u,v)=>{
-   const rank=h=>(h===a.house||h===b.house)?0:1;
-
-   return rank(u)-rank(v)||
-    u.residents.length-v.residents.length;
+   r.mode==="da

@@ -18,7 +18,12 @@ function scores055D(tribe,s){
     const project=build053B.projects[tribe];
     if(s.site&&s.site.wood>=12&&
       s.builders===0&&!project?.completed){
-      add(5,86,"住宅建材齊備，需要建築工");
+      const ready100B10=days>=4||
+     (days>=3&&farmPressure100B09(tribe,s).ripe>0);
+    add(5,ready100B10?94:86,
+     ready100B10?
+      "農業供應許可，優先完成已備料住宅":
+      "住宅建材齊備，需要建築工");
     }
     if(s.planned&&s.porters===0&&
       ((m.needWood>0&&s.resources.wood>=1)||

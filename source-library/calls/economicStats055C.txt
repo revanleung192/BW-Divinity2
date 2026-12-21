@@ -1,7 +1,7 @@
 Function: economicStats055C
 File ID: economicStats055C
 Kind: FunctionDeclaration
-Lines: 33784-33832
+Lines: 33801-33849
 Parent: startDivinity
 Bytes: 1298
 Parts: 1
@@ -21,4 +21,5 @@ Possible callers by name:
 adjustWork055C
 jobDemand055C
 overviewEconomy055C
+reportCivilization100B10
 updateEconomy055C

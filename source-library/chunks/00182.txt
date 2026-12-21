@@ -1,4 +1,27 @@
-料";return;
+if(!scene||scene.userData.hook062A)return;
+ const previous=scene.onBeforeRender;
+ scene.onBeforeRender=function(){
+  if(typeof previous==="function")
+   previous.apply(this,arguments);
+  try{
+   if(village062A.complete||village062A.busy||
+     village062A.attempts>=3)return;
+   const now=performance.now();
+   if(now<village062A.nextCheck)return;
+   village062A.nextCheck=now+250;
+   startVillage062A();
+  }catch(e){
+   console.warn("DIVINITY 062a render initialization",e);
+  }
+ };
+ scene.userData.hook062A=true;
+}
+installSceneHook062A();
+
+function assignBuilder053B(tribe){
+ const site=supply053A.sites[tribe];
+ if(!site||!activeSupply053A(tribe)||site.wood<12){
+  build053B.status[tribe]="等待建築材料";return;
  }
  const pr=createBuild053B(site);
  if(pr.completed){
@@ -90,39 +113,4 @@ function wfAdvanceBuild(tribe,step){
   pr.model.setProgress(100);
   for(const j of crew)stopBuilder053B(j.p);
   build053B.status[tribe]="住宅施工完成，正在安全登記";
-  if(tribe===0)notify("🏠 新住宅施工完成，正在進行落成檢查。");
- }
-}
-
-function builderPose053B(a,target){
-  const j=a.builder053B;
-
-  if(!j||j.phase!=="work"||
-     a.grabbed046||a.recovering047||
-     a.sleeping051G3)return;
-
-  const swing=a.buildSwing053B||0;
-
-  target.x0=-.36;
-  target.x1=-.65-swing*1.26;
-  target.z0=.12;
-  target.z1=-.16;
-  target.head=.12+swing*.09;
- }
-
- function updateBuilder053B(p,j,dt){
-  const a=p.agent;
-  const site=supply053A.sites[j.tribe];
-  const pr=build053B.projects[j.tribe];
-
-  if(!pr||pr.site!==j.site||site!==j.site||
-     pr.completed||p.tribe!==j.tribe||
-     site.wood<12||
-     !eligibleBuilder053B(p)){
-   stopBuilder053B(p);
-   return;
-  }
-
-  j.age+=dt;
-
-  if(j.phase==="walk"){
+  if(tribe===0)notify("🏠 新住

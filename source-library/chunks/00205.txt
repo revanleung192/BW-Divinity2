@@ -1,4 +1,29 @@
-正在懷孕。");
+flicts.length+
+    " 間住宅的家庭預留與原有居民分配衝突。","#e7ac80");
+  }
+
+  const maternity=section(
+   "🤰 懷孕及出生預期（"+pregnancies.length+"）","maternity"
+  );
+
+  for(const p of pregnancies){
+   const mother=personLife054B(p.mother);
+   const father=personLife054B(p.father);
+
+   if(!mother||!father)continue;
+
+   const elapsed=g.day-p.start;
+
+   info(maternity,
+    "家庭 "+p.family+" · "+lifeName054B(mother)+
+    " 與 "+lifeName054B(father)+
+    "\n進度："+elapsed+" / 22 日"+
+    "\n預期出生："+dateLife054B(p.due)+
+    "\n狀態："+(elapsed<7?"初期":elapsed<15?"中期":"後期")
+   );
+  }
+
+  if(!pregnancies.length)info(maternity,"目前沒有家庭正在懷孕。");
 
   root.appendChild(maternity);
 
@@ -135,33 +160,4 @@ function pressure054H(population,beds){
   const total=occupied+reserved.length;
 
   return {
-   children,reserved,adults,occupied,total,
-   free:h.capacity-total
-  };
- }
-
- function freeBed054H(h){
-  if(!h)return 0;
-
-  if(typeof newLife054E==="undefined"||!newLife054E){
-   return h.capacity-h.residents.length;
-  }
-
-  return homeLoad054H(h).free;
- }
-
- function population054H(tribe){
-  const w=lifeWorld054E();
-
-  const people=civ051.people.filter(p=>p.tribe===tribe);
-  const children=w.children.filter(c=>c.tribe===tribe);
-  const homes=home051G3.houses.filter(h=>h.tribe===tribe);
-  const births=w.pregnancies.filter(p=>p.tribe===tribe);
-
-  const capacity=homes.reduce((sum,h)=>sum+h.capacity,0);
-  const actual=people.length+children.length;
-  const projected=actual+births.length;
-
-  const ages=[];
-
-  for(con
+   children,

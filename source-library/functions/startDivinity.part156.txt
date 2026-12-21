@@ -1,4 +1,27 @@
-rson){
+String(e.message||e);
+  if(msg!==lastError077RC2){
+   console.warn("DIVINITY 077 RC2",msg);
+   lastError077RC2=msg;
+  }
+  workforce077RC2.message="職業調配暫停："+msg;
+  workforce077RC2.manual=false;
+  if(workforce077RC2.body)
+   workforce077RC2.body.textContent="診斷："+msg;
+ }
+},1200);
+
+
+// DIVINITY_INTEGRATION_100B04
+
+// DIVINITY_INTEGRATION_100B05
+
+// DIVINITY_INTEGRATION_100B06
+function scoreB06(person,x,z,crowd,book,clock,rank){
+ let hard=0,soft=0,own=false;
+ for(const [p,c] of book){
+  if(!c||c.until<=clock)continue;
+  const dx=c.x-x,dz=c.z-z,d=dx*dx+dz*dz;
+  if(p===person){
    if(d<.04)own=true;
    continue;
   }
@@ -98,19 +121,4 @@ function runtimeB06(){
    const btn=document.createElement('button');
    btn.type='button';
    btn.textContent=n===0?'自由使用':n+' 木材';
-   btn.style.cssText='height:auto;width:auto;min-width:0;padding:8px 3px;font-size:12px;background:#294d57;color:#f3ddb2;border:1px solid #56808b;border-radius:6px;cursor:pointer';
-   btn.onclick=e=>{
-    e.stopPropagation();
-    try{
-     const core=divinity100B04();
-     const old=core.readB05();
-     core.writeB05({reserve:n,paused:old.paused});
-     core.refreshB05();
-     refresh();
-    }catch(err){console.warn('DIVINITY B06 reserve',err)}
-   };
-   buttons.append(btn);
-  }
-  box.append(buttons);
-  panelInfo=document.createElement('div');
-  panelInfo.style.cssText='white-space:pre-line;line-height:1.65;font-size:12
+   btn.style.cssText='height:auto;

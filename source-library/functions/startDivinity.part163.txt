@@ -1,4 +1,28 @@
-lSupply053A(p,true);
+vinity100B05.warned){divinity100B05.warned=true;console.warn("DIVINITY B05",e)}}
+
+ try{divinity100B04().tick(dt)}catch(err100B04){if(!divinity100B04.uiWarned){divinity100B04.uiWarned=true;console.warn("DIVINITY B04 UI",err100B04)}}
+
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  if(!home051G3.ready)return;
+
+  const step=Math.min(.15,dt);
+  supply053A.clock+=step;
+
+  try{
+   trackHandSupply053A();
+
+   for(let tribe=0;tribe<2;tribe++){
+    syncSupplySite053A(tribe);
+   }
+
+   for(const [p,j] of Array.from(supply053A.jobs)){
+    try{
+     updateCarrier053A(p,j,step);
+    }catch(e){
+     cancelSupply053A(p,true);
      supply053A.errors[j.tribe]=String(e.message||e);
      console.warn("Construction carrier",e);
     }
@@ -135,27 +159,4 @@ overviewBuild053B(nodes,line,text);
   const transit=[{wood:0,stone:0},{wood:0,stone:0}];
 
   for(const j of supply053A.jobs.values()){
-   if(j.loaded)transit[j.tribe][j.kind]+=cargo093(j);
-  }
-
-  return {
-   version:1,
-   early:supply053A.early,
-   transit,
-   sites:supply053A.sites.map(s=>s?{
-    tribe:s.tribe,
-    x:s.x,z:s.z,
-    wood:s.wood,stone:s.stone,
-    handWood:s.handWood,handStone:s.handStone
-   }:null)
-  };
- }
-
- function validateSupply053A(data,plans){
- if(data!==undefined&&data!==null&&(!Array.isArray(data.transit)||data.transit.length!==2||!validTransit093HF2(data.transit[0])||!validTransit093HF2(data.transit[1])))throw Error("建築在途材料數量無效。");
-
-  if(data===undefined)return true;
-
-  const integer=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
-
-  const fail=()=>{throw Error("住宅工地及搬運材料存檔格式無
+   if(j.loaded)transit[

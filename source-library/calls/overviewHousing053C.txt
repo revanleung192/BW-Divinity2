@@ -1,7 +1,7 @@
 Function: overviewHousing053C
 File ID: overviewHousing053C
 Kind: FunctionDeclaration
-Lines: 29679-29769
+Lines: 29696-29786
 Parent: startDivinity
 Bytes: 2580
 Parts: 1

@@ -1,7 +1,7 @@
 Function: removeEntry053C
 File ID: removeEntry053C
 Kind: FunctionDeclaration
-Lines: 29043-29077
+Lines: 29060-29094
 Parent: startDivinity
 Bytes: 738
 Parts: 1

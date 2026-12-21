@@ -1,4 +1,44 @@
-已經登記："+key);
+8,3.25,-.45)
+  );
+
+  const e={
+   h,
+   origin,
+   intensity:0,
+   phase:Math.random()*Math.PI*2,
+   smoke:[]
+  };
+
+  for(let i=0;i<6;i++){
+   const mat=new THREE.MeshBasicMaterial({
+    color:0xe3e3dc,
+    opacity:0,
+    transparent:true,
+    depthWrite:false
+   });
+
+   const m=new THREE.Mesh(housingSmokeGeo053C,mat);
+   m.visible=false;
+   m.raycast=()=>{};
+   housingSmokeRoot053C.add(m);
+
+   e.smoke.push({
+    m,
+    phase:i/6,
+    seed:Math.random()*5
+   });
+  }
+
+  return e;
+ }
+
+ function createPermanent053C(record){
+  const tribe=record.tribe;
+  const village=villages[tribe];
+  const key=homeKey051G3(record.x,record.z);
+
+  if(home051G3.houses.some(h=>h.key===key)){
+   throw Error("住宅座標已經登記："+key);
   }
 
   if(!village||!Number.isFinite(village.color)){
@@ -145,35 +185,4 @@ h.completedHour053D=Number.isFinite(record.completedHour053D)?record.completedHo
 
   if(!added.length)return;
 
-  const records=Array.from(home051G3.records.values()).filter(r=>
-   r.p.tribe===tribe
-  );
-
-  for(const r of records){
-   if(r.house||!residentAvailable053C(r))continue;
-
-   const a=r.p.agent;
-
-   const candidates=homes.filter(h=>
-    freeBed054H(h)>0
-   ).sort((u,v)=>
-    u.residents.length-v.residents.length||
-    Math.hypot(a.x-u.x,a.z-u.z)-
-    Math.hypot(a.x-v.x,a.z-v.z)
-   );
-
-   if(candidates.length){
-    moveResident053C(r,candidates[0]);
-   }
-  }
-
-  if(records.some(r=>!r.house))return;
-
-  const dest=added.filter(h=>freeBed054H(h)>0).sort((a,b)=>
-   a.residents.length-b.residents.length
-  )[0];
-
-  if(!dest||freeBed054H(dest)<=0)return;
-
-  const sources=homes.filter(h=>
-   h!==dest&&h.residents.lengt
+  const re

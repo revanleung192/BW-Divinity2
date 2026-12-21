@@ -1,4 +1,12 @@
-+
+ button:hover:not(:disabled),#wf077Open:hover{filter:brightness(1.2)}'+
+  '#wf077Panel .wf077card{background:#0a2025;padding:10px;'+
+  'margin:9px 0;border:1px solid #718d7144;border-radius:9px}'+
+  '#wf077Panel .wf077row{display:flex;gap:6px;margin:8px 0}'+
+  '#wf077Panel .wf077row button{flex:1}'+
+  '#wf077Panel .wf077job{display:grid;grid-template-columns:1fr 38px 32px 38px 32px;'+
+  'align-items:center;gap:4px;border-bottom:1px solid #8aa47c33;padding:7px 0;text-align:center}'+
+  '#wf077Panel .wf077job span:first-child{text-align:left}'+
+  '#wf077Panel .wf077job button{padding:6px 0}'+
   '#wf077Panel strong{color:#e9cd95}'+
   '#wf077Panel .wf077active{border-color:#deb96a;background:#4a613d}'+
   '#wf077Panel .wf077gold{background:#ddbf84;color:#17332f;font-weight:bold}'+
@@ -94,29 +102,4 @@ setInterval(()=>{
   }
   const advanced=now>w.lastClock;
   w.lastClock=now;
-  if(advanced&&w.manual&&now>=w.next){
-   w.next=now+8;
-   apply077RC2();
-  }
-  if(w.panel?.style.display==="block")draw077RC2();
- }catch(e){
-  const msg=String(e.message||e);
-  if(msg!==lastError077RC2){
-   console.warn("DIVINITY 077 RC2",msg);
-   lastError077RC2=msg;
-  }
-  workforce077RC2.message="職業調配暫停："+msg;
-  workforce077RC2.manual=false;
-  if(workforce077RC2.body)
-   workforce077RC2.body.textContent="診斷："+msg;
- }
-},1200);
-
-
-// DIVINITY_INTEGRATION_100B04
-
-// DIVINITY_INTEGRATION_100B05
-
-// DIVINITY_INTEGRATION_100B06
-function scoreB06(person,x,z,crowd,book,clock,rank){
- let hard
+  if(advanced&&w.

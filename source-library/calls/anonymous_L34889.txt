@@ -1,0 +1,13 @@
+Function: anonymous_L34889
+File ID: anonymous_L34889
+Kind: ArrowFunctionExpression
+Lines: 34889-34892
+Parent: fold
+Bytes: 70
+Parts: 1
+
+Direct call names:
+.add
+.delete
+
+Possible callers by name:

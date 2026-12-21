@@ -1,5 +1,1 @@
-()=>{
-      require(civ051.people===original&&
-        civ051.people.length===initialLength,
-        "正式名冊出現意外變化");
-    }
+()=>validateMeals051G4(meals,roster)

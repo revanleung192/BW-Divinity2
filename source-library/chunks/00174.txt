@@ -1,4 +1,31 @@
+ribe];
+ if(!r)return;
+ village058.ranches[tribe]=null;
+ if(r.root.parent)r.root.parent.remove(r.root);
+ r.geometry.dispose();
+ r.stoneGeometry.dispose();
+ for(const m of r.mats.values())m.dispose();
+ r.mats.clear();
+ r.animals.length=0;
+}
 
+function resetVillage058(){
+  resetInstant059();
+ for(let i=0;i<2;i++)removeRanch058(i);
+ village058.anchors=[null,null];
+ village058.nextFactory=[0,0];
+ village058.nextRanch=[0,0];
+ village058.errors=["",""];
+ village058.time=0;
+ village058.scan=0;
+ village058.turn=0;
+}
+
+function permanentFactory058(tribe){
+ let r=industry057.records[tribe];
+ const site=supply053A.sites[tribe];
+ const project=build053B.projects[tribe];
+ const active=site&&activeSupply053A(tribe)&&
   !(project&&project.site===site&&project.completed);
 
  if(!r){
@@ -116,24 +143,4 @@ function updateVillage058(dt){
 
  if(ranch){
   const animals=ranch.animals;
-  line("🐄 牛隻",animals.filter(a=>a.kind==="cow").length+" 隻");
-  line("🐑 羊群",animals.filter(a=>a.kind==="sheep").length+" 隻");
-  line("低頭吃草",animals.filter(a=>a.mode==="graze").length+" 隻");
-  line("自由活動",animals.filter(a=>a.mode==="walk").length+" 隻");
-  line("休息中",animals.filter(a=>a.mode==="rest").length+" 隻");
-  text("牧場目前為生活模擬，尚未計算牲畜糧食產出。","#a6c9b1");
- }
- if(village058.errors[0])
-  text("設施提示："+village058.errors[0],"#ebbc86");
-}
-
- 
-// DIVINITY_INSTANT_VILLAGE_059
-const instant059={
- config:{"factory":true,"ranch":true,"both":true,"panel":true},
- started:false,
- generation:0,
- nextAttempt:0,
- attempts:0,
- lastPanel:0,
- scanning:false,
+  line("🐄 牛隻",animals.filte

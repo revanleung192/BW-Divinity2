@@ -1,11 +1,12 @@
 Function: anonymous_L29578
 File ID: anonymous_L29578
 Kind: ArrowFunctionExpression
-Lines: 29578-29578
-Parent: validateHousing053C
-Bytes: 17
+Lines: 29578-29582
+Parent: snapshotHousing053C
+Bytes: 149
 Parts: 1
 
 Direct call names:
+.isFinite
 
 Possible callers by name:

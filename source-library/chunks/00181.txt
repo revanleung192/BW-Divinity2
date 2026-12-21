@@ -1,4 +1,34 @@
-Element("div");
+tribe){
+ let c=village061.cemeteries[tribe];
+ if(c&&c.root){
+  if(!c.root.parent)scene.add(c.root);
+  c.root.updateMatrixWorld(true);
+  return c;
+ }
+ if(!getLot062A(tribe,"cemetery"))
+  throw Error("未能配置墳場乾土地皮");
+ cemetery061(tribe);
+ c=village061.cemeteries[tribe];
+ if(!c||!c.root)
+  throw Error(village061.errors[tribe].get("cemetery")||
+   "墳場模型建立失敗");
+ fixed062A(c.root);
+ return c;
+}
+
+function attached062A(root){
+ if(!root||!root.visible)return false;
+ for(let p=root;p;p=p.parent){
+  if(!p.visible)return false;
+  if(p===scene)return true;
+ }
+ return false;
+}
+
+function display062A(){
+ if(!document.body)return;
+ if(!village062A.panel){
+  const root=document.createElement("div");
   root.id="divinityInitialVillage062A";
   root.style.cssText="position:fixed;right:12px;top:145px;"+
    "z-index:9450;background:#102932ee;"+
@@ -102,27 +132,4 @@ function resetVillage062A(){
 }
 
 function installSceneHook062A(){
- if(!scene||scene.userData.hook062A)return;
- const previous=scene.onBeforeRender;
- scene.onBeforeRender=function(){
-  if(typeof previous==="function")
-   previous.apply(this,arguments);
-  try{
-   if(village062A.complete||village062A.busy||
-     village062A.attempts>=3)return;
-   const now=performance.now();
-   if(now<village062A.nextCheck)return;
-   village062A.nextCheck=now+250;
-   startVillage062A();
-  }catch(e){
-   console.warn("DIVINITY 062a render initialization",e);
-  }
- };
- scene.userData.hook062A=true;
-}
-installSceneHook062A();
-
-function assignBuilder053B(tribe){
- const site=supply053A.sites[tribe];
- if(!site||!activeSupply053A(tribe)||site.wood<12){
-  build053B.status[tribe]="等待建築材
+ 

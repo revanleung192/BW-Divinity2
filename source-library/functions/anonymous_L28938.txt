@@ -1,5 +1,0 @@
-pr=>pr?{
-    tribe:pr.site.tribe,
-    x:pr.site.x,z:pr.site.z,
-    seconds:pr.seconds
-   }:null

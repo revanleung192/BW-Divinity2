@@ -1,0 +1,16 @@
+function farmPressure100B09(tribe,s){
+  const result={
+   total:0,ripe:0,developing:0,lowWater:0,
+   days:s.status.days,
+   urgent:s.status.days<2,
+   stable:s.status.days>=4
+  };
+  for(const f of farms){
+   if(!f||!ownFarm051B(f,tribe))continue;
+   result.total++;
+   if(f.growth>=1)result.ripe++;
+   else result.developing++;
+   if(Number.isFinite(f.water)&&f.water<.3)result.lowWater++;
+  }
+  return result;
+ }

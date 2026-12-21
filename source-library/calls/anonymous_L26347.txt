@@ -1,0 +1,11 @@
+Function: anonymous_L26347
+File ID: anonymous_L26347
+Kind: ArrowFunctionExpression
+Lines: 26347-26348
+Parent: supplyOverview053A
+Bytes: 33
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

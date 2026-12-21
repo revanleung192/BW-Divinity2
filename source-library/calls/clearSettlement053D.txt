@@ -1,7 +1,7 @@
 Function: clearSettlement053D
 File ID: clearSettlement053D
 Kind: FunctionDeclaration
-Lines: 30166-30177
+Lines: 30183-30194
 Parent: startDivinity
 Bytes: 304
 Parts: 1

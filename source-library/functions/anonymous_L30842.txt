@@ -1,3 +1,1 @@
-()=>{
-      reject(()=>validateMeals051G4(meals,roster));
-    }
+()=>validateMeals051G4(x,roster,roster)

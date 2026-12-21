@@ -1,7 +1,7 @@
 Function: friendStage054B
 File ID: friendStage054B
 Kind: FunctionDeclaration
-Lines: 30408-30415
+Lines: 30425-30432
 Parent: startDivinity
 Bytes: 217
 Parts: 1

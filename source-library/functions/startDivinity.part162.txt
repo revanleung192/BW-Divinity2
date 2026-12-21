@@ -1,4 +1,39 @@
-dSupply053A(j.tribe,j.kind,p)));
+t.x,a.z-j.target.z
+  )>1.08){
+   cancelSupply053A(p,true);
+   return;
+  }
+
+  if(j.phase==="pickup"){
+   const stock=civ051.stocks[j.tribe];
+
+   if(stock[j.kind]<1){
+    cancelSupply053A(p,true);
+    return;
+   }
+
+   const goal={
+    x:site.x+Math.sin(site.angle)*3.38,
+    z:site.z+Math.cos(site.angle)*3.38
+   };
+
+   const path=route051A(a,goal,.85);
+
+   if(!path){
+    cancelSupply053A(p,true);
+    return;
+   }
+
+   const model=materialModel053A(j.kind);
+
+   model.position.set(0,1.02,.47);
+
+   if(j.kind==="wood")model.scale.setScalar(.88);
+
+   a.g.add(model);
+
+   const available093=Math.floor(stock[j.kind]);
+   const need093=Math.max(0,Math.floor(expansion053.types.house[j.kind]-site[j.kind]-reservedSupply053A(j.tribe,j.kind,p)));
    j.amount093=Math.min(cargo093(j),available093,need093);
    if(!Number.isInteger(j.amount093)||j.amount093<1){
     if(model.parent)model.parent.remove(model);
@@ -136,28 +171,4 @@ dSupply053A(j.tribe,j.kind,p)));
 
  function updateSupply053A(dt){
  try{divinity100B06().tick(dt)}catch(e){if(!divinity100B06.warned){divinity100B06.warned=true;console.warn("DIVINITY B06",e)}}
-try{divinity100B05().tick(dt)}catch(e){if(!divinity100B05.warned){divinity100B05.warned=true;console.warn("DIVINITY B05",e)}}
-
- try{divinity100B04().tick(dt)}catch(err100B04){if(!divinity100B04.uiWarned){divinity100B04.uiWarned=true;console.warn("DIVINITY B04 UI",err100B04)}}
-
-  if(state.paused||(document.hidden&&!living096?.active)||
-     !Number.isFinite(dt)||dt<=0||
-     typeof memory050!=="undefined"&&memory050?.open)return;
-
-  if(!home051G3.ready)return;
-
-  const step=Math.min(.15,dt);
-  supply053A.clock+=step;
-
-  try{
-   trackHandSupply053A();
-
-   for(let tribe=0;tribe<2;tribe++){
-    syncSupplySite053A(tribe);
-   }
-
-   for(const [p,j] of Array.from(supply053A.jobs)){
-    try{
-     updateCarrier053A(p,j,step);
-    }catch(e){
-     cance
+try{divinity100B05().tick(dt)}catch(e){if(!di

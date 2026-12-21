@@ -1,7 +1,7 @@
 Function: integer
 File ID: integer__6
 Kind: ArrowFunctionExpression
-Lines: 34657-34657
+Lines: 34723-34723
 Parent: validateEconomy055C
 Bytes: 52
 Parts: 1

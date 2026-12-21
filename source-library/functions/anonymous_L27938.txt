@@ -1,1 +1,1 @@
-e=>e.stopPropagation()
+()=>focusBuilding059("ranch")

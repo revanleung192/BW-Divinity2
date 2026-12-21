@@ -1,7 +1,7 @@
 Function: validateHousing053C
 File ID: validateHousing053C
 Kind: FunctionDeclaration
-Lines: 29569-29634
+Lines: 29586-29651
 Parent: startDivinity
 Bytes: 1708
 Parts: 1

@@ -1,0 +1,12 @@
+Function: anonymous_L34940
+File ID: anonymous_L34940
+Kind: ArrowFunctionExpression
+Lines: 34940-34940
+Parent: overviewEconomy055C
+Bytes: 39
+Parts: 1
+
+Direct call names:
+ledgerPanel055E
+
+Possible callers by name:

@@ -1,7 +1,7 @@
 Function: nativeAge077RC3
 File ID: nativeAge077RC3
 Kind: FunctionDeclaration
-Lines: 24858-24875
+Lines: 24873-24890
 Parent: startDivinity
 Bytes: 403
 Parts: 1

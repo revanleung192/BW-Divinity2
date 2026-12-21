@@ -14,7 +14,7 @@ integer
 validateSacred052D
 
 Possible callers by name:
-anonymous_L30814
-anonymous_L30840
+anonymous_L30831
+anonymous_L30857
 restoreFaith052C
 validateEmotions052

@@ -1,7 +1,7 @@
 Function: fence
 File ID: fence
 Kind: FunctionDeclaration
-Lines: 27304-27327
+Lines: 27321-27344
 Parent: createRanch058
 Bytes: 724
 Parts: 1

@@ -1,4 +1,34 @@
-D.timer=0;
+53D)m.geometry.dispose();
+  }
+
+  settlement053D.queue.length=0;
+  settlement053D.active=null;
+  settlement053D.counts=[0,0];
+  settlement053D.skipped=[0,0];
+ }
+
+ function refreshSettlement053D(){
+  clearSettlement053D();
+
+  for(const h of home051G3.houses){
+   decorateSettlement053D(h);
+  }
+
+  queueRoads053D(0);
+  queueRoads053D(1);
+ }
+
+ function updateSettlement053D(dt){
+  if(!home051G3.ready||settlement053D.disabled||
+     state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  try{
+   settlement053D.timer+=Math.min(.15,dt);
+
+   if(settlement053D.force||settlement053D.timer>=1.8){
+    settlement053D.timer=0;
 
     const signature=home051G3.houses.map(h=>
      h.tribe+":"+h.key+":"+h.angle
@@ -116,45 +146,4 @@ D.timer=0;
  }
 
 
-// DIVINITY_GENERATIONS_054B
-
- var generation054B;
-
- function getGeneration054B(){
-  if(!generation054B){
-   generation054B={
-    ready:false,
-    day:0,
-    previous:null,
-    people:new Map(),
-    relations:new Map(),
-    history:[],
-    nextFamily:1,
-    timer:0,
-    housingTimer:0,
-    effectTimer:0,
-    hearts:[],
-    texture:null,
-    open:new Set(),
-    error:""
-   };
-  }
-
-  return generation054B;
- }
-
- function seedLife054B(n,salt=0){
-  const v=Math.sin((n+1)*127.1+(salt+1)*311.7)*43758.5453123;
-  return v-Math.floor(v);
- }
-
- function identityLife054B(p){
-  return String(p.id);
- }
-
- function pairKey054B(a,b){
-  return a<b?a+":"+b:b+":"+a;
- }
-
- function lifeName054B(p){
-  return String(p.name||p.agent?.name||(
+// DIVINITY_GENERATIO

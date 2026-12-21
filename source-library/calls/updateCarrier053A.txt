@@ -1,7 +1,7 @@
 Function: updateCarrier053A
 File ID: updateCarrier053A
 Kind: FunctionDeclaration
-Lines: 26045-26161
+Lines: 26062-26178
 Parent: startDivinity
 Bytes: 2648
 Parts: 1

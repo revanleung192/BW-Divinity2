@@ -1,4 +1,31 @@
-),
+ndefined"||!newLife054E){
+   return h.capacity-h.residents.length;
+  }
+
+  return homeLoad054H(h).free;
+ }
+
+ function population054H(tribe){
+  const w=lifeWorld054E();
+
+  const people=civ051.people.filter(p=>p.tribe===tribe);
+  const children=w.children.filter(c=>c.tribe===tribe);
+  const homes=home051G3.houses.filter(h=>h.tribe===tribe);
+  const births=w.pregnancies.filter(p=>p.tribe===tribe);
+
+  const capacity=homes.reduce((sum,h)=>sum+h.capacity,0);
+  const actual=people.length+children.length;
+  const projected=actual+births.length;
+
+  const ages=[];
+
+  for(const p of people){
+   const life=lifeRecord054B(p);
+
+   if(life){
+    ages.push({
+     name:lifeName054B(p),
+     age:currentAge054B(life),
      source:"adult"
     });
    }
@@ -169,40 +196,4 @@
   const s=getLegacy054H();
 
   try{
-   checkMilestones054H();
-
-   s.timer+=Math.min(.15,dt);
-
-   if(s.timer<7)return;
-
-   s.timer=0;
-   const hour=hour051();
-
-   if(hour<7||hour>=18)return;
-
-   const children=lifeWorld054E().children;
-
-   for(let tribe=0;tribe<2;tribe++){
-    const candidates=children.filter(c=>
-     c.tribe===tribe&&childAge054E(c)>=18&&
-     !independent054H(c)
-    ).sort((a,b)=>a.bornDay-b.bornDay);
-
-    for(const c of candidates){
-     if(moveIndependent054H(c))break;
-    }
-   }
-  }catch(e){
-   const message=String(e.message||e);
-
-   if(s.error!==message){
-    console.warn("DIVINITY Legacy",e);
-   }
-
-   s.error=message;
-  }
- }
-
- function siblingLabel054H(c,other){
-  if(c.bornDay===other.bornDay){
-   return other.sex==="M"?"同日
+   checkMilestones054

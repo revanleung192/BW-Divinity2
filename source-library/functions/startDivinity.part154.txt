@@ -1,4 +1,13 @@
-top:12px">'+
+="wf077card">已分配目標：'+used+" / "+d.capacity+
+  '<br>餘下可分配名額：'+Math.max(0,remaining)+
+  '<br><small style="color:#a3c4b8">容量包括現有專職及已確認的普通成年村民。</small></div>'+
+  '<div class="wf077row">'+
+  '<button data-op="reset" '+(disabled?"disabled":"")+'>按目前人數</button>'+
+  '<button data-op="apply" class="wf077gold" '+
+  (disabled||remaining<0?"disabled":"")+'>確認調配</button></div>'+
+  '<div class="wf077card" id="wf077msg" style="color:#d9dca7"></div>'+
+  work+build+
+  '<div style="font-size:11px;color:#9ebcb0;margin-top:12px">'+
   'DEV 4 家庭發展候選版 · 未確認年齡的村民不會被強制轉職。'+
   '原有經濟AI仍存在，請核對目標與實際工作是否一致。</div>';
 
@@ -90,13 +99,4 @@ function init077RC2(){
   '#wf077Panel button:disabled{opacity:.3;cursor:not-allowed}'+
   '#wf077Panel button:hover:not(:disabled),#wf077Open:hover{filter:brightness(1.2)}'+
   '#wf077Panel .wf077card{background:#0a2025;padding:10px;'+
-  'margin:9px 0;border:1px solid #718d7144;border-radius:9px}'+
-  '#wf077Panel .wf077row{display:flex;gap:6px;margin:8px 0}'+
-  '#wf077Panel .wf077row button{flex:1}'+
-  '#wf077Panel .wf077job{display:grid;grid-template-columns:1fr 38px 32px 38px 32px;'+
-  'align-items:center;gap:4px;border-bottom:1px solid #8aa47c33;padding:7px 0;text-align:center}'+
-  '#wf077Panel .wf077job span:first-child{text-align:left}'+
-  '#wf077Panel .wf077job button{padding:6px 0}'+
-  '#wf077Panel strong{color:#e9cd95}'+
-  '#wf077Panel .wf077active{border-color:#deb96a;background:#4a613d}'+
-  '#wf077Panel .wf077g
+  'm

@@ -1,4 +1,25 @@
-).tribe||
+a.people){
+   if(!life||!roster.has(life.id)||lives.has(life.id)||
+      !["M","F"].includes(life.sex)||
+      !integer(life.initialAge,18,57)||
+      !integer(life.birthday,0,29)||
+      life.partner!==null&&(!roster.has(life.partner)||
+      life.partner===life.id)||
+      life.family!==null&&!integer(life.family,1,data.nextFamily-1)||
+      !Array.isArray(life.events)||life.events.length>32||
+      !life.events.every(validateEvent)){
+    fail("村民身份");
+   }
+
+   lives.set(life.id,life);
+  }
+
+  const keys=new Set(),coupled=new Set(),families=new Set();
+
+  for(const r of data.relations){
+   if(!r||!roster.has(r.a)||!roster.has(r.b)||
+      r.a>=r.b||
+      roster.get(r.a).tribe!==roster.get(r.b).tribe||
       !score(r.friendship)||!score(r.ab)||!score(r.ba)||
       !integer(r.first,0,data.day)||
       !integer(r.last,r.first,data.day)||
@@ -150,24 +171,4 @@
 
   function info(parent,value,color="#c6dbc3"){
    parent.appendChild(element("div",value,
-    "padding:4px 3px;font-size:11px;line-height:1.75;"+
-    "white-space:pre-line;color:"+color));
-  }
-
-  const root=section("👨‍👩‍👧‍👦 人生、關係及家庭","root");
-
-  const males=people.filter(p=>lifeRecord054B(p)?.sex==="M").length;
-
-  const average=people.reduce((sum,p)=>
-   sum+currentAge054B(lifeRecord054B(p)),0
-  )/Math.max(1,people.length);
-
-  info(root,"🗓️ 人生曆："+dateLife054B(g.day),"#ecd09b");
-  info(root,"👥 人口："+people.length+
-   " 人　男性："+males+"　女性："+(people.length-males));
-
-  info(root,"平均年齡："+average.toFixed(1)+" 歲");
-
-  const together=married.filter(r=>{
-   const a=homeRecord051G3(byId.get(r.a));
-   const b=homeRecord051G3(byId.get
+    "padding:4px

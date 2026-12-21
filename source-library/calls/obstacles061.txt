@@ -1,7 +1,7 @@
 Function: obstacles061
 File ID: obstacles061
 Kind: FunctionDeclaration
-Lines: 28073-28107
+Lines: 28090-28124
 Parent: startDivinity
 Bytes: 1140
 Parts: 1

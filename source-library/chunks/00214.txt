@@ -1,4 +1,76 @@
-  add(4,82,"住宅工程等待搬運");
+al:0,ripe:0,developing:0,lowWater:0,
+   days:s.status.days,
+   urgent:s.status.days<2,
+   stable:s.status.days>=4
+  };
+  for(const f of farms){
+   if(!f||!ownFarm051B(f,tribe))continue;
+   result.total++;
+   if(f.growth>=1)result.ripe++;
+   else result.developing++;
+   if(Number.isFinite(f.water)&&f.water<.3)result.lowWater++;
+  }
+  return result;
+ }
+
+ function reportCivilization100B10(tribe){
+  if(tribe!==0&&tribe!==1)return null;
+  const s=economicStats055C(tribe);
+  const site=supply053A.sites[tribe];
+  const project=build053B.projects[tribe];
+  return {
+   version:"B10-RC1",
+   tribe,
+   population:s.people.length,
+   foodDays:s.status.days,
+   wood:s.resources.wood,
+   agriculture:farmPressure100B09(tribe,s),
+   housing:{
+    hasSite:!!site,
+    deliveredWood:site?.wood||0,
+    reservedWood:site?reservedSupply053A(tribe,"wood"):0,
+    builders:s.builders,
+    porters:s.porters,
+    locked:lockedBuild053B(tribe),
+    projectMatches:!!site&&project?.site===site,
+    completed:!!project?.completed,
+    supplyStatus:supply053A.status[tribe]
+   },
+   jobPriority:scores055D(tribe,s)
+  };
+ }
+
+ function scores055D(tribe,s){
+  const m=s.materials;
+  const t=trend055D(tribe);
+  const days=s.status.days;
+  const list=[];
+  const add=(job,score,reason)=>{
+    if(score>0)list.push({job,score:Math.round(score),reason});
+  };
+  if(days<1){
+    add(0,100,"糧食不足一日");
+  }else if(days<2){
+    add(0,98,"糧食不足兩日");
+  }else{
+    if(days<4)add(0,90,"增加日常糧食供應");
+    else if(days<5&&t.food3!==null&&t.food3<0)
+      add(0,65,"近期糧食儲備下降");
+
+    const project=build053B.projects[tribe];
+    if(s.site&&s.site.wood>=12&&
+      s.builders===0&&!project?.completed){
+      const ready100B10=days>=4||
+     (days>=3&&farmPressure100B09(tribe,s).ripe>0);
+    add(5,ready100B10?94:86,
+     ready100B10?
+      "農業供應許可，優先完成已備料住宅":
+      "住宅建材齊備，需要建築工");
+    }
+    if(s.planned&&s.porters===0&&
+      ((m.needWood>0&&s.resources.wood>=1)||
+       false)){
+      add(4,82,"住宅工程等待搬運");
     }
     if(m.missingWood>0){
       add(1,65+15*Math.min(1,m.missingWood/12),"住宅木材不足");
@@ -53,85 +125,4 @@ function adaptivePanel055D(root,fold,info,s,e){
     "\n普通村民："+s.citizens+" 人"
   );
 
-  for(const row of rows){
-    info(decisions,
-      jobs051[row.job].name+" · 需求 "+row.score+" / 100"+
-      "\n原因："+row.reason,
-      row.score>=90?"#f0aa82":"#d7dba1"
-    );
-  }
-  if(!rows.length)info(decisions,"目前沒有額外支援需求。");
-  if(!e.enabled[0])info(decisions,"目前只提供建議，不會自動新增調配。","#b5c9d6");
-  else if(s.citizens===0&&rows.length)
-    info(decisions,"普通村民不足，暫時未能增加支援人手。","#efae80");
-  root.appendChild(decisions);
-}
-
-function jobDemand055C(tribe){
-  const s=economicStats055C(tribe);
-  const rows=scores055D(tribe,s);
-  return rows.length?rows[0].job:-1;
-}
-
- function shouldKeep055C(job,s){
-  if(job===0)return s.status.days<5;
-  if(job===1)return s.resources.wood<s.materials.targetWood;
-  if(job===2)return false;
-
-  if(job===4){
-   return s.planned&&
-    (s.materials.needWood>0);
-  }
-
-  if(job===5){
-   const pr=build053B.projects[s.people[0]?.tribe??0];
-   return !!s.site&&!pr?.completed;
-  }
-
-  return false;
- }
-
- // DIVINITY_QUOTAS_056A
-function quotaPeople056A(){
-  return civ051.people.filter(p=>p.tribe===0);
-}
-
-function quotaCounts056A(people){
-  const counts=Array(8).fill(0);
-  for(const p of people){
-    if(Number.isInteger(p.job)&&p.job>=0&&p.job<8)counts[p.job]++;
-  }
-  return counts;
-}
-
-function quotaState056A(){
-  const e=getEconomy055C();
-  if(!e.quota056A){
-    e.quota056A={
-      active:false,
-      target:quotaCounts056A(quotaPeople056A()).slice(0,7),
-      timer:0,
-      changes:0,
-      error:""
-    };
-  }
-  return e.quota056A;
-}
-
-function quotaTargets056A(target,n){
-  const total=target.reduce((a,b)=>a+b,0);
-  return [...target,Math.max(0,n-total)];
-}
-
-function quotaPlan056A(counts,target){
-  const shortages=[];
-  const excess=[];
-  for(let i=0;i<8;i++){
-    const diff=target[i]-counts[i];
-    if(diff>0)shortages.push({job:i,count:diff});
-    if(diff<0)excess.push({job:i,count:-diff});
-  }
-  shortages.sort((a,b)=>b.count-a.count||a.job-b.job);
-  excess.sort((a,b)=>
-    Number(b.job===7)-Number(a.job===7)||
-    b.count-a.count||a.job-b.jo
+  for(const row of rows

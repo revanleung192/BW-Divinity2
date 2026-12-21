@@ -1,9 +1,9 @@
 Function: assignSupply053A
 File ID: assignSupply053A
 Kind: FunctionDeclaration
-Lines: 25947-26043
+Lines: 25962-26060
 Parent: startDivinity
-Bytes: 2281
+Bytes: 2395
 Parts: 1
 
 Direct call names:

@@ -7,6 +7,8 @@ function assignSupply053A(tribe){
   const store=storage051D.sites[tribe];
 
   if(!site||!activeSupply053A(tribe))return;
+  /* DIVINITY B08: full sites do not need new deliveries */
+  if(site.wood>=expansion053.types.house.wood)return;
 
   if(!store||!Number.isFinite(store.pickupX)||
      !Number.isFinite(store.pickupZ)){

@@ -1,0 +1,15 @@
+Function: farmPressure100B09
+File ID: farmPressure100B09
+Kind: FunctionDeclaration
+Lines: 33908-33923
+Parent: startDivinity
+Bytes: 413
+Parts: 1
+
+Direct call names:
+.isFinite
+ownFarm051B
+
+Possible callers by name:
+reportCivilization100B10
+scores055D

@@ -1,7 +1,7 @@
 Function: initializeEconomy055C
 File ID: initializeEconomy055C
 Kind: FunctionDeclaration
-Lines: 34519-34534
+Lines: 34585-34600
 Parent: startDivinity
 Bytes: 308
 Parts: 1

@@ -1,0 +1,12 @@
+Function: anonymous_L30847
+File ID: anonymous_L30847
+Kind: ArrowFunctionExpression
+Lines: 30847-30847
+Parent: anonymous_L30844
+Bytes: 41
+Parts: 1
+
+Direct call names:
+validateLeisure051G5
+
+Possible callers by name:

@@ -1,4 +1,26 @@
-set(w,h,d);
+x,position.y+.035,position.z);
+ root.rotation.y=position.yaw;
+ const geometries=new Set(),materials=new Map();
+ const boxGeometry=new THREE.BoxGeometry(1,1,1);
+ const rockGeometry=new THREE.DodecahedronGeometry(1,0);
+ const timberGeometry=new THREE.CylinderGeometry(1,1,1,7);
+ geometries.add(boxGeometry);
+ geometries.add(rockGeometry);
+ geometries.add(timberGeometry);
+
+ function material(color){
+  if(!materials.has(color)){
+   materials.set(color,new THREE.MeshStandardMaterial({
+    color,roughness:.92,flatShading:true
+   }));
+  }
+  return materials.get(color);
+ }
+
+ function part(parent,geometry,x,y,z,w,h,d,color){
+  const m=new THREE.Mesh(geometry,material(color));
+  m.position.set(x,y,z);
+  m.scale.set(w,h,d);
   m.castShadow=true;
   m.receiveShadow=true;
   parent.add(m);
@@ -124,33 +146,4 @@ function refreshFactory057(r){
  const used=project&&project.site===site?
   constructionUsed053B(site):{wood:0,stone:0};
 
- const wood=Math.min(12,Math.max(0,
-  Math.floor((Number(site.wood)||0)-(Number(used.wood)||0))));
- const stone=0;
-
- if(wood!==r.wood){
-  r.wood=wood;
-  r.logs.forEach((g,i)=>g.visible=i<wood);
- }
- if(stone!==r.stone){
-  r.stone=stone;
-  r.stones.forEach((g,i)=>g.visible=i<stone);
- }
- r.working=false;
- for(const j of build053B.jobs.values()){
-  if(j.tribe===r.tribe&&j.site===site&&j.phase==="work"){
-   r.working=true;break;
-  }
- }
-}
-
-function updateIndustry057(dt){
- if(!Number.isFinite(dt)||dt<=0)return;
- industry057.time+=dt;
- industry057.timer+=dt;
-
- for(const r of industry057.records){
-  if(!r)continue;
-  if(r.working){
-   r.hammer.rotation.z=-.83+.74*Math.sin(industry057.time*5.1);
-   r.hammer.rotation.
+ const 

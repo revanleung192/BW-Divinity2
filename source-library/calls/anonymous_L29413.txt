@@ -1,0 +1,11 @@
+Function: anonymous_L29413
+File ID: anonymous_L29413
+Kind: ArrowFunctionExpression
+Lines: 29413-29414
+Parent: finishHouse053C
+Bytes: 22
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

@@ -1,0 +1,12 @@
+Function: anonymous_L24904
+File ID: anonymous_L24904
+Kind: ArrowFunctionExpression
+Lines: 24904-24904
+Parent: roster078D3
+Bytes: 17
+Parts: 1
+
+Direct call names:
+.has
+
+Possible callers by name:

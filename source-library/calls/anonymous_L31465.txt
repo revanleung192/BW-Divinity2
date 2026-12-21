@@ -1,11 +1,13 @@
 Function: anonymous_L31465
 File ID: anonymous_L31465
 Kind: ArrowFunctionExpression
-Lines: 31465-31465
+Lines: 31465-31466
 Parent: overviewGenerations054B
-Bytes: 15
+Bytes: 50
 Parts: 1
 
 Direct call names:
+currentAge054B
+lifeRecord054B
 
 Possible callers by name:

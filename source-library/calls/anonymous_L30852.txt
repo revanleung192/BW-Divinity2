@@ -1,0 +1,12 @@
+Function: anonymous_L30852
+File ID: anonymous_L30852
+Kind: ArrowFunctionExpression
+Lines: 30852-30852
+Parent: anonymous_L30849
+Bytes: 35
+Parts: 1
+
+Direct call names:
+validateWitness052B
+
+Possible callers by name:

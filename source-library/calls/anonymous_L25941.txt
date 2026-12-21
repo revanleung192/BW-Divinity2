@@ -1,0 +1,15 @@
+Function: anonymous_L25941
+File ID: anonymous_L25941
+Kind: ArrowFunctionExpression
+Lines: 25941-25949
+Parent: runtime100B04
+Bytes: 245
+Parts: 1
+
+Direct call names:
+.preventDefault
+.test
+toggle
+warn
+
+Possible callers by name:
