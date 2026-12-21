@@ -1,5 +1,4 @@
-nger)+'%</div>'+
-   bar051(hunger,hunger<30?"#dd8063":"#a7c579")+
+hunger<30?"#dd8063":"#a7c579")+
    '<div>⚡ 平均精力：'+Math.round(energy)+'%</div>'+
    bar051(energy,energy<30?"#d88b66":"#d5bc6b")+
    '<div>飢餓：'+people.filter(p=>p.hunger<25).length+
@@ -118,3 +117,5 @@ nger)+'%</div>'+
   cooldown:new Map(),
   warehouses:[],
   equipment:new Map(),
+  harvested:[0,0],
+  collected:[0,

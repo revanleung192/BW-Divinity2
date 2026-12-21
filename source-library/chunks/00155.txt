@@ -1,4 +1,16 @@
-b)=>b.n-a.n);
+
+ }
+ const data=capacity077RC3();
+ const counts=data.counts;
+ const target=w.targets;
+ if(target.reduce((a,b)=>a+b,0)>data.capacity){
+  w.message="人口已變動，請重新確認職業目標。";
+  w.manual=false;
+  return;
+ }
+ const missing=w.ids.map((job,i)=>({
+  job,i,n:target[i]-counts[i]
+ })).filter(q=>q.n>0).sort((a,b)=>b.n-a.n);
  const surplus=p=>{
   const i=w.ids.indexOf(p.job);
   return i>=0&&counts[i]>target[i];
@@ -97,10 +109,4 @@ function familyPanel079(){
       if(Number.isFinite(p.due))nextBirth=Math.min(nextBirth,p.due);
     }
     const date=t=>!Number.isFinite(t)?"暫無":
-     t<=today?"已到期，等待登記":"第 "+t+" 日（尚餘 "+(t-today)+" 日）";
-
-    return '<div class="wf077card" id="familyPanel079">'+
-     '<b style="color:#efd39a">👨‍👩‍👧 家庭與世代發展</b>'+
-     '<div>世界日期：第 '+today+' 日</div>'+
-     '<div>實際總人口：'+(people.length+children.length)+' 人</div>'+
-     '<div>正式
+     t<=today?"已到期，等待登記":"第 

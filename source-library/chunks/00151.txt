@@ -1,4 +1,4 @@
-xt("建築規劃提示："+expansion053.errors[0],"#edab87");
+053.errors[0],"#edab87");
   }
 
   uiFold052A(parent,"🏗️ 文明建築及擴張",nodes,"expansion053");
@@ -183,4 +183,6 @@ xt("建築規劃提示："+expansion053.errors[0],"#edab87");
  function removeSupplyVisual053A(site){
   if(site?.root){
    supplyRoot053A.remove(site.root);
-   site
+   site.root=null;
+   site.visualKey="";
+  

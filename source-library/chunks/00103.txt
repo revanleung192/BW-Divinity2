@@ -1,7 +1,4 @@
-2));
-
-    if(d<radius+.08){
-     score+=80+(radius+.08-d)*22;
+e+=80+(radius+.08-d)*22;
     }else if(d<radius+.65){
      score+=(radius+.65-d)*12;
     }else if(d<2.4){
@@ -187,4 +184,6 @@ emotionMeal052(p,fish,beforeMealEmotion052);
   if(!target)return -1;
 
   const remaining=Math.hypot(a.x-target.x,a.z-target.z);
-  const threshold=r.mode==="car
+  const threshold=r.mode==="carry"?.83:.72;
+
+  if(remaining<=thresho

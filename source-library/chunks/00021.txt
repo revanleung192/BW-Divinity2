@@ -1,6 +1,4 @@
-=3;
-
-  notify("❤️ 治療 "+count+" 個生命");
+t+" 個生命");
  }
 
  if(n===4){
@@ -225,4 +223,5 @@ canvas.addEventListener("wheel",e=>{
   const g=group();
   const y=terrain(x,z);
   g.position.set(x,y+.05,z);
-  box(g,0,-.055,0,6.25,.17,4.5,0x68
+  box(g,0,-.055,0,6.25,.17,4.5,0x68422d);
+  for(let row=0;row<4;row++)

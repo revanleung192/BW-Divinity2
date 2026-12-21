@@ -1,0 +1,13 @@
+Function: anonymous_L25644
+File ID: anonymous_L25644
+Kind: ArrowFunctionExpression
+Lines: 25644-25647
+Parent: mount__2
+Bytes: 64
+Parts: 1
+
+Direct call names:
+.refreshB05
+core
+
+Possible callers by name:

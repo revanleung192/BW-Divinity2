@@ -1,7 +1,7 @@
 Function: eligibleBuilder053B
 File ID: eligibleBuilder053B
 Kind: FunctionDeclaration
-Lines: 26927-26956
+Lines: 26937-26966
 Parent: startDivinity
 Bytes: 730
 Parts: 1
@@ -16,5 +16,5 @@ mealBusy051G4
 mealNight051G4
 
 Possible callers by name:
-anonymous_L28662
+anonymous_L28672
 updateBuilder053B

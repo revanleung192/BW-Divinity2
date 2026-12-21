@@ -1,0 +1,13 @@
+Function: anonymous_L25382
+File ID: anonymous_L25382
+Kind: ArrowFunctionExpression
+Lines: 25382-25386
+Parent: init077RC2
+Bytes: 79
+Parts: 1
+
+Direct call names:
+.preventDefault
+toggle
+
+Possible callers by name:

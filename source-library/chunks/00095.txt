@@ -1,6 +1,4 @@
-tacle));
-
-  for(const o of obstacles){
+{
    if(o.type!=="tree")continue;
 
    let tribe;
@@ -168,4 +166,5 @@ tacle));
   calculateForest051G2();
  }
 
- function durationT
+ function durationText051G2(seconds){
+  if(!Number.isFin

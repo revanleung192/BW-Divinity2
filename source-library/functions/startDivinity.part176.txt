@@ -1,4 +1,20 @@
-   box:new THREE.BoxGeometry(1,1,1),
+lor,
+   new THREE.MeshStandardMaterial({
+    color,flatShading:true,roughness:.96
+   }));
+ }
+ return village061.materials.get(color);
+}
+
+function cemetery061(tribe){
+ if(village061.cemeteries[tribe])return true;
+ const key=tribe+":cemetery";
+ try{
+  const p=plot061(tribe,"cemetery");
+  if(!p)return false;
+  if(!village061.geometries){
+   village061.geometries={
+    box:new THREE.BoxGeometry(1,1,1),
     stone:new THREE.DodecahedronGeometry(1,0)
    };
   }
@@ -108,14 +124,4 @@ function refreshPanel061(){
   };
   body.append(info,retry);
   root.append(head,body);
-  for(const name of ["pointerdown","pointerup","mousedown","mouseup","click","wheel"])
-   root.addEventListener(name,e=>e.stopPropagation());
-  document.body.append(root);
-  village061.ui={root,info,retry};
- }
- const lines=["玩家文明設施",village061.config.mode,""];
- for(const kind of ["factory","ranch","cemetery"]){
-  const key="0:"+kind;
-  const p=village061.reservations.get(key);
-  let existing=null;
-  if(kind==="factory"&&typeof i
+  for(const name of ["pointerdown","pointerup","mousedown","mouseup","click","w

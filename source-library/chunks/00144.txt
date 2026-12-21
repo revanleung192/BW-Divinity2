@@ -1,6 +1,4 @@
-1)+"%",
-   d.label,
-   "────────────────",
+────────────",
    "規劃半徑："+scanRadius074(0).toFixed(1),
    "規劃上限："+settlement074.maxRadius,
    "新增住宅："+(registeredHomes074()?.size??0),
@@ -142,4 +140,5 @@ function beginScan053(tribe){
      stage:demand.level>=2?"planned":"preview"
     };
 
-    expansion053.s
+    expansion053.scans[tribe]=null;
+    expansion053.n

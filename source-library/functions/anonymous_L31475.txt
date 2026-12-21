@@ -1,6 +1,2 @@
-r=>{
-   const a=homeRecord051G3(byId.get(r.a));
-   const b=homeRecord051G3(byId.get(r.b));
-
-   return a?.house&&a.house===b?.house;
-  }
+(sum,p)=>
+   sum+currentAge054B(lifeRecord054B(p))

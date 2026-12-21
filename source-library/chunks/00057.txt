@@ -1,5 +1,4 @@
-ected:0,
-  previousTime:Number(state.time)||0,
+te.time)||0,
   hudTimer:0,showBadges:false,
   stocks:[
    {wood:100,stone:0},
@@ -148,4 +147,7 @@ ected:0,
   "border:1px solid #d6b77880;border-radius:15px;"+
   "padding:18px;color:#dfebd7;font-size:12px;"+
   "font-family:Microsoft JhengHei,sans-serif;"+
-  "box-shadow:0 12px 42px #0007;line-height:
+  "box-shadow:0 12px 42px #0007;line-height:1.65;";
+
+ panel051.innerHTML=`
+  <

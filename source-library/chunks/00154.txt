@@ -1,4 +1,11 @@
-工|收割|祈禱/.test(activity))
+has(industry051C.jobs))
+   return true;
+ }catch(e){return true;}
+ const activity=String(p.activity||"");
+ if(!activity)return true;
+ if(!/等待|閒置|休息|短暫停留|自由活動|待命|沒有工作|散步/.test(activity))
+  return true;
+ if(/睡|進食|早餐|午餐|晚餐|搬運|運送|砍伐|伐木|採集|捕魚|施工|收割|祈禱/.test(activity))
   return true;
  return false;
 }
@@ -142,15 +149,3 @@ function apply077RC2(){
  if(!((h>=7&&h<12)||(h>=13&&h<17))){
   w.message="等待日間工作時段，不中斷進食或睡眠。";
   return;
- }
- const data=capacity077RC3();
- const counts=data.counts;
- const target=w.targets;
- if(target.reduce((a,b)=>a+b,0)>data.capacity){
-  w.message="人口已變動，請重新確認職業目標。";
-  w.manual=false;
-  return;
- }
- const missing=w.ids.map((job,i)=>({
-  job,i,n:target[i]-counts[i]
- })).filter(q=>q.n>0).sort((a,

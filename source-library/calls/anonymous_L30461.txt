@@ -1,0 +1,11 @@
+Function: anonymous_L30461
+File ID: anonymous_L30461
+Kind: ArrowFunctionExpression
+Lines: 30461-30461
+Parent: initializeLife054B
+Bytes: 18
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

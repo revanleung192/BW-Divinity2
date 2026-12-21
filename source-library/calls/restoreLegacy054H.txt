@@ -1,7 +1,7 @@
 Function: restoreLegacy054H
 File ID: restoreLegacy054H
 Kind: FunctionDeclaration
-Lines: 32967-32991
+Lines: 32977-33001
 Parent: startDivinity
 Bytes: 455
 Parts: 1

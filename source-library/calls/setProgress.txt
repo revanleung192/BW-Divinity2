@@ -1,7 +1,7 @@
 Function: setProgress
 File ID: setProgress
 Kind: FunctionDeclaration
-Lines: 26689-26716
+Lines: 26699-26726
 Parent: buildHouseStages053B
 Bytes: 589
 Parts: 1

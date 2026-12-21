@@ -1,0 +1,12 @@
+Function: anonymous_L29335
+File ID: anonymous_L29335
+Kind: ArrowFunctionExpression
+Lines: 29335-29337
+Parent: balanceResidents053C
+Bytes: 116
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

@@ -1,5 +1,4 @@
-nerations054B.day-c.bornDay<54||
-       typeof c.name!=="string"||!c.name.length||c.name.length>50||
+      typeof c.name!=="string"||!c.name.length||c.name.length>50||
        ![0,1].includes(c.tribe)||c.tribe!==p.tribe||
        !Number.isSafeInteger(c.mother)||!Number.isSafeInteger(c.father)||
        c.mother<0||c.father<0||c.mother>=id||c.father>=id||
@@ -121,4 +120,4 @@ function adultPrepare056B(data){
   const s=adultState056B();
   const members=data?.adult056B?.members||[];
   while(s.members.length)
-    a
+    adultRemove056B(s.members.at(-1));

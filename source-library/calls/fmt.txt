@@ -1,7 +1,7 @@
 Function: fmt
 File ID: fmt
 Kind: ArrowFunctionExpression
-Lines: 33586-33587
+Lines: 33596-33597
 Parent: ledgerPanel055E
 Bytes: 61
 Parts: 1

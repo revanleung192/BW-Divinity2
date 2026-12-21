@@ -1,5 +1,4 @@
-re){
-  if(!store||!item)return false;
+se;
 
   return Math.hypot(item.x-store.cx,item.z-store.cz)
    <=store.buildingRadius+.12||
@@ -156,4 +155,4 @@ if(arguments.length&&Array.from(arguments).includes("stone"))return false;
 
    if(!item||!item.g||looseCrops046.length!==previous+1||
       !looseCrops046.includes(item)){
-  
+    throw Error("物件建立失敗"

@@ -1,5 +1,4 @@
-*Math.min(dt,.09));
-    const nx=a.x+dx/len*amount,nz=a.z+dz/len*amount;
+.x+dx/len*amount,nz=a.z+dz/len*amount;
 
     if(!walkable051A(nx,nz,.24)||
        Math.abs(terrain(nx,nz)-terrain(a.x,a.z))>.45){
@@ -162,4 +161,5 @@ if(a&&a!==beast){
    '<div>🍎 糧食：'+Math.floor(food051(0))+'</div>'+
    '<div>🪵 木材：'+stock.wood+'</div>'+
    '<div style="margin-top:9px">🍖 平均飽食度：'+
-   Math.round(hu
+   Math.round(hunger)+'%</div>'+
+   bar051(hunger,

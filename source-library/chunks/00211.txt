@@ -1,4 +1,15 @@
-tribe]=ledgerEmpty055E(day+1,end,false);
+tem.day!==day)return;
+  if(item.served!==r.served)return;
+  for(const k of ["food","wood","stone"]){
+    if(Math.abs(item[k]-(r.previous[k]-r.start[k]))>.001)
+      return;
+  }
+  item.ledger055E=ledgerCopy055E(r);
+}
+
+function ledgerNext055E(e,tribe,day,end){
+  if(!e.ledger055E)e.ledger055E=[null,null];
+  e.ledger055E[tribe]=ledgerEmpty055E(day+1,end,false);
 }
 
 function ledgerSafe055E(e,fn){
@@ -115,13 +126,4 @@ function ledgerPanel055E(root,fold,info,s,e){
   }
   info(account,
     "以庫存變化觀測，家庭供餐獨立列帳。"+
-    "\n同一觀測期間互相抵銷的交易可能未計入流入及流出。",
-    "#92b2bd");
-  root.appendChild(account);
-
-  const trends=fold("📊 文明資源趨勢","ledger-trends055E");
-  for(const k of keys){
-    const data=list.slice(-14);
-    const n3=averages(k,3),n7=averages(k,7),n14=averages(k,14);
-    const report=n=>n===null?"資料不足":sign(n)+"／日";
-    info
+    "\n同一觀測期間互相抵銷的交易可能未計入流入

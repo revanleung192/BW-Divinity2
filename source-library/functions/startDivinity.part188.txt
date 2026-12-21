@@ -1,4 +1,23 @@
-53D)m.geometry.dispose();
+ce={from:a,to:b,index:i,distance};
+     }
+    }
+   }
+
+   if(!choice)break;
+
+   connected.push(waiting.splice(choice.index,1)[0]);
+
+   settlement053D.queue.push({
+    tribe,from:choice.from,to:choice.to
+   });
+  }
+ }
+
+ function clearSettlement053D(){
+  for(const m of settlement053D.root.children.slice()){
+   settlement053D.root.remove(m);
+
+   if(m.userData.road053D)m.geometry.dispose();
   }
 
   settlement053D.queue.length=0;
@@ -130,20 +149,3 @@
     "\n落成時間："+settlementTime053D(h.completedHour053D)+
     "\n建築材料：12 木材"+
     "\n新增床位："+h.capacity+
-    "　現有居民："+h.residents.length;
-
-   details.appendChild(record);
-  }
-
-  if(!added.length){
-   const empty=document.createElement("div");
-   empty.textContent="暫時沒有自主興建的住宅。";
-   empty.style.cssText="font-size:11px;color:#b9c9b3;padding:8px";
-   details.appendChild(empty);
-  }
-
-  nodes.push(details);
- }
-
-
-// DIVINITY_GENERATIO

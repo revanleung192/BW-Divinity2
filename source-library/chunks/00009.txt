@@ -1,6 +1,4 @@
-=========================
-
-await loadStage(3,45);
+adStage(3,45);
 const TREE_MAX=3500;
 const ROCK_MAX=550;
 
@@ -192,4 +190,6 @@ function ecoRock072(x,z,local=false){
  const s=rnd(.48,1.65);
  if(blocked(x,z,s+.18))return false;
  placeInstance(
-  rocks,x,y+s*.4,
+  rocks,x,y+s*.4,z,s,s*.87,s,rnd(0,TAU)
+ );
+ addObst

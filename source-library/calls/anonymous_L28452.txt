@@ -1,0 +1,11 @@
+Function: anonymous_L28452
+File ID: anonymous_L28452
+Kind: ArrowFunctionExpression
+Lines: 28452-28454
+Parent: fixed062A
+Bytes: 44
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

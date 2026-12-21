@@ -1,8 +1,4 @@
-nimate};
-}
-
- const sacred052D={
-  ready:false,
+dy:false,
   error:"",
   slotOwners:new Map(),
   visits:new Map(),
@@ -195,3 +191,7 @@ nimate};
 
   if(visit.duration>28){
    abort();
+   return;
+  }
+
+  if(visit.phase==="w

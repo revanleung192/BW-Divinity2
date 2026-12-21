@@ -1,4 +1,23 @@
-g.add(m);
+urn !!(pr&&pr.seconds>0);
+ }
+
+ function isBuilder053B(p){
+  return !!p&&jobs051[p.job]?.id==="builder";
+ }
+
+ function hammer053B(){
+  const g=new THREE.Group();
+
+  function piece(mat,x,y,z,w,h,d){
+   const m=new THREE.Mesh(
+    hammerGeo053B,hammerMat053B[mat]
+   );
+
+   m.position.set(x,y,z);
+   m.scale.set(w,h,d);
+   m.raycast=()=>{};
+   m.castShadow=true;
+   g.add(m);
   }
 
   piece("wood",0,.24,0,.065,.58,.065);
@@ -177,15 +196,4 @@ function factoryPosition057(site,tribe){
      return plot061(tribe,"factory");
     }catch(e){
      console.warn("DIVINITY 061 factory",e);
-     village061.errors[tribe].set("factory",String(e.message||e));
-     return null;
-    }
-   }
-
-   function makeFactory057(site,tribe,position){
- const root=new THREE.Group();
- root.name="V057 臨時建築工場";
- root.position.set(position.x,position.y+.035,position.z);
- root.rotation.y=position.yaw;
- const geometries=new Set(),materials=new Map();
- const boxGeometry=new THR
+     village061.e

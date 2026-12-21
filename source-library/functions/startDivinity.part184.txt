@@ -1,4 +1,15 @@
-]="";
+53.clock)){
+    expansion053.next[tribe]=expansion053.clock+12;
+   }
+
+   if(expansion053.reasons){
+    expansion053.reasons[tribe]="住宅落成，重新評估住宅需求";
+   }
+
+   supply053A.status[tribe]="住宅正式落成";
+   build053B.status[tribe]="等待新的建築計劃";
+   housing053C.status[tribe]="住宅正式落成";
+   housing053C.errors[tribe]="";
  if(tribe===0)refreshInfluence074();
 
    updateLights051G3(true);
@@ -158,21 +169,4 @@ if(h&&h.completedHour053D!=null&&(!Number.isFinite(h.completedHour053D)||h.compl
    if(accepted.some(q=>
     Math.hypot(q.x-h.x,q.z-h.z)<4.56
    )){
-    throw Error("永久住宅位置互相重疊。");
-   }
-
-   if((plans||[]).some(p=>
-    p&&Math.hypot(p.x-h.x,p.z-h.z)<4.56
-   )){
-    throw Error("永久住宅與施工計劃重疊。");
-   }
-
-   keys.set(key,h.tribe);
-   accepted.push(h);
-  }
-
-  for(const r of home?.people||[]){
-   if(!r.home)continue;
-
-   if(!keys.has(r.home)){
-    throw Error("村民所屬
+  

@@ -1,6 +1,4 @@
- r.clock=0;
-   }
-  }else if(r.mode==="empty"){
+"empty"){
    if(r.clock>3.5){
     clearMeal051G4(r);
     r.retry=4;
@@ -167,4 +165,5 @@
       ![-1,0,1,2].includes(r.slot)||
       !Number.isSafeInteger(r.stamp)||r.stamp< -2||
       !Number.isFinite(r.eatTime)||r.eatTime<0||r.eatTime>5.4||
-      !["","grain","f
+      !["","grain","fish"].includes(r.lastKind)||
+      !N

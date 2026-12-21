@@ -1,4 +1,18 @@
-eturn c;
+牲畜記錄缺失");
+ r.root.name="V062a 初始畜牧場";
+ r.root.userData.fixed=true;
+ r.root.userData.initialBuilding062A=true;
+ r.root.updateMatrixWorld(true);
+ village058.ranches[tribe]=r;
+ return r;
+}
+
+function grave062A(tribe){
+ let c=village061.cemeteries[tribe];
+ if(c&&c.root){
+  if(!c.root.parent)scene.add(c.root);
+  c.root.updateMatrixWorld(true);
+  return c;
  }
  if(!getLot062A(tribe,"cemetery"))
   throw Error("未能配置墳場乾土地皮");
@@ -118,16 +132,4 @@ function resetVillage062A(){
  }
  village062A.factories=[null,null];
  village062A.attempts=0;
- village062A.complete=false;
- village062A.busy=false;
- village062A.nextCheck=0;
- for(const m of village062A.errors)m.clear();
- if(village062A.panel)village062A.panel.root.remove();
- village062A.panel=null;
-}
-
-function installSceneHook062A(){
- if(!scene||scene.userData.hook062A)return;
- const previous=scene.onBeforeRender;
- scene.onBeforeRender=function(){
-  if(typeof previous==
+ village062A.co

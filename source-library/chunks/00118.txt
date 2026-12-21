@@ -1,4 +1,4 @@
-onst health=clampEmotion052(a.health);
+;
 
   if(inside&&!r.wasInside){
    eventEmotion052(
@@ -165,3 +165,4 @@ faith052C:snapshotFaith052C(),
   validateWitness052B(data.witness052B,data.clock,roster056BP1);
 validateFaith052C(data.faith052C,data.clock,data.people,roster056BP1);
 function checkMemories(list,limit){
+   if(!Array.isArray(list)||list.leng

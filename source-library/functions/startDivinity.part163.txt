@@ -1,4 +1,16 @@
-vinity100B05.warned){divinity100B05.warned=true;console.warn("DIVINITY B05",e)}}
+dWood++;
+
+   supply053A.handCandidates.delete(item);
+
+   refreshSupplyVisual053A(site);
+
+   notify("🪵 神之手已向住宅工地提供木材 +1");
+  }
+ }
+
+ function updateSupply053A(dt){
+ try{divinity100B06().tick(dt)}catch(e){if(!divinity100B06.warned){divinity100B06.warned=true;console.warn("DIVINITY B06",e)}}
+try{divinity100B05().tick(dt)}catch(e){if(!divinity100B05.warned){divinity100B05.warned=true;console.warn("DIVINITY B05",e)}}
 
  try{divinity100B04().tick(dt)}catch(err100B04){if(!divinity100B04.uiWarned){divinity100B04.uiWarned=true;console.warn("DIVINITY B04 UI",err100B04)}}
 
@@ -145,18 +157,4 @@ if(!confirm("取消提前籌備？工地及運送中的材料將退回中央倉�
   }else if(wood===type.wood){
    text("✅ 所需建築材料已全部交付。","#a9db9c");
   }else{
-   text("現有材料足夠，仍需完成實際運送。","#a9db9c");
-  }
-
-  if(supply053A.errors[0]){
-   text("建築搬運提示："+supply053A.errors[0],"#efaa88");
-  }
- 
-overviewBuild053B(nodes,line,text);
-}
-
- function snapshotSupply053A(){
-  const transit=[{wood:0,stone:0},{wood:0,stone:0}];
-
-  for(const j of supply053A.jobs.values()){
-   if(j.loaded)transit[
+   t

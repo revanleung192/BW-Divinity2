@@ -1,4 +1,4 @@
-Mesh||!o.material||!o.material.color)return;
+r)return;
    const col=o.material.color;
    const hsl={};col.getHSL(hsl);
    const score=hsl.s*(1-Math.abs(hsl.l-.5));
@@ -143,4 +143,6 @@ Mesh||!o.material||!o.material.color)return;
  function prepareHeld047(h){
   if(force047.active===h)return;
   if(force047.rig){
-   force047.rig
+   force047.rig.destroy();
+   force047.rig=null;
+ 

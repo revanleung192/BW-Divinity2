@@ -1,4 +1,12 @@
-,12,24,36,48,60].includes(data.reserve)?data.reserve:0,
+od)||wood<0)return {blocked:true,latch:true};
+ const needed=reserve+((buffer&&latch)?12:6);
+ const blocked=wood<needed;
+ return {blocked,latch:buffer&&blocked};
+},function normalizeB05(data,housing){
+ const valid=data&&typeof data==='object'&&!Array.isArray(data)&&data.version===1;
+ return {
+  version:1,
+  reserve:valid&&[0,12,24,36,48,60].includes(data.reserve)?data.reserve:0,
   paused:!!(valid&&data.paused===true),
   buffer:!!(valid&&data.buffer===true),
   manual:!!(valid&&housing&&data.manual===true),
@@ -86,12 +94,4 @@ function divinity100B04(){
   button(title,'×',()=>toggle(false));
   divider();
   node('strong',panel,'中央倉庫','color:#f0d294;font-size:14px');
-  line(panel,'木材庫存','stock');
-  line(panel,'文明儲備','reserve');
-  line(panel,'超出儲備','available');
-  const holder=node('div',panel,null,
-   'display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0');
-  buttons=levels.map(n=>button(holder,String(n),()=>{
-   reserve=n;refresh();
-  }));
-  node('di
+  line

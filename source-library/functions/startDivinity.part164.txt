@@ -1,4 +1,18 @@
-j.tribe][j.kind]+=cargo093(j);
+ext("現有材料足夠，仍需完成實際運送。","#a9db9c");
+  }
+
+  if(supply053A.errors[0]){
+   text("建築搬運提示："+supply053A.errors[0],"#efaa88");
+  }
+ 
+overviewBuild053B(nodes,line,text);
+}
+
+ function snapshotSupply053A(){
+  const transit=[{wood:0,stone:0},{wood:0,stone:0}];
+
+  for(const j of supply053A.jobs.values()){
+   if(j.loaded)transit[j.tribe][j.kind]+=cargo093(j);
   }
 
   return {
@@ -152,20 +166,4 @@ function buildHouseStages053B(T,roofColor){
  const parts=[];
 
  const boxGeo=new T.BoxGeometry(1,1,1);
- const roofGeo=new T.ConeGeometry(2.26,1.70,4);
-
- function material(color){
-  if(!materials.has(color)){
-   materials.set(color,new T.MeshStandardMaterial({
-    color,
-    roughness:.94,
-    flatShading:true
-   }));
-  }
-  return materials.get(color);
- }
-
- function piece(start,end,x,y,z,w,h,d,color,axis="y",geo=boxGeo){
-  const m=new T.Mesh(geo,material(color));
-
-  m.p
+ const 

@@ -1,5 +1,4 @@
-sparent&&mat.opacity<.86||
-      mat.depthWrite===false)continue;
+depthWrite===false)continue;
 
    const geo=mesh.geometry;
 
@@ -178,4 +177,6 @@ sparent&&mat.opacity<.86||
     }
    }
 
-   if(!candidates.lengt
+   if(!candidates.length)return;
+
+   const friendship=bondWi

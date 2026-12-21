@@ -1,7 +1,7 @@
 Function: resetIndustry057
 File ID: resetIndustry057
 Kind: FunctionDeclaration
-Lines: 27116-27122
+Lines: 27126-27132
 Parent: startDivinity
 Bytes: 174
 Parts: 1

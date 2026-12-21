@@ -1,4 +1,13 @@
-estimateNode);
+box,()=>{
+    manual=!manual;
+    core().refreshB05();
+   });
+  }
+  statusNode=document.createElement('div');
+  statusNode.style.cssText='font-size:12px;color:#a8d9c5;margin:9px 0;line-height:1.7';
+  estimateNode=document.createElement('div');
+  estimateNode.style.cssText='font-size:12px;color:#d9c79b;margin:8px 0;white-space:pre-line';
+  box.append(statusNode,estimateNode);
   const note=document.createElement('div');
   note.textContent='B05 · 政策隨文明存檔保存，交通預約不寫入世界存檔。';
   note.style.cssText='font-size:11px;color:#8aafbe;padding-top:7px';
@@ -88,13 +97,4 @@ estimateNode);
  if(reserve===0)return {blocked:false,latch:false};
  if(!Number.isFinite(wood)||wood<0)return {blocked:true,latch:true};
  const needed=reserve+((buffer&&latch)?12:6);
- const blocked=wood<needed;
- return {blocked,latch:buffer&&blocked};
-},function normalizeB05(data,housing){
- const valid=data&&typeof data==='object'&&!Array.isArray(data)&&data.version===1;
- return {
-  version:1,
-  reserve:valid&&[0,12,24,36,48,60].includes(data.reserve)?data.reserve:0,
-  paused:!!(valid&&data.paused===true),
-  buffer:!!(valid&&data.buffer===true),
- 
+ const 

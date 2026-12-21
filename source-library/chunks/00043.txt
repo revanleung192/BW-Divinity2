@@ -1,5 +1,4 @@
-";
-   const sheep=kind==="sheep";
+
    const cow=kind==="cow";
 
    const legLength=deer?.85:rabbit?.37:boar?.43:cow?.68:.54;
@@ -150,4 +149,5 @@ function animateWild049(model,t,mode,speed=1){
  const wave=Math.sin(phase);
 
  model.visual.rotation.z=held?wave*.17:0;
- model.visual.rotation.x=he
+ model.visual.rotation.x=held?Math.cos(phase*.74)*.125:0;
+ m

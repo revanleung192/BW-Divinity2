@@ -1,4 +1,4 @@
-lex;align-items:center;justify-content:center;"+
+t:center;"+
    "flex-wrap:wrap;gap:3px;padding:5px 7px;"+
    "background:#142832ed;border:1px solid #8da5a044;"+
    "border-radius:11px;box-sizing:border-box;"+
@@ -141,4 +141,5 @@ lex;align-items:center;justify-content:center;"+
     bar.style.left="50%";
     bar.style.transform="translateX(-50%)";
 
-    if(original.style.bot
+    if(original.style.bottom||oldStyle.bottom!=="auto"){
+     

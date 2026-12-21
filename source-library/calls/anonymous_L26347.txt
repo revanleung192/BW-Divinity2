@@ -3,7 +3,7 @@ File ID: anonymous_L26347
 Kind: ArrowFunctionExpression
 Lines: 26347-26348
 Parent: supplyOverview053A
-Bytes: 33
+Bytes: 29
 Parts: 1
 
 Direct call names:

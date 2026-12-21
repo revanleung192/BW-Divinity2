@@ -1,109 +1,137 @@
-職業調配","workers");
+r=data.lastHour;
+  e.lastDay=Math.floor(data.lastHour/24);
 
-  info(workers,
-   "管理模式："+(e.enabled[0]?"自主調配":"手動管理")+
-   "\n普通村民："+s.citizens+" 人"+
-   "\n累計調配及回復："+e.adjustments[0]+" 次"
-  );
+  e.children=new Map(data.children.map(c=>[c.id,{...c}]));
 
-  const temporary=Array.from(e.temporary.values())
-   .filter(r=>r.tribe===0);
+  e.temporary=new Map(data.temporary.map(r=>[r.id,{...r}]));
 
-  for(const r of temporary){
-   const p=civ051.people.find(p=>p.id===r.id);
+  e.history=data.history.map(list=>list.map(r=>({...r})));
+  e.baseline=data.baseline.map(r=>({...r}));
+  e.daily=data.daily.map(r=>({...r}));
+  e.adjustments=data.adjustments.slice();
+  e.initialized=true;
+  quotaRestore056A(data.quota056A);
+  ledgerSafe055E(e,()=>ledgerRestore055E(e,data));
+ }
 
-   if(p){
-    info(workers,
-     lifeName054B(p)+" → "+jobs051[r.job].name+
-     "\n開始："+dateLife054B(r.day)
-    );
-   }
+ function overviewEconomy055C(nodes,line,text){
+  const g=getGeneration054B();
+
+  if(!g.ready)return;
+
+  const e=getEconomy055C();
+  const s=economicStats055C(0);
+  const m=s.materials;
+
+  function el(tag,value,style){
+   const d=document.createElement(tag);
+   if(value!==undefined)d.textContent=value;
+   if(style)d.style.cssText=style;
+   return d;
   }
 
-  if(!temporary.length)info(workers,"目前沒有臨時調配人員。");
+  function info(parent,value,color="#c6dbc3"){
+   parent.appendChild(el("div",value,
+    "padding:4px 3px;font-size:11px;line-height:1.8;"+
+    "white-space:pre-line;color:"+color));
+  }
 
-  const recommended=jobDemand055C(0);
+  function fold(label,key){
+   const d=el("details",undefined,
+    "margin:7px 0;padding:8px;border:1px solid #a9bc8944;border-radius:9px");
 
-  info(workers,recommended<0?
-   "目前沒有額外支援需求。":
-   "建議支援："+jobs051[recommended].name,"#e6c98f");
+   d.appendChild(el("summary",label,
+    "cursor:pointer;color:#e7cc96;font-size:12px;line-height:1.65"));
 
-  root.appendChild(workers);
+   d.open=e.open.has(key);
 
-  const history=fold("📜 每日經濟歷史","history");
-  const signed=n=>(n>0?"+":"")+Number(n.toFixed(2));
+   d.addEventListener("toggle",()=>{
+    if(d.open)e.open.add(key);
+    else e.open.delete(key);
+   });
 
-  for(const day of e.history[0].slice().reverse()){
-   info(history,
-    dateLife054B(day.day)+
-    "\n🌾 糧食淨變化："+signed(day.food)+
-    "\n🪵 木材淨變化："+signed(day.wood)+
-    
-    "\n家庭供餐："+day.served+"　未能供餐："+day.missed
+   return d;
+  }
+
+  const root=fold("📊 文明經濟及生存","economy");
+
+  info(root,s.status.label,
+   s.status.level>=3?"#f2a57d":"#b5daa0");
+
+  info(root,"🌾 糧食儲備："+Math.floor(s.resources.food)+" 份"+
+   "\n每日預計消耗："+s.daily+" 份"+
+   "\n家庭每日預算："+s.familyDemand+" 份"+
+   "\n可維持："+(Number.isFinite(s.status.days)?
+    s.status.days.toFixed(1)+" 日":"無人口需求"));
+
+  info(root,"🪵 木材："+s.resources.wood+" / "+m.targetWood+
+   "");
+
+  info(root,"👶 家庭人口："+s.children.length+" 人"+
+   "\n今日家庭供餐："+e.daily[0].served+" 份"+
+   "\n未能供餐："+e.daily[0].missed+" 次"+
+   "\n飢餓家庭人口："+s.familyHungry+" 人");
+
+  const toggle=el("button",
+   e.enabled[0]?"停止自主經濟調配":"開啟自主經濟調配",
+   "width:100%;cursor:pointer;padding:8px;margin:6px 0;"+
+   "border-radius:7px;border:1px solid #89ad85;"+
+   "background:#315641;color:#e4efd9;font-size:12px");
+
+  toggle.type="button";
+
+  toggle.onclick=()=>{
+   if(quotaState056A().active){quotaOpen056A();return;}
+   e.enabled[0]=!e.enabled[0];
+
+   toggle.textContent=e.enabled[0]?
+    "停止自主經濟調配":"開啟自主經濟調配";
+
+   notify(e.enabled[0]?
+    "🧠 已開啟曙光部族自主職業調配。":
+    "👥 已停止新增調配，現有臨時人員在安全時回復原職。");
+  };
+
+  quotaPanel056A(root,info);
+  if(!quotaState056A().active)root.appendChild(toggle);
+
+  adaptivePanel055D(root,fold,info,s,e);
+  ledgerSafe055E(e,()=>ledgerPanel055E(root,fold,info,s,e));
+
+  const meals=fold("🍎 家庭供餐及飽食度","meals");
+
+  for(const c of s.children){
+   const r=e.children.get(c.id);
+   const age=childAge054E(c);
+
+   const hunger=Math.round(r?.hunger??85);
+
+   const label=hunger<20?"🔴 嚴重飢餓":
+    hunger<40?"🟠 飢餓":hunger<60?"🟡 有點肚餓":
+    hunger<80?"🟢 正常":"🟢 飽足";
+
+   info(meals,
+    c.name+" · "+age+" 歲"+
+    "\n"+label+"　"+hunger+"%"+
+    "\n今日供餐："+(r?.served||0)+" / "+
+    mealSlots055C(age).length+
+    "\n未能供餐："+(r?.missed||0)+" 次",
+    hunger<40?"#efae80":"#c6dbc3"
    );
   }
 
-  if(!e.history[0].length){
-   info(history,"等待下一個午夜建立經濟結餘。");
-  }
+  if(!s.children.length)info(meals,"目前沒有家庭子女。");
 
-  root.appendChild(history);
+  root.appendChild(meals);
 
-  if(e.error)info(root,"經濟系統提示："+e.error,"#eeac8a");
+  const construction=fold("🏗️ 建築材料及資源預算","construction");
 
-  nodes.push(root);
- }
+  info(construction,s.planned?
+   "已有住宅施工或正式計劃":"目前沒有需要供應的住宅工程");
 
-await loadStage(7,96);
-
-load();
-for(const a of agents){
- if(a.animation)a.animation.sync();
-}
-moveCamera();
-
-updateHUD();
-drawMap();
-
-await loadStage(8,100);
-
-await new Promise(
- resolve=>setTimeout(resolve,350)
-);
-
-$("loading").style.display="none";
-previous=performance.now();
-
-fpsStart=previous;
-
-notify("🐾 月影狼初生體型已調整至 3.5 倍！按 K 查看成長。");
-
-{
- living096=livingWorld096();
- try{living096.start();}catch(e){console.error('DIVINITY 096 HF1 initialization',e);}
- requestAnimationFrame(animate);
-}
-
-} // End startDivinity
-
-startDivinity().catch(error=>{
-
- console.error(error);
-
- const loading=document.getElementById("loading");
-
- loading.style.display="flex";
-
- const text=document.getElementById("loadingText");
-
- text.style.color="#ff9484";
-
- text.textContent=
-  "❌ 世界建立失敗："+error.message+
-  "。請按 F12 查看詳細資料。";
-});
-
-</script>
-</body>
-</html>
-
+  info(construction,
+   "工地木材："+(s.site?.wood||0)+
+   
+   "\n搬運途中木材："+s.transitWood+
+   
+   "\n仍需

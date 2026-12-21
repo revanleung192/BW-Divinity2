@@ -1,4 +1,17 @@
-otSupply053A(){
+ if(wood===type.wood){
+   text("✅ 所需建築材料已全部交付。","#a9db9c");
+  }else{
+   text("現有材料足夠，仍需完成實際運送。","#a9db9c");
+  }
+
+  if(supply053A.errors[0]){
+   text("建築搬運提示："+supply053A.errors[0],"#efaa88");
+  }
+ 
+overviewBuild053B(nodes,line,text);
+}
+
+ function snapshotSupply053A(){
   const transit=[{wood:0,stone:0},{wood:0,stone:0}];
 
   for(const j of supply053A.jobs.values()){
@@ -150,20 +163,4 @@ function materialUse053B(progress){
 function buildHouseStages053B(T,roofColor){
  const root=new T.Group();
  root.name="Residential Construction 053B";
- root.userData.fixed=true;
-
- const materials=new Map();
- const parts=[];
-
- const boxGeo=new T.BoxGeometry(1,1,1);
- const roofGeo=new T.ConeGeometry(2.26,1.70,4);
-
- function material(color){
-  if(!materials.has(color)){
-   materials.set(color,new T.MeshStandardMaterial({
-    color,
-    roughness:.94,
-    flatShading:true
-   }));
-  }
-  return mate
+ root.userData.fixed=t

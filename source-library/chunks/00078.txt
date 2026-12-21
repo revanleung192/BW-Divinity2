@@ -1,4 +1,4 @@
-：'+labor051B.delivered[0]+'</div>'+
+>'+
    '</div>';
  }
 
@@ -160,4 +160,6 @@ return null;
      if(water)break;
     }
 
-    if(!water||!sui
+    if(!water||!suitable051C(x,z,tribe))continue;
+
+  

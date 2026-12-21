@@ -1,5 +1,4 @@
-(h%24)+24)%24;
-  return String(Math.floor(n)).padStart(2,"0")+":"+
+loor(n)).padStart(2,"0")+":"+
    String(Math.floor(n%1*60)).padStart(2,"0");
  }
 
@@ -194,4 +193,7 @@ if(p?.agent?.construction053A)return true;
   home051G3.records.clear();
   home051G3.peopleByAgent.clear();
 
-  for(const h of home051G3.houses)
+  for(const h of home051G3.houses){
+   h.residents=[];
+   h.inside=0;
+ 

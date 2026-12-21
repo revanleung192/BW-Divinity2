@@ -1,4 +1,17 @@
-材",Math.max(0,(site?.wood||0)-used.wood));
+ text("🔨 住宅施工","#ecd39b");
+
+  line("目前階段",!site||site.wood<12?
+   "等待材料":buildingStage053B(progress));
+
+  const meter=uiNode052A("div","");
+
+  uiMeter052A(meter,"建築進度",progress,"#deb06f");
+  nodes.push(meter);
+
+  line("實際進度",progress.toFixed(1)+"%");
+  line("已使用木材",used.wood+" / 12");
+
+  line("工地剩餘木材",Math.max(0,(site?.wood||0)-used.wood));
 
   line("等效施工進度",(pr?.seconds||0).toFixed(1)+" 秒");
 
@@ -160,23 +173,4 @@
    if(hi>=0)home051G3.houses.splice(hi,1);
   }
 
-  const index=housing053C.entries.indexOf(entry);
-  if(index>=0)housing053C.entries.splice(index,1);
- }
-
- function makeSmoke053C(h){
-  h.g.updateWorldMatrix(true,false);
-
-  const origin=h.g.localToWorld(
-   new THREE.Vector3(.78,3.25,-.45)
-  );
-
-  const e={
-   h,
-   origin,
-   intensity:0,
-   phase:Math.random()*Math.PI*2,
-   smoke:[]
-  };
-
-  for(let i=0;i<6;i++
+ 

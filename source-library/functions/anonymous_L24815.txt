@@ -1,0 +1,2 @@
+o=>
+   o.wood051B&&owner051A(o)===0

@@ -1,0 +1,12 @@
+Function: anonymous_L28554
+File ID: anonymous_L28554
+Kind: ArrowFunctionExpression
+Lines: 28554-28554
+Parent: display062A
+Bytes: 22
+Parts: 1
+
+Direct call names:
+.stopPropagation
+
+Possible callers by name:

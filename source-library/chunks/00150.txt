@@ -1,6 +1,3 @@
-eview";
-
-   if(stage!==plan.stage){
     plan.stage=stage;
     drawMarker053(tribe);
 
@@ -151,4 +148,4 @@ const button=uiButton052A(
   nodes.push(button);
 
   if(expansion053.errors[0]){
-   te
+   text("建築規劃提示："+expansion

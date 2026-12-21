@@ -1,5 +1,4 @@
-tom||oldStyle.bottom!=="auto"){
-     bar.style.bottom=original.style.bottom||oldStyle.bottom;
+bar.style.bottom=original.style.bottom||oldStyle.bottom;
     }else{
      bar.style.top=original.style.top||oldStyle.top;
     }
@@ -185,4 +184,8 @@ tom||oldStyle.bottom!=="auto"){
 
   if(a.path?.length)return false;
 
-  if(typeof hasTask051G3==="function"&&hasTask051G3(p))re
+  if(typeof hasTask051G3==="function"&&hasTask051G3(p))return false;
+
+  const h=hour051();
+
+  

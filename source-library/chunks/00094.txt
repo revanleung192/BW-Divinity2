@@ -1,5 +1,4 @@
-.5)return 5;
-  if(record.progress<1)return 6;
+eturn 6;
   return 7;
  }
 
@@ -179,4 +178,6 @@
    germination:Infinity
   }));
 
-  const young=new Set(nature048.youngTrees.map(t=>t.obs
+  const young=new Set(nature048.youngTrees.map(t=>t.obstacle));
+
+  for(const o of obstacles)

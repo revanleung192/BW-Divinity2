@@ -1,7 +1,7 @@
 Function: stage054E
 File ID: stage054E
 Kind: FunctionDeclaration
-Lines: 31598-31600
+Lines: 31608-31610
 Parent: startDivinity
 Bytes: 106
 Parts: 1

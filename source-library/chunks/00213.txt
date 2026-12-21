@@ -1,4 +1,11 @@
-5E);
+endChild(building);
+
+  const archive=fold("📚 每日資源帳簿","ledger-archive055E");
+  for(const day of list.slice(-14).reverse()){
+    const item=fold(dateLife054B(day.day)+" · 糧食 "+sign(day.food),
+      "ledger-day055E-"+day.day);
+    if(ledgerValid055E(day.ledger055E)){
+      showLedger(item,day.ledger055E);
     }else{
       info(item,"此日只有原有經濟結餘資料。"+
         "\n🌾 糧食："+sign(day.food)+
@@ -142,19 +149,4 @@ function trend055D(tribe){
   }
   return {
     food3:average("food",3),
-    food7:average("food",7),
-    wood3:average("wood",3),
-    stone3:average("stone",3)
-  };
-}
-
-function policy055D(s){
-  const days=s.status.days;
-  return days<1?"🔴 緊急糧食應變":
-    days<2?"🟠 生存優先":
-    days<4?"🟡 糧食補充":"🟢 正常發展";
-}
-
-function farmPressure100B09(tribe,s){
-  const result={
-   tot
+    food7:average("f

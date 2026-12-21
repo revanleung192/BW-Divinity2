@@ -1,7 +1,4 @@
-
-
-  if(r.lastKind){
-   const hour=r.lastHour;
+astHour;
    const clock=String(Math.floor(hour)).padStart(2,"0")+":"+
     String(Math.floor(hour%1*60)).padStart(2,"0");
 
@@ -174,4 +171,5 @@
    p,
    id:p.id,
    tribe:p.tribe,
-   trait:(
+   trait:(i*5+Math.floor(i/3)+2)%6,
+   social:5

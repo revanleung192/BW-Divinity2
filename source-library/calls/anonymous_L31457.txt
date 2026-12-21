@@ -1,0 +1,13 @@
+Function: anonymous_L31457
+File ID: anonymous_L31457
+Kind: ArrowFunctionExpression
+Lines: 31457-31460
+Parent: section__6
+Bytes: 68
+Parts: 1
+
+Direct call names:
+.add
+.delete
+
+Possible callers by name:

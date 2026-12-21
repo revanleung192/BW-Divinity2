@@ -1,10 +1,4 @@
-a.z
-  };
-
-  a.progressTime=0;
- }
-
- a.progressTime+=dt;
+a.progressTime+=dt;
 
  if(a.progressTime>1.7){
 
@@ -266,4 +260,6 @@ const domain070={
  sectors:256,
  current:new Float64Array(256).fill(65),
  target:new Float64Array(256).fill(65),
- previousTime
+ previousTime:0,
+ lastDraw:-Infinity,
+ signature

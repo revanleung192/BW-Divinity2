@@ -1,7 +1,4 @@
-1.65;";
-
- panel051.innerHTML=`
-  <div style="font-size:18px;font-weight:bold;color:#eed39c">
+div style="font-size:18px;font-weight:bold;color:#eed39c">
    🏘️ 文明管理
   </div>
   <div style="color:#9cbea8;margin:4px 0 12px">
@@ -126,4 +123,5 @@ function adultRoster056B(data){
        children.some(k=>k.id===c.id)||
        !["M","F"].includes(c.sex)||
        !Number.isSafeInteger(c.bornDay)||c.bornDay<0||
-       data.ge
+       data.generations054B.day-c.bornDay<54||
+ 

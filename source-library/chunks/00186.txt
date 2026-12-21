@@ -1,4 +1,19 @@
-cords=Array.from(home051G3.records.values()).filter(r=>
+urn !unavailable051G3(a)&&
+   !hasTask051G3(r.p);
+ }
+
+ function balanceResidents053C(tribe){
+  const hour=hour051();
+
+  if(hour<7||hour>=18)return;
+  if(!home051G3.ready)return;
+
+  const homes=home051G3.houses.filter(h=>h.tribe===tribe);
+  const added=homes.filter(h=>h.dynamic053C);
+
+  if(!added.length)return;
+
+  const records=Array.from(home051G3.records.values()).filter(r=>
    r.p.tribe===tribe
   );
 
@@ -162,15 +177,3 @@ settlement053D.force=true;
 
    if(tribe===0)supply053A.early=false;
 
-   hideConstructionMarker053C(tribe);
-
-   if(expansion053.next&&
-      Number.isFinite(expansion053.clock)){
-    expansion053.next[tribe]=expansion053.clock+12;
-   }
-
-   if(expansion053.reasons){
-    expansion053.reasons[tribe]="住宅落成，重新評估住宅需求";
-   }
-
-   supply053A.status[tribe]="住宅正式落

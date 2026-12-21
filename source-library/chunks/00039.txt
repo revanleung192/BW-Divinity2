@@ -1,5 +1,4 @@
-g,geometry048.gem,
-    [0x687876,0x596c67,0x74817b][i%3],
+0x596c67,0x74817b][i%3],
     x,h*.34,z,
     .85+random048()*1.2,h*.88,.9+random048()*.9
    );
@@ -141,4 +140,7 @@ g,geometry048.gem,
   const cloud=new THREE.Points(geometry,mat);
   cloud.frustumCulled=false;
   natureRoot048.add(cloud);
-  return {data,geometry,ma
+  return {data,geometry,mat,cloud};
+ }
+
+ const leafCloud048

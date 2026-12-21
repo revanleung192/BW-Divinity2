@@ -1,7 +1,4 @@
-}
-  }
-
-  for(let i=0;i<trunks.count;i++){
+;i++){
    const p=instancePos046(trunks,i);
    const entry=crown046.get(key046(p.x,p.z));
    if(entry)entry.trunk=i;
@@ -167,4 +164,7 @@ if(h&&h.type==="wildlife049"){
   if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))return false;
   if(Math.abs(p.x)>=HW-2||Math.abs(p.z)>=HH-2)return false;
   const y=terrain(p.x,p.z);
-  if(y<.62||y>31)return 
+  if(y<.62||y>31)return false;
+
+  if(h.type==="crop"){
+   r

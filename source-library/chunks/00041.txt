@@ -1,5 +1,4 @@
-ature048.youngTrees.push({
-    obstacle,parts,x:p.x,z:p.z,
+stacle,parts,x:p.x,z:p.z,
     ground:soil,progress:0
    });
 
@@ -136,4 +135,5 @@ ature048.youngTrees.push({
   nature048.hudTimer+=dt;
 
   if(nature048.forestTimer>=13){
-   nature048.
+   nature048.forestTimer=0;
+   attemptSeed048(

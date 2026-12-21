@@ -1,4 +1,16 @@
-e);
+   village058.nextRanch[tribe]=village058.time+12;
+   return false;
+  }
+  const ranch=createRanch058(tribe,position);
+  ranch.root.name="V059 初始畜牧場";
+  village058.ranches[tribe]=ranch;
+  status.ranch="已建立";
+  errors.ranch="";
+  return true;
+ }catch(e){
+  status.ranch="建立失敗";
+  errors.ranch=String(e.message||e);
+  console.warn("V059 ranch",e);
   return false;
  }
 }
@@ -100,14 +112,4 @@ function createPanel059(){
   b.style.cssText="flex:1;padding:7px 5px;min-width:66px;font:inherit;cursor:pointer;color:#d9eedf;background:#285344;border:1px solid #608771;border-radius:6px";
   b.onclick=handler;
   buttons.append(b);
-  return b;
- }
- const factory=button("定位工場",()=>focusBuilding059("factory"));
- const ranch=button("定位牧場",()=>focusBuilding059("ranch"));
- const retry=button("重新搜尋",()=>{
-  spawnInstant059(true,true);
-  refreshPanel059(true);
- });
- body.append(buttons);
- const note=document.createElement("div");
- note.style.cssText="margin-top:6px;color:#a7bdb6;fo
+  retur

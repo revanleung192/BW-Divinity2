@@ -1,4 +1,16 @@
-出生預期（"+pregnancies.length+"）","maternity"
+es.length+" 戶");
+  info(root,"家庭人口及預留："+(total+pregnancies.length)+
+   " / "+capacity+" 床位");
+
+  const conflicts=homes.filter(h=>availableBed054E(h)<0);
+
+  if(conflicts.length){
+   info(root,"⚠ "+conflicts.length+
+    " 間住宅的家庭預留與原有居民分配衝突。","#e7ac80");
+  }
+
+  const maternity=section(
+   "🤰 懷孕及出生預期（"+pregnancies.length+"）","maternity"
   );
 
   for(const p of pregnancies){
@@ -146,21 +158,4 @@ function pressure054H(population,beds){
    c.tribe===h.tribe&&c.home===h.key
   );
 
-  const reserved=w.pregnancies.filter(p=>
-   p.tribe===h.tribe&&p.home===h.key
-  );
-
-  const adults=h.residents.length;
-  const occupied=adults+children.length;
-  const total=occupied+reserved.length;
-
-  return {
-   children,reserved,adults,occupied,total,
-   free:h.capacity-total
-  };
- }
-
- function freeBed054H(h){
-  if(!h)return 0;
-
-  if(typeof newLife054E==="u
+  

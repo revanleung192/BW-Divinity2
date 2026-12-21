@@ -1,5 +1,4 @@
-mClose050">返回遊戲</button>
-   </div>
+  </div>
    <div class="mstatus" id="mStatus050">正在讀取存檔資料……</div>
    <div class="mfoot">
     M 或 Esc 關閉 · 開啟面板時世界暫停<br>
@@ -143,4 +142,7 @@ mClose050">返回遊戲</button>
  }
 
  function openMemory050(){
-  if(memory050.open||memory050.busy)r
+  if(memory050.open||memory050.busy)return;
+
+  if(!safeWorld050()){
+   

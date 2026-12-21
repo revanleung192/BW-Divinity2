@@ -1,5 +1,4 @@
-meFloorGeo051G6A,floorMat);
-  floor.rotation.x=-Math.PI/2;
+otation.x=-Math.PI/2;
   floor.position.set(0,.075,1.78);
   floor.renderOrder=1;
   floor.visible=false;
@@ -190,4 +189,7 @@ if(e?.h?.dynamic053C)e.h.nativeResidential053D=true;
 
   if(r.mode==="chat"&&r.session){
    const s=r.session;
-   const turn=Math.floor(s.clock
+   const turn=Math.floor(s.clock/1.65)%2;
+
+   a.villagePose051G6={
+  

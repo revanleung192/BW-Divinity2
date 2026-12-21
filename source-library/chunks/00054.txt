@@ -1,4 +1,4 @@
-lete"?store.delete(key):store.get(key);
+key);
 
     tx.oncomplete=()=>resolve(request.result);
     tx.onerror=()=>reject(tx.error||Error("存檔交易失敗。"));
@@ -129,4 +129,5 @@ lete"?store.delete(key):store.get(key);
     <button class="green" id="mExport050">📤 匯出目前世界</button>
     <button id="mImport050">📥 匯入世界</button>
     <input type="file" id="mFile050" accept=".json,application/json" hidden>
-    <button class="gold mreturn" id="
+    <button class="gold mreturn" id="mClose050">返回遊戲</button>
+ 

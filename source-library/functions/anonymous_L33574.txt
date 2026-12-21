@@ -1,4 +1,2 @@
-tribe=>{
-      const r=e.ledger055E?.[tribe];
-      return ledgerValid055E(r)?ledgerCopy055E(r):null;
-    }
+k=>
+        Math.abs(saved.start[k]-e.baseline[tribe][k])<.001

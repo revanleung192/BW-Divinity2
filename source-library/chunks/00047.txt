@@ -1,5 +1,4 @@
- const hit=hits[0];
-  const ground=pickRay046.intersectObject(land,false)[0];
+d=pickRay046.intersectObject(land,false)[0];
   if(ground&&ground.distance+.03<hit.distance)return null;
 
   let node=hit.object;
@@ -148,4 +147,6 @@
   if(wild049.show){
    if(typeof nature048!=="undefined"){
     nature048.show=false;
-    panel0
+    panel048.style.display="none";
+   }
+   

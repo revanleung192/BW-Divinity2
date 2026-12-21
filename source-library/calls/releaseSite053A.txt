@@ -1,7 +1,7 @@
 Function: releaseSite053A
 File ID: releaseSite053A
 Kind: FunctionDeclaration
-Lines: 24621-24642
+Lines: 24631-24652
 Parent: startDivinity
 Bytes: 413
 Parts: 1
@@ -15,6 +15,6 @@ refreshStore051D
 removeSupplyVisual053A
 
 Possible callers by name:
-anonymous_L26374
+anonymous_L26384
 dispatch
 syncSupplySite053A

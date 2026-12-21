@@ -1,9 +1,4 @@
-;
- margin-top:20px;
-}
-</style>
-
-<div id="loading">
+v id="loading">
 
  <h1>DIVINITY</h1>
 
@@ -179,4 +174,4 @@ window.addEventListener("error",e=>{
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
- onerro
+ onerror="document.getElementById('loading

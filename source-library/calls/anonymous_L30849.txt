@@ -3,11 +3,10 @@ File ID: anonymous_L30849
 Kind: ArrowFunctionExpression
 Lines: 30849-30853
 Parent: populationTest056BP1
-Bytes: 114
+Bytes: 119
 Parts: 1
 
 Direct call names:
-.pop
 clone
 reject
 

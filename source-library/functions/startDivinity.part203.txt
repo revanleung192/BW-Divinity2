@@ -1,4 +1,21 @@
-ndefined"||!newLife054E){
+const reserved=w.pregnancies.filter(p=>
+   p.tribe===h.tribe&&p.home===h.key
+  );
+
+  const adults=h.residents.length;
+  const occupied=adults+children.length;
+  const total=occupied+reserved.length;
+
+  return {
+   children,reserved,adults,occupied,total,
+   free:h.capacity-total
+  };
+ }
+
+ function freeBed054H(h){
+  if(!h)return 0;
+
+  if(typeof newLife054E==="undefined"||!newLife054E){
    return h.capacity-h.residents.length;
   }
 
@@ -178,22 +195,4 @@ ndefined"||!newLife054E){
 
   legacyEvent054H(c.tribe,
    "🏠 "+c.name+" 已經獨立生活，搬入住宅 "+
-   destination.number+"。"
-  );
-
-  return true;
- }
-
- function updateLegacy054H(dt){
-  if(!Number.isFinite(dt)||dt<=0||
-     state.paused||(document.hidden&&!living096?.active)||!home051G3.ready||
-     typeof memory050!=="undefined"&&memory050?.open)return;
-
-  const g=getGeneration054B();
-
-  if(!g.ready)return;
-
-  const s=getLegacy054H();
-
-  try{
-   checkMilestones054
+   desti

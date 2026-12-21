@@ -1,5 +1,4 @@
-forestTimer=0;
-   attemptSeed048();
+);
   }
 
   if(nature048.growthTimer>=.5){
@@ -130,4 +129,5 @@ function createWildlifeBuilder049(T){
   }else{
    const deer=kind==="deer";
    const rabbit=kind==="rabbit";
-   const boar=kind==="boar
+   const boar=kind==="boar";
+   const sheep=kind==="sheep";

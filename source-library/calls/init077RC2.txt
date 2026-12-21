@@ -1,7 +1,7 @@
 Function: init077RC2
 File ID: init077RC2
 Kind: FunctionDeclaration
-Lines: 25279-25377
+Lines: 25289-25387
 Parent: startDivinity
 Bytes: 4238
 Parts: 2
@@ -14,4 +14,4 @@ Direct call names:
 .querySelector
 
 Possible callers by name:
-anonymous_L25380
+anonymous_L25390

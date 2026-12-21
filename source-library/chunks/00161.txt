@@ -1,4 +1,15 @@
-teElement('div');
+ffer=!buffer;latch=false;
+   core().refreshB05();
+  });
+  if(opt.housing){
+   housingButton=button(box,()=>{
+    manual=!manual;
+    core().refreshB05();
+   });
+  }
+  statusNode=document.createElement('div');
+  statusNode.style.cssText='font-size:12px;color:#a8d9c5;margin:9px 0;line-height:1.7';
+  estimateNode=document.createElement('div');
   estimateNode.style.cssText='font-size:12px;color:#d9c79b;margin:8px 0;white-space:pre-line';
   box.append(statusNode,estimateNode);
   const note=document.createElement('div');
@@ -88,12 +99,4 @@ teElement('div');
  if(t!==0)return {blocked:false,latch:false};
  if(paused)return {blocked:true,latch:!!latch};
  if(reserve===0)return {blocked:false,latch:false};
- if(!Number.isFinite(wood)||wood<0)return {blocked:true,latch:true};
- const needed=reserve+((buffer&&latch)?12:6);
- const blocked=wood<needed;
- return {blocked,latch:buffer&&blocked};
-},function normalizeB05(data,housing){
- const valid=data&&typeof data==='object'&&!Array.isArray(data)&&data.version===1;
- return {
-  version:1,
-  reserve:valid&&[0
+ if(!Number.isFinite(wo

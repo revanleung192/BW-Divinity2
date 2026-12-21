@@ -1,6 +1,4 @@
-:0,
- lastDraw:-Infinity,
- signature:null,
+:null,
  dirty:true,
  moving:false,
  initialized:false
@@ -144,4 +142,5 @@ function information071(){
  if(!d.ui||!d.ui.isConnected){
   const ui=document.createElement("div");
   ui.id="divinityDomain070";
-  ui.style.cssText="position:fix
+  ui.style.cssText="position:fixed;left:50%;top:65px;"+
+   "transfo

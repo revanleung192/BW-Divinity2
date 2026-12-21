@@ -1,6 +1,4 @@
-ry"?.83:.72;
-
-  if(remaining<=threshold)return 1;
+ld)return 1;
 
   if(!r.route.length)return -1;
 
@@ -217,4 +215,6 @@ ry"?.83:.72;
   }else if(r.mode==="queue"&&r.clock>.65){
    if(!issueMeal051G4(r,store)){
     r.mode="empty";
-   
+    r.clock=0;
+   }
+  }else if(r.mode===

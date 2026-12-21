@@ -1,6 +1,3 @@
-lse{
-      prepareRay046();
-     }
      const target049=landing047||hitGround046();
      finishWild049(wildHeld049,target049,cancel);
      return;
@@ -151,4 +148,4 @@ else influence052A.gifts.delete(h.loose);
   if(item.type==="beast")return;
   if(item.type==="building"){
    e.stopImmediatePropagation();
-   notify("
+   notify("🏛️ 建築及固定設施不能

@@ -1,5 +1,4 @@
-t=uiNode052A("div",
-   "position:sticky;top:0;z-index:5;background:#163226;padding:7px 0 9px;margin-bottom:8px;border-bottom:1px solid #b4c79644"
+ky;top:0;z-index:5;background:#163226;padding:7px 0 9px;margin-bottom:8px;border-bottom:1px solid #b4c79644"
   );
 
   const tabs=uiNode052A("div",
@@ -152,3 +151,4 @@ overviewExpansion053(summaryLife051G);
     subset("home","details"),"home");
 
    uiFold052A(body,"🍞 個人用餐詳情",
+    subset("meals","details"),"meals"

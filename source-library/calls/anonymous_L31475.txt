@@ -1,13 +1,13 @@
 Function: anonymous_L31475
 File ID: anonymous_L31475
 Kind: ArrowFunctionExpression
-Lines: 31475-31480
+Lines: 31475-31476
 Parent: overviewGenerations054B
-Bytes: 135
+Bytes: 50
 Parts: 1
 
 Direct call names:
-.get
-homeRecord051G3
+currentAge054B
+lifeRecord054B
 
 Possible callers by name:

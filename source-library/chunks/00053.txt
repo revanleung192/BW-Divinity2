@@ -1,6 +1,4 @@
-i)=>{
-   const s=d.farms[i];
-   f.growth=s.growth;
+growth=s.growth;
    f.health=s.health;
    f.water=s.water;
    f.ripe=s.ripe;
@@ -155,4 +153,4 @@ i)=>{
     tx=db.transaction("worlds",type==="get"?"readonly":"readwrite");
     const store=tx.objectStore("worlds");
     const request=type==="put"?store.put(value,key):
-     type==="de
+     type==="delete"?store.delete(key):store.get(

@@ -1,6 +1,4 @@
-z,s,s*.87,s,rnd(0,TAU)
- );
- addObstacle(x,z,s,"rock");
+acle(x,z,s,"rock");
  return true;
 }
 
@@ -219,3 +217,5 @@ function nearestCell(x,z,r){
      continue;
 
     const i=indexOf(xx,zz);
+
+    if(clearance[i]<r+.15)continue

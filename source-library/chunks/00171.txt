@@ -1,4 +1,17 @@
-wood=Math.min(12,Math.max(0,
+<2;i++)disposeFactory057(i);
+ industry057.timer=0;
+ industry057.time=0;
+ industry057.failures=[0,0];
+ industry057.errors=["",""];
+}
+
+function refreshFactory057(r){
+ const site=r.site;
+ const project=build053B.projects[r.tribe];
+ const used=project&&project.site===site?
+  constructionUsed053B(site):{wood:0,stone:0};
+
+ const wood=Math.min(12,Math.max(0,
   Math.floor((Number(site.wood)||0)-(Number(used.wood)||0))));
  const stone=0;
 
@@ -120,10 +133,4 @@ function overviewIndustry057(nodes,line,text){
   else text("倉庫材料足夠，等待工地物資運送。","#a6d3ab");
  }
 
- if(ready&&!complete){
-  line("已分配建築工",jobs.length+" 人");
-  line("實際施工效率",Math.round(efficiency*100)+"%");
-  if(pr&&pr.site===site&&efficiency>0){
-   const remaining=Math.max(0,build053B.seconds-pr.seconds);
-   line("預計剩餘施工",Math.ceil(remaining/efficiency)+" 秒");
-   text("按目前人手估算，不
+ if(ready&&!com

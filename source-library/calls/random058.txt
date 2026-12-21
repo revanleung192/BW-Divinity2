@@ -1,7 +1,7 @@
 Function: random058
 File ID: random058
 Kind: FunctionDeclaration
-Lines: 27469-27472
+Lines: 27479-27482
 Parent: startDivinity
 Bytes: 103
 Parts: 1

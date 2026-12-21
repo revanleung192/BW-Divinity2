@@ -1,4 +1,4 @@
-  const row=document.createElement("div");
+t("div");
   row.style.cssText="margin-bottom:12px;";
 
   const title=document.createElement("div");
@@ -158,4 +158,6 @@
  function packBatch050(batch){
   const count=batch.count;
   return {
-   cou
+   count,
+   matrix:Array.from(
+    bat

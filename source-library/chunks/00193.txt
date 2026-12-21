@@ -1,4 +1,17 @@
-y++;
+essage)}catch(e){}
+  }
+ }
+
+ 
+function advanceCalendar054B(){
+  const g=getGeneration054B();
+  const raw=Number(hour051());
+  if(!Number.isFinite(raw))return;
+  const hour=((raw%24)+24)%24;
+  if(g.previous!==null){
+    const delta=(hour-g.previous+24)%24;
+    if(hour<g.previous&&g.previous>=18&&hour<6&&delta<6){
+      g.day++;
       for(const p of civ051.people){
         const life=lifeRecord054B(p);
         if(!life)continue;
@@ -181,14 +194,4 @@ function related056BP1(a,b,lookup){
     for(let depth=0;depth<2;depth++){
       const next=[];
       for(const n of current){
-        const life=lookup(n);
-        const origin=life?.origin056B;
-        if(!origin)continue;
-        for(const parent of [origin.mother,origin.father]){
-          if(Number.isSafeInteger(parent)&&parent>=0&&!result.has(parent)){
-            result.add(parent);
-            next.push(parent);
-          }
-        }
-      }
-      current=n
+        const life=

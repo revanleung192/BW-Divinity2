@@ -1,4 +1,19 @@
-String(e.message||e);
+(now<w.lastClock){
+   w.manual=false;
+   w.next=0;
+   w.changed=0;
+   w.draft=null;
+   w.message="世界時間已重置，請重新確認手動配額";
+  }
+  const advanced=now>w.lastClock;
+  w.lastClock=now;
+  if(advanced&&w.manual&&now>=w.next){
+   w.next=now+8;
+   apply077RC2();
+  }
+  if(w.panel?.style.display==="block")draw077RC2();
+ }catch(e){
+  const msg=String(e.message||e);
   if(msg!==lastError077RC2){
    console.warn("DIVINITY 077 RC2",msg);
    lastError077RC2=msg;
@@ -113,12 +128,4 @@ function runtimeB06(){
   box.style.cssText='border-top:1px solid #58747d;margin-top:13px;padding-top:12px';
   const title=document.createElement('strong');
   title.textContent='木材儲備快捷政策';
-  title.style.cssText='display:block;color:#ebcf93;margin-bottom:7px;font-size:13px';
-  box.append(title);
-  const buttons=document.createElement('div');
-  buttons.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:5px';
-  for(const n of [0,12,24,36,48,60]){
-   const btn=document.createElement('button');
-   btn.type='button';
-   btn.textContent=n===0?'自由使用':n+' 木材';
-   btn.style.cssText='height:auto;
+  title.style.cssText='display:block;color:#ebcf93;margin-bottom:7px;

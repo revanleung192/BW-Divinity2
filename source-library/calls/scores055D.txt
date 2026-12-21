@@ -1,12 +1,14 @@
 Function: scores055D
 File ID: scores055D
 Kind: FunctionDeclaration
-Lines: 33952-33992
+Lines: 34059-34100
 Parent: startDivinity
-Bytes: 1288
+Bytes: 1343
 Parts: 1
 
 Direct call names:
+.ceil
+.max
 .min
 .sort
 add

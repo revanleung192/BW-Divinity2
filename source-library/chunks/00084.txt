@@ -1,5 +1,4 @@
-nt>432000.001||
-     data.development>data.age*1.201+.01){
+t>data.age*1.201+.01){
    throw Error("神獸成長存檔資料無效。");
   }
 
@@ -120,4 +119,5 @@ nt>432000.001||
   html+=row051E("👑 最大體型","15 倍村民");
 
   if(growth051E.ready){
-   html+=row051E("村民
+   html+=row051E("村民高度基準",
+    growth051E.referenc

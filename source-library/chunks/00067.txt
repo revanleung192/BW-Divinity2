@@ -1,4 +1,4 @@
-  throw Error("物件建立失敗");
+);
    }
 
    storage051D.withdrawn.set(item,storage051D.time+45);
@@ -145,4 +145,5 @@
  function updateStore051D(dt){
   if(state.paused||!Number.isFinite(dt)||dt<=0)return;
 
-  storage051D.time+=d
+  storage051D.time+=dt;
+  storage051D.visualTimer+=dt;

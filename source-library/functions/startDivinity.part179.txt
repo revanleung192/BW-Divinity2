@@ -1,4 +1,16 @@
-="function")
+mplete=false;
+ village062A.busy=false;
+ village062A.nextCheck=0;
+ for(const m of village062A.errors)m.clear();
+ if(village062A.panel)village062A.panel.root.remove();
+ village062A.panel=null;
+}
+
+function installSceneHook062A(){
+ if(!scene||scene.userData.hook062A)return;
+ const previous=scene.onBeforeRender;
+ scene.onBeforeRender=function(){
+  if(typeof previous==="function")
    previous.apply(this,arguments);
   try{
    if(village062A.complete||village062A.busy||
@@ -105,16 +117,4 @@ function wfAdvanceBuild(tribe,step){
   j.p.activity="住宅施工："+buildingStage053B(progress);
  build053B.status[tribe]="協作施工 · "+n+"人 · "+
   Math.round(wfBuilderRates[n]*100)+"%";
- if(pr.seconds>=build053B.seconds){
-  pr.completed=true;
-  pr.model.setProgress(100);
-  for(const j of crew)stopBuilder053B(j.p);
-  build053B.status[tribe]="住宅施工完成，正在安全登記";
-  if(tribe===0)notify("🏠 新住宅施工完成，正在進行落成檢查。");
- }
-}
-
-function builderPose053B(a,target){
-  const j=a.builder053B;
-
-  if(!j||j.phase!=="wo
+ if(pr.

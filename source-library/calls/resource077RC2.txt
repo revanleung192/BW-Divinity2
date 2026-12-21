@@ -1,7 +1,7 @@
 Function: resource077RC2
 File ID: resource077RC2
 Kind: FunctionDeclaration
-Lines: 24798-24811
+Lines: 24808-24821
 Parent: startDivinity
 Bytes: 434
 Parts: 1

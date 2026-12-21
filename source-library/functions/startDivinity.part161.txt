@@ -1,4 +1,13 @@
-lapsed+=dt;
+生供應模式':'儲備達標 · 允許原生派工';
+   refs.status.style.background=blocked?'#584329':'#1b463b';
+   refs.status.style.color=blocked?'#f0d08b':'#a7edbd';
+  }catch(e){warn(e)}
+ }
+ function tick(dt){
+  try{
+   if(!panel&&!document.getElementById('divinityB04Control'))mount();
+   if(!open||document.hidden)return;
+   if(Number.isFinite(dt)&&dt>0)elapsed+=dt;
    if(elapsed>=.3){elapsed=0;refresh()}
   }catch(e){warn(e)}
  }
@@ -143,23 +152,3 @@ function assignSupply053A(tribe){
   }
 
   const speed=Math.max(.75,
-   (Number(a.speed)||1.5)*(j.loaded?1.30:1.50)
-  );
-
-  const result=moveLeisure051G5(j,dt,speed,.90);
-
-  if(result<0){
-   cancelSupply053A(p,true);
-   return;
-  }
-
-  const label="木材";
-
-  p.activity=j.loaded?
-   "搬運 "+cargo093(j)+" 份"+label+"至住宅工地":
-   "前往中央倉庫領取"+label;
-
-  if(result!==1)return;
-
-  if(Math.hypot(
-   a.x-j.targe

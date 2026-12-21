@@ -1,5 +1,4 @@
-tring(value);
-   b.style.color="#edd4a1";row.append(a,b);body.appendChild(row);
+a1";row.append(a,b);body.appendChild(row);
   }
 
   const cut=Array.from(timber051G1.cut.values()).filter(v=>v.tribe===0);
@@ -139,4 +138,5 @@ renderForest051G2();
   if(record.age<1200)return 2;
   if(record.age<1800)return 3;
   if(record.progress<.2)return 4;
-  if(record.progress<
+  if(record.progress<.5)return 5;
+  if(record.progress<1)r

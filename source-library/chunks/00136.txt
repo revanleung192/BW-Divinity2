@@ -1,7 +1,4 @@
-missiveIntensity=.65;
-  }
-
-  materials[name]=m;
+s[name]=m;
   return m;
  }
 
@@ -156,4 +153,8 @@ let phase=0,time=0;
 
  }
 
- return {root,torso,head,eyes,arms,legs,tail,a
+ return {root,torso,head,eyes,arms,legs,tail,animate};
+}
+
+ const sacred052D={
+  rea

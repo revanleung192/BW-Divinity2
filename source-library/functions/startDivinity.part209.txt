@@ -1,3 +1,12 @@
+趨勢","ledger-trends055E");
+  for(const k of keys){
+    const data=list.slice(-14);
+    const n3=averages(k,3),n7=averages(k,7),n14=averages(k,14);
+    const report=n=>n===null?"資料不足":sign(n)+"／日";
+    info(trends,names[k]+
+      "\n3 日平均："+report(n3)+
+      "\n7 日平均："+report(n7)+
+      "\n14 日平均："+report(n14),"#dce2bb");
 
     if(data.length){
       const chart=document.createElement("div");
@@ -87,12 +96,4 @@
   root.appendChild(building);
 
   const archive=fold("📚 每日資源帳簿","ledger-archive055E");
-  for(const day of list.slice(-14).reverse()){
-    const item=fold(dateLife054B(day.day)+" · 糧食 "+sign(day.food),
-      "ledger-day055E-"+day.day);
-    if(ledgerValid055E(day.ledger055E)){
-      showLedger(item,day.ledger055E);
-    }else{
-      info(item,"此日只有原有經濟結餘資料。"+
-        "\n🌾 糧食："+sign(day.food)+
-        "\n🪵 木材
+  for(co

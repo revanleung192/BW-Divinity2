@@ -1,4 +1,23 @@
-nst v=childEconomy055C(b,from);
+{
+   r.hunger=Math.min(100,r.hunger+30/portions);
+   r.lastMeal=time;
+   r.served++;
+   daily.served++;
+  }else{
+   r.missed++;
+   daily.missed++;
+  }
+ }
+
+ function processFood055C(from,to){
+  if(to<=from)return;
+
+  const w=lifeWorld054E();
+  const e=getEconomy055C();
+
+  const children=w.children.slice().sort((a,b)=>{
+   const u=childEconomy055C(a,from);
+   const v=childEconomy055C(b,from);
 
    return u.hunger-v.hunger||a.serial-b.serial;
   });
@@ -131,20 +150,4 @@ function ledgerClose055E(e,tribe,day){
   const item=list[list.length-1];
   if(!item||item.day!==day)return;
   if(item.served!==r.served)return;
-  for(const k of ["food","wood","stone"]){
-    if(Math.abs(item[k]-(r.previous[k]-r.start[k]))>.001)
-      return;
-  }
-  item.ledger055E=ledgerCopy055E(r);
-}
-
-function ledgerNext055E(e,tribe,day,end){
-  if(!e.ledger055E)e.ledger055E=[null,null];
-  e.ledger055E[tribe]=ledgerEmpty055E(day+1,end,false);
-}
-
-function ledgerSafe055E(e,fn){
-  try{
-    return fn();
-  }catch(err){
-    const message=String(err
+  for(const k of ["food","wood","stone"])

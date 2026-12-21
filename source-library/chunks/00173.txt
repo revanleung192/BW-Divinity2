@@ -1,4 +1,17 @@
-1,cow?.49:.36);
+e.rotation.z=.35*Math.sin(i);
+ }
+
+ const animals=[];
+ function animal(kind,x,z,index){
+  const cow=kind==="cow";
+  const g=new THREE.Group();
+  root.add(g);
+  const coat=cow?0xe4d8bb:0xe8e3d1;
+  const dark=cow?0x6c4838:0x665749;
+  const legs=[];
+  const head=new THREE.Group();
+  g.add(head);
+  head.position.set(0,cow?.93:.71,cow?.49:.36);
 
   if(cow){
    box(g,0,.78,0,.65,.61,1.16,coat);
@@ -133,14 +146,4 @@ function updateAnimal058(r,a,dt){
  const walking=a.mode==="walk";
  for(let i=0;i<a.legs.length;i++){
   a.legs[i].rotation.x=walking?
-   Math.sin(a.phase*7+(i===0||i===3?0:Math.PI))*.33:0;
- }
- const desired=a.mode==="graze"?
-  .88+.08*Math.sin(a.phase*3):
-  .035*Math.sin(a.phase*1.8);
- a.head.rotation.x+=(desired-a.head.rotation.x)*Math.min(1,dt*4);
- a.head.rotation.y=.11*Math.sin(a.phase*1.4);
-}
-
-function removeRanch058(tribe){
- const r=village058.ranches[t
+   

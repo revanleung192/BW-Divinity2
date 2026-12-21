@@ -1,0 +1,11 @@
+Function: anonymous_L32316
+File ID: anonymous_L32316
+Kind: ArrowFunctionExpression
+Lines: 32316-32316
+Parent: validateNewLife054E
+Bytes: 11
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

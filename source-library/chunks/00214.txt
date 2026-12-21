@@ -1,15 +1,45 @@
-al:0,ripe:0,developing:0,lowWater:0,
+ood",7),
+    wood3:average("wood",3),
+    stone3:average("stone",3)
+  };
+}
+
+function policy055D(s){
+  const days=s.status.days;
+  return days<1?"🔴 緊急糧食應變":
+    days<2?"🟠 生存優先":
+    days<4?"🟡 糧食補充":"🟢 正常發展";
+}
+
+function farmPressure100B09(tribe,s){
+  const result={
+   total:0,ripe:0,developing:0,lowWater:0,
+   nearRipe:0,harvestNow:0,remainingCrops:0,
+   averageHealth:0,
    days:s.status.days,
    urgent:s.status.days<2,
    stable:s.status.days>=4
   };
+  let healthTotal=0;
   for(const f of farms){
    if(!f||!ownFarm051B(f,tribe))continue;
+   const health=Number.isFinite(f.health)?
+    Math.max(0,Math.min(1,f.health)):0;
+   const picked=Math.min(24,Math.max(0,f.picked046?.size||0));
+   const available=24-picked;
    result.total++;
-   if(f.growth>=1)result.ripe++;
-   else result.developing++;
+   healthTotal+=health;
+   result.remainingCrops+=available;
+   if(f.growth>=1){
+    result.ripe++;
+    result.harvestNow+=Math.round(18*health*available/24);
+   }else{
+    result.developing++;
+    if(f.growth>=.85&&available>0)result.nearRipe++;
+   }
    if(Number.isFinite(f.water)&&f.water<.3)result.lowWater++;
   }
+  result.averageHealth=result.total?healthTotal/result.total:0;
   return result;
  }
 
@@ -19,7 +49,7 @@ al:0,ripe:0,developing:0,lowWater:0,
   const site=supply053A.sites[tribe];
   const project=build053B.projects[tribe];
   return {
-   version:"B10-RC1",
+   version:"B15-RC1",
    tribe,
    population:s.people.length,
    foodDays:s.status.days,
@@ -40,89 +70,54 @@ al:0,ripe:0,developing:0,lowWater:0,
   };
  }
 
- function scores055D(tribe,s){
-  const m=s.materials;
-  const t=trend055D(tribe);
-  const days=s.status.days;
-  const list=[];
-  const add=(job,score,reason)=>{
-    if(score>0)list.push({job,score:Math.round(score),reason});
-  };
-  if(days<1){
-    add(0,100,"糧食不足一日");
-  }else if(days<2){
-    add(0,98,"糧食不足兩日");
-  }else{
-    if(days<4)add(0,90,"增加日常糧食供應");
-    else if(days<5&&t.food3!==null&&t.food3<0)
-      add(0,65,"近期糧食儲備下降");
-
-    const project=build053B.projects[tribe];
-    if(s.site&&s.site.wood>=12&&
-      s.builders===0&&!project?.completed){
-      const ready100B10=days>=4||
-     (days>=3&&farmPressure100B09(tribe,s).ripe>0);
-    add(5,ready100B10?94:86,
-     ready100B10?
-      "農業供應許可，優先完成已備料住宅":
-      "住宅建材齊備，需要建築工");
-    }
-    if(s.planned&&s.porters===0&&
-      ((m.needWood>0&&s.resources.wood>=1)||
-       false)){
-      add(4,82,"住宅工程等待搬運");
-    }
-    if(m.missingWood>0){
-      add(1,65+15*Math.min(1,m.missingWood/12),"住宅木材不足");
-    }else if(s.resources.wood<m.targetWood){
-      add(1,20+30*(1-s.resources.wood/m.targetWood),"補充木材儲備");
-    }
-    
+function monitor100B15(){
+  let panel=null;
+  let timer=null;
+  function clean(){
+   if(timer!==null)clearInterval(timer);
+   timer=null;
+   if(panel)panel.remove();
+   panel=null;
   }
-  return list.sort((a,b)=>b.score-a.score||a.job-b.job);
-}
-
-function ensureAdaptive055D(e){
-  if(!e.cooldown055D)e.cooldown055D=new Map();
-  if(!e.started055D)e.started055D=new Map();
-}
-
-function adaptivePanel055D(root,fold,info,s,e){
-  const t=trend055D(0);
-  const rows=scores055D(0,s);
-  const list=Array.from(e.temporary.values()).filter(r=>r.tribe===0);
-  const capacity=limit055D(s.people.length);
-  const signed=value=>value===null?"資料不足":
-    (value>0?"+":"")+value.toFixed(2)+"／日";
-
-  const trends=fold("📈 經濟趨勢及預測","trend055D");
-  info(trends,
-    "近 3 日糧食平均："+signed(t.food3)+
-    "\n近 7 日糧食平均："+signed(t.food7)+
-    "\n近 3 日木材平均："+signed(t.wood3)+
-    ""
-  );
-
-  const delta=t.food3;
-  let forecast="需要至少 3 日完整結餘。";
-  if(s.resources.food<=0&&s.daily>0){
-    forecast="目前糧食已耗盡。";
-  }else if(delta!==null){
-    forecast=delta<0?
-      "按近期淨消耗估算：約 "+
-      (s.resources.food/-delta).toFixed(1)+" 日後耗盡。":
-      "近期糧食淨變化非負，暫無下降趨勢。";
-  }
-  info(trends,forecast,"#e9c68d");
-  info(trends,"估算以每日淨變化為基礎，包含生產及消耗，不保證未來收成。","#93b4b9");
-  root.appendChild(trends);
-
-  const decisions=fold("🧠 文明自主決策","decisions055D");
-  info(decisions,"目前建議政策："+policy055D(s)+
-    "\n管理模式："+(e.enabled[0]?"自主調配":"手動管理")+
-    "\n正式工作名冊："+s.people.length+" 人"+
-    "\n臨時支援："+list.length+" / "+capacity+
-    "\n普通村民："+s.citizens+" 人"
-  );
-
-  for(const row of rows
+  function update(){
+   if(!panel||document.hidden)return;
+   try{
+    const lines=["DIVINITY  B15 RC1　文明監察","F8 關閉　｜　唯讀經濟資料",""];
+    for(const tribe of [0,1]){
+     const r=reportCivilization100B10(tribe);
+     const f=r.agriculture;
+     const h=r.housing;
+     let pending=0,loaded=0;
+     for(const j of supply053A.jobs.values()){
+      if(j.tribe!==tribe||j.kind!=="wood")continue;
+      const n=cargo093(j);
+      if(!Number.isFinite(n))continue;
+      if(j.loaded)loaded+=n;
+      else pending+=n;
+     }
+     const n=Number(r.foodDays);
+     const days=Number.isFinite(n)?n.toFixed(1):"—";
+     const priority=r.jobPriority[0]?.reason||"維持目前分工";
+     lines.push(tribe===0?"◆ 曙光部族":"◆ 赤日部族");
+     lines.push("人口 "+r.population+"　糧食儲備 "+days+" 日");
+     lines.push("木材庫存 "+r.wood+"　農田 "+f.total);
+     lines.push("成熟 "+f.ripe+"　即將成熟 "+f.nearRipe+"　缺水 "+f.lowWater);
+     lines.push("現時可收成估算 "+f.harvestNow+" 糧食");
+     lines.push("平均健康度 "+Math.round(f.averageHealth*100)+"%");
+     lines.push("住宅 "+(h.hasSite?
+      h.deliveredWood+"/"+expansion053.types.house.wood+" 木材":"沒有工地"));
+     lines.push("待取貨 "+pending+"　已取貨 "+loaded);
+     lines.push("建築工 "+h.builders+"　搬運工 "+h.porters);
+     lines.push("施工保護 "+(h.locked?"已鎖定":"未鎖定"));
+     lines.push("工地狀態："+(h.supplyStatus||"—"));
+     lines.push("需求："+priority);
+     if(h.hasSite&&h.deliveredWood+h.reservedWood>
+        expansion053.types.house.wood){
+      lines.push("⚠ 工地材料及預約超出需求");
+     }
+     if(h.reservedWood>6)lines.push("⚠ 木材預約超出上限");
+     lines.push("");
+    }
+    panel.textContent=lines.join("\n");
+   }catch(error){
+    panel.te

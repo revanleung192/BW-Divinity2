@@ -1,4 +1,19 @@
-rso+head*.85;
+ition.set(sign*width*.235,leg,0);
+    body.add(l);
+
+    add(l,"box",0x584737,0,-leg*.46,0,
+     width*.34,leg*.92,width*.36);
+
+    add(l,"box",0x45372c,0,-leg*.93,.023,
+     width*.37,leg*.15,width*.49);
+
+    limbs.push(l);
+   }
+
+   add(body,"box",cloth,0,leg+torso*.5,0,
+    width,torso,width*.72);
+
+   const headY=leg+torso+head*.85;
 
    add(body,"head",skin,0,headY,0,
     head,head*1.05,head*.94);
@@ -181,22 +196,4 @@ rso+head*.85;
 
      if(door&&safeSegment054E(pos,door))m.target=door;
     }else{
-     m.target=childTarget054E(h,m,c);
-    }
-
-    m.wait=1.5+Math.random()*4;
-   }
-  }
-
-  let moving=false;
-
-  if(m.target){
-   const dx=m.target.x-pos.x;
-   const dz=m.target.z-pos.z;
-   const d=Math.hypot(dx,dz);
-
-   if(d<.09){
-    m.target=null;
-   }else{
-    const speed=[0,.60,.84,1.03,1.12][m.index]*speedEconomy055C(c);
-    co
+     m.tar

@@ -1,7 +1,4 @@
-false;
-
-  if(h.type==="crop"){
-   return !blocked(p.x,p.z,.14);
+eturn !blocked(p.x,p.z,.14);
   }
 
   const radius=h.type==="human"?h.agent.radius:
@@ -145,4 +142,6 @@ if(grab046.held?.type==="wildlife049"){
      if(e){
       updatePointer(e);
       prepareRay046(e);
-     }e
+     }else{
+      prepareRay046();
+     }

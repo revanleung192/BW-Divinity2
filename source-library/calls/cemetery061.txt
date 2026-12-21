@@ -1,7 +1,7 @@
 Function: cemetery061
 File ID: cemetery061
 Kind: FunctionDeclaration
-Lines: 28214-28299
+Lines: 28224-28309
 Parent: startDivinity
 Bytes: 2484
 Parts: 1

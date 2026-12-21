@@ -1,7 +1,7 @@
 Function: validateBuild053B
 File ID: validateBuild053B
 Kind: FunctionDeclaration
-Lines: 28963-28986
+Lines: 28973-28996
 Parent: startDivinity
 Bytes: 593
 Parts: 1

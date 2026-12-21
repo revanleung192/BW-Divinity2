@@ -1,8 +1,4 @@
-ar.rotation.y=angle;
-   }
-  }
-
-  for(const s of [-1,1]){
+or(const s of [-1,1]){
    tube051D(g,s*2.25,1.1,5.37,.69,2.2,.69,sand);
    tube051D(g,s*2.25,2.23,5.37,.84,.18,.84,light);
    tube051D(g,s*2.25,.17,5.37,.88,.32,.88,dark);
@@ -154,4 +150,5 @@ ar.rotation.y=angle;
   return site;
  }
 
- function inStore051D(item,sto
+ function inStore051D(item,store){
+  if(!store||!item)return fal

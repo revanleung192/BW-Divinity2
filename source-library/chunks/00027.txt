@@ -1,5 +1,4 @@
-st s=d.spiritMind;
-     for(const k of ["energy","happiness","loneliness"]){
+ of ["energy","happiness","loneliness"]){
       if(Number.isFinite(s[k]))mind[k]=clamp(s[k],0,100);
      }
      for(const k of ["attention","lastMorning","lastHowl"]){
@@ -233,4 +232,6 @@ window.addEventListener("keydown",e=>{
 
    state.showBounds=!state.showBounds;
 
-   debugGroup.visible=st
+   debugGroup.visible=state.showBounds;
+
+   notify(state.sh

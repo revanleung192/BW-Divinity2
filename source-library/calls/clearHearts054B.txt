@@ -1,7 +1,7 @@
 Function: clearHearts054B
 File ID: clearHearts054B
 Kind: FunctionDeclaration
-Lines: 30654-30663
+Lines: 30664-30673
 Parent: startDivinity
 Bytes: 175
 Parts: 1

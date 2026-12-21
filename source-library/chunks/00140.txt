@@ -1,4 +1,4 @@
-     !Number.isFinite(g.yaw)||Math.abs(g.yaw)>1e9||
+s(g.yaw)>1e9||
      !Number.isFinite(g.energy)||g.energy<0||g.energy>100||
      typeof g.resting!=="boolean"){
    throw Error("第二文明神獸存檔資料無效。");
@@ -164,4 +164,5 @@
    level=3;label="🔴 住宅飽和";
   }else if(rate>=.75){
    level=2;label="🟠 住宅緊張";
-  }else if(rate>=.6)
+  }else if(rate>=.6){
+   level=1;label="🟡 預備擴張

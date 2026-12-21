@@ -1,4 +1,17 @@
-8,3.25,-.45)
+if(h){
+   const hi=home051G3.houses.indexOf(h);
+   if(hi>=0)home051G3.houses.splice(hi,1);
+  }
+
+  const index=housing053C.entries.indexOf(entry);
+  if(index>=0)housing053C.entries.splice(index,1);
+ }
+
+ function makeSmoke053C(h){
+  h.g.updateWorldMatrix(true,false);
+
+  const origin=h.g.localToWorld(
+   new THREE.Vector3(.78,3.25,-.45)
   );
 
   const e={
@@ -170,19 +183,4 @@ h.completedHour053D=Number.isFinite(record.completedHour053D)?record.completedHo
      a.praying052C||
      a.reaction052A)return false;
 
-  return !unavailable051G3(a)&&
-   !hasTask051G3(r.p);
- }
-
- function balanceResidents053C(tribe){
-  const hour=hour051();
-
-  if(hour<7||hour>=18)return;
-  if(!home051G3.ready)return;
-
-  const homes=home051G3.houses.filter(h=>h.tribe===tribe);
-  const added=homes.filter(h=>h.dynamic053C);
-
-  if(!added.length)return;
-
-  const re
+  ret

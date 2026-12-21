@@ -46,8 +46,8 @@ anonymous_L20898
 anonymous_L20987
 anonymous_L20992
 anonymous_L24316
-anonymous_L26353
-anonymous_L26374
+anonymous_L26363
+anonymous_L26384
 move
 restoreLife051G
 toggleLife051G

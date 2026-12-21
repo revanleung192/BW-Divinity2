@@ -1,5 +1,4 @@
-  harvested:[0,0],
-  collected:[0,0],
+0],
   delivered:[0,0]
  };
 
@@ -167,4 +166,5 @@
    const row=Math.floor(i/4),col=i%4;
    const wood=mesh051A(
     g,logGeometry051B,
-    -.84+col*.55,.32+row*.
+    -.84+col*.55,.32+row*.34,-.18,
+    .32,1.32,.32,0x89562f

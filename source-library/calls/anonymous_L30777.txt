@@ -1,9 +1,9 @@
 Function: anonymous_L30777
 File ID: anonymous_L30777
 Kind: ArrowFunctionExpression
-Lines: 30777-30781
+Lines: 30777-30777
 Parent: populationTest056BP1
-Bytes: 144
+Bytes: 28
 Parts: 1
 
 Direct call names:

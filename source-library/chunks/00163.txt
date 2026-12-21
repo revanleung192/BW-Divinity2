@@ -1,4 +1,12 @@
-v',panel,'儲備大於0時，新增派工需要額外6木材緩衝。已出發的任務不會取消。',
+(panel,'木材庫存','stock');
+  line(panel,'文明儲備','reserve');
+  line(panel,'超出儲備','available');
+  const holder=node('div',panel,null,
+   'display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0');
+  buttons=levels.map(n=>button(holder,String(n),()=>{
+   reserve=n;refresh();
+  }));
+  node('div',panel,'儲備大於0時，新增派工需要額外6木材緩衝。已出發的任務不會取消。',
    'font-size:11px;color:#93b5c1');
   divider();
   node('strong',panel,'當前住宅工程','color:#f0d294;font-size:14px');
@@ -84,13 +92,4 @@ v',panel,'儲備大於0時，新增派工需要額外6木材緩衝。已出發�
    const blocked=block(0);
    refs.status.textContent=disabled?'政策已停用':
     paused?'已暫停新增建材供應':
-    wood==null?'無法辨認木材庫存':
-    blocked?'等待木材補充（詳見文明發展政策）':
-    reserve===0?'原生供應模式':'儲備達標 · 允許原生派工';
-   refs.status.style.background=blocked?'#584329':'#1b463b';
-   refs.status.style.color=blocked?'#f0d08b':'#a7edbd';
-  }catch(e){warn(e)}
- }
- function tick(dt){
-  try{
-   
+    wood==null?'無法辨認

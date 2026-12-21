@@ -1,0 +1,13 @@
+Function: anonymous_L25803
+File ID: anonymous_L25803
+Kind: ArrowFunctionExpression
+Lines: 25803-25806
+Parent: stopEvents
+Bytes: 82
+Parts: 1
+
+Direct call names:
+.preventDefault
+.stopPropagation
+
+Possible callers by name:

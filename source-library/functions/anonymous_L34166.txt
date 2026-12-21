@@ -1,2 +1,0 @@
-p=>
-        p.job===item.job&&jobAvailable055C(p)

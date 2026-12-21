@@ -1,6 +1,4 @@
-ide,
-   hungry:p.hunger<20,
-   held:false
+alse
   };
  }
 
@@ -161,4 +159,7 @@ publishWitness052B(r,kind,delta);
 
   if(kind==="walk"){
    eventEmotion052(e,"walk","🚶 在村莊附近散步",
-    [r.trait===2?3
+    [r.trait===2?3:1,0,0,0,0,-.5,0,0],false,.5);
+  }
+
+ 

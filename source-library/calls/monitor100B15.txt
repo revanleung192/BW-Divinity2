@@ -1,0 +1,13 @@
+Function: monitor100B15
+File ID: monitor100B15
+Kind: FunctionDeclaration
+Lines: 33977-34056
+Parent: startDivinity
+Bytes: 3252
+Parts: 1
+
+Direct call names:
+.addEventListener
+
+Possible callers by name:
+startDivinity

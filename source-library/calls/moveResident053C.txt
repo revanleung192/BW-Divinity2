@@ -1,7 +1,7 @@
 Function: moveResident053C
 File ID: moveResident053C
 Kind: FunctionDeclaration
-Lines: 29241-29259
+Lines: 29251-29269
 Parent: startDivinity
 Bytes: 418
 Parts: 1

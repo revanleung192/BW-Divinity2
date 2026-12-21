@@ -1,7 +1,4 @@
-/1.65)%2;
-
-   a.villagePose051G6={
-    mode:"chat",
+  mode:"chat",
     t:s.clock,
     speak:s.a===r?turn===0:turn===1
    };
@@ -162,4 +159,6 @@
    important:[],
    cooldown:{},
    counts:{throws:0,heals:0,thunder:0},
-   wasInside:!!homeRecord051G3(p)?.ins
+   wasInside:!!homeRecord051G3(p)?.inside,
+   hungry:p.hunger<20,
+   held:f

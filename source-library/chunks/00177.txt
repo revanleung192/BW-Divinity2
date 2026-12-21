@@ -1,4 +1,13 @@
-nel059(true);
+44;border:1px solid #608771;border-radius:6px";
+  b.onclick=handler;
+  buttons.append(b);
+  return b;
+ }
+ const factory=button("定位工場",()=>focusBuilding059("factory"));
+ const ranch=button("定位牧場",()=>focusBuilding059("ranch"));
+ const retry=button("重新搜尋",()=>{
+  spawnInstant059(true,true);
+  refreshPanel059(true);
  });
  body.append(buttons);
  const note=document.createElement("div");
@@ -129,15 +138,4 @@ const specs061={
 
 function point061(q){
  if(!q)return null;
- for(const p of [q,q.position,q.root&&q.root.position,
-  q.group&&q.group.position,q.mesh&&q.mesh.position]){
-  if(p&&Number.isFinite(p.x)&&Number.isFinite(p.z))return p;
- }
- return null;
-}
-
-function collect061(list,items,r){
- if(!items)return;
- let source=items;
- if(items instanceof Map)source=items.values();
- if(typeof source[Symbol.iterator]!=="function")ret
+ for(const p of [q,q.position,q.root&&

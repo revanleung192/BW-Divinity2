@@ -1,8 +1,4 @@
-ck:0,
-  power:0
- };
-
- const specs047={
+7={
   human:{speed:21,lift:10.5,bounce:0,spin:4.8,r:.38},
   rock:{speed:17,lift:8.6,bounce:.32,spin:3.5,r:.65},
   tree:{speed:13,lift:7.4,bounce:.1,spin:1.7,r:.82},
@@ -133,4 +129,4 @@ ck:0,
   let best=0;
 
   a.g.traverse(o=>{
-   if(!o.is
+   if(!o.isMesh||!o.material||!o.material.colo

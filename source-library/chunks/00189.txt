@@ -1,4 +1,25 @@
-(settlement053D.root);
+rrors[0],"#efae8a");
+  }
+ }
+
+
+// DIVINITY_GROWING_SETTLEMENTS_053D
+
+ const settlement053D={
+  root:new THREE.Group(),
+  signature:"",
+  timer:0,
+  force:true,
+  queue:[],
+  active:null,
+  counts:[0,0],
+  skipped:[0,0],
+  errors:["",""],
+  disabled:false
+ };
+
+ settlement053D.root.name="Growing settlements 053D";
+ scene.add(settlement053D.root);
 
  const settlementGeometry053D={
   box:new THREE.BoxGeometry(1,1,1),
@@ -165,14 +186,4 @@
   const positions=[],indices=[];
 
   for(let i=0;i<samples.length;i++){
-   const p=samples[i];
-   const prev=samples[Math.max(0,i-1)];
-   const next=samples[Math.min(samples.length-1,i+1)];
-
-   const dx=next.x-prev.x,dz=next.z-prev.z;
-   const length=Math.hypot(dx,dz)||1;
-
-   const half=width*(.46+.07*stableSettlement053D(p.x,p.z));
-
-   for(const sign of [-1,1]){
-    const x=p.x+sign*(-dz/length)*half
+   const 

@@ -1,5 +1,4 @@
-of particles==="function"){
-     particles(goal.x,terrain(goal.x,goal.z)+.9,
+articles(goal.x,terrain(goal.x,goal.z)+.9,
       goal.z,0x9da5a1,9);
     }
    }
@@ -158,4 +157,4 @@ of particles==="function"){
    !logistics051A.claims.has(o)).length;
   return '<div style="border-top:1px solid #a4bfab44;margin-top:10px;padding-top:10px;color:#c6d8d2">'+
    '<div style="font-size:14px;color:#a7d8ed">🎣 河岸漁業</div>'+
-   '<div>漁場：'+(shore?"
+   '<div>漁場：'+(shore?"已找到水岸":"未找到合適水

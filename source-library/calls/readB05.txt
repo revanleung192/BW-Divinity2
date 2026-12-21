@@ -1,7 +1,7 @@
 Function: readB05
 File ID: readB05
 Kind: FunctionExpression
-Lines: 25950-25950
+Lines: 25960-25960
 Parent: runtime100B04
 Bytes: 27
 Parts: 1

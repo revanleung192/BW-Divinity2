@@ -1,7 +1,7 @@
 Function: draw077RC2
 File ID: draw077RC2
 Kind: FunctionDeclaration
-Lines: 25120-25225
+Lines: 25130-25235
 Parent: startDivinity
 Bytes: 4758
 Parts: 2
@@ -30,7 +30,7 @@ housingPanel078D4
 resource077RC2
 
 Possible callers by name:
-anonymous_L25339
-anonymous_L25380
+anonymous_L25349
+anonymous_L25390
 click077RC3
 toggle__2

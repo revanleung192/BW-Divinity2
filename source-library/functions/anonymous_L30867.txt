@@ -1,0 +1,1 @@
+()=>validateFaith052C(x,1,roster,roster)

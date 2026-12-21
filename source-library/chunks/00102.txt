@@ -1,6 +1,4 @@
-G4(r);return;} /* warehouse095 */
-
-  if(!r.held||!r.kind)return;
+if(!r.held||!r.kind)return;
 
   const p=r.p,a=p.agent;
 
@@ -187,4 +185,7 @@ G4(r);return;} /* warehouse095 */
     const d=Math.hypot(dx,dz);
 
     const radius=b.type==="human"?.49:
-     Math.max(.45,Math.min(2.5,(b.radius||.4)+.
+     Math.max(.45,Math.min(2.5,(b.radius||.4)+.2));
+
+    if(d<radius+.08){
+     scor

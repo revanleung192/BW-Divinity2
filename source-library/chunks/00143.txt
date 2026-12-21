@@ -1,5 +1,4 @@
-st spacing=Math.abs(nearest-8.5);
- return 100-slope*42-distance*.12-spacing*2.7+
+turn 100-slope*42-distance*.12-spacing*2.7+
   outward*12+Math.min(neighbours,3)*2-
   Math.max(0,close-2)*4-
   Math.max(0,local-hs.length*.24)*.65;
@@ -122,4 +121,6 @@ function renderSettlement074(){
    "人口需求："+d.population,
    "總床位："+d.capacity,
    "空置床位："+d.available,
-   "住宅使用率："+(d.rate*100).toFixed(
+   "住宅使用率："+(d.rate*100).toFixed(1)+"%",
+   d.label,
+   "────

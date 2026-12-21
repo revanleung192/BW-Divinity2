@@ -1,7 +1,7 @@
 Function: quotaState056A
 File ID: quotaState056A
 Kind: FunctionDeclaration
-Lines: 34088-34100
+Lines: 34196-34208
 Parent: startDivinity
 Bytes: 254
 Parts: 1

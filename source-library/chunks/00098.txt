@@ -1,7 +1,4 @@
-{
-   h.residents=[];
-   h.inside=0;
-  }
+ }
 
   const savedMap=new Map((saved?.people||[]).map(r=>[r.key,r]));
   const homes=new Map(home051G3.houses.map(h=>[h.key,h]));
@@ -183,4 +180,7 @@
 
   for(const w of h.windows){
    const mat=w.material;
-   if(!mat||!mat.color)c
+   if(!mat||!mat.color)continue;
+
+   const color=lit?
+    new

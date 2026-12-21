@@ -1,0 +1,117 @@
+運送木材："+m.needWood+
+   
+   "\n倉庫木材缺口："+m.missingWood+
+   ""
+  );
+
+  root.appendChild(construction);
+
+  const workers=fold("👨‍🌾 自主職業調配","workers");
+
+  info(workers,
+   "管理模式："+(e.enabled[0]?"自主調配":"手動管理")+
+   "\n普通村民："+s.citizens+" 人"+
+   "\n累計調配及回復："+e.adjustments[0]+" 次"
+  );
+
+  const temporary=Array.from(e.temporary.values())
+   .filter(r=>r.tribe===0);
+
+  for(const r of temporary){
+   const p=civ051.people.find(p=>p.id===r.id);
+
+   if(p){
+    info(workers,
+     lifeName054B(p)+" → "+jobs051[r.job].name+
+     "\n開始："+dateLife054B(r.day)
+    );
+   }
+  }
+
+  if(!temporary.length)info(workers,"目前沒有臨時調配人員。");
+
+  const recommended=jobDemand055C(0);
+
+  info(workers,recommended<0?
+   "目前沒有額外支援需求。":
+   "建議支援："+jobs051[recommended].name,"#e6c98f");
+
+  root.appendChild(workers);
+
+  const history=fold("📜 每日經濟歷史","history");
+  const signed=n=>(n>0?"+":"")+Number(n.toFixed(2));
+
+  for(const day of e.history[0].slice().reverse()){
+   info(history,
+    dateLife054B(day.day)+
+    "\n🌾 糧食淨變化："+signed(day.food)+
+    "\n🪵 木材淨變化："+signed(day.wood)+
+    
+    "\n家庭供餐："+day.served+"　未能供餐："+day.missed
+   );
+  }
+
+  if(!e.history[0].length){
+   info(history,"等待下一個午夜建立經濟結餘。");
+  }
+
+  root.appendChild(history);
+
+  if(e.error)info(root,"經濟系統提示："+e.error,"#eeac8a");
+
+  nodes.push(root);
+ }
+
+await loadStage(7,96);
+
+load();
+for(const a of agents){
+ if(a.animation)a.animation.sync();
+}
+moveCamera();
+
+updateHUD();
+drawMap();
+
+await loadStage(8,100);
+
+await new Promise(
+ resolve=>setTimeout(resolve,350)
+);
+
+$("loading").style.display="none";
+previous=performance.now();
+
+fpsStart=previous;
+
+notify("🐾 月影狼初生體型已調整至 3.5 倍！按 K 查看成長。");
+
+{
+ living096=livingWorld096();
+ try{living096.start();}catch(e){console.error('DIVINITY 096 HF1 initialization',e);}
+ requestAnimationFrame(animate);
+}
+
+} // End startDivinity
+
+startDivinity().catch(error=>{
+
+ console.error(error);
+
+ const loading=document.getElementById("loading");
+
+ loading.style.display="flex";
+
+ const text=document.getElementById("loadingText");
+
+ text.style.color="#ff9484";
+
+ text.textContent=
+  "❌ 世界建立失敗："+error.message+
+  "。請按 F12 查看詳細資料。";
+});
+
+</script>
+</body>
+</html>
+

@@ -1,4 +1,20 @@
-NS_054B
+    "　現有居民："+h.residents.length;
+
+   details.appendChild(record);
+  }
+
+  if(!added.length){
+   const empty=document.createElement("div");
+   empty.textContent="暫時沒有自主興建的住宅。";
+   empty.style.cssText="font-size:11px;color:#b9c9b3;padding:8px";
+   details.appendChild(empty);
+  }
+
+  nodes.push(details);
+ }
+
+
+// DIVINITY_GENERATIONS_054B
 
  var generation054B;
 
@@ -171,14 +187,4 @@ function currentAge054B(life){
  
 function advanceCalendar054B(){
   const g=getGeneration054B();
-  const raw=Number(hour051());
-  if(!Number.isFinite(raw))return;
-  const hour=((raw%24)+24)%24;
-  if(g.previous!==null){
-    const delta=(hour-g.previous+24)%24;
-    if(hour<g.previous&&g.previous>=18&&hour<6&&delta<6){
-      g.day++;
-      for(const p of civ051.people){
-        const life=lifeRecord054B(p);
-        if(!life)continue;
-        const age=ageAtDay079(li
+  const

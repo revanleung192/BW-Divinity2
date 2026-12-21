@@ -1,4 +1,22 @@
-other?.house===r.house);
+054B(p,q,r);
+    }
+   }
+  }
+ }
+
+ function keepCouple054B(r){
+  const p=r?.p;
+
+  if(!p)return false;
+
+  const life=lifeRecord054B(p);
+
+  if(!life||life.family===null||life.partner===null)return false;
+
+  const partner=personLife054B(life.partner);
+  const other=partner?homeRecord051G3(partner):null;
+
+  return !!(r.house&&other?.house===r.house);
  }
 
  function householdReady054B(r){
@@ -162,17 +180,4 @@ other?.house===r.house);
      data.people.length!==people.length||
      !Array.isArray(data.relations)||
      data.relations.length>people.length*(people.length-1)/2||
-     !Array.isArray(data.history)||data.history.length>180){
-   fail("基本格式");
-  }
-
-  const roster=new Map(people.map(p=>[p.id,p]));
-  const lives=new Map();
-
-  function validateEvent(e){
-   return !!e&&integer(e.day,0,data.day)&&
-    [0,1].includes(e.tribe)&&
-    typeof e.message==="string"&&e.message.length<=240;
-  }
-
-  for(const life of dat
+     !Array.isArray(data.histo

@@ -1,6 +1,4 @@
-.destroy();
-   force047.rig=null;
-  }
+ }
   force047.active=h;
   if(h&&h.type==="human"){
    force047.rig=makeReactionRig047(h.agent);
@@ -179,4 +177,5 @@ if(f.rig){
    a.wait=2.1;
    a.g.visible=false;
    f.rig.root.position.set(a.x,terrain(a.x,a.z),a.z);
-   f.rig.root.rot
+   f.rig.root.rotation.set(0,f.direction,0);
+   f.ri

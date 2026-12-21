@@ -1,7 +1,7 @@
 Function: snapshotLegacy054H
 File ID: snapshotLegacy054H
 Kind: FunctionDeclaration
-Lines: 32904-32912
+Lines: 32914-32922
 Parent: startDivinity
 Bytes: 197
 Parts: 1

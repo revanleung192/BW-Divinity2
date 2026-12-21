@@ -1,7 +1,7 @@
 Function: snapshotBuild053B
 File ID: snapshotBuild053B
 Kind: FunctionDeclaration
-Lines: 28952-28961
+Lines: 28962-28971
 Parent: startDivinity
 Bytes: 194
 Parts: 1

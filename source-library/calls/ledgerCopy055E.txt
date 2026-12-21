@@ -1,7 +1,7 @@
 Function: ledgerCopy055E
 File ID: ledgerCopy055E
 Kind: FunctionDeclaration
-Lines: 33464-33471
+Lines: 33474-33481
 Parent: startDivinity
 Bytes: 220
 Parts: 1
@@ -9,6 +9,6 @@ Parts: 1
 Direct call names:
 
 Possible callers by name:
-anonymous_L33574
+anonymous_L33584
 ledgerClose055E
 ledgerRestore055E

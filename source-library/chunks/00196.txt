@@ -1,4 +1,11 @@
-stopPropagation());
+ectURL(url),10000);
+  });
+  const close=button("關閉",()=>overlay.remove());
+  panel.append(title,report,actions);
+  overlay.appendChild(panel);
+  for(const ev of ["pointerdown","pointerup","pointermove","mousedown",
+    "mouseup","click","dblclick","wheel","contextmenu","keyup"]){
+    overlay.addEventListener(ev,e=>e.stopPropagation());
   }
   overlay.addEventListener("keydown",e=>{
     e.stopPropagation();
@@ -146,22 +153,4 @@ function progressRelation054B(p,q,r){
      if(!closeSocial054B(p,q))continue;
 
      const r=getRelation054B(p,q);
-     progressRelation054B(p,q,r);
-    }
-   }
-  }
- }
-
- function keepCouple054B(r){
-  const p=r?.p;
-
-  if(!p)return false;
-
-  const life=lifeRecord054B(p);
-
-  if(!life||life.family===null||life.partner===null)return false;
-
-  const partner=personLife054B(life.partner);
-  const other=partner?homeRecord051G3(partner):null;
-
-  return !!(r.house&&
+     progressRelation

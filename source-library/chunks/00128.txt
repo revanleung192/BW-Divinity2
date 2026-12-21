@@ -1,6 +1,4 @@
-h)return;
-
-   const friendship=bondWitness052B(a,b);
+tness052B(a,b);
    const chance=.45+.35*Math.min(1,friendship/80);
 
    if(Math.random()>chance)return;
@@ -168,3 +166,5 @@ h)return;
    return;
   }
 
+  const tabs=uiNode052A("div",
+   "di

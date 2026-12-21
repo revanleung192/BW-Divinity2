@@ -1,4 +1,4 @@
-ble051A(start.x,start.z,.38))continue;
+;
 
    const path=route051A(start,site.entrance,.70);
 
@@ -173,4 +173,5 @@ function siteScore074(tribe,x,z,distance,slope){
 
  const outside=Math.max(0,distance-edge);
  const outward=edge>0?Math.max(0,1-Math.abs(outside-6)/8):0;
- con
+ const spacing=Math.abs(nearest-8.5);
+ re

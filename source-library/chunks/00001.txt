@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DIVINITY · ALPHA V1.0.0 DEV B06 — Village Traffic Candidate</title>
+<title>DIVINITY V1.0.0 DEV B15 RC1</title>
 <style>
     #grabInfo046{box-shadow:0 4px 16px #0005}
     @media(max-height:760px){
@@ -160,4 +160,6 @@ button.active{
 <style>
 #beast{
  border-color:#91d3eb77;
- background:linear-gradient(145deg,#19394bf0,#1
+ background:linear-gradient(145deg,#19394bf0,#101e2af0);
+}
+#beast strong{color:#b8

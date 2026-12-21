@@ -1,4 +1,22 @@
-te.wood>=type.wood?
+leaseSite053A(tribe);
+   supply053A.status[tribe]="預備土地，等待住宅需求";
+   return;
+  }
+
+  if(!site){
+   site=makeSite053A(tribe,plan);
+   supply053A.sites[tribe]=site;
+   drawMarker053(tribe);
+  }
+
+  if(!locked100B08)site.angle=plan.angle;
+
+  refreshSupplyVisual053A(site);
+
+  const type=expansion053.types.house;
+
+  supply053A.status[tribe]=
+   site.wood>=type.wood?
    (locked100B08?
      (build053B.projects[tribe]?.completed?
       "住宅施工完成，等待落成登記":"住宅施工進行中"):
@@ -138,16 +156,4 @@ function busy077RC2(p){
      has(industry051C.workers)||has(industry051C.jobs))
    return true;
  }catch(e){return true;}
- const activity=String(p.activity||"");
- if(!activity)return true;
- if(!/等待|閒置|休息|短暫停留|自由活動|待命|沒有工作|散步/.test(activity))
-  return true;
- if(/睡|進食|早餐|午餐|晚餐|搬運|運送|砍伐|伐木|採集|捕魚|施工|收割|祈禱/.test(activity))
-  return true;
- return false;
-}
-
-function persist077RC2(){
- const w=workforce077RC2;
- try{
-  localSto
+ const activity=String(p.activity|

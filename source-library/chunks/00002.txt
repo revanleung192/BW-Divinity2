@@ -1,6 +1,4 @@
-01e2af0);
-}
-#beast strong{color:#b8eaff}
+eaff}
 #beastLove{color:#f0c2d5}
 #beastPath{color:#b0d3da}
 @media(max-width:760px){
@@ -149,4 +147,9 @@
 
 #loadTip{
  color:#7795a2;
- font-size:12px
+ font-size:12px;
+ margin-top:20px;
+}
+</style>
+
+<di

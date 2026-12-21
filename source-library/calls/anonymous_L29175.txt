@@ -1,16 +1,11 @@
 Function: anonymous_L29175
 File ID: anonymous_L29175
 Kind: ArrowFunctionExpression
-Lines: 29175-29194
+Lines: 29175-29176
 Parent: createPermanent053C
-Bytes: 526
+Bytes: 42
 Parts: 1
 
 Direct call names:
-.abs
-.clone
-.isArray
-.isFinite
-.push
 
 Possible callers by name:

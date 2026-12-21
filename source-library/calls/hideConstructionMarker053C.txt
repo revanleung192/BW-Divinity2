@@ -1,7 +1,7 @@
 Function: hideConstructionMarker053C
 File ID: hideConstructionMarker053C
 Kind: FunctionDeclaration
-Lines: 29382-29396
+Lines: 29392-29406
 Parent: startDivinity
 Bytes: 283
 Parts: 1

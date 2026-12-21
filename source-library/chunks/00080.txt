@@ -1,5 +1,4 @@
-ine){
-   industryRoot051C.remove(t.line);
+.line);
    t.line.geometry.dispose();
    t.line.material.dispose();
    t.line=null;
@@ -178,4 +177,5 @@ ine){
    if(t.effect>1.18){
     t.effect=0;
 
-    if(type
+    if(typeof particles==="function"){
+     p

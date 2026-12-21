@@ -1,5 +1,4 @@
-=validate(q.x,q.z,q.turn,q,true);
-   if(!result.spot){
+ if(!result.spot){
     q.reason=result.reason;continue;
    }
    const oldPlan=expansion053.plans[0];
@@ -92,4 +91,4 @@
   ui.message=panel.querySelector("[data-status]");
   ui.place=panel.querySelector("[data-place]");
   const layer=document.createElement("div");
-  layer.style.cssText=
+  layer.style.cssText="position:fixed;inset:0;display:none

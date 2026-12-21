@@ -1,7 +1,7 @@
 Function: refresh
 File ID: refresh__2
 Kind: FunctionDeclaration
-Lines: 25493-25509
+Lines: 25503-25519
 Parent: runtimeB06
 Bytes: 788
 Parts: 1
@@ -14,8 +14,8 @@ Direct call names:
 divinity100B04
 
 Possible callers by name:
-anonymous_L25837__2
-anonymous_L25853
+anonymous_L25847__2
+anonymous_L25863
 mount
 mount__2
 onclick__12

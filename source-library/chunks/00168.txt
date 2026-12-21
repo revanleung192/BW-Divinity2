@@ -1,4 +1,20 @@
-rials.get(color);
+rue;
+
+ const materials=new Map();
+ const parts=[];
+
+ const boxGeo=new T.BoxGeometry(1,1,1);
+ const roofGeo=new T.ConeGeometry(2.26,1.70,4);
+
+ function material(color){
+  if(!materials.has(color)){
+   materials.set(color,new T.MeshStandardMaterial({
+    color,
+    roughness:.94,
+    flatShading:true
+   }));
+  }
+  return materials.get(color);
  }
 
  function piece(start,end,x,y,z,w,h,d,color,axis="y",geo=boxGeo){
@@ -170,21 +186,4 @@ rials.get(color);
  }
 
  function constructionUsed053B(site){
-  return materialUse053B(constructionProgress053B(site));
- }
-
- function lockedBuild053B(tribe){
-  const pr=build053B.projects[tribe];
-  return !!(pr&&pr.seconds>0);
- }
-
- function isBuilder053B(p){
-  return !!p&&jobs051[p.job]?.id==="builder";
- }
-
- function hammer053B(){
-  const g=new THREE.Group();
-
-  function piece(mat,x,y,z,w,h,d){
-   const m=new THREE.Mesh(
-  
+  return materialUse053B(constructionPro

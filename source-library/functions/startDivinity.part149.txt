@@ -50,16 +50,26 @@ function cargo093(j){
   j.amount093:1;
 }
 function assignBatch093(tribe,kind,site){
- if(kind!=="wood"||!site)return 0;
+ if(kind!=="wood"||!site||supply053A.sites[tribe]!==site)return 0;
+ if(!Number.isFinite(site.wood)||site.wood<0)return 0;
  let pending=0;
  for(const j of supply053A.jobs.values()){
-  if(j.tribe===tribe&&j.kind===kind&&!j.loaded)
-   pending+=cargo093(j);
+  if(j.tribe===tribe&&j.kind===kind&&!j.loaded){
+   const amount=cargo093(j);
+   if(!Number.isFinite(amount)||amount<0)return 0;
+   pending+=amount;
+  }
  }
- const stock=Math.floor(Number(civ051.stocks[tribe][kind])||0);
- const missing=expansion053.types.house[kind]-site[kind]-
-  reservedSupply053A(tribe,kind);
- return Math.max(0,Math.min(3,stock-pending,Math.floor(missing)));
+ const stock=Math.floor(Number(civ051.stocks[tribe][kind]));
+ const reserved=reservedSupply053A(tribe,kind);
+ const cost=expansion053.types.house[kind];
+ if(!Number.isFinite(stock)||!Number.isFinite(reserved)||
+    !Number.isFinite(cost)||reserved<0||cost<=0)return 0;
+ const missing=cost-site[kind]-reserved;
+ const capacity=6-reserved;
+ return Math.max(0,Math.floor(Math.min(
+  3,stock-pending,missing,capacity
+ )));
 }
 function refundBatch093(j,amount){
  if(!Number.isInteger(amount)||amount<=0)return;
@@ -152,22 +162,4 @@ destroyBuild053B(tribe);
   }
 
   if(!activeSupply053A(tribe)){
-   if(site)releaseSite053A(tribe);
-   supply053A.status[tribe]="預備土地，等待住宅需求";
-   return;
-  }
-
-  if(!site){
-   site=makeSite053A(tribe,plan);
-   supply053A.sites[tribe]=site;
-   drawMarker053(tribe);
-  }
-
-  if(!locked100B08)site.angle=plan.angle;
-
-  refreshSupplyVisual053A(site);
-
-  const type=expansion053.types.house;
-
-  supply053A.status[tribe]=
-   si
+   if(site)re

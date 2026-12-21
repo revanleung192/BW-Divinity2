@@ -1,7 +1,7 @@
 Function: reportCivilization100B10
 File ID: reportCivilization100B10
 Kind: FunctionDeclaration
-Lines: 33925-33950
+Lines: 33950-33975
 Parent: startDivinity
 Bytes: 751
 Parts: 1
@@ -14,3 +14,4 @@ reservedSupply053A
 scores055D
 
 Possible callers by name:
+update__3

@@ -1,7 +1,7 @@
 Function: point061
 File ID: point061
 Kind: FunctionDeclaration
-Lines: 28070-28077
+Lines: 28080-28087
 Parent: startDivinity
 Bytes: 231
 Parts: 1

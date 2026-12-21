@@ -1,7 +1,7 @@
 Function: reset061
 File ID: reset061
 Kind: FunctionDeclaration
-Lines: 28394-28415
+Lines: 28404-28425
 Parent: startDivinity
 Bytes: 627
 Parts: 1

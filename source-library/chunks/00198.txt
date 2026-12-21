@@ -1,4 +1,17 @@
-a.people){
+ry)||data.history.length>180){
+   fail("基本格式");
+  }
+
+  const roster=new Map(people.map(p=>[p.id,p]));
+  const lives=new Map();
+
+  function validateEvent(e){
+   return !!e&&integer(e.day,0,data.day)&&
+    [0,1].includes(e.tribe)&&
+    typeof e.message==="string"&&e.message.length<=240;
+  }
+
+  for(const life of data.people){
    if(!life||!roster.has(life.id)||lives.has(life.id)||
       !["M","F"].includes(life.sex)||
       !integer(life.initialAge,18,57)||
@@ -157,18 +170,4 @@ a.people){
     "margin:7px 0;padding:8px;border:1px solid #a9bc8944;border-radius:9px");
 
    d.appendChild(element("summary",label,
-    "cursor:pointer;color:#e7cc96;font-size:12px;line-height:1.6"));
-
-   d.open=g.open.has(id);
-
-   d.addEventListener("toggle",()=>{
-    if(d.open)g.open.add(id);
-    else g.open.delete(id);
-   });
-
-   return d;
-  }
-
-  function info(parent,value,color="#c6dbc3"){
-   parent.appendChild(element("div",value,
-    "padding:4px
+  

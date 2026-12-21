@@ -1,5 +1,4 @@
-  a.heading=Math.atan2(dx,dz);
-    a.mode="flee";
+  a.mode="flee";
     a.timer=a.panic;
    }
   }
@@ -164,4 +163,5 @@
   const hits=pickRay046.intersectObjects(candidates.map(a=>a.g),true);
   if(!hits.length)return null;
 
- 
+  const hit=hits[0];
+  const groun

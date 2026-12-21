@@ -1,7 +1,7 @@
 Function: overviewNewLife054E
 File ID: overviewNewLife054E
 Kind: FunctionDeclaration
-Lines: 32420-32594
+Lines: 32430-32604
 Parent: startDivinity
 Bytes: 4844
 Parts: 2

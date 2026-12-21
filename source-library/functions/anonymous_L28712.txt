@@ -1,8 +1,1 @@
-j=>{
-  const a=j.p?.agent;
-  if(j.phase!=="work"||!a||a.grabbed046||
-     a.recovering047||a.health<=0)return false;
-  const d=Math.hypot(a.x-site.x,a.z-site.z);
-  return d>=1.7&&d<=3.75&&
-   Math.hypot(a.x-j.target.x,a.z-j.target.z)<=.94;
- }
+j=>j.phase==="work"

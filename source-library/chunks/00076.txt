@@ -1,5 +1,4 @@
-distance);
-  return options.filter(o=>!wfFailed(wfLaborFailures,p,o.key)).slice(0,12);
+(o=>!wfFailed(wfLaborFailures,p,o.key)).slice(0,12);
  }
 
  function assignLabor051B(p){
@@ -168,4 +167,6 @@ if(lockHome051G3(p))return;
    return;
   }
 
-  if(dist>task.reach
+  if(dist>task.reach+.5){
+   endLabor051B(p);return;
+ 

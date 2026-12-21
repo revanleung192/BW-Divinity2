@@ -1,4 +1,4 @@
-ite050(item.x,-HW,HW)&&finite050(item.z,-HH,HH)&&
+tem.z,-HH,HH)&&
     validVector050(item.position)&&validVector050(item.rotation)&&
     Array.isArray(item.parts)&&item.parts.length<=4,
     "散落作物資料無效。");
@@ -144,4 +144,6 @@ ite050(item.x,-HW,HW)&&finite050(item.z,-HH,HH)&&
    adultPrepare056B(d.civilization051);
 humans050.forEach((a,i)=>restoreAgent050(a,d.humans[i]));
 
-  farms.forEach((f,
+  farms.forEach((f,i)=>{
+   const s=d.farms[i];
+   f.

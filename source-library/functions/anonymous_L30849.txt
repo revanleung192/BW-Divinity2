@@ -1,5 +1,5 @@
 ()=>{
-      const x=clone(witness);
-      x.people.pop();
-      reject(()=>validateWitness052B(x,1,roster));
+      const x=clone(meals);
+      x.people[id].id=0;
+      reject(()=>validateMeals051G4(x,roster,roster));
     }

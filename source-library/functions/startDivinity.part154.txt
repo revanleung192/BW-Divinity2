@@ -1,4 +1,10 @@
-="wf077card">已分配目標：'+used+" / "+d.capacity+
+ (!w.editing&&!w.manual?"wf077active":"")+'">自動就業</button>'+
+  '<button data-op="manual" class="'+
+   (w.editing||w.manual?"wf077active":"")+'">手動調配</button></div>'+
+  '<div class="wf077job" style="font-size:11px;color:#a5c6bb">'+
+  '<span>職業</span><span>實際</span><span></span><span>目標</span><span></span></div>'+
+  rows+
+  '<div class="wf077card">已分配目標：'+used+" / "+d.capacity+
   '<br>餘下可分配名額：'+Math.max(0,remaining)+
   '<br><small style="color:#a3c4b8">容量包括現有專職及已確認的普通成年村民。</small></div>'+
   '<div class="wf077row">'+
@@ -93,10 +99,4 @@ function init077RC2(){
   'border-radius:14px;padding:15px;z-index:810;'+
   'box-shadow:0 15px 40px #0008;color:#d9e6dc;'+
   'font:13px/1.75 Microsoft JhengHei,sans-serif;pointer-events:auto}'+
-  '#wf077Panel button,#wf077Open{cursor:pointer;padding:7px 10px;'+
-  'border:1px solid #789b76;background:#284a41;color:#e6e5cc;'+
-  'border-radius:7px;font:13px Microsoft JhengHei,sans-serif}'+
-  '#wf077Panel button:disabled{opacity:.3;cursor:not-allowed}'+
-  '#wf077Panel button:hover:not(:disabled),#wf077Open:hover{filter:brightness(1.2)}'+
-  '#wf077Panel .wf077card{background:#0a2025;padding:10px;'+
-  'm
+  '#wf077Panel button,#wf077Open{cursor:pointer;

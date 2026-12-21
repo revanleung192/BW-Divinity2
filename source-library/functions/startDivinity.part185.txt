@@ -1,4 +1,21 @@
-住宅不存在："+r.home);
+  throw Error("永久住宅位置互相重疊。");
+   }
+
+   if((plans||[]).some(p=>
+    p&&Math.hypot(p.x-h.x,p.z-h.z)<4.56
+   )){
+    throw Error("永久住宅與施工計劃重疊。");
+   }
+
+   keys.set(key,h.tribe);
+   accepted.push(h);
+  }
+
+  for(const r of home?.people||[]){
+   if(!r.home)continue;
+
+   if(!keys.has(r.home)){
+    throw Error("村民所屬住宅不存在："+r.home);
    }
 
    if(String(r.key).split(":")[0]!==String(keys.get(r.home))){
@@ -148,21 +165,4 @@ settlement053D.force=true;
 // DIVINITY_GROWING_SETTLEMENTS_053D
 
  const settlement053D={
-  root:new THREE.Group(),
-  signature:"",
-  timer:0,
-  force:true,
-  queue:[],
-  active:null,
-  counts:[0,0],
-  skipped:[0,0],
-  errors:["",""],
-  disabled:false
- };
-
- settlement053D.root.name="Growing settlements 053D";
- scene.add(settlement053D.root);
-
- const settlementGeometry053D={
-  box:new THREE.BoxGeometry(1,1,1),
-  log:new THREE.CylinderGeometry(.085,.095,.63,
+  root:

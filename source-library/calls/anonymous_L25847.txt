@@ -1,0 +1,13 @@
+Function: anonymous_L25847
+File ID: anonymous_L25847
+Kind: ArrowFunctionExpression
+Lines: 25847-25849
+Parent: mount__3
+Bytes: 61
+Parts: 1
+
+Direct call names:
+String
+button
+
+Possible callers by name:

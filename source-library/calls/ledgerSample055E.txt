@@ -1,7 +1,7 @@
 Function: ledgerSample055E
 File ID: ledgerSample055E
 Kind: FunctionDeclaration
-Lines: 33504-33510
+Lines: 33514-33520
 Parent: startDivinity
 Bytes: 208
 Parts: 1
@@ -12,5 +12,5 @@ Direct call names:
 ledgerObserve055E
 
 Possible callers by name:
-anonymous_L33572
-anonymous_L34659
+anonymous_L33582
+anonymous_L34767

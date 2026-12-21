@@ -1,5 +1,4 @@
-
-     if(heap[child].score>=end.score)break;
+ore)break;
      heap[i]=heap[child];i=child;
     }
     heap[i]=end;
@@ -186,4 +185,5 @@ if(lockHome051G3(p))return;
    if(len<.055){
     t.path.shift();
    }else{
-    const amount=Math.min(len,(t.carry?1.54:1.95)
+    const amount=Math.min(len,(t.carry?1.54:1.95)*Math.min(dt,.09));
+    const nx=a

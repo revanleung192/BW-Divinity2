@@ -1,6 +1,4 @@
-ing){
-     r.distance+=distance;
-     r.active+=step;
+ r.active+=step;
      r.idle=0;
      r.energy=Number.isFinite(entry.p.energy)?entry.p.energy:r.energy;
      noteLife051G(r,r.energy<25?"疲倦地移動":"正在移動");
@@ -169,4 +167,8 @@ ing){
   g.add(cut);
 
   timberRoot051G1.add(g);
-  r
+  return g;
+ }
+
+ function axe051G1(){
+  

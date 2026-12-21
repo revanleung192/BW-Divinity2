@@ -1,0 +1,11 @@
+Function: anonymous_L31725
+File ID: anonymous_L31725
+Kind: ArrowFunctionExpression
+Lines: 31725-31725
+Parent: beginPregnancy054E
+Bytes: 22
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

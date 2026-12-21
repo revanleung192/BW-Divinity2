@@ -1,5 +1,4 @@
-1.cut.has(key)||
-     timber051G1.active.has(key)||
+ive.has(key)||
      labor051B.claims.has("wood:"+key))return false;
 
   return true;
@@ -189,4 +188,4 @@ if(r.mode==="templeWalk052D"||r.mode==="templePray052D"){updateVisit052D(r,dt);r
     r.path=[];
    }
   }else if(r.mode==="rest"||r.mode==="shade"||r.mode==="arrive"){
-   a
+   a.g.rotation.x=(r.baseTilt||0)+.025*Ma

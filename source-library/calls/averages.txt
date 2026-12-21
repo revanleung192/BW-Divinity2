@@ -1,7 +1,7 @@
 Function: averages
 File ID: averages
 Kind: FunctionDeclaration
-Lines: 33605-33612
+Lines: 33615-33622
 Parent: ledgerPanel055E
 Bytes: 237
 Parts: 1

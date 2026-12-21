@@ -1,4 +1,17 @@
-))return true;
+rent of [origin.mother,origin.father]){
+          if(Number.isSafeInteger(parent)&&parent>=0&&!result.has(parent)){
+            result.add(parent);
+            next.push(parent);
+          }
+        }
+      }
+      current=next;
+    }
+    return result;
+  }
+  const x=ancestors(a),y=ancestors(b);
+  if(x.has(b)||y.has(a))return true;
+  for(const k of x)if(y.has(k))return true;
   return false;
 }
 
@@ -127,16 +140,4 @@ function populationTest056BP1(){
     test("拒絕重複村民 ID",()=>{
       const x=clone(meals);
       x.people[id].id=0;
-      reject(()=>validateMeals051G4(x,roster,roster));
-    });
-    test("拒絕錯誤部族身份",()=>{
-      const x=clone(leisure);
-      x.people[id].tribe=1;
-      reject(()=>validateLeisure051G5(x,roster,roster));
-    });
-    test("拒絕缺少村民的見證名冊",()=>{
-      const x=clone(witness);
-      x.people.pop();
-      reject(()=>validateWitness052B(x,1,roster));
-    });
-    test(
+      reject(()=>validateMeals051G4(

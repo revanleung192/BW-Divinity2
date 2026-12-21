@@ -1,4 +1,4 @@
-🏛️ 建築及固定設施不能拿取");
+拿取");
    return;
   }
 
@@ -165,4 +165,8 @@
   lastMove:0,
   active:null,
   rig:null,
-  clo
+  clock:0,
+  power:0
+ };
+
+ const specs04

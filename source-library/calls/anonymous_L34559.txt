@@ -1,0 +1,12 @@
+Function: anonymous_L34559
+File ID: anonymous_L34559
+Kind: ArrowFunctionExpression
+Lines: 34559-34559
+Parent: quotaOpen056A
+Bytes: 30
+Parts: 1
+
+Direct call names:
+.stopPropagation
+
+Possible callers by name:

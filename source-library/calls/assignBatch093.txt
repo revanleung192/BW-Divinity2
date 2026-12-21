@@ -1,13 +1,14 @@
 Function: assignBatch093
 File ID: assignBatch093
 Kind: FunctionDeclaration
-Lines: 24571-24582
+Lines: 24571-24592
 Parent: startDivinity
-Bytes: 436
+Bytes: 799
 Parts: 1
 
 Direct call names:
 .floor
+.isFinite
 .max
 .min
 .values

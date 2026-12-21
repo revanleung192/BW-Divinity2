@@ -1,5 +1,4 @@
-高度基準",
-    growth051E.referenceHeight.toFixed(2)+" 世界單位");
+eHeight.toFixed(2)+" 世界單位");
   }
 
   html+='<div style="border-top:1px solid #a3c1d033;'+
@@ -162,4 +161,7 @@
    key:entry.key,
    energy:94,
    distance:0,
-   active:0
+   active:0,
+   resting:0,
+   idle:0,
+   mode:pos

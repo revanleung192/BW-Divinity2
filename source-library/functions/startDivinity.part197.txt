@@ -1,4 +1,21 @@
-(){
+.length)info(history,"人生歷史將會隨時間累積。");
+
+  root.appendChild(history);
+
+  if(g.error)info(root,"人生系統提示："+g.error,"#eeac8a");
+
+  nodes.push(root);
+ }
+
+
+// DIVINITY_NEW_LIFE_054E
+function stage054E(age){
+ return age<3?"嬰兒":age<7?"幼童":age<13?"兒童":age<18?"少年":"成年";
+}
+
+ var newLife054E;
+
+ function lifeWorld054E(){
   if(!newLife054E){
    const root=new THREE.Group();
    root.name="Family population 054E";
@@ -161,19 +178,4 @@ function childAge054E(c){
   );
  }
 
- function birth054E(pregnancy,day){
-  const w=lifeWorld054E();
-
-  const mother=personLife054B(pregnancy.mother);
-  const father=personLife054B(pregnancy.father);
-
-  if(!mother||!father)return false;
-
-  const id=w.next++;
-  const sex=seedLife054B(id,85)<.5?"F":"M";
-
-  const occupations=[
-   "採集者","農夫","伐木工","採礦者","搬運工","建築工","祭司"
-  ];
-
-  const
+ function birth054E(

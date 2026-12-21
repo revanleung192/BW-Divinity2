@@ -1,0 +1,12 @@
+Function: anonymous_L27791
+File ID: anonymous_L27791
+Kind: ArrowFunctionExpression
+Lines: 27791-27792
+Parent: setupFactory059
+Bytes: 42
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

@@ -1,5 +1,4 @@
-ish"].includes(r.lastKind)||
-      !Number.isFinite(r.lastHour)||r.lastHour< -1||r.lastHour>=24||
+umber.isFinite(r.lastHour)||r.lastHour< -1||r.lastHour>=24||
       !Number.isSafeInteger(r.lastDay)||r.lastDay< -1||
       r.kind===null&&(r.eatTime!==0||r.slot!==-1||r.stamp!==-1)||
       r.kind!==null&&r.stamp!==r.served){
@@ -128,3 +127,6 @@ ish"].includes(r.lastKind)||
 
   line(details,"手持食物",r.held?
    r.kind==="fish"?"🐟 漁獲":"🌾 穀物":"沒有");
+
+  if(r.lastKind){
+   const hour=r.l

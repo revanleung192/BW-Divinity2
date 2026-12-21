@@ -1,5 +1,4 @@
-i*5+Math.floor(i/3)+2)%6,
-   social:55+(i*13)%29,
+5+(i*13)%29,
    chats:0,
    walks:0,
    rests:0,
@@ -187,4 +186,4 @@ chatWitness052B(a.p,b.p);
 
   const a=r.p.agent;
 
-  if(M
+  if(Math.hypot(a.x-target.x,a.z-target.z)<

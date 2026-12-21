@@ -1,4 +1,18 @@
-"&&memory050?.open)return;
+;
+  }
+
+  legacyEvent054H(c.tribe,
+   "🏠 "+c.name+" 已經獨立生活，搬入住宅 "+
+   destination.number+"。"
+  );
+
+  return true;
+ }
+
+ function updateLegacy054H(dt){
+  if(!Number.isFinite(dt)||dt<=0||
+     state.paused||(document.hidden&&!living096?.active)||!home051G3.ready||
+     typeof memory050!=="undefined"&&memory050?.open)return;
 
   const g=getGeneration054B();
 
@@ -169,18 +183,4 @@
 
    d.addEventListener("toggle",()=>{
     if(d.open)s.open.add(key);
-    else s.open.delete(key);
-   });
-
-   return d;
-  }
-
-  function info(parent,value,color="#c6dbc3"){
-   parent.appendChild(element("div",value,
-    "padding:4px 3px;font-size:11px;line-height:1.8;"+
-    "white-space:pre-line;color:"+color));
-  }
-
-  const root=section("🌳 世代傳承及人口結構","root");
-
-  info(root,"
+    else

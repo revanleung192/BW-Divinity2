@@ -1,2 +1,0 @@
-o=>
-    o.type==="house"&&o.object===raw.g

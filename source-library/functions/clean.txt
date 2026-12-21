@@ -1,0 +1,6 @@
+function clean(){
+   if(timer!==null)clearInterval(timer);
+   timer=null;
+   if(panel)panel.remove();
+   panel=null;
+  }

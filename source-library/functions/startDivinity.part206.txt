@@ -1,4 +1,15 @@
- AI 接管"
+18);
+
+  for(const c of grown){
+   const record=s.independent.get(c.id);
+   const h=p.homes.find(q=>q.key===c.home);
+
+   info(adults,
+    c.name+" · "+childAge054E(c)+" 歲"+
+    "\n"+(record?"獨立生活":"等待合適住宅")+
+    "\n住所："+(h?"住宅 "+h.number:"未找到")+
+    "\n職業方向："+c.aspiration+
+    "\n工作狀態：等待正式職業 AI 接管"
    );
   }
 
@@ -181,23 +192,4 @@ function budget055C(wood,stone,deliveredWood,deliveredStone,
    Math.max(0,Math.floor((day-c.bornDay)/30))
   ).length;
 
-  if(takeFamilyFood055C(c.tribe)){
-   r.hunger=Math.min(100,r.hunger+30/portions);
-   r.lastMeal=time;
-   r.served++;
-   daily.served++;
-  }else{
-   r.missed++;
-   daily.missed++;
-  }
- }
-
- function processFood055C(from,to){
-  if(to<=from)return;
-
-  const w=lifeWorld054E();
-  const e=getEconomy055C();
-
-  const children=w.children.slice().sort((a,b)=>{
-   const u=childEconomy055C(a,from);
-   co
+  if(takeFamilyFood055C(c.tribe))

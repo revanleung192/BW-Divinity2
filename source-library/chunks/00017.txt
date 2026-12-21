@@ -1,6 +1,4 @@
-earestCell(p.x,p.z,a.radius);
-
-  if(id<0)continue;
+(id<0)continue;
 
   p.x=cellX(id);
   p.z=cellZ(id);
@@ -247,4 +245,10 @@ if(typeof logistics051A!=="undefined"&&
  if(!a.progressAnchor){
 
   a.progressAnchor={
-   x:a.x,z:
+   x:a.x,z:a.z
+  };
+
+  a.progressTime=0;
+ }
+
+ 

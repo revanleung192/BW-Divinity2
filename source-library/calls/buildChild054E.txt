@@ -1,7 +1,7 @@
 Function: buildChild054E
 File ID: buildChild054E
 Kind: FunctionDeclaration
-Lines: 31876-32003
+Lines: 31886-32013
 Parent: startDivinity
 Bytes: 2874
 Parts: 1

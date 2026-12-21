@@ -1,4 +1,4 @@
-   if(!Array.isArray(list)||list.length>limit){
+th>limit){
     throw Error("個人記憶容量無效。");
    }
 
@@ -138,4 +138,4 @@ restoreFaith052C(data?.faith052C);
    track.style.cssText="height:6px;background:#071b14;border-radius:8px;overflow:hidden;margin:3px 0 9px";
 
    const fill=document.createElement("div");
-   fill.style.cssTex
+   fill.style.cssText="height:100%;width:"+clampEmotion05

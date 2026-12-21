@@ -1,12 +1,11 @@
 Function: anonymous_L28712
 File ID: anonymous_L28712
 Kind: ArrowFunctionExpression
-Lines: 28712-28719
-Parent: wfAdvanceBuild
-Bytes: 242
+Lines: 28712-28712
+Parent: assignBuilder053B
+Bytes: 19
 Parts: 1
 
 Direct call names:
-.hypot
 
 Possible callers by name:

@@ -1,6 +1,4 @@
-ate.showBounds;
-
-   notify(state.showBounds?
+owBounds?
     "碰撞顯示已開啟":"碰撞顯示已關閉");
 
    break;
@@ -188,4 +186,4 @@ function animate(now,backgroundDt096=0){
   if(document.hidden){previous=now;return;}
  }else if(!living096?.active||state.paused||(typeof memory050!=="undefined"&&memory050?.open))return;
 
- const dt=background096?backgroundDt096:Math
+ const dt=background096?backgroundDt096:Math.max(0,Math.min(.05,(now-previous)/

@@ -1,5 +1,4 @@
-34,-.18,
-    .32,1.32,.32,0x89562f
+
    );
    wood.rotation.x=Math.PI/2;
 
@@ -168,4 +167,5 @@ manualDelivery051D();
    equip.tool.rotation.x=.28+wave*.9;
    equip.tool.rotation.z=-.27+wave*.42;
   }else{
-   equip.tool.ro
+   equip.tool.rotation.x=.18;
+   equip.tool.rotati

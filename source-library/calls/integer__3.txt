@@ -1,7 +1,7 @@
 Function: integer
 File ID: integer__3
 Kind: ArrowFunctionExpression
-Lines: 26456-26456
+Lines: 26466-26466
 Parent: validateSupply053A
 Bytes: 46
 Parts: 1

@@ -1,6 +1,4 @@
-
-
- const iconPosition052A=new THREE.Vector3();
+ector3();
 
  function updateInfluence052A(dt){
     updateDomain070();
@@ -172,4 +170,5 @@
  }
 
  function uiButton052A(text,fn){
-  const b=uiNode052A("butto
+  const b=uiNode052A("button",
+   "min-width:0;min-height:29px;p

@@ -1,7 +1,7 @@
 Function: spawnHeart054B
 File ID: spawnHeart054B
 Kind: FunctionDeclaration
-Lines: 30624-30652
+Lines: 30634-30662
 Parent: startDivinity
 Bytes: 573
 Parts: 1

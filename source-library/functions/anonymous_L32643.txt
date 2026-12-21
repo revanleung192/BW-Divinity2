@@ -1,2 +1,1 @@
-p=>
-   p.tribe===h.tribe&&p.home===h.key
+p=>p.tribe===tribe

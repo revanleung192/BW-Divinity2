@@ -1,4 +1,4 @@
-已找到水岸":"未找到合適水岸")+'</div>'+
+岸")+'</div>'+
    '<div>🐟 累計漁獲：'+industry051C.caught[0]+'</div>'+
    '<div>📦 待搬運漁獲：'+pending+'</div>'+
    '<div>🍎 漁獲提供糧食：'+industry051C.fishDelivered[0]*2+'</div></div>';
@@ -150,4 +150,5 @@ const stages051E=[
  function metric051E(name){
   const possibilities=[];
 
-  if(beast&&type
+  if(beast&&typeof beast==="object"){
+   possibiliti

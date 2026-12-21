@@ -1,4 +1,14 @@
-ext;
+lookup(n);
+        const origin=life?.origin056B;
+        if(!origin)continue;
+        for(const parent of [origin.mother,origin.father]){
+          if(Number.isSafeInteger(parent)&&parent>=0&&!result.has(parent)){
+            result.add(parent);
+            next.push(parent);
+          }
+        }
+      }
+      current=next;
     }
     return result;
   }
@@ -130,14 +140,4 @@ function populationTest056BP1(){
       x.faith052C=clone(faith);
       validateEmotions052(x,roster,roster);
     });
-    test("拒絕重複村民 ID",()=>{
-      const x=clone(meals);
-      x.people[id].id=0;
-      reject(()=>validateMeals051G4(x,roster,roster));
-    });
-    test("拒絕錯誤部族身份",()=>{
-      const x=clone(leisure);
-      x.people[id].tribe=1;
-      reject(()=>validateLeisure051G5(x,roster,roster));
-    });
-    test("拒絕缺少村民的
+    test("拒絕重複村民 

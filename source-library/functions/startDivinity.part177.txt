@@ -1,4 +1,14 @@
-ndustry057!=="undefined")
+heel"])
+   root.addEventListener(name,e=>e.stopPropagation());
+  document.body.append(root);
+  village061.ui={root,info,retry};
+ }
+ const lines=["玩家文明設施",village061.config.mode,""];
+ for(const kind of ["factory","ranch","cemetery"]){
+  const key="0:"+kind;
+  const p=village061.reservations.get(key);
+  let existing=null;
+  if(kind==="factory"&&typeof industry057!=="undefined")
    existing=industry057.records&&industry057.records[0];
   if(kind==="ranch"&&typeof village058!=="undefined")
    existing=village058.ranches&&village058.ranches[0];
@@ -138,18 +148,4 @@ function ranch062A(tribe){
  if(!p)throw Error("未能配置牧場乾土地皮");
  r=createRanch058(tribe,p);
  if(!r||!r.root||!Array.isArray(r.animals))
-  throw Error("牧場模型或牲畜記錄缺失");
- r.root.name="V062a 初始畜牧場";
- r.root.userData.fixed=true;
- r.root.userData.initialBuilding062A=true;
- r.root.updateMatrixWorld(true);
- village058.ranches[tribe]=r;
- return r;
-}
-
-function grave062A(tribe){
- let c=village061.cemeteries[tribe];
- if(c&&c.root){
-  if(!c.root.parent)scene.add(c.root);
-  c.root.updateMatrixWorld(true);
-  r
+  throw Error("牧場模型或

@@ -1,6 +1,4 @@
-48.style.display="none";
-   }
-   updateWildPanel049();
+updateWildPanel049();
   }
  });
 
@@ -138,3 +136,4 @@ const animalRatios049A={"cow":80,"deer":85,"boar":48,"sheep":48,"rabbit":21,"bir
 
  for(const key of ["cow","deer","boar","sheep","rabbit","bird","fish"]){
   const d=defs049[key];
+  const row=document.createElemen

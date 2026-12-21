@@ -1,4 +1,4 @@
-.g.rotation.x=(r.baseTilt||0)+.025*Math.sin(r.clock*1.8);
+th.sin(r.clock*1.8);
 
    if(r.clock>=r.duration){
     if(r.mode==="arrive"){
@@ -160,4 +160,5 @@ emotionRest052(r,"shade");
 
   const people=new Map();
 
-  data.people.for
+  data.people.forEach((r,i)=>{
+   if(!r||r.id!==roster

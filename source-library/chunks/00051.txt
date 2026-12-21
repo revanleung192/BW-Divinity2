@@ -1,7 +1,4 @@
-狀態無效："+k);
-  }
-
-  function checkAgent(a){
+on checkAgent(a){
    invariant050(a&&finite050(a.x,-HW,HW)&&finite050(a.z,-HH,HH)&&
     validVector050(a.rotation),"角色位置或朝向無效。");
   }
@@ -111,4 +108,4 @@
    "散落物件數量無效。");
 
   for(const item of d.loose){
-   invariant050(fin
+   invariant050(finite050(item.x,-HW,HW)&&finite050(i

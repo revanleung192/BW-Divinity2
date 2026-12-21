@@ -1,7 +1,7 @@
 Function: pauseAuto
 File ID: pauseAuto
 Kind: FunctionDeclaration
-Lines: 25592-25597
+Lines: 25602-25607
 Parent: extensionB05
 Bytes: 186
 Parts: 1

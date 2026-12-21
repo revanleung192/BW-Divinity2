@@ -1,4 +1,9 @@
- button:hover:not(:disabled),#wf077Open:hover{filter:brightness(1.2)}'+
+crosoft JhengHei,sans-serif;pointer-events:auto}'+
+  '#wf077Panel button,#wf077Open{cursor:pointer;padding:7px 10px;'+
+  'border:1px solid #789b76;background:#284a41;color:#e6e5cc;'+
+  'border-radius:7px;font:13px Microsoft JhengHei,sans-serif}'+
+  '#wf077Panel button:disabled{opacity:.3;cursor:not-allowed}'+
+  '#wf077Panel button:hover:not(:disabled),#wf077Open:hover{filter:brightness(1.2)}'+
   '#wf077Panel .wf077card{background:#0a2025;padding:10px;'+
   'margin:9px 0;border:1px solid #718d7144;border-radius:9px}'+
   '#wf077Panel .wf077row{display:flex;gap:6px;margin:8px 0}'+
@@ -89,17 +94,4 @@ setInterval(()=>{
   if(document.hidden)return;
   if(!Array.isArray(civ051.people)||!civ051.people.length)return;
   const w=workforce077RC2;
-  if(!w.ready&&!load077RC2())return;
-  init077RC2();
-  const now=supply053A.clock;
-  if(!Number.isFinite(now))return;
-  if(now<w.lastClock){
-   w.manual=false;
-   w.next=0;
-   w.changed=0;
-   w.draft=null;
-   w.message="世界時間已重置，請重新確認手動配額";
-  }
-  const advanced=now>w.lastClock;
-  w.lastClock=now;
-  if(advanced&&w.
+  if(!w.ready&&!load077

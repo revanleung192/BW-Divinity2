@@ -1,7 +1,4 @@
-ontinue;
-
-   const color=lit?
-    new THREE.Color(0xffcf72):
+ THREE.Color(0xffcf72):
     night?new THREE.Color(0x302e2a):w.original;
 
    mat.color.lerp(color,blend);
@@ -191,4 +188,5 @@ ontinue;
     const r=homeRecord051G3(p);
     return {
      key:personKey051G3(p,i),
- 
+     home:r?.house?.key||null,
+     in

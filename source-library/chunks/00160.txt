@@ -1,4 +1,10 @@
-nt.createElement('button');
+t='木材儲備快捷政策';
+  title.style.cssText='display:block;color:#ebcf93;margin-bottom:7px;font-size:13px';
+  box.append(title);
+  const buttons=document.createElement('div');
+  buttons.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:5px';
+  for(const n of [0,12,24,36,48,60]){
+   const btn=document.createElement('button');
    btn.type='button';
    btn.textContent=n===0?'自由使用':n+' 木材';
    btn.style.cssText='height:auto;width:auto;min-width:0;padding:8px 3px;font-size:12px;background:#294d57;color:#f3ddb2;border:1px solid #56808b;border-radius:6px;cursor:pointer';
@@ -109,15 +115,4 @@ function divinity100B05(){
   title.style.cssText='font-size:14px;color:#f0d190';
   box.append(title);
   bufferButton=button(box,()=>{
-   buffer=!buffer;latch=false;
-   core().refreshB05();
-  });
-  if(opt.housing){
-   housingButton=button(box,()=>{
-    manual=!manual;
-    core().refreshB05();
-   });
-  }
-  statusNode=document.createElement('div');
-  statusNode.style.cssText='font-size:12px;color:#a8d9c5;margin:9px 0;line-height:1.7';
-  estimateNode=document.crea
+   bu

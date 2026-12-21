@@ -1,7 +1,7 @@
 Function: overviewEconomy055C
 File ID: overviewEconomy055C
 Kind: FunctionDeclaration
-Lines: 34858-35040
+Lines: 34966-35148
 Parent: startDivinity
 Bytes: 5068
 Parts: 2

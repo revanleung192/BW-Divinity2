@@ -1,4 +1,19 @@
-reserved,adults,occupied,total,
+eWorld054E();
+
+  const children=w.children.filter(c=>
+   c.tribe===h.tribe&&c.home===h.key
+  );
+
+  const reserved=w.pregnancies.filter(p=>
+   p.tribe===h.tribe&&p.home===h.key
+  );
+
+  const adults=h.residents.length;
+  const occupied=adults+children.length;
+  const total=occupied+reserved.length;
+
+  return {
+   children,reserved,adults,occupied,total,
    free:h.capacity-total
   };
  }
@@ -181,18 +196,4 @@ reserved,adults,occupied,total,
    model.active=false;
    model.target=null;
    model.root.visible=false;
-   model.home=null;
-  }
-
-  legacyEvent054H(c.tribe,
-   "🏠 "+c.name+" 已經獨立生活，搬入住宅 "+
-   destination.number+"。"
-  );
-
-  return true;
- }
-
- function updateLegacy054H(dt){
-  if(!Number.isFinite(dt)||dt<=0||
-     state.paused||(document.hidden&&!living096?.active)||!home051G3.ready||
-     typeof memory050!=="undefined
+   model.home=null

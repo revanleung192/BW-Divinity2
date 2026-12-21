@@ -1,7 +1,4 @@
-=p.y>h;prev=d;
-  }
-  return null;
- }
+
  function ghost(){
   const g=new THREE.Group();
   const mat=new THREE.MeshBasicMaterial({
@@ -108,4 +105,5 @@ function createInfo091(){
  const bar=document.createElement("div");
  bar.style.cssText="height:100%;width:0;background:linear-gradient(90deg,#b58d55,#ecd394);transition:width .3s";
  track.append(bar);box.append(track);
- const supply
+ const supply=document.createElement("div");
+ sup

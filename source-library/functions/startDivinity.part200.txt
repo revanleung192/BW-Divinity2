@@ -1,4 +1,20 @@
-&&
+ if(m.target){
+   const dx=m.target.x-pos.x;
+   const dz=m.target.z-pos.z;
+   const d=Math.hypot(dx,dz);
+
+   if(d<.09){
+    m.target=null;
+   }else{
+    const speed=[0,.60,.84,1.03,1.12][m.index]*speedEconomy055C(c);
+    const step=Math.min(d,speed*dt);
+
+    const next={
+     x:pos.x+dx/d*step,
+     z:pos.z+dz/d*step
+    };
+
+    if(childSafe054E(next.x,next.z)&&
        Math.abs(terrain(next.x,next.z)-pos.y)<.22){
 
      pos.x=next.x;
@@ -155,19 +171,4 @@ const step=Math.min(.15,dt);
       lives.get(c.father)?.sex!=="M"||
       roster.get(c.mother).tribe!==c.tribe||
       roster.get(c.father).tribe!==c.tribe||
-      typeof c.home!=="string"||
-      c.home.length>60||
-      !/^-?\d+:-?\d+$/.test(c.home)){
-    fail("父母及住宅關係");
-   }
-
-   const n=(counts.get(c.family)||0)+1;
-   if(n>2)fail("家庭子女上限");
-
-   counts.set(c.family,n);
-  }
-
-  for(const c of data.children){
-   if(!c||!integer(c.serial,1,data.next-1)||
-      c.id!=="child-"+c.serial||ids.has(c.id)||
-      typeof c.n
+      typeof c.home!=="strin

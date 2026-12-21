@@ -1,4 +1,14 @@
- overlay.addEventListener("click",e=>{
+,report,actions);
+  overlay.appendChild(panel);
+  for(const ev of ["pointerdown","pointerup","pointermove","mousedown",
+    "mouseup","click","dblclick","wheel","contextmenu","keyup"]){
+    overlay.addEventListener(ev,e=>e.stopPropagation());
+  }
+  overlay.addEventListener("keydown",e=>{
+    e.stopPropagation();
+    if(e.key==="Escape")overlay.remove();
+  });
+  overlay.addEventListener("click",e=>{
     if(e.target===overlay)overlay.remove();
   });
   document.body.appendChild(overlay);
@@ -150,19 +160,3 @@ function progressRelation054B(p,q,r){
   const p=r?.p;
 
   if(!p)return false;
-
-  const life=lifeRecord054B(p);
-
-  if(!life||life.family===null||life.partner===null)return false;
-
-  const partner=personLife054B(life.partner);
-  const other=partner?homeRecord051G3(partner):null;
-
-  return !!(r.house&&other?.house===r.house);
- }
-
- function householdReady054B(r){
-  const a=r?.p?.agent;
-
-  return !!(r&&a&&!r.inside&&!r.hold&&
-   r.mode==="da

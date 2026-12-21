@@ -1,5 +1,4 @@
-    home:r?.house?.key||null,
-     inside:!!r?.inside
+side:!!r?.inside
     };
    })
   };
@@ -126,4 +125,4 @@
 
   if(home051G3.error){
    const div=document.createElement("div");
-   div.style.cssText=
+   div.style.cssText="font-size:11px;color:#efb18e;margin-

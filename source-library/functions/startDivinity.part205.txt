@@ -1,4 +1,13 @@
-.length+" 人");
+rent.appendChild(element("div",value,
+    "padding:4px 3px;font-size:11px;line-height:1.8;"+
+    "white-space:pre-line;color:"+color));
+  }
+
+  const root=section("🌳 世代傳承及人口結構","root");
+
+  info(root,"🗓️ "+dateLife054B(g.day),"#e3c78f");
+  info(root,"👥 文明總人口："+p.actual+" 人");
+  info(root,"原有工作人口："+p.people.length+" 人");
   info(root,"家庭人口："+p.children.length+" 人");
 
   const bands=[
@@ -135,15 +144,4 @@
   root.appendChild(homes);
 
   const adults=section("🧑 成年子女及獨立生活","adults");
-  const grown=p.children.filter(c=>childAge054E(c)>=18);
-
-  for(const c of grown){
-   const record=s.independent.get(c.id);
-   const h=p.homes.find(q=>q.key===c.home);
-
-   info(adults,
-    c.name+" · "+childAge054E(c)+" 歲"+
-    "\n"+(record?"獨立生活":"等待合適住宅")+
-    "\n住所："+(h?"住宅 "+h.number:"未找到")+
-    "\n職業方向："+c.aspiration+
-    "\n工作狀態：等待正式職業
+  const grown=p.children.filter(c=>childAge054E(c)>=

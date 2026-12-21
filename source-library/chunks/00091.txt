@@ -1,5 +1,4 @@
-.isFinite(dt)||dt<=0)return;
-  if(!timber051G1.enabled)return;
+mber051G1.enabled)return;
 
   const step=Math.min(.2,dt);
 
@@ -163,4 +162,5 @@
     }
    }
 
-   for(const batch of modifiedB
+   for(const batch of modifiedBatches051G1){
+    batch.instanceMatri

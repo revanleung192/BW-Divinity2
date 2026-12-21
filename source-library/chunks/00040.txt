@@ -1,7 +1,4 @@
-t,cloud};
- }
-
- const leafCloud048=createNatureParticles048(72,0xc9b569,.113);
+=createNatureParticles048(72,0xc9b569,.113);
  const lightCloud048=createNatureParticles048(112,0xf4ed8e,.17);
 
  const leafSeeds048=[];
@@ -143,4 +140,5 @@ t,cloud};
     invalidate046(part.batch);
    }
 
-   n
+   nature048.youngTrees.push({
+    ob

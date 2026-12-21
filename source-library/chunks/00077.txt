@@ -1,6 +1,4 @@
-+.5){
-   endLabor051B(p);return;
-  }
+ }
 
   task.work+=dt;
   task.hit+=dt;
@@ -140,4 +138,4 @@
    '<div>🌾 累計收割：'+labor051B.harvested[0]+'</div>'+
    '<div>🪵 累計採木：'+labor051B.collected[0]+'</div>'+
    '<div>📦 待搬運木材：'+logs+'</div>'+
-   '<div>🪵 已入庫木材
+   '<div>🪵 已入庫木材：'+labor051B.delivered[0]+'</div

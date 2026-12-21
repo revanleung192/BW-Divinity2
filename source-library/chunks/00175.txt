@@ -1,4 +1,12 @@
-r(a=>a.kind==="cow").length+" 隻");
+ry=industry057.records[0];
+ text("🏘️ 村莊發展 · V0.5.9","#e9ce94");
+ line("常設建築工場",factory?
+  factory.working?"正在配合施工":"已設立":"尋找合適位置");
+ line("畜牧場",ranch?"已設立":"尋找合適平地");
+
+ if(ranch){
+  const animals=ranch.animals;
+  line("🐄 牛隻",animals.filter(a=>a.kind==="cow").length+" 隻");
   line("🐑 羊群",animals.filter(a=>a.kind==="sheep").length+" 隻");
   line("低頭吃草",animals.filter(a=>a.mode==="graze").length+" 隻");
   line("自由活動",animals.filter(a=>a.mode==="walk").length+" 隻");
@@ -123,14 +131,3 @@ function setupRanch059(tribe){
   return true;
  }
  try{
-  const position=ranchSite058(tribe);
-  if(!position){
-   status.ranch="未找到合適平地";
-   village058.nextRanch[tribe]=village058.time+12;
-   return false;
-  }
-  const ranch=createRanch058(tribe,position);
-  ranch.root.name="V059 初始畜牧場";
-  village058.ranches[tribe]=ranch;
-  status.ranch="已建立";
-  err

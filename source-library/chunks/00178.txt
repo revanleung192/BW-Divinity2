@@ -1,4 +1,15 @@
-urn;
+q.root.position,
+  q.group&&q.group.position,q.mesh&&q.mesh.position]){
+  if(p&&Number.isFinite(p.x)&&Number.isFinite(p.z))return p;
+ }
+ return null;
+}
+
+function collect061(list,items,r){
+ if(!items)return;
+ let source=items;
+ if(items instanceof Map)source=items.values();
+ if(typeof source[Symbol.iterator]!=="function")return;
  for(const item of source){
   const p=point061(item);
   if(p)list.push({x:p.x,z:p.z,r});
@@ -119,16 +130,3 @@ function plot061(tribe,kind){
  return best;
 }
 
-function material061(color){
- if(!village061.materials.has(color)){
-  village061.materials.set(color,
-   new THREE.MeshStandardMaterial({
-    color,flatShading:true,roughness:.96
-   }));
- }
- return village061.materials.get(color);
-}
-
-function cemetery061(tribe){
- if(village061.cemeteries[tribe])return true;
- const key=tribe

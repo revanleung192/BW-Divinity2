@@ -1,4 +1,23 @@
-t.x,a.z-j.target.z
+   (Number(a.speed)||1.5)*(j.loaded?1.30:1.50)
+  );
+
+  const result=moveLeisure051G5(j,dt,speed,.90);
+
+  if(result<0){
+   cancelSupply053A(p,true);
+   return;
+  }
+
+  const label="木材";
+
+  p.activity=j.loaded?
+   "搬運 "+cargo093(j)+" 份"+label+"至住宅工地":
+   "前往中央倉庫領取"+label;
+
+  if(result!==1)return;
+
+  if(Math.hypot(
+   a.x-j.target.x,a.z-j.target.z
   )>1.08){
    cancelSupply053A(p,true);
    return;
@@ -159,16 +178,4 @@ t.x,a.z-j.target.z
    if(g.parent)g.parent.remove(g);
 
    site[kind]++;
-   site.handWood++;
-
-   supply053A.handCandidates.delete(item);
-
-   refreshSupplyVisual053A(site);
-
-   notify("🪵 神之手已向住宅工地提供木材 +1");
-  }
- }
-
- function updateSupply053A(dt){
- try{divinity100B06().tick(dt)}catch(e){if(!divinity100B06.warned){divinity100B06.warned=true;console.warn("DIVINITY B06",e)}}
-try{divinity100B05().tick(dt)}catch(e){if(!di
+   site.han

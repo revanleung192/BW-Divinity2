@@ -1,7 +1,7 @@
 Function: info
 File ID: info__3
 Kind: FunctionDeclaration
-Lines: 33026-33030
+Lines: 33036-33040
 Parent: overviewLegacy054H
 Bytes: 189
 Parts: 1
@@ -12,7 +12,7 @@ element
 
 Possible callers by name:
 adaptivePanel055D
-anonymous_L32475
+anonymous_L32485
 ledgerPanel055E
 meter
 overviewEconomy055C

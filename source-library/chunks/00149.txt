@@ -1,4 +1,4 @@
-"position:fixed;inset:0;display:none;z-index:19000;background:transparent;cursor:crosshair;touch-action:none";
+;z-index:19000;background:transparent;cursor:crosshair;touch-action:none";
   document.body.appendChild(layer);ui.layer=layer;
   const button=document.createElement("button");
   button.textContent=ui.keyboardG?"🏗️ G 建設":"🏗️ 建設";
@@ -102,4 +102,6 @@ return;
     return;
    }
 
-   const stage=demand.level>=2?"planned":"pr
+   const stage=demand.level>=2?"planned":"preview";
+
+   if(stage!==plan.stage){

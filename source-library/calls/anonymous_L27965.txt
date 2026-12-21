@@ -1,0 +1,12 @@
+Function: anonymous_L27965
+File ID: anonymous_L27965
+Kind: ArrowFunctionExpression
+Lines: 27965-27965
+Parent: createPanel059
+Bytes: 22
+Parts: 1
+
+Direct call names:
+.stopPropagation
+
+Possible callers by name:

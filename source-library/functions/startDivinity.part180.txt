@@ -1,4 +1,16 @@
-rk"||
+seconds>=build053B.seconds){
+  pr.completed=true;
+  pr.model.setProgress(100);
+  for(const j of crew)stopBuilder053B(j.p);
+  build053B.status[tribe]="住宅施工完成，正在安全登記";
+  if(tribe===0)notify("🏠 新住宅施工完成，正在進行落成檢查。");
+ }
+}
+
+function builderPose053B(a,target){
+  const j=a.builder053B;
+
+  if(!j||j.phase!=="work"||
      a.grabbed046||a.recovering047||
      a.sleeping051G3)return;
 
@@ -168,17 +180,4 @@ rk"||
 
      overviewVillage058(nodes,line,text);
   overviewIndustry057(nodes,line,text);
-  text("🔨 住宅施工","#ecd39b");
-
-  line("目前階段",!site||site.wood<12?
-   "等待材料":buildingStage053B(progress));
-
-  const meter=uiNode052A("div","");
-
-  uiMeter052A(meter,"建築進度",progress,"#deb06f");
-  nodes.push(meter);
-
-  line("實際進度",progress.toFixed(1)+"%");
-  line("已使用木材",used.wood+" / 12");
-
-  line("工地剩餘木
+ 

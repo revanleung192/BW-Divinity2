@@ -1,4 +1,10 @@
-包括休息及施工中斷。","#9eb7b8");
+plete){
+  line("已分配建築工",jobs.length+" 人");
+  line("實際施工效率",Math.round(efficiency*100)+"%");
+  if(pr&&pr.site===site&&efficiency>0){
+   const remaining=Math.max(0,build053B.seconds-pr.seconds);
+   line("預計剩餘施工",Math.ceil(remaining/efficiency)+" 秒");
+   text("按目前人手估算，不包括休息及施工中斷。","#9eb7b8");
   }
  }
  if(industry057.errors[0])
@@ -130,17 +136,4 @@ function ranchSite058(tribe){
   if(z<-1&&x>1)continue;
   const blade=box(root,x,ground(x,z)+.085,z,
    .05,.19,.055,i%2?0x769850:0x91ac5a);
-  blade.rotation.z=.35*Math.sin(i);
- }
-
- const animals=[];
- function animal(kind,x,z,index){
-  const cow=kind==="cow";
-  const g=new THREE.Group();
-  root.add(g);
-  const coat=cow?0xe4d8bb:0xe8e3d1;
-  const dark=cow?0x6c4838:0x665749;
-  const legs=[];
-  const head=new THREE.Group();
-  g.add(head);
-  head.position.set(0,cow?.93:.7
+  blad

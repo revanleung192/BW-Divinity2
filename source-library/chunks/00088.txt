@@ -1,5 +1,4 @@
-ength){
-   const empty=document.createElement("small");
+eElement("small");
    empty.textContent="尚未記錄活動變化。";
    detailsLife051G.appendChild(empty);
   }
@@ -136,4 +135,6 @@ capturePanel052A("village");
 
     r.moving=distance>.025;
 
-    if(r.mov
+    if(r.moving){
+     r.distance+=distance;
+    

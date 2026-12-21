@@ -1,7 +1,4 @@
-0,.8)";
-  ctx.stroke();
-
-  ctx.fillStyle="#ffe7ae";
+yle="#ffe7ae";
   ctx.font='55px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
   ctx.textAlign="center";
   ctx.textBaseline="middle";
@@ -171,3 +168,5 @@
    target.head=-.2;
   }
  }
+
+ const iconPosition052A=new THREE.V

@@ -1,7 +1,7 @@
 Function: updateChild054E
 File ID: updateChild054E
 Kind: FunctionDeclaration
-Lines: 32084-32198
+Lines: 32094-32208
 Parent: startDivinity
 Bytes: 2285
 Parts: 1

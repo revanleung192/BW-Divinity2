@@ -1,4 +1,16 @@
-nodes.push(meter);
+e==="walk");
+
+     overviewVillage058(nodes,line,text);
+  overviewIndustry057(nodes,line,text);
+  text("🔨 住宅施工","#ecd39b");
+
+  line("目前階段",!site||site.wood<12?
+   "等待材料":buildingStage053B(progress));
+
+  const meter=uiNode052A("div","");
+
+  uiMeter052A(meter,"建築進度",progress,"#deb06f");
+  nodes.push(meter);
 
   line("實際進度",progress.toFixed(1)+"%");
   line("已使用木材",used.wood+" / 12");
@@ -160,17 +172,4 @@ nodes.push(meter);
    if(ri>=0)house.registered051G3.splice(ri,1);
   }
 
-  if(h){
-   const hi=home051G3.houses.indexOf(h);
-   if(hi>=0)home051G3.houses.splice(hi,1);
-  }
-
-  const index=housing053C.entries.indexOf(entry);
-  if(index>=0)housing053C.entries.splice(index,1);
- }
-
- function makeSmoke053C(h){
-  h.g.updateWorldMatrix(true,false);
-
-  const origin=h.g.localToWorld(
-   new THREE.Vector3(.7
+  

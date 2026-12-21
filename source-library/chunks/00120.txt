@@ -1,4 +1,4 @@
-t="height:100%;width:"+clampEmotion052(n)+
+2(n)+
     "%;background:"+color+";border-radius:8px";
 
    track.appendChild(fill);
@@ -137,4 +137,7 @@ t="height:100%;width:"+clampEmotion052(n)+
   ctx.fill();
 
   ctx.lineWidth=3;
-  ctx.strokeStyle="rgba(240,213,15
+  ctx.strokeStyle="rgba(240,213,150,.8)";
+  ctx.stroke();
+
+  ctx.fillSt

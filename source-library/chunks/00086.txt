@@ -1,7 +1,4 @@
-,
-   resting:0,
-   idle:0,
-   mode:position?"自由活動":"等待位置資料",
+ition?"自由活動":"等待位置資料",
    history:[],
    pos:position,
    moving:false
@@ -129,4 +126,5 @@
   'border:1px solid #99b89055;color:#e8edda"></select>'+
   '<div id="lifeDetails051G"></div>'+
   '<div style="margin-top:14px;color:#a2c0a2;font-size:11px">'+
-  '只顯示信奉你的文明。
+  '只顯示信奉你的文明。<br>'+
+  '住宅及生活精力已接

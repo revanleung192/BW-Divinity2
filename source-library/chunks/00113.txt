@@ -1,6 +1,4 @@
-new Set(own.map(p=>p.id));
-
-  const friendships=Array.from(leisure051G5.bonds.values()).filter(b=>
+riendships=Array.from(leisure051G5.bonds.values()).filter(b=>
    ownIds.has(b.a)&&ownIds.has(b.b)&&b.value>=35
   ).length;
 
@@ -146,4 +144,5 @@ new Set(own.map(p=>p.id));
    toneMapped:false
   });
 
-  const floor=new THREE.Mesh(ho
+  const floor=new THREE.Mesh(homeFloorGeo051G6A,floorMat);
+  floor.r

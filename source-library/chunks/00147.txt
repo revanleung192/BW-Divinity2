@@ -1,5 +1,4 @@
-=document.createElement("div");
- supply.style.cssText="font-size:11px;color:#b0d9b2;margin-top:6px;overflow-wrap:anywhere";
+ply.style.cssText="font-size:11px;color:#b0d9b2;margin-top:6px;overflow-wrap:anywhere";
  box.append(supply);
  ui.place.parentNode.insertBefore(box,ui.place);
  ui.info091={box,pop,houses,beds,usage,future,predicted,material,bar,supply};
@@ -104,4 +103,5 @@ function drawQueue(){
   if([...supply053A.jobs.values()].some(j=>j.tribe===0))return;
   for(const q of ui.queue){
    if(q.paused)continue;
-   const result
+   const result=validate(q.x,q.z,q.turn,q,true);
+  

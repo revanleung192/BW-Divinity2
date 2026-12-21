@@ -1,5 +1,4 @@
-nt("div");
-  box.style.cssText="white-space:pre-line;background:#0a2027;"+
+ite-space:pre-line;background:#0a2027;"+
     "border:1px solid #48706466;border-radius:9px;"+
     "padding:12px;margin:9px 0;color:#b9dcc7;font-size:12px;line-height:1.9";
   const lines=[
@@ -107,4 +106,4 @@ if(data?.delivered!==undefined){
 
   for(const s of data.stocks){
    if(!s||!Number.isFinite(s.wood)||s.wood<0||s.wood>1e8||
-      !Number.is
+      !Number.isFinite(s.stone)||s.stone<0||s.ston

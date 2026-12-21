@@ -1,7 +1,7 @@
 Function: startVillage062A
 File ID: startVillage062A
 Kind: FunctionDeclaration
-Lines: 28572-28604
+Lines: 28582-28614
 Parent: startDivinity
 Bytes: 821
 Parts: 1

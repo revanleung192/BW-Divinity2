@@ -1,7 +1,7 @@
 Function: roster078D3
 File ID: roster078D3
 Kind: FunctionDeclaration
-Lines: 24894-24912
+Lines: 24904-24922
 Parent: startDivinity
 Bytes: 466
 Parts: 1

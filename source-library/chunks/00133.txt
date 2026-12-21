@@ -1,5 +1,4 @@
-tring(e.message||e);
-   if(faith052C.error!==message){
+error!==message){
     console.warn("Faith and Fear",e);
    }
 
@@ -139,4 +138,5 @@ sacred052D:snapshotSacred052D(),
    throw Error("信仰及祈禱存檔格式無效。");
   }
 
-  validateSacred
+  validateSacred052D(data.sacred052D);
+data.people.fo

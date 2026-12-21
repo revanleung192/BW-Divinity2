@@ -1,4 +1,22 @@
-H();
+nation.number+"。"
+  );
+
+  return true;
+ }
+
+ function updateLegacy054H(dt){
+  if(!Number.isFinite(dt)||dt<=0||
+     state.paused||(document.hidden&&!living096?.active)||!home051G3.ready||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const g=getGeneration054B();
+
+  if(!g.ready)return;
+
+  const s=getLegacy054H();
+
+  try{
+   checkMilestones054H();
 
    s.timer+=Math.min(.15,dt);
 
@@ -167,13 +185,4 @@ H();
   }
 
   function info(parent,value,color="#c6dbc3"){
-   parent.appendChild(element("div",value,
-    "padding:4px 3px;font-size:11px;line-height:1.8;"+
-    "white-space:pre-line;color:"+color));
-  }
-
-  const root=section("🌳 世代傳承及人口結構","root");
-
-  info(root,"🗓️ "+dateLife054B(g.day),"#e3c78f");
-  info(root,"👥 文明總人口："+p.actual+" 人");
-  info(root,"原有工作人口："+p.people
+   pa

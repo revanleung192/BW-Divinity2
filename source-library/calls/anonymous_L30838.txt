@@ -1,0 +1,12 @@
+Function: anonymous_L30838
+File ID: anonymous_L30838
+Kind: ArrowFunctionExpression
+Lines: 30838-30840
+Parent: populationTest056BP1
+Bytes: 62
+Parts: 1
+
+Direct call names:
+validateEmotions052
+
+Possible callers by name:

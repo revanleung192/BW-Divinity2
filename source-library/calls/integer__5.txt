@@ -1,7 +1,7 @@
 Function: integer
 File ID: integer__5
 Kind: ArrowFunctionExpression
-Lines: 32282-32283
+Lines: 32292-32293
 Parent: validateNewLife054E
 Bytes: 56
 Parts: 1

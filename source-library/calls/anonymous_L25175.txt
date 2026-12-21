@@ -1,0 +1,11 @@
+Function: anonymous_L25175
+File ID: anonymous_L25175
+Kind: ArrowFunctionExpression
+Lines: 25175-25182
+Parent: draw077RC2
+Bytes: 327
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

@@ -1,0 +1,22 @@
+Function: update
+File ID: update__3
+Kind: FunctionDeclaration
+Lines: 33986-34030
+Parent: monitor100B15
+Bytes: 1983
+Parts: 1
+
+Direct call names:
+.isFinite
+.join
+.push
+.round
+.toFixed
+.values
+Number
+String
+cargo093
+reportCivilization100B10
+
+Possible callers by name:
+anonymous_L34031

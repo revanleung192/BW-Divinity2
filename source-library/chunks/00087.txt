@@ -1,5 +1,4 @@
-<br>'+
-  '住宅及生活精力已接駁原有文明資料。<br>'+
+駁原有文明資料。<br>'+
   'L 關閉面板</div>';
 
  document.body.appendChild(panelLife051G);
@@ -110,4 +109,5 @@
    line.textContent=timeLife051G(item.at)+"　"+item.text;
    detailsLife051G.appendChild(line);
   }
-  if(!p.history.l
+  if(!p.history.length){
+   const empty=document.creat

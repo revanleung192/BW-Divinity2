@@ -1,8 +1,4 @@
-eturn g;
- }
-
- function axe051G1(){
-  const g=new THREE.Group();
+const g=new THREE.Group();
 
   const handle=new THREE.Mesh(geoAxe051G1,matTimber051G1);
   handle.scale.set(.055,.68,.055);
@@ -174,4 +170,5 @@ eturn g;
  }
 
  function updateTimber051G1(dt){
-  if(state.paused||!Number
+  if(state.paused||!Number.isFinite(dt)||dt<=0)return;
+  if(!ti

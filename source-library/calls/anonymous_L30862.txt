@@ -1,13 +1,12 @@
 Function: anonymous_L30862
 File ID: anonymous_L30862
 Kind: ArrowFunctionExpression
-Lines: 30862-30876
-Parent: populationTest056BP1
-Bytes: 646
+Lines: 30862-30862
+Parent: anonymous_L30859
+Bytes: 35
 Parts: 1
 
 Direct call names:
-related056BP1
-require
+validateWitness052B
 
 Possible callers by name:

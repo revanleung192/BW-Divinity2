@@ -1,5 +1,4 @@
-on052(r);
-   opinions.set(name,(opinions.get(name)||0)+1);
+ons.get(name)||0)+1);
   }
 
   for(const [name,n] of opinions){
@@ -147,4 +146,5 @@ on052(r);
 
   if(ui.nav?.root.isConnected)return ui.nav;
 
-  const roo
+  const root=uiNode052A("div",
+   "position:stic

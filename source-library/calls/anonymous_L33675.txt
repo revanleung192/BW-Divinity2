@@ -1,0 +1,12 @@
+Function: anonymous_L33675
+File ID: anonymous_L33675
+Kind: ArrowFunctionExpression
+Lines: 33675-33675
+Parent: ledgerPanel055E
+Bytes: 17
+Parts: 1
+
+Direct call names:
+.abs
+
+Possible callers by name:

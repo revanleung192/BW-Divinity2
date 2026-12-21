@@ -1,7 +1,7 @@
 Function: childAge054E
 File ID: childAge054E
 Kind: FunctionDeclaration
-Lines: 31632-31634
+Lines: 31642-31644
 Parent: startDivinity
 Bytes: 88
 Parts: 1
@@ -12,11 +12,11 @@ getGeneration054B
 
 Possible callers by name:
 adultPromote056B
-anonymous_L32476
-anonymous_L32570
-anonymous_L32872
-anonymous_L33173
-anonymous_L33809
+anonymous_L32486
+anonymous_L32580
+anonymous_L32882
+anonymous_L33183
+anonymous_L33819
 anonymous_L9893
 anonymous_L9916
 familyPanel079

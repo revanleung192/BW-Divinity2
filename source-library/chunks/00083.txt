@@ -1,5 +1,4 @@
-of beast==="object"){
-   possibilities.push(beast,beast.mind,beast.mind049,
+es.push(beast,beast.mind,beast.mind049,
     beast.spirit,beast.stats,beast.needs);
   }
 
@@ -164,4 +163,5 @@ of beast==="object"){
   if(!data||data.version!==1||
      !Number.isFinite(data.age)||data.age<0||data.age>1e11||
      !Number.isFinite(data.development)||
-     data.development<0||data.developme
+     data.development<0||data.development>432000.001||
+     data.developmen

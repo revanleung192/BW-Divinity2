@@ -1,7 +1,4 @@
-51A
-
- const logistics051A={
-  depots:[],
+ts:[],
   workers:new Map(),
   claims:new Map(),
   delivered:[0,0],
@@ -156,4 +153,4 @@
  const towerGeo051D=new THREE.CylinderGeometry(.5,.5,1,8);
  const floorGeo051D=new THREE.CylinderGeometry(.5,.5,1,32);
  const pileGeo051D=new THREE.DodecahedronGeometry(1,1);
- const stoneGeo05
+ const stoneGeo051D=new THREE.DodecahedronGeometry(

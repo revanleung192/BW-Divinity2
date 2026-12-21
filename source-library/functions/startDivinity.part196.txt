@@ -1,4 +1,18 @@
-生、關係及家庭","root");
+.addEventListener("toggle",()=>{
+    if(d.open)g.open.add(id);
+    else g.open.delete(id);
+   });
+
+   return d;
+  }
+
+  function info(parent,value,color="#c6dbc3"){
+   parent.appendChild(element("div",value,
+    "padding:4px 3px;font-size:11px;line-height:1.75;"+
+    "white-space:pre-line;color:"+color));
+  }
+
+  const root=section("👨‍👩‍👧‍👦 人生、關係及家庭","root");
 
   const males=people.filter(p=>lifeRecord054B(p)?.sex==="M").length;
 
@@ -124,21 +138,4 @@
    info(history,dateLife054B(e.day)+"\n"+e.message);
   }
 
-  if(!events.length)info(history,"人生歷史將會隨時間累積。");
-
-  root.appendChild(history);
-
-  if(g.error)info(root,"人生系統提示："+g.error,"#eeac8a");
-
-  nodes.push(root);
- }
-
-
-// DIVINITY_NEW_LIFE_054E
-function stage054E(age){
- return age<3?"嬰兒":age<7?"幼童":age<13?"兒童":age<18?"少年":"成年";
-}
-
- var newLife054E;
-
- function lifeWorld054E
+  if(!events

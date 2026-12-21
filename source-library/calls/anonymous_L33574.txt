@@ -1,13 +1,12 @@
 Function: anonymous_L33574
 File ID: anonymous_L33574
 Kind: ArrowFunctionExpression
-Lines: 33574-33577
-Parent: anonymous_L33572
-Bytes: 107
+Lines: 33574-33575
+Parent: ledgerRestore055E
+Bytes: 62
 Parts: 1
 
 Direct call names:
-ledgerCopy055E
-ledgerValid055E
+.abs
 
 Possible callers by name:

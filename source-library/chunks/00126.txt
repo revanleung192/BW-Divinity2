@@ -1,4 +1,4 @@
-    subset("meals","details"),"meals");
+);
 
    uiFold052A(body,"📖 活動及移動紀錄",
     subset("base","details"),"base");
@@ -161,4 +161,5 @@
     mesh.material[hit.face?.materialIndex||0]:mesh.material;
 
    if(!mat||mat.visible===false||
-      mat.tran
+      mat.transparent&&mat.opacity<.86||
+      mat.

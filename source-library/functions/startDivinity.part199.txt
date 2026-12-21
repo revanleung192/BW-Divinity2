@@ -1,4 +1,21 @@
-ad*1.02,head*.72,head*.97);
+th*.34,leg*.92,width*.36);
+
+    add(l,"box",0x45372c,0,-leg*.93,.023,
+     width*.37,leg*.15,width*.49);
+
+    limbs.push(l);
+   }
+
+   add(body,"box",cloth,0,leg+torso*.5,0,
+    width,torso,width*.72);
+
+   const headY=leg+torso+head*.85;
+
+   add(body,"head",skin,0,headY,0,
+    head,head*1.05,head*.94);
+
+   add(body,"head",hair,0,headY+head*.48,-head*.12,
+    head*1.02,head*.72,head*.97);
 
    if(c.sex==="F"){
     add(body,"head",hair,0,headY+head*.08,-head*.76,
@@ -184,20 +201,4 @@ ad*1.02,head*.72,head*.97);
 
   let moving=false;
 
-  if(m.target){
-   const dx=m.target.x-pos.x;
-   const dz=m.target.z-pos.z;
-   const d=Math.hypot(dx,dz);
-
-   if(d<.09){
-    m.target=null;
-   }else{
-    const speed=[0,.60,.84,1.03,1.12][m.index]*speedEconomy055C(c);
-    const step=Math.min(d,speed*dt);
-
-    const next={
-     x:pos.x+dx/d*step,
-     z:pos.z+dz/d*step
-    };
-
-    if(childSafe054E(next.x,next.z)
+ 

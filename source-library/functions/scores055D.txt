@@ -19,7 +19,8 @@ function scores055D(tribe,s){
     if(s.site&&s.site.wood>=12&&
       s.builders===0&&!project?.completed){
       const ready100B10=days>=4||
-     (days>=3&&farmPressure100B09(tribe,s).ripe>0);
+     (days>=3&&farmPressure100B09(tribe,s).harvestNow>=
+      Math.max(3,Math.ceil(s.people.length*.25)));
     add(5,ready100B10?94:86,
      ready100B10?
       "農業供應許可，優先完成已備料住宅":

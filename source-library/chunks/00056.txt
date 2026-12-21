@@ -1,7 +1,4 @@
-eturn;
-
-  if(!safeWorld050()){
-   notify("請先放下物件，等待飛行及跌倒動作結束。");
+notify("請先放下物件，等待飛行及跌倒動作結束。");
    return;
   }
 
@@ -146,4 +143,5 @@ eturn;
  ];
 
  const civ051={
-  people:[],show:false,sel
+  people:[],show:false,selected:0,
+  previousTime:Number(sta

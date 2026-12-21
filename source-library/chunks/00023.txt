@@ -1,6 +1,4 @@
-
-  }
-  f.growth=.035;f.ripe=0;f.health=1;
+lth=1;
   refreshFarm(f);
   if(manual){
    particles(f.x,f.y+.9,f.z,0xf0d571,35);
@@ -155,3 +153,4 @@
  function updateHand(dt){
  const h=godHand;
  const visible=showHand&&hasPointer&&mousePoint&&
+   mousePoint.y>.1&&!state.paused;

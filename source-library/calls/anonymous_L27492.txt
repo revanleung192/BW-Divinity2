@@ -1,0 +1,12 @@
+Function: anonymous_L27492
+File ID: anonymous_L27492
+Kind: ArrowFunctionExpression
+Lines: 27492-27493
+Parent: animalSpace058
+Bytes: 78
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

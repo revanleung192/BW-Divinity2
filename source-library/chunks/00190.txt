@@ -1,4 +1,14 @@
-;
+p=samples[i];
+   const prev=samples[Math.max(0,i-1)];
+   const next=samples[Math.min(samples.length-1,i+1)];
+
+   const dx=next.x-prev.x,dz=next.z-prev.z;
+   const length=Math.hypot(dx,dz)||1;
+
+   const half=width*(.46+.07*stableSettlement053D(p.x,p.z));
+
+   for(const sign of [-1,1]){
+    const x=p.x+sign*(-dz/length)*half;
     const z=p.z+sign*(dx/length)*half;
     const y=terrain(x,z);
 
@@ -181,22 +191,4 @@
    for(const a of connected){
     for(let i=0;i<waiting.length;i++){
      const b=waiting[i];
-     const distance=Math.hypot(a.x-b.x,a.z-b.z);
-
-     if(!choice||distance<choice.distance){
-      choice={from:a,to:b,index:i,distance};
-     }
-    }
-   }
-
-   if(!choice)break;
-
-   connected.push(waiting.splice(choice.index,1)[0]);
-
-   settlement053D.queue.push({
-    tribe,from:choice.from,to:choice.to
-   });
-  }
- }
-
- functi
+     

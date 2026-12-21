@@ -1,4 +1,4 @@
-ath.hypot(a.x-target.x,a.z-target.z)<=reach)return [];
+=reach)return [];
 
   const path=route051A(a,target,reach);
   return Array.isArray(path)?path:null;
@@ -187,4 +187,5 @@ ath.hypot(a.x-target.x,a.z-target.z)<=reach)return [];
 
   const key=treeKey051B(o);
 
-  if(timber051G
+  if(timber051G1.cut.has(key)||
+     timber051G1.act

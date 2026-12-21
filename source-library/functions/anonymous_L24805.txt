@@ -1,2 +1,1 @@
-o=>
-   o.wood051B&&owner051A(o)===0
+p=>p.job===id

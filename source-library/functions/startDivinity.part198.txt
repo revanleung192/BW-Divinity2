@@ -1,4 +1,19 @@
- child={
+pregnancy,day){
+  const w=lifeWorld054E();
+
+  const mother=personLife054B(pregnancy.mother);
+  const father=personLife054B(pregnancy.father);
+
+  if(!mother||!father)return false;
+
+  const id=w.next++;
+  const sex=seedLife054B(id,85)<.5?"F":"M";
+
+  const occupations=[
+   "採集者","農夫","伐木工","採礦者","搬運工","建築工","祭司"
+  ];
+
+  const child={
    id:"child-"+id,
    serial:id,
    family:pregnancy.family,
@@ -162,21 +177,4 @@ if(item.id&&independent054H(item))continue;
     body.add(l);
 
     add(l,"box",0x584737,0,-leg*.46,0,
-     width*.34,leg*.92,width*.36);
-
-    add(l,"box",0x45372c,0,-leg*.93,.023,
-     width*.37,leg*.15,width*.49);
-
-    limbs.push(l);
-   }
-
-   add(body,"box",cloth,0,leg+torso*.5,0,
-    width,torso,width*.72);
-
-   const headY=leg+torso+head*.85;
-
-   add(body,"head",skin,0,headY,0,
-    head,head*1.05,head*.94);
-
-   add(body,"head",hair,0,headY+head*.48,-head*.12,
-    he
+     wid

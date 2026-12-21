@@ -1,5 +1,4 @@
-Each((r,i)=>{
-   if(!r||r.id!==roster056BP1[i].id||
+056BP1[i].id||
       ![0,1].includes(r.tribe)||
       peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
       !Number.isInteger(r.trait)||r.trait<0||r.trait>=6||
@@ -140,4 +139,6 @@ Each((r,i)=>{
 
   line(summary,"平均社交滿足度",mean.toFixed(1)+"%");
 
-  const ownIds=
+  const ownIds=new Set(own.map(p=>p.id));
+
+  const f

@@ -1,7 +1,7 @@
 Function: closeEconomyDay055C
 File ID: closeEconomyDay055C
 Kind: FunctionDeclaration
-Lines: 33769-33799
+Lines: 33779-33809
 Parent: startDivinity
 Bytes: 729
 Parts: 1

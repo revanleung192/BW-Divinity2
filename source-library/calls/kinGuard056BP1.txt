@@ -1,7 +1,7 @@
 Function: kinGuard056BP1
 File ID: kinGuard056BP1
 Kind: FunctionDeclaration
-Lines: 30717-30722
+Lines: 30727-30732
 Parent: startDivinity
 Bytes: 134
 Parts: 1

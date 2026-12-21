@@ -1,8 +1,4 @@
-turn false;
-
-  const h=hour051();
-
-  if(h<6.3||h>=20.5)return false;
+if(h<6.3||h>=20.5)return false;
 
   return Number.isFinite(a.x)&&Number.isFinite(a.z);
  }
@@ -197,4 +193,5 @@ if(f.action){
     }
    }
   }catch(e){
-   const message=S
+   const message=String(e.message||e);
+   if(faith052C.

@@ -1,4 +1,20 @@
-?.message||err);
+{
+    if(Math.abs(item[k]-(r.previous[k]-r.start[k]))>.001)
+      return;
+  }
+  item.ledger055E=ledgerCopy055E(r);
+}
+
+function ledgerNext055E(e,tribe,day,end){
+  if(!e.ledger055E)e.ledger055E=[null,null];
+  e.ledger055E[tribe]=ledgerEmpty055E(day+1,end,false);
+}
+
+function ledgerSafe055E(e,fn){
+  try{
+    return fn();
+  }catch(err){
+    const message=String(err?.message||err);
     if(e.ledgerError055E!==message){
       console.warn("DIVINITY Ledger",err);
     }
@@ -112,12 +128,4 @@ function ledgerPanel055E(root,fold,info,s,e){
     "#92b2bd");
   root.appendChild(account);
 
-  const trends=fold("📊 文明資源趨勢","ledger-trends055E");
-  for(const k of keys){
-    const data=list.slice(-14);
-    const n3=averages(k,3),n7=averages(k,7),n14=averages(k,14);
-    const report=n=>n===null?"資料不足":sign(n)+"／日";
-    info(trends,names[k]+
-      "\n3 日平均："+report(n3)+
-      "\n7 日平均："+report(n7)+
-      "\n14 日平均："+report(n14),"#dce2bb");
+  const trends=fold("📊 文明資源

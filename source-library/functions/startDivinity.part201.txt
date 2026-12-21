@@ -1,4 +1,19 @@
-ame!=="string"||!c.name.length||c.name.length>50||
+g"||
+      c.home.length>60||
+      !/^-?\d+:-?\d+$/.test(c.home)){
+    fail("父母及住宅關係");
+   }
+
+   const n=(counts.get(c.family)||0)+1;
+   if(n>2)fail("家庭子女上限");
+
+   counts.set(c.family,n);
+  }
+
+  for(const c of data.children){
+   if(!c||!integer(c.serial,1,data.next-1)||
+      c.id!=="child-"+c.serial||ids.has(c.id)||
+      typeof c.name!=="string"||!c.name.length||c.name.length>50||
       !["M","F"].includes(c.sex)||
       !integer(c.bornDay,0,day)||
       typeof c.aspiration!=="string"||c.aspiration.length>40){
@@ -144,16 +159,4 @@ ame!=="string"||!c.name.length||c.name.length>50||
    info(root,(index===4?"成年待就業":label)+"："+count+" 人");
   });
 
-  info(root,"🤰 懷孕家庭："+pregnancies.length+" 戶");
-  info(root,"家庭人口及預留："+(total+pregnancies.length)+
-   " / "+capacity+" 床位");
-
-  const conflicts=homes.filter(h=>availableBed054E(h)<0);
-
-  if(conflicts.length){
-   info(root,"⚠ "+conflicts.length+
-    " 間住宅的家庭預留與原有居民分配衝突。","#e7ac80");
-  }
-
-  const maternity=section(
-   "🤰 懷孕及
+  info(root,"🤰 懷孕家庭："+pregnanci

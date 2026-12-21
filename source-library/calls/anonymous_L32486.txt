@@ -1,0 +1,13 @@
+Function: anonymous_L32486
+File ID: anonymous_L32486
+Kind: ArrowFunctionExpression
+Lines: 32486-32487
+Parent: anonymous_L32485
+Bytes: 47
+Parts: 1
+
+Direct call names:
+childAge054E
+childIndex054E
+
+Possible callers by name:

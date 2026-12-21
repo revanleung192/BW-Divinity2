@@ -1,5 +1,4 @@
-cans[tribe]=null;
-    expansion053.next[tribe]=expansion053.clock+20;
+ext[tribe]=expansion053.clock+20;
 
     expansion053.reasons[tribe]=demand.level>=2?
      "已建立住宅建築計劃":"已找到住宅預備土地";
@@ -121,4 +120,7 @@ function getDivineHousing090(){
     ray.ray.at(b,p);
     return {x:Math.round(p.x*2)/2,z:Math.round(p.z*2)/2};
    }
-   above
+   above=p.y>h;prev=d;
+  }
+  return null;
+ }

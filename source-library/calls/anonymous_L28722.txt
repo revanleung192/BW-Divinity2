@@ -1,0 +1,12 @@
+Function: anonymous_L28722
+File ID: anonymous_L28722
+Kind: ArrowFunctionExpression
+Lines: 28722-28729
+Parent: wfAdvanceBuild
+Bytes: 242
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

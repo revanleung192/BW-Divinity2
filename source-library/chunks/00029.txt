@@ -1,4 +1,4 @@
-.max(0,Math.min(.05,(now-previous)/1000));
+1000));
 
  if(!background096)previous=now;
  frame++;
@@ -213,4 +213,7 @@ window.addEventListener("resize",()=>{
    for(let i=0;i<batch.count;i++){
     const p=instancePos046(batch,i);
     crown046.set(key046(p.x,p.z),{batch,i});
-   
+   }
+  }
+
+  for(let i=0;i<trunks.count

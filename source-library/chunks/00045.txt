@@ -1,5 +1,4 @@
-ages.length)];
-  const angle=rand049()*Math.PI*2;
+049()*Math.PI*2;
   const radius=40+rand049()*45;
   x=v.x+Math.cos(angle)*radius;
   z=v.z+Math.sin(angle)*radius;
@@ -132,4 +131,5 @@ function scareWild049(p,radius=14){
    const d=Math.hypot(dx,dz);
    if(d<radius){
     a.panic=2.6+rand049()*3.5;
+    a.heading=Math.atan2(dx,dz);
   

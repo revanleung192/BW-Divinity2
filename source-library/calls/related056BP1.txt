@@ -1,7 +1,7 @@
 Function: related056BP1
 File ID: related056BP1
 Kind: FunctionDeclaration
-Lines: 30689-30715
+Lines: 30699-30725
 Parent: startDivinity
 Bytes: 739
 Parts: 1
@@ -11,5 +11,5 @@ Direct call names:
 ancestors
 
 Possible callers by name:
-anonymous_L30862
+anonymous_L30872
 kinGuard056BP1

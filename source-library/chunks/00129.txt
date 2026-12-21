@@ -1,5 +1,4 @@
-  const tabs=uiNode052A("div",
-   "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px 0"
+splay:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px 0"
   );
 
   for(const [kind,title,n] of [
@@ -150,4 +149,4 @@
   bar.setAttribute("aria-label","遊戲功能快捷欄");
 
   bar.style.cssText=
-   "display:f
+   "display:flex;align-items:center;justify-conten

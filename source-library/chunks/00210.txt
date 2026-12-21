@@ -1,4 +1,22 @@
-t w=lifeWorld054E();
+s055C(
+   Math.max(0,Math.floor((day-c.bornDay)/30))
+  ).length;
+
+  if(takeFamilyFood055C(c.tribe)){
+   r.hunger=Math.min(100,r.hunger+30/portions);
+   r.lastMeal=time;
+   r.served++;
+   daily.served++;
+  }else{
+   r.missed++;
+   daily.missed++;
+  }
+ }
+
+ function processFood055C(from,to){
+  if(to<=from)return;
+
+  const w=lifeWorld054E();
   const e=getEconomy055C();
 
   const children=w.children.slice().sort((a,b)=>{
@@ -134,15 +152,4 @@ function ledgerClose055E(e,tribe,day){
   if(!r||!ledgerValid055E(r))return;
   const list=e.history[tribe];
   const item=list[list.length-1];
-  if(!item||item.day!==day)return;
-  if(item.served!==r.served)return;
-  for(const k of ["food","wood","stone"]){
-    if(Math.abs(item[k]-(r.previous[k]-r.start[k]))>.001)
-      return;
-  }
-  item.ledger055E=ledgerCopy055E(r);
-}
-
-function ledgerNext055E(e,tribe,day,end){
-  if(!e.ledger055E)e.ledger055E=[null,null];
-  e.ledger055E[
+  if(!item||i

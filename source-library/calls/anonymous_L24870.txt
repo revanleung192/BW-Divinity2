@@ -1,0 +1,12 @@
+Function: anonymous_L24870
+File ID: anonymous_L24870
+Kind: ArrowFunctionExpression
+Lines: 24870-24871
+Parent: load077RC2
+Bytes: 50
+Parts: 1
+
+Direct call names:
+.isSafeInteger
+
+Possible callers by name:

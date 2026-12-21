@@ -1,4 +1,12 @@
-："+sign(day.wood)+
+nst day of list.slice(-14).reverse()){
+    const item=fold(dateLife054B(day.day)+" · 糧食 "+sign(day.food),
+      "ledger-day055E-"+day.day);
+    if(ledgerValid055E(day.ledger055E)){
+      showLedger(item,day.ledger055E);
+    }else{
+      info(item,"此日只有原有經濟結餘資料。"+
+        "\n🌾 糧食："+sign(day.food)+
+        "\n🪵 木材："+sign(day.wood)+
         
         "\n家庭供餐："+day.served+
         "\n未能供餐："+day.missed);
@@ -145,17 +153,3 @@ function trend055D(tribe){
 }
 
 function policy055D(s){
-  const days=s.status.days;
-  return days<1?"🔴 緊急糧食應變":
-    days<2?"🟠 生存優先":
-    days<4?"🟡 糧食補充":"🟢 正常發展";
-}
-
-function farmPressure100B09(tribe,s){
-  const result={
-   total:0,ripe:0,developing:0,lowWater:0,
-   days:s.status.days,
-   urgent:s.status.days<2,
-   stable:s.status.days>=4
-  };
-  for(const f of farm

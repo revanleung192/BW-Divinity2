@@ -1,4 +1,16 @@
-metry.dispose();
+ath.sin(a.phase*3):
+  .035*Math.sin(a.phase*1.8);
+ a.head.rotation.x+=(desired-a.head.rotation.x)*Math.min(1,dt*4);
+ a.head.rotation.y=.11*Math.sin(a.phase*1.4);
+}
+
+function removeRanch058(tribe){
+ const r=village058.ranches[tribe];
+ if(!r)return;
+ village058.ranches[tribe]=null;
+ if(r.root.parent)r.root.parent.remove(r.root);
+ r.geometry.dispose();
+ r.stoneGeometry.dispose();
  for(const m of r.mats.values())m.dispose();
  r.mats.clear();
  r.animals.length=0;
@@ -132,12 +144,4 @@ function updateVillage058(dt){
  const ranch=village058.ranches[0];
  const factory=industry057.records[0];
  text("🏘️ 村莊發展 · V0.5.9","#e9ce94");
- line("常設建築工場",factory?
-  factory.working?"正在配合施工":"已設立":"尋找合適位置");
- line("畜牧場",ranch?"已設立":"尋找合適平地");
-
- if(ranch){
-  const animals=ranch.animals;
-  line("🐄 牛隻",animals.filter(a=>a.kind==="cow").length+" 隻");
-  line("🐑 羊群",animals.filter(a=>a.kind==="sheep").length+" 隻");
-  line("低頭吃草",anima
+ line("常設建築

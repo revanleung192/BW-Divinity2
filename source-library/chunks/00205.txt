@@ -1,4 +1,14 @@
-flicts.length+
+4?"成年待就業":label)+"："+count+" 人");
+  });
+
+  info(root,"🤰 懷孕家庭："+pregnancies.length+" 戶");
+  info(root,"家庭人口及預留："+(total+pregnancies.length)+
+   " / "+capacity+" 床位");
+
+  const conflicts=homes.filter(h=>availableBed054E(h)<0);
+
+  if(conflicts.length){
+   info(root,"⚠ "+conflicts.length+
     " 間住宅的家庭預留與原有居民分配衝突。","#e7ac80");
   }
 
@@ -145,19 +155,4 @@ function pressure054H(population,beds){
  }
 
  function homeLoad054H(h){
-  const w=lifeWorld054E();
-
-  const children=w.children.filter(c=>
-   c.tribe===h.tribe&&c.home===h.key
-  );
-
-  const reserved=w.pregnancies.filter(p=>
-   p.tribe===h.tribe&&p.home===h.key
-  );
-
-  const adults=h.residents.length;
-  const occupied=adults+children.length;
-  const total=occupied+reserved.length;
-
-  return {
-   children,
+  const w=lif

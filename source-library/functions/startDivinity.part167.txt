@@ -1,4 +1,15 @@
-EE.BoxGeometry(1,1,1);
+rrors[tribe].set("factory",String(e.message||e));
+     return null;
+    }
+   }
+
+   function makeFactory057(site,tribe,position){
+ const root=new THREE.Group();
+ root.name="V057 臨時建築工場";
+ root.position.set(position.x,position.y+.035,position.z);
+ root.rotation.y=position.yaw;
+ const geometries=new Set(),materials=new Map();
+ const boxGeometry=new THREE.BoxGeometry(1,1,1);
  const rockGeometry=new THREE.DodecahedronGeometry(1,0);
  const timberGeometry=new THREE.CylinderGeometry(1,1,1,7);
  geometries.add(boxGeometry);
@@ -133,19 +144,4 @@ function resetIndustry057(){
  for(let i=0;i<2;i++)disposeFactory057(i);
  industry057.timer=0;
  industry057.time=0;
- industry057.failures=[0,0];
- industry057.errors=["",""];
-}
-
-function refreshFactory057(r){
- const site=r.site;
- const project=build053B.projects[r.tribe];
- const used=project&&project.site===site?
-  constructionUsed053B(site):{wood:0,stone:0};
-
- const wood=Math.min(12,Math.max(0,
-  Math.floor((Number(site.wood)||0)-(Number(used.wood)||0))));
- const stone=0;
-
- if(wood!==r.wood){
-  r.wood
+ industry057.failures=[0,0]

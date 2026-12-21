@@ -1,6 +1,4 @@
-nt,
-   matrix:Array.from(
-    batch.instanceMatrix.array.subarray(0,count*16),
+ch.instanceMatrix.array.subarray(0,count*16),
     n=>Number(n.toFixed(6))
    )
   };
@@ -151,4 +149,7 @@ nt,
 
   for(const k of mindKeys050){
    invariant050(finite050(d.mind[k],-1,1e12),
-    "神獸
+    "神獸狀態無效："+k);
+  }
+
+  functi

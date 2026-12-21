@@ -1,5 +1,4 @@
-atches051G1){
-    batch.instanceMatrix.needsUpdate=true;
+x.needsUpdate=true;
    }
   }catch(e){
    undoTreeDisplay051G1();
@@ -136,4 +135,5 @@ atches051G1){
    row.style.cssText="display:flex;justify-content:space-between;gap:9px;margin:5px 0";
    const a=document.createElement("span");
    const b=document.createElement("span");
-   a.textContent=label;b.textContent=S
+   a.textContent=label;b.textContent=String(value);
+   b.style.color="#edd4

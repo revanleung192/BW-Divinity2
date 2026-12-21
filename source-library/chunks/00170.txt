@@ -1,4 +1,15 @@
-x,position.y+.035,position.z);
+061(tribe,"factory");
+    }catch(e){
+     console.warn("DIVINITY 061 factory",e);
+     village061.errors[tribe].set("factory",String(e.message||e));
+     return null;
+    }
+   }
+
+   function makeFactory057(site,tribe,position){
+ const root=new THREE.Group();
+ root.name="V057 臨時建築工場";
+ root.position.set(position.x,position.y+.035,position.z);
  root.rotation.y=position.yaw;
  const geometries=new Set(),materials=new Map();
  const boxGeometry=new THREE.BoxGeometry(1,1,1);
@@ -133,17 +144,4 @@ function disposeFactory057(tribe){
 }
 
 function resetIndustry057(){
- for(let i=0;i<2;i++)disposeFactory057(i);
- industry057.timer=0;
- industry057.time=0;
- industry057.failures=[0,0];
- industry057.errors=["",""];
-}
-
-function refreshFactory057(r){
- const site=r.site;
- const project=build053B.projects[r.tribe];
- const used=project&&project.site===site?
-  constructionUsed053B(site):{wood:0,stone:0};
-
- const 
+ for(let i=0;i

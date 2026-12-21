@@ -1,0 +1,11 @@
+Function: anonymous_L32920
+File ID: anonymous_L32920
+Kind: ArrowFunctionExpression
+Lines: 32920-32920
+Parent: snapshotLegacy054H
+Bytes: 11
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

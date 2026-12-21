@@ -1,4 +1,10 @@
-toddler+kid+youth)+' 人</div>'+
++
+     '<b style="color:#efd39a">👨‍👩‍👧 家庭與世代發展</b>'+
+     '<div>世界日期：第 '+today+' 日</div>'+
+     '<div>實際總人口：'+(people.length+children.length)+' 人</div>'+
+     '<div>正式村民：'+people.length+' 人</div>'+
+     '<div>已登記家庭：'+families.size+' 個</div>'+
+     '<div>未成年人口：'+(infant+toddler+kid+youth)+' 人</div>'+
      '<div style="color:#b9d9c5">嬰兒 '+infant+' · 幼童 '+toddler+
      ' · 兒童 '+kid+' · 少年 '+youth+'</div>'+
      '<div>懷孕家庭：'+pregnancies.length+' 個</div>'+
@@ -89,10 +95,4 @@ function draw077RC2(){
   '<div>地面漁獲：'+(res.groundFish??"未提供")+'</div></div>'+
   '<div class="wf077row">'+
   '<button data-op="auto" class="'+
-   (!w.editing&&!w.manual?"wf077active":"")+'">自動就業</button>'+
-  '<button data-op="manual" class="'+
-   (w.editing||w.manual?"wf077active":"")+'">手動調配</button></div>'+
-  '<div class="wf077job" style="font-size:11px;color:#a5c6bb">'+
-  '<span>職業</span><span>實際</span><span></span><span>目標</span><span></span></div>'+
-  rows+
-  '<div class
+  

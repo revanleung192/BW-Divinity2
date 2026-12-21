@@ -1,5 +1,4 @@
-052D(data.sacred052D);
-data.people.forEach((f,i)=>{
+rEach((f,i)=>{
    if(!f||f.id!==roster056BP1[i].id||
       ![0,1].includes(f.tribe)||
       people?.[i]&&people[i].tribe!==f.tribe||
@@ -181,4 +180,6 @@ function buildFlatTail052E(T){
   indices.push(lastCenter,a+k,a+j);
  }
 
- const g
+ const geometry=new T.BufferGeometry();
+
+ geo

@@ -1,0 +1,20 @@
+m=>{
+    if(!m.isMesh||!m.material||
+       Array.isArray(m.material)||!m.material.color)return;
+
+    if(Math.abs(Math.abs(m.position.x)-.85)>.02||
+       Math.abs(m.position.y-1.09)>.02||
+       Math.abs(m.position.z-1.15)>.02)return;
+
+    const mat=m.material.clone();
+    m.material=mat;
+
+    windows.push({
+     material:mat,
+     original:mat.color.clone(),
+     emissive:mat.emissive?.clone()||null,
+     intensity:Number.isFinite(mat.emissiveIntensity)?
+      mat.emissiveIntensity:0,
+     private053C:true
+    });
+   }

@@ -1,6 +1,4 @@
-eometry=new T.BufferGeometry();
-
- geometry.setAttribute("position",
+metry.setAttribute("position",
   new T.Float32BufferAttribute(positions,3));
 
  geometry.setAttribute("color",
@@ -190,4 +188,7 @@ function buildGecko052D(THREE){
 
   if(name==="white"){
    m.emissive.setHex(0x888877);
-   m.e
+   m.emissiveIntensity=.65;
+  }
+
+  material

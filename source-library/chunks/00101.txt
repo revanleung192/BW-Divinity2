@@ -1,4 +1,4 @@
-"font-size:11px;color:#efb18e;margin-top:8px";
+top:8px";
    div.textContent="住宅導航提示："+home051G3.error;
    details.appendChild(div);
   }
@@ -183,4 +183,6 @@ if(p?.agent?.construction053A)return true;
  }
 
  function drawMeal051G4(r){
-  if(r?.held){removeMealModel051
+  if(r?.held){removeMealModel051G4(r);return;} /* warehouse095 */
+
+  

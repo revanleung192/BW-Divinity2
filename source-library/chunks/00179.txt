@@ -1,4 +1,16 @@
-+":cemetery";
+function material061(color){
+ if(!village061.materials.has(color)){
+  village061.materials.set(color,
+   new THREE.MeshStandardMaterial({
+    color,flatShading:true,roughness:.96
+   }));
+ }
+ return village061.materials.get(color);
+}
+
+function cemetery061(tribe){
+ if(village061.cemeteries[tribe])return true;
+ const key=tribe+":cemetery";
  try{
   const p=plot061(tribe,"cemetery");
   if(!p)return false;
@@ -113,11 +125,4 @@ function refreshPanel061(){
    if(!body.hidden)refreshPanel061();
   };
   body.append(info,retry);
-  root.append(head,body);
-  for(const name of ["pointerdown","pointerup","mousedown","mouseup","click","wheel"])
-   root.addEventListener(name,e=>e.stopPropagation());
-  document.body.append(root);
-  village061.ui={root,info,retry};
- }
- const lines=["玩家文明設施",village061.config.mode,""];
- for(const kind of ["factory","ran
+  root.a

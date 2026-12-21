@@ -1,4 +1,19 @@
-ilable053C(r))continue;
+nst hour=hour051();
+
+  if(hour<7||hour>=18)return;
+  if(!home051G3.ready)return;
+
+  const homes=home051G3.houses.filter(h=>h.tribe===tribe);
+  const added=homes.filter(h=>h.dynamic053C);
+
+  if(!added.length)return;
+
+  const records=Array.from(home051G3.records.values()).filter(r=>
+   r.p.tribe===tribe
+  );
+
+  for(const r of records){
+   if(r.house||!residentAvailable053C(r))continue;
 
    const a=r.p.agent;
 
@@ -160,15 +175,4 @@ settlement053D.force=true;
    hideConstructionMarker053C(tribe);
 
    if(expansion053.next&&
-      Number.isFinite(expansion053.clock)){
-    expansion053.next[tribe]=expansion053.clock+12;
-   }
-
-   if(expansion053.reasons){
-    expansion053.reasons[tribe]="住宅落成，重新評估住宅需求";
-   }
-
-   supply053A.status[tribe]="住宅正式落成";
-   build053B.status[tribe]="等待新的建築計劃";
-   housing053C.status[tribe]="住宅正式落成";
-   housing053C.errors[tribe
+      Number.isFinite(expansion0

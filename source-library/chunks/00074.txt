@@ -1,5 +1,4 @@
-tation.x=.18;
-   equip.tool.rotation.z=-.27;
+on.z=-.27;
   }
  }
 
@@ -143,4 +142,4 @@ if(kind!=="fish"||p.job!==3)return;
 }
 
 function wfOverview(){
- const co
+ const counts=Array.from({length:4},()=>({t

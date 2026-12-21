@@ -1,7 +1,4 @@
-   return;
-  }
-
-  if(visit.phase==="walk"){
+alk"){
    if(visit.duration>23){
     abort();
     return;
@@ -202,4 +199,5 @@
   return path;
  }
 
- fun
+ function chooseGuardian052D(g){
+  const 

@@ -1,0 +1,25 @@
+event=>{
+   if(event.code!=="F8"||event.repeat||
+      event.ctrlKey||event.metaKey||event.altKey)return;
+   if(event.target?.isContentEditable||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName||""))return;
+   event.preventDefault();
+   if(panel){clean();return;}
+   if(!document.body)return;
+   panel=document.createElement("div");
+   panel.id="divinity-monitor-100b15";
+   panel.style.cssText=
+    "position:fixed;right:14px;top:14px;z-index:100000;"+
+    "width:min(340px,calc(100vw - 28px));max-height:90vh;"+
+    "overflow:auto;box-sizing:border-box;padding:15px;"+
+    "border:1px solid #9d8a5c;border-radius:12px;"+
+    "background:rgba(10,23,31,.94);color:#e6d7b9;"+
+    "white-space:pre-wrap;font:13px/1.58 system-ui,sans-serif;"+
+    "box-shadow:0 10px 35px #0007;user-select:text;";
+   for(const name of ["mousedown","mouseup","pointerdown","pointerup","wheel"]){
+    panel.addEventListener(name,e=>e.stopPropagation());
+   }
+   document.body.appendChild(panel);
+   update();
+   timer=setInterval(update,1500);
+  }

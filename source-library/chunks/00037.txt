@@ -1,5 +1,4 @@
-ation.set(0,f.direction,0);
-   f.rig.pivot.rotation.set(-Math.PI/2,0,0);
+g.pivot.rotation.set(-Math.PI/2,0,0);
 
    force047.recoveries.push({
     a,rig:f.rig,time:0,
@@ -181,4 +180,5 @@ emotionFall052(f,v.y);
   if(e.target!==canvas||e.button!==0)return;
   if(force047.flight&&state.power===0){
    e.preventDefault();
-   e.stopImmed
+   e.stopImmediatePropagation();
+   notify("物

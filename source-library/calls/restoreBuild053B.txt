@@ -1,7 +1,7 @@
 Function: restoreBuild053B
 File ID: restoreBuild053B
 Kind: FunctionDeclaration
-Lines: 29007-29031
+Lines: 29017-29041
 Parent: startDivinity
 Bytes: 521
 Parts: 1

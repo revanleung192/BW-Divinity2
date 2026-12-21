@@ -1,7 +1,7 @@
 Function: buildRibbon053D
 File ID: buildRibbon053D
 Kind: FunctionDeclaration
-Lines: 29942-30016
+Lines: 29952-30026
 Parent: startDivinity
 Bytes: 1609
 Parts: 1

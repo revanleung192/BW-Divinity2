@@ -1,0 +1,12 @@
+Function: anonymous_L24804
+File ID: anonymous_L24804
+Kind: ArrowFunctionExpression
+Lines: 24804-24805
+Parent: count077RC2
+Bytes: 42
+Parts: 1
+
+Direct call names:
+.filter
+
+Possible callers by name:

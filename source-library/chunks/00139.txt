@@ -1,5 +1,4 @@
-ction chooseGuardian052D(g){
-  const t=sacred052D.temple;
+t=sacred052D.temple;
 
   g.path=[];
   g.blocked=0;
@@ -206,3 +205,4 @@ ction chooseGuardian052D(g){
   if(!g||
      !Number.isFinite(g.x)||!Number.isFinite(g.z)||
      Math.abs(g.x)>HW||Math.abs(g.z)>HH||
+     !Number.isFinite(g.yaw)||Math.ab

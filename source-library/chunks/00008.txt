@@ -1,7 +1,5 @@
 {
 
- for(const o of nearby(x,z,r+4)){
-
   collisionChecks++;
 
   const dx=x-o.x,dz=z-o.z;
@@ -197,4 +195,6 @@ for(const v of villages){
 
 // ==========================================
 // INSTANCED FORESTS AND ROCKS
-// =================
+// ==========================================
+
+await lo

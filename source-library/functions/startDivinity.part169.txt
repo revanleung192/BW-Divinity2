@@ -1,4 +1,12 @@
-83");
+iciency*100)+"%");
+  if(pr&&pr.site===site&&efficiency>0){
+   const remaining=Math.max(0,build053B.seconds-pr.seconds);
+   line("預計剩餘施工",Math.ceil(remaining/efficiency)+" 秒");
+   text("按目前人手估算，不包括休息及施工中斷。","#9eb7b8");
+  }
+ }
+ if(industry057.errors[0])
+  text("工場顯示提示："+industry057.errors[0],"#e6ae83");
 }
 
  
@@ -131,17 +139,4 @@ function ranchSite058(tribe){
 
  const animals=[];
  function animal(kind,x,z,index){
-  const cow=kind==="cow";
-  const g=new THREE.Group();
-  root.add(g);
-  const coat=cow?0xe4d8bb:0xe8e3d1;
-  const dark=cow?0x6c4838:0x665749;
-  const legs=[];
-  const head=new THREE.Group();
-  g.add(head);
-  head.position.set(0,cow?.93:.71,cow?.49:.36);
-
-  if(cow){
-   box(g,0,.78,0,.65,.61,1.16,coat);
-   box(g,-.325,.81,-.19,.018,.37,.38,dark);
-   box(g,.325,.75,.22,.018,.
+  const cow=

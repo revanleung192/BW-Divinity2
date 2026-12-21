@@ -1,2 +1,2 @@
-j=>
-   j.loaded&&j.kind==="stone"
+p=>
+   p.tribe===0&&p.job===4

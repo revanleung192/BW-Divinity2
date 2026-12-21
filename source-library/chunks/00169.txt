@@ -1,4 +1,21 @@
-  hammerGeo053B,hammerMat053B[mat]
+gress053B(site));
+ }
+
+ function lockedBuild053B(tribe){
+  const pr=build053B.projects[tribe];
+  return !!(pr&&pr.seconds>0);
+ }
+
+ function isBuilder053B(p){
+  return !!p&&jobs051[p.job]?.id==="builder";
+ }
+
+ function hammer053B(){
+  const g=new THREE.Group();
+
+  function piece(mat,x,y,z,w,h,d){
+   const m=new THREE.Mesh(
+    hammerGeo053B,hammerMat053B[mat]
    );
 
    m.position.set(x,y,z);
@@ -181,15 +198,4 @@ const industry057={
 
 function factoryPosition057(site,tribe){
     try{
-     return plot061(tribe,"factory");
-    }catch(e){
-     console.warn("DIVINITY 061 factory",e);
-     village061.errors[tribe].set("factory",String(e.message||e));
-     return null;
-    }
-   }
-
-   function makeFactory057(site,tribe,position){
- const root=new THREE.Group();
- root.name="V057 臨時建築工場";
- root.position.set(position.
+     return plot
