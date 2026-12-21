@@ -1,0 +1,1257 @@
+.github/workflows/divinity-cloud.yml
+name: DIVINITY Cloud Development
+
+on:
+  workflow_dispatch:
+    inputs:
+      game:
+        description: "遊戲HTML檔名，留空自動選擇最新DEV_B版本"
+        required: false
+        default: ""
+        type: string
+      mode:
+        description: "測試模式"
+        required: true
+        default: QUICK
+        type: choice
+        options:
+          - QUICK
+          - STANDARD
+          - EXTENDED
+      patch:
+        description: "選用：儲存庫內的更新方案，例如 patches/B07.json"
+        required: false
+        default: ""
+        type: string
+      publish:
+        description: "全部測試通過後建立候選分支及Pull Request"
+        required: false
+        default: false
+        type: boolean
+
+  push:
+    branches:
+      - main
+    paths:
+      - "Divinity_*_DEV_B*.html"
+      - ".github/workflows/divinity-cloud.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: divinity-cloud-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-test:
+    name: Build and 3D Game Test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    outputs:
+      candidate: ${{ steps.build.outputs.candidate }}
+      checksum: ${{ steps.build.outputs.checksum }}
+      patched: ${{ steps.build.outputs.patched }}
+
+    env:
+      GAME_NAME: ${{ inputs.game || '' }}
+      TEST_MODE: ${{ inputs.mode || 'QUICK' }}
+      PATCH_FILE: ${{ inputs.patch || '' }}
+      CI: "true"
+
+    steps:
+      - name: Checkout game repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Prepare isolated cloud environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/divinity-cloud"
+          mkdir -p "$D/output" "$D/web" "$D/candidate"
+          cd "$D"
+          npm init -y >/dev/null
+          npm install --ignore-scripts --no-audit --no-fund \
+            acorn@8.14.1 \
+            parse5@7.2.1 \
+            playwright@1.56.1
+          npx playwright install --with-deps chromium
+
+      - name: Build candidate and verify source
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/divinity-cloud"
+
+          cat > build.cjs <<'NODE'
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const crypto=require('node:crypto');
+          const acorn=require('acorn');
+          const parse5=require('parse5');
+
+          const root=process.env.GITHUB_WORKSPACE;
+          const requested=process.env.GAME_NAME.trim();
+          const patchName=process.env.PATCH_FILE.trim();
+
+          function assert(ok,message){
+            if(!ok)throw new Error(message);
+          }
+
+          function sha(data){
+            return crypto.createHash('sha256')
+              .update(data).digest('hex');
+          }
+
+          function write(file,data){
+            fs.writeFileSync(file,data,'utf8');
+          }
+
+          function json(file,value){
+            write(file,JSON.stringify(value,null,2));
+          }
+
+          const pattern=
+            /^Divinity_V(\d+)\.(\d+)\.(\d+)_DEV_B(\d+)\.html$/;
+
+          const games=fs.readdirSync(root)
+            .filter(name=>pattern.test(name))
+            .filter(name=>fs.lstatSync(path.join(root,name)).isFile())
+            .map(name=>({
+              name,
+              version:name.match(pattern).slice(1).map(Number)
+            }));
+
+          games.sort((a,b)=>{
+            for(let i=0;i<4;i++){
+              if(a.version[i]!==b.version[i])
+                return b.version[i]-a.version[i];
+            }
+            return a.name.localeCompare(b.name);
+          });
+
+          const game=requested
+            ?games.find(x=>x.name===requested)
+            :games[0];
+
+          assert(game,'找不到DEV_B版本遊戲HTML。');
+
+          const raw=fs.readFileSync(path.join(root,game.name));
+          assert(raw.length<16*1024*1024,'HTML exceeds limit.');
+
+          const original=new TextDecoder('utf-8',{
+            fatal:true,
+            ignoreBOM:true
+          }).decode(raw);
+
+          assert(
+            Buffer.from(original).equals(raw),
+            'UTF-8 source round-trip mismatch.'
+          );
+
+          let html=original;
+          let target=game.name;
+          const sourceHash=sha(raw);
+          const changes=[];
+
+          if(patchName){
+            assert(
+              /^patches\/[A-Za-z0-9_-]+\.json$/.test(patchName),
+              'Invalid patch filename.'
+            );
+
+            const folder=path.join(root,'patches');
+            const file=path.join(root,patchName);
+
+            assert(
+              fs.lstatSync(folder).isDirectory()&&
+              fs.lstatSync(file).isFile(),
+              'Patch must be a regular file.'
+            );
+
+            assert(
+              fs.statSync(file).size<=2*1024*1024,
+              'Patch too large.'
+            );
+
+            const p=JSON.parse(fs.readFileSync(file,'utf8'));
+
+            assert(p.source===game.name,'Patch source mismatch.');
+            assert(p.sha256===sourceHash,'Source SHA256 mismatch.');
+            assert(pattern.test(p.target),'Invalid target filename.');
+            assert(p.target!==game.name,'Source overwrite prohibited.');
+
+            const next=p.target.match(pattern).slice(1).map(Number);
+
+            assert(
+              next.slice(0,3).every((n,i)=>n===game.version[i])&&
+              next[3]>game.version[3],
+              'Candidate must have a higher build number.'
+            );
+
+            assert(
+              !fs.existsSync(path.join(root,p.target)),
+              'Target already exists.'
+            );
+
+            assert(
+              Array.isArray(p.edits)&&
+              p.edits.length>0&&p.edits.length<=150,
+              'Invalid edit list.'
+            );
+
+            for(const [i,edit] of p.edits.entries()){
+              assert(
+                typeof edit.before==='string'&&
+                typeof edit.after==='string'&&
+                edit.before.length>=8&&
+                edit.before!==edit.after,
+                'Invalid edit '+i
+              );
+
+              const at=html.indexOf(edit.before);
+
+              assert(
+                at>=0&&
+                html.indexOf(edit.before,at+1)===-1,
+                'Edit '+i+' must match exactly once.'
+              );
+
+              html=html.slice(0,at)+edit.after+
+                html.slice(at+edit.before.length);
+
+              changes.push({
+                index:i,
+                offset:at,
+                removed:edit.before.length,
+                inserted:edit.after.length
+              });
+            }
+
+            assert(
+              Buffer.byteLength(html)<16*1024*1024,
+              'Candidate exceeds size limit.'
+            );
+
+            assert(
+              typeof p.resultSha256==='string'&&
+              /^[a-f0-9]{64}$/.test(p.resultSha256)&&
+              sha(html)===p.resultSha256,
+              'Expected candidate SHA256 mismatch.'
+            );
+
+            target=p.target;
+          }
+
+          function inspect(source){
+            const doc=parse5.parse(source,{
+              sourceCodeLocationInfo:true
+            });
+
+            const scripts=[];
+            const functions=[];
+            const external=[];
+            const queue=[doc];
+
+            while(queue.length){
+              const node=queue.pop();
+
+              if(node.childNodes)
+                queue.push(...node.childNodes);
+
+              if(node.tagName!=='script')continue;
+
+              const attrs=Object.fromEntries(
+                node.attrs.map(a=>[a.name,a.value])
+              );
+
+              if(attrs.src){
+                external.push(attrs.src);
+                continue;
+              }
+
+              const type=(attrs.type||'').trim().toLowerCase();
+
+              if(![
+                '',
+                'module',
+                'text/javascript',
+                'application/javascript'
+              ].includes(type))continue;
+
+              const loc=node.sourceCodeLocation;
+
+              assert(
+                loc?.startTag&&loc?.endTag,
+                'Invalid script element.'
+              );
+
+              const start=loc.startTag.endOffset;
+              const end=loc.endTag.startOffset;
+              const code=source.slice(start,end);
+
+              let ast;
+
+              try{
+                ast=acorn.parse(code,{
+                  ecmaVersion:'latest',
+                  sourceType:type==='module'?'module':'script',
+                  locations:true
+                });
+              }catch(e){
+                throw Error(
+                  'HTML syntax error near line '+
+                  (loc.startTag.endLine+(e.loc?.line||1)-1)+
+                  ': '+e.message
+                );
+              }
+
+              scripts.push({start,end});
+
+              const todo=[ast];
+
+              while(todo.length){
+                const n=todo.pop();
+
+                if(!n||typeof n.type!=='string')continue;
+
+                if(n.type==='FunctionDeclaration'&&n.id){
+                  functions.push({
+                    name:n.id.name,
+                    start:start+n.start,
+                    end:start+n.end,
+                    body:start+n.body.start+1,
+                    hash:sha(code.slice(n.start,n.end))
+                  });
+                }
+
+                for(const value of Object.values(n)){
+                  if(Array.isArray(value)){
+                    for(const child of value){
+                      if(child?.type)todo.push(child);
+                    }
+                  }else if(value?.type){
+                    todo.push(value);
+                  }
+                }
+              }
+            }
+
+            return {scripts,functions,external};
+          }
+
+          const base=inspect(original);
+          const info=inspect(html);
+
+          assert(info.scripts.length>0,'No executable scripts.');
+          assert(info.functions.length>100,'Unexpected function loss.');
+
+          const required=[
+            'startDivinity',
+            'updateSupply053A',
+            'captureWorld050',
+            'validateWorld050',
+            'applyWorld050',
+            'snapshotCiv051',
+            'restoreCiv051',
+            'opening051G4',
+            'updateBuild053B'
+          ];
+
+          const found=Object.fromEntries(required.map(name=>[
+            name,info.functions.filter(f=>f.name===name).length
+          ]));
+
+          for(const name of required)
+            assert(found[name]===1,'Missing or duplicate: '+name);
+
+          const protectedNames=[
+            'updateIndustry051C',
+            'industry051C',
+            'updateFishing051C',
+            'updateLumber051B'
+          ];
+
+          const protection=[];
+
+          for(const name of protectedNames){
+            const before=base.functions.filter(f=>f.name===name);
+            const after=info.functions.filter(f=>f.name===name);
+
+            if(!before.length){
+              protection.push({name,status:'NOT_IDENTIFIED'});
+              continue;
+            }
+
+            const unchanged=
+              JSON.stringify(before.map(f=>f.hash))===
+              JSON.stringify(after.map(f=>f.hash));
+
+            protection.push({
+              name,
+              status:unchanged?'UNCHANGED':'CHANGED'
+            });
+
+            assert(unchanged,'Protected function changed: '+name);
+          }
+
+          const hook=info.functions.find(
+            f=>f.name==='updateSupply053A'
+          );
+
+          const instrumentation=`
+          ;if(!globalThis.__DCDS_V1){
+            Object.defineProperty(globalThis,'__DCDS_V1',{
+              configurable:true,
+              value:{
+                sample(){
+                  const meals=Array.from(
+                    meals051G4.records.values()
+                  );
+
+                  let duplicateReservations=0;
+
+                  for(let i=0;i<meals.length;i++){
+                    const a=meals[i];
+
+                    if(!a.reserved||!a.target)continue;
+
+                    for(let j=i+1;j<meals.length;j++){
+                      const b=meals[j];
+
+                      if(!b.reserved||!b.target||
+                         a.p?.tribe!==b.p?.tribe)continue;
+
+                      if(Math.hypot(
+                        a.target.x-b.target.x,
+                        a.target.z-b.target.z
+                      )<.62)duplicateReservations++;
+                    }
+                  }
+
+                  const jobs=Array.from(supply053A.jobs.values());
+
+                  return {
+                    time:state.time,
+                    paused:!!state.paused,
+                    humans:humans050.length,
+                    farms:farms.length,
+                    food:state.food,
+                    supplyClock:supply053A.clock,
+                    activeCarriers:jobs.length,
+                    carriersByTribe:[0,1].map(t=>
+                      jobs.filter(j=>j.tribe===t).length
+                    ),
+                    mealRecords:meals.length,
+                    reservations:meals.filter(r=>r.reserved).length,
+                    duplicateReservations,
+                    retryTotal:meals.reduce(
+                      (n,r)=>n+(Number(r.attempts)||0),0
+                    ),
+                    supplyErrors:Array.from(
+                      supply053A.errors||[]
+                    ).filter(Boolean).map(String),
+                    constructionSites:[0,1].map(t=>
+                      !!supply053A.sites?.[t]
+                    ),
+                    safeToSave:!!safeWorld050()
+                  };
+                },
+
+                save(){
+                  const d=captureWorld050();
+                  const copy=JSON.parse(JSON.stringify(d));
+
+                  if(validateWorld050(copy)!==true)
+                    throw Error('Native world validation failed.');
+
+                  return copy;
+                },
+
+                load(d){
+                  if(validateWorld050(d)!==true)
+                    throw Error('Invalid restore payload.');
+
+                  applyWorld050(d);
+
+                  return {
+                    humans:humans050.length,
+                    farms:farms.length,
+                    policy:snapshotCiv051()
+                      ?.constructionPolicy100B05
+                  };
+                }
+              }
+            });
+          }
+          `;
+
+          const testCopy=
+            html.slice(0,hook.body)+
+            instrumentation+
+            html.slice(hook.body);
+
+          inspect(testCopy);
+
+          const candidateHash=sha(html);
+
+          write('candidate/'+target,html);
+          write('web/game.html',html);
+          write('web/probe.html',testCopy);
+
+          assert(
+            sha(fs.readFileSync('candidate/'+target))===
+            candidateHash,
+            'Candidate write verification failed.'
+          );
+
+          assert(
+            !html.includes('__DCDS_V1'),
+            'Test instrumentation leaked into candidate.'
+          );
+
+          const report={
+            system:'DCDS V1.0 RC1',
+            source:game.name,
+            candidate:target,
+            sourceHash,
+            candidateHash,
+            sourceBytes:raw.length,
+            candidateBytes:Buffer.byteLength(html),
+            lines:html.split(/\r?\n/).length,
+            namedFunctionDeclarations:info.functions.length,
+            scripts:info.scripts.length,
+            externalScripts:info.external,
+            requiredFunctions:found,
+            protectedFunctions:protection,
+            changes,
+            syntax:'PASS',
+            runtime:'PENDING'
+          };
+
+          json('output/build-report.json',report);
+
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,
+            'candidate='+target+'\n'+
+            'checksum='+candidateHash+'\n'+
+            'patched='+(patchName?'true':'false')+'\n'
+          );
+
+          console.log(JSON.stringify(report,null,2));
+          NODE
+
+          node build.cjs
+
+      - name: Execute Chromium WebGL and simulation tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/divinity-cloud"
+
+          cat > test.cjs <<'NODE'
+          const fs=require('node:fs');
+          const http=require('node:http');
+          const assert=require('node:assert/strict');
+          const {chromium}=require('playwright');
+
+          const build=JSON.parse(
+            fs.readFileSync('output/build-report.json','utf8')
+          );
+
+          const mode=process.env.TEST_MODE;
+
+          const duration={
+            QUICK:15,
+            STANDARD:60,
+            EXTENDED:180
+          }[mode];
+
+          if(!duration)throw Error('Invalid test mode.');
+
+          const report={
+            system:'DCDS V1.0 RC1',
+            game:build.candidate,
+            sha256:build.candidateHash,
+            mode,
+            status:'RUNNING',
+            started:new Date().toISOString(),
+            checks:[],
+            samples:[],
+            errors:[],
+            warnings:[],
+            requests:[],
+            screenshots:[]
+          };
+
+          const out=(name,data)=>{
+            fs.writeFileSync(
+              'output/'+name,
+              typeof data==='string'
+                ?data:JSON.stringify(data,null,2)
+            );
+          };
+
+          function check(name,ok,details=''){
+            report.checks.push({
+              name,
+              status:ok?'PASS':'FAIL',
+              details
+            });
+
+            console.log((ok?'PASS ':'FAIL ')+name,details);
+
+            if(!ok)throw Error(name+': '+details);
+          }
+
+          function checkpoint(){
+            out('game-report.json',report);
+            out('console-errors.json',report.errors);
+            out('console-warnings.json',report.warnings);
+            out('simulation-samples.json',report.samples);
+          }
+
+          function summary(){
+            return [
+              'DIVINITY CLOUD DEVELOPMENT',
+              'System: '+report.system,
+              'Game: '+report.game,
+              'Mode: '+mode,
+              'Status: '+report.status,
+              'SHA256: '+report.sha256,
+              '',
+              ...report.checks.map(c=>
+                c.status+' | '+c.name+' | '+c.details
+              ),
+              '',
+              'Samples: '+report.samples.length,
+              'Runtime errors: '+report.errors.length,
+              'Warnings: '+report.warnings.length,
+              'Screenshots: '+report.screenshots.length,
+              'Failure: '+(report.failure||'None'),
+              '',
+              'NOT COVERED:',
+              'Full multi-day economy simulation',
+              'All job-specific AI behaviour',
+              'Full construction sequence',
+              'Visual correctness and physical GPU FPS',
+              'All historical save file compatibility'
+            ].join('\n');
+          }
+
+          const server=http.createServer((req,res)=>{
+            const route=new URL(
+              req.url,'http://localhost'
+            ).pathname;
+
+            if(route==='/favicon.ico'){
+              res.writeHead(204);
+              return res.end();
+            }
+
+            const files={
+              '/game.html':'web/game.html',
+              '/probe.html':'web/probe.html'
+            };
+
+            const file=files[route];
+
+            if(!file){
+              res.writeHead(404);
+              return res.end('Not found');
+            }
+
+            res.writeHead(200,{
+              'Content-Type':'text/html; charset=utf-8',
+              'Cache-Control':'no-store'
+            });
+
+            res.end(fs.readFileSync(file));
+          });
+
+          let browser;
+          let context;
+          let page;
+
+          async function screenshot(name){
+            await page.screenshot({
+              path:'output/'+name,
+              timeout:30000
+            });
+
+            report.screenshots.push(name);
+            checkpoint();
+          }
+
+          async function createPage(){
+            const p=await context.newPage();
+
+            p.on('pageerror',e=>{
+              if(report.errors.length<100)
+                report.errors.push({
+                  type:'uncaught',
+                  message:String(e.stack||e).slice(0,3000)
+                });
+            });
+
+            p.on('console',msg=>{
+              const text=msg.text().slice(0,2000);
+
+              if(msg.type()==='error'){
+                if(report.errors.length<100)
+                  report.errors.push({
+                    type:'console',
+                    message:text
+                  });
+              }else if(msg.type()==='warning'){
+                if(report.warnings.length<150)
+                  report.warnings.push(text);
+              }
+            });
+
+            p.on('requestfailed',req=>{
+              if(report.requests.length<100)
+                report.requests.push({
+                  url:req.url().split('?')[0].slice(0,350),
+                  type:req.resourceType(),
+                  reason:req.failure()?.errorText
+                });
+            });
+
+            p.on('crash',()=>{
+              report.errors.push({
+                type:'crash',
+                message:'Chromium page crashed.'
+              });
+            });
+
+            p.on('dialog',async dialog=>{
+              report.warnings.push(
+                'Dialog: '+dialog.message().slice(0,300)
+              );
+              await dialog.dismiss();
+            });
+
+            return p;
+          }
+
+          async function canvasInfo(){
+            return page.evaluate(()=>{
+              const list=Array.from(
+                document.querySelectorAll('canvas')
+              );
+
+              return list.map(canvas=>{
+                const box=canvas.getBoundingClientRect();
+
+                let gl=null;
+
+                try{
+                  gl=canvas.getContext('webgl2')||
+                    canvas.getContext('webgl');
+                }catch{}
+
+                return {
+                  width:canvas.width,
+                  height:canvas.height,
+                  cssWidth:box.width,
+                  cssHeight:box.height,
+                  connected:canvas.isConnected,
+                  visible:!!(
+                    box.width&&box.height&&
+                    getComputedStyle(canvas).visibility!=='hidden'
+                  ),
+                  webgl:!!gl,
+                  lost:gl?gl.isContextLost():null,
+                  version:gl?gl.getParameter(gl.VERSION):null,
+                  renderer:gl?gl.getParameter(gl.RENDERER):null
+                };
+              });
+            });
+          }
+
+          async function waitCanvas(){
+            await page.waitForFunction(()=>{
+              return Array.from(
+                document.querySelectorAll('canvas')
+              ).some(c=>{
+                const b=c.getBoundingClientRect();
+                return b.width>=300&&b.height>=180;
+              });
+            },null,{timeout:100000});
+
+            await page.waitForTimeout(4000);
+
+            const list=await canvasInfo();
+
+            return list.find(c=>
+              c.visible&&c.webgl&&!c.lost&&
+              c.cssWidth>=300&&c.cssHeight>=180
+            );
+          }
+
+          async function run(){
+            await new Promise((resolve,reject)=>{
+              server.once('error',reject);
+              server.listen(0,'127.0.0.1',resolve);
+            });
+
+            const origin='http://127.0.0.1:'+
+              server.address().port;
+
+            browser=await chromium.launch({
+              headless:true,
+              args:[
+                '--use-gl=angle',
+                '--use-angle=swiftshader',
+                '--enable-webgl',
+                '--enable-unsafe-swiftshader',
+                '--ignore-gpu-blocklist',
+                '--disable-dev-shm-usage',
+                '--disable-background-timer-throttling',
+                '--disable-renderer-backgrounding'
+              ]
+            });
+
+            context=await browser.newContext({
+              viewport:{width:1280,height:720},
+              deviceScaleFactor:1,
+              acceptDownloads:false
+            });
+
+            await context.tracing.start({
+              screenshots:true,
+              snapshots:false,
+              sources:false
+            });
+
+            page=await createPage();
+
+            await page.goto(origin+'/game.html',{
+              waitUntil:'domcontentloaded',
+              timeout:100000
+            });
+
+            await screenshot('01-boot.png');
+
+            const gl=await waitCanvas();
+
+            report.cleanCanvas=gl||null;
+
+            check(
+              'Original candidate WebGL context',
+              !!gl,
+              JSON.stringify(gl||{})
+            );
+
+            await screenshot('02-clean-game.png');
+
+            check(
+              'Original candidate startup errors',
+              report.errors.length===0,
+              String(report.errors.length)
+            );
+
+            await page.keyboard.press('F2');
+            await page.waitForTimeout(1600);
+            await screenshot('03-F2-panel.png');
+
+            await page.keyboard.press('F2');
+            await page.waitForTimeout(500);
+
+            await page.close();
+
+            page=await createPage();
+
+            await page.goto(origin+'/probe.html',{
+              waitUntil:'domcontentloaded',
+              timeout:100000
+            });
+
+            const instrumentedCanvas=await waitCanvas();
+
+            check(
+              'Instrumented WebGL context',
+              !!instrumentedCanvas
+            );
+
+            await page.waitForFunction(()=>{
+              return !!globalThis.__DCDS_V1;
+            },null,{timeout:100000});
+
+            check('Native simulation hook reached',true);
+
+            await screenshot('04-simulation.png');
+
+            const start=Date.now();
+            const interval=mode==='QUICK'?1500:3000;
+
+            do{
+              const s=await page.evaluate(()=>{
+                return globalThis.__DCDS_V1.sample();
+              });
+
+              report.samples.push({
+                elapsedMs:Date.now()-start,
+                ...s
+              });
+
+              checkpoint();
+
+              await page.waitForTimeout(interval);
+            }while(Date.now()-start<duration*1000);
+
+            const samples=report.samples;
+            const first=samples[0];
+            const last=samples[samples.length-1];
+
+            check(
+              'Village population exists',
+              samples.every(s=>
+                Number.isInteger(s.humans)&&s.humans>0
+              ),
+              String(last.humans)
+            );
+
+            check(
+              'Simulation clock advances',
+              Number.isFinite(first.supplyClock)&&
+              Number.isFinite(last.supplyClock)&&
+              last.supplyClock>first.supplyClock,
+              first.supplyClock+' -> '+last.supplyClock
+            );
+
+            check(
+              'Construction logistics errors',
+              samples.every(s=>s.supplyErrors.length===0)
+            );
+
+            check(
+              'Maximum two carriers per tribe in observed samples',
+              samples.every(s=>
+                s.carriersByTribe.every(n=>n<=2)
+              )
+            );
+
+            report.traffic={
+              peakMealRecords:Math.max(
+                ...samples.map(s=>s.mealRecords)
+              ),
+              peakReservations:Math.max(
+                ...samples.map(s=>s.reservations)
+              ),
+              peakRetries:Math.max(
+                ...samples.map(s=>s.retryTotal)
+              ),
+              peakCloseReservations:Math.max(
+                ...samples.map(s=>s.duplicateReservations)
+              )
+            };
+
+            report.construction={
+              peakCarriers:Math.max(
+                ...samples.map(s=>s.activeCarriers)
+              ),
+              observedSite:samples.some(s=>
+                s.constructionSites.some(Boolean)
+              ),
+              observedTransport:samples.some(s=>
+                s.activeCarriers>0
+              )
+            };
+
+            out('traffic-report.json',report.traffic);
+            out('construction-report.json',report.construction);
+
+            await screenshot('05-simulation-end.png');
+
+            await page.waitForFunction(()=>{
+              return globalThis.__DCDS_V1.sample().safeToSave;
+            },null,{timeout:45000});
+
+            const saved=await page.evaluate(()=>{
+              return globalThis.__DCDS_V1.save();
+            });
+
+            check(
+              'Native JSON capture and validation',
+              Array.isArray(saved.humans)&&
+              Array.isArray(saved.farms)&&
+              !!saved.civilization051
+            );
+
+            const expectedPolicy=
+              saved.civilization051.constructionPolicy100B05;
+
+            check(
+              'B05 construction policy saved',
+              expectedPolicy!==undefined&&expectedPolicy!==null
+            );
+
+            report.save={
+              bytes:Buffer.byteLength(JSON.stringify(saved)),
+              humans:saved.humans.length,
+              farms:saved.farms.length,
+              policyPresent:true
+            };
+
+            await page.reload({
+              waitUntil:'domcontentloaded',
+              timeout:100000
+            });
+
+            await page.waitForFunction(()=>{
+              return !!globalThis.__DCDS_V1&&
+                globalThis.__DCDS_V1.sample().safeToSave;
+            },null,{timeout:100000});
+
+            const restored=await page.evaluate(d=>{
+              return globalThis.__DCDS_V1.load(d);
+            },saved);
+
+            check(
+              'Population restored',
+              restored.humans===saved.humans.length
+            );
+
+            check(
+              'Farm count restored',
+              restored.farms===saved.farms.length
+            );
+
+            let policyEqual=true;
+
+            try{
+              assert.deepStrictEqual(
+                restored.policy,expectedPolicy
+              );
+            }catch{
+              policyEqual=false;
+            }
+
+            check(
+              'Construction policy round trip',
+              policyEqual
+            );
+
+            await page.waitForTimeout(3000);
+
+            const after=await page.evaluate(()=>{
+              return globalThis.__DCDS_V1.sample();
+            });
+
+            check(
+              'Simulation available after reload',
+              after.humans===restored.humans&&
+              after.supplyErrors.length===0
+            );
+
+            await screenshot('06-after-reload.png');
+
+            out('save-load-report.json',{
+              ...report.save,
+              restored,
+              policyEqual
+            });
+
+            const canvasAfter=await canvasInfo();
+
+            check(
+              'WebGL context survives reload',
+              canvasAfter.some(c=>
+                c.webgl&&!c.lost&&c.visible
+              )
+            );
+
+            check(
+              'No unhandled or console errors',
+              report.errors.length===0,
+              String(report.errors.length)
+            );
+
+            report.status='PASS';
+          }
+
+          (async()=>{
+            try{
+              await run();
+            }catch(e){
+              report.status='FAIL';
+              report.failure=String(e.stack||e).slice(0,6000);
+              console.error(report.failure);
+
+              if(page&&!page.isClosed()){
+                try{
+                  await screenshot('99-failure.png');
+                }catch{}
+
+                try{
+                  out('failure-page.txt',
+                    (await page.locator('body').innerText({
+                      timeout:5000
+                    })).slice(0,6000)
+                  );
+                }catch{}
+              }
+
+              process.exitCode=1;
+            }finally{
+              report.finished=new Date().toISOString();
+
+              checkpoint();
+
+              const text=summary();
+              out('TEST_SUMMARY.txt',text);
+              console.log(text);
+
+              if(context){
+                try{
+                  await context.tracing.stop({
+                    path:'output/browser-trace.zip'
+                  });
+                }catch(e){
+                  console.warn('Trace unavailable:',e.message);
+                }
+              }
+
+              if(browser)await browser.close().catch(()=>{});
+              server.close();
+            }
+          })();
+          NODE
+
+          node test.cjs
+
+      - name: Write GitHub test summary
+        if: always()
+        shell: bash
+        run: |
+          D="$RUNNER_TEMP/divinity-cloud/output"
+          {
+            echo "## DIVINITY Cloud Development V1.0"
+            echo ""
+            echo "Mode: $TEST_MODE"
+            echo ""
+            if test -f "$D/TEST_SUMMARY.txt"; then
+              echo '```text'
+              head -c 16000 "$D/TEST_SUMMARY.txt"
+              echo ""
+              echo '```'
+            else
+              echo "Build or browser setup did not complete."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload game test reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DIVINITY-TEST-${{ github.run_number }}
+          path: ${{ runner.temp }}/divinity-cloud/output/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload verified candidate
+        if: success() && steps.build.outputs.patched == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: DIVINITY-CANDIDATE-${{ github.run_number }}
+          path: ${{ runner.temp }}/divinity-cloud/candidate/*.html
+          if-no-files-found: error
+          retention-days: 14
+
+  publish-candidate:
+    name: Create protected candidate branch
+    needs: build-test
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.publish == true &&
+      needs.build-test.result == 'success' &&
+      needs.build-test.outputs.patched == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout tested commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Download tested candidate
+        uses: actions/download-artifact@v4
+        with:
+          name: DIVINITY-CANDIDATE-${{ github.run_number }}
+          path: ${{ runner.temp }}/approved-candidate
+
+      - name: Verify candidate and create pull request
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ needs.build-test.outputs.candidate }}
+          EXPECTED: ${{ needs.build-test.outputs.checksum }}
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$FILE" =~ ^Divinity_V[0-9]+\.[0-9]+\.[0-9]+_DEV_B[0-9]+\.html$ ]]; then
+            echo "Invalid candidate filename"
+            exit 1
+          fi
+
+          if [[ ! "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]; then
+            echo "Invalid expected checksum"
+            exit 1
+          fi
+
+          SRC="$RUNNER_TEMP/approved-candidate/$FILE"
+
+          test -f "$SRC"
+          test ! -L "$SRC"
+          test ! -e "$FILE"
+
+          ACTUAL="$(sha256sum "$SRC" | cut -d' ' -f1)"
+          test "$ACTUAL" = "$EXPECTED"
+
+          BASE="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+
+          if [[ "$BASE" != "$GITHUB_SHA" ]]; then
+            echo "Main changed during testing. Run tests again."
+            exit 1
+          fi
+
+          BRANCH="divinity-candidate-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git switch -c "$BRANCH"
+          cp -- "$SRC" "$FILE"
+          git add -f -- "$FILE"
+
+          COUNT="$(git diff --cached --name-only | wc -l)"
+          test "$COUNT" -eq 1
+
+          git commit -m "DIVINITY tested candidate: $FILE"
+
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$BRANCH"
+
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "DIVINITY candidate: $FILE" \
+            --body "Cloud smoke tests passed. SHA256: $EXPECTED. Review test artifacts and gameplay before merging. No automatic merge."
