@@ -1177,7 +1177,7 @@ jobs:
       inputs.publish == true &&
       needs.build-test.result == 'success' &&
       needs.build-test.outputs.patched == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
 
     permissions:
