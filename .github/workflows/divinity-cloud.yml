@@ -84,7 +84,368 @@ jobs:
             parse5@7.2.1 \
             playwright@1.56.1
           npx playwright install --with-deps chromium
+          
+      - name: DIVINITY B07 Warehouse Traffic Reform
+        if: github.event_name == 'workflow_dispatch' && inputs.patch == 'B07'
+        shell: bash
+        run: |
+          set -euo pipefail
 
+          cd "$RUNNER_TEMP/divinity-cloud"
+
+          cat > generate-b07.cjs <<'NODE'
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const crypto=require('node:crypto');
+
+          const root=process.env.GITHUB_WORKSPACE;
+
+          const source='Divinity_V1.0.0_DEV_B06.html';
+          const target='Divinity_V1.0.0_DEV_B07.html';
+
+          const expected=
+            '7cc87bb9b5fe31943839b59c52af3c65814472379ba32ac5ef8f5cd4c8496995';
+
+          function sha(text){
+            return crypto.createHash('sha256')
+              .update(text).digest('hex');
+          }
+
+          function check(ok,message){
+            if(!ok)throw Error(message);
+          }
+
+          const sourceFile=path.join(root,source);
+
+          check(
+            fs.existsSync(sourceFile)&&
+            fs.lstatSync(sourceFile).isFile(),
+            'B06 source not found.'
+          );
+
+          const bytes=fs.readFileSync(sourceFile);
+
+          check(
+            sha(bytes)===expected,
+            'B06 SHA256 does not match the verified baseline.'
+          );
+
+          check(
+            !fs.existsSync(path.join(root,target)),
+            'B07 already exists. Existing game will not be overwritten.'
+          );
+
+          const original=bytes.toString('utf8');
+
+          check(
+            Buffer.from(original,'utf8').equals(bytes),
+            'Source encoding mismatch.'
+          );
+
+          let html=original;
+
+          const edits=[];
+
+          function replaceOnce(before,after,label){
+            const index=html.indexOf(before);
+
+            check(
+              index>=0&&html.indexOf(before,index+1)===-1,
+              label+': expected exactly one matching location.'
+            );
+
+            check(before!==after,label+': no change.');
+
+            html=html.slice(0,index)+after+
+              html.slice(index+before.length);
+
+            edits.push({before,after});
+
+            console.log('PATCHED:',label);
+          }
+
+          const openingStart=
+            'function opening051G4(r,store){';
+
+          const start=html.indexOf(openingStart);
+
+          check(
+            start>=0&&
+            html.indexOf(openingStart,start+1)===-1,
+            'Warehouse opening function not unique.'
+          );
+
+          const openingPattern=
+            /function opening051G4\(r,store\)\{[\s\S]*?return null;\s*\}/;
+
+          const found=html.match(openingPattern);
+
+          check(found,'Opening function not found.');
+
+          const previousOpening=found[0];
+
+          check(
+            previousOpening.includes('const candidates=[')&&
+            previousOpening.includes('walkable051A(x,z,.28)')&&
+            previousOpening.includes('q.reserved')&&
+            previousOpening.includes('return {x,z};'),
+            'Unexpected original opening implementation.'
+          );
+
+          const nextOpening=`function opening051G4(r,store){
+            /* DIVINITY B07: native entrance traffic scoring */
+            const candidates=[
+             [0,.35],[-.75,.55],[.75,.55],
+             [-1.25,.95],[1.25,.95],
+             [0,1.2],[-.65,1.45],[.65,1.45]
+            ];
+
+            const a=r.p.agent;
+            const offset=(r.id*3+r.attempts)%candidates.length;
+
+            let best=null;
+            let bestScore=Infinity;
+
+            const reservedPoints=[];
+
+            for(const q of meals051G4.records.values()){
+             if(q!==r&&q.p.tribe===r.p.tribe&&
+                q.reserved&&q.target){
+              reservedPoints.push(q.target);
+             }
+            }
+
+            for(let i=0;i<candidates.length;i++){
+             const pair=candidates[(i+offset)%candidates.length];
+             const side=pair[0],forward=pair[1];
+
+             const x=store.x+store.dx*forward+store.dz*side;
+             const z=store.z+store.dz*forward-store.dx*side;
+
+             if(!Number.isFinite(x)||!Number.isFinite(z))continue;
+             if(!walkable051A(x,z,.28))continue;
+
+             let reserved=false;
+             let score=i*.035;
+
+             for(const point of reservedPoints){
+              const d=Math.hypot(point.x-x,point.z-z);
+
+              if(d<.62){
+               reserved=true;
+               break;
+              }
+
+              if(d<1.35)score+=(1.35-d)*3.5;
+             }
+
+             if(reserved)continue;
+
+             for(const b of agents){
+              if(!b||b===a||b.grabbed046||b.sleeping051G3)
+               continue;
+
+              if(!Number.isFinite(b.x)||!Number.isFinite(b.z))
+               continue;
+
+              const dx=b.x-x,dz=b.z-z;
+
+              if(Math.abs(dx)>4||Math.abs(dz)>4)continue;
+
+              const d=Math.hypot(dx,dz);
+
+              const radius=b.type==="human"?.49:
+               Math.max(.45,Math.min(2.5,(b.radius||.4)+.2));
+
+              if(d<radius+.08){
+               score+=80+(radius+.08-d)*22;
+              }else if(d<radius+.65){
+               score+=(radius+.65-d)*12;
+              }else if(d<2.4){
+               score+=(2.4-d)*.65;
+              }
+             }
+
+             const travel=Math.hypot(x-a.x,z-a.z);
+
+             if(Number.isFinite(travel))
+              score+=travel*.075;
+
+             if(score<bestScore){
+              bestScore=score;
+              best={x,z};
+             }
+            }
+
+            return best;
+           }`;
+
+          replaceOnce(
+            previousOpening,
+            nextOpening,
+            'Warehouse entrance crowd scoring'
+          );
+
+          const conditionPattern=
+            /if\(meal095 && !heldBefore095 && meal095\.held &&\s*meal095\.kind && meal095\.p &&\s*meal095\.p\.agent && !meal095\.p\.agent\.grabbed046 &&\s*!meal095\.p\.agent\.recovering047\)\s*\{\s*meal095\.mode="eat";\s*finishMeal051G4\(meal095\);\s*\}/;
+
+          const legacy=html.match(conditionPattern);
+
+          check(
+            legacy,
+            'Warehouse095 immediate completion hook not found.'
+          );
+
+          const nextCondition=`if(meal095 && !heldBefore095 && meal095.held &&
+              meal095.kind && meal095.p &&
+              meal095.p.agent && !meal095.p.agent.grabbed046 &&
+              !meal095.p.agent.recovering047){
+
+             /* DIVINITY B07: preserve valid native departure route */
+             const leaving100B07=
+              meal095.mode==="carry"&&
+              !!meal095.target&&
+              Array.isArray(meal095.route)&&
+              meal095.route.length>0;
+
+             if(!leaving100B07){
+              meal095.mode="eat";
+              finishMeal051G4(meal095);
+             }
+            }`;
+
+          replaceOnce(
+            legacy[0],
+            nextCondition,
+            'Preserve valid post-meal departure routes'
+          );
+
+          check(
+            edits.length===2,
+            'Unexpected patch count.'
+          );
+
+          check(
+            html.includes('leaving100B07'),
+            'B07 departure hook missing.'
+          );
+
+          check(
+            html.includes('native entrance traffic scoring'),
+            'B07 entrance scoring missing.'
+          );
+
+          check(
+            html.includes('divinity100B05().chooseB06'),
+            'B06 dining selection missing.'
+          );
+
+          const simulate=(m)=>{
+            const leaving=
+              m.mode==='carry'&&
+              !!m.target&&
+              Array.isArray(m.route)&&
+              m.route.length>0;
+
+            return leaving?'carry':'immediate';
+          };
+
+          check(
+            simulate({
+              mode:'carry',
+              target:{x:1,z:1},
+              route:[{x:1,z:1}]
+            })==='carry',
+            'Departure condition test failed.'
+          );
+
+          check(
+            simulate({
+              mode:'eat',
+              target:null,
+              route:[]
+            })==='immediate',
+            'Fallback condition test failed.'
+          );
+
+          const patchDir=path.join(root,'patches');
+
+          if(fs.existsSync(patchDir)){
+            check(
+              fs.lstatSync(patchDir).isDirectory(),
+              'Unsafe patch directory.'
+            );
+          }else{
+            fs.mkdirSync(patchDir);
+          }
+
+          const patchFile=path.join(
+            patchDir,'B07-generated-cloud.json'
+          );
+
+          check(
+            !fs.existsSync(patchFile),
+            'Refusing to overwrite an existing patch.'
+          );
+
+          const manifest={
+            source,
+            target,
+            sha256:expected,
+            resultSha256:sha(html),
+            edits
+          };
+
+          fs.writeFileSync(
+            patchFile,
+            JSON.stringify(manifest,null,2),
+            {encoding:'utf8',flag:'wx'}
+          );
+
+          const report={
+            version:'DIVINITY V1.0.0 DEV B07 RC1',
+            source,
+            target,
+            sourceSHA256:expected,
+            resultSHA256:manifest.resultSha256,
+            sourceBytes:bytes.length,
+            candidateBytes:Buffer.byteLength(html),
+            editCount:edits.length,
+            status:'PATCH_GENERATED',
+            runtimeVerification:'PENDING',
+            changes:[
+              'Native warehouse entrance crowd scoring',
+              'Preserve B06 dining destination routes',
+              'Keep original fallback when no route exists'
+            ],
+            unchangedByPatch:[
+              'Woodcutting AI',
+              'Fishing AI',
+              'Native route051A implementation',
+              'Worker simulation timing',
+              'Food deduction',
+              'Housing cost',
+              'Divine influence'
+            ]
+          };
+
+          fs.writeFileSync(
+            'output/B07-patch-report.json',
+            JSON.stringify(report,null,2)
+          );
+
+          fs.appendFileSync(
+            process.env.GITHUB_ENV,
+            'GAME_NAME='+source+'\n'+
+            'PATCH_FILE=patches/B07-generated-cloud.json\n'
+          );
+
+          console.log(JSON.stringify(report,null,2));
+          console.log('B07 candidate prepared for existing cloud tests.');
+          NODE
+
+          node generate-b07.cjs
+          
       - name: Build candidate and verify source
         id: build
         shell: bash
