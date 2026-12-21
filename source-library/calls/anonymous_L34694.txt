@@ -1,0 +1,12 @@
+Function: anonymous_L34694
+File ID: anonymous_L34694
+Kind: ArrowFunctionExpression
+Lines: 34694-34694
+Parent: quotaOpen056A
+Bytes: 21
+Parts: 1
+
+Direct call names:
+set
+
+Possible callers by name:

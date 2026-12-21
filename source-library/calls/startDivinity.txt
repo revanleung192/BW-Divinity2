@@ -1,10 +1,10 @@
 Function: startDivinity
 File ID: startDivinity
 Kind: FunctionDeclaration
-Lines: 501-35225
+Lines: 501-35440
 Parent: GLOBAL
-Bytes: 879744
-Parts: 220
+Bytes: 887757
+Parts: 222
 
 Direct call names:
 $
@@ -113,6 +113,7 @@ mealDay051G4
 mealStats051G4
 mesh
 monitor100B15
+monitorAgriculture100B17
 moveCamera
 nearVillage
 nearby

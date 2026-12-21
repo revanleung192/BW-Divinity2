@@ -106,24 +106,18 @@ function farmPressure100B09(tribe,s){
   };
  }
 
-function monitor100B15(){
-  let panel=null;
-  let timer=null;
-  function clean(){
-   if(timer!==null)clearInterval(timer);
-   timer=null;
-   if(panel)panel.remove();
-   panel=null;
-  }
-  function update(){
-   if(!panel||document.hidden)return;
-   try{
-    const lines=["DIVINITY  B16 RC1　文明監察","F8 關閉　｜　唯讀經濟資料",""];
-    for(const tribe of [0,1]){
-     const r=reportCivilization100B10(tribe);
-     const f=r.agriculture;
-     const h=r.housing;
-     const ledger=r.logistics;
-     const pending=ledger.pending;
-     const loaded=ledger.loaded;
-     const n=Number(
+function cropForecast100B17(f){
+ const values=[f.growth,f.health,f.water,f.ripe];
+ if(!values.every(Number.isFinite))return null;
+ let growth=Math.max(0,Math.min(1,f.growth));
+ let health=Math.max(0,Math.min(1,f.health));
+ let water=Math.max(.15,Math.min(1,f.water));
+ let ripe=Math.max(0,f.ripe);
+ let mature=growth>=1?0:null;
+ const available=Math.max(0,24-Math.min(24,f.picked046?.size||0));
+ const now=growth>=1?Math.round(18*health*available/24):0;
+ let harvest=null,amount=0;
+ for(let tick=1;tick<=1000;tick++){
+  const dt=.5;
+  water=Math.max(.15,water-dt*.0035);
+  health=Math.min(1,healt

@@ -1,1 +1,0 @@
-(a,b)=>b.energy-a.energy||a.id-b.id

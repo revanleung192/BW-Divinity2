@@ -1,0 +1,24 @@
+Function: saveSnapshot
+File ID: saveSnapshot
+Kind: FunctionDeclaration
+Lines: 34171-34189
+Parent: monitorAgriculture100B17
+Bytes: 704
+Parts: 1
+
+Direct call names:
+.appendChild
+.click
+.createElement
+.createObjectURL
+.now
+.parse
+.remove
+.stringify
+Error
+String
+makeFarmSnapshot100B17
+setTimeout
+validateFarmSnapshot100B17
+
+Possible callers by name:

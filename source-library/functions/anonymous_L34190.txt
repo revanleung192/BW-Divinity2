@@ -1,0 +1,40 @@
+event=>{
+  if(event.code!=="F9"||event.repeat||event.ctrlKey||
+     event.altKey||event.metaKey)return;
+  if(event.target?.isContentEditable||
+     /^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName||""))return;
+  event.preventDefault();
+  if(panel){close();return;}
+  if(!document.body)return;
+  panel=document.createElement("div");
+  panel.id="divinity-agriculture-b17";
+  panel.style.cssText=
+   "position:fixed;left:14px;top:14px;z-index:100001;"+
+   "width:min(355px,calc(100vw - 28px));max-height:91vh;"+
+   "overflow:auto;box-sizing:border-box;background:rgba(12,34,27,.96);"+
+   "border:1px solid #91ac6c;border-radius:13px;padding:16px;"+
+   "color:#e8e5bd;box-shadow:0 12px 35px #0007;"+
+   "font:13px/1.6 system-ui,sans-serif;user-select:text;";
+  body=document.createElement("div");
+  body.style.whiteSpace="pre-wrap";
+  const save=document.createElement("button");
+  save.textContent="下載農田資料快照";
+  save.style.cssText="width:100%;padding:10px;margin-top:12px;color:#163226;"+
+   "background:#9acb8b;border:0;border-radius:7px;cursor:pointer;";
+  save.onclick=saveSnapshot;
+  message=document.createElement("div");
+  message.style.cssText="font-size:11px;color:#b8cdb2;margin-top:8px;";
+  message.textContent="獨立資料快照，並非世界存檔。";
+  const dismiss=document.createElement("button");
+  dismiss.textContent="關閉監察面板";
+  dismiss.style.cssText="width:100%;padding:9px;margin-top:9px;"+
+   "background:#2c4f40;color:#e1eacb;border:0;border-radius:7px;cursor:pointer;";
+  dismiss.onclick=close;
+  panel.append(body,save,message,dismiss);
+  for(const name of ["mousedown","mouseup","pointerdown","pointerup","wheel","click"]){
+   panel.addEventListener(name,e=>e.stopPropagation());
+  }
+  document.body.appendChild(panel);
+  update();
+  timer=setInterval(update,2500);
+ }

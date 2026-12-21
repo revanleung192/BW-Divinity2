@@ -1,0 +1,29 @@
+function cropForecast100B17(f){
+ const values=[f.growth,f.health,f.water,f.ripe];
+ if(!values.every(Number.isFinite))return null;
+ let growth=Math.max(0,Math.min(1,f.growth));
+ let health=Math.max(0,Math.min(1,f.health));
+ let water=Math.max(.15,Math.min(1,f.water));
+ let ripe=Math.max(0,f.ripe);
+ let mature=growth>=1?0:null;
+ const available=Math.max(0,24-Math.min(24,f.picked046?.size||0));
+ const now=growth>=1?Math.round(18*health*available/24):0;
+ let harvest=null,amount=0;
+ for(let tick=1;tick<=1000;tick++){
+  const dt=.5;
+  water=Math.max(.15,water-dt*.0035);
+  health=Math.min(1,health+dt*.001);
+  if(growth<1){
+   growth=Math.min(1,growth+dt*(.0045+.0055*water)*(.4+.6*health));
+   if(growth>=1)mature=tick*dt;
+  }else{
+   ripe+=dt;
+   if(ripe>=25){
+    harvest=tick*dt;
+    amount=Math.round(18*health*available/24);
+    break;
+   }
+  }
+ }
+ return {mature,harvest,amount,now,available};
+}

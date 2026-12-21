@@ -1,0 +1,7 @@
+f=>({
+   x:f.x,z:f.z,
+   tribe:ownFarm051B(f,0)?0:ownFarm051B(f,1)?1:-1,
+   growth:f.growth,water:f.water,health:f.health,ripe:f.ripe,
+   picked:Array.from(f.picked046||[]),
+   cells:f.cells.map(c=>({x:c.x,z:c.z,h:c.h}))
+  })

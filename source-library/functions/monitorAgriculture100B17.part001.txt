@@ -1,0 +1,93 @@
+function monitorAgriculture100B17(){
+ let panel=null,timer=null,body=null,message=null;
+ function close(){
+  if(timer!==null)clearInterval(timer);
+  timer=null;
+  if(panel)panel.remove();
+  panel=null;body=null;message=null;
+ }
+ function seconds(n){
+  return Number.isFinite(n)?n.toFixed(1)+" 秒":"—";
+ }
+ function update(){
+  if(!panel||document.hidden)return;
+  try{
+   const lines=["DIVINITY B17 RC1　農業生產監察",
+    "F9 關閉｜時間為模擬秒",""];
+   for(const tribe of [0,1]){
+    const a=agriculture100B17(tribe);
+    const s=economicStats055C(tribe);
+    const pct=n=>Math.round(n*100)+"%";
+    lines.push(tribe===0?"◆ 曙光部族":"◆ 赤日部族");
+    lines.push("農田 "+a.total+"　成熟 "+a.ripe+"　缺水 "+a.low);
+    lines.push("平均成長度 "+pct(a.growth));
+    lines.push("平均水分 "+pct(a.water)+"　健康 "+pct(a.health));
+    lines.push("已採摘作物 "+a.picked+" 株");
+    lines.push("現時可收成 "+a.now+" 糧食");
+    lines.push("30秒內自動收成估算 "+a.in30);
+    lines.push("60秒內自動收成估算 "+a.in60);
+    lines.push("120秒內自動收成估算 "+a.in120);
+    lines.push("最快新成熟 "+seconds(a.mature));
+    lines.push("最快自動收成 "+seconds(a.harvest));
+    lines.push("每日糧食需求 "+s.daily);
+    const days=Number(s.status.days);
+    lines.push("資源儲備 "+(Number.isFinite(days)?days.toFixed(2)+" 日":"—"));
+    if(a.invalid)lines.push("⚠ 有 "+a.invalid+" 塊農田資料異常");
+    if(a.total&&a.low*2>=a.total)lines.push("⚠ 至少一半農田水分偏低");
+    if(Number.isFinite(days)&&days<2)lines.push("⚠ 糧食儲備不足兩日");
+    lines.push("");
+   }
+   lines.push("預測只計下一次自動收成。");
+   lines.push("不計後續灌溉、人工收割及其他干預。");
+   body.textContent=lines.join("\n");
+  }catch(err){
+   body.textContent="農業資料暫時未能讀取\n"+String(err.message||err);
+  }
+ }
+ function saveSnapshot(){
+  try{
+   const data=makeFarmSnapshot100B17();
+   const raw=JSON.stringify(data,null,2);
+   if(!validateFarmSnapshot100B17(JSON.parse(raw)))
+    throw Error("農田資料往返驗證失敗");
+   const uri=URL.createObjectURL(new Blob([raw],{type:"application/json"}));
+   const link=document.createElement("a");
+   link.href=uri;
+   link.download="Divinity_Farms_B17_"+Date.now()+".json";
+   document.body.appendChild(link);
+   link.click();
+   link.remove();
+   setTimeout(()=>URL.revokeObjectURL(uri),30000);
+   message.textContent="已要求下載 "+data.farms.length+" 塊農田資料";
+  }catch(err){
+   message.textContent="快照失敗："+String(err.message||err);
+  }
+ }
+ document.addEventListener("keydown",event=>{
+  if(event.code!=="F9"||event.repeat||event.ctrlKey||
+     event.altKey||event.metaKey)return;
+  if(event.target?.isContentEditable||
+     /^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName||""))return;
+  event.preventDefault();
+  if(panel){close();return;}
+  if(!document.body)return;
+  panel=document.createElement("div");
+  panel.id="divinity-agriculture-b17";
+  panel.style.cssText=
+   "position:fixed;left:14px;top:14px;z-index:100001;"+
+   "width:min(355px,calc(100vw - 28px));max-height:91vh;"+
+   "overflow:auto;box-sizing:border-box;background:rgba(12,34,27,.96);"+
+   "border:1px solid #91ac6c;border-radius:13px;padding:16px;"+
+   "color:#e8e5bd;box-shadow:0 12px 35px #0007;"+
+   "font:13px/1.6 system-ui,sans-serif;user-select:text;";
+  body=document.createElement("div");
+  body.style.whiteSpace="pre-wrap";
+  const save=document.createElement("button");
+  save.textContent="下載農田資料快照";
+  save.style.cssText="width:100%;padding:10px;margin-top:12px;color:#163226;"+
+   "background:#9acb8b;border:0;border-radius:7px;cursor:pointer;";
+  save.onclick=saveSnapshot;
+  message=document.createElement("div");
+  message.style.cssText="font-size:11px;color:#b8cdb2;margin-top:8px;";
+  message.textContent="獨立資料快照，並非世界存檔。";
+  const di

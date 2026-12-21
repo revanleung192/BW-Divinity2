@@ -1,0 +1,12 @@
+Function: anonymous_L35217
+File ID: anonymous_L35217
+Kind: ArrowFunctionExpression
+Lines: 35217-35217
+Parent: restoreEconomy055C
+Bytes: 27
+Parts: 1
+
+Direct call names:
+.map
+
+Possible callers by name:

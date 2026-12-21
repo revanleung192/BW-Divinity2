@@ -1,7 +1,7 @@
 Function: add
 File ID: add__7
 Kind: ArrowFunctionExpression
-Lines: 34109-34111
+Lines: 34324-34326
 Parent: scores055D
 Bytes: 89
 Parts: 1

@@ -1,0 +1,11 @@
+Function: anonymous_L35079
+File ID: anonymous_L35079__2
+Kind: ArrowFunctionExpression
+Lines: 35079-35079
+Parent: anonymous_L35079
+Bytes: 11
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

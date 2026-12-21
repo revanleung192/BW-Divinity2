@@ -1,0 +1,15 @@
+Function: anonymous_L34831
+File ID: anonymous_L34831
+Kind: ArrowFunctionExpression
+Lines: 34831-34839
+Parent: quotaOpen056A
+Bytes: 213
+Parts: 1
+
+Direct call names:
+.remove
+clearInterval
+getEconomy055C
+render
+
+Possible callers by name:

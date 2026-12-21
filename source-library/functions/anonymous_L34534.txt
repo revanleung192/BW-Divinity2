@@ -1,10 +1,2 @@
-()=>{
-    try{
-      const next=entries.slice(0,7).map(x=>x.input.valueAsNumber);
-      quotaSet056A(next);
-      notify("🏘️ 職業配置已保存，村民將在安全時段陸續轉職。");
-      dlg.remove();
-    }catch(err){
-      message.textContent=String(err.message||err);
-    }
-  }
+p=>
+        p.job===item.job&&jobAvailable055C(p)

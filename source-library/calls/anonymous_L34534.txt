@@ -1,17 +1,12 @@
 Function: anonymous_L34534
 File ID: anonymous_L34534
 Kind: ArrowFunctionExpression
-Lines: 34534-34543
-Parent: quotaOpen056A
-Bytes: 295
+Lines: 34534-34535
+Parent: quotaUpdate056A
+Bytes: 49
 Parts: 1
 
 Direct call names:
-.map
-.remove
-.slice
-String
-notify
-quotaSet056A
+jobAvailable055C
 
 Possible callers by name:

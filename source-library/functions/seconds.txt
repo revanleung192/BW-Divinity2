@@ -1,0 +1,3 @@
+function seconds(n){
+  return Number.isFinite(n)?n.toFixed(1)+" 秒":"—";
+ }

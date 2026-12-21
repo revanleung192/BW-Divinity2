@@ -1,0 +1,16 @@
+Function: cropForecast100B17
+File ID: cropForecast100B17
+Kind: FunctionDeclaration
+Lines: 34019-34047
+Parent: startDivinity
+Bytes: 902
+Parts: 1
+
+Direct call names:
+.every
+.max
+.min
+.round
+
+Possible callers by name:
+agriculture100B17

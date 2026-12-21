@@ -1,0 +1,14 @@
+smiss=document.createElement("button");
+  dismiss.textContent="關閉監察面板";
+  dismiss.style.cssText="width:100%;padding:9px;margin-top:9px;"+
+   "background:#2c4f40;color:#e1eacb;border:0;border-radius:7px;cursor:pointer;";
+  dismiss.onclick=close;
+  panel.append(body,save,message,dismiss);
+  for(const name of ["mousedown","mouseup","pointerdown","pointerup","wheel","click"]){
+   panel.addEventListener(name,e=>e.stopPropagation());
+  }
+  document.body.appendChild(panel);
+  update();
+  timer=setInterval(update,2500);
+ });
+}

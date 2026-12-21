@@ -1,167 +1,98 @@
-t){
-  if(!Number.isFinite(dt)||dt<=0||
-     state.paused||(document.hidden&&!living096?.active)||
-     !home051G3.ready||
-     typeof memory050!=="undefined"&&memory050?.open)return;
+,()=>install(quotaPreset056A(
+      quotaPeople056A().length,[0,1,2,3,4,5,6]))),
+    btn("資源型",()=>install(quotaPreset056A(
+      quotaPeople056A().length,[1,2,3]))),
+    btn("目前配置",()=>install(
+      quotaCounts056A(quotaPeople056A()).slice(0,7))),
+    btn("清空",()=>install(Array(7).fill(0)))
+  );
+  panel.appendChild(presets);
 
-  const g=getGeneration054B();
-
-  if(!g.ready)return;
-
-  const e=getEconomy055C();
-
-  try{
-   const now=timeEconomy055C();
-
-   if(!Number.isFinite(now))return;
-
-   if(!e.initialized){
-    initializeEconomy055C(now);
-   }
-
-   for(const c of lifeWorld054E().children){
-    childEconomy055C(c,now);
-   }
-
-   if(now<e.lastHour||now-e.lastHour>48){
-    e.ledger055E=[null,null];
-    e.lastHour=now;
-    e.lastDay=Math.floor(now/24);
-
-    for(const r of e.children.values()){
-     r.lastTime=now;
+  const message=el("div","",
+    "font-size:12px;white-space:pre-line;color:#e8c187;margin:8px 0");
+  panel.appendChild(message);
+  const actions=el("div",undefined,
+    "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px");
+  const auto=btn("恢復自主經濟",()=>{
+    q.active=false;e.enabled[0]=true;
+    q.timer=0;
+    notify("🧠 已停止固定職業配置，恢復自主經濟。");
+    dlg.remove();
+  });
+  const apply=btn("確認職業分配",()=>{
+    try{
+      const next=entries.slice(0,7).map(x=>x.input.valueAsNumber);
+      quotaSet056A(next);
+      notify("🏘️ 職業配置已保存，村民將在安全時段陸續轉職。");
+      dlg.remove();
+    }catch(err){
+      message.textContent=String(err.message||err);
     }
+  },true);
+  auto.style.flex="1";apply.style.flex="1";
+  actions.append(auto,apply);panel.appendChild(actions);
 
-    for(let tribe=0;tribe<2;tribe++){
-     e.baseline[tribe]=resourceEconomy055C(tribe);
+  panel.appendChild(el("div",
+    "工作時段：07:00–18:00。正在工作、休息或進食的村民會等待安全時機轉職。目標可超過目前工作人口，空缺將保留。",
+    "font-size:11px;color:#93b5b8;line-height:1.7;margin-top:13px"));
+
+  function render(){
+    const list=quotaPeople056A();
+    const n=list.length;
+    const counts=quotaCounts056A(list);
+    const total=draft.reduce((a,b)=>a+b,0);
+    const remaining=n-total;
+    const target=quotaTargets056A(draft,n);
+    const plan=quotaPlan056A(counts,target);
+    values[0].textContent=n;
+    values[1].textContent=total;
+    values[2].textContent=remaining<0?
+      "缺 "+(-remaining):String(remaining);
+    values[2].style.color=remaining<0?"#f0a77c":"#afdfb1";
+    mode.textContent=q.active?"👑 玩家指定職業人數":
+      e.enabled[0]?"🧠 原有自主經濟":"👤 未啟用固定配置";
+    bar.replaceChildren();
+    for(let i=0;i<8;i++){
+      const count=target[i];
+      if(count){
+        const segment=el("div");
+        const color="#"+jobs051[i].color.toString(16).padStart(6,"0");
+        segment.style.cssText="flex:"+count+";background:"+color;
+        segment.title=jobs051[i].name+"："+count;
+        bar.appendChild(segment);
+      }
+      entries[i].actual.textContent=counts[i];
+      entries[i].actual.style.color=counts[i]<target[i]?
+        "#f0b588":counts[i]>target[i]?"#a7c8e5":"#a8dbad";
     }
-   }
-
-   let cursor=e.lastHour;
-
-   while(cursor<now){
-    const day=Math.floor(cursor/24);
-    const midnight=(day+1)*24;
-    const end=Math.min(now,midnight);
-
-    processFood055C(cursor,end);
-    cursor=end;
-
-    if(cursor===midnight){
-     closeEconomyDay055C(day);
-    }
-   }
-
-   e.lastHour=now;
-   e.lastDay=Math.floor(now/24);
-
-   ledgerSafe055E(e,()=>ledgerSample055E(e));
-quotaUpdate056A(dt);
-e.timer+=Math.min(.2,dt);
-
-   if(e.timer>=10){
-    e.timer=0;
-
-    for(let tribe=0;tribe<2;tribe++){
-     adjustWork055C(tribe);
-
-     const s=economicStats055C(tribe);
-     const level=s.status.level;
-
-     if(tribe===0&&level>=3&&
-        (e.warnings[tribe]<3||level>e.warnings[tribe])){
-      notify(s.status.label+"！請留意文明糧食供應。");
-     }
-
-     e.warnings[tribe]=level;
-    }
-   }
-  }catch(error){
-   const message=String(error.message||error);
-
-   if(e.error!==message){
-    console.warn("DIVINITY Economy",error);
-   }
-
-   e.error=message;
+    entries[7].controls.textContent="自動："+target[7]+" 人";
+    const pending=plan.excess.reduce((a,b)=>a+b.count,0);
+    const h=hour051();
+    const lines=[
+      "按目前草稿需轉職："+pending+" 人",
+      "已完成職業轉換："+q.changes+" 次"
+    ];
+    if(remaining<0)lines.push("預留未來職業空缺："+(-remaining)+" 人");
+    if(h<7||h>=18)lines.push("目前非轉職時段，等待日間工作時間。");
+    if(q.active&&draft.some((v,i)=>v!==q.target[i]))
+      lines.push("目前為未確認的配置草稿。");
+    if(q.error)lines.push("轉職提示："+q.error);
+    summary.textContent=lines.join("\n");
+    const warnings=[];
+    if(draft[0]+draft[3]===0)
+      warnings.push("⚠ 未安排農夫或漁夫，請留意糧食供應。");
+    if(draft[4]===0)
+      warnings.push("⚠ 未安排搬運工，部分物資可能無法入庫。");
+    if(draft[5]===0)
+      warnings.push("⚠ 未安排建築工，住宅施工可能停頓。");
+    message.textContent=warnings.join("\n");
   }
- }
-
- function snapshotEconomy055C(){
-  const e=getEconomy055C();
-
-  if(!e.initialized)return undefined;
-
-  const children=lifeWorld054E().children;
-
-  return {
-   version:1,
-   enabled:e.enabled[0],
-   quota056A:quotaSnapshot056A(),
-   ledger055E:ledgerSnapshot055E(e),
-   lastHour:e.lastHour,
-   children:children.map(c=>({
-    ...childEconomy055C(c,e.lastHour)
-   })),
-   temporary:Array.from(e.temporary.values())
-    .filter(r=>civ051.people.some(p=>
-     p.id===r.id&&p.tribe===r.tribe&&p.job===r.job
-    )).map(r=>({...r})),
-   history:e.history.map(list=>list.map(r=>({...r}))),
-   baseline:e.baseline.map(r=>({...r})),
-   daily:e.daily.map(r=>({...r})),
-   adjustments:e.adjustments.slice()
-  };
- }
-
- function validateEconomy055C(data,newLife,generations,people){
-  if(data===undefined)return true;
-
-  const fail=s=>{throw Error("文明經濟存檔無效："+s)};
-  const number=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
-  const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
-
-  if(!data||data.version!==1||
-     typeof data.enabled!=="boolean"||
-     !generations||!newLife||
-     !Array.isArray(people)||!Array.isArray(newLife.children)){
-   fail("基本版本");
+  for(const name of ["pointerdown","pointerup","mousedown",
+    "mouseup","click","dblclick","wheel","contextmenu","keyup"]){
+    dlg.addEventListener(name,event=>event.stopPropagation());
   }
-
-  const day=generations.day;
-  quotaValidate056A(data.quota056A);
-
-  if(!integer(day,0,10000000)||
-     !number(data.lastHour,day*24,(day+1)*24)||
-     !Array.isArray(data.children)||
-     data.children.length!==newLife.children.length||
-     !Array.isArray(data.temporary)||data.temporary.length>16){
-   fail("時間或人口");
-  }
-
-  for(const field of ["history","baseline","daily","adjustments"]){
-   if(!Array.isArray(data[field])||data[field].length!==2){
-    fail("文明資料："+field);
-   }
-  }
-
-  const childIds=new Set(newLife.children.map(c=>c.id));
-  const seen=new Set();
-
-  for(const c of data.children){
-   if(!c||!childIds.has(c.id)||seen.has(c.id)||
-      !number(c.hunger,0,100)||
-      !number(c.lastTime,0,data.lastHour+.001)||
-      c.lastMeal!==null&&!number(c.lastMeal,0,data.lastHour+.001)||
-      !integer(c.lastStamp,-1,day*3+2)||
-      !integer(c.day,0,day)||
-      !integer(c.served,0,3)||
-      !integer(c.missed,0,3)||
-      c.served+c.missed>3){
-    fail("家庭飽食度及供餐");
-   }
-
-   seen.add(c.id);
-  }
-
- 
+  dlg.addEventListener("keydown",event=>{
+    event.stopPropagation();
+    if(event.key==="Escape")dlg.remove();
+  });
+  dlg.addEventListener("cl

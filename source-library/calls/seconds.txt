@@ -1,0 +1,14 @@
+Function: seconds
+File ID: seconds
+Kind: FunctionDeclaration
+Lines: 34133-34135
+Parent: monitorAgriculture100B17
+Bytes: 78
+Parts: 1
+
+Direct call names:
+.isFinite
+.toFixed
+
+Possible callers by name:
+update__3

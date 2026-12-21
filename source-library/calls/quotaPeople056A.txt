@@ -1,7 +1,7 @@
 Function: quotaPeople056A
 File ID: quotaPeople056A
 Kind: FunctionDeclaration
-Lines: 34229-34231
+Lines: 34444-34446
 Parent: startDivinity
 Bytes: 76
 Parts: 1
@@ -11,9 +11,9 @@ Direct call names:
 
 Possible callers by name:
 adultJob056B
-anonymous_L34513
-anonymous_L34515
-anonymous_L34517
+anonymous_L34728
+anonymous_L34730
+anonymous_L34732
 quotaOpen056A
 quotaPanel056A
 quotaState056A

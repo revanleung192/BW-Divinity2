@@ -1,7 +1,7 @@
 Function: quotaCounts056A
 File ID: quotaCounts056A
 Kind: FunctionDeclaration
-Lines: 34233-34239
+Lines: 34448-34454
 Parent: startDivinity
 Bytes: 182
 Parts: 1
@@ -13,7 +13,7 @@ Array
 
 Possible callers by name:
 adultJob056B
-anonymous_L34517
+anonymous_L34732
 quotaOpen056A
 quotaState056A
 quotaUpdate056A

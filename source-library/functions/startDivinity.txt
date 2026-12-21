@@ -1,6 +1,6 @@
 DIVINITY MULTIPART SOURCE
 Name: startDivinity
-Parts: 220
+Parts: 222
 First: startDivinity.part001.txt
-Last: startDivinity.part220.txt
+Last: startDivinity.part222.txt
 Concatenate parts without inserting extra characters.

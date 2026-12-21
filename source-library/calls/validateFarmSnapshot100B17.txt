@@ -1,0 +1,19 @@
+Function: validateFarmSnapshot100B17
+File ID: validateFarmSnapshot100B17
+Kind: FunctionDeclaration
+Lines: 34049-34071
+Parent: startDivinity
+Bytes: 936
+Parts: 1
+
+Direct call names:
+.add
+.every
+.has
+.includes
+.isArray
+.isFinite
+
+Possible callers by name:
+makeFarmSnapshot100B17
+saveSnapshot

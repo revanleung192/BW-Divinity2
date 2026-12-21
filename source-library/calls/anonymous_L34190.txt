@@ -1,0 +1,20 @@
+Function: anonymous_L34190
+File ID: anonymous_L34190
+Kind: ArrowFunctionExpression
+Lines: 34190-34229
+Parent: monitorAgriculture100B17
+Bytes: 1828
+Parts: 1
+
+Direct call names:
+.addEventListener
+.append
+.appendChild
+.createElement
+.preventDefault
+.test
+close
+setInterval
+update
+
+Possible callers by name:

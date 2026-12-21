@@ -1,0 +1,13 @@
+Function: pct
+File ID: pct
+Kind: ArrowFunctionExpression
+Lines: 34144-34144
+Parent: update__3
+Bytes: 24
+Parts: 1
+
+Direct call names:
+.round
+
+Possible callers by name:
+update__3

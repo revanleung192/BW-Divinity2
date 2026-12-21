@@ -10,7 +10,7 @@ function monitor100B15(){
   function update(){
    if(!panel||document.hidden)return;
    try{
-    const lines=["DIVINITY  B16 RC1　文明監察","F8 關閉　｜　唯讀經濟資料",""];
+    const lines=["DIVINITY  B17 RC1　文明監察","F8 關閉　｜　唯讀經濟資料",""];
     for(const tribe of [0,1]){
      const r=reportCivilization100B10(tribe);
      const f=r.agriculture;
