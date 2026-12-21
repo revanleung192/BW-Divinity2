@@ -1,0 +1,1504 @@
+﻿DIVINITY 097 · SOURCE INDEX
+SOURCE: Divinity_V0.9.6_DEV_HF1.html
+LINES: 34366
+
+
+===== 01　工場及工業工作核心 =====
+L1090 {kind:"factory",dx:20,dz:-16,r:3.65}
+L5245 updateIndustry051C(dt);
+L9959 industry051C:snapshotIndustry051C(),
+L9998 validateIndustry051C(data?.industry051C);
+L10073 restoreIndustry051C(data?.industry051C);
+L11396 for(const person051C of industry051C.workers.keys()){
+L11502 const activeIndustry051C=industry051C.workers.get(p);
+L11505 activeIndustry051C?
+L11506 (activeIndustry051C.kind==="stone"?
+L11507 (activeIndustry051C.phase==="work"?"正在礦洞採礦":"前往山中礦洞"):
+L11508 (activeIndustry051C.phase==="work"?"正在釣魚":"前往水岸")):
+L12014 for(const [other,t] of industry051C.workers){
+L12018 if(kind==="stone"&&industry051C.reserves[tribe]<=current)return;
+L12019 if(industry051C.budget<=0)return;
+L12025 !industry051C.claims.has(o.key)&&
+L12032 if(attempts>=2||industry051C.budget<=0)return;
+L12038 industry051C.budget--;
+L12050 industry051C.workers.set(p,task);
+L12051 industry051C.claims.add(o.key);
+L12063 const task=p.job<2?labor051B.workers.get(p):industry051C.workers.get(p);
+L12085 if(industry051C.reserves[0]<=0)
+L12550 const industry051C={
+L12616 industry051C.flames.push({
+L12617 fire,inner,phase:industry051C.flames.length*2.9
+L12767 industry051C.stoneDelivered[tribe]++;
+L12772 industry051C.fishDelivered[tribe]++;
+L12799 function assignIndustry051C(p){
+L12807 if(industry051C.workers.has(p))return;
+L12819 industry051C.mines[p.tribe]:industry051C.shores[p.tribe];
+L12824 industry051C.reserves[p.tribe]<=0||
+L12850 function finishIndustry051C(p){
+L12851 const t=industry051C.workers.get(p);
+L12855 industry051C.claims.delete(t.key);
+L12856 industry051C.workers.delete(p);
+L12914 (mine?industry051C.mines[p.tribe]:industry051C.shores[p.tribe])!==t.wfMain||
+L12915 (mine&&industry051C.reserves[p.tribe]<=0)
+L12917 finishIndustry051C(p);return;
+L12922 finishIndustry051C(p);
+L12929 finishIndustry051C(p);
+L12945 finishIndustry051C(p);
+L12962 finishIndustry051C(p);return;
+L12974 if(t.blocked>2.3){wfRemember(wfIndustryFailures,p,t.key);finishIndustry051C(p);}
+L12988 finishIndustry051C(p);return;
+L13058 (!mine||industry051C.reserves[p.tribe]>0)){
+L13062 industry051C.reserves[p.tribe]--;
+L13063 industry051C.mined[p.tribe]++;
+L13065 industry051C.caught[p.tribe]++;
+L13072 finishIndustry051C(p);
+L13076 function snapshotIndustry051C(){
+L13081 caught:industry051C.caught.slice(),
+L13083 fishDelivered:industry051C.fishDelivered.slice(),
+L13092 function validateIndustry051C(data){
+L13121 function restoreIndustry051C(data){
+L13123 validateIndustry051C(data);
+L13125 for(const t of industry051C.workers.values()){
+L13129 industry051C.workers.clear();
+L13130 industry051C.claims.clear();
+L13131 industry051C.scan=0;
+L13133 industry051C.reserves=[0,0];
+L13136 industry051C[k]=data?.[k]?.slice()||[0,0];
+L13165 industry051C.mined=[0,0];
+L13166 industry051C.stoneDelivered=[0,0];
+L13172 const shore=industry051C.shores[0];
+L13179 '<div>🐟 累計漁獲：'+industry051C.caught[0]+'</div>'+
+L13181 '<div>🍎 漁獲提供糧食：'+industry051C.fishDelivered[0]*2+'</div></div>';
+L13206 function updateIndustry051C(dt){
+L13210 industry051C.time+=dt;
+L13212 for(const f of industry051C.flames){
+L13213 const t=industry051C.time;
+L13221 for(const [p,t] of Array.from(industry051C.workers.entries())){
+L13225 industry051C.scan+=dt;
+L13227 if(industry051C.scan>=1.5){
+L13228 industry051C.scan=0;
+L13229 industry051C.budget=2;
+L13237 const offset=Math.floor(industry051C.time/1.5)%workers.length;
+L13239 for(let i=0;i<workers.length&&industry051C.budget>0;i++){
+L13240 assignIndustry051C(workers[(i+offset)%workers.length]);
+L13248 industry051C.mines[tribe]=buildMine051C(tribe);
+L13249 industry051C.shores[tribe]=searchShore051C(tribe);
+L13254 industry051C.initialized=true;
+L15557 industry051C.workers.has(p);
+L16283 industry051C.workers.has(p);
+L17402 industry051C.workers.has(p))return false;
+L24614 industry051C.workers.has(p))return false;
+L24679 result.fish=industry051C.caught[0];
+L24706 has(industry051C.workers)||has(industry051C.jobs))
+L26263 industry051C.workers.has(p))return false;
+L26289 function factoryPosition057(site,tribe){
+L26291 return plot061(tribe,"factory");
+L26293 console.warn("DIVINITY 061 factory",e);
+L26294 village061.errors[tribe].set("factory",String(e.message||e));
+L26299 function makeFactory057(site,tribe,position){
+L26301 root.name="V057 臨時建築工場";
+L26425 function disposeFactory057(tribe){
+L26437 for(let i=0;i<2;i++)disposeFactory057(i);
+L26444 function refreshFactory057(r){
+L26497 disposeFactory057(tribe);
+L26504 const position=factoryPosition057(site,tribe);
+L26509 r=makeFactory057(site,tribe,position);
+L26512 refreshFactory057(r);
+L26515 disposeFactory057(tribe);
+L26549 line("建築工場",complete?"工程完成":
+L26582 text("工場顯示提示："+industry057.errors[0],"#e6ae83");
+L26591 nextFactory:[0,0],
+L26883 village058.nextFactory=[0,0];
+L26891 function permanentFactory058(tribe){
+L26900 if(village058.time<village058.nextFactory[tribe])return;
+L26910 const position=factoryPosition057(anchor,tribe);
+L26912 village058.nextFactory[tribe]=village058.time+16;
+L26920 village058.nextFactory[tribe]=village058.time+8;
+L26923 r=makeFactory057(anchor,tribe,position);
+L26924 r.root.name="V058 常設建築工場";
+L26931 refreshFactory057(r);
+L26976 permanentFactory058(tribe);
+L26977 }else if(village058.time>=village058.nextFactory[tribe]){
+L26978 if(instant059.config.factory&&
+L26980 setupFactory059(tribe);
+L26981 village058.nextFactory[tribe]=village058.time+12;
+L26983 permanentFactory058(tribe);
+L26987 instant059.errors[tribe].factory=String(e.message||e);
+L26988 village058.nextFactory[tribe]=village058.time+20;
+L27005 const factory=industry057.records[0];
+L27007 line("常設建築工場",factory?
+L27008 factory.working?"正在配合施工":"已設立":"尋找合適位置");
+L27027 config:{"factory":true,"ranch":true,"both":true,"panel":true},
+L27036 {factory:"等待初始化",ranch:"等待初始化"},
+L27037 {factory:"等待初始化",ranch:"等待初始化"}
+L27040 {factory:"",ranch:""},
+L27041 {factory:"",ranch:""}
+L27075 function setupFactory059(tribe){
+L27079 status.factory="已建立";
+L27080 errors.factory="";
+L27085 status.factory="等待村莊資料";
+L27097 const p=factoryPosition057(anchor,tribe);
+L27106 status.factory="未找到合適平地";
+L27107 village058.nextFactory[tribe]=village058.time+12;
+L27111 const record=makeFactory057(anchor,tribe,selected);
+L27112 record.root.name="V059 初始建築工場";
+L27118 status.factory="已建立";
+L27119 errors.factory="";
+L27122 status.factory="建立失敗";
+L27123 errors.factory=String(e.message||e);
+L27124 console.warn("V059 factory",e);
+L27169 if(instant059.config.factory){
+L27170 if(!setupFactory059(tribe))complete=false;
+L27171 }else instant059.status[tribe].factory="沿用正常建立";
+L27204 const record=kind==="factory"?
+L27213 offset.setLength(kind==="factory"?15:21);
+L27257 const factory=button("定位工場",()=>focusBuilding059("factory"));
+L27278 instant059.panel={root,body,info,factory,ranch,retry,note};
+L27297 "🏭 工場："+(f?"已建立":state.factory)+location(f),
+L27304 if(!f&&errors.factory)lines.push("工場："+errors.factory);
+L27308 ui.factory.disabled=!compatible||!f;
+L27310 ui.factory.style.opacity=ui.factory.disabled?".4":"1";
+L27353 {factory:"等待初始化",ranch:"等待初始化"},
+L27354 {factory:"等待初始化",ranch:"等待初始化"}
+L27357 {factory:"",ranch:""},
+L27358 {factory:"",ranch:""}
+L27385 factory:{label:"建築廠",radius:3.8,min:14,max:44,angle:.35},
+L27420 if(typeof industry051C!=="undefined"){
+L27421 collect061(list,industry051C.mines,5.5);
+L27422 collect061(list,industry051C.shores,3.8);
+L27658 for(const kind of ["factory","ranch","cemetery"]){
+L27662 if(kind==="factory"&&typeof industry057!=="undefined")
+L27768 function factory062A(tribe){
+L27774 const p=getLot062A(tribe,"factory");
+L27781 r=makeFactory057(anchor,tribe,p);
+L27870 ["建築廠","factory",village062A.factories[0]],
+L27898 ["factory",factory062A],
+
+===== 02　中央倉庫及木材接駁 =====
+L9963 stocks:civ051.stocks.map(s=>({
+L10052 civ051.stocks=data.stocks.map(s=>({
+L10067 civ051.stocks=[
+L10293 const storage051D={
+L10381 const pickupX=x+dx*(r+2.4);
+L10382 const pickupZ=z+dz*(r+2.4);
+L10385 !walkable051A(pickupX,pickupZ,.35))continue;
+L10387 if(insideFarm(pickupX,pickupZ,.7))continue;
+L10392 entranceX,entranceZ,pickupX,pickupZ,
+L10615 pickupX:p.pickupX,pickupZ:p.pickupZ,
+L10620 storage051D.sites[tribe]=site;
+L10634 storage051D.fish[tribe]=Math.max(0,Math.min(
+L10635 Math.floor(storage051D.fish[tribe]||0),
+L10638 return storage051D.fish[tribe];
+L10641 function refreshStore051D(){
+L10643 const store=storage051D.sites[i];
+L10648 const wood=Math.max(0,civ051.stocks[i].wood);
+L10688 const store=storage051D.sites[tribe];
+L10703 refreshStore051D();
+L10713 const x=store.pickupX+store.dx*d+store.dz*side;
+L10714 const z=store.pickupZ+store.dz*d-store.dx*side;
+L10718 if(storage051D.sites.some(s=>s&&inStore051D({x,z},s)))continue;
+L10731 const until=storage051D.withdrawn.get(item)||0;
+L10732 return until>storage051D.time;
+L10738 const store=storage051D.sites[0];
+L10748 const stock=civ051.stocks[0];
+L10785 storage051D.withdrawn.set(item,storage051D.time+45);
+L10793 storage051D.fish[0]-=1;
+L10806 refreshStore051D();
+L10814 const store=storage051D.sites[0];
+L10824 const stock=civ051.stocks[0];
+L10889 storage051D.fish=data?.fish?.slice()||[0,0];
+L10890 storage051D.withdrawn=new WeakMap();
+L10891 storage051D.time=0;
+L10892 storage051D.visualTimer=0;
+L10897 refreshStore051D();
+L10901 storage051D.active=true;
+L10902 refreshStore051D();
+L10929 storage051D.time+=dt;
+L10930 storage051D.visualTimer+=dt;
+L10932 if(storage051D.visualTimer>=.45){
+L10933 storage051D.visualTimer=0;
+L10934 refreshStore051D();
+L11436 const stock=civ051.stocks[0];
+L11766 storage051D.sites[0],storage051D.sites[1]
+L11770 refreshStore051D();
+L11774 return storage051D.sites[tribe]||null;
+L11792 civ051.stocks[tribe].wood++;
+L12152 if(civ051.stocks[p.tribe].wood>=80)return [];
+L12766 civ051.stocks[tribe].stone++;
+L12773 storage051D.fish[tribe]++;
+L12825 civ051.stocks[p.tribe].stone>=100
+L13197 for(const s of civ051.stocks){
+L14828 line("🏛️ 倉庫木材",civ051.stocks[0].wood+" 根");
+L16504 const x=store.pickupX+store.dx*forward+store.dz*side;
+L16505 const z=store.pickupZ+store.dz*forward-store.dx*side;
+L16551 if(kind==="fish"&&storage051D.fish[tribe]<1)return false;
+L16558 if(kind==="fish")storage051D.fish[tribe]--;
+L16766 if(!storage051D.sites[p.tribe]){
+L16798 const store=storage051D.sites[p.tribe];
+L16962 refreshStore051D();
+L17781 if(storage051D.sites.some(s=>s&&inStore051D({x,z},s))){
+L17806 if(storage051D.sites.some(s=>s&&
+L22968 ["pickupX","pickupZ"],
+L22981 if(typeof storage051D!=="undefined"){
+L22983 const list=storage051D[key];
+L23323 const store=storage051D.sites[tribe];
+L23324 if(!store||!Number.isFinite(store.pickupX)||
+L23325 !Number.isFinite(store.pickupZ))return false;
+L23326 const origin={x:store.pickupX,z:store.pickupZ};
+L24138 const stock=civ051.stocks[0];
+L24470 const stock=Math.floor(Number(civ051.stocks[tribe][kind])||0);
+L24477 civ051.stocks[j.tribe][j.kind]+=amount;
+L24510 if(refund)refreshStore051D();
+L24524 const stock=civ051.stocks[tribe];
+L24532 refreshStore051D();
+L24677 try{result.wood=Number(civ051.stocks[0]?.wood)||0;}catch(e){}
+L25295 const store=storage051D.sites[tribe];
+L25299 if(!store||!Number.isFinite(store.pickupX)||
+L25300 !Number.isFinite(store.pickupZ)){
+L25314 const stock=civ051.stocks[tribe];
+L25347 Math.hypot(a.agent.x-store.pickupX,a.agent.z-store.pickupZ)-
+L25348 Math.hypot(b.agent.x-store.pickupX,b.agent.z-store.pickupZ)
+L25351 const goal={x:store.pickupX,z:store.pickupZ};
+L25433 const stock=civ051.stocks[j.tribe];
+L25478 refreshStore051D();
+L25492 if(delivered093<amount093){refundBatch093(j,amount093-delivered093);refreshStore051D();}
+L25651 const stock=civ051.stocks[0];
+L25843 civ051.stocks[i].wood+=transit.wood;
+L25844 civ051.stocks[i].stone=0;
+L25859 refreshStore051D();
+L26564 const stock=civ051.stocks[tribe];
+L27051 if(typeof storage051D!=="undefined"&&storage051D.sites)
+L27052 options.push(storage051D.sites[tribe]);
+L27412 if(typeof storage051D!=="undefined")
+L27413 collect061(list,storage051D.sites,6.8);
+L32619 const stock=civ051.stocks[tribe];
+
+===== 03　神之手及物件拿取 =====
+L5537 function startGrab046(item,e){
+L5558 if(!item||grab046.held)return false;
+L5571 a.grabbed046=true;
+L5635 grab046.held=h;
+L5637 grab046.pointerId=e.pointerId;
+L5647 function endGrab046(cancel=false,e=null,landing047=null){
+L5648 if(grab046.held?.type==="wildlife049"){
+L5649 const wildHeld049=grab046.held;
+L5661 const h=grab046.held;
+L5681 a.grabbed046=false;
+L5725 grab046.held=null;
+L5726 grab046.hover=null;
+L5728 const id=grab046.pointerId;
+L5729 grab046.pointerId=null;
+L5814 grab046.held={...item,proxy:item.loose.g};
+L5815 grab046.pointerId=e.pointerId;
+L5827 if(grab046.held&&e.pointerId===grab046.pointerId){
+L5833 if(grab046.held)endGrab046(true);
+L5837 if(grab046.held)endGrab046(true);
+L5841 if(grab046.held)endGrab046(true);
+L5845 if(!grab046.held)return;
+L5857 if(grab046.held)endGrab046(true);
+L5861 function updateGrab046(dt){
+L5862 const h=grab046.held;
+L5912 grab046.lastPick-=dt;
+L5913 if(grab046.lastPick<=0){
+L5914 grab046.lastPick=.16;
+L5915 grab046.hover=pickAll046();
+L5918 const hover=grab046.hover;
+L6030 if(!grab046.held||state.paused||force047.flight)return;
+L6354 const id=grab046.pointerId;
+L6355 grab046.held=null;
+L6356 grab046.pointerId=null;
+L6357 grab046.hover=null;
+L6410 grab046.held=h;
+L6411 grab046.pointerId=null;
+L6552 function updatePhysics047(dt){
+L6556 const h=grab046.held;
+L6608 if(grab046.held&&e.pointerId===grab046.pointerId){
+L6629 if(!grab046.held||state.paused||
+L6630 e.pointerId!==grab046.pointerId)return;
+L6633 const h=grab046.held;
+L7006 if(grab046.held||force047.flight)return;
+L7084 if(grab046.held?.obstacle===t.obstacle||
+L7165 if(grab046.held?.proxy===f.g||
+L7977 grab046.held=h;
+L7978 grab046.pointerId=e.pointerId;
+L8015 grab046.held=null;
+L8016 grab046.hover=null;
+L8019 const id=grab046.pointerId;
+L8020 grab046.pointerId=null;
+L8256 if(grab046.held||force047.flight){
+L8278 if(grab046.held||force047.flight){
+L8363 return !grab046.held&&!force047.flight&&
+L8712 a.grabbed046=false;
+L8887 grab046.hover=null;
+L10678 if(grab046.held||force047.flight)return;
+L10744 if(grab046.held||force047.flight){
+L10980 const h=grab046.held;
+L11029 if(grab046.held||force047.flight)return;
+L11375 if(!grab046.held&&!force047.flight){
+L12253 grab046.held?.obstacle!==o&&
+L12524 if(!grab046.held&&!force047.flight){
+L13233 if(!grab046.held&&!force047.flight){
+L14290 return grab046.held?.obstacle===o||
+L17699 if(grab046.held?.obstacle===o||
+L19673 const hover=grab046.hover;
+L19675 const a=!grab046.held&&!force047.flight&&
+L25506 const held=grab046.held;
+L25537 grab046.held||force047.flight||
+L25634 if(!grab046.held&&!force047.flight){
+L28695 if(grab046.held||force047.flight){
+
+===== 04　存檔及讀檔接駁 =====
+L4646 function save(manual=false){
+L4675 localStorage.setItem(
+L4676 SAVEKEY,JSON.stringify(data)
+L4687 function load(){
+L4691 const raw=localStorage.getItem(SAVEKEY);
+L4695 const d=JSON.parse(raw);
+L4800 localStorage.removeItem(SAVEKEY);
+L5371 function restoreObstacle046(o,x,z){
+L8377 return JSON.stringify({
+L8706 function restoreAgent050(a,data){
+L8722 function restoreLoose050(data){
+L8977 const text=JSON.stringify(d);
+L9293 const d=JSON.parse(text);
+L10038 function restoreCiv051(data){
+L10886 function restoreStore051D(data){
+L11545 function restoreLogistics051A(data){
+L12437 function restoreLabor051B(data){
+L13121 function restoreIndustry051C(data){
+L13504 function restoreGrowth051E(data){
+L13865 function restoreLife051G(data){
+L14735 function restoreTimber051G1(data){
+L15269 function restoreForest051G2(data){
+L16075 function restoreHome051G3(data){
+L17035 function restoreMeals051G4(data){
+L18095 function restoreLeisure051G5(data){
+L19257 function restoreEmotions052(data){
+L20714 function restoreWitness052B(data){
+L21624 function restoreFaith052C(data){
+L22754 function restoreSacred052D(data){
+L24275 function restoreExpansion053(data){
+L24721 localStorage.setItem(w.key,JSON.stringify({
+L24735 const saved=JSON.parse(localStorage.getItem(w.key)||"null");
+L25813 function restoreSupply053A(data){
+L28327 function restoreBuild053B(data){
+L28973 function restoreHousing053C(data){
+L30077 structuredClone(v):JSON.parse(JSON.stringify(v));
+L30687 function restoreGenerations054B(data){
+L31709 function restoreNewLife054E(data){
+L32287 function restoreLegacy054H(data){
+L34093 function restoreEconomy055C(data){
+
+===== 05　住宅施工與材料運輸 =====
+L23790 const need=Number(expansion053.types.house.wood);
+L23814 " · 木材 "+site.wood+"/"+expansion053.types.house.wood:
+L24033 function reviewExpansion053(tribe){
+L24091 function updateExpansion053(dt){
+L24134 function overviewExpansion053(parent){
+L24137 const type=expansion053.types.house;
+L24226 function snapshotExpansion053(){
+L24241 function validateExpansion053(data){
+L24275 function restoreExpansion053(data){
+L24383 function activeSupply053A(tribe){
+L24471 const missing=expansion053.types.house[kind]-site[kind]-
+L24485 function cancelSupply053A(p,refund=true){
+L24553 if(!activeSupply053A(tribe)){
+L24569 const type=expansion053.types.house;
+L24577 function reservedSupply053A(tribe,kind,except=null){
+L24587 function wantsSupply053A(tribe,kind,except=null){
+L24594 expansion053.types.house[kind]);
+L25293 function assignSupply053A(tribe){
+L25297 if(!site||!activeSupply053A(tribe))return;
+L25330 expansion053.types.house[a]-
+L25332 expansion053.types.house[b]
+L25392 !activeSupply053A(j.tribe)||
+L25461 const need093=Math.max(0,Math.floor(expansion053.types.house[j.kind]-site[j.kind]-reservedSupply053A(j.tribe,j.kind,p)));
+L25483 if(site[j.kind]>=expansion053.types.house[j.kind]){
+L25489 const delivered093=Math.max(0,Math.min(amount093,Math.floor(expansion053.types.house[j.kind]-site[j.kind])));
+L25505 function trackHandSupply053A(){
+L25526 function acceptHandSupply053A(dt){
+L25536 if(!site||!activeSupply053A(0)||
+L25597 function updateSupply053A(dt){
+L25652 const type=expansion053.types.house;
+L25751 function snapshotSupply053A(){
+L25771 function validateSupply053A(data,plans){
+L25813 function restoreSupply053A(data){
+L26094 function lockedBuild053B(tribe){
+L26099 function isBuilder053B(p){
+L26170 function destroyBuild053B(tribe){
+L26184 function createBuild053B(site,seconds=0){
+L26218 function stopBuilder053B(p){
+L26247 function eligibleBuilder053B(p){
+L26492 const active=site&&activeSupply053A(tribe)&&
+L26895 const active=site&&activeSupply053A(tribe)&&
+L27965 function assignBuilder053B(tribe){
+L27967 if(!site||!activeSupply053A(tribe)||site.wood<12){
+L27970 const pr=createBuild053B(site);
+L28026 function wfAdvanceBuild(tribe,step){
+L28080 function updateBuilder053B(p,j,dt){
+L28167 function updateBuild053B(dt){
+L28223 function overviewBuild053B(nodes,line,text){
+L28272 function snapshotBuild053B(){
+L28283 function validateBuild053B(data,sites){
+L28308 function clearBuild053B(){
+L28327 function restoreBuild053B(data){
+L28344 const pr=createBuild053B(site,saved.seconds);
+
+===== FUNCTION DECLARATIONS =====
+L360 showLoad
+L398 loadStage
+L498 startDivinity
+L501 livingWorld096
+L508 paused
+L512 resetClocks
+L519 stopTimer
+L535 simulate
+L568 account
+L579 pulse
+L584 fallback
+L589 startTimer
+L613 visibility
+L650 suspend
+L698 random
+L703 rnd
+L770 material
+L782 mesh
+L796 box
+L804 ball
+L812 cyl
+L820 group
+L829 notify
+L898 originalTerrain046
+L1004 waterDistance
+L1038 baseTerrain062A
+L1063 terrainColor
+L1082 prepareLots062A
+L1147 terrain
+L1236 bucketKey
+L1241 addObstacle
+L1256 nearby
+L1280 blocked
+L1295 nearVillage
+L1306 house
+L1338 temple
+L1485 batch
+L1530 placeInstance
+L1549 plantTree
+L1592 capacity072
+L1599 forestDensity072
+L1607 ecoPoint072
+L1613 ecoBounds072
+L1644 ecoTree072
+L1661 ecoRock072
+L1742 indexOf
+L1750 cellX
+L1751 cellZ
+L1753 rebuildNavigation
+L1870 nearestCell
+L1912 findPath
+L2067 makeAgent
+L2094 buildModelSystem
+L2096 mat
+L2110 node
+L2116 shape
+L2125 el
+L2128 wolf
+L2220 human
+L2246 humanAnimation051G6
+L2424 uprightModel
+L2432 mat
+L2442 node
+L2448 shape
+L2457 ball
+L2652 createWolf
+L2703 createVillager
+L2756 chooseTarget
+L2811 canStand
+L2845 updateAgent
+L3105 moveCamera
+L3147 visit
+L3169 selectPower
+L3201 particles
+L3242 lightning
+L3300 center070
+L3304 radiusAt071
+L3312 inside070
+L3318 domainPoints070
+L3331 homeKeys071
+L3357 completedHomes070
+L3361 baseline070
+L3367 recalculate071
+L3410 redraw071
+L3432 information071
+L3459 updateDomain070
+L3496 drawInfluenceMap071
+L3518 grabPosition070
+L3539 cast
+L3676 updatePointer
+L3684 getGround
+L3832 farmSuitable
+L3853 createFarm
+L3902 refreshFarm
+L3980 insideFarm
+L3987 collectFarm
+L4006 updateFarms
+L4025 farmMiracle
+L4044 farmAtPointer
+L4051 manualHarvest
+L4063 createGodHand
+L4078 ell
+L4086 joint
+L4149 updateHand
+L4226 updateFarmHUD
+L4255 spiritMood
+L4267 setSpiritAction
+L4289 spiritPet
+L4295 spiritThunder
+L4302 chooseSpiritAction
+L4381 updateSpirit
+L4449 debugRing
+L4488 updateDebugPath
+L4571 marker
+L4587 drawMap
+L4646 save
+L4687 load
+L4966 updateHUD
+L5035 updateEnvironment
+L5083 updateParticles
+L5114 animate
+L5308 key046
+L5312 getInstance046
+L5318 instancePos046
+L5323 rebuildGrabIndex046
+L5353 invalidate046
+L5358 removeObstacle046
+L5371 restoreObstacle046
+L5380 navigation046
+L5392 prepareRay046
+L5404 hitGround046
+L5409 pick046
+L5497 canPlace046
+L5537 startGrab046
+L5647 endGrab046
+L5743 pickAll046
+L5772 pickOriginal049
+L5861 updateGrab046
+L5937 updateIrrigation046
+L5949 hideTakenCrops046
+L5959 grabTreeIndexUpdate046
+L6021 resetMeasure047
+L6029 measure047
+L6071 strength047
+L6077 launchVector047
+L6090 makeReactionRig047
+L6096 material
+L6125 joint
+L6131 ball
+L6193 animateReaction047
+L6250 prepareHeld047
+L6262 hidePanel047
+L6267 clearHeld047
+L6277 displayPower047
+L6319 beginThrow047
+L6371 safeLanding047
+L6391 settle047
+L6447 obstacleHit047
+L6487 stepFlight047
+L6552 updatePhysics047
+L6658 random048
+L6676 material048
+L6685 object048
+L6695 box048
+L6699 bridgeNear048
+L6704 createBridge048
+L6745 makeFall048
+L6856 makeFlower048
+L6912 createNatureParticles048
+L6958 animateParticles048
+L6993 treeGrowthMatrix048
+L7003 attemptSeed048
+L7080 growTrees048
+L7135 updateNaturePanel048
+L7159 updateNature048
+L7225 wildlifeDefinitions049
+L7251 createWildlifeBuilder049
+L7258 mat
+L7267 node
+L7274 shape
+L7284 ball
+L7288 create
+L7479 animateWild049
+L7565 rand049
+L7570 landOK049
+L7583 fishOK049
+L7588 habitat049
+L7596 nearestHabitat049
+L7613 spawn049
+L7732 renderEco072
+L7771 scareWild049
+L7785 decideWild049
+L7840 updateWildAgent049
+L7938 pickWild049
+L7960 grabWild049
+L7985 finishWild049
+L8035 settleWild049
+L8062 updateWildPanel049
+L8100 updateWildlife049
+L8129 modelHeight049A
+L8153 calibrateAnimal049A
+L8182 applyWorldScale049A
+L8331 invariant050
+L8335 finite050
+L8339 vector050
+L8343 validVector050
+L8348 numeric050
+L8356 applyNumeric050
+L8362 safeWorld050
+L8368 worldFingerprint050
+L8391 packBatch050
+L8402 packAgent050
+L8409 batchName050
+L8416 packLoose050
+L8431 captureWorld050
+L8521 validateWorld050
+L8550 checkAgent
+L8706 restoreAgent050
+L8722 restoreLoose050
+L8757 applyWorld050
+L8895 loadWorld050
+L8916 openDB050
+L8955 dbAction050
+L8974 exportWorld050
+L9109 status050
+L9115 actionButton050
+L9122 summary050
+L9137 task050
+L9149 refreshSlots050
+L9238 openMemory050
+L9255 closeMemory050
+L9325 updateMemory050
+L9403 tribeOf051
+L9440 food051
+L9445 eat051
+L9458 hour051
+L9462 schedule051
+L9481 simulatePerson051
+L9580 bar051
+L9587 renderPanel051
+L9613 adultState056B
+L9622 adultJob056B
+L9635 adultRoster056B
+L9695 adultSnapshot056B
+L9708 adultCreate056B
+L9755 adultRemove056B
+L9784 adultPrepare056B
+L9802 adultPromote056B
+L9880 adultUpdate056B
+L9907 adultInfo056B
+L9939 snapshotCiv051
+L9977 validateCiv051
+L10038 restoreCiv051
+L10103 updateCivilization051
+L10173 material051A
+L10182 mesh051A
+L10192 cube051A
+L10196 walkable051A
+L10211 depotSite051A
+L10236 createDepot051A
+L10314 block051D
+L10318 tube051D
+L10322 shape051D
+L10326 findStoreSite051D
+L10418 createGreatStore051D
+L10624 inStore051D
+L10632 normalizeFish051D
+L10641 refreshStore051D
+L10677 manualDelivery051D
+L10710 pickupPosition051D
+L10730 unavailable051D
+L10735 withdrawStore051D
+L10813 storageStats051D
+L10864 snapshotStore051D
+L10874 validateStore051D
+L10886 restoreStore051D
+L10900 startStore051D
+L10926 updateStore051D
+L10944 disableWorker051A
+L10967 stopLogistics051A
+L10974 isLooseFood051A
+L10979 handBusyItem051A
+L10989 owner051A
+L10999 deliver051A
+L11028 scanDelivery051A
+L11055 clearLine051A
+L11071 route051A
+L11083 push
+L11094 pop
+L11160 assignWorker051A
+L11218 updateWorker051A
+L11351 updateLogistics051A
+L11392 hasJob051A
+L11414 statsLogistics051A
+L11434 renderOwnCivilization051A
+L11545 restoreLogistics051A
+L11586 createLogModel051B
+L11590 part
+L11616 makeLog051B
+L11627 makeWheat051B
+L11658 openDrop051B
+L11674 warehouseSite051B
+L11708 createWarehouse051B
+L11769 updateWarehouses051B
+L11773 resourceDepot051B
+L11777 deliverWood051B
+L11803 scanResources051B
+L11807 createEquipment051B
+L11819 box
+L11888 updateEquipment051B
+L11918 treeKey051B
+L11930 wfFailed
+L11941 wfRemember
+L11953 wfPositions
+L11958 accept
+L12009 wfAssignIndustry
+L12057 wfOverview
+L12091 endLabor051B
+L12109 ownFarm051B
+L12115 findFarmWork051B
+L12145 findWoodWork051B
+L12190 assignLabor051B
+L12244 validLabor051B
+L12258 completeLabor051B
+L12283 updateLaborWorker051B
+L12386 snapshotLabor051B
+L12402 validateLabor051B
+L12437 restoreLabor051B
+L12479 laborStats051B
+L12502 updateLabor051B
+L12568 rock051C
+L12572 base051C
+L12577 suitable051C
+L12592 searchMine051C
+L12596 torch051C
+L12621 buildMine051C
+L12625 searchShore051C
+L12681 buildStonePile051C
+L12685 refreshStone051C
+L12689 makeSpecial051C
+L12692 part
+L12747 deliverSpecial051C
+L12785 resourceText051C
+L12792 deliveryText051C
+L12799 assignIndustry051C
+L12837 disposeFishing051C
+L12850 finishIndustry051C
+L12866 fishingVisual051C
+L12909 updateIndustryWorker051C
+L13076 snapshotIndustry051C
+L13092 validateIndustry051C
+L13121 restoreIndustry051C
+L13170 industryStats051C
+L13187 normalizeResources075
+L13202 woodReady075
+L13206 updateIndustry051C
+L13301 growthAt051E
+L13327 metric051E
+L13364 rate051E
+L13377 finiteHeight051E
+L13389 humanHeight051E
+L13409 initializeGrowth051E
+L13444 applyScale051E
+L13470 formatDuration051E
+L13482 snapshotGrowth051E
+L13490 validateGrowth051E
+L13504 restoreGrowth051E
+L13558 toggleGrowth051E
+L13585 meter051E
+L13593 row051E
+L13599 renderGrowth051E
+L13675 updateGrowth051E
+L13751 position051G
+L13764 lifeEntries051G
+L13776 createLife051G
+L13792 syncLife051G
+L13799 timeLife051G
+L13809 noteLife051G
+L13819 snapshotLife051G
+L13834 validateLife051G
+L13865 restoreLife051G
+L13923 lineLife051G
+L13933 renderOriginalLife052A
+L14046 toggleLife051G
+L14074 updateLife051G
+L14230 indexTimber051G1
+L14253 treeParts051G1
+L14289 busyTree051G1
+L14294 bannedTree051G1
+L14303 timberSize051G1
+L14309 timberYield051G1
+L14313 timberHits051G1
+L14317 makeStump051G1
+L14337 axe051G1
+L14354 effects051G1
+L14360 bindVisual051G1
+L14372 startTimber051G1
+L14428 harvestTimber051G1
+L14439 releaseTimber051G1
+L14444 finishTimber051G1
+L14509 updateTimber051G1
+L14606 writeVisual051G1
+L14631 undoTreeDisplay051G1
+L14696 snapshotTimber051G1
+L14706 validateTimber051G1
+L14735 restoreTimber051G1
+L14804 renderTimber051G1
+L14808 line
+L14860 toggleTimber051G1
+L14925 durationForest051G2
+L14936 newForest051G2
+L14948 stepForest051G2
+L14959 decorateForest051G2
+L15048 displayForest051G2
+L15074 syncForest051G2
+L15092 finishForest051G2
+L15121 calculateForest051G2
+L15201 allowForest051G2
+L15223 snapshotForest051G2
+L15239 validateForest051G2
+L15269 restoreForest051G2
+L15305 durationText051G2
+L15313 renderForest051G2
+L15329 line
+L15375 updateForest051G2
+L15450 homeKey051G3
+L15454 homeHour051G3
+L15460 registerHomes051G3
+L15512 homeRecord051G3
+L15516 personKey051G3
+L15520 createRecord051G3
+L15543 currentNight051G3
+L15547 unavailable051G3
+L15552 hasTask051G3
+L15560 lockHome051G3
+L15569 wantsHome051G3
+L15576 hideHome051G3
+L15599 showHome051G3
+L15616 clearRoute051G3
+L15632 resetPerson051G3
+L15643 allocateHomes051G3
+L15722 entrance051G3
+L15758 planHome051G3
+L15799 retryHome051G3
+L15809 statusHome051G3
+L15824 updateLights051G3
+L15860 simulateHome051G3
+L15874 updateHome051G3
+L16022 snapshotHome051G3
+L16036 validateHome051G3
+L16075 restoreHome051G3
+L16081 renderHome051G3
+L16098 section
+L16105 line
+L16199 mealStats051G4
+L16206 mealDay051G4
+L16210 mealSlot051G4
+L16217 newMealRecord051G4
+L16245 syncMeals051G4
+L16264 mealRecord051G4
+L16268 mealBusy051G4
+L16273 mealAgentBusy051G4
+L16278 workBusy051G4
+L16286 mealNight051G4
+L16300 mealUnavailable051G4
+L16307 foodModel051G4
+L16336 removeMealModel051G4
+L16341 drawMeal051G4
+L16382 mealName051G4
+L16386 mealStatus051G4
+L16402 clearMeal051G4
+L16429 pauseMeal051G4
+L16445 requestMeal051G4
+L16464 opening051G4
+L16493 diningPoint051G4
+L16522 chooseMeal051G4
+L16535 issueMeal051G4
+L16609 finishMeal051G4
+L16638 moveMeal051G4
+L16696 retryMeal051G4
+L16720 updateOneMeal051G4
+L16917 updateMeals051G4
+L16966 snapshotMeals051G4
+L16990 validateMeals051G4
+L17035 restoreMeals051G4
+L17080 renderMeals051G4
+L17098 section
+L17105 line
+L17210 bubbleTexture051G5
+L17246 makeBubble051G5
+L17260 disposeBubble051G5
+L17269 showBubble051G5
+L17300 bondKey051G5
+L17304 score051G5
+L17308 relation051G5
+L17316 socialText051G5
+L17323 newLeisure051G5
+L17348 syncLeisure051G5
+L17366 leisureHours051G5
+L17370 statusLeisure051G5
+L17390 leisureAvailable051G5
+L17414 startLeisure051G5
+L17432 releaseLeisure051G5
+L17465 stopSession051G5
+L17503 cancelLeisure051G5
+L17511 planLeisure051G5
+L17523 moveLeisure051G5
+L17577 startChat051G5
+L17632 updateChat051G5
+L17696 validShadeTree051G5
+L17713 startShade051G5
+L17766 startWalk051G5
+L17801 startRest051G5
+L17814 chooseLeisure051G5
+L17861 updateSolo051G5
+L17926 updateLeisure051G5
+L18023 snapshotLeisure051G5
+L18046 validateLeisure051G5
+L18095 restoreLeisure051G5
+L18138 renderLeisure051G5
+L18153 section
+L18162 line
+L18177 bar
+L18275 makeWarmTexture051G6A
+L18295 buildHomeEnvironment051G6A
+L18394 disposeHomeEnvironment051G6A
+L18406 syncHomes051G6A
+L18429 countResidents051G6A
+L18440 updatePuffs051G6A
+L18476 updateResidential051G6A
+L18511 villagePose051G6
+L18553 updateVillage051G6
+L18586 renderVillage051G6
+L18590 section
+L18597 line
+L18640 resetVillage051G6
+L18680 clampEmotion052
+L18684 initialEmotion052
+L18711 syncEmotion052
+L18725 emotionTime052
+L18747 eventEmotion052
+L18782 moodEmotion052
+L18809 opinionEmotion052
+L18824 emotionMeal052
+L18841 emotionChat052
+L18862 emotionRest052
+L18877 emotionGrab052
+L18892 emotionRelease052
+L18909 emotionLaunch052
+L18919 emotionCollision052
+L18934 emotionFall052
+L18939 emotionSettle052
+L18983 emotionHealing052
+L19007 emotionThunder052
+L19027 simulateEmotion052
+L19091 approach
+L19115 updateEmotions052
+L19166 snapshotEmotions052
+L19190 validateEmotions052
+L19205 checkMemories
+L19257 restoreEmotions052
+L19305 renderEmotions052
+L19319 section
+L19326 line
+L19341 bar
+L19353 mean
+L19387 memories
+L19468 reactionTexture052A
+L19504 showIcon052A
+L19537 reactionAllowed052A
+L19562 beginReaction052A
+L19610 eventIcon052A
+L19619 reactionPose052A
+L19661 updateInfluence052A
+L19749 markGift052A
+L19759 deliveredGift052A
+L19800 resetInfluence052A
+L19821 uiNode052A
+L19830 uiButton052A
+L19847 uiSection052A
+L19855 uiLine052A
+L19867 uiMeter052A
+L19892 uiFold052A
+L19919 uiOverview052A
+L19986 uiEmotion052A
+L20014 originalMemories052B
+L20111 ensureNav052A
+L20144 move
+L20176 capturePanel052A
+L20184 renderLife051G
+L20224 subset
+L20342 witnessRecord052B
+L20351 witnessName052B
+L20357 bondWitness052B
+L20366 friendWeight052B
+L20374 awakeWitness052B
+L20387 lineWitness052B
+L20456 trimWitness052B
+L20472 receiveWitness052B
+L20533 publishWitness052B
+L20590 chatWitness052B
+L20635 saveWitness052B
+L20660 validateWitness052B
+L20714 restoreWitness052B
+L20742 uiMemories052A
+L20913 setupHotbar052B
+L20948 visible
+L20955 panels
+L20976 paint
+L20992 observeKey
+L21112 refresh
+L21146 personalFaith052C
+L21170 faithGoal052C
+L21193 recordFaith052C
+L21214 findTemple052C
+L21233 distanceTemple052C
+L21241 eligibleFaith052C
+L21274 cancelFaith052C
+L21280 beginFaith052C
+L21298 completeFaith052C
+L21350 syncDayFaith052C
+L21363 updateFaith052C
+L21473 poseFaith052C
+L21491 overviewFaith052C
+L21522 add
+L21549 personalPanelFaith052C
+L21568 snapshotFaith052C
+L21593 validateFaith052C
+L21624 restoreFaith052C
+L21668 buildFlatTail052E
+L21702 tint
+L21819 surface
+L21865 details
+L21930 animateFlatTail052E
+L21942 buildGecko052D
+L21968 mat
+L21993 part
+L22003 group
+L22099 animate
+L22153 manaRate052D
+L22166 sacredSlots052D
+L22192 freeSlot052D
+L22204 releaseVisit052D
+L22229 tryVisit052D
+L22303 updateVisit052D
+L22416 resetVisits052D
+L22429 findRivalTemple052D
+L22450 guardianClear052D
+L22466 guardianSpawn052D
+L22483 createRival052D
+L22523 guardianRoute052D
+L22539 chooseGuardian052D
+L22610 updateGuardian052D
+L22690 updateSacred052D
+L22718 snapshotSacred052D
+L22733 validateSacred052D
+L22754 restoreSacred052D
+L22793 overviewSacred052D
+L22796 line
+L22870 planningMaterial053
+L22887 housingDemand053
+L22926 villageCenter053
+L22936 storePoints053
+L22939 add
+L22991 inspectSite053
+L23075 accessibleSite053
+L23105 clearMarker053
+L23114 drawMarker053
+L23133 pos
+L23140 item
+L23221 homes074
+L23227 scanRadius074
+L23238 siteScore074
+L23271 travelBudget074
+L23292 registeredHomes074
+L23309 refreshInfluence074
+L23322 access074
+L23352 showSettlement074
+L23371 renderSettlement074
+L23436 beginScan053
+L23442 add
+L23483 stepScan053
+L23556 getDivineHousing090
+L23572 safeDomain
+L23576 ready
+L23581 footprint
+L23585 inside
+L23606 validate
+L23627 ground
+L23659 ghost
+L23665 add
+L23682 showGhost
+L23688 disposeGhost
+L23694 removeVisual
+L23698 clearSession
+L23705 closePlacement
+L23712 startPlacement
+L23720 submit
+L23736 createInfo091
+L23740 row
+L23771 renderInfo091
+L23805 drawQueue
+L23826 btn
+L23846 protect
+L23858 dispatch
+L23912 tick
+L23941 prepare
+L23971 toggle
+L23981 updatePreview
+L24033 reviewExpansion053
+L24091 updateExpansion053
+L24134 overviewExpansion053
+L24142 line
+L24148 text
+L24226 snapshotExpansion053
+L24241 validateExpansion053
+L24275 restoreExpansion053
+L24349 materialModel053A
+L24353 add
+L24383 activeSupply053A
+L24390 makeSite053A
+L24402 removeSupplyVisual053A
+L24410 refreshSupplyVisual053A
+L24426 place
+L24459 cargo093
+L24463 assignBatch093
+L24475 refundBatch093
+L24479 validTransit093HF2
+L24485 cancelSupply053A
+L24513 releaseSite053A
+L24536 syncSupplySite053A
+L24577 reservedSupply053A
+L24587 wantsSupply053A
+L24597 suitableCarrier053A
+L24647 people077RC2
+L24653 age077RC2
+L24664 adult077RC2
+L24670 count077RC2
+L24675 resource077RC2
+L24690 busy077RC2
+L24699 has
+L24718 persist077RC2
+L24729 load077RC2
+L24750 nativeAge077RC3
+L24771 roster078D3
+L24791 eligibility078D3
+L24807 eligibility077RC3
+L24813 capacity077RC3
+L24832 controls077RC3
+L24850 apply077RC2
+L24903 housingOriginal079
+L24939 familyPanel079
+L24992 housingPanel078D4
+L24997 draw077RC2
+L25104 click077RC3
+L25156 init077RC2
+L25293 assignSupply053A
+L25387 updateCarrier053A
+L25505 trackHandSupply053A
+L25526 acceptHandSupply053A
+L25597 updateSupply053A
+L25649 supplyOverview053A
+L25751 snapshotSupply053A
+L25771 validateSupply053A
+L25813 restoreSupply053A
+L25869 buildingStage053B
+L25878 materialUse053B
+L25900 buildHouseStages053B
+L25911 material
+L25922 piece
+L26009 setProgress
+L26038 dispose
+L26081 constructionProgress053B
+L26090 constructionUsed053B
+L26094 lockedBuild053B
+L26099 isBuilder053B
+L26103 hammer053B
+L26106 piece
+L26125 emitDust053B
+L26152 updateDust053B
+L26170 destroyBuild053B
+L26184 createBuild053B
+L26218 stopBuilder053B
+L26247 eligibleBuilder053B
+L26289 factoryPosition057
+L26299 makeFactory057
+L26312 material
+L26321 part
+L26330 box
+L26425 disposeFactory057
+L26436 resetIndustry057
+L26444 refreshFactory057
+L26470 updateIndustry057
+L26525 overviewIndustry057
+L26598 planar058
+L26608 ranchSite058
+L26612 createRanch058
+L26621 mat
+L26628 box
+L26637 ground
+L26641 fence
+L26714 animal
+L26789 random058
+L26794 animalSpace058
+L26811 updateAnimal058
+L26867 removeRanch058
+L26879 resetVillage058
+L26891 permanentFactory058
+L26941 updateVillage058
+L27003 overviewVillage058
+L27045 centerVillage059
+L27058 worldReady059
+L27075 setupFactory059
+L27129 setupRanch059
+L27158 spawnInstant059
+L27185 cameraPair059
+L27203 focusBuilding059
+L27223 createPanel059
+L27248 button
+L27281 refreshPanel059
+L27293 location
+L27317 bootInstant059
+L27327 scheduleInstant059
+L27330 tryStart
+L27344 resetInstant059
+L27390 point061
+L27399 collect061
+L27410 obstacles061
+L27446 plot061
+L27524 material061
+L27534 cemetery061
+L27554 box
+L27621 refreshPanel061
+L27689 boot061
+L27697 next
+L27714 reset061
+L27750 getLot062A
+L27759 fixed062A
+L27768 factory062A
+L27791 ranch062A
+L27811 grave062A
+L27829 attached062A
+L27838 display062A
+L27892 startVillage062A
+L27926 resetVillage062A
+L27944 installSceneHook062A
+L27965 assignBuilder053B
+L28026 wfAdvanceBuild
+L28064 builderPose053B
+L28080 updateBuilder053B
+L28167 updateBuild053B
+L28223 overviewBuild053B
+L28272 snapshotBuild053B
+L28283 validateBuild053B
+L28308 clearBuild053B
+L28327 restoreBuild053B
+L28374 dynamicHomes053C
+L28380 removeEntry053C
+L28416 makeSmoke053C
+L28454 createPermanent053C
+L28561 moveResident053C
+L28581 residentAvailable053C
+L28596 balanceResidents053C
+L28657 canFinish053C
+L28702 hideConstructionMarker053C
+L28718 finishHouse053C
+L28811 updatePermanentSmoke053C
+L28838 updateHousing053C
+L28895 snapshotHousing053C
+L28906 validateHousing053C
+L28973 restoreHousing053C
+L29016 overviewHousing053C
+L29154 stableSettlement053D
+L29163 localSettlement053D
+L29170 propSettlement053D
+L29196 decorateSettlement053D
+L29230 roadSafe053D
+L29241 roadEdge053D
+L29262 buildRibbon053D
+L29338 roadJob053D
+L29362 advanceRoad053D
+L29452 queueRoads053D
+L29503 clearSettlement053D
+L29516 refreshSettlement053D
+L29527 updateSettlement053D
+L29584 settlementTime053D
+L29594 settlementOverview053D
+L29659 getGeneration054B
+L29682 seedLife054B
+L29687 identityLife054B
+L29691 pairKey054B
+L29695 lifeName054B
+L29699 createLife054B
+L29713 ageFromBirth079
+L29718 ageAtDay079
+L29728 currentAge054B
+L29733 ageStage054B
+L29745 friendStage054B
+L29754 dateLife054B
+L29758 initializeLife054B
+L29790 lifeRecord054B
+L29794 personLife054B
+L29798 eventLife054B
+L29826 advanceCalendar054B
+L29853 getRelation054B
+L29881 eligibleSocial054B
+L29893 closeSocial054B
+L29910 compatibility054B
+L29916 heartTexture054B
+L29944 spawnHeart054B
+L29974 clearHearts054B
+L29985 updateHearts054B
+L30009 related056BP1
+L30011 ancestors
+L30037 kinGuard056BP1
+L30044 checkRoster056BP1
+L30055 populationTest056BP1
+L30058 test
+L30066 require
+L30069 reject
+L30075 clone
+L30211 showPopulationTest056BP1
+L30238 button
+L30274 populationButton056BP1
+L30289 progressRelation054B
+L30392 socialTick054B
+L30415 keepCouple054B
+L30430 householdReady054B
+L30441 joinHousehold054B
+L30494 householdTick054B
+L30513 updateGenerations054B
+L30553 snapshotGenerations054B
+L30575 validateGenerations054B
+L30598 validateEvent
+L30687 restoreGenerations054B
+L30732 overviewGenerations054B
+L30749 element
+L30758 section
+L30775 info
+L30918 stage054E
+L30924 lifeWorld054E
+L30952 childAge054E
+L30957 childIndex054E
+L30961 recordNewLife054E
+L30974 familyParents054E
+L30991 household054E
+L30998 childBeds054E
+L31005 availableBed054E
+L31009 childName054E
+L31027 beginPregnancy054E
+L31087 birth054E
+L31132 processNewDay054E
+L31164 syncFamilyHomes054E
+L31184 materialChild054E
+L31196 buildChild054E
+L31224 add
+L31325 childSafe054E
+L31334 safeSegment054E
+L31355 childPoint054E
+L31362 entrance054E
+L31374 childTarget054E
+L31404 updateChild054E
+L31520 updateNewLife054E
+L31584 snapshotNewLife054E
+L31597 validateNewLife054E
+L31631 validateParents
+L31709 restoreNewLife054E
+L31740 overviewNewLife054E
+L31755 element
+L31764 section
+L31781 info
+L31918 pressure054H
+L31930 getLegacy054H
+L31945 independent054H
+L31949 familyExtra054H
+L31956 homeLoad054H
+L31977 freeBed054H
+L31987 population054H
+L32030 legacyEvent054H
+L32048 checkMilestones054H
+L32098 moveIndependent054H
+L32166 updateLegacy054H
+L32212 siblingLabel054H
+L32224 snapshotLegacy054H
+L32234 validateLegacy054H
+L32287 restoreLegacy054H
+L32313 overviewLegacy054H
+L32322 element
+L32329 section
+L32346 info
+L32550 foodLevel055C
+L32568 mealSlots055C
+L32571 budget055C
+L32588 getEconomy055C
+L32614 timeEconomy055C
+L32618 resourceEconomy055C
+L32628 childEconomy055C
+L32650 speedEconomy055C
+L32658 takeFamilyFood055C
+L32674 consumeMeal055C
+L32698 processFood055C
+L32747 ledgerEmpty055E
+L32760 ledgerValid055E
+L32784 ledgerCopy055E
+L32793 ledgerObserve055E
+L32824 ledgerSample055E
+L32832 ledgerClose055E
+L32846 ledgerNext055E
+L32851 ledgerSafe055E
+L32864 ledgerRestore055E
+L32891 ledgerSnapshot055E
+L32901 ledgerPanel055E
+L32912 meter
+L32925 averages
+L32934 showLedger
+L33089 closeEconomyDay055C
+L33121 economicStats055C
+L33171 jobAvailable055C
+L33190 setJob055C
+L33203 limit055D
+L33207 trend055D
+L33209 average
+L33221 policy055D
+L33228 scores055D
+L33265 ensureAdaptive055D
+L33270 adaptivePanel055D
+L33322 jobDemand055C
+L33328 shouldKeep055C
+L33347 quotaPeople056A
+L33351 quotaCounts056A
+L33359 quotaState056A
+L33373 quotaTargets056A
+L33378 quotaPlan056A
+L33393 quotaClearTemps056A
+L33403 quotaSet056A
+L33417 quotaUpdate056A
+L33455 quotaSnapshot056A
+L33465 quotaValidate056A
+L33477 quotaRestore056A
+L33495 quotaPreset056A
+L33503 quotaOpen056A
+L33512 el
+L33518 btn
+L33577 set
+L33625 install
+L33669 render
+L33745 quotaPanel056A
+L33772 adjustWork055C
+L33856 initializeEconomy055C
+L33873 updateEconomy055C
+L33962 snapshotEconomy055C
+L33989 validateEconomy055C
+L34093 restoreEconomy055C
+L34129 overviewEconomy055C
+L34138 el
+L34145 info
+L34151 fold

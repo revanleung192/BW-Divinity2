@@ -1,0 +1,768 @@
+﻿DIVINITY 097 · 03　神之手及物件拿取
+SOURCE: Divinity_V0.9.6_DEV_HF1.html
+KEYWORD HITS: 72
+SOURCE CONTEXT EXCERPTS — NOT A FULL PARSE
+
+
+// ===== L5530 =====
+
+  if(h.type==="human"&&
+     clearance[indexOf(p.x,p.z)]<radius+.15)return false;
+
+  return true;
+ }
+
+ function startGrab046(item,e){
+     if(item){
+      const point070=grabPosition070(item);
+      if(!point070){
+       notify("無法確認物件位置");
+       return false;
+      }
+      if(!inside070(point070.x,point070.z)){
+
+// ===== L5551 =====
+     return false;
+    }
+
+if(item&&item.type==="wildlife049"){
+     return grabWild049(item,e);
+    }
+
+  if(!item||grab046.held)return false;
+  if(item.type==="beast"||item.type==="building")return false;
+
+  const h={...item,original:null,proxy:null,parts:[]};
+
+  if(h.type==="human"){
+   const a=h.agent;
+     if(a.leisure051G5){
+      const rLeisureGrab051G5=leisure051G5.byAgent.get(a);
+      if(rLeisureGrab051G5)cancelLeisure051G5(rLeisureGrab051G5);
+     }
+   h.x=a.x;h.z=a.z;
+   h.original=a.g.position.clone();
+   a.grabbed046=true;
+   a.path=[];a.target=null;
+   a.wait=0;
+   h.proxy=a.g;
+  }else if(h.type==="crop"){
+   const f=h.farm;
+   const index=h.cropIndex;
+   if(f.growth<.12){
+
+// ===== L5628 =====
+   if(h.obstacle){
+    removeObstacle046(h.obstacle);
+    navigation046();
+   }
+  }
+
+  h.originalY=terrain(h.x,h.z);
+  grab046.held=h;
+emotionGrab052(h);
+  grab046.pointerId=e.pointerId;
+
+  canvas.setPointerCapture(e.pointerId);
+  handPress=.35;
+  notify("🖐️ 已拿起"+h.label+" · 放開左鍵放下");
+  return true;
+ }
+
+ const looseCrops046=[];
+
+ function endGrab046(cancel=false,e=null,landing047=null){
+if(grab046.held?.type==="wildlife049"){
+     const wildHeld049=grab046.held;
+     if(e){
+      updatePointer(e);
+      prepareRay046(e);
+     }else{
+      prepareRay046();
+     }
+     const target049=landing047||hitGround046();
+     finishWild049(wildHeld049,target049,cancel);
+     return;
+    }
+
+  const h=grab046.held;
+  if(!h)return;
+
+  if(e){
+   updatePointer(e);
+   prepareRay046(e);
+  }else{
+   prepareRay046();
+
+// ===== L5674 =====
+  const z=valid?point.z:h.z;
+  const y=terrain(x,z);
+
+  if(h.type==="human"){
+   const a=h.agent;
+   a.x=x;a.z=z;
+   a.g.position.set(x,y,z);
+   a.grabbed046=false;
+emotionRelease052(h,valid,cancel);
+   a.wait=.65;
+   a.stuck=0;
+   a.progressAnchor=null;
+   a.animation?.sync();
+  }else if(h.type==="crop"){
+   if(valid){
+
+// ===== L5718 =====
+   if(h.obstacle){
+    restoreObstacle046(h.obstacle,x,z);
+    navigation046();
+   }
+   rebuildGrabIndex046();
+  }
+
+  grab046.held=null;
+  grab046.hover=null;
+  grabInfo046.style.display="none";
+  const id=grab046.pointerId;
+  grab046.pointerId=null;
+
+  if(id!==null&&canvas.hasPointerCapture(id)){
+   canvas.releasePointerCapture(id);
+  }
+
+  if(valid){
+   notify("🖐️ 已放下"+h.label);
+
+// ===== L5807 =====
+   return;
+  }
+
+  e.preventDefault();
+  e.stopImmediatePropagation();
+
+  if(item.type==="looseCrop"){
+   grab046.held={...item,proxy:item.loose.g};
+   grab046.pointerId=e.pointerId;
+   canvas.setPointerCapture(e.pointerId);
+   notify(item.loose.resource051C?
+     "已拿起"+resourceText051C(item.loose):
+     item.loose.wood051B?"🪵 已拿起木材":
+     item.loose.flower048?"🌷 已拿起野花":"🌾 已拿起農作物");
+   return;
+  }
+  startGrab046(item,e);
+ },true);
+
+ canvas.addEventListener("pointerup",e=>{
+  if(grab046.held&&e.pointerId===grab046.pointerId){
+   endGrab046(false,e);
+  }
+ },true);
+
+ canvas.addEventListener("pointercancel",()=>{
+  if(grab046.held)endGrab046(true);
+ },true);
+
+ canvas.addEventListener("lostpointercapture",()=>{
+  if(grab046.held)endGrab046(true);
+ });
+
+ window.addEventListener("blur",()=>{
+  if(grab046.held)endGrab046(true);
+ });
+
+ window.addEventListener("keydown",e=>{
+  if(!grab046.held)return;
+  if(e.code==="Escape"){
+   e.preventDefault();
+   e.stopImmediatePropagation();
+   endGrab046(true);
+  }else if(e.code==="Space"||/^Digit[1-5]$/.test(e.code)){
+   endGrab046(true);
+  }
+ },true);
+
+ document.getElementById("tools").addEventListener(
+  "pointerdown",()=>{
+   if(grab046.held)endGrab046(true);
+  },true
+ );
+
+ function updateGrab046(dt){
+  const h=grab046.held;
+
+  if(h){
+   if(state.paused||state.power!==0){
+    endGrab046(true);return;
+   }
+
+   prepareRay046();
+
+// ===== L5905 =====
+   cursor.material.color.setHex(0xffda80);
+
+   if(!hasPointer||state.paused||state.power!==0||rotating){
+    grabInfo046.style.display="none";
+    return;
+   }
+
+   grab046.lastPick-=dt;
+   if(grab046.lastPick<=0){
+    grab046.lastPick=.16;
+    grab046.hover=pickAll046();
+   }
+
+   const hover=grab046.hover;
+   if(hover){
+    grabInfo046.style.display="block";
+    grabInfo046.textContent=hover.type==="beast"?
+     "🐺 撫摸月影狼":
+     hover.type==="building"?
+     "🏛️ "+hover.label+" · 不可拿取":
+     "🖐️ "+hover.label+" · 按住左鍵";
+
+// ===== L6023 =====
+  force047.vx=0;
+  force047.vz=0;
+  force047.lastMove=0;
+  force047.power=0;
+ }
+
+ function measure047(e){
+  if(!grab046.held||state.paused||force047.flight)return;
+  const now=performance.now();
+  const x=e.clientX,z=e.clientY;
+
+  if(force047.last){
+   const dt=(now-force047.last.time)/1000;
+   if(dt>.003&&dt<.15){
+    const dx=x-force047.last.x;
+
+// ===== L6347 =====
+  };
+
+  force047.flight=flight;
+emotionLaunch052(flight);
+  force047.rig=null;
+  force047.active=null;
+
+  const id=grab046.pointerId;
+  grab046.held=null;
+  grab046.pointerId=null;
+  grab046.hover=null;
+  grabInfo046.style.display="none";
+
+  if(id!==null&&canvas.hasPointerCapture(id)){
+   canvas.releasePointerCapture(id);
+  }
+
+  hidePanel047();
+
+// ===== L6403 =====
+  if(!target){
+   target=safeLanding047(h,h.x,h.z);
+  }
+
+  h.proxy.rotation.copy(f.originalRotation);
+  force047.flight=null;
+
+  grab046.held=h;
+  grab046.pointerId=null;
+
+  if(target){
+   endGrab046(false,null,target);
+  }else{
+   endGrab046(true);
+  }
+
+
+// ===== L6545 =====
+   f.h.proxy.rotation.z-=dt*f.spec.spin*v.x/direction;
+   f.h.proxy.rotation.y+=dt*.65;
+  }
+
+  return true;
+ }
+
+ function updatePhysics047(dt){
+  if(state.paused)return;
+  force047.clock+=dt;
+
+  const h=grab046.held;
+  if(h){
+   prepareHeld047(h);
+   const power=strength047();
+   force047.power=power;
+   displayPower047(h,power);
+
+   if(force047.rig){
+
+// ===== L6601 =====
+    r.a.animation?.sync();
+    force047.recoveries.splice(i,1);
+   }
+  }
+ }
+
+ canvas.addEventListener("pointermove",e=>{
+  if(grab046.held&&e.pointerId===grab046.pointerId){
+   measure047(e);
+  }
+ },true);
+
+ window.addEventListener("pointerdown",e=>{
+  if(e.target!==canvas||e.button!==0)return;
+  if(force047.flight&&state.power===0){
+
+// ===== L6622 =====
+  resetMeasure047();
+  force047.last={
+   x:e.clientX,z:e.clientY,time:performance.now()
+  };
+ },true);
+
+ window.addEventListener("pointerup",e=>{
+  if(!grab046.held||state.paused||
+     e.pointerId!==grab046.pointerId)return;
+
+  if(strength047()>=.2){
+   const h=grab046.held;
+   if(beginThrow047(h)){
+    e.preventDefault();
+    e.stopImmediatePropagation();
+   }
+  }
+ },true);
+
+
+// ===== L6999 =====
+  s.multiplyScalar(scale);
+  return new THREE.Matrix4().compose(p,q,s);
+ }
+
+ function attemptSeed048(){
+  if(nature048.totalBorn>=32)return;
+  if(nature048.youngTrees.length>=12)return;
+  if(grab046.held||force047.flight)return;
+
+  const existing=obstacles.filter(o=>o.type==="tree"&&
+   !nature048.youngTrees.some(t=>t.obstacle===o));
+
+  if(!existing.length)return;
+
+  if(trunks.count>=trunks.instanceMatrix.count||
+
+// ===== L7077 =====
+  }
+ }
+
+ function growTrees048(dt){
+  for(let i=nature048.youngTrees.length-1;i>=0;i--){
+   const t=nature048.youngTrees[i];
+
+   if(grab046.held?.obstacle===t.obstacle||
+      force047.flight?.h?.obstacle===t.obstacle)continue;
+
+   if(!obstacles.includes(t.obstacle))continue;
+
+   const dx=t.obstacle.x-t.x;
+   const dz=t.obstacle.z-t.z;
+
+
+// ===== L7158 =====
+
+ function updateNature048(dt){
+  if(state.paused||!nature048.enabled||dt<=0)return;
+
+  const t=nature048.time+=dt;
+
+  for(const f of nature048.flowers){
+   if(grab046.held?.proxy===f.g||
+      force047.flight?.h?.proxy===f.g)continue;
+
+   f.g.rotation.z=.075*Math.sin(t*1.7+f.phase+f.x*.15);
+   f.g.rotation.x=.043*Math.sin(t*1.3+f.phase+f.z*.13);
+  }
+
+  for(const fall of nature048.waterfalls){
+
+// ===== L7970 =====
+  };
+
+  a.held=true;
+  a.air=false;
+  a.speed=0;
+  a.mode="held";
+
+  grab046.held=h;
+  grab046.pointerId=e.pointerId;
+  canvas.setPointerCapture(e.pointerId);
+  handPress=.35;
+  notify(a.def.icon+" 已拿起"+a.def.name);
+  return true;
+ }
+
+ function finishWild049(h,p,cancel){
+
+// ===== L8008 =====
+
+  a.g.position.set(a.x,y,a.z);
+
+  if(cancel&&h.original){
+   a.g.position.copy(h.original);
+  }
+
+  grab046.held=null;
+  grab046.hover=null;
+  grabInfo046.style.display="none";
+
+  const id=grab046.pointerId;
+  grab046.pointerId=null;
+  if(id!==null&&canvas.hasPointerCapture(id)){
+   canvas.releasePointerCapture(id);
+  }
+
+  if(cancel){
+   notify("已取消搬運，"+a.def.name+"返回原位");
+  }else if(a.kind==="fish"&&p&&
+
+// ===== L8249 =====
+  slider.min=limits049A[key][0];
+  slider.max=limits049A[key][1];
+  slider.step=1;
+  slider.value=animalRatios049A[key];
+  slider.style.cssText="width:100%;accent-color:#afce89;cursor:pointer;";
+
+  slider.addEventListener("input",()=>{
+   if(grab046.held||force047.flight){
+    slider.value=animalRatios049A[key];
+    return;
+   }
+   animalRatios049A[key]=Number(slider.value);
+   value.textContent=animalRatios049A[key]+"%";
+   applyWorldScale049A();
+  });
+
+// ===== L8271 =====
+  "mousedown","mouseup","click","wheel","contextmenu"
+ ]){
+  scalePanel049A.addEventListener(eventName,e=>e.stopPropagation());
+ }
+
+ window.addEventListener("keydown",e=>{
+  if(e.code!=="KeyJ"||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(grab046.held||force047.flight){
+   notify("請先放下手上的物件");
+   return;
+  }
+  scalePanel049A.style.display=
+   scalePanel049A.style.display==="none"?"block":"none";
+  if(scalePanel049A.style.display==="none"){
+   document.activeElement?.blur();
+
+// ===== L8356 =====
+ function applyNumeric050(obj,data,keys){
+  for(const k of keys){
+   if(Number.isFinite(data[k]))obj[k]=data[k];
+  }
+ }
+
+ function safeWorld050(){
+  return !grab046.held&&!force047.flight&&
+   !force047.recoveries.length&&
+   !agents.some(a=>a.grabbed046||a.recovering047);
+ }
+
+ function worldFingerprint050(){
+  const samples=[];
+  for(let i=0;i<7;i++){
+
+// ===== L8705 =====
+
+ function restoreAgent050(a,data){
+  a.x=data.x;a.z=data.z;
+  a.g.position.set(a.x,terrain(a.x,a.z),a.z);
+  a.g.rotation.set(...data.rotation);
+  a.path=[];
+  a.target=null;
+  a.grabbed046=false;
+  a.recovering047=false;
+  a.g.visible=true;
+  a.wait=.3;
+  a.stuck=0;
+  a.retry=0;
+  a.progressAnchor=null;
+  a.animation?.sync?.();
+
+// ===== L8880 =====
+     input.value=animalRatios049A[k];
+     const label=input.parentElement.querySelector("strong");
+     if(label)label.textContent=animalRatios049A[k]+"%";
+    });
+   }
+  }
+
+  grab046.hover=null;
+  grabInfo046.style.display="none";
+  restoreCiv051(d.civilization051);
+    memory050.timer=0;
+  if(typeof updateHUD==="function")updateHUD();
+  if(typeof drawMap==="function")drawMap();
+ }
+
+
+// ===== L10671 =====
+   store.fishModels.forEach((m,n)=>{
+    m.visible=n<fishCount;
+   });
+  }
+ }
+
+ function manualDelivery051D(){
+  if(grab046.held||force047.flight)return;
+
+  for(let i=looseCrops046.length-1;i>=0;i--){
+   const item=looseCrops046[i];
+
+   if(!isLooseFood051A(item)||
+      handBusyItem051A(item)||
+      logistics051A.claims.has(item))continue;
+
+// ===== L10737 =====
+
+  const store=storage051D.sites[0];
+
+  if(!store){
+   notify("尚未建立中央倉庫。");return;
+  }
+
+  if(grab046.held||force047.flight){
+   notify("請先完成神之手目前的操作。");return;
+  }
+
+  const stock=civ051.stocks[0];
+  const food=food051(0);
+  const fish=normalizeFish051D(0);
+
+
+// ===== L10973 =====
+
+ function isLooseFood051A(item){
+  return item&&!item.flower048&&item.g&&
+   Number.isFinite(item.x)&&Number.isFinite(item.z);
+ }
+
+ function handBusyItem051A(item){
+  const h=grab046.held;
+  const f=force047.flight?.h;
+
+  return !!(
+   h&&(h.loose===item||h.proxy===item.g)||
+   f&&(f.loose===item||f.proxy===item.g)
+  );
+ }
+
+// ===== L11022 =====
+  if(depot&&typeof particles==="function"){
+   particles(depot.x,depot.y+.34,depot.z,0xe2c86a,6);
+  }
+  return true;
+ }
+
+ function scanDelivery051A(){
+  if(grab046.held||force047.flight)return;
+
+  for(let i=looseCrops046.length-1;i>=0;i--){
+   const item=looseCrops046[i];
+
+   if(!isLooseFood051A(item)||
+      logistics051A.claims.has(item)||handBusyItem051A(item))continue;
+
+
+// ===== L11368 =====
+
+  logistics051A.scan+=dt;
+
+  if(logistics051A.scan>=.7){
+   logistics051A.scan=0;
+   scanResources051B();
+
+   if(!grab046.held&&!force047.flight){
+    logistics051A.routeBudget=2;
+
+    const candidates=civ051.people.filter(p=>
+     p.job===4&&!logistics051A.workers.has(p)
+    );
+
+    if(candidates.length){
+
+// ===== L12246 =====
+   return task.farm.growth>=.999&&task.farm.health>0&&
+    !task.farm.picked046?.has(task.index);
+  }
+
+  const o=task.object;
+  return obstacles.includes(o)&&
+   Math.hypot(o.x-task.x,o.z-task.z)<.08&&
+   grab046.held?.obstacle!==o&&
+   force047.flight?.h?.obstacle!==o&&
+   !nature048.youngTrees.some(t=>t.obstacle===o);
+ }
+
+ function completeLabor051B(p,task){
+  if(!validLabor051B(task))return;
+  const drop=openDrop051B(p.agent);
+
+// ===== L12517 =====
+
+   for(const [key,until] of labor051B.cooldown){
+    if(until<=labor051B.time)labor051B.cooldown.delete(key);
+   }
+
+   updateWarehouses051B();
+
+   if(!grab046.held&&!force047.flight){
+    const list=civ051.people.filter(p=>p.job===0||p.job===1);
+
+    if(list.length){
+     labor051B.budget=Math.min(8,Math.max(2,Math.ceil(list.length/3)));
+ const offset=wfLaborCursor%list.length;
+     for(let i=0;i<list.length&&labor051B.budget>0;i++){
+      wfLaborCursor=(i+offset+1)%list.length;
+
+// ===== L13226 =====
+
+  if(industry051C.scan>=1.5){
+   industry051C.scan=0;
+   industry051C.budget=2;
+
+   refreshStone051C();
+
+   if(!grab046.held&&!force047.flight){
+    const workers=civ051.people.filter(p=>p.job===3);
+
+    if(workers.length){
+     const offset=Math.floor(industry051C.time/1.5)%workers.length;
+
+     for(let i=0;i<workers.length&&industry051C.budget>0;i++){
+      assignIndustry051C(workers[(i+offset)%workers.length]);
+
+// ===== L14283 =====
+   if(!index)break;
+  }
+
+  return null;
+ }
+
+ function busyTree051G1(o){
+  return grab046.held?.obstacle===o||
+   force047.flight?.h?.obstacle===o;
+ }
+
+ function bannedTree051G1(o){
+  if(!o||o.type!=="tree")return true;
+  const key=treeKey051B(o);
+
+
+// ===== L17692 =====
+   q.p.activity=statusLeisure051G5(q);
+  }
+ }
+
+ function validShadeTree051G5(o){
+  if(!o||o.type!=="tree"||!obstacles.includes(o))return false;
+
+  if(grab046.held?.obstacle===o||
+     force047.flight?.h?.obstacle===o)return false;
+
+  if(nature048.youngTrees.some(t=>t.obstacle===o))return false;
+
+  const key=treeKey051B(o);
+
+  if(timber051G1.cut.has(key)||
+
+// ===== L19666 =====
+
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const step=Math.min(.2,dt);
+  influence052A.time+=step;
+
+  try{
+   const hover=grab046.hover;
+
+   const a=!grab046.held&&!force047.flight&&
+    state.power===0&&hasPointer&&!rotating&&
+    hover?.type==="human"?hover.agent:null;
+
+   const p=a?emotion052.byAgent.get(a)?.p:null;
+
+   if(p!==influence052A.hover){
+    influence052A.hover=p||null;
+
+// ===== L25499 =====
+   if(j.tribe===0&&site.wood===12){
+    notify("🏗️ 住宅工地材料全部到齊！");
+   }
+  }
+ }
+
+ function trackHandSupply053A(){
+  const held=grab046.held;
+  const item=held?.loose||
+   (held&&looseCrops046.includes(held)?held:null);
+
+  if(item&&(item.wood051B)){
+   supply053A.lastHeld=item;
+  }
+
+
+// ===== L25530 =====
+   if(!looseCrops046.includes(item)||
+      supply053A.clock>record.until){
+    supply053A.handCandidates.delete(item);
+    continue;
+   }
+
+   if(!site||!activeSupply053A(0)||
+      grab046.held||force047.flight||
+      handBusyItem051A(item)||
+      logistics051A.claims.has(item))continue;
+
+   const kind=item.wood051B?"wood":null;
+
+   if(!kind||!wantsSupply053A(0,kind))continue;
+
+
+// ===== L25627 =====
+
+   if(supply053A.timer>=.85){
+    supply053A.timer=0;
+
+    const tribe=supply053A.turn;
+    supply053A.turn=1-tribe;
+
+    if(!grab046.held&&!force047.flight){
+     assignSupply053A(tribe);
+    }
+   }
+  }catch(e){
+   const message=String(e.message||e);
+
+   if(supply053A.errors[0]!==message){
+
+// ===== L28688 =====
+
+   if(Math.hypot(a.x-site.x,a.z-site.z)<
+      2.28+Math.max(.36,radius)+.06){
+    return "等待住宅範圍內的活動實體離開";
+   }
+  }
+
+  if(grab046.held||force047.flight){
+   return "等待神之手操作完成";
+  }
+
+  return "";
+ }
+
+ function hideConstructionMarker053C(tribe){

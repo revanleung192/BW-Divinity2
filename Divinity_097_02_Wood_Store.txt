@@ -1,0 +1,910 @@
+﻿DIVINITY 097 · 02　中央倉庫及木材接駁
+SOURCE: Divinity_V0.9.6_DEV_HF1.html
+KEYWORD HITS: 97
+SOURCE CONTEXT EXCERPTS — NOT A FULL PARSE
+
+
+// ===== L9957 =====
+legacy054H:getGeneration054B().ready?snapshotLegacy054H():undefined,
+housing053C:snapshotHousing053C(),
+     industry051C:snapshotIndustry051C(),
+     labor051B:snapshotLabor051B(),
+      delivered:logistics051A.delivered.slice(),
+   version:1,
+   stocks:civ051.stocks.map(s=>({
+    wood:s.wood,stone:s.stone
+   })),
+   people:civ051.people.map(p=>({
+    id:p.id,
+    tribe:p.tribe,
+    job:p.job,
+
+// ===== L10046 =====
+    p.tribe=s.tribe;p.job=s.job;
+    p.hunger=s.hunger;p.energy=s.energy;
+    p.lastMeal=s.lastMeal;
+    p.badge.material=badgeMaterials051[p.job];
+   });
+
+   civ051.stocks=data.stocks.map(s=>({
+    wood:s.wood,stone:s.stone
+   }));
+  }else{
+   const counts=[0,0];
+
+   civ051.people.forEach((p,i)=>{
+
+// ===== L10061 =====
+    p.hunger=80+(i*7)%19;
+    p.energy=78+(i*11)%21;
+    p.lastMeal=-1;
+    p.badge.material=badgeMaterials051[p.job];
+   });
+
+   civ051.stocks=[
+    {wood:0,stone:0},{wood:0,stone:0}
+   ];
+  }
+
+  restoreLabor051B(data?.labor051B);
+    restoreIndustry051C(data?.industry051C);
+
+// ===== L10287 =====
+  return {tribe,g,x:p.x,z:p.z,y:p.y,flag,radius:1.68};
+ }
+
+ 
+// DIVINITY_STOREHOUSE_051D
+
+ const storage051D={
+  sites:[null,null],
+  fish:[0,0],
+  withdrawn:new WeakMap(),
+  time:0,visualTimer:0,
+  active:false,
+  restored:false
+
+// ===== L10375 =====
+         Math.hypot(o.x-x,o.z-z)<r+(Number(o.r)||.25)
+        ))continue;
+
+     const dx=(v.x-x)/dist,dz=(v.z-z)/dist;
+     const entranceX=x+dx*r*.88;
+     const entranceZ=z+dz*r*.88;
+     const pickupX=x+dx*(r+2.4);
+     const pickupZ=z+dz*(r+2.4);
+
+     if(!walkable051A(entranceX,entranceZ,.4)||
+        !walkable051A(pickupX,pickupZ,.35))continue;
+
+     if(insideFarm(pickupX,pickupZ,.7))continue;
+
+     candidates.push({
+      x,z,r,dx,dz,
+      y:high+.035,
+      entranceX,entranceZ,pickupX,pickupZ,
+      score:r*8-Math.abs(dist-15)*.5-(high-low)*8
+     });
+    }
+   }
+
+   if(candidates.length>=3)break;
+
+// ===== L10609 =====
+   x:p.entranceX,z:p.entranceZ,
+   y:terrain(p.entranceX,p.entranceZ),
+   cx:p.x,cz:p.z,
+   buildingRadius:p.r,
+   radius:1.65,
+   flag,grain,logs,stonePile,fishModels,
+   pickupX:p.pickupX,pickupZ:p.pickupZ,
+   dx:p.dx,dz:p.dz,
+   pile:[]
+  };
+
+  storage051D.sites[tribe]=site;
+  return site;
+ }
+
+ function inStore051D(item,store){
+  if(!store||!item)return false;
+
+
+// ===== L10628 =====
+   <=store.buildingRadius+.12||
+   Math.hypot(item.x-store.x,item.z-store.z)<=1.45;
+ }
+
+ function normalizeFish051D(tribe){
+  const food=Math.max(0,Math.floor(food051(tribe)));
+  storage051D.fish[tribe]=Math.max(0,Math.min(
+   Math.floor(storage051D.fish[tribe]||0),
+   Math.floor(food/2)
+  ));
+  return storage051D.fish[tribe];
+ }
+
+ function refreshStore051D(){
+  for(let i=0;i<2;i++){
+   const store=storage051D.sites[i];
+   if(!store)continue;
+
+   const fish=normalizeFish051D(i);
+   const grainFood=Math.max(0,food051(i)-fish*2);
+   const wood=Math.max(0,civ051.stocks[i].wood);
+   const stone=0;
+   const ratio=Math.min(1,grainFood/500);
+
+   store.grain.visible=grainFood>0;
+   store.grain.scale.set(
+    .23+.77*Math.pow(ratio,.32),
+
+// ===== L10682 =====
+
+   if(!isLooseFood051A(item)||
+      handBusyItem051A(item)||
+      logistics051A.claims.has(item))continue;
+
+   for(let tribe=0;tribe<2;tribe++){
+    const store=storage051D.sites[tribe];
+
+    if(!store||!inStore051D(item,store))continue;
+
+    const foodBeforeInfluence052A=Number(state.food);
+const ok=deliver051A(item,tribe);
+if(ok)deliveredGift052A(item,tribe,store,foodBeforeInfluence052A);
+
+// ===== L10697 =====
+     if(tribe===0){
+      notify("🏛️ "+resourceText051C(item)+
+       " 已存入中央倉庫，"+deliveryText051C(item));
+     }else{
+      notify("已向另一個部族交付資源");
+     }
+     refreshStore051D();
+    }
+    break;
+   }
+  }
+ }
+
+ function pickupPosition051D(store){
+  for(const d of [0,.65,1.2,1.8,2.4]){
+   for(const side of [0,.8,-.8,1.6,-1.6,2.4,-2.4]){
+    const x=store.pickupX+store.dx*d+store.dz*side;
+    const z=store.pickupZ+store.dz*d-store.dx*side;
+
+    if(!walkable051A(x,z,.24))continue;
+    if(insideFarm(x,z,.3))continue;
+    if(storage051D.sites.some(s=>s&&inStore051D({x,z},s)))continue;
+
+    if(looseCrops046.some(o=>
+     Number.isFinite(o.x)&&Math.hypot(o.x-x,o.z-z)<.68
+    ))continue;
+
+    return {x,z};
+   }
+  }
+  return null;
+ }
+
+ function unavailable051D(item){
+  const until=storage051D.withdrawn.get(item)||0;
+  return until>storage051D.time;
+ }
+
+ function withdrawStore051D(kind){
+if(arguments.length&&Array.from(arguments).includes("stone"))return false;
+
+  const store=storage051D.sites[0];
+
+  if(!store){
+   notify("尚未建立中央倉庫。");return;
+  }
+
+  if(grab046.held||force047.flight){
+   notify("請先完成神之手目前的操作。");return;
+  }
+
+  const stock=civ051.stocks[0];
+  const food=food051(0);
+  const fish=normalizeFish051D(0);
+
+  if((kind==="grain"&&Math.floor(food)-fish*2<1)||
+     (kind==="wood"&&stock.wood<1)||
+     (kind==="stone"&&stock.stone<1)||
+
+// ===== L10779 =====
+
+   if(!item||!item.g||looseCrops046.length!==previous+1||
+      !looseCrops046.includes(item)){
+    throw Error("物件建立失敗");
+   }
+
+   storage051D.withdrawn.set(item,storage051D.time+45);
+
+   if(kind==="grain")state.food=food-1;
+   if(kind==="wood")stock.wood-=1;
+   if(kind==="stone")stock.stone-=1;
+
+   if(kind==="fish"){
+    state.food=food-2;
+    storage051D.fish[0]-=1;
+   }
+
+  }catch(e){
+   while(looseCrops046.length>previous){
+    const o=looseCrops046.pop();
+    if(o?.g?.parent)o.g.parent.remove(o.g);
+   }
+   notify("資源提取失敗，沒有扣除庫存。");
+   console.error(e);
+   return;
+  }
+
+  refreshStore051D();
+  notify("📦 已取出"+resourceText051C(item)+
+   "，物件放在中央倉庫入口外。");
+
+  if(civ051.show)renderPanel051();
+ }
+
+ function storageStats051D(){
+  const store=storage051D.sites[0];
+
+  if(!store){
+   return '<div style="margin-top:12px;padding:10px;'+
+    'background:#532f26;border-radius:8px;color:#f5c8a7">'+
+    '🏛️ 未找到足夠平坦的中央倉庫位置。'+
+    '請保留原有存檔，暫勿覆蓋。</div>';
+  }
+
+  const fish=normalizeFish051D(0);
+  const stock=civ051.stocks[0];
+
+  const quantities=[
+   ["grain","🌾 穀物",Math.max(0,Math.floor(food051(0))-fish*2)],
+   ["wood","🪵 木材",Math.floor(stock.wood)],
+   
+   ["fish","🐟 漁獲",fish]
+
+// ===== L10883 =====
+  return true;
+ }
+
+ function restoreStore051D(data){
+  validateStore051D(data);
+
+  storage051D.fish=data?.fish?.slice()||[0,0];
+  storage051D.withdrawn=new WeakMap();
+  storage051D.time=0;
+  storage051D.visualTimer=0;
+
+  normalizeFish051D(0);
+  normalizeFish051D(1);
+
+  refreshStore051D();
+ }
+
+ function startStore051D(){
+  storage051D.active=true;
+  refreshStore051D();
+
+  panel051.addEventListener("click",event=>{
+   const button=event.target.closest("[data-withdraw051d]");
+   if(!button||!panel051.contains(button))return;
+
+   event.stopPropagation();
+
+// ===== L10923 =====
+  }
+ }
+
+ function updateStore051D(dt){
+  if(state.paused||!Number.isFinite(dt)||dt<=0)return;
+
+  storage051D.time+=dt;
+  storage051D.visualTimer+=dt;
+
+  if(storage051D.visualTimer>=.45){
+   storage051D.visualTimer=0;
+   refreshStore051D();
+  }
+ }
+
+logistics051A.depots=[
+     createGreatStore051D(0),
+     createGreatStore051D(1)
+
+// ===== L11430 =====
+   ready:!!depot
+  };
+ }
+
+ function renderOwnCivilization051A(){
+  const people=civ051.people.filter(p=>p.tribe===0);
+  const stock=civ051.stocks[0];
+  const avg=k=>people.length?
+   people.reduce((sum,p)=>sum+p[k],0)/people.length:0;
+
+  const hunger=avg("hunger"),energy=avg("energy");
+  const h=hour051();
+  const clock=String(Math.floor(h)).padStart(2,"0")+":"+
+
+// ===== L11760 =====
+   g,tribe,pile,
+   x:site.x,z:site.z,y:site.y,radius:1.78
+  };
+ }
+
+ labor051B.warehouses=[
+     storage051D.sites[0],storage051D.sites[1]
+    ];
+
+ function updateWarehouses051B(){
+refreshStore051D();
+}
+
+ function resourceDepot051B(tribe,item){
+return storage051D.sites[tribe]||null;
+}
+
+ function deliverWood051B(item,tribe){
+  const index=looseCrops046.indexOf(item);
+  if(index<0||!item.wood051B||handBusyItem051A(item))return false;
+
+
+// ===== L11786 =====
+
+  if(item.g.parent)item.g.parent.remove(item.g);
+  item.g.traverse(o=>{
+   if(o.isMesh&&o.material)o.material.dispose();
+  });
+
+  civ051.stocks[tribe].wood++;
+  labor051B.delivered[tribe]++;
+  updateWarehouses051B();
+
+  if(typeof particles==="function"){
+   particles(warehouse.x,warehouse.y+.32,warehouse.z,0xb78752,6);
+  }
+
+// ===== L12146 =====
+if(!allowForest051G2(p))return [];
+
+  const a=p.agent;
+  const v=villages051[p.tribe];
+
+  if(!labor051B.warehouses[p.tribe])return [];
+  if(civ051.stocks[p.tribe].wood>=80)return [];
+
+  const existing=looseCrops046.filter(item=>item.wood051B&&
+   owner051A(item)===p.tribe).length;
+
+  if(existing>=18)return [];
+
+
+// ===== L12760 =====
+  if(item.g.parent)item.g.parent.remove(item.g);
+  item.g.traverse(o=>{
+   if(o.isMesh&&o.material)o.material.dispose();
+  });
+
+  if(kind==="stone"){
+   civ051.stocks[tribe].stone++;
+   industry051C.stoneDelivered[tribe]++;
+   refreshStone051C();
+  }else{
+   if(tribe===0)state.food=Math.max(0,Number(state.food)||0)+2;
+   else foodByFaction.enemy=Math.max(0,Number(foodByFaction.enemy)||0)+2;
+   industry051C.fishDelivered[tribe]++;
+     storage051D.fish[tribe]++;
+     normalizeFish051D(tribe);
+  }
+
+  if(typeof particles==="function"){
+   particles(depot.x,depot.y+.33,depot.z,
+    kind==="stone"?0xa2aaa5:0x92d6e6,6);
+
+// ===== L12819 =====
+   industry051C.mines[p.tribe]:industry051C.shores[p.tribe];
+
+  if(!site||!base051C(p.tribe,kind))return;
+
+  if(kind==="stone"&&(
+   industry051C.reserves[p.tribe]<=0||
+   civ051.stocks[p.tribe].stone>=100
+  ))return;
+
+  const pending=looseCrops046.filter(o=>
+   o.resource051C===kind&&owner051A(o)===p.tribe
+  ).length;
+
+
+// ===== L13191 =====
+  p.job=7;
+  if(typeof p.activity==="string"&&
+     /礦洞|採礦|採石|礦場/.test(p.activity)){
+   p.activity="等待安排工作";
+  }
+ }
+ for(const s of civ051.stocks){
+  if(s)s.stone=0;
+ }
+}
+
+function woodReady075(site){
+ return !!site&&site.wood>=12;
+
+// ===== L14822 =====
+
+  line("🪓 我方伐木工",
+   civ051.people.filter(p=>p.tribe===0&&p.job===1).length+" 人");
+  line("🌲 正在砍伐",active.length+" 棵");
+  line("🪵 我方樹樁",cut.length+" 個");
+  line("📦 地面木材",logs.length+" 根");
+  line("🏛️ 倉庫木材",civ051.stocks[0].wood+" 根");
+  line("生產庫存目標","80 根");
+
+  for(const a of active){
+   const name=a.phase==="chop"?"揮斧":
+    a.phase==="fall"?"樹木倒下":"分割木材";
+   line("目前工作",name);
+
+// ===== L16498 =====
+   [-3.3,3.5],[3.3,3.5]
+  ];
+
+  for(let i=0;i<options.length;i++){
+   const [side,forward]=options[(r.id+i)%options.length];
+
+   const x=store.pickupX+store.dx*forward+store.dz*side;
+   const z=store.pickupZ+store.dz*forward-store.dx*side;
+
+   if(!walkable051A(x,z,.32)||insideFarm(x,z,.35))continue;
+   if(inStore051D({x,z},store))continue;
+
+   if(Array.from(meals051G4.records.values()).some(q=>
+    q!==r&&q.target&&q.p.tribe===r.p.tribe&&
+
+// ===== L16545 =====
+
+  const amount=kind==="fish"?2:1;
+  const tribe=p.tribe;
+  const food=food051(tribe);
+
+  if(!Number.isFinite(food)||food<amount)return false;
+  if(kind==="fish"&&storage051D.fish[tribe]<1)return false;
+
+  const model=foodModel051G4(kind);
+
+  if(tribe===0)state.food=food-amount;
+  else foodByFaction.enemy=food-amount;
+
+  if(kind==="fish")storage051D.fish[tribe]--;
+
+  normalizeFish051D(tribe);
+
+  r.model=model;
+  r.kind=kind;
+  r.held=true;
+
+// ===== L16760 =====
+   const emergency=p.hunger<20&&h>=5&&h<21;
+   const regular=slot>=0&&p.hunger<82&&
+    h>=[6,12,18][slot]+r.offset;
+
+   if(!regular&&!emergency)return;
+
+   if(!storage051D.sites[p.tribe]){
+    r.reason="尚未建立中央倉庫";
+    r.retry=5;
+    return;
+   }
+
+   const actualSlot=slot>=0?slot:-1;
+
+// ===== L16792 =====
+   clearMeal051G4(r);
+   r.retry=5;
+   r.reason="取食行程逾時";
+   return;
+  }
+
+  const store=storage051D.sites[p.tribe];
+
+  if(!store&&!r.held){
+   clearMeal051G4(r);
+   r.retry=5;
+   return;
+  }
+
+// ===== L16956 =====
+    console.warn("Daily Meals",e);
+   }
+  }
+
+  if(meals051G4.refresh){
+   meals051G4.refresh=false;
+   refreshStore051D();
+  }
+ }
+
+ function snapshotMeals051G4(){
+  return {
+   version:1,
+
+// ===== L17775 =====
+   const z=a.z+Math.cos(angle)*d;
+
+   if(Math.hypot(x-v.x,z-v.z)>17)continue;
+   if(owner051A({x,z})!==r.tribe)continue;
+   if(!walkable051A(x,z,.45)||insideFarm(x,z,.35))continue;
+
+   if(storage051D.sites.some(s=>s&&inStore051D({x,z},s))){
+    continue;
+   }
+
+   const target={x,z};
+   const path=planLeisure051G5(r,target,.7);
+
+
+// ===== L17800 =====
+
+ function startRest051G5(r){
+  const a=r.p.agent;
+
+  if(!walkable051A(a.x,a.z,.22))return false;
+
+  if(storage051D.sites.some(s=>s&&
+     Math.hypot(a.x-s.x,a.z-s.z)<2.6))return false;
+
+  startLeisure051G5(r,"rest");
+  r.duration=4.5+Math.random()*4;
+  return true;
+ }
+
+// ===== L22962 =====
+   ]){
+    if(obj[key]&&obj[key]!==obj)add(obj[key],depth+1);
+   }
+
+   for(const [x,z] of [
+    ["entranceX","entranceZ"],
+    ["pickupX","pickupZ"],
+    ["frontX","frontZ"]
+   ]){
+    if(Number.isFinite(obj[x])&&Number.isFinite(obj[z])){
+     points.push({x:obj[x],z:obj[z],r:1.2});
+    }
+   }
+  }
+
+  if(Array.isArray(logistics051A.depots)){
+   for(const d of logistics051A.depots)add(d);
+  }
+
+  if(typeof storage051D!=="undefined"){
+   for(const key of ["sites","stores","depots","buildings","centers"]){
+    const list=storage051D[key];
+    if(Array.isArray(list))for(const v of list)add(v);
+   }
+  }
+
+  return points;
+ }
+
+// ===== L23317 =====
+ }catch(e){
+  console.warn("Settlement influence 074",e);
+ }
+}
+
+function access074(tribe,site){
+ const store=storage051D.sites[tribe];
+ if(!store||!Number.isFinite(store.pickupX)||
+    !Number.isFinite(store.pickupZ))return false;
+ const origin={x:store.pickupX,z:store.pickupZ};
+ if(!walkable051A(origin.x,origin.z,.28))return false;
+ const goal={
+  x:site.x+Math.sin(site.angle)*3.38,
+  z:site.z+Math.cos(site.angle)*3.38
+ };
+ const path=route051A(origin,goal,.85);
+
+// ===== L24132 =====
+ }
+
+ function overviewExpansion053(parent){
+  const d=housingDemand053(0);
+  const plan=expansion053.plans[0];
+  const type=expansion053.types.house;
+  const stock=civ051.stocks[0];
+
+  const nodes=[];
+
+  function line(label,value){
+   const el=uiNode052A("div","");
+   uiLine052A(el,label,value);
+
+// ===== L24464 =====
+ if(kind!=="wood"||!site)return 0;
+ let pending=0;
+ for(const j of supply053A.jobs.values()){
+  if(j.tribe===tribe&&j.kind===kind&&!j.loaded)
+   pending+=cargo093(j);
+ }
+ const stock=Math.floor(Number(civ051.stocks[tribe][kind])||0);
+ const missing=expansion053.types.house[kind]-site[kind]-
+  reservedSupply053A(tribe,kind);
+ return Math.max(0,Math.min(3,stock-pending,Math.floor(missing)));
+}
+function refundBatch093(j,amount){
+ if(!Number.isInteger(amount)||amount<=0)return;
+ civ051.stocks[j.tribe][j.kind]+=amount;
+}
+function validTransit093HF2(t){
+ return !!t&&typeof t==="object"&&!Array.isArray(t)&&
+  Number.isSafeInteger(t.wood)&&t.wood>=0&&t.wood<=6&&
+  Number.isSafeInteger(t.stone)&&t.stone>=0&&t.stone<=2&&
+  t.wood+t.stone<=6;
+
+// ===== L24504 =====
+   if(!a.grabbed046&&!a.recovering047&&
+      !a.sleeping051G3){
+    a.wait=.12;
+   }
+  }
+
+  if(refund)refreshStore051D();
+ }
+
+ function releaseSite053A(tribe){
+if(lockedBuild053B(tribe))return;
+destroyBuild053B(tribe);
+
+
+// ===== L24518 =====
+
+  for(const [p,j] of Array.from(supply053A.jobs)){
+   if(j.tribe===tribe)cancelSupply053A(p,true);
+  }
+
+  if(site){
+   const stock=civ051.stocks[tribe];
+
+   stock.wood+=site.wood;
+   
+
+   removeSupplyVisual053A(site);
+   supply053A.sites[tribe]=null;
+
+   refreshStore051D();
+  }
+ }
+
+ function syncSupplySite053A(tribe){
+  const plan=expansion053.plans[tribe];
+
+
+// ===== L24671 =====
+ return workforce077RC2.ids.map(id=>
+  people.filter(p=>p.job===id).length);
+}
+
+function resource077RC2(){
+ const result={wood:0,fish:null,groundWood:null,groundFish:null};
+ try{result.wood=Number(civ051.stocks[0]?.wood)||0;}catch(e){}
+ try{
+  result.fish=industry051C.caught[0];
+ }catch(e){}
+ try{
+  result.groundWood=looseCrops046.filter(o=>
+   o.wood051B&&owner051A(o)===0).length;
+
+// ===== L25289 =====
+   workforce077RC2.body.textContent="診斷："+msg;
+ }
+},1200);
+
+function assignSupply053A(tribe){
+  const site=supply053A.sites[tribe];
+  const store=storage051D.sites[tribe];
+
+  if(!site||!activeSupply053A(tribe))return;
+
+  if(!store||!Number.isFinite(store.pickupX)||
+     !Number.isFinite(store.pickupZ)){
+   supply053A.status[tribe]="找不到中央倉庫取貨位置";
+   return;
+  }
+
+  const workers=civ051.people.filter(p=>
+   p.tribe===tribe&&p.job===4
+
+// ===== L25308 =====
+
+  const active=Array.from(supply053A.jobs.values())
+   .filter(j=>j.tribe===tribe).length;
+
+  if(active>=Math.min(2,workers.length))return;
+
+  const stock=civ051.stocks[tribe];
+
+  const choices=["wood"].filter(kind=>{
+   if(!wantsSupply053A(tribe,kind))return false;
+
+   let pending=0;
+
+
+// ===== L25341 =====
+
+  const list=workers.filter(p=>
+   !supply053A.jobs.has(p)&&suitableCarrier053A(p)
+  );
+
+  list.sort((a,b)=>
+   Math.hypot(a.agent.x-store.pickupX,a.agent.z-store.pickupZ)-
+   Math.hypot(b.agent.x-store.pickupX,b.agent.z-store.pickupZ)
+  );
+
+  const goal={x:store.pickupX,z:store.pickupZ};
+
+  if(!walkable051A(goal.x,goal.z,.28))return;
+
+  for(const p of list.slice(0,2)){
+   const a=p.agent;
+   const path=route051A(a,goal,.85);
+
+// ===== L25427 =====
+  )>1.08){
+   cancelSupply053A(p,true);
+   return;
+  }
+
+  if(j.phase==="pickup"){
+   const stock=civ051.stocks[j.tribe];
+
+   if(stock[j.kind]<1){
+    cancelSupply053A(p,true);
+    return;
+   }
+
+
+// ===== L25472 =====
+   j.path=path;
+   j.blocked=0;
+   j.age=0;
+
+   a.constructionCarry053A=true;
+
+   refreshStore051D();
+   return;
+  }
+
+  if(j.phase==="delivery"&&j.loaded){
+   if(site[j.kind]>=expansion053.types.house[j.kind]){
+    cancelSupply053A(p,true);
+
+// ===== L25486 =====
+   }
+
+   const amount093=cargo093(j);
+   const delivered093=Math.max(0,Math.min(amount093,Math.floor(expansion053.types.house[j.kind]-site[j.kind])));
+   site[j.kind]+=delivered093;
+   j.loaded=false;
+   if(delivered093<amount093){refundBatch093(j,amount093-delivered093);refreshStore051D();}
+
+   cancelSupply053A(p,false);
+   refreshSupplyVisual053A(site);
+
+   p.activity="完成住宅工地材料運送";
+
+
+// ===== L25645 =====
+   supply053A.errors[0]=message;
+  }
+ }
+
+ function supplyOverview053A(nodes,line,text,plan){
+  const site=supply053A.sites[0];
+  const stock=civ051.stocks[0];
+  const type=expansion053.types.house;
+
+  const wood=site?.wood||0;
+  const stone=site?.stone||0;
+
+  const workers=civ051.people.filter(p=>
+
+// ===== L25837 =====
+  if(data){
+   for(let i=0;i<2;i++){
+    const p=expansion053.plans[i];
+    const saved=data.sites[i];
+    const transit=data.transit[i];
+
+    civ051.stocks[i].wood+=transit.wood;
+    civ051.stocks[i].stone=0;
+
+    if(saved&&p){
+     const s=makeSite053A(i,p);
+
+     s.wood=saved.wood;
+     s.stone=0;
+
+// ===== L25853 =====
+
+     supply053A.sites[i]=s;
+    }
+   }
+  }
+
+  refreshStore051D();
+
+  for(let i=0;i<2;i++){
+   syncSupplySite053A(i);
+   drawMarker053(i);
+  }
+ }
+
+// ===== L26558 =====
+ nodes.push(meter);
+ line("木材供應",Math.min(12,wood)+" / 12");
+
+ line("欠缺木材",String(missingWood));
+
+ if(missingWood||missingStone){
+  const stock=civ051.stocks[tribe];
+  const woodStock=Math.max(0,Number(stock.wood)||0);
+  const stoneStock=Math.max(0,Number(stock.stone)||0);
+  if(woodStock<missingWood)
+   text("倉庫現有庫存不足以補齊全部所欠材料，請留意生產及運輸。","#e1b77b");
+  else text("倉庫材料足夠，等待工地物資運送。","#a6d3ab");
+ }
+
+// ===== L27045 =====
+function centerVillage059(tribe){
+ const options=[];
+ if(typeof labor051B!=="undefined"&&labor051B.warehouses)
+  options.push(labor051B.warehouses[tribe]);
+ if(typeof logistics051A!=="undefined"&&logistics051A.depots)
+  options.push(logistics051A.depots[tribe]);
+ if(typeof storage051D!=="undefined"&&storage051D.sites)
+  options.push(storage051D.sites[tribe]);
+ if(typeof villages051!=="undefined")
+  options.push(villages051[tribe]);
+ return options.find(v=>v&&Number.isFinite(v.x)&&Number.isFinite(v.z))||null;
+}
+
+function worldReady059(){
+
+// ===== L27406 =====
+  if(p)list.push({x:p.x,z:p.z,r});
+ }
+}
+
+function obstacles061(ignoredKey){
+ const list=[];
+ if(typeof storage051D!=="undefined")
+  collect061(list,storage051D.sites,6.8);
+ if(typeof logistics051A!=="undefined")
+  collect061(list,logistics051A.depots,6.2);
+ if(typeof labor051B!=="undefined")
+  collect061(list,labor051B.warehouses,6.8);
+ if(typeof supply053A!=="undefined")
+  collect061(list,supply053A.sites,5.5);
+
+// ===== L32613 =====
+
+ function timeEconomy055C(){
+  return getGeneration054B().day*24+hour051();
+ }
+
+ function resourceEconomy055C(tribe){
+  const stock=civ051.stocks[tribe];
+
+  return {
+   food:Math.max(0,Number(food051(tribe))||0),
+   wood:Math.max(0,Number(stock.wood)||0),
+   stone:0
+  };
