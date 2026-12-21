@@ -1,7 +1,7 @@
 Function: load077RC2
 File ID: load077RC2
 Kind: FunctionDeclaration
-Lines: 24862-24878
+Lines: 25562-25578
 Parent: startDivinity
 Bytes: 522
 Parts: 1
@@ -16,5 +16,5 @@ count077RC2
 people077RC2
 
 Possible callers by name:
-anonymous_L25390
+anonymous_L26090
 toggle__2

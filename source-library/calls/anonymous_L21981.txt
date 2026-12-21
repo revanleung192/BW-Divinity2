@@ -1,0 +1,13 @@
+Function: anonymous_L21981
+File ID: anonymous_L21981
+Kind: ArrowFunctionExpression
+Lines: 21981-21989
+Parent: faithGoal052C
+Bytes: 211
+Parts: 1
+
+Direct call names:
+emotionTime052
+hour051
+
+Possible callers by name:

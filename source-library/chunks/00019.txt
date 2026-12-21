@@ -1,4 +1,5 @@
-:null,
+ity,
+ signature:null,
  dirty:true,
  moving:false,
  initialized:false
@@ -142,5 +143,4 @@ function information071(){
  if(!d.ui||!d.ui.isConnected){
   const ui=document.createElement("div");
   ui.id="divinityDomain070";
-  ui.style.cssText="position:fixed;left:50%;top:65px;"+
-   "transfo
+  ui.style.cssText="position:fixed;left:50%;top:65px

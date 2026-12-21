@@ -1,0 +1,11 @@
+Function: anonymous_L8448
+File ID: anonymous_L8448
+Kind: ArrowFunctionExpression
+Lines: 8448-8448
+Parent: renderEco072
+Bytes: 23
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

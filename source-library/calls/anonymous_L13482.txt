@@ -1,0 +1,12 @@
+Function: anonymous_L13482
+File ID: anonymous_L13482
+Kind: ArrowFunctionExpression
+Lines: 13482-13484
+Parent: deliverSpecial051C
+Bytes: 57
+Parts: 1
+
+Direct call names:
+.dispose
+
+Possible callers by name:

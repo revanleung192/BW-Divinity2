@@ -1,7 +1,7 @@
 Function: syncEmotion052
 File ID: syncEmotion052
 Kind: FunctionDeclaration
-Lines: 18817-18829
+Lines: 19517-19529
 Parent: startDivinity
 Bytes: 323
 Parts: 1

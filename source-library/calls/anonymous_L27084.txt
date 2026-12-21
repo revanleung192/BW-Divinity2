@@ -1,0 +1,16 @@
+Function: anonymous_L27084
+File ID: anonymous_L27084
+Kind: ArrowFunctionExpression
+Lines: 27084-27094
+Parent: supplyOverview053A
+Bytes: 245
+Parts: 1
+
+Direct call names:
+confirm
+drawMarker053
+lockedBuild053B
+releaseSite053A
+renderLife051G
+
+Possible callers by name:

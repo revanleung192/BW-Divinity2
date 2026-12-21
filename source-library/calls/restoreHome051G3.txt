@@ -1,7 +1,7 @@
 Function: restoreHome051G3
 File ID: restoreHome051G3
 Kind: FunctionDeclaration
-Lines: 16096-16100
+Lines: 16796-16800
 Parent: startDivinity
 Bytes: 112
 Parts: 1

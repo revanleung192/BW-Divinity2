@@ -1,3 +1,10 @@
-function inside(u,v){
-  return safeDomain(x+u*c+v*s,z-u*s+v*c);
+function inside(p){
+  if(!p||boundary.length<3)return false;
+  let result=false;
+  for(let i=0,j=boundary.length-1;i<boundary.length;j=i++){
+   const a=boundary[i],b=boundary[j];
+   if((a.z>p.z)!==(b.z>p.z)&&
+      p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)result=!result;
+  }
+  return result;
  }

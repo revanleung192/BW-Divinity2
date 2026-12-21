@@ -1,0 +1,12 @@
+Function: anonymous_L22032
+File ID: anonymous_L22032
+Kind: ArrowFunctionExpression
+Lines: 22032-22033
+Parent: findTemple052C
+Bytes: 34
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

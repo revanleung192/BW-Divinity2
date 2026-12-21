@@ -1,0 +1,11 @@
+Function: anonymous_L10614
+File ID: anonymous_L10614
+Kind: ArrowFunctionExpression
+Lines: 10614-10614
+Parent: adultInfo056B
+Bytes: 14
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

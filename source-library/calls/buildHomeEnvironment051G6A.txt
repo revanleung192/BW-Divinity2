@@ -1,7 +1,7 @@
 Function: buildHomeEnvironment051G6A
 File ID: buildHomeEnvironment051G6A
 Kind: FunctionDeclaration
-Lines: 18401-18498
+Lines: 19101-19198
 Parent: startDivinity
 Bytes: 2092
 Parts: 1
@@ -14,4 +14,4 @@ Direct call names:
 .updateWorldMatrix
 
 Possible callers by name:
-anonymous_L18516
+anonymous_L19216

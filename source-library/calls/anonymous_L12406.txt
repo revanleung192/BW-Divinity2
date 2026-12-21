@@ -1,0 +1,12 @@
+Function: anonymous_L12406
+File ID: anonymous_L12406
+Kind: ArrowFunctionExpression
+Lines: 12406-12407
+Parent: warehouseSite051B
+Bytes: 37
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

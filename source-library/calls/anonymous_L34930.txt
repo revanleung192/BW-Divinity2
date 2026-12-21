@@ -1,13 +1,11 @@
 Function: anonymous_L34930
 File ID: anonymous_L34930
 Kind: ArrowFunctionExpression
-Lines: 34930-34933
-Parent: adjustWork055C
-Bytes: 109
+Lines: 34930-34930
+Parent: quotaPeople056A
+Bytes: 14
 Parts: 1
 
 Direct call names:
-.has
-jobAvailable055C
 
 Possible callers by name:

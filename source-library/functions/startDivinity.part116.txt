@@ -1,140 +1,147 @@
-|!Number.isSafeInteger(m.day)||m.day<0||m.day>1e9||
-       typeof m.relative!=="boolean"||
-       !Number.isInteger(m.minute)||m.minute<0||m.minute>=1440||
-       typeof m.text!=="string"||m.text.length>180||
-       !["meal","chat","walk","shade","sleep","hungry",
-        "grab","release","throw","heal","thunder","gift","prayer"].includes(m.kind)||
-       !Array.isArray(m.changes)||m.changes.length!==8||
-       !m.changes.every(n=>valid(n,-100,100))){
-     throw Error("村民事件記憶資料無效。");
-    }
-   }
+ds.reduce((sum,q)=>sum+q.social,0)/records.length:0;
+
+  line(summary,"平均社交滿足度",mean.toFixed(1)+"%");
+
+  const ownIds=new Set(own.map(p=>p.id));
+
+  const friendships=Array.from(leisure051G5.bonds.values()).filter(b=>
+   ownIds.has(b.a)&&ownIds.has(b.b)&&b.value>=35
+  ).length;
+
+  line(summary,"朋友關係",friendships+" 對");
+
+  section(details,"🧠 性格及社交");
+
+  line(details,"個人性格",leisure051G5.traits[r.trait]);
+  line(details,"目前休閒活動",statusLeisure051G5(r)||"沒有");
+  line(details,"社交狀態",socialText051G5(r.social));
+  line(details,"社交滿足度",Math.round(r.social)+"%");
+
+  bar(details,r.social,r.social<25?"#df8c76":"#9ccf88");
+
+  line(details,"累計聊天",r.chats+" 次");
+  line(details,"完成散步",r.walks+" 次");
+  line(details,"完成休息",r.rests+" 次");
+  line(details,"最近休閒",r.last);
+
+  section(details,"🤝 人際關係");
+
+  const friends=own.filter(p=>p!==person)
+   .map(p=>({p,n:score051G5(person.id,p.id)}))
+   .filter(o=>o.n>0)
+   .sort((a,b)=>b.n-a.n);
+
+  if(!friends.length){
+   const tip=document.createElement("div");
+   tip.style.cssText="font-size:12px;color:#a9c4ac";
+   tip.textContent="尚未與其他村民建立友誼。";
+   details.appendChild(tip);
   }
 
-  data.people.forEach((r,i)=>{
-   if(!r||r.id!==roster056BP1[i].id||
-      ![0,1].includes(r.tribe)||
-      peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
-      !valid(r.health,0,100)||
-      !Array.isArray(r.values)||r.values.length!==8||
-      !r.values.every(n=>valid(n,0,100))){
-    throw Error("村民情緒資料無效："+(i+1));
-   }
+  for(const f of friends){
+   line(details,f.p.name||"村民 "+f.p.id,
+    relation051G5(f.n)+" · "+f.n);
 
-   checkMemories(r.daily,24);
-   checkMemories(r.important,12);
+   bar(details,f.n,
+    f.n>=85?"#e2b476":f.n>=60?"#a9d58c":"#80b8bd");
+  }
 
-   if(!r.counts||!["throws","heals","thunder"].every(k=>
-    Number.isSafeInteger(r.counts[k])&&
-    r.counts[k]>=0&&r.counts[k]<1e9
-   )){
-    throw Error("村民神明互動統計無效。");
-   }
-
-   if(!r.cooldown||typeof r.cooldown!=="object"||
-      Array.isArray(r.cooldown)||
-      Object.keys(r.cooldown).some(k=>
-       !["meal","chat","walk","shade","sleep","hungry","healReward","gift"].includes(k)||
-       !valid(r.cooldown[k],0,data.clock)
-      )){
-    throw Error("村民情緒事件冷卻資料無效。");
-   }
-  });
-
-  return true;
+  if(leisure051G5.error){
+   const warning=document.createElement("div");
+   warning.style.cssText="font-size:11px;color:#ecae8b;margin-top:8px";
+   warning.textContent="社交系統提示："+leisure051G5.error;
+   details.appendChild(warning);
+  }
  }
 
- function restoreEmotions052(data){
-  validateEmotions052(data);
+ syncLeisure051G5();
 
-  emotion052.records.clear();
-  emotion052.byAgent.clear();
 
-  emotion052.clock=data?.clock??0;
-  emotion052.day=data?.day??1;
-  emotion052.previous=Number(state.time)||0;
-  emotion052.lastHour=hour051();
-  emotion052.error="";
+// DIVINITY_LIVING_VILLAGE_051G6
+// DIVINITY_HOME_LIGHTS_051G6A
 
-  syncEmotion052();
+ const village051G6={
+  homes:[],
+  clock:0,
+  error:"",
+  social:true
+ };
 
-  civ051.people.forEach((p,i)=>{
-   const r=emotion052.records.get(p);
-   const s=data?.people?.[i];
+ const villageRoot051G6=new THREE.Group();
+ villageRoot051G6.name="Lights of Home 051G6A";
+ scene.add(villageRoot051G6);
 
-   if(!s){
-    p.agent.health=100;
-    return;
-   }
+ const homePuffGeo051G6A=new THREE.IcosahedronGeometry(1,0);
+ const homeWindowGeo051G6A=new THREE.PlaneGeometry(.405,.465);
+ const homeDoorGeo051G6A=new THREE.PlaneGeometry(.61,.036);
+ const homeFloorGeo051G6A=new THREE.PlaneGeometry(2.8,2.1);
 
-   if(r.id!==s.id||r.tribe!==s.tribe){
-    throw Error("村民情緒身份不符。");
-   }
+ function makeWarmTexture051G6A(){
+  const el=document.createElement("canvas");
+  el.width=128;el.height=128;
+  const ctx=el.getContext("2d");
+  const gradient=ctx.createRadialGradient(64,64,0,64,64,64);
+  gradient.addColorStop(0,"rgba(255,199,103,.86)");
+  gradient.addColorStop(.38,"rgba(255,173,71,.47)");
+  gradient.addColorStop(.75,"rgba(255,141,47,.12)");
+  gradient.addColorStop(1,"rgba(255,124,30,0)");
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,128,128);
 
-   p.agent.health=s.health;
-   r.values=s.values.slice();
-   r.daily=s.daily.map(m=>({...m,changes:m.changes.slice()}));
-   r.important=s.important.map(m=>({...m,changes:m.changes.slice()}));
+  const texture=new THREE.CanvasTexture(el);
+  if(THREE.SRGBColorSpace)texture.colorSpace=THREE.SRGBColorSpace;
+  texture.needsUpdate=true;
+  return texture;
+ }
 
-   r.counts={
-    throws:s.counts.throws,
-    heals:s.counts.heals,
-    thunder:s.counts.thunder
-   };
+ const warmTexture051G6A=makeWarmTexture051G6A();
 
-   r.cooldown={...s.cooldown};
-   r.wasInside=!!homeRecord051G3(p)?.inside;
-   r.hungry=p.hunger<20;
-   r.held=false;
+ function buildHomeEnvironment051G6A(h,index){
+  const root=new THREE.Group();
+  root.name="Residential lighting "+h.key;
+  h.g.add(root);
+
+  const windowMat=new THREE.MeshBasicMaterial({
+   color:0xffdf87,
+   transparent:true,
+   opacity:0,
+   depthWrite:false,
+   side:THREE.DoubleSide,
+   toneMapped:false
   });
- 
-restoreWitness052B(data?.witness052B);
-restoreFaith052C(data?.faith052C);
-}
 
- function renderEmotions052(person){
-  if(!person||person.tribe!==0)return;
+  const panes=[];
 
-  const r=emotion052.records.get(person);
-  if(!r)return;
-
-  const summary=summaryLife051G;
-  const details=detailsLife051G;
-
-  const records=civ051.people.filter(p=>p.tribe===0)
-   .map(p=>emotion052.records.get(p)).filter(Boolean);
-
-  if(!records.length)return;
-
-  function section(parent,title){
-   const div=document.createElement("div");
-   div.style.cssText="border-top:1px solid #b4c99544;margin:15px 0 10px;padding-top:11px;color:#efd5a2;font-weight:bold;font-size:14px";
-   div.textContent=title;
-   parent.appendChild(div);
+  for(const side of [-1,1]){
+   const m=new THREE.Mesh(homeWindowGeo051G6A,windowMat);
+   m.position.set(side*.85,1.09,1.196);
+   m.renderOrder=3;
+   m.visible=false;
+   root.add(m);
+   panes.push(m);
   }
 
-  function line(parent,label,value){
-   const row=document.createElement("div");
-   row.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0";
+  const doorMat=new THREE.MeshBasicMaterial({
+   color:0xffba58,
+   transparent:true,
+   opacity:0,
+   depthWrite:false,
+   side:THREE.DoubleSide,
+   toneMapped:false
+  });
 
-   const a=document.createElement("span");
-   const b=document.createElement("span");
+  const door=new THREE.Mesh(homeDoorGeo051G6A,doorMat);
+  door.position.set(0,.095,1.222);
+  door.renderOrder=3;
+  door.visible=false;
+  root.add(door);
 
-   a.textContent=label;
-   b.textContent=String(value);
-   b.style.cssText="color:#ead5a3;text-align:right";
-
-   row.append(a,b);
-   parent.appendChild(row);
-  }
-
-  function bar(parent,n,color){
-   const track=document.createElement("div");
-   track.style.cssText="height:6px;background:#071b14;border-radius:8px;overflow:hidden;margin:3px 0 9px";
-
-   const fill=document.createElement("div");
-   fill.style.cssText="height:100%;width:"+clampEmotion052(n)+
-    "%;background:"+color+";border-radius:8px";
-
-   track.appendChild(fill);
-   parent.appendC
+  const floorMat=new THREE.MeshBasicMaterial({
+   map:warmTexture051G6A,
+   color:0xffffff,
+   transparent:true,
+   opacity:0,
+   depthWrite:false,
+   side:THREE.DoubleSide,
+   blending:THREE.AdditiveBlending,
+   

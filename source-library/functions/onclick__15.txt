@@ -1,4 +1,1 @@
-()=>{
-  body.hidden=!body.hidden;
-  toggle.textContent=body.hidden?"＋":"－";
- }
+e=>{e.stopPropagation();toggle();}

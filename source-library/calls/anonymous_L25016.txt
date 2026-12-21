@@ -1,0 +1,13 @@
+Function: anonymous_L25016
+File ID: anonymous_L25016
+Kind: ArrowFunctionExpression
+Lines: 25016-25020
+Parent: overviewExpansion053
+Bytes: 110
+Parts: 1
+
+Direct call names:
+drawMarker053
+renderLife051G
+
+Possible callers by name:

@@ -1,0 +1,12 @@
+Function: anonymous_L16188
+File ID: anonymous_L16188
+Kind: ArrowFunctionExpression
+Lines: 16188-16189
+Parent: registerHomes051G3
+Bytes: 39
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

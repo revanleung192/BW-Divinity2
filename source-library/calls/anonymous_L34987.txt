@@ -1,0 +1,12 @@
+Function: anonymous_L34987
+File ID: anonymous_L34987
+Kind: ArrowFunctionExpression
+Lines: 34987-34987
+Parent: quotaSet056A
+Bytes: 40
+Parts: 1
+
+Direct call names:
+.isSafeInteger
+
+Possible callers by name:

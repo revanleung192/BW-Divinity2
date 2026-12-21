@@ -1,0 +1,13 @@
+Function: anonymous_L9192
+File ID: anonymous_L9192
+Kind: ArrowFunctionExpression
+Lines: 9192-9200
+Parent: captureWorld050
+Bytes: 243
+Parts: 1
+
+Direct call names:
+.indexOf
+.map
+
+Possible callers by name:

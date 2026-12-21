@@ -1,148 +1,138 @@
-8e,.17);
+ORCE_047
 
- const leafSeeds048=[];
- const lightSeeds048=[];
+ const force047={
+  flight:null,
+  recoveries:[],
+  last:null,
+  vx:0,vz:0,
+  lastMove:0,
+  active:null,
+  rig:null,
+  clock:0,
+  power:0
+ };
 
- const worldTrees048=obstacles.filter(o=>o.type==="tree");
+ const specs047={
+  human:{speed:21,lift:10.5,bounce:0,spin:4.8,r:.38},
+  rock:{speed:17,lift:8.6,bounce:.32,spin:3.5,r:.65},
+  tree:{speed:13,lift:7.4,bounce:.1,spin:1.7,r:.82},
+  grass:{speed:27,lift:12.5,bounce:.18,spin:7,r:.14},
+  crop:{speed:26,lift:12,bounce:.16,spin:6,r:.14},
+  looseCrop:{speed:26,lift:12,bounce:.16,spin:6,r:.14}
+ };
 
- for(let i=0;i<72;i++){
-  const t=worldTrees048[
-   Math.floor(random048()*worldTrees048.length)
-  ];
-  leafSeeds048.push({
-   tree:t||null,
-   offset:random048(),
-   speed:.11+random048()*.15,
-   phase:random048()*Math.PI*2
-  });
+ const gravity047=19.6;
+
+ const powerPanel047=document.createElement("div");
+ powerPanel047.style.cssText=
+  "display:none;position:absolute;left:50%;bottom:202px;"+
+  "transform:translateX(-50%);width:226px;z-index:12;"+
+  "background:#101d2bed;color:#efd6a0;pointer-events:none;"+
+  "border:1px solid #d7b77988;border-radius:12px;"+
+  "padding:12px 15px;box-shadow:0 5px 18px #0005;font-size:12px";
+
+ powerPanel047.innerHTML=
+  '<div id="p047name"></div>'+
+  '<div style="display:flex;justify-content:space-between;margin:9px 0 7px">'+
+  '<span>拋擲力度</span><b id="p047num">0%</b></div>'+
+  '<div style="height:7px;background:#07121d;border-radius:8px;overflow:hidden">'+
+  '<div id="p047bar" style="height:100%;width:0%;background:#76dca0"></div></div>'+
+  '<div id="p047help" style="margin-top:8px;color:#adc8dd"></div>';
+
+ document.getElementById("ui").appendChild(powerPanel047);
+
+ const guide047=new THREE.Group();
+ scene.add(guide047);
+
+ const guideGeometry047=new THREE.SphereGeometry(.095,6,4);
+ const guideMaterial047=new THREE.MeshBasicMaterial({
+  color:0xffd477,transparent:true,opacity:.8,depthWrite:false
+ });
+
+ const dots047=[];
+ for(let i=0;i<23;i++){
+  const dot=new THREE.Mesh(guideGeometry047,guideMaterial047);
+  guide047.add(dot);dots047.push(dot);
+ }
+ guide047.visible=false;
+
+ function resetMeasure047(){
+  force047.last=null;
+  force047.vx=0;
+  force047.vz=0;
+  force047.lastMove=0;
+  force047.power=0;
  }
 
- for(let i=0;i<112;i++){
-  let x=0,z=0,y=0;
-  for(let tries=0;tries<12;tries++){
-   x=(random048()-.5)*(HW*2-12);
-   z=(random048()-.5)*(HH*2-12);
-   y=terrain(x,z);
-   if(y>.5&&y<8)break;
+ function measure047(e){
+  if(!grab046.held||state.paused||force047.flight)return;
+  const now=performance.now();
+  const x=e.clientX,z=e.clientY;
+
+  if(force047.last){
+   const dt=(now-force047.last.time)/1000;
+   if(dt>.003&&dt<.15){
+    const dx=x-force047.last.x;
+    const dz=z-force047.last.z;
+    if(Math.hypot(dx,dz)>.18){
+     const pixelsPerSecond=Math.hypot(dx,dz)/dt;
+     const norm=Math.max(1,Math.hypot(dx,dz));
+
+     const right=new THREE.Vector3()
+      .setFromMatrixColumn(camera.matrixWorld,0);
+     const forward=new THREE.Vector3();
+     camera.getWorldDirection(forward);
+     forward.y=0;
+     if(forward.lengthSq()<.00001){
+      forward.set(-Math.sin(yaw),0,-Math.cos(yaw));
+     }
+     forward.normalize();
+     right.y=0;right.normalize();
+
+     const direction=right.multiplyScalar(dx/norm)
+      .addScaledVector(forward,-dz/norm).normalize();
+
+     const factor=1-Math.exp(-35*dt);
+     const normalized=clamp(
+      (pixelsPerSecond/Math.max(innerHeight,540)-.14)/1.45,0,1
+     );
+
+     force047.vx+=(direction.x*normalized-force047.vx)*factor;
+     force047.vz+=(direction.z*normalized-force047.vz)*factor;
+     force047.lastMove=now;
+    }
+   }
   }
-  lightSeeds048.push({x,z,y:Math.max(.2,y),phase:random048()*15});
+  force047.last={x,z,time:now};
  }
 
- function animateParticles048(t){
-  const leafData=leafCloud048.data;
-  for(let i=0;i<leafSeeds048.length;i++){
-   const p=leafSeeds048[i];
-   if(!p.tree){
-    leafData[i*3+1]=-100;
-    continue;
-   }
-   const k=(t*p.speed+p.offset)%1;
-   const x=p.tree.x+Math.sin(p.phase+k*5)*.65+k*.73;
-   const z=p.tree.z+Math.cos(p.phase+k*4)*.54;
-   const y=terrain(p.tree.x,p.tree.z)+.14+(1-k)*3.25;
-   leafData[i*3]=x;
-   leafData[i*3+1]=y;
-   leafData[i*3+2]=z;
-  }
-  leafCloud048.geometry.attributes.position.needsUpdate=true;
-
-  const hour=state.time%24;
-  const night=hour>=19||hour<5;
-  lightCloud048.cloud.visible=night;
-
-  if(night){
-   for(let i=0;i<lightSeeds048.length;i++){
-    const p=lightSeeds048[i];
-    const phase=t*.66+p.phase;
-    lightCloud048.data[i*3]=p.x+Math.sin(phase)*1.4;
-    lightCloud048.data[i*3+1]=p.y+1.05+.49*Math.sin(phase*1.7);
-    lightCloud048.data[i*3+2]=p.z+Math.cos(phase*.8)*1.2;
-   }
-   lightCloud048.mat.opacity=.67+.22*Math.sin(t*2.4);
-   lightCloud048.geometry.attributes.position.needsUpdate=true;
-  }
+ function strength047(){
+  const age=(performance.now()-force047.lastMove)/1000;
+  const decay=age<.065?1:Math.exp(-(age-.065)*17);
+  return clamp(Math.hypot(force047.vx,force047.vz)*decay,0,1);
  }
 
- function treeGrowthMatrix048(original,y,scale){
-  const p=new THREE.Vector3();
-  const q=new THREE.Quaternion();
-  const s=new THREE.Vector3();
-  original.decompose(p,q,s);
-  p.y=y+(p.y-y)*scale;
-  s.multiplyScalar(scale);
-  return new THREE.Matrix4().compose(p,q,s);
+ function launchVector047(h){
+  const p=strength047();
+  const s=h.type==="wildlife049"?
+     h.animal.def.physics:(specs047[h.type]||specs047.rock);
+  const d=Math.max(.00001,Math.hypot(force047.vx,force047.vz));
+  const magnitude=s.speed*(.18+p*.82);
+  return new THREE.Vector3(
+   force047.vx/d*magnitude,
+   s.lift*(.29+p*.71),
+   force047.vz/d*magnitude
+  );
  }
 
- function attemptSeed048(){
-  if(nature048.totalBorn>=32)return;
-  if(nature048.youngTrees.length>=12)return;
-  if(grab046.held||force047.flight)return;
+ function makeReactionRig047(a){
+  const root=new THREE.Group();
+  scene.add(root);
 
-  const existing=obstacles.filter(o=>o.type==="tree"&&
-   !nature048.youngTrees.some(t=>t.obstacle===o));
-
-  if(!existing.length)return;
-
-  if(trunks.count>=trunks.instanceMatrix.count||
-     pines.count>=pines.instanceMatrix.count||
-     leaves.count>=leaves.instanceMatrix.count)return;
-
-  for(let attempt=0;attempt<15;attempt++){
-   const parent=existing[Math.floor(random048()*existing.length)];
-   const angle=random048()*Math.PI*2;
-   const distance=3.4+random048()*5.8;
-   const x=parent.x+Math.cos(angle)*distance;
-   const z=parent.z+Math.sin(angle)*distance;
-
-   if(Math.abs(x)>HW-5||Math.abs(z)>HH-5)continue;
-
-   const y=terrain(x,z);
-   if(y<1.3||y>10)continue;
-
-   if(villages.some(v=>Math.hypot(x-v.x,z-v.z)<19))continue;
-   if(insideFarm(x,z,2.5)||bridgeNear048(x,z,2.5))continue;
-
-   if(agents.some(a=>Math.hypot(a.x-x,a.z-z)<3))continue;
-   if(nearby(x,z,6).filter(o=>o.type==="tree").length>=5)continue;
-   if(blocked(x,z,1.3))continue;
-
-   const beforeCount=trunks.count;
-   const beforeObs=obstacles.length;
-
-   if(!plantTree(x,z))continue;
-   if(trunks.count<=beforeCount)return;
-
-   rebuildGrabIndex046();
-
-   const p=instancePos046(trunks,trunks.count-1);
-   const k=key046(p.x,p.z);
-   const crown=crown046.get(k);
-   const obstacle=obstacle046.get(k)||
-    obstacles.slice(beforeObs).find(o=>o.type==="tree");
-
-   if(!crown||crown.trunk===undefined||!obstacle){
-    navigation046();
-    return;
-   }
-
-   const parts=[
-    {batch:trunks,index:crown.trunk},
-    {batch:crown.batch,index:crown.i}
-   ];
-
-   const soil=terrain(p.x,p.z);
-
-   for(const part of parts){
-    part.original=getInstance046(part.batch,part.index);
-    part.batch.setMatrixAt(part.index,
-     treeGrowthMatrix048(part.original,soil,.18));
-    invalidate046(part.batch);
-   }
-
-   nature048.youngTrees.push({
-    obstacle,parts,x:p.x,z:p.z,
-    ground:soil,progress:0
+  const shapeGeo=new THREE.DodecahedronGeometry(1,0);
+  const mats=[];
+  function material(color){
+   const m=new THREE.MeshStandardMaterial({
+    color,roughness:.85,flatShading:true
    });
-
-   nature048.totalBorn++;
-   navigation0
+  

@@ -1,0 +1,14 @@
+Function: anonymous_L29682
+File ID: anonymous_L29682
+Kind: ArrowFunctionExpression
+Lines: 29682-29693
+Parent: validateBuild053B
+Bytes: 289
+Parts: 1
+
+Direct call names:
+.hypot
+.isFinite
+fail
+
+Possible callers by name:

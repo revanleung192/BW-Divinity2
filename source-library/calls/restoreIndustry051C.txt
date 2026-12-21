@@ -1,7 +1,7 @@
 Function: restoreIndustry051C
 File ID: restoreIndustry051C
 Kind: FunctionDeclaration
-Lines: 13142-13189
+Lines: 13842-13889
 Parent: startDivinity
 Bytes: 1122
 Parts: 1

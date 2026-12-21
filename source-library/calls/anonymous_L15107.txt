@@ -1,0 +1,11 @@
+Function: anonymous_L15107
+File ID: anonymous_L15107
+Kind: ArrowFunctionExpression
+Lines: 15107-15107
+Parent: startTimber051G1
+Bytes: 17
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

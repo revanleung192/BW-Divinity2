@@ -1,0 +1,11 @@
+Function: anonymous_L29665
+File ID: anonymous_L29665
+Kind: ArrowFunctionExpression
+Lines: 29665-29669
+Parent: snapshotBuild053B
+Bytes: 95
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

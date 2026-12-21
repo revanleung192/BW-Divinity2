@@ -1,0 +1,13 @@
+Function: anonymous_L14515
+File ID: anonymous_L14515
+Kind: ArrowFunctionExpression
+Lines: 14515-14516
+Parent: syncLife051G
+Bytes: 52
+Parts: 1
+
+Direct call names:
+.get
+createLife051G
+
+Possible callers by name:

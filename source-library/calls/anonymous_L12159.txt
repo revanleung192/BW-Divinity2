@@ -1,0 +1,11 @@
+Function: anonymous_L12159
+File ID: anonymous_L12159
+Kind: ArrowFunctionExpression
+Lines: 12159-12159
+Parent: avg
+Bytes: 17
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

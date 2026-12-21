@@ -1,149 +1,161 @@
-e.rotation.z=.35*Math.sin(i);
++" 次");
+
+  line("🏛️ 倉庫木材",Math.floor(stock.wood)+" 根");
+
+  const mw=Math.max(0,type.wood-wood-inWood-Math.floor(stock.wood));
+  const ms=Math.max(0,type.stone-stone-inStone-Math.floor(stock.stone));
+
+  if(mw){
+   text("尚需採集 "+mw+" 木材。","#e4b47e");
+  }else if(wood===type.wood){
+   text("✅ 所需建築材料已全部交付。","#a9db9c");
+  }else{
+   text("現有材料足夠，仍需完成實際運送。","#a9db9c");
+  }
+
+  if(supply053A.errors[0]){
+   text("建築搬運提示："+supply053A.errors[0],"#efaa88");
+  }
+ 
+overviewBuild053B(nodes,line,text);
+}
+
+ function snapshotSupply053A(){
+  const transit=[{wood:0,stone:0},{wood:0,stone:0}];
+
+  for(const j of supply053A.jobs.values()){
+   if(j.loaded)transit[j.tribe][j.kind]+=cargo093(j);
+  }
+
+  return {
+   version:1,
+   early:supply053A.early,
+   transit,
+   sites:supply053A.sites.map(s=>s?{
+    tribe:s.tribe,
+    x:s.x,z:s.z,
+    wood:s.wood,stone:s.stone,
+    handWood:s.handWood,handStone:s.handStone
+   }:null)
+  };
  }
 
- const animals=[];
- function animal(kind,x,z,index){
-  const cow=kind==="cow";
-  const g=new THREE.Group();
-  root.add(g);
-  const coat=cow?0xe4d8bb:0xe8e3d1;
-  const dark=cow?0x6c4838:0x665749;
-  const legs=[];
-  const head=new THREE.Group();
-  g.add(head);
-  head.position.set(0,cow?.93:.71,cow?.49:.36);
+ function validateSupply053A(data,plans){
+ if(data!==undefined&&data!==null&&(!Array.isArray(data.transit)||data.transit.length!==2||!validTransit093HF2(data.transit[0])||!validTransit093HF2(data.transit[1])))throw Error("建築在途材料數量無效。");
 
-  if(cow){
-   box(g,0,.78,0,.65,.61,1.16,coat);
-   box(g,-.325,.81,-.19,.018,.37,.38,dark);
-   box(g,.325,.75,.22,.018,.32,.34,dark);
-   box(g,0,1.09,-.25,.41,.025,.38,dark);
-   box(head,0,0,.18,.45,.43,.43,dark);
-   box(head,0,-.095,.43,.38,.21,.19,0xc18d76);
-   for(const side of [-1,1]){
-    box(head,side*.26,.1,.13,.18,.085,.14,dark);
-    const horn=box(head,side*.19,.26,.15,.075,.22,.075,0xd8cda8);
-    horn.rotation.z=-side*.45;
-    box(head,side*.17,.045,.398,.044,.046,.036,0x242323);
+  if(data===undefined)return true;
+
+  const integer=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+
+  const fail=()=>{throw Error("住宅工地及搬運材料存檔格式無效。")};
+
+  if(!data||data.version!==1||
+     typeof data.early!=="boolean"||
+     !Array.isArray(data.transit)||data.transit.length!==2||
+     !Array.isArray(data.sites)||data.sites.length!==2)fail();
+
+  if(data.early&&!plans?.[0])fail();
+
+  for(let i=0;i<2;i++){
+   const s=data.sites[i],t=data.transit[i];
+   const plan=plans?.[i];
+
+   if(!t||!integer(t.wood,6)||
+      !integer(t.stone,2)||t.wood+t.stone>6)fail();
+
+   if(s===null){
+    if(t.wood||t.stone)fail();
+    continue;
    }
-   const tail=box(g,0,.72,-.64,.055,.46,.055,dark);
-   tail.rotation.x=.2;
-  }else{
-   box(g,0,.61,0,.47,.48,.8,coat);
-   for(const side of [-1,1]){
-    for(const row of [-1,1]){
-     box(g,side*.175,.67,row*.2,.265,.29,.29,
-      row>0?0xf0eadd:0xe8e1cb,stoneGeometry);
+
+   if(!plan||!s||s.tribe!==i||
+      !Number.isFinite(s.x)||!Number.isFinite(s.z)||
+      Math.hypot(s.x-plan.x,s.z-plan.z)>.01||
+      !integer(s.wood,12)||!integer(s.stone,6)||
+      !integer(s.handWood,s.wood)||
+      !integer(s.handStone,s.stone)||
+      s.wood+t.wood>12||s.stone+t.stone>6)fail();
+
+   if(plan.stage!=="planned"&&!(i===0&&data.early))fail();
+  }
+
+  return true;
+ }
+
+ function restoreSupply053A(data){
+  validateSupply053A(data,expansion053.plans);
+
+  for(const p of Array.from(supply053A.jobs.keys())){
+   cancelSupply053A(p,false);
+  }
+
+  for(const s of supply053A.sites)removeSupplyVisual053A(s);
+
+  supply053A.sites=[null,null];
+  supply053A.jobs.clear();
+  supply053A.handCandidates.clear();
+  supply053A.lastHeld=null;
+  supply053A.early=data?.early??false;
+  supply053A.timer=0;
+  supply053A.clock=0;
+  supply053A.turn=0;
+  supply053A.errors=["",""];
+
+  for(const p of civ051.people){
+   p.agent.construction053A=false;
+   p.agent.constructionCarry053A=false;
+  }
+
+  if(data){
+   for(let i=0;i<2;i++){
+    const p=expansion053.plans[i];
+    const saved=data.sites[i];
+    const transit=data.transit[i];
+
+    civ051.stocks[i].wood+=transit.wood;
+    civ051.stocks[i].stone=0;
+
+    if(saved&&p){
+     const s=makeSite053A(i,p);
+
+     s.wood=saved.wood;
+     s.stone=0;
+     s.handWood=saved.handWood;
+     s.handStone=0;
+
+     supply053A.sites[i]=s;
     }
    }
-   box(head,0,-.025,.14,.32,.32,.38,dark);
-   for(const side of [-1,1]){
-    box(head,side*.2,.04,.08,.15,.078,.12,dark);
-    box(head,side*.105,.012,.34,.035,.045,.03,0x232423);
-   }
   }
-  for(const side of [-1,1]){
-   for(const end of [-1,1]){
-    const leg=new THREE.Group();
-    leg.position.set(side*(cow?.22:.15),cow?.56:.4,
-     end*(cow?.38:.24));
-    g.add(leg);
-    const h=cow?.54:.38;
-    box(leg,0,-h/2,0,cow?.11:.085,h,cow?.12:.09,dark);
-    box(leg,0,-h+.025,0,cow?.13:.095,.09,cow?.14:.11,0x45382c);
-    legs.push(leg);
-   }
-  }
-  g.position.set(x,ground(x,z),z);
-  g.rotation.y=index*1.7;
-  animals.push({
-   g,head,legs,kind,x,z,tx:x,tz:z,
-   mode:"rest",timer:1+index*.8,
-   phase:index*2.1,speed:cow?.47:.62,
-   radius:cow?.65:.47,
-   seed:(tribe+1)*4001+index*7919+17
-  });
- }
- animal("cow",-2.3,.5,0);
- animal("cow",1.9,1.25,1);
- animal("sheep",-.2,-1.25,2);
- animal("sheep",-1.1,1.8,3);
- animal("sheep",.75,.15,4);
 
- scene.add(root);
- return {
-  root,tribe,x:position.x,z:position.z,y:position.y,
-  animals,geometry,stoneGeometry,mats,ground
- };
+  refreshStore051D();
+
+  for(let i=0;i<2;i++){
+   syncSupplySite053A(i);
+   drawMarker053(i);
+  }
+ }
+
+
+// DIVINITY_FOUNDATIONS_053B
+function buildingStage053B(progress){
+ if(progress>=100)return "🏠 施工完成，正在安全登記";
+ if(progress>=80)return "🏠 屋頂、門窗及煙囪";
+ if(progress>=55)return "🧱 建立住宅牆壁";
+ if(progress>=30)return "🪵 搭建木製支架";
+ if(progress>=10)return "🔨 整理住宅地基";
+ return "🔨 整理土地";
 }
 
-function random058(a){
- a.seed=(Math.imul(a.seed,1664525)+1013904223)>>>0;
- return a.seed/4294967296;
-}
+function materialUse053B(progress){
+ const p=Math.max(0,Math.min(100,progress));
 
-function animalSpace058(r,a,x,z){
- if(Math.abs(x)>4.25-a.radius||Math.abs(z)>3.15-a.radius)
-  return false;
- if(x>.68&&z<-.48)return false;
- if(x<-1.7&&z<-1.55)return false;
- const wx=r.x+x,wz=r.z+z;
- if(!walkable051A(wx,wz,.24))return false;
- if(Math.abs(r.ground(x,z)-r.ground(a.x,a.z))>.35)return false;
- if(agents.some(p=>!p.grabbed046&&!p.sleeping051G3&&
-   Math.hypot(p.x-wx,p.z-wz)<a.radius+.23))return false;
- for(const b of r.animals){
-  if(b===a)continue;
-  if(Math.hypot(b.x-x,b.z-z)<a.radius+b.radius+.08)return false;
- }
- return true;
-}
+ const stone=0;
 
-function updateAnimal058(r,a,dt){
- a.timer-=dt;
- a.phase+=dt;
- if(a.timer<=0){
-  const q=random058(a);
-  if(q<.5){
-   let found=false;
-   for(let i=0;i<10;i++){
-    const x=random058(a)*6.6-3.3;
-    const z=random058(a)*4.7-2.35;
-    if(!animalSpace058(r,a,x,z))continue;
-    a.tx=x;a.tz=z;a.mode="walk";
-    a.timer=12;found=true;break;
-   }
-   if(!found){a.mode="rest";a.timer=2;}
-  }else{
-   a.mode=q<.83?"graze":"rest";
-   a.timer=2.5+random058(a)*5;
-  }
+ let wood=0;
+
+ if(p>=30){
+  wood=Math.min(6,Math.floor((p-30)/25*6+1e-7));
  }
 
- if(a.mode==="walk"){
-  const dx=a.tx-a.x,dz=a.tz-a.z;
-  const d=Math.hypot(dx,dz);
-  if(d<.08){
-   a.mode="graze";
-   a.timer=2+random058(a)*4;
-  }else{
-   const step=Math.min(d,a.speed*dt);
-   const x=a.x+dx/d*step,z=a.z+dz/d*step;
-   if(animalSpace058(r,a,x,z)){
-    a.x=x;a.z=z;
-    a.g.position.set(x,r.ground(x,z),z);
-    const target=Math.atan2(dx,dz);
-    const delta=Math.atan2(
-     Math.sin(target-a.g.rotation.y),
-     Math.cos(target-a.g.rotation.y)
-    );
-    a.g.rotation.y+=delta*Math.min(1,dt*5);
-   }else{
-    a.mode="rest";a.timer=.8+random058(a)*1.5;
-   }
-  }
- }
- const walking=a.mode==="walk";
- for(let i=0;i<a.legs.length;i++){
-  a.legs[i].rotation.x=walking?
-   
+ if(p>=55)

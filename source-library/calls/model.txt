@@ -1,0 +1,27 @@
+Function: model
+File ID: model
+Kind: FunctionDeclaration
+Lines: 5177-5285
+Parent: createWonderSandbox110
+Bytes: 3975
+Parts: 1
+
+Direct call names:
+.add
+.cos
+.push
+.set
+.setColorAt
+.setMatrixAt
+.sin
+.sqrt
+.traverse
+.updateMatrix
+cub
+cylinder
+gem
+make
+
+Possible callers by name:
+choose
+perform

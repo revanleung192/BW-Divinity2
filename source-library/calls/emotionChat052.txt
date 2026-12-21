@@ -1,7 +1,7 @@
 Function: emotionChat052
 File ID: emotionChat052
 Kind: FunctionDeclaration
-Lines: 18947-18966
+Lines: 19647-19666
 Parent: startDivinity
 Bytes: 489
 Parts: 1

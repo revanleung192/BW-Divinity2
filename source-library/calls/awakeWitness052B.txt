@@ -1,7 +1,7 @@
 Function: awakeWitness052B
 File ID: awakeWitness052B
 Kind: FunctionDeclaration
-Lines: 20480-20486
+Lines: 21180-21186
 Parent: startDivinity
 Bytes: 187
 Parts: 1

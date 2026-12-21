@@ -1,0 +1,12 @@
+Function: anonymous_L22308
+File ID: anonymous_L22308
+Kind: ArrowFunctionExpression
+Lines: 22308-22308
+Parent: sum
+Bytes: 14
+Parts: 1
+
+Direct call names:
+fn
+
+Possible callers by name:

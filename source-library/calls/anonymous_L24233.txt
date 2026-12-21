@@ -1,0 +1,13 @@
+Function: anonymous_L24233
+File ID: anonymous_L24233
+Kind: ArrowFunctionExpression
+Lines: 24233-24237
+Parent: startDivinity
+Bytes: 89
+Parts: 1
+
+Direct call names:
+.preventDefault
+showSettlement074
+
+Possible callers by name:

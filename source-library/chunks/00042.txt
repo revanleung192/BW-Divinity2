@@ -1,133 +1,183 @@
-);
-  }
-
-  if(nature048.growthTimer>=.5){
-   const step=nature048.growthTimer;
-   nature048.growthTimer=0;
-   growTrees048(step);
-  }
-
-  if(nature048.hudTimer>=1){
-   nature048.hudTimer=0;
-   if(nature048.show)updateNaturePanel048();
-  }
- }
-
-// DIVINITY_WILDLIFE_049
-
-function wildlifeDefinitions049(){
- return {
-  deer:{name:"鹿",icon:"🦌",count:12,color:0xb88a59,
-   scale:1.03,speed:2.4,fear:10,r:.56,
-   physics:{speed:18,lift:9,bounce:0,spin:3.7,r:.5}},
-  rabbit:{name:"兔子",icon:"🐇",count:18,color:0xd9c8b8,
-   scale:.53,speed:2.8,fear:8,r:.27,
-   physics:{speed:25,lift:12,bounce:0,spin:5.5,r:.24}},
-  boar:{name:"野豬",icon:"🐗",count:8,color:0x79513d,
-   scale:.93,speed:1.9,fear:6,r:.52,
-   physics:{speed:16,lift:8.4,bounce:0,spin:3.6,r:.5}},
-  sheep:{name:"綿羊",icon:"🐑",count:12,color:0xe9e5d7,
-   scale:.83,speed:1.45,fear:8,r:.45,
-   physics:{speed:19,lift:9.6,bounce:0,spin:4.1,r:.42}},
-  cow:{name:"牛",icon:"🐄",count:8,color:0xe2d9c5,
-   scale:1.2,speed:1.15,fear:5,r:.68,
-   physics:{speed:13.5,lift:7.6,bounce:0,spin:2.6,r:.65}},
-  bird:{name:"小鳥",icon:"🐦",count:20,color:0x6f9fb1,
-   scale:.65,speed:4.3,fear:7,r:.2,
-   physics:{speed:28,lift:13,bounce:0,spin:3.8,r:.17}},
-  fish:{name:"魚",icon:"🐟",count:24,color:0xe5a459,
-   scale:.72,speed:1.35,fear:3,r:.18,
-   physics:{speed:26,lift:12,bounce:.1,spin:5.4,r:.16}}
- };
-}
-
-function createWildlifeBuilder049(T){
- const sphere=new T.DodecahedronGeometry(1,0);
- const cone=new T.ConeGeometry(1,1,6);
- const cube=new T.BoxGeometry(1,1,1);
- const materials=new Map();
- const definitions=wildlifeDefinitions049();
-
- function mat(color){
-  if(!materials.has(color)){
-   materials.set(color,new T.MeshStandardMaterial({
-    color,flatShading:true,roughness:.88
-   }));
-  }
-  return materials.get(color);
- }
-
- function node(parent,x=0,y=0,z=0){
-  const g=new T.Group();
-  g.position.set(x,y,z);
-  if(parent)parent.add(g);
-  return g;
- }
-
- function shape(parent,geo,x,y,z,w,h,d,color){
-  const o=new T.Mesh(geo,mat(color));
-  o.position.set(x,y,z);
-  o.scale.set(w,h,d);
-  o.castShadow=true;
-  o.receiveShadow=true;
-  parent.add(o);
-  return o;
- }
-
- function ball(parent,x,y,z,w,h,d,color){
-  return shape(parent,sphere,x,y,z,w,h,d,color);
- }
-
- function create(kind,variant=0){
-  const def=definitions[kind];
-  const root=node();
-  const visual=node(root);
-  const body=node(visual);
-  root.scale.setScalar(def.scale);
-  const dark=0x3d3432,black=0x171b21;
-  const white=0xf2ecdc;
-  const legs=[],ears=[],wings=[];
-  let head=null,tail=null;
-  const color=def.color;
-
-  if(kind==="fish"){
-   body.position.y=.12;
-   ball(body,0,0,0,.24,.285,.57,color);
-   ball(body,0,-.085,.06,.215,.19,.44,0xf3d59a);
-   for(const s of [-1,1]){
-    ball(body,s*.167,.072,.293,.045,.05,.051,black);
-    const fin=ball(body,s*.205,-.05,0,.13,.038,.19,0xc9783d);
-    fin.rotation.y=s*.4;
+all;
+    r.legs[i].rotation.z=.16*side*fall;
+    r.knees[i].rotation.x=.27*fall;
    }
-   const dorsal=shape(body,cone,0,.253,-.05,.06,.24,.18,0xd28143);
-   dorsal.rotation.x=-.35;
-   tail=node(body,0,0,-.42);
-   for(const s of [-1,1]){
-    const fin=ball(tail,0,s*.115,-.2,.07,.155,.23,0xe68f46);
-    fin.rotation.x=s*.6;
+  }
+
+  r.mouth.scale.y=down?.021:.054+.018*Math.sin(t*12);
+ }
+
+ function prepareHeld047(h){
+  if(force047.active===h)return;
+  if(force047.rig){
+   force047.rig.destroy();
+   force047.rig=null;
+  }
+  force047.active=h;
+  if(h&&h.type==="human"){
+   force047.rig=makeReactionRig047(h.agent);
+  }
+ }
+
+ function hidePanel047(){
+  powerPanel047.style.display="none";
+  guide047.visible=false;
+ }
+
+ function clearHeld047(){
+  if(force047.rig){
+   force047.rig.destroy();
+   force047.rig=null;
+  }
+  force047.active=null;
+  hidePanel047();
+  resetMeasure047();
+ }
+
+ function displayPower047(h,p){
+  powerPanel047.style.display="block";
+
+  const percent=Math.round(p*100);
+  const color=p<.2?"#79df9e":p<.5?"#f2db75":
+     p<.8?"#f4a553":"#ff7266";
+
+  document.getElementById("p047name").textContent=
+   "🖐️ 正在拿取："+h.label;
+  document.getElementById("p047num").textContent=percent+"%";
+  document.getElementById("p047num").style.color=color;
+  document.getElementById("p047bar").style.width=percent+"%";
+  document.getElementById("p047bar").style.background=color;
+  document.getElementById("p047help").textContent=
+   p<.2?"放開左鍵：正常放下":"放開左鍵：拋出物件";
+
+  if(p<.2){
+   guide047.visible=false;
+   return;
+  }
+
+  guide047.visible=true;
+  const v=launchVector047(h);
+  const start=h.proxy.position;
+  let done=false;
+  for(let i=0;i<dots047.length;i++){
+   const t=(i+1)*.069;
+   const x=start.x+v.x*t;
+   const z=start.z+v.z*t;
+   const y=start.y+v.y*t-.5*gravity047*t*t;
+
+   if(done||Math.abs(x)>HW-1||Math.abs(z)>HH-1){
+    dots047[i].visible=false;
+    continue;
    }
-  }else if(kind==="bird"){
-   body.position.y=.39;
-   ball(body,0,0,0,.24,.255,.41,color);
-   ball(body,0,-.075,.04,.213,.182,.29,0xd5e1cc);
-   head=node(body,0,.207,.235);
-   ball(head,0,0,0,.193,.196,.2,0x537e95);
-   for(const s of [-1,1]){
-    ball(head,s*.125,.029,.14,.038,.04,.035,black);
-    const wing=node(body,s*.19,.02,.02);
-    wings.push(wing);
-    ball(wing,s*.255,0,-.02,.34,.068,.224,0x48758e);
-    ball(wing,s*.475,0,-.1,.265,.049,.17,0x34526b);
-    const leg=node(body,s*.09,-.16,.022);
-    legs.push(leg);
-    ball(leg,0,-.097,0,.026,.115,.025,0xc58d42);
+   const ground=terrain(x,z);
+   dots047[i].visible=true;
+   dots047[i].position.set(x,Math.max(ground+.11,y),z);
+   if(y<=ground+.12)done=true;
+  }
+ }
+
+ function beginThrow047(h){
+  if(force047.flight||!h)return false;
+  const power=strength047();
+  if(power<.2)return false;
+
+  prepareHeld047(h);
+
+  const v=launchVector047(h);
+  const spec=h.type==="wildlife049"?
+     h.animal.def.physics:(specs047[h.type]||specs047.rock);
+    if(h.type==="wildlife049"){
+     h.animal.held=false;
+     h.animal.air=true;
+     h.animal.mode="air";
+    }
+  const rig=force047.rig;
+
+  const flight={
+   h,position:h.proxy.position.clone(),
+   velocity:v,
+   rig,
+   spec,
+   power,
+   originalRotation:h.proxy.rotation.clone(),
+   time:0,bounces:0,
+   safe:null,
+   collisionTimer:0,
+   direction:Math.atan2(v.x,v.z)
+  };
+
+  force047.flight=flight;
+emotionLaunch052(flight);
+  force047.rig=null;
+  force047.active=null;
+
+  const id=grab046.pointerId;
+  grab046.held=null;
+  grab046.pointerId=null;
+  grab046.hover=null;
+  grabInfo046.style.display="none";
+
+  if(id!==null&&canvas.hasPointerCapture(id)){
+   canvas.releasePointerCapture(id);
+  }
+
+  hidePanel047();
+  resetMeasure047();
+
+  notify("💨 已拋出"+h.label+" · 力度 "+Math.round(power*100)+"%");
+  return true;
+ }
+
+ function safeLanding047(h,x,z){
+  const point={x,z};
+
+  if(canPlace046(h,point))return point;
+
+  for(let ring=1;ring<=16;ring++){
+   const radius=ring*.6;
+   const samples=10+ring;
+   for(let i=0;i<samples;i++){
+    const angle=i/samples*Math.PI*2;
+    const q={
+     x:x+Math.cos(angle)*radius,
+     z:z+Math.sin(angle)*radius
+    };
+    if(canPlace046(h,q))return q;
    }
-   const beak=shape(head,cone,0,-.014,.224,.066,.171,.061,0xe2a644);
-   beak.rotation.x=Math.PI/2;
-   tail=node(body,0,.02,-.28);
-   ball(tail,0,0,-.165,.139,.056,.242,0x304d61);
+  }
+  return null;
+ }
+
+ function settle047(f){
+if(f.h.type==="wildlife049"){
+     settleWild049(f);
+     return;
+    }
+
+  const h=f.h;
+  let target=safeLanding047(h,f.position.x,f.position.z);
+
+  if(!target&&f.safe&&canPlace046(h,f.safe)){
+   target=f.safe;
+  }
+  if(!target){
+   target=safeLanding047(h,h.x,h.z);
+  }
+
+  h.proxy.rotation.copy(f.originalRotation);
+  force047.flight=null;
+
+  grab046.held=h;
+  grab046.pointerId=null;
+
+  if(target){
+   endGrab046(false,null,target);
   }else{
-   const deer=kind==="deer";
-   const rabbit=kind==="rabbit";
-   const boar=kind==="boar";
-   const sheep=kind==="sheep";
+   endGrab046(true);
+  }
+
+  const x=h.type==="human"?h.agent.x:
+   target?target.x:h.x;
+  const z=h.type==="human"?h.agent.z:
+   target?target.z:h.z;
+  const y=terrain(x,z)

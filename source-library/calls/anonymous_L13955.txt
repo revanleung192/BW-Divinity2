@@ -1,0 +1,11 @@
+Function: anonymous_L13955
+File ID: anonymous_L13955
+Kind: ArrowFunctionExpression
+Lines: 13955-13955
+Parent: updateIndustry051C
+Bytes: 12
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

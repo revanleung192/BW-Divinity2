@@ -1,0 +1,12 @@
+Function: anonymous_L20024
+File ID: anonymous_L20024
+Kind: ArrowFunctionExpression
+Lines: 20024-20024
+Parent: checkMemories
+Bytes: 20
+Parts: 1
+
+Direct call names:
+valid
+
+Possible callers by name:

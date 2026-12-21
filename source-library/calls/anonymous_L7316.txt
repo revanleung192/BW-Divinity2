@@ -1,0 +1,16 @@
+Function: anonymous_L7316
+File ID: anonymous_L7316
+Kind: ArrowFunctionExpression
+Lines: 7316-7329
+Parent: startDivinity
+Bytes: 306
+Parts: 1
+
+Direct call names:
+.now
+.preventDefault
+.stopImmediatePropagation
+notify
+resetMeasure047
+
+Possible callers by name:

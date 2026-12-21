@@ -1,7 +1,7 @@
 Function: visible
 File ID: visible
 Kind: FunctionDeclaration
-Lines: 21054-21059
+Lines: 21754-21759
 Parent: setupHotbar052B
 Bytes: 227
 Parts: 1
@@ -12,7 +12,7 @@ Number
 getComputedStyle
 
 Possible callers by name:
-anonymous_L21101__2
-choose
+anonymous_L21801__2
+choose__2
 paint
 panels

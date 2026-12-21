@@ -1,0 +1,13 @@
+Function: anonymous_L35927
+File ID: anonymous_L35927
+Kind: ArrowFunctionExpression
+Lines: 35927-35942
+Parent: GLOBAL
+Bytes: 307
+Parts: 1
+
+Direct call names:
+.error
+.getElementById
+
+Possible callers by name:

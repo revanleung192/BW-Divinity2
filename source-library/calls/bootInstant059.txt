@@ -1,7 +1,7 @@
 Function: bootInstant059
 File ID: bootInstant059
 Kind: FunctionDeclaration
-Lines: 28007-28015
+Lines: 28707-28715
 Parent: startDivinity
 Bytes: 221
 Parts: 1

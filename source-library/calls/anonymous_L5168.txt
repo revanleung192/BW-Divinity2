@@ -1,0 +1,13 @@
+Function: anonymous_L5168
+File ID: anonymous_L5168
+Kind: ArrowFunctionExpression
+Lines: 5168-5173
+Parent: dispose
+Bytes: 149
+Parts: 1
+
+Direct call names:
+.add
+.isArray
+
+Possible callers by name:

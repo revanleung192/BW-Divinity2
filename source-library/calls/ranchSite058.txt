@@ -1,7 +1,7 @@
 Function: ranchSite058
 File ID: ranchSite058
 Kind: FunctionDeclaration
-Lines: 27298-27300
+Lines: 27998-28000
 Parent: startDivinity
 Bytes: 72
 Parts: 1

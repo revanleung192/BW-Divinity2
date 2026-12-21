@@ -1,7 +1,7 @@
 Function: homeLoad054H
 File ID: homeLoad054H
 Kind: FunctionDeclaration
-Lines: 32646-32665
+Lines: 33346-33365
 Parent: startDivinity
 Bytes: 425
 Parts: 1
@@ -11,6 +11,6 @@ Direct call names:
 lifeWorld054E
 
 Possible callers by name:
-anonymous_L32812
+anonymous_L33512
 freeBed054H
 overviewLegacy054H

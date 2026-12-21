@@ -1,7 +1,7 @@
 Function: updateNewLife054E
 File ID: updateNewLife054E
 Kind: FunctionDeclaration
-Lines: 32210-32272
+Lines: 32910-32972
 Parent: startDivinity
 Bytes: 1215
 Parts: 1

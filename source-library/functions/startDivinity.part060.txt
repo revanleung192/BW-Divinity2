@@ -1,152 +1,154 @@
-:0,
-  enabled:true
+","莫爾","妮娜","里昂",
+  "索菲","安德","維娜","艾德","梅雅","卡爾"
+ ];
+
+ const civ051={
+  people:[],show:false,selected:0,
+  previousTime:Number(state.time)||0,
+  hudTimer:0,showBadges:false,
+  stocks:[
+   {wood:100,stone:0},
+   {wood:0,stone:0}
+  ]
  };
 
- const civRoot051A=new THREE.Group();
- civRoot051A.name="Tribal Logistics 051A";
- scene.add(civRoot051A);
+ const villages051=[
+  villages.find(v=>v.faction==="player")||villages[0],
+  villages.find(v=>v.faction==="enemy")||villages[1]
+ ];
 
- const boxGeo051A=new THREE.BoxGeometry(1,1,1);
- const cylGeo051A=new THREE.CylinderGeometry(.5,.5,1,8);
- const mats051A=new Map();
+ const factionNames051=["曙光部族","赤日部族"];
 
- function material051A(color){
-  if(!mats051A.has(color)){
-   mats051A.set(color,new THREE.MeshStandardMaterial({
-    color,roughness:.89,flatShading:true
-   }));
+ function tribeOf051(a){
+  if(a.faction==="player")return 0;
+  if(a.faction==="enemy")return 1;
+  if(a.village&&a.village===villages051[0])return 0;
+  if(a.village&&a.village===villages051[1])return 1;
+
+  const d0=Math.hypot(
+   a.x-villages051[0].x,a.z-villages051[0].z
+  );
+  const d1=Math.hypot(
+   a.x-villages051[1].x,a.z-villages051[1].z
+  );
+  return d0<=d1?0:1;
+ }
+
+ const counts051=[0,0];
+
+ humans050.forEach((a,i)=>{
+  const tribe=tribeOf051(a);
+  const order=counts051[tribe]++;
+  const job=[0,1,3,4,5,7,0,1,4,3,5,6,0,1,4,7,0,3,5,6,1,4,0,7][order%24];
+
+  const p={
+   agent:a,
+   id:i,
+   tribe,job,
+   name:names051[i]||"村民 "+(i+1),
+   hunger:80+(i*7)%19,
+   energy:78+(i*11)%21,
+   activity:"自由活動",
+   lastMeal:-1,
+   badge:null
+  };
+
+  civ051.people.push(p);
+ });
+
+ function food051(tribe){
+  return tribe===0?Number(state.food)||0:
+   Number(foodByFaction.enemy)||0;
+ }
+
+ function eat051(p){
+  const food=food051(p.tribe);
+  if(food<1)return false;
+
+  if(p.tribe===0){
+   state.food=Math.max(0,food-1);
+  }else{
+   foodByFaction.enemy=Math.max(0,food-1);
   }
-  return mats051A.get(color);
- }
-
- function mesh051A(parent,geo,x,y,z,w,h,d,color){
-  const m=new THREE.Mesh(geo,material051A(color));
-  m.position.set(x,y,z);
-  m.scale.set(w,h,d);
-  m.receiveShadow=true;
-  m.castShadow=true;
-  parent.add(m);
-  return m;
- }
-
- function cube051A(parent,x,y,z,w,h,d,color){
-  return mesh051A(parent,boxGeo051A,x,y,z,w,h,d,color);
- }
-
- function walkable051A(x,z,r=.32){
-  if(!Number.isFinite(x)||!Number.isFinite(z))return false;
-  if(Math.abs(x)>HW-2||Math.abs(z)>HH-2)return false;
-
-  const y=terrain(x,z);
-  if(!Number.isFinite(y)||y<.52||y>25)return false;
-  if(blocked(x,z,r))return false;
-
-  for(const [dx,dz] of [[r,0],[-r,0],[0,r],[0,-r]]){
-   const yy=terrain(x+dx,z+dz);
-   if(yy<.38||Math.abs(yy-y)>.64)return false;
-  }
+  p.hunger=Math.min(100,p.hunger+28);
   return true;
  }
 
- function depotSite051A(v){
-  for(const radius of [7,9,11,13,15,17,19]){
-   for(let i=0;i<32;i++){
-    const a=i/32*Math.PI*2;
-    const x=v.x+Math.sin(a)*radius;
-    const z=v.z+Math.cos(a)*radius;
-    if(!walkable051A(x,z,1.15))continue;
-    if(insideFarm(x,z,2.2))continue;
+ function hour051(){
+  return ((Number(state.time)%24)+24)%24;
+ }
 
-    if(typeof bridgeNear048==="function"&&bridgeNear048(x,z,2))continue;
+ function schedule051(p,h){
+  const a=p.agent;
+  if(a.grabbed046)return "被神之手拿起";
+  if(a.recovering047)return "跌倒恢復";
+  if(Number.isFinite(a.health)&&a.health<=0)return "失去活動能力";
+  if(h>=21||h<5)return "睡眠時段";
+  if(p.energy<15)return "疲倦休息";
+  if(p.hunger<20)return "尋找食物";
 
-    const y=terrain(x,z);
-    let good=true;
-    for(const [dx,dz] of [[1,1],[-1,1],[1,-1],[-1,-1]]){
-     if(!walkable051A(x+dx,z+dz,.18)||
-        Math.abs(terrain(x+dx,z+dz)-y)>.33){
-      good=false;break;
-     }
-    }
-    if(good)return {x,z,y};
+  if(h<6)return "起床";
+  if(h<7)return "早餐";
+  if(h<12)return p.job===7?"自由活動":"上午工作時段";
+  if(h<13)return "午餐";
+  if(h<17)return p.job===7?"自由活動":"下午工作時段";
+  if(h<18)return "收工";
+  if(h<19)return "晚餐";
+  return p.job===6?"祈禱時段":"自由活動";
+ }
+
+ function simulatePerson051(p,elapsed,h){
+  const a=p.agent;
+  p.activity=schedule051(p,h);
+
+  if(a.grabbed046||a.recovering047)return;
+  if(Number.isFinite(a.health)&&a.health<=0)return;
+
+  const sleep=h>=21||h<5;
+  const work=(h>=7&&h<12)||(h>=13&&h<17);
+  const resting=sleep||p.energy<15;
+
+  const hungerRate=sleep?.65:work&&p.job!==7?2.6:1.65;
+  const energyRate=sleep?9.7:
+   resting?6.5:work&&p.job!==7?-5.1:
+   h>=12&&h<13?2.4:-1.1;
+
+  p.hunger=Math.max(0,p.hunger-hungerRate*elapsed);
+  p.energy=Math.max(0,Math.min(100,p.energy+energyRate*elapsed));
+
+  
+    // DIVINITY 051G4: meals handled by physical store visits.
+    const mealRecordLocal051G4=mealRecord051G4(p);
+    const mealStatusLocal051G4=mealStatus051G4(mealRecordLocal051G4);
+    if(mealStatusLocal051G4)p.activity=mealStatusLocal051G4;
    }
-  }
-  return null;
- }
 
- function createDepot051A(tribe){
-  const v=villages051[tribe];
-  const p=depotSite051A(v);
-  if(!p)return null;
+ const badgeMaterials051=jobs051.map(j=>
+  new THREE.MeshBasicMaterial({color:j.color})
+ );
 
-  const g=new THREE.Group();
-  g.name=tribe===0?"曙光糧食收集點":"赤日糧食收集點";
-  g.position.set(p.x,p.y+.025,p.z);
-  civRoot051A.add(g);
+ const badgeGeometry051=new THREE.OctahedronGeometry(.09,0);
 
-  for(let i=0;i<7;i++){
-   cube051A(g,-1.05+i*.35,.035,0,.338,.09,2.1,
-    i%2?0x9c7247:0x89613d);
-  }
-
-  for(const x of [-.78,.78]){
-   cube051A(g,x,.23,-.67,.57,.39,.5,0x8d653e);
-   cube051A(g,x,.435,-.67,.61,.055,.54,0xb58a52);
-   cube051A(g,x,.25,-.94,.5,.066,.036,0xd0a76e);
-  }
-
-  mesh051A(g,cylGeo051A,.78,.33,.63,.48,.55,.48,0x93633c);
-  mesh051A(g,cylGeo051A,.78,.52,.63,.5,.07,.5,0x4d4d48);
-  mesh051A(g,cylGeo051A,.78,.16,.63,.5,.07,.5,0x4d4d48);
-
-  for(let i=0;i<6;i++){
-   const stem=cube051A(g,-.79+(i%3)*.07,.42,
-    .48+Math.floor(i/3)*.09,.034,.7,.034,0xd6ac4b);
-   stem.rotation.z=(i-2.5)*.05;
-
-   mesh051A(g,cylGeo051A,-.79+(i%3)*.07,.78,
-    .48+Math.floor(i/3)*.09,.065,.19,.065,0xe8c66b);
-  }
-
-  cube051A(g,-1.02,1.27,-.94,.075,2.5,.075,0x64472e);
-
-  const flag=cube051A(g,-.65,2.28,-.94,.75,.4,.038,
-   tribe===0?0x397caa:0xb64232);
-
-  const ring=new THREE.Mesh(
-   new THREE.RingGeometry(1.64,1.69,44),
-   new THREE.MeshBasicMaterial({
-    color:tribe===0?0x8bcaf4:0xe38f76,
-    transparent:true,opacity:.44,side:THREE.DoubleSide,
-    depthWrite:false
-   })
+ for(const p of civ051.people){
+  const marker=new THREE.Mesh(
+   badgeGeometry051,badgeMaterials051[p.job]
   );
-  ring.rotation.x=-Math.PI/2;
-  ring.position.y=.103;
-  g.add(ring);
+  marker.visible=false;
+  scene.add(marker);
+  p.badge=marker;
 
-  return {tribe,g,x:p.x,z:p.z,y:p.y,flag,radius:1.68};
+  const box=new THREE.Box3().setFromObject(p.agent.g);
+  const height=box.max.y-box.min.y;
+  p.height=Number.isFinite(height)&&height>0&&height<8?
+   height:1.6;
  }
 
- 
-// DIVINITY_STOREHOUSE_051D
-
- const storage051D={
-  sites:[null,null],
-  fish:[0,0],
-  withdrawn:new WeakMap(),
-  time:0,visualTimer:0,
-  active:false,
-  restored:false
- };
-
- const storageRoot051D=new THREE.Group();
- storageRoot051D.name="Great Storehouse 051D";
- scene.add(storageRoot051D);
-
- const wallGeo051D=new THREE.BoxGeometry(1,1,1);
- const towerGeo051D=new THREE.CylinderGeometry(.5,.5,1,8);
- const floorGeo051D=new THREE.CylinderGeometry(.5,.5,1,32);
- const pileGeo051D=new THREE.DodecahedronGeometry(1,1);
- const stoneGeo051D=new THREE.DodecahedronGeometry(1,0);
- const logGeo051D=new THREE.CylinderGeometry(.5,.5,1,9);
- const grainGeo051D=new THREE.SphereG
+ const panel051=document.createElement("div");
+ panel051.id="civilization051";
+ panel051.style.cssText=
+  "display:none;position:fixed;right:18px;top:50%;"+
+  "transform:translateY(-50%);width:min(345px,93vw);"+
+  "max-height:87vh;overflow:auto;z-index:110;"+
+  "pointer-events:auto;background:#122a24f5;"+
+  "border:1px solid #d6b77880;border-radius:15px;"+
+  "padd

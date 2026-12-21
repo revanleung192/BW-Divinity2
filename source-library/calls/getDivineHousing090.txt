@@ -1,7 +1,7 @@
 Function: getDivineHousing090
 File ID: getDivineHousing090
 Kind: FunctionDeclaration
-Lines: 23662-24138
+Lines: 24362-24838
 Parent: startDivinity
 Bytes: 18454
 Parts: 5

@@ -1,169 +1,191 @@
-"empty"){
-   if(r.clock>3.5){
-    clearMeal051G4(r);
-    r.retry=4;
-    r.reason="中央倉庫糧食不足";
-    return;
-   }
+|hour<6.3;
+ const blend=immediate?1:.35;
 
-   if(chooseMeal051G4(p)&&r.clock>1){
-    r.mode="queue";
-    r.clock=0;
-   }
-  }else if(r.mode==="carry"){
-   const result=moveMeal051G4(r,dt);
+ for(const h of home051G3.houses){
+  h.inside=h.residents.filter(r=>r.inside&&r.house===h).length;
 
-   if(result!==0||r.clock>12){
-    r.mode="eat";
-    r.clock=0;
-    r.route=[];
-    r.blocked=0;
-   }
-  }else if(r.mode==="eat"){
-   r.eatTime+=dt;
+  const lit=h.inside>0;
 
-   const duration=r.kind==="fish"?5.4:4.2;
+  for(const w of h.windows){
+   const mat=w.material;
+   if(!mat||!mat.color)continue;
 
-   if(r.eatTime>=duration){
-    finishMeal051G4(r);
-    return;
-   }
-  }
+   const color=lit?
+    new THREE.Color(0xffcf72):
+    night?new THREE.Color(0x302e2a):w.original;
 
-  if(r.held)drawMeal051G4(r);
+   mat.color.lerp(color,blend);
 
-  const status=mealStatus051G4(r);
-  if(status)p.activity=status;
+   if(mat.emissive){
+    const emissive=lit?
+     new THREE.Color(0xffa13b):
+     !night&&w.emissive?w.emissive:new THREE.Color(0x000000);
 
-  const equip=labor051B.equipment.get(p);
-  if(equip?.root&&r.held) equip.root.visible=false;
- 
-  } finally {
-   if(meal095 && !heldBefore095 && meal095.held &&
-    meal095.kind && meal095.p &&
-    meal095.p.agent && !meal095.p.agent.grabbed046 &&
-    !meal095.p.agent.recovering047){
+    mat.emissive.lerp(emissive,blend);
 
-   /* DIVINITY B07: preserve valid native departure route */
-   const leaving100B07=
-    meal095.mode==="carry"&&
-    !!meal095.target&&
-    Array.isArray(meal095.route)&&
-    meal095.route.length>0;
-
-   if(!leaving100B07){
-    meal095.mode="eat";
-    finishMeal051G4(meal095);
+    if(Number.isFinite(mat.emissiveIntensity)){
+     const target=lit?1.35:night?.015:w.intensity;
+     mat.emissiveIntensity+=(target-mat.emissiveIntensity)*blend;
+    }
    }
   }
+ }
+}
+
+ function simulateHome051G3(p,before,elapsed){
+  const r=homeRecord051G3(p);
+  if(!r||!Number.isFinite(before)||
+     !Number.isFinite(elapsed)||elapsed<=0||elapsed>1)return;
+
+  if(r.inside||r.mode==="outdoor"){
+   const rate=r.inside?10:4;
+   const baseline=Math.min(100,before+rate*elapsed);
+   p.energy=Math.min(100,Math.max(
+    Number.isFinite(p.energy)?p.energy:0,baseline
+   ));
   }
  }
 
- function updateMeals051G4(dt){
+ function updateHome051G3(dt){
   if(state.paused||(document.hidden&&!living096?.active)||
      !Number.isFinite(dt)||dt<=0)return;
+
   if(typeof memory050!=="undefined"&&memory050?.open)return;
 
-  if(!meals051G4.initialized||
-     meals051G4.records.size!==civ051.people.length||
-     civ051.people.some(p=>!meals051G4.records.has(p))){
-   syncMeals051G4();
+  if(!home051G3.ready||
+     home051G3.records.size!==civ051.people.length||
+     civ051.people.some(p=>!home051G3.records.has(p))){
+   allocateHomes051G3();
   }
 
-  const day=mealDay051G4();
-  const h=hour051();
   const step=Math.min(.2,dt);
+  const hour=hour051();
 
-  if(meals051G4.day!==day){
-   meals051G4.day=day;
-   meals051G4.stats=[mealStats051G4(),mealStats051G4()];
-  }
+  let budget=1;
+  const records=Array.from(home051G3.records.values());
+  const count=records.length;
 
-  meals051G4.clock+=step;
-  meals051G4.routeBudget=2;
+  for(let j=0;j<count;j++){
+   const r=records[(j+home051G3.routeCursor)%count];
+   const p=r.p,a=p.agent;
 
-  for(const r of meals051G4.records.values()){
-   try{
-    updateOneMeal051G4(r,step,h,day);
-   }catch(e){
-    meals051G4.error=String(e.message||e);
+   if(unavailable051G3(a)){
+    if(r.mode!=="day"||r.inside)resetPerson051G3(r);
+    continue;
+   }
 
-    if(r.held){
-     r.mode="eat";
-     r.route=[];
-     r.target=null;
-     r.clock=0;
-    }else{
-     clearMeal051G4(r);
-     r.retry=5;
+   if(!currentNight051G3(r,hour)){
+    if(r.mode!=="day"||r.inside){
+     resetPerson051G3(r);
+     p.activity="起床及離開住宅";
     }
-
-    console.warn("Daily Meals",e);
-   }
-  }
-
-  if(meals051G4.refresh){
-   meals051G4.refresh=false;
-   refreshStore051D();
-  }
- }
-
- function snapshotMeals051G4(){
-  return {
-   version:1,
-   day:meals051G4.day,
-   stats:meals051G4.stats.map(s=>({...s})),
-   people:civ051.people.map(p=>{
-    const r=mealRecord051G4(p);
-
-    return {
-     id:p.id,
-     tribe:p.tribe,
-     served:r?.served??-1,
-     kind:r?.held?r.kind:null,
-     slot:r?.held?r.slot:-1,
-     stamp:r?.held?r.stamp:-1,
-     eatTime:r?.held?Math.max(0,Math.min(5.4,r.eatTime)):0,
-     lastKind:r?.lastKind||"",
-     lastHour:r?.lastHour??-1,
-     lastDay:r?.lastDay??-1
-    };
-   })
-  };
- }
-
- function validateMeals051G4(data,peopleData,roster056BP1=civ051.people){
-  if(data===undefined)return true;
-
-  if(!data||data.version!==1||
-     !Number.isSafeInteger(data.day)||data.day< -1||
-     !Array.isArray(data.stats)||data.stats.length!==2||
-     !Array.isArray(data.people)||
-     data.people.length!==roster056BP1.length){
-   throw Error("村民用餐存檔格式無效。");
-  }
-
-  for(const s of data.stats){
-   if(!s||!Object.keys(mealStats051G4()).every(k=>
-    Number.isSafeInteger(s[k])&&s[k]>=0&&s[k]<1e9
-   )){
-    throw Error("村民用餐統計無效。");
+    continue;
    }
 
-   if(s.units!==s.grain+2*s.fish||
-      s.grain+s.fish!==s.breakfast+s.lunch+s.dinner+s.emergency){
-    throw Error("用餐資源統計不一致。");
+   if(hasTask051G3(p)||mealBusy051G4(p)&&mealRecord051G4(p)?.mode!=="paused"){
+    if(r.mode!=="day"||r.inside)resetPerson051G3(r);
+    continue;
    }
+
+   if(r.inside){
+    a.g.visible=false;
+    p.badge.visible=false;
+    a.sleeping051G3=true;
+    p.activity="在住宅內睡眠";
+    continue;
+   }
+
+   if(!r.house){
+    if(r.mode!=="outdoor"){
+     a.path=[];
+     a.target=null;
+     r.mode="outdoor";
+     r.hold=true;
+    }
+    p.activity=statusHome051G3(r);
+    continue;
+   }
+
+   if(r.mode==="day"){
+    if(!a.g.visible)continue;
+
+    a.path=[];
+    a.target=null;
+    a.wait=0;
+
+    r.mode="waiting";
+    r.hold=true;
+    r.failures=0;
+    r.retry=0;
+   }
+
+   if(r.mode==="outdoor"||r.mode==="retry"){
+    r.retry=Math.max(0,r.retry-step);
+
+    if(r.retry<=0){
+     if(r.mode==="outdoor")r.failures=0;
+     r.mode="waiting";
+    }
+   }
+
+   if(r.mode==="waiting"&&budget>0){
+    budget--;
+    home051G3.routeCursor=(j+home051G3.routeCursor+1)%count;
+
+    try{
+     if(!planHome051G3(r))retryHome051G3(r);
+    }catch(e){
+     home051G3.error=String(e.message||e);
+     retryHome051G3(r);
+    }
+   }
+
+   if(r.mode==="return"){
+    const d=r.target?
+     Math.hypot(a.x-r.target.x,a.z-r.target.z):Infinity;
+
+    if(d<=.57){
+     a.path=[];
+     a.target=null;
+     r.mode="entry";
+     r.timer=0;
+
+     a.g.rotation.y=Math.atan2(
+      r.house.x-a.x,r.house.z-a.z
+     );
+    }else{
+     const moved=Math.hypot(a.x-r.lastX,a.z-r.lastZ);
+
+     if(moved>.12){
+      r.lastX=a.x;
+      r.lastZ=a.z;
+      r.stuck=0;
+     }else{
+      r.stuck+=step;
+     }
+
+     if(r.stuck>4.5||!a.path?.length){
+      retryHome051G3(r);
+     }
+    }
+   }
+
+   if(r.mode==="entry"){
+    r.timer+=step;
+
+    if(r.timer>=.7){
+     const h=r.house;
+     const d=Math.hypot(a.x-h.x,a.z-h.z);
+
+     if(d<5.3)hideHome051G3(r);
+     else retryHome051G3(r);
+    }
+   }
+
+   const status=statusHome051G3(r);
+   if(status)p.activity=status;
   }
 
-  data.people.forEach((r,i)=>{
-   if(!r||r.id!==roster056BP1[i].id||
-      ![0,1].includes(r.tribe)||
-      peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
-      !Number.isSafeInteger(r.served)||r.served< -2||
-      ![null,"grain","fish"].includes(r.kind)||
-      ![-1,0,1,2].includes(r.slot)||
-      !Number.isSafeInteger(r.stamp)||r.stamp< -2||
-      !Number.isFinite(r.eatTime)||r.eatTime<0||r.eatTime>5.4||
-      !["","grain","fish"].includes(r.lastKind)||
-      !N
+  home051G3.lightTimer+=step;
+
+  if(home051G3.l

@@ -1,0 +1,12 @@
+Function: anonymous_L11914
+File ID: anonymous_L11914
+Kind: ArrowFunctionExpression
+Lines: 11914-11915
+Parent: assignWorker051A
+Bytes: 66
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

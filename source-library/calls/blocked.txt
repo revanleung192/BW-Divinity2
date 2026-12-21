@@ -20,7 +20,11 @@ ecoRock072
 houseSafe081
 inspectSite053
 landOK049
+perform
 plantTree
+pointerDown
+previewAt
 roadSafe053D
 startDivinity
+tick
 walkable051A

@@ -1,0 +1,12 @@
+Function: anonymous_L24833
+File ID: anonymous_L24833
+Kind: ArrowFunctionExpression
+Lines: 24833-24833
+Parent: getDivineHousing090
+Bytes: 21
+Parts: 1
+
+Direct call names:
+inside070
+
+Possible callers by name:

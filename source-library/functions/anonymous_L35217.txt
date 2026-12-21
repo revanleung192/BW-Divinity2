@@ -1,1 +1,2 @@
-list=>list.map(r=>({...r}))
+()=>install(
+      quotaCounts056A(quotaPeople056A()).slice(0,7))

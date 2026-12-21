@@ -1,7 +1,7 @@
 Function: stopBuilder053B
 File ID: stopBuilder053B
 Kind: FunctionDeclaration
-Lines: 26908-26935
+Lines: 27608-27635
 Parent: startDivinity
 Bytes: 530
 Parts: 1

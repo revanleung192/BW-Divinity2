@@ -1,7 +1,7 @@
 Function: getInstance046
 File ID: getInstance046
 Kind: FunctionDeclaration
-Lines: 5315-5319
+Lines: 6015-6019
 Parent: startDivinity
 Bytes: 101
 Parts: 1

@@ -1,0 +1,11 @@
+Function: anonymous_L25038
+File ID: anonymous_L25038
+Kind: ArrowFunctionExpression
+Lines: 25038-25045
+Parent: snapshotExpansion053
+Bytes: 112
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

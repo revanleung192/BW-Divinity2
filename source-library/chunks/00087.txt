@@ -1,113 +1,170 @@
-駁原有文明資料。<br>'+
-  'L 關閉面板</div>';
+ve;
 
- document.body.appendChild(panelLife051G);
+   if(equip){
+    equip.root.quaternion.copy(a.g.getWorldQuaternion(
+     new THREE.Quaternion()
+    ));
+    equip.tool.rotation.x=.42+wave*.95;
+    equip.tool.rotation.z=-.32+wave*.36;
+   }
 
- const selectLife051G=document.getElementById("lifeSelect051G");
- const summaryLife051G=document.getElementById("lifeSummary051G");
- const detailsLife051G=document.getElementById("lifeDetails051G");
+   if(t.effect>1.18){
+    t.effect=0;
 
- function lineLife051G(parent,label,value){
-  const row=document.createElement("div");
-  row.style.cssText="display:flex;justify-content:space-between;gap:8px;margin:5px 0";
-  const a=document.createElement("span");
-  const b=document.createElement("span");
-  a.textContent=label;b.textContent=String(value);
-  b.style.color="#e7d8a6";
-  row.append(a,b);parent.appendChild(row);
- }
+    if(typeof particles==="function"){
+     particles(goal.x,terrain(goal.x,goal.z)+.9,
+      goal.z,0x9da5a1,9);
+    }
+   }
+  }else{
+   p.activity=t.work<1.3?"拋出魚線":
+    t.work>8.9?"提起漁竿":"等待魚上鈎";
 
- function renderOriginalLife052A(){
-  const entries=lifeEntries051G();
-  const table=new Map(life051G.people.map(p=>[p.key,p]));
-  const own=entries.filter(e=>e.tribe===0&&table.has(e.key));
+   a.g.rotation.x=.045*Math.sin(t.work*1.6);
 
-  summaryLife051G.replaceChildren();
-  detailsLife051G.replaceChildren();
+   if(equip){
+    equip.root.quaternion.copy(a.g.getWorldQuaternion(
+     new THREE.Quaternion()
+    ));
+    equip.tool.rotation.x=t.work<1.3?
+     -.55+t.work*.86:
+     t.work>8.9?.58-(t.work-8.9)*.84:
+     .56+.055*Math.sin(t.work*2.1);
+    equip.tool.rotation.z=-.25;
+    equip.root.updateMatrixWorld(true);
+   }
 
-  if(!own.length){
-   summaryLife051G.textContent="正在等待我方文明資料。";
-   return;
-  }
+   fishingVisual051C(p,t);
 
-  if(selectLife051G.options.length!==own.length){
-   selectLife051G.replaceChildren();
+   if(t.work>8.7&&t.effect>.5){
+    t.effect=0;
 
-   own.forEach((entry,i)=>{
-    const option=document.createElement("option");
-    option.value=String(i);
-    const p=entry.p;
-    const name=typeof p.name==="string"&&p.name.trim()?
-     p.name:"村民 "+String(entry.local+1).padStart(2,"0");
-    option.textContent=name;
-    selectLife051G.appendChild(option);
-   });
-  }
-
-  life051G.selected=Math.max(0,
-   Math.min(own.length-1,life051G.selected));
-  selectLife051G.value=String(life051G.selected);
-
-  const records=own.map(e=>table.get(e.key));
-  const average=records.reduce((a,r)=>a+r.energy,0)/records.length;
-
-  lineLife051G(summaryLife051G,"👥 我方人口",own.length+" 人");
-  lineLife051G(summaryLife051G,"🚶 移動中",
-   records.filter(r=>r.moving).length+" 人");
-  lineLife051G(summaryLife051G,"⚡ 平均精力",average.toFixed(1)+"%");
-  lineLife051G(summaryLife051G,"💤 疲倦",
-   records.filter(r=>r.energy<30).length+" 人");
-
-  const entry=own[life051G.selected];
-  const p=table.get(entry.key);
-  const source=entry.p;
-  const divider=document.createElement("div");
-  divider.style.cssText="margin:14px 0;border-top:1px solid #aac39b33";
-  detailsLife051G.appendChild(divider);
-
-  lineLife051G(detailsLife051G,"目前活動",p.mode);
-
-  const job=typeof source.job==="string"?
-   source.job:typeof source.jobName==="string"?source.jobName:null;
-
-  if(job)lineLife051G(detailsLife051G,"職業",job);
-
-  lineLife051G(detailsLife051G,"⚡ 活動精力",p.energy.toFixed(1)+"%");
-
-  const track=document.createElement("div");
-  track.style.cssText="height:7px;background:#071c14;border-radius:6px;overflow:hidden;margin:6px 0 12px";
-  const fill=document.createElement("div");
-  fill.style.cssText="height:100%;width:"+p.energy+"%;background:"+
-   (p.energy<25?"#e38e71":"#a4d188");
-  track.appendChild(fill);detailsLife051G.appendChild(track);
-
-  lineLife051G(detailsLife051G,"累積移動時間",timeLife051G(p.active));
-  lineLife051G(detailsLife051G,"靜止恢復時間",timeLife051G(p.resting));
-  lineLife051G(detailsLife051G,"移動距離",p.distance.toFixed(1));
-
-  const fields=[
-   ["health","❤️ 原有健康"],
-   ["hunger","🍞 原有飢餓值"],
-   ["happiness","😊 原有快樂"]
-  ];
-
-  for(const [field,label] of fields){
-   const n=source[field];
-   if(Number.isFinite(n)){
-    lineLife051G(detailsLife051G,label,n.toFixed(1));
+    if(typeof particles==="function"){
+     particles(goal.x,.12,goal.z,0x9ddde6,6);
+    }
    }
   }
 
-  const title=document.createElement("div");
-  title.style.cssText="margin-top:14px;color:#ebd6a3;font-weight:bold";
-  title.textContent="📖 最近活動紀錄";
-  detailsLife051G.appendChild(title);
+  const duration=mine?8.5:10.3;
 
-  for(const item of p.history.slice(0,5)){
-   const line=document.createElement("div");
-   line.style.cssText="font-size:11px;color:#b5cdb8;margin-top:5px";
-   line.textContent=timeLife051G(item.at)+"　"+item.text;
-   detailsLife051G.appendChild(line);
+  if(t.work>=duration){
+   const drop=openDrop051B(a);
+
+   if(drop&&owner051A(drop)===p.tribe&&
+      (!mine||industry051C.reserves[p.tribe]>0)){
+    makeSpecial051C(t.kind,drop.x,drop.z);
+
+    if(mine){
+     industry051C.reserves[p.tribe]--;
+     industry051C.mined[p.tribe]++;
+    }else{
+     industry051C.caught[p.tribe]++;
+    }
+
+    p.energy=Math.max(0,p.energy-(mine?3.5:2.1));
+    p.hunger=Math.max(0,p.hunger-.65);
+   }
+
+   finishIndustry051C(p);
   }
-  if(!p.history.length){
-   const empty=document.creat
+ }
+
+ function snapshotIndustry051C(){
+  return {
+   version:1,
+   reserves:[0,0],
+   mined:[0,0],
+   caught:industry051C.caught.slice(),
+   stoneDelivered:[0,0],
+   fishDelivered:industry051C.fishDelivered.slice(),
+   resources:looseCrops046.filter(o=>o.resource051C==="fish").map(o=>({
+    kind:o.resource051C,
+    x:o.x,z:o.z,
+    rotation:o.g.rotation.y
+   }))
+  };
+ }
+
+ function validateIndustry051C(data){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.resources)||data.resources.length>500){
+   throw Error("礦業及漁業存檔格式無效。");
+  }
+
+  for(const k of [
+   "reserves","mined","caught","stoneDelivered","fishDelivered"
+  ]){
+   if(!Array.isArray(data[k])||data[k].length!==2||
+      !data[k].every(n=>Number.isInteger(n)&&n>=0&&
+       n<=(k==="reserves"?600:1e8))){
+    throw Error("礦業或漁業統計無效："+k);
+   }
+  }
+
+  for(const o of data.resources){
+   if(!o||!["stone","fish"].includes(o.kind)||
+      !Number.isFinite(o.x)||!Number.isFinite(o.z)||
+      Math.abs(o.x)>HW||Math.abs(o.z)>HH||
+      !Number.isFinite(o.rotation)||Math.abs(o.rotation)>1e5){
+    throw Error("石材或漁獲位置資料無效。");
+   }
+  }
+  return true;
+ }
+
+ function restoreIndustry051C(data){
+ wfIndustrySites=new WeakMap();wfIndustryFailures=new WeakMap();
+  validateIndustry051C(data);
+
+  for(const t of industry051C.workers.values()){
+   disposeFishing051C(t);
+  }
+
+  industry051C.workers.clear();
+  industry051C.claims.clear();
+  industry051C.scan=0;
+
+  industry051C.reserves=[0,0];
+
+  for(const k of ["mined","caught","stoneDelivered","fishDelivered"]){
+   industry051C[k]=data?.[k]?.slice()||[0,0];
+  }
+
+  for(let i=looseCrops046.length-1;i>=0;i--){
+   const item=looseCrops046[i];
+   if(!item.resource051C)continue;
+
+   if(item.g.parent)item.g.parent.remove(item.g);
+   item.g.traverse(o=>{
+    if(o.isMesh&&o.material)o.material.dispose();
+   });
+   looseCrops046.splice(i,1);
+  }
+
+  if(data){
+   for(const s of data.resources){
+ if(s.kind!=="fish")continue;
+    const item=makeSpecial051C(s.kind,s.x,s.z);
+    item.g.rotation.y=s.rotation;
+   }
+  }
+
+  for(const p of civ051.people){
+   if(p.job===2||p.job===3){
+    p.agent.g.rotation.x=0;
+    p.agent.g.rotation.z=0;
+   }
+  }
+
+  industry051C.mined=[0,0];
+ industry051C.stoneDelivered=[0,0];
+ normalizeResources075();
+ }
+
+ function industryStats051C(){
+
+  const shore=industry051C.shores[0];
+  const pending=looseCrops046.filter(o=>
+   o.resource051C==="fish"&&owner051A(o)===0&&

@@ -1,0 +1,12 @@
+Function: anonymous_L13134
+File ID: anonymous_L13134
+Kind: ArrowFunctionExpression
+Lines: 13134-13134
+Parent: validateLabor051B
+Bytes: 35
+Parts: 1
+
+Direct call names:
+.isInteger
+
+Possible callers by name:

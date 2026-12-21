@@ -1,197 +1,159 @@
-("color",
-  new T.Float32BufferAttribute(colors,3));
+;
 
- geometry.setIndex(indices);
- geometry.computeVertexNormals();
- geometry.computeBoundingBox();
- geometry.computeBoundingSphere();
+    for(const el of tabs.children){
+     el.style.fontSize="11px";
+     el.style.padding="7px 1px";
+    }
+   }
 
- const material=new T.MeshStandardMaterial({
-  vertexColors:true,
-  flatShading:true,
-  roughness:.91,
-  metalness:0
- });
-
- const body=new T.Mesh(geometry,material);
- body.name="Flat fleshy paddle";
- body.castShadow=true;
- body.receiveShadow=true;
- tail.add(body);
-
- const detailGeometry=new T.IcosahedronGeometry(1,0);
-
- const spots=[];
- const patches=[];
-
- function surface(i,factor){
-  const [length,width,height,centerY]=rings[i];
-  const c=Math.sign(factor)*Math.pow(Math.abs(factor),1/.91);
-  const s=Math.sqrt(Math.max(0,1-c*c));
-
-  return {
-   x:width*factor,
-   y:centerY+height*Math.pow(s,.79),
-   z:-length
-  };
- }
-
- for(let i=2;i<=11;i++){
-  const factors=i%2?
-   [-.76,-.35,.08,.51,.78]:
-   [-.64,-.16,.30,.67];
-
-  for(let j=0;j<factors.length;j++){
-   if((i+j*3)%7===0)continue;
-
-   const f=factors[j]+.034*Math.sin(i*1.4+j*.6);
-   const p=surface(i,f);
-
-   const rad=.024+.016*(.5+.5*Math.sin(i*2.62+j*1.41));
-
-   spots.push({
-    x:p.x,y:p.y+.004,z:p.z,
-    sx:rad,sy:rad*.65,sz:rad*.95
-   });
+   return;
   }
- }
 
- for(const [i,factor,size] of [
-  [3,-.31,.087],[4,.24,.098],[5,-.51,.088],
-  [5,.54,.073],[6,.03,.119],[7,-.32,.092],
-  [7,.40,.096],[8,.08,.092],[9,-.50,.068],
-  [9,.33,.073],[10,-.04,.068]
- ]){
-  const p=surface(i,factor);
-
-  patches.push({
-   x:p.x,y:p.y-.005,z:p.z,
-   sx:size,sy:.012,sz:size*.85
-  });
- }
-
- function details(items,color,name){
-  const mesh=new T.InstancedMesh(
-   detailGeometry,
-   new T.MeshStandardMaterial({
-    color,
-    roughness:.95,
-    flatShading:true
-   }),
-   items.length
+  const tabs=uiNode052A("div",
+   "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px 0"
   );
 
-  const dummy=new T.Object3D();
+  for(const [kind,title,n] of [
+   ["important","⭐重要",r.important.length],
+   ["daily","📖日常",r.daily.length],
+   ["news","👁️見聞",news.length]
+  ]){
+   const button=uiButton052A(title+" "+n,()=>{
+    w.newsMode=kind==="news";
+    w.newsPage=0;
 
-  items.forEach((p,i)=>{
-   dummy.position.set(p.x,p.y,p.z);
-   dummy.scale.set(p.sx,p.sy,p.sz);
-   dummy.rotation.set(0,i*.71,0);
-   dummy.updateMatrix();
-   mesh.setMatrixAt(i,dummy.matrix);
-  });
+    if(!w.newsMode){
+     influence052A.memoryType=kind;
+     influence052A.page=0;
+    }
 
-  mesh.name=name;
-  mesh.castShadow=false;
-  mesh.receiveShadow=true;
-  mesh.instanceMatrix.needsUpdate=true;
-  tail.add(mesh);
- }
+    renderLife051G();
+   });
 
- details(spots,0xeed1aa,"Cream skin tubercles");
- details(patches,0x864532,"Muted dorsal markings");
+   button.style.fontSize="11px";
+   button.style.padding="7px 1px";
 
- const knobMaterial=new T.MeshStandardMaterial({
-  color:0xab6849,
-  roughness:.89,
-  flatShading:true
- });
+   if(kind==="news"){
+    button.style.background="#795c35";
+    button.style.borderColor="#d2b476";
+   }
 
- const knob=new T.Mesh(
-  new T.IcosahedronGeometry(1,1),
-  knobMaterial
- );
-
- knob.name="Terminal knob";
- knob.position.set(.015,-.256,-1.838);
- knob.scale.set(.108,.092,.111);
- knob.castShadow=true;
- knob.receiveShadow=true;
- tail.add(knob);
-
- const tip=new T.Mesh(
-  detailGeometry,
-  new T.MeshStandardMaterial({
-   color:0xe5bc98,
-   flatShading:true,
-   roughness:.92
-  })
- );
-
- tip.position.set(.024,-.186,-1.856);
- tip.scale.set(.046,.031,.044);
- tail.add(tip);
-
- return tail;
-}
-
-function animateFlatTail052E(tail,time,moving,resting){
- const frequency=moving?3.0:1.03;
- const swing=resting?.045:moving?.215:.087;
-
- tail.rotation.y=Math.sin(time*frequency)*swing;
- tail.rotation.x=(resting?-.095:-.025)+
-  Math.sin(time*(moving?3.1:1.42))*(moving?.035:.014);
-
- tail.rotation.z=Math.sin(time*frequency+.7)*
-  (moving?.026:.009);
-}
-
-function buildGecko052D(THREE){
- const T=THREE;
- const root=new T.Group();
- root.name="Embertail · Knob-tailed Gecko";
- root.userData.guardian052D=true;
-
- const torso=new T.Group();
- torso.position.y=1.43;
- root.add(torso);
-
- const colors={
-  skin:0xc9692a,
-  light:0xe58e3c,
-  dark:0x99451f,
-  amber:0xf1b04b,
-  belly:0xffdfa8,
-  cream:0xffedc5,
-  spot:0xffdf9c,
-  brown:0x63321d,
-  iris:0xe8a049,
-  black:0x100e12,
-  white:0xfffdf0
- };
-
- const materials={};
-
- function mat(name){
-  if(materials[name])return materials[name];
-
-  const m=new T.MeshStandardMaterial({
-   color:colors[name],
-   roughness:name==="black"?.20:.85,
-   metalness:0,
-   flatShading:true
-  });
-
-  if(name==="white"){
-   m.emissive.setHex(0x888877);
-   m.emissiveIntensity=.65;
+   tabs.appendChild(button);
   }
 
-  materials[name]=m;
-  return m;
+  parent.appendChild(tabs);
+
+  uiLine052A(parent,"👁️ 親眼目擊",
+   news.filter(n=>n.hops===0).length+" 項");
+
+  uiLine052A(parent,"💬 聽聞消息",
+   news.filter(n=>n.hops>0).length+" 項");
+
+  const pages=Math.max(1,Math.ceil(news.length/4));
+  w.newsPage=Math.max(0,Math.min(pages-1,w.newsPage));
+
+  if(!news.length){
+   parent.appendChild(uiNode052A("div",
+    "font-size:12px;color:#aec9af;text-align:center;padding:20px 0",
+    "尚未目擊或聽聞相關事件。"
+   ));
+  }
+
+  for(const n of news.slice(w.newsPage*4,w.newsPage*4+4)){
+   const box=uiNode052A("div",
+    "padding:10px;background:#0c231a99;border-left:3px solid "+
+    (n.hops?"#77abc3":"#c8a266")+
+    ";margin:9px 0;border-radius:6px;font-size:12px;line-height:1.7"
+   );
+
+   const hh=String(Math.floor(n.time.minute/60)).padStart(2,"0");
+   const mm=String(n.time.minute%60).padStart(2,"0");
+
+   box.appendChild(uiNode052A("div",
+    "font-weight:bold;color:#ead4a0",
+    n.hops?"💬 聽聞消息":"👁️ 親眼目擊"
+   ));
+
+   box.appendChild(uiNode052A("div",
+    "font-size:11px;color:#9cbca3",
+    (n.time.relative?"情緒紀元 ":"遊戲日序 ")+
+    n.time.day+" · "+hh+":"+mm
+   ));
+
+   box.appendChild(uiNode052A("div",
+    "color:#e6e6d0;overflow-wrap:anywhere;margin:4px 0",
+    n.text
+   ));
+
+   if(n.hops){
+    box.appendChild(uiNode052A("div",
+     "font-size:11px;color:#9dbed1",
+     "消息轉述層級："+n.hops
+    ));
+   }
+
+   const changes=n.changes.map((value,i)=>
+    value?emotion052.labels[i]+(value>0?"+":"")+value:""
+   ).filter(Boolean).join(" · ");
+
+   box.appendChild(uiNode052A("div",
+    "font-size:11px;color:#9bcab5",changes
+   ));
+
+   parent.appendChild(box);
+  }
+
+  const nav=uiNode052A("div",
+   "display:grid;grid-template-columns:38px 1fr 38px;align-items:center;gap:6px;text-align:center;margin-top:12px"
+  );
+
+  const prev=uiButton052A("◀",()=>{
+   w.newsPage=Math.max(0,w.newsPage-1);
+   renderLife051G();
+  });
+
+  const next=uiButton052A("▶",()=>{
+   w.newsPage=Math.min(pages-1,w.newsPage+1);
+   renderLife051G();
+  });
+
+  prev.disabled=w.newsPage===0;
+  next.disabled=w.newsPage>=pages-1;
+  prev.style.opacity=prev.disabled?".35":"1";
+  next.style.opacity=next.disabled?".35":"1";
+
+  nav.append(
+   prev,
+   uiNode052A("span","font-size:12px;color:#ead3a0",
+    (w.newsPage+1)+" / "+pages),
+   next
+  );
+
+  parent.appendChild(nav);
+
+  if(w.error){
+   parent.appendChild(uiNode052A("div",
+    "font-size:11px;color:#efb18e;margin-top:10px",
+    "目擊系統提示："+w.error
+   ));
+  }
  }
 
- const shapes={
-  main:new T.IcosahedronGeometry(1,1),
-  small:new T.Icos
+ function setupHotbar052B(){
+  if(document.getElementById("divinity-hotbar-052b"))return;
+
+  const definitions=[
+   ["N","自然"],["T","森林"],["B","動物"],
+   ["K","神獸"],["P","文明"],["L","村民"],["M","存檔"]
+  ];
+
+  const nodes=Array.from(document.querySelectorAll("div,span,p,small,section"));
+
+  const original=nodes.filter(el=>{
+   const s=(el.textContent||"").replace(/\s/g,"");
+   return s.length<65&&
+    /N自然/.test(s)&&/B動物/.test(s)&&
+    /P文明/.test(s)&&/M存檔/.test(s);
+  }).sort((a,b)=>a.textContent.length-b.textContent.length)[0];
+
+  const bar=document.createElement("di

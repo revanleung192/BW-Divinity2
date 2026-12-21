@@ -1,0 +1,13 @@
+Function: anonymous_L33185
+File ID: anonymous_L33185
+Kind: ArrowFunctionExpression
+Lines: 33185-33191
+Parent: overviewNewLife054E
+Bytes: 183
+Parts: 1
+
+Direct call names:
+.filter
+info
+
+Possible callers by name:

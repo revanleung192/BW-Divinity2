@@ -1,0 +1,13 @@
+Function: cylinder
+File ID: cylinder
+Kind: FunctionDeclaration
+Lines: 5158-5160
+Parent: createWonderSandbox110
+Bytes: 147
+Parts: 1
+
+Direct call names:
+make
+
+Possible callers by name:
+model

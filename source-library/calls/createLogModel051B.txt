@@ -1,7 +1,7 @@
 Function: createLogModel051B
 File ID: createLogModel051B
 Kind: FunctionDeclaration
-Lines: 11607-11635
+Lines: 12307-12335
 Parent: startDivinity
 Bytes: 713
 Parts: 1

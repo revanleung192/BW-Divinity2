@@ -1,186 +1,131 @@
-if(h){
-   const hi=home051G3.houses.indexOf(h);
-   if(hi>=0)home051G3.houses.splice(hi,1);
-  }
-
-  const index=housing053C.entries.indexOf(entry);
-  if(index>=0)housing053C.entries.splice(index,1);
+nce>Math.hypot(best.x-origin.x,best.z-origin.z)+3)
+   break;
  }
-
- function makeSmoke053C(h){
-  h.g.updateWorldMatrix(true,false);
-
-  const origin=h.g.localToWorld(
-   new THREE.Vector3(.78,3.25,-.45)
-  );
-
-  const e={
-   h,
-   origin,
-   intensity:0,
-   phase:Math.random()*Math.PI*2,
-   smoke:[]
-  };
-
-  for(let i=0;i<6;i++){
-   const mat=new THREE.MeshBasicMaterial({
-    color:0xe3e3dc,
-    opacity:0,
-    transparent:true,
-    depthWrite:false
-   });
-
-   const m=new THREE.Mesh(housingSmokeGeo053C,mat);
-   m.visible=false;
-   m.raycast=()=>{};
-   housingSmokeRoot053C.add(m);
-
-   e.smoke.push({
-    m,
-    phase:i/6,
-    seed:Math.random()*5
-   });
-  }
-
-  return e;
+ if(best){
+  village061.reservations.set(key,best);
+  village061.errors[tribe].delete(kind);
+ }else{
+  village061.reservations.delete(key);
+  village061.errors[tribe].set(kind,"未找到合適地皮");
  }
+ return best;
+}
 
- function createPermanent053C(record){
-  const tribe=record.tribe;
-  const village=villages[tribe];
-  const key=homeKey051G3(record.x,record.z);
+function material061(color){
+ if(!village061.materials.has(color)){
+  village061.materials.set(color,
+   new THREE.MeshStandardMaterial({
+    color,flatShading:true,roughness:.96
+   }));
+ }
+ return village061.materials.get(color);
+}
 
-  if(home051G3.houses.some(h=>h.key===key)){
-   throw Error("住宅座標已經登記："+key);
-  }
-
-  if(!village||!Number.isFinite(village.color)){
-   throw Error("無法識別住宅所屬文明。");
-  }
-
-  const beforeRaw=house.registered051G3.length;
-  const beforeObstacle=obstacles.length;
-
-  const entry={
-   raw:null,h:null,obstacle:null,effect:null
-  };
-
-  try{
-   house(record.x,record.z,record.angle,village.color);
-
-   if(house.registered051G3.length!==beforeRaw+1){
-    throw Error("原有住宅生成函式沒有正常登記。");
-   }
-
-   const raw=house.registered051G3[beforeRaw];
-
-   entry.raw=raw;
-
-   const obstacle=obstacles.slice(beforeObstacle).find(o=>
-    o.type==="house"&&o.object===raw.g
-   );
-
-   if(!obstacle)throw Error("找不到新住宅永久碰撞。");
-
-   entry.obstacle=obstacle;
-
-   const windows=[];
-
-   raw.g.traverse(m=>{
-    if(!m.isMesh||!m.material||
-       Array.isArray(m.material)||!m.material.color)return;
-
-    if(Math.abs(Math.abs(m.position.x)-.85)>.02||
-       Math.abs(m.position.y-1.09)>.02||
-       Math.abs(m.position.z-1.15)>.02)return;
-
-    const mat=m.material.clone();
-    m.material=mat;
-
-    windows.push({
-     material:mat,
-     original:mat.color.clone(),
-     emissive:mat.emissive?.clone()||null,
-     intensity:Number.isFinite(mat.emissiveIntensity)?
-      mat.emissiveIntensity:0,
-     private053C:true
-    });
-   });
-
-   const h={
-    ...raw,
-    tribe,
-    key,
-    number:home051G3.houses.filter(q=>q.tribe===tribe).length+1,
-    capacity:4,
-    residents:[],
-    windows,
-    inside:0,
-    dynamic053C:true
+function cemetery061(tribe){
+ if(village061.cemeteries[tribe])return true;
+ const key=tribe+":cemetery";
+ try{
+  const p=plot061(tribe,"cemetery");
+  if(!p)return false;
+  if(!village061.geometries){
+   village061.geometries={
+    box:new THREE.BoxGeometry(1,1,1),
+    stone:new THREE.DodecahedronGeometry(1,0)
    };
-
-   entry.h=h;
-h.completedHour053D=Number.isFinite(record.completedHour053D)?record.completedHour053D:null;
-
-   if(windows.length!==2){
-    throw Error("住宅窗戶識別數量不正確："+windows.length);
-   }
-
-   home051G3.houses.push(h);
-
-   entry.effect=makeSmoke053C(h);
-   housing053C.entries.push(entry);
-
-   raw.g.userData.fixed=true;
-   raw.g.userData.permanentHouse053C=true;
-
-   return entry;
-
-  }catch(error){
-   if(!entry.raw&&house.registered051G3.length>beforeRaw){
-    entry.raw=house.registered051G3[beforeRaw];
-   }
-
-   if(!entry.obstacle&&obstacles.length>beforeObstacle){
-    entry.obstacle=obstacles.slice(beforeObstacle).find(o=>
-     o.type==="house"&&(!entry.raw||o.object===entry.raw.g)
-    );
-   }
-
-   removeEntry053C(entry);
-   throw error;
   }
- }
-
- function moveResident053C(r,destination){
-  if(!r||!destination||r.house===destination||
-     r.p.tribe!==destination.tribe||
-     freeBed054H(destination)<=0||
-     destination.residents.includes(r))return false;
-
-  const old=r.house;
-
-  if(old){
-   const i=old.residents.indexOf(r);
-   if(i<0)return false;
-   old.residents.splice(i,1);
+  const g=village061.geometries;
+  const root=new THREE.Group();
+  root.name="DIVINITY Cemetery 061";
+  root.position.set(p.x,p.y+.06,p.z);
+  root.rotation.y=p.yaw;
+  root.userData.fixedBuilding061=true;
+  root.userData.tribe061=tribe;
+  const sites=[];
+  function box(x,y,z,w,h,d,color,geometry){
+   const m=new THREE.Mesh(geometry||g.box,material061(color));
+   m.position.set(x,y,z);
+   m.scale.set(w,h,d);
+   m.castShadow=true;
+   m.receiveShadow=true;
+   root.add(m);
+   return m;
   }
-
-  r.house=destination;
-  destination.residents.push(r);
-
+  box(0,-.14,0,7.5,.44,7.3,0x78866a);
+  box(0,.09,0,7.34,.06,7.14,0x82946c);
+  const stone=0x93978b;
+  const cap=0xb1b2a0;
+  for(const side of [-1,1]){
+   box(side*3.65,.46,0,.25,.75,7.25,stone);
+   box(side*3.65,.87,0,.31,.11,7.29,cap);
+   box(side*2.32,.46,3.54,2.76,.75,.25,stone);
+   box(side*2.32,.87,3.54,2.84,.11,.31,cap);
+   for(const z of [-3.54,3.54]){
+    box(side*3.65,.66,z,.4,1.15,.4,stone);
+    box(side*3.65,1.29,z,.53,.15,.53,cap);
+   }
+   box(side*.98,.95,3.54,.36,1.77,.36,stone);
+   box(side*.98,1.89,3.54,.51,.17,.51,cap);
+  }
+  box(0,.46,-3.54,7.3,.75,.25,stone);
+  box(0,.87,-3.54,7.36,.11,.31,cap);
+  box(0,.145,.12,1.24,.055,6.84,0xb9a98a);
+  for(let i=0;i<9;i++){
+   box(0,.19,3.1-i*.69,1.05,.055,.57,
+    i%2===0?0xb7b19d:0xaaa691);
+  }
+  box(0,.37,-2.88,1.25,.44,.92,stone);
+  box(0,.7,-2.88,.98,.24,.76,cap);
+  box(0,1.39,-2.88,.65,1.21,.52,0xa3a89c);
+  const top=box(0,2.06,-2.88,.41,.36,.41,
+   0xbfc2b3,g.stone);
+  top.rotation.y=.6;
+  for(const side of [-1,1]){
+   for(let col=0;col<2;col++){
+    for(let row=0;row<3;row++){
+     const x=side*(1.39+col*1.39);
+     const z=-1.95+row*1.88;
+     sites.push({
+      index:sites.length,
+      localX:x,localZ:z,
+      occupied:false,personId:null
+     });
+     box(x,.14,z,1.04,.045,1.44,0x8c9c76);
+     box(x,.18,z-.7,1.08,.07,.09,0xa2a996);
+    }
+   }
+  }
+  scene.add(root);
+  village061.cemeteries[tribe]={
+   root,x:p.x,z:p.z,tribe,sites,r:p.r
+  };
+  village061.errors[tribe].delete("cemetery");
   return true;
+ }catch(e){
+  village061.reservations.delete(key);
+  village061.errors[tribe].set("cemetery",String(e.message||e));
+  console.warn("DIVINITY 061 cemetery",e);
+  return false;
  }
+}
 
- function residentAvailable053C(r){
-  const a=r.p?.agent;
-
-  if(!a||r.inside||r.hold||
-     r.mode!=="day"||
-     a.grabbed046||a.recovering047||
-     a.sleeping051G3||
-     a.construction053A||
-     a.praying052C||
-     a.reaction052A)return false;
-
-  ret
+function refreshPanel061(){
+ if(!village061.config.panel||!document.body)return;
+ if(!village061.ui){
+  const root=document.createElement("div");
+  root.id="divinityVillage061";
+  root.style.cssText="position:fixed;right:12px;top:145px;"+
+   "z-index:9488;background:#102932ed;border:1px solid #b99e64;"+
+   "border-radius:10px;color:#e2e9da;padding:9px;"+
+   "width:228px;max-height:40vh;overflow:auto;"+
+   "font:12px/1.7 Microsoft JhengHei,sans-serif;pointer-events:auto";
+  const head=document.createElement("button");
+  head.textContent="🏘️ 村莊建築 · V0.6.1 ＋";
+  head.style.cssText="width:100%;padding:7px;color:#edd39c";
+  const body=document.createElement("div");
+  body.hidden=true;
+  const info=document.createElement("div");
+  info.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0";
+  const retry=document.createElement("button");
+  retry.textContent="重新搜尋墳場位置";
+  retry.style.cssText="padding:7px;width:100%";
+  retry.onclick=()=>

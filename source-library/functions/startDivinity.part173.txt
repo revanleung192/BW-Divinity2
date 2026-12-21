@@ -1,115 +1,151 @@
-   village058.nextRanch[tribe]=village058.time+12;
-   return false;
+57
+const industry057={
+ records:[null,null],
+ timer:0,
+ time:0,
+ failures:[0,0],
+ errors:["",""]
+};
+
+function factoryPosition057(site,tribe){
+    try{
+     return plot061(tribe,"factory");
+    }catch(e){
+     console.warn("DIVINITY 061 factory",e);
+     village061.errors[tribe].set("factory",String(e.message||e));
+     return null;
+    }
+   }
+
+   function makeFactory057(site,tribe,position){
+ const root=new THREE.Group();
+ root.name="V057 臨時建築工場";
+ root.position.set(position.x,position.y+.035,position.z);
+ root.rotation.y=position.yaw;
+ const geometries=new Set(),materials=new Map();
+ const boxGeometry=new THREE.BoxGeometry(1,1,1);
+ const rockGeometry=new THREE.DodecahedronGeometry(1,0);
+ const timberGeometry=new THREE.CylinderGeometry(1,1,1,7);
+ geometries.add(boxGeometry);
+ geometries.add(rockGeometry);
+ geometries.add(timberGeometry);
+
+ function material(color){
+  if(!materials.has(color)){
+   materials.set(color,new THREE.MeshStandardMaterial({
+    color,roughness:.92,flatShading:true
+   }));
   }
-  const ranch=createRanch058(tribe,position);
-  ranch.root.name="V059 初始畜牧場";
-  village058.ranches[tribe]=ranch;
-  status.ranch="已建立";
-  errors.ranch="";
-  return true;
- }catch(e){
-  status.ranch="建立失敗";
-  errors.ranch=String(e.message||e);
-  console.warn("V059 ranch",e);
-  return false;
+  return materials.get(color);
  }
-}
 
-function spawnInstant059(force=false,playerOnly=false){
- if(instant059.scanning)return;
- if(!worldReady059())return;
- const now=performance.now();
- if(!force&&instant059.started&&now<instant059.nextAttempt)return;
- instant059.scanning=true;
- try{
-  instant059.attempts++;
-  const end=playerOnly?1:(instant059.config.both?2:1);
-  let complete=true;
-  for(let tribe=0;tribe<end;tribe++){
-   if(instant059.config.factory){
-    if(!setupFactory059(tribe))complete=false;
-   }else instant059.status[tribe].factory="沿用正常建立";
-   if(instant059.config.ranch){
-    if(!setupRanch059(tribe))complete=false;
-   }else instant059.status[tribe].ranch="沿用正常建立";
-  }
-  instant059.started=true;
-    boot061();
-  instant059.nextAttempt=now+(complete?10000:
-   instant059.attempts<3?1800:15000);
- }finally{
-  instant059.scanning=false;
+ function part(parent,geometry,x,y,z,w,h,d,color){
+  const m=new THREE.Mesh(geometry,material(color));
+  m.position.set(x,y,z);
+  m.scale.set(w,h,d);
+  m.castShadow=true;
+  m.receiveShadow=true;
+  parent.add(m);
+  return m;
  }
-}
+ function box(parent,x,y,z,w,h,d,color){
+  return part(parent,boxGeometry,x,y,z,w,h,d,color);
+ }
 
-function cameraPair059(){
- try{
-  const list=[];
-  if(typeof controls!=="undefined")list.push(controls);
-  if(typeof orbitControls!=="undefined")list.push(orbitControls);
-  if(typeof cameraControls!=="undefined")list.push(cameraControls);
-  for(const control of list){
-   if(!control||!control.target||!control.target.isVector3||
-      typeof control.update!=="function")continue;
-   const cam=control.object||
-    (typeof camera!=="undefined"?camera:null);
-   if(cam&&cam.isCamera&&cam.position&&cam.position.isVector3)
-    return {control,cam};
+ const timber=0x815630,light=0xb3804a,dark=0x59402b;
+ box(root,0,.035,0,3.5,.09,2.18,0x9b774d);
+ for(let i=0;i<8;i++){
+  box(root,-1.54+i*.44,.095,0,.42,.045,2.12,
+   i%2?0x9d794e:0xab8658);
+ }
+
+ for(const x of [-1.52,1.52]){
+  for(const z of [-.88,.88]){
+   box(root,x,1.07,z,.15,2.12,.15,timber);
+   box(root,x,.19,z,.22,.3,.22,0x6a736e);
+   const brace=box(root,x*.91,1.83,z,.12,.55,.13,light);
+   brace.rotation.z=x<0?-.72:.72;
   }
- }catch(e){}
- return null;
+ }
+
+ for(const z of [-.88,.88]){
+  box(root,0,2.09,z,3.42,.17,.17,dark);
+ }
+ for(const x of [-1.52,1.52]){
+  box(root,x,2.09,0,.15,.15,2.13,timber);
+ }
+
+ for(const side of [-1,1]){
+  const roof=box(root,0,2.39,side*.63,3.94,.15,1.48,
+   side<0?0x8c5336:0xa86940);
+  roof.rotation.x=side*.39;
+  for(let i=0;i<7;i++){
+   const line=box(root,-1.68+i*.56,2.47,side*.63,
+     .045,.045,1.48,0x745037);
+   line.rotation.x=side*.39;
+  }
+ }
+ box(root,0,2.71,0,4.02,.14,.16,0x674329);
+
+ for(const x of [-.69,.69]){
+  for(const z of [-.22,.22]){
+   box(root,x,.48,z,.12,.78,.12,dark);
+  }
+ }
+ box(root,0,.88,0,1.72,.15,.74,light);
+ box(root,0,.36,0,1.46,.08,.42,timber);
+ box(root,-.32,1.005,.01,.92,.11,.23,0xc9975e);
+ box(root,.5,1.03,-.09,.24,.16,.22,0x6f7a7a);
+
+ const hammer=new THREE.Group();
+ hammer.position.set(.15,1.04,.14);
+ root.add(hammer);
+ box(hammer,0,.29,0,.06,.62,.06,0x7b4f2c);
+ box(hammer,0,.59,0,.32,.16,.14,0x687578);
+ box(hammer,.14,.59,0,.08,.17,.15,0x87918f);
+ hammer.rotation.z=-1.25;
+
+ box(root,-1.39,2.73,-.7,.065,1.45,.065,timber);
+ box(root,-1.06,3.22,-.7,.63,.37,.035,
+  tribe===0?0x397caa:0xb64232);
+
+ const logs=[],stones=[];
+ for(let i=0;i<12;i++){
+  const g=new THREE.Group();
+  const row=Math.floor(i/4),col=i%4;
+  g.position.set(-1.17+col*.33,.24+row*.29,1.27);
+  root.add(g);
+  const log=part(g,timberGeometry,0,0,0,.135,.68,.135,
+   i%2?0x8e5b31:0x97653b);
+  log.rotation.x=Math.PI/2;
+  for(const side of [-1,1]){
+   const cut=part(g,timberGeometry,0,0,side*.345,
+    .128,.018,.128,0xc99c64);
+   cut.rotation.x=Math.PI/2;
+  }
+  logs.push(g);
+ }
+ for(let i=0;i<6;i++){
+  const stone=part(root,rockGeometry,
+   .45+(i%3)*.44,.24+Math.floor(i/3)*.34,1.26,
+   .26,.22,.28,
+   [0x87918b,0x737f7b,0x98a199][i%3]);
+  stone.rotation.y=i*1.17;
+  stone.rotation.z=.13*Math.sin(i);
+  stones.push(stone);
+ }
+
+ scene.add(root);
+ return {
+  root,site,tribe,x:position.x,z:position.z,
+  logs,stones,hammer,geometries,materials,
+  wood:-1,stone:-1,working:false
+ };
 }
 
-function focusBuilding059(kind){
- const record=kind==="factory"?
-  industry057.records[0]:village058.ranches[0];
- if(!record)return;
- const pair=cameraPair059();
- if(!pair)return;
- try{
-  const {control,cam}=pair;
-  const offset=cam.position.clone().sub(control.target);
-  if(offset.lengthSq()<.01)offset.set(12,16,12);
-  offset.setLength(kind==="factory"?15:21);
-  const point=new THREE.Vector3(
-   record.x,terrain(record.x,record.z)+1,record.z
-  );
-  control.target.copy(point);
-  cam.position.copy(point).add(offset);
-  control.update();
- }catch(e){console.warn("V059 focus",e);}
-}
-
-function createPanel059(){
- if(!instant059.config.panel||instant059.panel||
-    !document.body)return;
- const root=document.createElement("div");
- root.id="divinityInstant059";
- root.style.cssText=
-  "position:fixed;right:14px;bottom:16px;z-index:9500;"+
-  "width:min(266px,calc(100vw - 28px));color:#dfebdd;"+
-  "background:rgba(12,34,40,.94);border:1px solid #b89a60;"+
-  "border-radius:12px;padding:10px;box-shadow:0 8px 30px #0005;"+
-  "font:12px/1.7 Microsoft JhengHei,sans-serif;pointer-events:auto;";
- const head=document.createElement("div");
- head.style.cssText="display:flex;justify-content:space-between;align-items:center;color:#ecd09a;font-weight:bold";
- const title=document.createElement("span");
- title.textContent="🏘️ 村莊設施 · V0.6.2a";
- const toggle=document.createElement("button");
- toggle.textContent="－";
- toggle.style.cssText="border:0;background:transparent;color:#ebd197;font-size:18px;cursor:pointer";
- head.append(title,toggle);
- const body=document.createElement("div");
- const info=document.createElement("div");
- info.style.cssText="margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere";
- body.append(info);
- const buttons=document.createElement("div");
- buttons.style.cssText="display:flex;gap:5px;flex-wrap:wrap";
- function button(label,handler){
-  const b=document.createElement("button");
-  b.type="button";
-  b.textContent=label;
-  b.style.cssText="flex:1;padding:7px 5px;min-width:66px;font:inherit;cursor:pointer;color:#d9eedf;background:#285344;border:1px solid #608771;border-radius:6px";
-  b.onclick=handler;
-  buttons.append(b);
-  retur
+function disposeFactory057(tribe){
+ const r=industry057.records[tribe];
+ if(!r)return;
+ industry057.records[tribe]=null;
+ if(r.root.parent)r.root.parent.remove(r.root);
+ for(const geo of r.geom

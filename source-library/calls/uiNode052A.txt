@@ -1,7 +1,7 @@
 Function: uiNode052A
 File ID: uiNode052A
 Kind: FunctionDeclaration
-Lines: 19927-19934
+Lines: 20627-20634
 Parent: startDivinity
 Bytes: 174
 Parts: 1

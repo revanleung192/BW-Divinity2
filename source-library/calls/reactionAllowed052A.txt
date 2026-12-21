@@ -1,7 +1,7 @@
 Function: reactionAllowed052A
 File ID: reactionAllowed052A
 Kind: FunctionDeclaration
-Lines: 19643-19666
+Lines: 20343-20366
 Parent: startDivinity
 Bytes: 626
 Parts: 1

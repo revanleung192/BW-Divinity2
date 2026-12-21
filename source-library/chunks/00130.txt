@@ -1,145 +1,144 @@
-t:center;"+
-   "flex-wrap:wrap;gap:3px;padding:5px 7px;"+
-   "background:#142832ed;border:1px solid #8da5a044;"+
-   "border-radius:11px;box-sizing:border-box;"+
-   "box-shadow:0 3px 10px #0003;pointer-events:auto;"+
-   "user-select:none;white-space:nowrap;"+
-   "font-family:Microsoft JhengHei,sans-serif;"+
-   "width:max-content;max-width:calc(100vw - 18px);"+
-   "touch-action:manipulation;";
+values[1]>=55).length+" 人");
+  uiLine052A(parent,"❤️ 受傷村民",count(p=>p.agent.health<100));
 
-  const buttons=new Map();
-  const tracked=witness052B.active;
+  uiSection052A(parent,"🙏 村民對神明的看法");
 
-  function visible(el){
-   if(!el||!el.isConnected||!el.getClientRects().length)return false;
-   const style=getComputedStyle(el);
-   return style.visibility!=="hidden"&&style.display!=="none"&&
-    Number(style.opacity)!==0;
+  const opinions=new Map();
+
+  for(const r of records){
+   const name=opinionEmotion052(r);
+   opinions.set(name,(opinions.get(name)||0)+1);
   }
 
-  function panels(){
-   const list=new Set();
-
-   for(const el of document.querySelectorAll(
-    "aside,section,dialog,[role=dialog],div[id],div[class]"
-   )){
-    if(el===bar||bar.contains(el)||el.contains(bar))continue;
-    if(!visible(el))continue;
-
-    const rect=el.getBoundingClientRect();
-    if(rect.width<125||rect.height<75)continue;
-
-    if(rect.width>innerWidth*.95&&rect.height>innerHeight*.95)continue;
-    if(el.querySelector("canvas")&&rect.width>innerWidth*.8)continue;
-
-    list.add(el);
-   }
-
-   return list;
+  for(const [name,n] of opinions){
+   uiLine052A(parent,name,n+" 人");
   }
 
-  function paint(){
-   for(const [key,b] of buttons){
-    let active=visible(tracked.get(key));
+  const houses=village051G6.homes.filter(e=>e.h.tribe===0);
 
-    if(key==="L"){
-     active=visible(summaryLife051G)||visible(detailsLife051G);
-    }
+  uiSection052A(parent,"🕯️ 住宅近況");
 
-    b.dataset.active=active?"1":"0";
-    b.setAttribute("aria-pressed",String(active));
-    b.style.background=active?"#69522f":"transparent";
-    b.style.color=active?"#fff0c1":"#e6daba";
-    b.style.borderColor=active?"#e0b96b":"transparent";
-   }
+  uiLine052A(parent,"已登記住宅",houses.length+" 座");
+  uiLine052A(parent,"正在亮燈",
+   houses.filter(e=>e.light>.1).length+" 座");
+  uiLine052A(parent,"正在冒煙",
+   houses.filter(e=>e.intensity>.1).length+" 座");
+ }
+
+ function uiEmotion052A(parent,r){
+  const card=uiNode052A("div",
+   "text-align:center;background:linear-gradient(135deg,#284b3b,#203c31);border:1px solid #a3c19144;border-radius:11px;padding:14px 5px;margin:10px 0 13px"
+  );
+
+  card.append(
+   uiNode052A("div","color:#abc7ad;font-size:11px","對神明的看法"),
+   uiNode052A("div","color:#f0d5a1;font-weight:bold;font-size:19px;margin:9px 0",opinionEmotion052(r)),
+   uiNode052A("div","color:#cae0c4;font-size:12px","目前心情："+moodEmotion052(r))
+  );
+
+  parent.appendChild(card);
+
+  for(let i=0;i<8;i++){
+   uiMeter052A(
+    parent,
+    emotion052.icons[i]+" "+(i===7?"信仰":emotion052.labels[i]),
+    r.values[i],
+    emotion052.colors[i]
+   );
   }
 
-  function observeKey(key){
-   const before=panels();
+  uiSection052A(parent,"🖐️ 神明互動");
+  uiLine052A(parent,"被神明拋擲",r.counts.throws+" 次");
+  uiLine052A(parent,"接受治療",r.counts.heals+" 次");
+  uiLine052A(parent,"受到神罰",r.counts.thunder+" 次");
+ }
 
-   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    const after=panels();
+ function originalMemories052B(parent,r){
+  const ui=influence052A;
 
-    const added=Array.from(after).filter(el=>!before.has(el));
+  const buttons=uiNode052A("div",
+   "display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0"
+  );
 
-    added.sort((a,b)=>{
-     const x=a.getBoundingClientRect();
-     const y=b.getBoundingClientRect();
-     return y.width*y.height-x.width*x.height;
-    });
-
-    if(added.length){
-     tracked.set(key,added[0]);
-    }else if(tracked.has(key)&&!visible(tracked.get(key))){
-     tracked.delete(key);
-    }
-
-    paint();
-   }));
-  }
-
-  for(const [key,label] of definitions){
-   const button=document.createElement("button");
-   button.type="button";
-   button.textContent=key+" "+label;
-   button.title=label+"（"+key+"）";
-
-   button.style.cssText=
-    "box-sizing:border-box;display:block;margin:0;"+
-    "min-width:0;width:auto;height:auto;"+
-    "padding:5px clamp(4px,.65vw,9px);"+
-    "border:1px solid transparent;border-radius:6px;"+
-    "background:transparent;color:#e6daba;"+
-    "font:600 clamp(10px,1.1vw,12px) Microsoft JhengHei,sans-serif;"+
-    "line-height:1.35;cursor:pointer;pointer-events:auto;"+
-    "transition:background .12s,color .12s;";
-
-   button.addEventListener("mouseenter",()=>{
-    button.style.background="#725a38";
-    button.style.color="#fff1c9";
-   });
-
-   button.addEventListener("mouseleave",paint);
-
-   button.addEventListener("click",e=>{
-    e.preventDefault();
-    e.stopPropagation();
-
-    button.blur();
-
-    const options={
-     key:key.toLowerCase(),
-     code:"Key"+key,
-     bubbles:true,
-     cancelable:true,
-     composed:true,
-     repeat:false
-    };
-
-    document.body.dispatchEvent(new KeyboardEvent("keydown",options));
-    document.body.dispatchEvent(new KeyboardEvent("keyup",options));
-   });
-
-   buttons.set(key,button);
-   bar.appendChild(button);
-  }
-
-  for(const name of [
-   "pointerdown","pointerup","mousedown","mouseup",
-   "dblclick","contextmenu","touchstart","touchend","wheel"
+  for(const [kind,label] of [
+   ["important","⭐ 重要記憶"],["daily","📖 日常記憶"]
   ]){
-   bar.addEventListener(name,e=>e.stopPropagation());
+   const b=uiButton052A(label+" "+r[kind].length,()=>{
+    ui.memoryType=kind;
+    ui.page=0;
+    renderLife051G();
+   });
+
+   if(ui.memoryType===kind){
+    b.style.background="#795c35";
+    b.style.borderColor="#d2b476";
+    b.style.color="#fff0ca";
+   }
+
+   buttons.appendChild(b);
   }
 
-  if(original){
-   const oldStyle=getComputedStyle(original);
-   const position=oldStyle.position;
+  parent.appendChild(buttons);
 
-   if(position==="fixed"||position==="absolute"){
-    bar.style.position=position;
-    bar.style.left="50%";
-    bar.style.transform="translateX(-50%)";
+  const list=r[ui.memoryType];
+  const size=4;
+  const pages=Math.max(1,Math.ceil(list.length/size));
 
-    if(original.style.bottom||oldStyle.bottom!=="auto"){
-     
+  ui.page=Math.max(0,Math.min(ui.page,pages-1));
+
+  if(!list.length){
+   parent.appendChild(uiNode052A("div",
+    "color:#a9c4ac;font-size:12px;padding:20px 0;text-align:center",
+    "尚未有相關記憶。"
+   ));
+  }
+
+  for(const m of list.slice(ui.page*size,ui.page*size+size)){
+   const box=uiNode052A("div",
+    "padding:10px;background:#0c231a99;border-left:3px solid #bea46b88;margin:9px 0;border-radius:6px;font-size:12px;line-height:1.6"
+   );
+
+   const hh=String(Math.floor(m.minute/60)).padStart(2,"0");
+   const mm=String(m.minute%60).padStart(2,"0");
+
+   const time=uiNode052A("div","color:#a6c2a6;font-size:11px",
+    (m.relative?"情緒紀元 ":"遊戲日序 ")+m.day+" · "+hh+":"+mm);
+
+   const text=uiNode052A("div",
+    "color:#eddbb8;overflow-wrap:anywhere;margin:3px 0",m.text);
+
+   const changes=m.changes.map((n,i)=>
+    Math.abs(n)>=.1?emotion052.labels[i]+
+     (n>0?"+":"")+n:""
+   ).filter(Boolean).join(" · ");
+
+   box.append(
+    time,text,
+    uiNode052A("div","font-size:11px;color:#9bcab5",changes)
+   );
+
+   parent.appendChild(box);
+  }
+
+  const pager=uiNode052A("div",
+   "display:grid;grid-template-columns:38px 1fr 38px;align-items:center;gap:6px;margin-top:12px;text-align:center"
+  );
+
+  const prev=uiButton052A("◀",()=>{
+   ui.page=Math.max(0,ui.page-1);
+   renderLife051G();
+  });
+
+  const next=uiButton052A("▶",()=>{
+   ui.page=Math.min(pages-1,ui.page+1);
+   renderLife051G();
+  });
+
+  prev.disabled=ui.page===0;
+  next.disabled=ui.page>=pages-1;
+
+  prev.style.opacity=prev.disabled?".35":"1";
+  next.style.opacity=next.disabled?".35":"1";
+
+  pager.append(
+   pr

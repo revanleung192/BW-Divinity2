@@ -1,0 +1,21 @@
+Function: choose
+File ID: choose__2
+Kind: FunctionDeclaration
+Lines: 26173-26202
+Parent: runtimeB06
+Bytes: 842
+Parts: 1
+
+Direct call names:
+.delete
+.has
+.isArray
+.isFinite
+.push
+.set
+.warn
+bestB06
+visible
+
+Possible callers by name:
+anonymous_L5500

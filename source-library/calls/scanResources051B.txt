@@ -1,7 +1,7 @@
 Function: scanResources051B
 File ID: scanResources051B
 Kind: FunctionDeclaration
-Lines: 11824-11826
+Lines: 12524-12526
 Parent: startDivinity
 Bytes: 53
 Parts: 1

@@ -1,0 +1,4 @@
+event=>{
+    event.stopPropagation();
+    quotaOpen056A();
+  }

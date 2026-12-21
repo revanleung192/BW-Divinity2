@@ -1,7 +1,7 @@
 Function: makeLog051B
 File ID: makeLog051B
 Kind: FunctionDeclaration
-Lines: 11637-11646
+Lines: 12337-12346
 Parent: startDivinity
 Bytes: 250
 Parts: 1

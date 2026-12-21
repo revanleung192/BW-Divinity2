@@ -1,0 +1,13 @@
+Function: anonymous_L31165
+File ID: anonymous_L31165
+Kind: ArrowFunctionExpression
+Lines: 31165-31166
+Parent: initializeLife054B
+Bytes: 58
+Parts: 1
+
+Direct call names:
+.get
+identityLife054B
+
+Possible callers by name:

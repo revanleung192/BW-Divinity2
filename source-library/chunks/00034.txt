@@ -1,132 +1,124 @@
-7={
-  human:{speed:21,lift:10.5,bounce:0,spin:4.8,r:.38},
-  rock:{speed:17,lift:8.6,bounce:.32,spin:3.5,r:.65},
-  tree:{speed:13,lift:7.4,bounce:.1,spin:1.7,r:.82},
-  grass:{speed:27,lift:12.5,bounce:.18,spin:7,r:.14},
-  crop:{speed:26,lift:12,bounce:.16,spin:6,r:.14},
-  looseCrop:{speed:26,lift:12,bounce:.16,spin:6,r:.14}
- };
-
- const gravity047=19.6;
-
- const powerPanel047=document.createElement("div");
- powerPanel047.style.cssText=
-  "display:none;position:absolute;left:50%;bottom:202px;"+
-  "transform:translateX(-50%);width:226px;z-index:12;"+
-  "background:#101d2bed;color:#efd6a0;pointer-events:none;"+
-  "border:1px solid #d7b77988;border-radius:12px;"+
-  "padding:12px 15px;box-shadow:0 5px 18px #0005;font-size:12px";
-
- powerPanel047.innerHTML=
-  '<div id="p047name"></div>'+
-  '<div style="display:flex;justify-content:space-between;margin:9px 0 7px">'+
-  '<span>拋擲力度</span><b id="p047num">0%</b></div>'+
-  '<div style="height:7px;background:#07121d;border-radius:8px;overflow:hidden">'+
-  '<div id="p047bar" style="height:100%;width:0%;background:#76dca0"></div></div>'+
-  '<div id="p047help" style="margin-top:8px;color:#adc8dd"></div>';
-
- document.getElementById("ui").appendChild(powerPanel047);
-
- const guide047=new THREE.Group();
- scene.add(guide047);
-
- const guideGeometry047=new THREE.SphereGeometry(.095,6,4);
- const guideMaterial047=new THREE.MeshBasicMaterial({
-  color:0xffd477,transparent:true,opacity:.8,depthWrite:false
- });
-
- const dots047=[];
- for(let i=0;i<23;i++){
-  const dot=new THREE.Mesh(guideGeometry047,guideMaterial047);
-  guide047.add(dot);dots047.push(dot);
+int.x,point.y,point.z);
+   preview.rotation.y=angle;
+   animateModel(preview,clock);
+  }
  }
- guide047.visible=false;
-
- function resetMeasure047(){
-  force047.last=null;
-  force047.vx=0;
-  force047.vz=0;
-  force047.lastMove=0;
-  force047.power=0;
+ const isCanvas=e=>e.target===canvas;
+ function cancel(){
+  clearMode();drawMenu();say("已取消操作",1.4);
  }
+ function pointerMove(e){
+  if(!mode)return;
+  if(!isCanvas(e)){pointerKnown=false;point=null;return;}
+  pointerKnown=true;lastX=e.clientX;lastY=e.clientY;
+ }
+ function pointerDown(e){
+  if(!mode||!isCanvas(e))return;
+  if(e.button!==0&&e.button!==2)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(e.button===2){cancel();return;}
+  if(blocked()){say("請先解除暫停");return;}
+  const p=getPoint(e.clientX,e.clientY);
+  if(p){
+   try{perform(p);}catch(err){
+    console.error("DIVINITY Wonder action",err);
+    say("操作未完成："+err.message);
+   }
+  }
+ }
+ function shieldInput(e){
+  if(!mode||!isCanvas(e))return;
+  if(e.button===0||e.button===2){
+   e.preventDefault();e.stopImmediatePropagation();
+  }
+ }
+ function keyboard(e){
+  if(!mode||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.target?.isContentEditable||
+     /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||""))return;
+  if(e.code==="Escape"){
+   e.preventDefault();e.stopImmediatePropagation();cancel();
+  }else if(e.code==="KeyR"&&preview){
+   angle=(angle+Math.PI/4)%tau;
+   e.preventDefault();e.stopImmediatePropagation();
+  }
+ }
+ window.addEventListener("pointermove",pointerMove,true);
+ window.addEventListener("pointerdown",pointerDown,true);
+ for(const n of ["mousedown","mouseup","pointerup","click","dblclick","contextmenu"])
+  window.addEventListener(n,shieldInput,true);
+ window.addEventListener("keydown",keyboard,true);
+ refreshBoundary();drawMenu();
+ say("✦ 神蹟時代｜選擇建築或神蹟，開始自由創造",5);
 
- function measure047(e){
-  if(!grab046.held||state.paused||force047.flight)return;
-  const now=performance.now();
-  const x=e.clientX,z=e.clientY;
-
-  if(force047.last){
-   const dt=(now-force047.last.time)/1000;
-   if(dt>.003&&dt<.15){
-    const dx=x-force047.last.x;
-    const dz=z-force047.last.z;
-    if(Math.hypot(dx,dz)>.18){
-     const pixelsPerSecond=Math.hypot(dx,dz)/dt;
-     const norm=Math.max(1,Math.hypot(dx,dz));
-
-     const right=new THREE.Vector3()
-      .setFromMatrixColumn(camera.matrixWorld,0);
-     const forward=new THREE.Vector3();
-     camera.getWorldDirection(forward);
-     forward.y=0;
-     if(forward.lengthSq()<.00001){
-      forward.set(-Math.sin(yaw),0,-Math.cos(yaw));
-     }
-     forward.normalize();
-     right.y=0;right.normalize();
-
-     const direction=right.multiplyScalar(dx/norm)
-      .addScaledVector(forward,-dz/norm).normalize();
-
-     const factor=1-Math.exp(-35*dt);
-     const normalized=clamp(
-      (pixelsPerSecond/Math.max(innerHeight,540)-.14)/1.45,0,1
-     );
-
-     force047.vx+=(direction.x*normalized-force047.vx)*factor;
-     force047.vz+=(direction.z*normalized-force047.vz)*factor;
-     force047.lastMove=now;
+ function tick(dt,background){
+  if(blocked()){
+   ring.visible=false;
+   if(preview)preview.visible=false;
+   return;
+  }
+  clock+=dt;edgeClock+=dt;simClock+=dt;uiClock+=dt;
+  if(edgeClock>.65){refreshBoundary();edgeClock=0;}
+  for(const key of Object.keys(cds))cds[key]=Math.max(0,cds[key]-dt);
+  if(simClock>=1){
+   const step=Math.min(simClock,2);
+   simClock=0;
+   for(const s of structures){
+    if(!inside(s))continue;
+    if(s.kind==="altar"){
+     state.mana=Math.min(100,state.mana+.12*step);
+    }else if(s.kind==="wind"){
+     for(const f of farmland(s,12))f.water=Math.min(1,f.water+.008*step);
+    }else if(s.kind==="fountain"){
+     for(const f of farmland(s,10))f.health=Math.min(1,f.health+.003*step);
     }
    }
   }
-  force047.last={x,z,time:now};
- }
-
- function strength047(){
-  const age=(performance.now()-force047.lastMove)/1000;
-  const decay=age<.065?1:Math.exp(-(age-.065)*17);
-  return clamp(Math.hypot(force047.vx,force047.vz)*decay,0,1);
- }
-
- function launchVector047(h){
-  const p=strength047();
-  const s=h.type==="wildlife049"?
-     h.animal.def.physics:(specs047[h.type]||specs047.rock);
-  const d=Math.max(.00001,Math.hypot(force047.vx,force047.vz));
-  const magnitude=s.speed*(.18+p*.82);
-  return new THREE.Vector3(
-   force047.vx/d*magnitude,
-   s.lift*(.29+p*.71),
-   force047.vz/d*magnitude
-  );
- }
-
- function makeReactionRig047(a){
-  const root=new THREE.Group();
-  scene.add(root);
-
-  const shapeGeo=new THREE.DodecahedronGeometry(1,0);
-  const mats=[];
-  function material(color){
-   const m=new THREE.MeshStandardMaterial({
-    color,roughness:.85,flatShading:true
-   });
-   mats.push(m);
-   return m;
+  if(!background){
+   previewAt();
+   for(const s of structures)animateModel(s.g,clock);
+   for(let i=animations.length-1;i>=0;i--){
+    const a=animations[i];a.age+=dt;
+    if(a.age>=a.life){
+     dispose(a.obj);animations.splice(i,1);
+    }else a.fn(a.age,a.life,dt);
+   }
+   if(noticeTime>0){
+    noticeTime-=dt;
+    if(noticeTime<=0)notice.hidden=true;
+   }
+   if(uiClock>.18){uiClock=0;updateUI();}
   }
+ }
+ function shutdown(){
+  window.removeEventListener("pointermove",pointerMove,true);
+  window.removeEventListener("pointerdown",pointerDown,true);
+  for(const n of ["mousedown","mouseup","pointerup","click","dblclick","contextmenu"])
+   window.removeEventListener(n,shieldInput,true);
+  window.removeEventListener("keydown",keyboard,true);
+  ui.remove();dispose(root);
+ }
+ return {tick,shutdown};
+}
 
-  let fabric=a.home===villages[0]?0x467fac:0xb84c3d;
-  let best=0;
+function updateWonderSandbox110(dt,background){
+ if(updateWonderSandbox110.failed)return;
+ try{
+  if(!updateWonderSandbox110.instance){
+   if(background||!document.body||!renderer?.domElement)return;
+   updateWonderSandbox110.instance=createWonderSandbox110();
+  }
+  updateWonderSandbox110.instance.tick(dt,background);
+ }catch(err){
+  updateWonderSandbox110.failed=true;
+  console.error("DIVINITY V1.1.0 sandbox suspended",err);
+  try{updateWonderSandbox110.instance?.shutdown();}catch(ignore){}
+  try{notify("神造沙盒暫停，原生遊戲繼續運作");}catch(ignore){}
+ }
+}
 
-  a.g.traverse(o=>{
-   if(!o.isMesh||!o.material||!o.material.colo
+function animate(now,backgroundDt096=0){
+ const background096=backgroundDt096>0;
+
+ if(!background096){
+  requestAnimationFrame

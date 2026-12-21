@@ -1,7 +1,7 @@
 Function: overviewVillage058
 File ID: overviewVillage058
 Kind: FunctionDeclaration
-Lines: 27693-27712
+Lines: 28393-28412
 Parent: startDivinity
 Bytes: 919
 Parts: 1

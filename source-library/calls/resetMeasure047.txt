@@ -1,7 +1,7 @@
 Function: resetMeasure047
 File ID: resetMeasure047
 Kind: FunctionDeclaration
-Lines: 6024-6030
+Lines: 6724-6730
 Parent: startDivinity
 Bytes: 129
 Parts: 1
@@ -9,6 +9,6 @@ Parts: 1
 Direct call names:
 
 Possible callers by name:
-anonymous_L6616
+anonymous_L7316
 beginThrow047
 clearHeld047

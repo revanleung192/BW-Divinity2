@@ -1,7 +1,7 @@
 Function: updateCivilization051
 File ID: updateCivilization051
 Kind: FunctionDeclaration
-Lines: 10124-10170
+Lines: 10824-10870
 Parent: startDivinity
 Bytes: 1336
 Parts: 1

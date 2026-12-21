@@ -1,7 +1,7 @@
 Function: renderEmotions052
 File ID: renderEmotions052
 Kind: FunctionDeclaration
-Lines: 19411-19543
+Lines: 20111-20243
 Parent: startDivinity
 Bytes: 4413
 Parts: 2

@@ -1,169 +1,134 @@
-   hideConstructionMarker053C(tribe);
+s[tribe]=r;
+ return r;
+}
 
-   if(expansion053.next&&
-      Number.isFinite(expansion053.clock)){
-    expansion053.next[tribe]=expansion053.clock+12;
-   }
-
-   if(expansion053.reasons){
-    expansion053.reasons[tribe]="住宅落成，重新評估住宅需求";
-   }
-
-   supply053A.status[tribe]="住宅正式落成";
-   build053B.status[tribe]="等待新的建築計劃";
-   housing053C.status[tribe]="住宅正式落成";
-   housing053C.errors[tribe]="";
- if(tribe===0)refreshInfluence074();
-
-   updateLights051G3(true);
-
-   if(tribe===0){
-    notify("🏠 新住宅正式落成！住宅容量增加 4 人。");
-   }
-
-  }catch(error){
-   if(!registered&&entry){
-    removeEntry053C(entry);
-    rebuildNavigation();
-   }
-
-   if(registered){
-    housing053C.status[tribe]="住宅已登記，工地清理需要檢查";
-   }
-
-   throw error;
-
-  }finally{
-   housing053C.processing=false;
-  }
+function ranch062A(tribe){
+ let r=village058.ranches[tribe];
+ if(r&&r.root){
+  if(!r.root.parent)scene.add(r.root);
+  r.root.updateMatrixWorld(true);
+  return r;
  }
+ const p=getLot062A(tribe,"ranch");
+ if(!p)throw Error("未能配置牧場乾土地皮");
+ r=createRanch058(tribe,p);
+ if(!r||!r.root||!Array.isArray(r.animals))
+  throw Error("牧場模型或牲畜記錄缺失");
+ r.root.name="V062a 初始畜牧場";
+ r.root.userData.fixed=true;
+ r.root.userData.initialBuilding062A=true;
+ r.root.updateMatrixWorld(true);
+ village058.ranches[tribe]=r;
+ return r;
+}
 
- function updatePermanentSmoke053C(dt){
-  for(const entry of housing053C.entries){
-   const e=entry.effect;
-   const h=entry.h;
-
-   if(!e||!h)continue;
-
-   if(h.nativeResidential053D===true){
-    for(const item of e.smoke)item.m.visible=false;
-    continue;
-   }
-
-   const count=h.residents.filter(r=>
-    r.inside&&r.house===h
-   ).length;
-
-   const target=count?Math.min(1,.76+count*.06):0;
-
-   e.intensity+=(target-e.intensity)*
-    (1-Math.exp(-dt*1.4));
-
-   if(e.intensity<.002)e.intensity=0;
-
-   updatePuffs051G6A(e,housing053C.clock);
-  }
+function grave062A(tribe){
+ let c=village061.cemeteries[tribe];
+ if(c&&c.root){
+  if(!c.root.parent)scene.add(c.root);
+  c.root.updateMatrixWorld(true);
+  return c;
  }
+ if(!getLot062A(tribe,"cemetery"))
+  throw Error("未能配置墳場乾土地皮");
+ cemetery061(tribe);
+ c=village061.cemeteries[tribe];
+ if(!c||!c.root)
+  throw Error(village061.errors[tribe].get("cemetery")||
+   "墳場模型建立失敗");
+ fixed062A(c.root);
+ return c;
+}
 
- function updateHousing053C(dt){
-  if(state.paused||(document.hidden&&!living096?.active)||
-     !Number.isFinite(dt)||dt<=0||
-     !home051G3.ready||housing053C.processing||
-     typeof memory050!=="undefined"&&memory050?.open)return;
-
-  const step=Math.min(.15,dt);
-
-  housing053C.clock+=step;
-  housing053C.timer+=step;
-  housing053C.balanceTimer+=step;
-
-  try{
-   updatePermanentSmoke053C(step);
-  }catch(e){
-   if(housing053C.errors[0]!==e.message){
-    console.warn("新住宅煙霧",e);
-   }
-   housing053C.errors[0]=String(e.message||e);
-  }
-
-  if(housing053C.timer>=.75){
-   housing053C.timer=0;
-
-   for(let tribe=0;tribe<2;tribe++){
-    const pr=build053B.projects[tribe];
-
-    if(!pr?.completed)continue;
-
-    try{
-     finishHouse053C(tribe);
-    }catch(e){
-     const msg=String(e.message||e);
-
-     if(housing053C.errors[tribe]!==msg){
-      console.warn("正式住宅登記",e);
-     }
-
-     housing053C.errors[tribe]=msg;
-    }
-   }
-  }
-
-  if(housing053C.balanceTimer>=4){
-   housing053C.balanceTimer=0;
-
-   for(let tribe=0;tribe<2;tribe++){
-    try{
-     balanceResidents053C(tribe);
-    }catch(e){
-     housing053C.errors[tribe]=String(e.message||e);
-     console.warn("住宅居民安排",e);
-    }
-   }
-  }
+function attached062A(root){
+ if(!root||!root.visible)return false;
+ for(let p=root;p;p=p.parent){
+  if(!p.visible)return false;
+  if(p===scene)return true;
  }
+ return false;
+}
 
- function snapshotHousing053C(){
-  return {
-   version:1,
-   houses:housing053C.entries.map(({h})=>({
-    tribe:h.tribe,
-    x:h.x,z:h.z,
-    angle:h.angle,completedHour053D:Number.isFinite(h.completedHour053D)?h.completedHour053D:null
-   }))
+function display062A(){
+ if(!document.body)return;
+ if(!village062A.panel){
+  const root=document.createElement("div");
+  root.id="divinityInitialVillage062A";
+  root.style.cssText="position:fixed;right:12px;top:145px;"+
+   "z-index:9450;background:#102932ee;"+
+   "border:1px solid #b99e64;border-radius:11px;"+
+   "color:#e5eddd;padding:9px;width:228px;"+
+   "max-height:42vh;overflow:auto;pointer-events:auto;"+
+   "font:12px/1.7 Microsoft JhengHei,sans-serif";
+  const head=document.createElement("button");
+  head.style.cssText="width:100%;padding:7px;color:#ecd29a";
+  head.textContent="🏘️ 初始村莊 · V0.6.2a ＋";
+  const info=document.createElement("div");
+  info.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0";
+  info.hidden=true;
+  head.onclick=()=>{
+   info.hidden=!info.hidden;
+   head.textContent="🏘️ 初始村莊 · V0.6.2a "+
+    (info.hidden?"＋":"－");
+   if(!info.hidden)display062A();
   };
+  root.append(head,info);
+  for(const t of ["pointerdown","pointerup","mousedown",
+    "mouseup","click","wheel"])
+   root.addEventListener(t,e=>e.stopPropagation());
+  document.body.append(root);
+  village062A.panel={root,info};
  }
-
- function validateHousing053C(data,plans,home){
-  if(data===undefined)return true;
-
-  if(!data||data.version!==1||
-     !Array.isArray(data.houses)||
-     data.houses.length>256){
-   throw Error("永久住宅存檔格式無效。");
+ const lines=["曙光文明 · 初始建築",""];
+ const list=[
+  ["建築廠","factory",village062A.factories[0]],
+  ["牧場","ranch",village058.ranches[0]],
+  ["墳場","cemetery",village061.cemeteries[0]]
+ ];
+ for(const [label,kind,r] of list){
+  if(r&&attached062A(r.root)){
+   lines.push("✓ "+label+" 已加入場景");
+   if(Number.isFinite(r.x)&&Number.isFinite(r.z))
+    lines.push("   "+r.x.toFixed(1)+", "+r.z.toFixed(1));
+   if(kind==="ranch"&&Array.isArray(r.animals)){
+    const cows=r.animals.filter(a=>a.kind==="cow").length;
+    const sheep=r.animals.filter(a=>a.kind==="sheep").length;
+    lines.push("   牛 "+cows+"　羊 "+sheep);
+   }
+  }else{
+   lines.push("✗ "+label+"："+(
+    village062A.errors[0].get(kind)||"未建立"));
   }
+ }
+ village062A.panel.info.textContent=lines.join("\n");
+}
 
-  const fixed=home051G3.houses.filter(h=>!h.dynamic053C);
-  const accepted=fixed.slice();
-  const keys=new Map(fixed.map(h=>[h.key,h.tribe]));
-
-  for(const h of data.houses){
-if(h&&h.completedHour053D!=null&&(!Number.isFinite(h.completedHour053D)||h.completedHour053D<0||h.completedHour053D>=24))throw Error("住宅落成時間資料無效。");
-
-   if(!h||![0,1].includes(h.tribe)||
-      !Number.isFinite(h.x)||!Number.isFinite(h.z)||
-      !Number.isFinite(h.angle)||
-      Math.abs(h.x)>HW-3||Math.abs(h.z)>HH-3||
-      Math.abs(h.angle)>100){
-    throw Error("新增住宅座標或角度無效。");
+function startVillage062A(){
+ if(village062A.busy||village062A.complete)return;
+ village062A.busy=true;
+ try{
+  village062A.attempts++;
+  const builders=[
+   ["factory",factory062A],
+   ["ranch",ranch062A],
+   ["cemetery",grave062A]
+  ];
+  let made=0;
+  for(let tribe=0;tribe<2;tribe++){
+   for(const [kind,fn] of builders){
+    try{
+     const r=fn(tribe);
+     if(!r||!attached062A(r.root))
+      throw Error("模型沒有加入場景");
+     village062A.errors[tribe].delete(kind);
+     made++;
+    }catch(e){
+     const message=String(e.message||e);
+     if(village062A.errors[tribe].get(kind)!==message)
+      console.warn("DIVINITY 062a",tribe,kind,message);
+     village062A.errors[tribe].set(kind,message);
+    }
    }
-
-   const y=terrain(h.x,h.z);
-
-   if(!Number.isFinite(y)||y<.52||y>25){
-    throw Error("新增住宅地形無效。");
-   }
-
-   const key=homeKey051G3(h.x,h.z);
-
-   if(keys.has(key)){
-    throw Error("永久住宅
+  }
+  village062A.complete=made===6;
+  display062A();

@@ -1,7 +1,7 @@
 Function: line
 File ID: line__6
 Kind: FunctionDeclaration
-Lines: 18703-18716
+Lines: 19403-19416
 Parent: renderVillage051G6
 Bytes: 410
 Parts: 1
@@ -13,7 +13,7 @@ Direct call names:
 String
 
 Possible callers by name:
-anonymous_L19483
+anonymous_L20183
 mount__3
 overviewBuild053B
 overviewExpansion053

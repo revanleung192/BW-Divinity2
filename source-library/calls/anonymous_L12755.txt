@@ -1,0 +1,12 @@
+Function: anonymous_L12755
+File ID: anonymous_L12755
+Kind: ArrowFunctionExpression
+Lines: 12755-12756
+Parent: wfAssignIndustry
+Bytes: 83
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

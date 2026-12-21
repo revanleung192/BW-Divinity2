@@ -1,7 +1,7 @@
 Function: ready
 File ID: ready
 Kind: FunctionDeclaration
-Lines: 23682-23686
+Lines: 24382-24386
 Parent: installDivineHousing090
 Bytes: 155
 Parts: 1

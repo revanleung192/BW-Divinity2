@@ -1,7 +1,7 @@
 Function: hideHome051G3
 File ID: hideHome051G3
 Kind: FunctionDeclaration
-Lines: 15597-15618
+Lines: 16297-16318
 Parent: startDivinity
 Bytes: 407
 Parts: 1

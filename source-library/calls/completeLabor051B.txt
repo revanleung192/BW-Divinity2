@@ -1,7 +1,7 @@
 Function: completeLabor051B
 File ID: completeLabor051B
 Kind: FunctionDeclaration
-Lines: 12279-12302
+Lines: 12979-13002
 Parent: startDivinity
 Bytes: 621
 Parts: 1

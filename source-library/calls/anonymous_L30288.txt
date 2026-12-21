@@ -1,0 +1,12 @@
+Function: anonymous_L30288
+File ID: anonymous_L30288
+Kind: ArrowFunctionExpression
+Lines: 30288-30292
+Parent: snapshotHousing053C
+Bytes: 149
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:

@@ -1,0 +1,13 @@
+Function: anonymous_L8464
+File ID: anonymous_L8464
+Kind: ArrowFunctionExpression
+Lines: 8464-8471
+Parent: startDivinity
+Bytes: 207
+Parts: 1
+
+Direct call names:
+.preventDefault
+renderEco072
+
+Possible callers by name:

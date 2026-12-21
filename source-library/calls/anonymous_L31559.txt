@@ -1,0 +1,14 @@
+Function: anonymous_L31559
+File ID: anonymous_L31559
+Kind: ArrowFunctionExpression
+Lines: 31559-31563
+Parent: populationTest056BP1
+Bytes: 114
+Parts: 1
+
+Direct call names:
+.pop
+clone
+reject
+
+Possible callers by name:

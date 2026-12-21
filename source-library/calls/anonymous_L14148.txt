@@ -1,0 +1,12 @@
+Function: anonymous_L14148
+File ID: anonymous_L14148
+Kind: ArrowFunctionExpression
+Lines: 14148-14149
+Parent: initializeGrowth051E
+Bytes: 30
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:

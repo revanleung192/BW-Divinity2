@@ -1,0 +1,11 @@
+Function: anonymous_L33274
+File ID: anonymous_L33274
+Kind: ArrowFunctionExpression
+Lines: 33274-33274
+Parent: overviewNewLife054E
+Bytes: 22
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

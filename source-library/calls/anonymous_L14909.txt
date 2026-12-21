@@ -1,0 +1,12 @@
+Function: anonymous_L14909
+File ID: anonymous_L14909
+Kind: ArrowFunctionExpression
+Lines: 14909-14911
+Parent: startDivinity
+Bytes: 43
+Parts: 1
+
+Direct call names:
+.now
+
+Possible callers by name:

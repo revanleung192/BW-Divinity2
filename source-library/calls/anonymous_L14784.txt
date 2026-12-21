@@ -1,0 +1,12 @@
+Function: anonymous_L14784
+File ID: anonymous_L14784
+Kind: ArrowFunctionExpression
+Lines: 14784-14784
+Parent: startDivinity
+Bytes: 22
+Parts: 1
+
+Direct call names:
+.stopPropagation
+
+Possible callers by name:

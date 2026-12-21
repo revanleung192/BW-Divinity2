@@ -1,0 +1,14 @@
+Function: anonymous_L12745
+File ID: anonymous_L12745
+Kind: ArrowFunctionExpression
+Lines: 12745-12748
+Parent: wfAssignIndustry
+Bytes: 121
+Parts: 1
+
+Direct call names:
+.has
+suitable051C
+wfFailed
+
+Possible callers by name:

@@ -1,0 +1,12 @@
+Function: anonymous_L13114
+File ID: anonymous_L13114
+Kind: ArrowFunctionExpression
+Lines: 13114-13114
+Parent: snapshotLabor051B
+Bytes: 45
+Parts: 1
+
+Direct call names:
+.max
+
+Possible callers by name:

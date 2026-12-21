@@ -1,7 +1,7 @@
 Function: section
 File ID: section
 Kind: FunctionDeclaration
-Lines: 16119-16124
+Lines: 16819-16824
 Parent: renderHome051G3
 Bytes: 285
 Parts: 1

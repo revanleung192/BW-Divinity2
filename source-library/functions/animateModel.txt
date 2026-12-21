@@ -1,0 +1,25 @@
+function animateModel(g,time){
+  const a=g.userData.wonderAnimation||{};
+  if(a.rotor)a.rotor.rotation.z=time*1.28;
+  if(a.crystal){
+   a.crystal.rotation.y=time*.9;
+   a.crystal.position.y=2.54+Math.sin(time*1.7)*.18;
+  }
+  if(a.halo){
+   a.halo.rotation.z=time*.64;
+   a.halo.rotation.y=.36+Math.sin(time)*.24;
+  }
+  if(a.drops){
+   a.drops.forEach((m,i)=>{
+    const f=(time*.75+(i%4)/4)%1;
+    const th=Math.floor(i/4)*Math.PI/2+time*.1;
+    m.position.set(Math.cos(th)*f*1.56,
+     1.93+Math.sin(f*Math.PI)*1.03-f*1.32,
+     Math.sin(th)*f*1.56);
+   });
+  }
+  if(a.lights)a.lights.forEach((m,i)=>{
+   const th=time*.6+i*1.57;
+   m.position.set(Math.cos(th)*1.56,1.03+Math.sin(time*1.7+i)*.38,Math.sin(th)*1.56);
+  });
+ }

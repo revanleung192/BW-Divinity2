@@ -1,0 +1,14 @@
+Function: nearest
+File ID: nearest
+Kind: FunctionDeclaration
+Lines: 5335-5342
+Parent: createWonderSandbox110
+Bytes: 172
+Parts: 1
+
+Direct call names:
+dist
+
+Possible callers by name:
+checkSite
+perform

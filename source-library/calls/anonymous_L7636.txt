@@ -1,0 +1,11 @@
+Function: anonymous_L7636
+File ID: anonymous_L7636
+Kind: ArrowFunctionExpression
+Lines: 7636-7636
+Parent: startDivinity
+Bytes: 18
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

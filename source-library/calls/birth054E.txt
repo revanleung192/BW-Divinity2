@@ -1,7 +1,7 @@
 Function: birth054E
 File ID: birth054E
 Kind: FunctionDeclaration
-Lines: 31777-31820
+Lines: 32477-32520
 Parent: startDivinity
 Bytes: 972
 Parts: 1

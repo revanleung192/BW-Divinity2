@@ -1,176 +1,195 @@
-";
-  }
+ings.length-1];
+
+ positions.push(0,last[3],-last[0]);
+ colors.push(dark.r,dark.g,dark.b);
+
+ for(let j=0;j<N;j++){
+  const k=(j+1)%N;
+  indices.push(firstCenter,j,k);
+
+  const a=(rings.length-1)*N;
+  indices.push(lastCenter,a+k,a+j);
+ }
+
+ const geometry=new T.BufferGeometry();
+
+ geometry.setAttribute("position",
+  new T.Float32BufferAttribute(positions,3));
+
+ geometry.setAttribute("color",
+  new T.Float32BufferAttribute(colors,3));
+
+ geometry.setIndex(indices);
+ geometry.computeVertexNormals();
+ geometry.computeBoundingBox();
+ geometry.computeBoundingSphere();
+
+ const material=new T.MeshStandardMaterial({
+  vertexColors:true,
+  flatShading:true,
+  roughness:.91,
+  metalness:0
+ });
+
+ const body=new T.Mesh(geometry,material);
+ body.name="Flat fleshy paddle";
+ body.castShadow=true;
+ body.receiveShadow=true;
+ tail.add(body);
+
+ const detailGeometry=new T.IcosahedronGeometry(1,0);
+
+ const spots=[];
+ const patches=[];
+
+ function surface(i,factor){
+  const [length,width,height,centerY]=rings[i];
+  const c=Math.sign(factor)*Math.pow(Math.abs(factor),1/.91);
+  const s=Math.sqrt(Math.max(0,1-c*c));
 
   return {
-   houses:houses.length,
-   population,
-   capacity,
-   available:Math.max(0,capacity-population),
-   homeless,builders,rate,level,label
+   x:width*factor,
+   y:centerY+height*Math.pow(s,.79),
+   z:-length
   };
  }
 
- function villageCenter053(tribe){
-  const v=villages051[tribe];
+ for(let i=2;i<=11;i++){
+  const factors=i%2?
+   [-.76,-.35,.08,.51,.78]:
+   [-.64,-.16,.30,.67];
 
-  if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.z)){
-   throw Error("未找到文明中心。");
+  for(let j=0;j<factors.length;j++){
+   if((i+j*3)%7===0)continue;
+
+   const f=factors[j]+.034*Math.sin(i*1.4+j*.6);
+   const p=surface(i,f);
+
+   const rad=.024+.016*(.5+.5*Math.sin(i*2.62+j*1.41));
+
+   spots.push({
+    x:p.x,y:p.y+.004,z:p.z,
+    sx:rad,sy:rad*.65,sz:rad*.95
+   });
   }
-
-  return v;
  }
 
- function storePoints053(){
-  const points=[];
+ for(const [i,factor,size] of [
+  [3,-.31,.087],[4,.24,.098],[5,-.51,.088],
+  [5,.54,.073],[6,.03,.119],[7,-.32,.092],
+  [7,.40,.096],[8,.08,.092],[9,-.50,.068],
+  [9,.33,.073],[10,-.04,.068]
+ ]){
+  const p=surface(i,factor);
 
-  function add(obj,depth=0){
-   if(!obj||typeof obj!=="object"||depth>2)return;
-
-   if(Number.isFinite(obj.x)&&Number.isFinite(obj.z)){
-    points.push({
-     x:obj.x,
-     z:obj.z,
-     r:Math.max(.8,Math.min(6,
-      Number(obj.buildingRadius)||Number(obj.r)||1.2
-     ))
-    });
-   }
-
-   if(obj.position&&Number.isFinite(obj.position.x)&&
-      Number.isFinite(obj.position.z)){
-    points.push({
-     x:obj.position.x,z:obj.position.z,r:2.5
-    });
-   }
-
-   for(const key of [
-    "entrance","pickup","drop","front","center",
-    "door","point","target","building","g"
-   ]){
-    if(obj[key]&&obj[key]!==obj)add(obj[key],depth+1);
-   }
-
-   for(const [x,z] of [
-    ["entranceX","entranceZ"],
-    ["pickupX","pickupZ"],
-    ["frontX","frontZ"]
-   ]){
-    if(Number.isFinite(obj[x])&&Number.isFinite(obj[z])){
-     points.push({x:obj[x],z:obj[z],r:1.2});
-    }
-   }
-  }
-
-  if(Array.isArray(logistics051A.depots)){
-   for(const d of logistics051A.depots)add(d);
-  }
-
-  if(typeof storage051D!=="undefined"){
-   for(const key of ["sites","stores","depots","buildings","centers"]){
-    const list=storage051D[key];
-    if(Array.isArray(list))for(const v of list)add(v);
-   }
-  }
-
-  return points;
+  patches.push({
+   x:p.x,y:p.y-.005,z:p.z,
+   sx:size,sy:.012,sz:size*.85
+  });
  }
 
- function inspectSite053(tribe,x,z,points,angle090=null){
-  if(!Number.isFinite(x)||!Number.isFinite(z))return null;
-  if(Math.abs(x)>HW-6||Math.abs(z)>HH-6)return null;
-
-  const center=villageCenter053(tribe);
-  const distance=Math.hypot(center.x-x,center.z-z);
-
-  if(distance<settlement074.minRadius||distance>settlement074.maxRadius)return null;
-
-  const rival=villageCenter053(1-tribe);
-
-  if(Math.hypot(x-rival.x,z-rival.z)<distance+8)return null;
-
-  const other=expansion053.plans[1-tribe];
-
-  if(other&&Math.hypot(other.x-x,other.z-z)<7)return null;
-
-  if(blocked(x,z,3.10))return null;
-
-  for(const h of home051G3.houses){
-   if(Math.hypot(h.x-x,h.z-z)<6.6)return null;
-
-   if(Number.isFinite(h.angle)){
-    const ex=h.x+Math.sin(h.angle)*3.5;
-    const ez=h.z+Math.cos(h.angle)*3.5;
-
-    if(Math.hypot(ex-x,ez-z)<3.7)return null;
-   }
-  }
-
-  for(const point of points){
-   if(Math.hypot(point.x-x,point.z-z)<point.r+3.25)return null;
-  }
-
-  const angle=Number.isFinite(angle090)?angle090:Math.atan2(center.x-x,center.z-z);
-  const co=Math.cos(angle),si=Math.sin(angle);
-
-  let min=Infinity,max=-Infinity;
-
-  for(const u of [-2.45,-1.2,0,1.2,2.45]){
-   for(const v of [-2.45,-1.2,0,1.2,2.45]){
-    const xx=x+u*co+v*si;
-    const zz=z-u*si+v*co;
-
-    if(!walkable051A(xx,zz,.38)||
-       insideFarm(xx,zz,.85))return null;
-
-    const y=terrain(xx,zz);
-
-    if(!Number.isFinite(y)||y<.70||y>23)return null;
-
-    min=Math.min(min,y);
-    max=Math.max(max,y);
-
-    if(max-min>.72)return null;
-   }
-  }
-
-  const entrance={
-   x:x+si*3.42,
-   z:z+co*3.42
-  };
-
-  if(!walkable051A(entrance.x,entrance.z,.56)||
-     insideFarm(entrance.x,entrance.z,.45))return null;
-
-  for(const d of [3.0,3.6,4.2,4.8]){
-   for(const side of [-.5,0,.5]){
-    const xx=x+si*d+co*side;
-    const zz=z+co*d-si*side;
-
-    if(!walkable051A(xx,zz,.3)||
-       insideFarm(xx,zz,.4))return null;
-   }
-  }
-
-  const slope=max-min;
-
-  const score=siteScore074(tribe,x,z,distance,slope);
- if(score===null)return null;
-
-  return {x,z,angle,score,slope,entrance};
- }
-
- function accessibleSite053(tribe,site){
-  const center=villageCenter053(tribe);
-  const heading=Math.atan2(
-   site.x-center.x,site.z-center.z
+ function details(items,color,name){
+  const mesh=new T.InstancedMesh(
+   detailGeometry,
+   new T.MeshStandardMaterial({
+    color,
+    roughness:.95,
+    flatShading:true
+   }),
+   items.length
   );
 
-  for(const offset of [0,.65,-.65,1.25,-1.25]){
-   const a=heading+offset;
+  const dummy=new T.Object3D();
 
-   const start={
-    x:center.x+Math.sin(a)*5.1,
-    z:center.z+Math.cos(a)*5.1
-   };
+  items.forEach((p,i)=>{
+   dummy.position.set(p.x,p.y,p.z);
+   dummy.scale.set(p.sx,p.sy,p.sz);
+   dummy.rotation.set(0,i*.71,0);
+   dummy.updateMatrix();
+   mesh.setMatrixAt(i,dummy.matrix);
+  });
 
-   if(!walkable051A(start.x,start.z,.38))continue
+  mesh.name=name;
+  mesh.castShadow=false;
+  mesh.receiveShadow=true;
+  mesh.instanceMatrix.needsUpdate=true;
+  tail.add(mesh);
+ }
+
+ details(spots,0xeed1aa,"Cream skin tubercles");
+ details(patches,0x864532,"Muted dorsal markings");
+
+ const knobMaterial=new T.MeshStandardMaterial({
+  color:0xab6849,
+  roughness:.89,
+  flatShading:true
+ });
+
+ const knob=new T.Mesh(
+  new T.IcosahedronGeometry(1,1),
+  knobMaterial
+ );
+
+ knob.name="Terminal knob";
+ knob.position.set(.015,-.256,-1.838);
+ knob.scale.set(.108,.092,.111);
+ knob.castShadow=true;
+ knob.receiveShadow=true;
+ tail.add(knob);
+
+ const tip=new T.Mesh(
+  detailGeometry,
+  new T.MeshStandardMaterial({
+   color:0xe5bc98,
+   flatShading:true,
+   roughness:.92
+  })
+ );
+
+ tip.position.set(.024,-.186,-1.856);
+ tip.scale.set(.046,.031,.044);
+ tail.add(tip);
+
+ return tail;
+}
+
+function animateFlatTail052E(tail,time,moving,resting){
+ const frequency=moving?3.0:1.03;
+ const swing=resting?.045:moving?.215:.087;
+
+ tail.rotation.y=Math.sin(time*frequency)*swing;
+ tail.rotation.x=(resting?-.095:-.025)+
+  Math.sin(time*(moving?3.1:1.42))*(moving?.035:.014);
+
+ tail.rotation.z=Math.sin(time*frequency+.7)*
+  (moving?.026:.009);
+}
+
+function buildGecko052D(THREE){
+ const T=THREE;
+ const root=new T.Group();
+ root.name="Embertail · Knob-tailed Gecko";
+ root.userData.guardian052D=true;
+
+ const torso=new T.Group();
+ torso.position.y=1.43;
+ root.add(torso);
+
+ const colors={
+  skin:0xc9692a,
+  light:0xe58e3c,
+  dark:0x99451f,
+  amber:0xf1b04b,
+  belly:0xffdfa8,
+  cream:0xffedc5,
+  spot:0xffdf9c,
+  brown:0x63321d,
+  iris:0xe8a049,
+  black:0x100e12,
+  white:0xfffdf0
+ };
+
+ const materials={};
+
+ function mat(name){
+  i

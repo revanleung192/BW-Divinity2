@@ -1,7 +1,7 @@
 Function: updateWildPanel049
 File ID: updateWildPanel049
 Kind: FunctionDeclaration
-Lines: 8065-8086
+Lines: 8765-8786
 Parent: startDivinity
 Bytes: 907
 Parts: 1
@@ -11,5 +11,5 @@ Direct call names:
 .keys
 
 Possible callers by name:
-anonymous_L8088
+anonymous_L8788
 updateWildlife049

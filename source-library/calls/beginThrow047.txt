@@ -1,7 +1,7 @@
 Function: beginThrow047
 File ID: beginThrow047
 Kind: FunctionDeclaration
-Lines: 6322-6372
+Lines: 7022-7072
 Parent: startDivinity
 Bytes: 1111
 Parts: 1
@@ -21,4 +21,4 @@ resetMeasure047
 strength047
 
 Possible callers by name:
-anonymous_L6631
+anonymous_L7331

@@ -1,7 +1,7 @@
 Function: entrance051G3
 File ID: entrance051G3
 Kind: FunctionDeclaration
-Lines: 15743-15777
+Lines: 16443-16477
 Parent: startDivinity
 Bytes: 825
 Parts: 1

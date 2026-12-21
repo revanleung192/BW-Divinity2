@@ -20,5 +20,4 @@ Direct call names:
 .sin
 
 Possible callers by name:
-anonymous_L34190
-anonymous_L34291
+anonymous_L34776

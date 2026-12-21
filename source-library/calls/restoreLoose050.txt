@@ -1,7 +1,7 @@
 Function: restoreLoose050
 File ID: restoreLoose050
 Kind: FunctionDeclaration
-Lines: 8725-8758
+Lines: 9425-9458
 Parent: startDivinity
 Bytes: 885
 Parts: 1

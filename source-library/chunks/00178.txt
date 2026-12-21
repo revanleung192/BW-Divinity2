@@ -1,132 +1,137 @@
-q.root.position,
-  q.group&&q.group.position,q.mesh&&q.mesh.position]){
-  if(p&&Number.isFinite(p.x)&&Number.isFinite(p.z))return p;
+|0);
+  const stoneStock=Math.max(0,Number(stock.stone)||0);
+  if(woodStock<missingWood)
+   text("倉庫現有庫存不足以補齊全部所欠材料，請留意生產及運輸。","#e1b77b");
+  else text("倉庫材料足夠，等待工地物資運送。","#a6d3ab");
  }
- return null;
-}
 
-function collect061(list,items,r){
- if(!items)return;
- let source=items;
- if(items instanceof Map)source=items.values();
- if(typeof source[Symbol.iterator]!=="function")return;
- for(const item of source){
-  const p=point061(item);
-  if(p)list.push({x:p.x,z:p.z,r});
- }
-}
-
-function obstacles061(ignoredKey){
- const list=[];
- if(typeof storage051D!=="undefined")
-  collect061(list,storage051D.sites,6.8);
- if(typeof logistics051A!=="undefined")
-  collect061(list,logistics051A.depots,6.2);
- if(typeof labor051B!=="undefined")
-  collect061(list,labor051B.warehouses,6.8);
- if(typeof supply053A!=="undefined")
-  collect061(list,supply053A.sites,5.5);
- if(typeof industry051C!=="undefined"){
-  collect061(list,industry051C.mines,5.5);
-  collect061(list,industry051C.shores,3.8);
- }
- if(typeof industry057!=="undefined")
-  collect061(list,industry057.records,3.8);
- if(typeof village058!=="undefined")
-  collect061(list,village058.ranches,6.5);
- if(typeof houses!=="undefined")
-  collect061(list,houses,3.6);
- if(typeof homes!=="undefined")
-  collect061(list,homes,3.6);
- if(typeof villages051!=="undefined"&&Array.isArray(villages051)){
-  collect061(list,villages051,7.2);
-  for(const v of villages051){
-   if(!v)continue;
-   collect061(list,v.houses,3.6);
-   collect061(list,v.homes,3.6);
+ if(ready&&!complete){
+  line("已分配建築工",jobs.length+" 人");
+  line("實際施工效率",Math.round(efficiency*100)+"%");
+  if(pr&&pr.site===site&&efficiency>0){
+   const remaining=Math.max(0,build053B.seconds-pr.seconds);
+   line("預計剩餘施工",Math.ceil(remaining/efficiency)+" 秒");
+   text("按目前人手估算，不包括休息及施工中斷。","#9eb7b8");
   }
  }
- for(const [key,p] of village061.reservations){
-  if(key!==ignoredKey)list.push({x:p.x,z:p.z,r:p.r});
- }
- return list;
+ if(industry057.errors[0])
+  text("工場顯示提示："+industry057.errors[0],"#e6ae83");
 }
 
-function plot061(tribe,kind){
-    if(kind==="cemetery"||kind==="ranch")
-     return getLot062A(tribe,kind);
-  
- const spec=specs061[kind];
- const origin=point061(centerVillage059(tribe));
- if(!origin||!spec)return null;
- const key=tribe+":"+kind;
- const obstacles=obstacles061(key);
- const r=spec.radius;
- const angle=spec.angle+tribe*Math.PI;
- let best=null,bestScore=Infinity;
- const offsets=[];
- for(let ring=1;ring<=3;ring++){
-  const count=ring*8;
-  for(let j=0;j<count;j++){
-   const a=j*Math.PI*2/count;
-   offsets.push([Math.cos(a)*r*ring/3,
-    Math.sin(a)*r*ring/3]);
-  }
- }
- for(let distance=spec.min;distance<=spec.max;distance+=2.5){
-  for(let i=0;i<36;i++){
-   const n=i%2===0?i/2:-(i+1)/2;
-   const a=angle+n*Math.PI/18;
-   const x=origin.x+Math.sin(a)*distance;
-   const z=origin.z+Math.cos(a)*distance;
-   if(Math.abs(x)>HW-r-3||Math.abs(z)>HH-r-3)continue;
-   if(obstacles.some(o=>{
-    const gap=kind==="cemetery"?3:2;
-    return Math.hypot(o.x-x,o.z-z)<o.r+r+gap;
-   }))continue;
-   if(owner051A({x,z})!==tribe)continue;
-   if(!walkable051A(x,z,.5))continue;
-   if(insideFarm(x,z,r+.6))continue;
-   if(typeof bridgeNear048==="function"&&bridgeNear048(x,z,r+1.5))
-    continue;
-   const y=terrain(x,z);
-   if(!Number.isFinite(y)||y<.65)continue;
-   let valid=true,slope=0;
-   for(const offset of offsets){
-    const px=x+offset[0],pz=z+offset[1];
-    const py=terrain(px,pz);
-    if(!Number.isFinite(py)||Math.abs(py-y)>.48||
-     !walkable051A(px,pz,.25)||
-     owner051A({x:px,z:pz})!==tribe||
-     insideFarm(px,pz,.5)){
-     valid=false;break;
-    }
-    slope=Math.max(slope,Math.abs(py-y));
+ 
+// DIVINITY_VILLAGE_LIVESTOCK_058
+const village058={
+ ranches:[null,null],
+ anchors:[null,null],
+ nextRanch:[0,0],
+ nextFactory:[0,0],
+ errors:["",""],
+ time:0,
+ scan:0,
+ turn:0
+};
+
+function planar058(x,z,tribe,padding){
+ if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+ if(Math.abs(x)>HW-padding||Math.abs(z)>HH-padding)return false;
+ if(!walkable051A(x,z,.34))return false;
+ if(insideFarm(x,z,1.2))return false;
+ if(owner051A({x,z})!==tribe)return false;
+ if(typeof bridgeNear048==="function"&&bridgeNear048(x,z,1.5))return false;
+ return true;
+}
+
+function ranchSite058(tribe){
+    return getLot062A(tribe,"ranch");
    }
-   if(!valid)continue;
-   if(typeof agents!=="undefined"&&Array.isArray(agents)&&
-     agents.some(a=>a&&!a.grabbed046&&
-      Math.hypot(a.x-x,a.z-z)<r+.5))continue;
-   if(typeof looseCrops046!=="undefined"&&Array.isArray(looseCrops046)&&
-     looseCrops046.some(o=>o&&!o.flower048&&
-      Math.hypot(o.x-x,o.z-z)<r+.35))continue;
-   const score=distance+slope*12+Math.abs(n)*.48;
-   if(score<bestScore){
-    bestScore=score;
-    best={x,z,y,r,tribe,kind,
-     yaw:Math.atan2(origin.x-x,origin.z-z)};
+
+   function createRanch058(tribe,position){
+ const root=new THREE.Group();
+ root.name="V058 畜牧場";
+ root.position.set(position.x,position.y,position.z);
+
+ const geometry=new THREE.BoxGeometry(1,1,1);
+ const stoneGeometry=new THREE.DodecahedronGeometry(1,0);
+ const mats=new Map();
+
+ function mat(color){
+  if(!mats.has(color))
+   mats.set(color,new THREE.MeshStandardMaterial({
+    color,roughness:.92,flatShading:true
+   }));
+  return mats.get(color);
+ }
+ function box(parent,x,y,z,w,h,d,color,geo=geometry){
+  const m=new THREE.Mesh(geo,mat(color));
+  m.position.set(x,y,z);
+  m.scale.set(w,h,d);
+  m.castShadow=true;
+  m.receiveShadow=true;
+  parent.add(m);
+  return m;
+ }
+ function ground(x,z){
+  return terrain(position.x+x,position.z+z)-position.y;
+ }
+
+ function fence(x1,z1,x2,z2,n,gate){
+  const points=[];
+  for(let i=0;i<=n;i++){
+   const x=x1+(x2-x1)*i/n;
+   const z=z1+(z2-z1)*i/n;
+   const y=ground(x,z);
+   points.push({x,y,z});
+   box(root,x,y+.53,z,.13,1.12,.13,0x795334);
+   box(root,x,y+1.09,z,.15,.07,.15,0xa57b4b);
+  }
+  for(let i=0;i<n;i++){
+   if(gate&&i===Math.floor(n/2))continue;
+   const a=points[i],b=points[i+1];
+   const dx=b.x-a.x,dz=b.z-a.z,dy=b.y-a.y;
+   for(const h of [.38,.80]){
+    const rail=box(root,(a.x+b.x)/2,(a.y+b.y)/2+h,
+     (a.z+b.z)/2,.095,.105,Math.hypot(dx,dy,dz)+.04,
+     h>.5?0xb18452:0x966b40);
+    rail.rotation.order="YXZ";
+    rail.rotation.y=Math.atan2(dx,dz);
+    rail.rotation.x=-Math.atan2(dy,Math.hypot(dx,dz));
    }
   }
-  if(best&&distance>Math.hypot(best.x-origin.x,best.z-origin.z)+3)
-   break;
  }
- if(best){
-  village061.reservations.set(key,best);
-  village061.errors[tribe].delete(kind);
- }else{
-  village061.reservations.delete(key);
-  village061.errors[tribe].set(kind,"未找到合適地皮");
- }
- return best;
-}
 
+ fence(-4.4,-3.3,4.4,-3.3,6,false);
+ fence(-4.4,3.3,4.4,3.3,6,true);
+ fence(-4.4,-3.3,-4.4,3.3,4,false);
+ fence(4.4,-3.3,4.4,3.3,4,false);
+
+ const shedY=ground(2.65,-2.05);
+ for(const x of [1.35,3.85]){
+  for(const z of [-2.93,-1.17]){
+   const g=ground(x,z);
+   const h=Math.max(1.3,shedY+2.05-g);
+   box(root,x,g+h/2,z,.15,h,.15,0x795133);
+  }
+ }
+ for(const z of [-2.93,-1.17]){
+  box(root,2.6,shedY+2.05,z,2.95,.16,.16,0x64442d);
+ }
+ for(const side of [-1,1]){
+  const roof=box(root,2.6,shedY+2.32,-2.05+side*.58,
+   3.13,.15,1.35,side>0?0xa96b40:0x8d5737);
+  roof.rotation.x=side*.35;
+ }
+ box(root,2.6,shedY+2.55,-2.05,3.18,.14,.14,0x68432b);
+ box(root,1.4,shedY+2.65,-2.85,.07,1.35,.07,0x6b482e);
+ box(root,1.75,shedY+3.05,-2.85,.67,.38,.045,
+  tribe===0?0x407eb0:0xb94738);
+
+ for(let i=0;i<5;i++){
+  const x=2.05+(i%3)*.58,z=-2.5+Math.floor(i/3)*.62;
+  box(root,x,ground(x,z)+.25,z,.54,.48,.56,0xd1ad58);
+  box(root,x,ground(x,z)+.26,z,.07,.51,.57,0xa1823c);
+ }
+
+ const troughY=ground(-3,-2.45);
+ box(root,-3,troughY+.24,-2.45,1.78,.29,.54,0x805736);
+ box(root,-3,troughY+.4,-2.45,1.62,.09,.38,0xc3a054);
+ for(

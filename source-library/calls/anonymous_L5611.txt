@@ -1,0 +1,12 @@
+Function: anonymous_L5611
+File ID: anonymous_L5611
+Kind: ArrowFunctionExpression
+Lines: 5611-5611
+Parent: anonymous_L5610
+Bytes: 44
+Parts: 1
+
+Direct call names:
+.max
+
+Possible callers by name:

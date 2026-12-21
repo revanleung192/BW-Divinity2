@@ -1,0 +1,17 @@
+Function: pulse
+File ID: pulse__2
+Kind: FunctionDeclaration
+Lines: 5550-5560
+Parent: createWonderSandbox110
+Bytes: 397
+Parts: 1
+
+Direct call names:
+.set
+addTemporary
+make
+
+Possible callers by name:
+lightning__2
+onmessage
+perform

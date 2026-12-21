@@ -1,169 +1,104 @@
-ext("現有材料足夠，仍需完成實際運送。","#a9db9c");
+t('strong');
+  title.textContent='文明發展政策';
+  title.style.cssText='font-size:14px;color:#f0d190';
+  box.append(title);
+  bufferButton=button(box,()=>{
+   buffer=!buffer;latch=false;
+   core().refreshB05();
+  });
+  if(opt.housing){
+   housingButton=button(box,()=>{
+    manual=!manual;
+    core().refreshB05();
+   });
   }
-
-  if(supply053A.errors[0]){
-   text("建築搬運提示："+supply053A.errors[0],"#efaa88");
+  statusNode=document.createElement('div');
+  statusNode.style.cssText='font-size:12px;color:#a8d9c5;margin:9px 0;line-height:1.7';
+  estimateNode=document.createElement('div');
+  estimateNode.style.cssText='font-size:12px;color:#d9c79b;margin:8px 0;white-space:pre-line';
+  box.append(statusNode,estimateNode);
+  const note=document.createElement('div');
+  note.textContent='B05 · 政策隨文明存檔保存，交通預約不寫入世界存檔。';
+  note.style.cssText='font-size:11px;color:#8aafbe;padding-top:7px';
+  box.append(note);
+  for(const child of [...panel.children]){
+   if(child.children.length===0&&
+      (child.textContent.includes('政策於重新讀檔後重設')||
+       child.textContent.includes('V1.0.0 DEV B04 · Candidate')))
+    child.style.display='none';
   }
- 
-overviewBuild053B(nodes,line,text);
-}
-
- function snapshotSupply053A(){
-  const transit=[{wood:0,stone:0},{wood:0,stone:0}];
-
-  for(const j of supply053A.jobs.values()){
-   if(j.loaded)transit[j.tribe][j.kind]+=cargo093(j);
-  }
-
-  return {
-   version:1,
-   early:supply053A.early,
-   transit,
-   sites:supply053A.sites.map(s=>s?{
-    tribe:s.tribe,
-    x:s.x,z:s.z,
-    wood:s.wood,stone:s.stone,
-    handWood:s.handWood,handStone:s.handStone
-   }:null)
-  };
+  panel.append(box);
+  refresh();
  }
-
- function validateSupply053A(data,plans){
- if(data!==undefined&&data!==null&&(!Array.isArray(data.transit)||data.transit.length!==2||!validTransit093HF2(data.transit[0])||!validTransit093HF2(data.transit[1])))throw Error("建築在途材料數量無效。");
-
-  if(data===undefined)return true;
-
-  const integer=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
-
-  const fail=()=>{throw Error("住宅工地及搬運材料存檔格式無效。")};
-
-  if(!data||data.version!==1||
-     typeof data.early!=="boolean"||
-     !Array.isArray(data.transit)||data.transit.length!==2||
-     !Array.isArray(data.sites)||data.sites.length!==2)fail();
-
-  if(data.early&&!plans?.[0])fail();
-
-  for(let i=0;i<2;i++){
-   const s=data.sites[i],t=data.transit[i];
-   const plan=plans?.[i];
-
-   if(!t||!integer(t.wood,6)||
-      !integer(t.stone,2)||t.wood+t.stone>6)fail();
-
-   if(s===null){
-    if(t.wood||t.stone)fail();
-    continue;
+ function refresh(){
+  if(!statusNode)return;
+  const p=core().readB05();
+  const wood=civ051.stocks?.[0]?.wood;
+  const cost=expansion053.types?.house?.wood;
+  const capacity=expansion053.types?.house?.capacity;
+  const available=Number.isFinite(wood)?Math.max(0,wood-p.reserve):null;
+  const possible=available!==null&&Number.isFinite(cost)&&cost>0?
+   Math.floor(available/cost):null;
+  bufferButton.textContent='自動供應緩衝：'+(buffer?'開啟':'關閉');
+  bufferButton.style.background=buffer?'#285944':'#244550';
+  if(housingButton){
+   housingButton.textContent='住宅模式：'+(manual?'神明規劃':'自主發展');
+   housingButton.style.background=manual?'#765b32':'#244550';
+  }
+  const state=economy(0,wood,p.reserve,p.paused,buffer,latch);
+  statusNode.textContent=p.paused?'建材供應已手動暫停':
+   state.blocked&&p.reserve>0?
+   '供應等待：木材達到 '+(p.reserve+(buffer&&state.latch?12:6))+' 後恢復':
+   '建材供應政策：允許原生派工';
+  estimateNode.textContent=
+   '可支配木材：'+(available??'—')+
+   '\n住宅材料上限估算：'+(possible??'—')+' 間'+
+   '\n相應床位上限估算：'+
+   (possible!==null&&Number.isFinite(capacity)?possible*capacity:'—')+
+   '\n（未扣除在途及已排隊工程的材料承諾）';
+ }
+ function release(p){if(p)claims.delete(p)}
+ function occupied(p,x,z){
+  if(!opt.traffic||!p?.agent||!Number.isFinite(x)||!Number.isFinite(z))
+   return false;
+  try{
+   for(const [other,c] of claims){
+    if(other!==p&&c.until>clock&&Math.hypot(c.x-x,c.z-z)<.9)return true;
    }
-
-   if(!plan||!s||s.tribe!==i||
-      !Number.isFinite(s.x)||!Number.isFinite(s.z)||
-      Math.hypot(s.x-plan.x,s.z-plan.z)>.01||
-      !integer(s.wood,12)||!integer(s.stone,6)||
-      !integer(s.handWood,s.wood)||
-      !integer(s.handStone,s.stone)||
-      s.wood+t.wood>12||s.stone+t.stone>6)fail();
-
-   if(plan.stage!=="planned"&&!(i===0&&data.early))fail();
-  }
-
-  return true;
+   for(const other of civ051.people){
+    if(other===p)continue;
+    const a=other?.agent;
+    if(!a?.g?.visible||a.grabbed046||a.sleeping051G3||a.health<=0)continue;
+    if(Number.isFinite(a.x)&&Number.isFinite(a.z)&&Math.hypot(a.x-x,a.z-z)<.75)
+     return true;
+   }
+  }catch(e){return false}
+  return false;
  }
-
- function restoreSupply053A(data){
-  validateSupply053A(data,expansion053.plans);
-
-  for(const p of Array.from(supply053A.jobs.keys())){
-   cancelSupply053A(p,false);
-  }
-
-  for(const s of supply053A.sites)removeSupplyVisual053A(s);
-
-  supply053A.sites=[null,null];
-  supply053A.jobs.clear();
-  supply053A.handCandidates.clear();
-  supply053A.lastHeld=null;
-  supply053A.early=data?.early??false;
-  supply053A.timer=0;
-  supply053A.clock=0;
-  supply053A.turn=0;
-  supply053A.errors=["",""];
-
-  for(const p of civ051.people){
-   p.agent.construction053A=false;
-   p.agent.constructionCarry053A=false;
-  }
-
-  if(data){
-   for(let i=0;i<2;i++){
-    const p=expansion053.plans[i];
-    const saved=data.sites[i];
-    const transit=data.transit[i];
-
-    civ051.stocks[i].wood+=transit.wood;
-    civ051.stocks[i].stone=0;
-
-    if(saved&&p){
-     const s=makeSite053A(i,p);
-
-     s.wood=saved.wood;
-     s.stone=0;
-     s.handWood=saved.handWood;
-     s.handStone=0;
-
-     supply053A.sites[i]=s;
-    }
+ function reserve(p,x,z){
+  if(!opt.traffic||!p?.agent||!Number.isFinite(x)||!Number.isFinite(z))return;
+  claims.set(p,{x,z,until:clock+12});
+ }
+ function tick(dt){
+  if(!Number.isFinite(dt)||dt<=0||state.paused)return;
+  clock+=dt;acc+=dt;
+  if(acc<.4)return;
+  acc=0;
+  try{
+   if(!document.getElementById('divinityB05Policies'))mount();
+   if(statusNode&&statusNode.offsetParent!==null)refresh();
+   for(const [p,c] of claims){
+    const a=p?.agent;
+    if(!a||c.until<=clock||a.grabbed046||a.sleeping051G3||
+      a.health<=0||!a.g?.visible||!civ051.people.includes(p))
+     claims.delete(p);
+   }
+  }catch(e){
+   if(!tick.warned){
+    tick.warned=true;console.warn('DIVINITY B05 update',e);
    }
   }
-
-  refreshStore051D();
-
-  for(let i=0;i<2;i++){
-   syncSupplySite053A(i);
-   drawMarker053(i);
-  }
  }
-
-
-// DIVINITY_FOUNDATIONS_053B
-function buildingStage053B(progress){
- if(progress>=100)return "🏠 施工完成，正在安全登記";
- if(progress>=80)return "🏠 屋頂、門窗及煙囪";
- if(progress>=55)return "🧱 建立住宅牆壁";
- if(progress>=30)return "🪵 搭建木製支架";
- if(progress>=10)return "🔨 整理住宅地基";
- return "🔨 整理土地";
-}
-
-function materialUse053B(progress){
- const p=Math.max(0,Math.min(100,progress));
-
- const stone=0;
-
- let wood=0;
-
- if(p>=30){
-  wood=Math.min(6,Math.floor((p-30)/25*6+1e-7));
- }
-
- if(p>=55){
-  wood=6+Math.min(3,Math.floor((p-55)/25*3+1e-7));
- }
-
- if(p>=80){
-  wood=9+Math.min(3,Math.floor((p-80)/20*3+1e-7));
- }
-
- return {wood,stone};
-}
-
-function buildHouseStages053B(T,roofColor){
- const root=new T.Group();
- root.name="Residential Construction 053B";
- root.userData.fixed=true;
-
- const materials=new Map();
- const parts=[];
-
- const boxGeo=new T.BoxGeometry(1,1,1);
- const 
+ return {block,pauseAuto,save,restore,tick,occupied,reserve,release,chooseB06(list,p){return divinity100B06().choose(list,p,claims,clock)}};
+})({"housing":true,"traffic":true},function economyB05(t,wood,reserve,paused,buffer,latch){
+ i

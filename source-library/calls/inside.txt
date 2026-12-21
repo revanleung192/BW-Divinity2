@@ -1,13 +1,14 @@
 Function: inside
 File ID: inside
 Kind: FunctionDeclaration
-Lines: 23691-23693
-Parent: footprint
-Bytes: 66
+Lines: 5321-5330
+Parent: createWonderSandbox110
+Bytes: 292
 Parts: 1
 
 Direct call names:
-safeDomain
 
 Possible callers by name:
+checkSite
 footprint
+tick

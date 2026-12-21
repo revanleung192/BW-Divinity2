@@ -1,13 +1,13 @@
 Function: onclick
 File ID: onclick__10
 Kind: ArrowFunctionExpression
-Lines: 24085-24085
-Parent: prepare
-Bytes: 48
+Lines: 9982-9984
+Parent: startDivinity
+Bytes: 56
 Parts: 1
 
 Direct call names:
-closePlacement
-startPlacement
+.click
+el050
 
 Possible callers by name:

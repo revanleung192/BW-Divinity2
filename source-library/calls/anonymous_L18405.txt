@@ -1,0 +1,11 @@
+Function: anonymous_L18405
+File ID: anonymous_L18405
+Kind: ArrowFunctionExpression
+Lines: 18405-18405
+Parent: startChat051G5
+Bytes: 32
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

@@ -1,151 +1,138 @@
-    plan.stage=stage;
-    drawMarker053(tribe);
+ 住宅發展",
+   "────────────────",
+   "住宅："+d.houses+" 間",
+   "人口需求："+d.population,
+   "總床位："+d.capacity,
+   "空置床位："+d.available,
+   "住宅使用率："+(d.rate*100).toFixed(1)+"%",
+   d.label,
+   "────────────────",
+   "規劃半徑："+scanRadius074(0).toFixed(1),
+   "規劃上限："+settlement074.maxRadius,
+   "新增住宅："+(registeredHomes074()?.size??0),
+   expansion053.reasons[0]||""
+  ];
+  if(scan){
+   lines.push("勘察："+scan.cursor+" / "+scan.candidates.length);
+   lines.push("合適候選："+scan.best.length);
+  }
+  if(plan){
+   lines.push("工地距離："+Math.hypot(plan.x-c.x,plan.z-c.z).toFixed(1));
+   lines.push("狀態："+(plan.stage==="planned"?"正式擴建":"預備土地"));
+  }
+  if(site){
+   lines.push("木材："+site.wood+" / 12");
+   
+   lines.push("施工："+constructionProgress053B(site).toFixed(1)+"%");
+   lines.push("搬運工："+Array.from(supply053A.jobs.values()).filter(j=>j.tribe===0).length);
+   lines.push("建築工："+Array.from(build053B.jobs.values()).filter(j=>j.tribe===0).length);
+  }
+  lines.push("────────────────");
+  lines.push(supply053A.status[0]||"");
+  lines.push(build053B.status[0]||"");
+  lines.push(housing053C.status[0]||"");
+  for(const msg of [
+   expansion053.errors[0],supply053A.errors[0],
+   build053B.errors[0],housing053C.errors[0]
+  ]){
+   if(msg)lines.push("注意："+msg);
+  }
+  lines.push("F9 關閉");
+  panel.textContent=lines.join("\n");
+ }catch(e){panel.textContent="等待文明初始化："+e.message;}
+}
 
-    if(tribe===0&&stage==="planned"&&typeof notify==="function"){
-     notify("🏗️ 住宅需求增加，預備土地轉為正式建築計劃");
-    }
-   }else if(!expansion053.marker[tribe]&&
-     (stage==="planned"||tribe===0&&expansion053.showPreview)){
-    drawMarker053(tribe);
+if(settlement074.diagnostic){
+ window.addEventListener("keydown",e=>{
+  if(e.code!=="F9"||e.repeat)return;
+  e.preventDefault();
+  showSettlement074();
+ });
+ setInterval(renderSettlement074,1000);
+}
+
+
+function beginScan053(tribe){
+ const center=villageCenter053(tribe);
+ const candidates=[];
+ const seen=new Set();
+ const radiusLimit=scanRadius074(tribe);
+ const hs=homes074(tribe);
+ function add(x,z){
+  x=Math.round(x*10)/10;
+  z=Math.round(z*10)/10;
+  const d=Math.hypot(x-center.x,z-center.z);
+  if(d<settlement074.minRadius||d>radiusLimit)return;
+  const key=Math.round(x*1.2)+":"+Math.round(z*1.2);
+  if(seen.has(key))return;
+  seen.add(key);
+  candidates.push({x,z});
+ }
+ const sorted=hs.slice().sort((a,b)=>
+  Math.hypot(b.x-center.x,b.z-center.z)-
+  Math.hypot(a.x-center.x,a.z-center.z)
+ );
+ const selected=sorted.length<=48?sorted:
+  Array.from({length:48},(_,i)=>
+   sorted[Math.floor(i*sorted.length/48)]);
+ for(const h of selected){
+  const direction=Math.atan2(h.z-center.z,h.x-center.x);
+  for(const r of [7.2,8.5,10.2]){
+   for(let i=0;i<12;i++){
+    const a=direction+i/12*TAU;
+    add(h.x+Math.cos(a)*r,h.z+Math.sin(a)*r);
    }
+  }
+ }
+ for(let r=12;r<=radiusLimit;r+=3.4){
+  const count=Math.max(16,Math.ceil(r*.95));
+  for(let i=0;i<count;i++){
+   const a=i/count*TAU+r*.083+tribe*.35;
+   add(center.x+Math.sin(a)*r,center.z+Math.cos(a)*r);
+  }
+ }
+ expansion053.scans[tribe]={
+  candidates,cursor:0,best:[],routes:0,
+  points:storePoints053()
+ };
+ expansion053.reasons[tribe]="正在勘察村莊外圍住宅用地";
+}
 
-   expansion053.reasons[tribe]=stage==="planned"?
-    "已建立住宅建築計劃":"已找到住宅預備土地";
 
-   expansion053.next[tribe]=expansion053.clock+20;
+ function stepScan053(tribe){
+  const scan=expansion053.scans[tribe];
+  if(!scan)return;
+
+  const demand=housingDemand053(tribe);
+
+  if(demand.level===0){
+   expansion053.scans[tribe]=null;
+   expansion053.reasons[tribe]="住宅供應充裕";
    return;
   }
 
-  if(!expansion053.scans[tribe])beginScan053(tribe);
- }
+  const end=Math.min(scan.candidates.length,scan.cursor+12);
 
- function updateExpansion053(dt){
- try{getDivineHousing090().tick()}catch(e){if(!updateExpansion053.error090){updateExpansion053.error090=true;console.error('DIVINITY 090 integration',e)}}
+  while(scan.cursor<end){
+   const q=scan.candidates[scan.cursor++];
 
-  if(state.paused||(document.hidden&&!living096?.active)||
-     !Number.isFinite(dt)||dt<=0)return;
+   const result=inspectSite053(
+    tribe,q.x,q.z,scan.points
+   );
 
-  if(typeof memory050!=="undefined"&&memory050?.open)return;
+   if(!result)continue;
 
-  if(!home051G3.ready||
-     home051G3.records.size!==civ051.people.length)return;
+   scan.best.push(result);
+   scan.best.sort((a,b)=>b.score-a.score);
 
-  expansion053.clock+=Math.min(dt,.2);
-  expansion053.timer+=Math.min(dt,.2);
-
-  if(expansion053.timer<.075)return;
-
-  expansion053.timer=0;
-
-  const tribe=expansion053.turn;
-  expansion053.turn=1-tribe;
-
-  try{
-   if(expansion053.scans[tribe]){
-    stepScan053(tribe);
-   }else if(expansion053.clock>=expansion053.next[tribe]){
-    reviewExpansion053(tribe);
-   }
-
-   expansion053.errors[tribe]="";
-
-  }catch(e){
-   const message=String(e.message||e);
-
-   if(expansion053.errors[tribe]!==message){
-    console.warn("Civilization expansion",e);
-   }
-
-   expansion053.errors[tribe]=message;
-   expansion053.scans[tribe]=null;
-   expansion053.next[tribe]=expansion053.clock+20;
-  }
- }
-
- function overviewExpansion053(parent){
-  const d=housingDemand053(0);
-  const plan=expansion053.plans[0];
-  const type=expansion053.types.house;
-  const stock=civ051.stocks[0];
-
-  const nodes=[];
-
-  function line(label,value){
-   const el=uiNode052A("div","");
-   uiLine052A(el,label,value);
-   nodes.push(el);
+   if(scan.best.length>36)scan.best.length=36;
   }
 
-  function text(value,color="#e2cea0"){
-   nodes.push(uiNode052A("div",
-    "font-size:12px;line-height:1.8;color:"+color+
-    ";margin:8px 0;overflow-wrap:anywhere",value
-   ));
-  }
+  if(scan.cursor<scan.candidates.length)return;
 
-  line("🏠 現有住宅",d.houses+" 座");
-  line("👥 目前人口",d.population+" 人");
-  line("住宅容量",d.capacity+" 人");
-  line("剩餘床位",d.available+" 個");
-  line("未分配住宅",d.homeless+" 人");
+  if(scan.best.length){
+   const candidate=scan.best.shift();
+   scan.routes++;
 
-  const meter=uiNode052A("div","");
-  uiMeter052A(meter,"住宅使用率",
-   Math.min(100,d.rate*100),
-   d.level>=3?"#dd8377":d.level>=2?"#e3ad63":"#9bc78a"
-  );
-  nodes.push(meter);
-
-  if(d.rate>1)line("實際使用率",(d.rate*100).toFixed(1)+"%");
-
-  text(d.label);
-
-  text(expansion053.reasons[0],"#b4d2b5");
-
-  const scan=expansion053.scans[0];
-
-  if(scan){
-   line("土地勘察",Math.floor(
-    100*scan.cursor/scan.candidates.length
-   )+"%");
-  }
-
-  if(plan){
-   text("🚩 "+(plan.stage==="planned"?
-    "正式住宅建築計劃":"住宅預備土地"));
-
-   line("建築類型",type.name);
-   line("預計新增容量","+"+type.capacity+" 人");
-   line("距離神殿",Math.hypot(
-    plan.x-villageCenter053(0).x,
-    plan.z-villageCenter053(0).z
-   ).toFixed(1));
-
-   line("預定地座標",plan.x.toFixed(1)+" / "+plan.z.toFixed(1));
-  }
-
-  
-line("🔨 建築工",d.builders+" 人");
-supplyOverview053A(nodes,line,text,plan);
-overviewGenerations054B(nodes,line,text);
-overviewNewLife054E(nodes,line,text);
-overviewLegacy054H(nodes,line,text);
-overviewEconomy055C(nodes,line,text);
-overviewHousing053C(nodes,line,text);
-settlementOverview053D(nodes,line,text);
-const button=uiButton052A(
-   expansion053.showPreview?
-    "隱藏我方住宅預備地":"顯示我方住宅預備地",
-   ()=>{
-    expansion053.showPreview=!expansion053.showPreview;
-    drawMarker053(0);
-    renderLife051G();
-   }
-  );
-
-  button.style.width="100%";
-  button.style.marginTop="7px";
-  nodes.push(button);
-
-  if(expansion053.errors[0]){
-   text("建築規劃提示："+expansion
+   const valid=inspectSite053(
+    tribe,candidate.x,candidate.z,storePoints053(

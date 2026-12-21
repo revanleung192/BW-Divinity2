@@ -1,100 +1,194 @@
-及流出。",
-    "#92b2bd");
-  root.appendChild(account);
+nt.has(c.id);
+ }
 
-  const trends=fold("📊 文明資源趨勢","ledger-trends055E");
-  for(const k of keys){
-    const data=list.slice(-14);
-    const n3=averages(k,3),n7=averages(k,7),n14=averages(k,14);
-    const report=n=>n===null?"資料不足":sign(n)+"／日";
-    info(trends,names[k]+
-      "\n3 日平均："+report(n3)+
-      "\n7 日平均："+report(n7)+
-      "\n14 日平均："+report(n14),"#dce2bb");
+ function familyExtra054H(tribe){
+  if(typeof newLife054E==="undefined"||!newLife054E)return 0;
 
-    if(data.length){
-      const chart=document.createElement("div");
-      chart.style.cssText="display:flex;gap:3px;align-items:stretch;"+
-        "height:66px;border-radius:7px;padding:4px;"+
-        "background:linear-gradient(to bottom,#091a23 49%,"+
-        "#58737a 49%,#58737a 51%,#091a23 51%);margin:4px 0 8px";
-      const max=Math.max(1,...data.map(d=>Math.abs(d[k])));
-      for(const d of data){
-        const cell=document.createElement("div");
-        cell.style.cssText="position:relative;flex:1;min-width:2px";
-        cell.title=dateLife054B(d.day)+"："+sign(d[k]);
-        const bar=document.createElement("div");
-        bar.style.cssText="position:absolute;width:100%;border-radius:2px;"+
-          "height:"+Math.max(1,Math.abs(d[k])/max*48)+"%;"+
-          (d[k]>=0?"bottom:50%;":"top:50%;")+
-          "background:"+(d[k]>0?"#77bda0":d[k]<0?"#da8d77":"#789497");
-        cell.appendChild(bar);
-        chart.appendChild(cell);
-      }
-      trends.appendChild(chart);
-      info(trends,"綠色：增加　橙色：減少　中央：零","#91b2bd");
-    }
+  return newLife054E.children.filter(c=>c.tribe===tribe).length+
+   newLife054E.pregnancies.filter(p=>p.tribe===tribe).length;
+ }
 
-    if(n3!==null&&n3<0&&n7!==null&&n7<0){
-      info(trends,"⚠ "+names[k]+" 的短期及中期儲備均在下降。","#efa877");
-    }
+ function homeLoad054H(h){
+  const w=lifeWorld054E();
+
+  const children=w.children.filter(c=>
+   c.tribe===h.tribe&&c.home===h.key
+  );
+
+  const reserved=w.pregnancies.filter(p=>
+   p.tribe===h.tribe&&p.home===h.key
+  );
+
+  const adults=h.residents.length;
+  const occupied=adults+children.length;
+  const total=occupied+reserved.length;
+
+  return {
+   children,reserved,adults,occupied,total,
+   free:h.capacity-total
+  };
+ }
+
+ function freeBed054H(h){
+  if(!h)return 0;
+
+  if(typeof newLife054E==="undefined"||!newLife054E){
+   return h.capacity-h.residents.length;
   }
-  if(!list.length)info(trends,"等待下一個午夜建立經濟歷史。");
-  root.appendChild(trends);
 
-  const per=fold("👥 人均資源及生存","ledger-person055E");
-  const population=s.people.length+s.children.length;
-  info(per,"文明總人口："+population+" 人"+
-    "\n工作名冊："+s.people.length+" 人"+
-    "\n家庭人口："+s.children.length+" 人"+
-    "\n每日糧食預算："+fmt(s.daily)+" 份");
-  if(population>0){
-    for(const k of keys){
-      info(per,names[k]+" 人均儲備："+fmt(s.resources[k]/population));
-    }
-    info(per,"人均每日糧食預算："+fmt(s.daily/population)+" 份");
-  }else{
-    info(per,"目前沒有可統計的人口。");
+  return homeLoad054H(h).free;
+ }
+
+ function population054H(tribe){
+  const w=lifeWorld054E();
+
+  const people=civ051.people.filter(p=>p.tribe===tribe);
+  const children=w.children.filter(c=>c.tribe===tribe);
+  const homes=home051G3.houses.filter(h=>h.tribe===tribe);
+  const births=w.pregnancies.filter(p=>p.tribe===tribe);
+
+  const capacity=homes.reduce((sum,h)=>sum+h.capacity,0);
+  const actual=people.length+children.length;
+  const projected=actual+births.length;
+
+  const ages=[];
+
+  for(const p of people){
+   const life=lifeRecord054B(p);
+
+   if(life){
+    ages.push({
+     name:lifeName054B(p),
+     age:currentAge054B(life),
+     source:"adult"
+    });
+   }
   }
-  meter(per,"家庭供餐進度",e.daily[0].served,
-    s.familyDemand,"#93c081");
-  info(per,"今日未能供餐："+e.daily[0].missed+" 次"+
-    "\n飢餓家庭人口："+s.familyHungry+" 人",
-    e.daily[0].missed||s.familyHungry?"#f0a678":"#acd3ae");
 
-  const foodAverage=averages("food",7);
-  if(s.status.days<1){
-    info(per,"🚨 糧食不足一日，文明需要緊急補充糧食。","#ff9781");
-  }else if(s.status.days<2){
-    info(per,"⚠ 糧食不足兩日，請留意農業供應。","#f4b17c");
-  }else if(foodAverage!==null&&foodAverage<0){
-    info(per,"⚠ 最近七日糧食平均淨變化為負數。","#e6bc87");
+  for(const c of children){
+   ages.push({
+    name:c.name,
+    age:childAge054E(c),
+    source:"family"
+   });
   }
-  root.appendChild(per);
 
-  const building=fold("🏗️ 工程供應進度","ledger-building055E");
-  if(s.planned){
-    const wood=s.site?.wood||0;
-    const stone=s.site?.stone||0;
-    meter(building,"🪵 到場木材",wood,12,"#c59862");
+  return {
+   people,children,homes,births,
+   capacity,actual,projected,ages,
+   average:ages.reduce((n,p)=>n+p.age,0)/Math.max(1,ages.length),
+   demand:pressure054H(projected,capacity),
+   conflicts:homes.filter(h=>freeBed054H(h)<0)
+  };
+ }
 
-    const delivered=Math.min(12,wood);
-    info(building,"材料到場進度："+(delivered/12*100).toFixed(1)+"%"+
-      "\n運輸中木材："+s.transitWood+
-      
-      "\n尚待安排木材："+s.materials.needWood+
-      "");
-    if(s.materials.missingWood){
-      info(building,"倉庫材料不足"+
-        "\n木材缺口："+s.materials.missingWood+
-        "","#ecac7c");
-    }else if(wood>=12){
-      info(building,"✅ 住宅建築材料已到齊。","#a7dcaa");
-    }else{
-      info(building,"現有庫存可供應餘下材料。","#b3d7ad");
-    }
-    info(building,"材料到場進度並不等同施工完成進度。","#93afb8");
-  }else{
-    info(building,"目前沒有正式住宅供應工程。");
+ function legacyEvent054H(tribe,message){
+  const s=getLegacy054H();
+  const g=getGeneration054B();
+
+  const record={
+   tribe,day:g.day,
+   message:String(message).slice(0,240)
+  };
+
+  s.history.push(record);
+
+  if(s.history.length>180)s.history.shift();
+
+  if(tribe===0){
+   try{notify(record.message)}catch(e){}
   }
-  root.app
+ }
+
+ function checkMilestones054H(){
+  const s=getLegacy054H();
+  const g=getGeneration054B();
+
+  if(s.lastDay===null){
+   s.lastDay=g.day;
+   return;
+  }
+
+  if(s.lastDay>=g.day)return;
+
+  s.lastDay=g.day;
+
+  const labels={
+   30:"進入成熟成年階段",
+   45:"進入中年階段",
+   65:"成為文明長者",
+   80:"進入高齡階段",
+   100:"迎來百歲生日"
+  };
+
+  for(const p of civ051.people){
+   const life=lifeRecord054B(p);
+
+   if(!life||life.birthday!==g.day%30)continue;
+
+   const age=currentAge054B(life);
+
+   if(labels[age]){
+    legacyEvent054H(p.tribe,
+     (age>=65?"🌳 ":"🎂 ")+lifeName054B(p)+
+     " 已滿 "+age+" 歲，"+labels[age]+"。"
+    );
+   }
+  }
+
+  for(const c of lifeWorld054E().children){
+   const days=g.day-c.bornDay;
+   if(days<=0||days%30!==0)continue;
+
+   const age=days/30;
+
+   if(labels[age]){
+    legacyEvent054H(c.tribe,
+     "🌳 "+c.name+" 已滿 "+age+" 歲，"+labels[age]+"。"
+    );
+   }
+  }
+ }
+
+ function moveIndependent054H(c){
+  const s=getLegacy054H();
+  const w=lifeWorld054E();
+  const g=getGeneration054B();
+
+  if(childAge054E(c)<18||independent054H(c))return false;
+
+  const old=home051G3.houses.find(h=>
+   h.key===c.home&&h.tribe===c.tribe
+  );
+
+  if(!old)return false;
+
+  const mother=personLife054B(c.mother);
+  const father=personLife054B(c.father);
+
+  const familyHome=mother&&father?
+   household054E(mother,father):null;
+
+  const options=home051G3.houses.filter(h=>
+   h.tribe===c.tribe&&h!==old&&h!==familyHome&&
+   freeBed054H(h)>0
+  );
+
+  options.sort((a,b)=>
+   homeLoad054H(a).total-homeLoad054H(b).total||
+   Math.hypot(a.x-old.x,a.z-old.z)-
+   Math.hypot(b.x-old.x,b.z-old.z)
+  );
+
+  let destination=null;
+
+  for(const h of options){
+   if(entrance054E(h,c)){
+    destination=h;
+    break;
+   }
+  }
+
+  if(!destination)return false;
+
+  const 

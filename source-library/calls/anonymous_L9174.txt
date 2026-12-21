@@ -1,0 +1,12 @@
+Function: anonymous_L9174
+File ID: anonymous_L9174
+Kind: ArrowFunctionExpression
+Lines: 9174-9174
+Parent: captureWorld050
+Bytes: 28
+Parts: 1
+
+Direct call names:
+packBatch050
+
+Possible callers by name:

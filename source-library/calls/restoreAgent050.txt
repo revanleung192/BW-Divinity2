@@ -1,7 +1,7 @@
 Function: restoreAgent050
 File ID: restoreAgent050
 Kind: FunctionDeclaration
-Lines: 8709-8723
+Lines: 9409-9423
 Parent: startDivinity
 Bytes: 331
 Parts: 1
@@ -13,5 +13,5 @@ terrain
 
 Possible callers by name:
 adultCreate056B
-anonymous_L8807
+anonymous_L9507
 applyWorld050

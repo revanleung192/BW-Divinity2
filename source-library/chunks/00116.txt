@@ -1,165 +1,190 @@
-alse
-  };
- }
+!=="tree"||!obstacles.includes(o))return false;
 
- function syncEmotion052(){
-  const records=new Map(),byAgent=new Map();
+  if(grab046.held?.obstacle===o||
+     force047.flight?.h?.obstacle===o)return false;
 
-  for(const p of civ051.people){
-   const old=emotion052.records.get(p);
-   const r=old&&old.tribe===p.tribe?old:initialEmotion052(p);
-   records.set(p,r);
-   byAgent.set(p.agent,r);
-  }
+  if(nature048.youngTrees.some(t=>t.obstacle===o))return false;
 
-  emotion052.records=records;
-  emotion052.byAgent=byAgent;
- }
+  const key=treeKey051B(o);
 
- function emotionTime052(){
-  const h=((hour051()%24)+24)%24;
-  let day=emotion052.day;
-  let relative=true;
+  if(timber051G1.cut.has(key)||
+     timber051G1.active.has(key)||
+     labor051B.claims.has("wood:"+key))return false;
 
-  if(typeof mealDay051G4==="function"){
-   try{
-    const n=mealDay051G4();
-    if(Number.isSafeInteger(n)&&n>=0&&n<1e9){
-     day=n;
-     relative=false;
-    }
-   }catch(e){}
-  }
-
-  return {
-   day,
-   relative,
-   minute:Math.max(0,Math.min(1439,Math.floor(h*60)))
-  };
- }
-
- function eventEmotion052(r,kind,text,delta,important=false,cooldown=0){
-  if(!r)return false;
-
-  const now=emotion052.clock;
-  const old=r.cooldown[kind];
-
-  if(cooldown>0&&Number.isFinite(old)&&now-old<cooldown)return false;
-
-  if(cooldown>0)r.cooldown[kind]=now;
-
-  const changes=[];
-
-  for(let i=0;i<8;i++){
-   const before=r.values[i];
-   const value=clampEmotion052(before+(Number(delta[i])||0));
-
-   changes.push(Math.round((value-before)*10)/10);
-   r.values[i]=value;
-  }
-
-  const list=important?r.important:r.daily;
-
-  list.unshift({
-   ...emotionTime052(),
-   kind,
-   text:String(text).slice(0,180),
-   changes
-  });
-
-  list.length=Math.min(list.length,important?12:24);
-try{eventIcon052A(r,kind)}catch(e){console.warn("Reaction icon",e)}
-publishWitness052B(r,kind,delta);
   return true;
  }
 
- function moodEmotion052(r){
-  const p=r.p,a=p.agent;
-  const [joy,fear,trust,thanks,anger,sad,safe]=r.values;
+ function startShade051G5(r){
+  const a=r.p.agent;
+  const v=villages051[r.tribe];
 
-  if(a.health<=0)return "失去活動能力";
-  if(a.grabbed046)return "😨 突然受驚";
-  if(a.recovering047)return "😵 跌倒恢復";
-  if(homeRecord051G3(p)?.inside)return "💤 熟睡";
-  if(fear>=80)return "😱 驚恐";
-  if(anger>=72)return "😡 憤怒";
-  if(fear>=55)return "😨 害怕";
-  if(p.hunger<20)return "🍞 飢餓";
-  if(p.energy<15)return "😴 疲倦";
-  if(sad>=58)return "😢 難過";
-  if(safe<30)return "😟 不安";
-
-  const social=leisure051G5.records.get(p)?.social??60;
-
-  if(social<20)return "😔 孤單";
-  if(thanks>=65&&trust>=50)return "🙏 感激";
-  if(joy>=85&&safe>=60)return "😄 非常開心";
-  if(joy>=70)return "😊 開心";
-  if(joy>=55)return "🙂 滿足";
-
-  return "😐 平靜";
- }
-
- function opinionEmotion052(r){
-  const [joy,fear,trust,thanks,anger,sad,safe,faith]=r.values;
-
-  if(fear>=70&&trust<35)return "😨 畏懼神明";
-  if(anger>=65&&trust<40)return "😡 不滿神明";
-  if(trust>=80&&thanks>=45)return "❤️ 愛戴神明";
-  if(trust>=65&&fear<45)return "💙 信任神明";
-  if(faith>=75&&fear>=45)return "✨ 敬畏神明";
-  if(thanks>=50)return "🙏 感激神明";
-  if(trust<25)return "❔ 不信任神明";
-  if(fear>=40)return "😟 保持戒心";
-
-  return "😐 保持中立";
- }
-
- function emotionMeal052(p,fish,before){
-  const r=emotion052.records.get(p);
-  if(!r)return;
-
-  const emergency=before<20;
-
-  eventEmotion052(
-   r,"meal",
-   (fish?"🐟 吃完一條魚":"🍞 吃完一份穀物")+
-    (emergency?"，終於不再捱餓":""),
-   [(fish?5:3)+(emergency?4:0),0,0,0,0,emergency?-4:-1,0,0],
-   false,.25
+  const nearbyTrees=obstacles.filter(o=>
+   o.type==="tree"&&
+   Math.hypot(o.x-a.x,o.z-a.z)<10&&
+   Math.hypot(o.x-v.x,o.z-v.z)<26&&
+   owner051A(o)===r.tribe
   );
 
-  r.hungry=p.hunger<20;
+  nearbyTrees.sort((u,v)=>
+   Math.hypot(u.x-a.x,u.z-a.z)-Math.hypot(v.x-a.x,v.z-a.z)
+  );
+
+  for(const tree of nearbyTrees.slice(0,8)){
+   if(!validShadeTree051G5(tree))continue;
+
+   const dx=a.x-tree.x,dz=a.z-tree.z;
+   const angle=Math.atan2(dx,dz);
+
+   for(const offset of [0,.8,-.8,1.6,-1.6]){
+    const distance=(tree.r||1.2)+.85;
+    const point={
+     x:tree.x+Math.sin(angle+offset)*distance,
+     z:tree.z+Math.cos(angle+offset)*distance
+    };
+
+    if(!walkable051A(point.x,point.z,.4))continue;
+    if(insideFarm(point.x,point.z,.35))continue;
+
+    if(Array.from(leisure051G5.records.values()).some(other=>
+     other!==r&&other.target&&
+     Math.hypot(other.target.x-point.x,other.target.z-point.z)<1
+    ))continue;
+
+    const path=planLeisure051G5(r,point,.7);
+
+    if(path===null)continue;
+
+    startLeisure051G5(r,path.length?"tree":"shade");
+    r.tree=tree;
+    r.target=point;
+    r.path=path;
+    r.duration=5+Math.random()*5;
+
+    return true;
+   }
+  }
+
+  return false;
  }
 
- function emotionChat052(a,b,score){
-  for(const [x,y] of [[a,b],[b,a]]){
-   const r=emotion052.records.get(x.p);
-   if(!r||x.p.tribe!==y.p.tribe)continue;
+ function startWalk051G5(r){
+  const a=r.p.agent;
+  const v=villages051[r.tribe];
 
-   const friend=score>=35;
-   const close=score>=60;
+  for(let i=0;i<10;i++){
+   const angle=Math.random()*Math.PI*2;
+   const d=2.5+Math.random()*5;
 
-   const gain=(close?7:friend?5:3)+
-    (x.trait===0?2:0)+(x.trait===3&&friend?2:0);
+   const x=a.x+Math.sin(angle)*d;
+   const z=a.z+Math.cos(angle)*d;
 
-   eventEmotion052(
-    r,"chat",
-    "👥 與"+(friend?"朋友":"村民")+
-     String(y.p.name||y.p.id).slice(0,50)+"聊天",
-    [gain,-.5,0,0,0,close?-5:-3,1,0],
-    false,.35
+   if(Math.hypot(x-v.x,z-v.z)>17)continue;
+   if(owner051A({x,z})!==r.tribe)continue;
+   if(!walkable051A(x,z,.45)||insideFarm(x,z,.35))continue;
+
+   if(storage051D.sites.some(s=>s&&inStore051D({x,z},s))){
+    continue;
+   }
+
+   const target={x,z};
+   const path=planLeisure051G5(r,target,.7);
+
+   if(!path||!path.length)continue;
+
+   startLeisure051G5(r,"walk");
+   r.target=target;
+   r.path=path;
+   r.duration=2.5+Math.random()*2;
+
+   return true;
+  }
+
+  return false;
+ }
+
+ function startRest051G5(r){
+  const a=r.p.agent;
+
+  if(!walkable051A(a.x,a.z,.22))return false;
+
+  if(storage051D.sites.some(s=>s&&
+     Math.hypot(a.x-s.x,a.z-s.z)<2.6))return false;
+
+  startLeisure051G5(r,"rest");
+  r.duration=4.5+Math.random()*4;
+  return true;
+ }
+
+ function chooseLeisure051G5(r){
+  if(r.mode!=="idle"||r.retry>0||!leisureAvailable051G5(r))return;
+
+
+  const p=r.p;
+
+  if(p.energy<25){
+   if(!startShade051G5(r))startRest051G5(r);
+   return;
+  }
+
+  if(tryVisit052D(r))return;
+const weights=[
+   [65,12,14,9],
+   [14,17,42,27],
+   [21,57,12,10],
+   [68,12,10,10],
+   [15,12,23,50],
+   [15,29,46,10]
+  ][r.trait].slice();
+
+  if(r.social<40)weights[0]+=35;
+  if(r.social<20)weights[0]+=55;
+
+  let choice=Math.random()*weights.reduce((s,n)=>s+n,0);
+  let action=0;
+
+  for(let i=0;i<weights.length;i++){
+   choice-=weights[i];
+   if(choice<0){action=i;break}
+  }
+
+  let ok=false;
+
+  if(action===0)ok=startChat051G5(r);
+  if(action===1)ok=startWalk051G5(r);
+  if(action===2)ok=startShade051G5(r);
+  if(action===3)ok=startRest051G5(r);
+
+  if(!ok&&leisure051G5.routeBudget>0){
+   ok=startWalk051G5(r);
+  }
+
+  if(!ok)ok=startRest051G5(r);
+  if(!ok)r.retry=2.5;
+ }
+
+ function updateSolo051G5(r,dt){
+if(r.mode==="templeWalk052D"||r.mode==="templePray052D"){updateVisit052D(r,dt);return;}
+
+
+
+  if(!leisureAvailable051G5(r)){
+   releaseLeisure051G5(r,2);
+   return;
+  }
+
+  const a=r.p.agent;
+  r.clock+=dt;
+
+  if(r.tree&&!validShadeTree051G5(r.tree)){
+   releaseLeisure051G5(r,1);
+   return;
+  }
+
+  if(r.mode==="walk"||r.mode==="tree"){
+   const result=moveLeisure051G5(
+    r,dt,
+    r.mode==="walk"?Math.max(.65,a.speed*.65):1.15,
+    .8
    );
-  }
- }
-
- function emotionRest052(r,kind){
-  const e=emotion052.records.get(r.p);
-  if(!e)return;
-
-  if(kind==="walk"){
-   eventEmotion052(e,"walk","🚶 在村莊附近散步",
-    [r.trait===2?3:1,0,0,0,0,-.5,0,0],false,.5);
-  }
 
  

@@ -1,7 +1,7 @@
 Function: sacredSlots052D
 File ID: sacredSlots052D
 Kind: FunctionDeclaration
-Lines: 22272-22296
+Lines: 22972-22996
 Parent: startDivinity
 Bytes: 482
 Parts: 1

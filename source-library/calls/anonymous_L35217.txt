@@ -1,12 +1,15 @@
 Function: anonymous_L35217
 File ID: anonymous_L35217
 Kind: ArrowFunctionExpression
-Lines: 35217-35217
-Parent: restoreEconomy055C
-Bytes: 27
+Lines: 35217-35218
+Parent: quotaOpen056A
+Bytes: 65
 Parts: 1
 
 Direct call names:
-.map
+.slice
+install
+quotaCounts056A
+quotaPeople056A
 
 Possible callers by name:

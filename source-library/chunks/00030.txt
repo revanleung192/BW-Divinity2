@@ -1,170 +1,127 @@
-;i++){
-   const p=instancePos046(trunks,i);
-   const entry=crown046.get(key046(p.x,p.z));
-   if(entry)entry.trunk=i;
+,.075,0xf6e3ae);
+    for(let j=0;j<3;j++)cub(blade,.22,.8+j*.5,.055,.48,.045,.07,lightWood);
+    a.rotor.add(blade);
+   }
+   gem(a.rotor,0,0,.12,.24,gold);
   }
-
-  for(const obj of [trunks,pines,leaves,rocks,grass]){
-   obj.computeBoundingSphere();
+  if(kind==="fountain"){
+   cylinder(g,0,.13,0,2.16,2.28,.36,shadow,14);
+   cylinder(g,0,.39,0,2.09,2.1,.24,stone,14);
+   cylinder(g,0,.54,0,1.83,1.83,.10,0x4cbed3,16);
+   cylinder(g,0,1.04,0,.28,.53,1.1,stone,10);
+   cylinder(g,0,1.54,0,.96,.53,.39,0xe4d4b6,12);
+   cylinder(g,0,1.75,0,.87,.87,.08,0x65d9eb,12);
+   gem(g,0,1.99,0,.22,0x91f3ff,true);
+   a.drops=[];
+   for(let i=0;i<16;i++){
+    a.drops.push(gem(g,0,2,0,.072,0x8beaff,true));
+   }
   }
- }
-
- rebuildGrabIndex046();
-
- function invalidate046(batch){
-  batch.instanceMatrix.needsUpdate=true;
-  batch.computeBoundingSphere();
- }
-
- function removeObstacle046(o){
-  if(!o)return;
-  const key=bucketKey(o.x,o.z);
-  const list=buckets.get(key);
-  if(list){
-   const i=list.indexOf(o);
-   if(i>=0)list.splice(i,1);
-   if(!list.length)buckets.delete(key);
+  if(kind==="garden"||kind==="bloom"){
+   if(kind==="garden"){
+    cylinder(g,0,.08,0,2.26,2.4,.24,shadow,12);
+    cylinder(g,0,.24,0,2.12,2.19,.20,0x73994e,12);
+    cylinder(g,0,1.06,0,.13,.23,1.6,wood,7);
+    gem(g,0,2.09,0,.88,0x5fa35c);
+    gem(g,-.55,1.95,.23,.58,0x85b75a);
+    gem(g,.52,2.19,-.1,.64,0x6fae65);
+    gem(g,0,2.78,0,.50,0xa7c969);
+   }
+   const palette=[0xf6b6a6,0xf4da78,0xffffff,0xbc8ce4,0xe27d96];
+   const count=kind==="garden"?17:13;
+   const stems=new THREE.InstancedMesh(
+    new THREE.CylinderGeometry(.027,.034,.31,4),
+    new THREE.MeshStandardMaterial({color:0x5f953d,flatShading:true}),count);
+   const heads=new THREE.InstancedMesh(
+    new THREE.IcosahedronGeometry(.145,0),
+    new THREE.MeshStandardMaterial({color:0xffffff,flatShading:true}),count);
+   const dummy=new THREE.Object3D();
+   for(let i=0;i<count;i++){
+    const th=i*2.39996;
+    const r=kind==="garden"?1.23+.72*(i%4)/3:.34+1.72*Math.sqrt(i/count);
+    const x=Math.cos(th)*r,z=Math.sin(th)*r;
+    const base=kind==="garden"?.35:.03;
+    dummy.position.set(x,base+.15,z);
+    dummy.updateMatrix();stems.setMatrixAt(i,dummy.matrix);
+    dummy.position.y=base+.34;
+    dummy.updateMatrix();heads.setMatrixAt(i,dummy.matrix);
+    heads.setColorAt(i,new THREE.Color(palette[i%palette.length]));
+   }
+   g.add(stems,heads);
+   a.lights=[];
+   for(let i=0;i<4;i++)a.lights.push(gem(g,0,1,0,.05,0xffeb92,true));
   }
-  const j=obstacles.indexOf(o);
-  if(j>=0)obstacles.splice(j,1);
- }
-
- function restoreObstacle046(o,x,z){
-  if(!o)return;
-  o.x=x;o.z=z;
-  if(!obstacles.includes(o))obstacles.push(o);
-  const key=bucketKey(x,z);
-  if(!buckets.has(key))buckets.set(key,[]);
-  if(!buckets.get(key).includes(o))buckets.get(key).push(o);
- }
-
- function navigation046(){
-  rebuildNavigation();
-  for(const a of agents){
-   if(a.grabbed046)continue;
-   a.path=[];
-   a.target=null;
-   a.wait=.1+Math.random()*.3;
-   a.progressAnchor=null;
-   a.stuck=0;
-  }
- }
-
- function prepareRay046(e){
-  if(e){
-   pickPos046.set(
-    e.clientX/innerWidth*2-1,
-    1-e.clientY/innerHeight*2
-   );
-  }else{
-   pickPos046.copy(pointer);
-  }
-  pickRay046.setFromCamera(pickPos046,camera);
- }
-
- function hitGround046(){
-  const hit=pickRay046.intersectObject(land,false)[0];
-  return hit?hit.point:null;
- }
-
- function pick046(e){
-  prepareRay046(e);
-  const roots=[];
-  const lookup=new Map();
-
-  for(const a of agents){
-   if(a.grabbed046||a.recovering047)continue;
-   roots.push(a.g);
-   lookup.set(a.g,{
-    type:a===beast?"beast":"human",
-    label:a===beast?"月影狼":"村民",
-    agent:a
+  if(ghost){
+   g.traverse(o=>{
+    if(!o.material)return;
+    o.castShadow=false;
+    o.material.transparent=true;
+    o.material.opacity=.53;
+    o.material.depthWrite=false;
    });
   }
-
-  for(const o of obstacles){
-   if((o.type==="house"||o.type==="temple")&&o.object){
-    roots.push(o.object);
-    lookup.set(o.object,{
-     type:"building",
-     label:o.type==="house"?"房屋":"神殿"
-    });
-   }
-  }
-
-  for(const f of farms){
-   roots.push(f.g);
-   lookup.set(f.g,{type:"farm",farm:f,label:"農田"});
-  }
-
-  roots.push(trunks,pines,leaves,rocks,grass,land);
-  const hits=pickRay046.intersectObjects(roots,true);
-
-  for(const hit of hits){
-   const o=hit.object;
-   if(o===land)return null;
-
-   if(o===trunks||o===pines||o===leaves){
-    if(hit.instanceId===undefined)continue;
-    const p=instancePos046(o,hit.instanceId);
-    const key=key046(p.x,p.z);
-    const crown=crown046.get(key);
-    const obstacle=obstacle046.get(key);
-    if(!crown||crown.trunk===undefined||!obstacle)continue;
-    return {
-     type:"tree",label:"樹木",x:p.x,z:p.z,
-     obstacle,
-     instances:[
-      {batch:trunks,index:crown.trunk},
-      {batch:crown.batch,index:crown.i}
-     ]
-    };
-   }
-
-   if(o===rocks||o===grass){
-    if(hit.instanceId===undefined)continue;
-    const p=instancePos046(o,hit.instanceId);
-    const obstacle=o===rocks?
-     obstacle046.get(key046(p.x,p.z)):null;
-    if(o===rocks&&!obstacle)continue;
-    return {
-     type:o===rocks?"rock":"grass",
-     label:o===rocks?"岩石":"草叢",
-     x:p.x,z:p.z,obstacle,
-     instances:[{batch:o,index:hit.instanceId}]
-    };
-   }
-
-   let node=o;
-   while(node&&!lookup.has(node))node=node.parent;
-   if(!node)continue;
-
-   const item=lookup.get(node);
-   if(item.type==="farm"){
-    const f=item.farm;
-    if((o===f.stems||o===f.ears)&&hit.instanceId!==undefined){
-     return {
-      type:"crop",label:"農作物",farm:f,
-      cropIndex:hit.instanceId
-     };
-    }
-    return {type:"building",label:"固定農田"};
-   }
-   return item;
-  }
-  return null;
+  g.userData.wonderAnimation=a;
+  return g;
  }
 
- function canPlace046(h,p){
-if(h&&h.type==="wildlife049"){
-     if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))return false;
-     return habitat049(h.animal.kind,p.x,p.z,h.animal.def.r);
-    }
+ function animateModel(g,time){
+  const a=g.userData.wonderAnimation||{};
+  if(a.rotor)a.rotor.rotation.z=time*1.28;
+  if(a.crystal){
+   a.crystal.rotation.y=time*.9;
+   a.crystal.position.y=2.54+Math.sin(time*1.7)*.18;
+  }
+  if(a.halo){
+   a.halo.rotation.z=time*.64;
+   a.halo.rotation.y=.36+Math.sin(time)*.24;
+  }
+  if(a.drops){
+   a.drops.forEach((m,i)=>{
+    const f=(time*.75+(i%4)/4)%1;
+    const th=Math.floor(i/4)*Math.PI/2+time*.1;
+    m.position.set(Math.cos(th)*f*1.56,
+     1.93+Math.sin(f*Math.PI)*1.03-f*1.32,
+     Math.sin(th)*f*1.56);
+   });
+  }
+  if(a.lights)a.lights.forEach((m,i)=>{
+   const th=time*.6+i*1.57;
+   m.position.set(Math.cos(th)*1.56,1.03+Math.sin(time*1.7+i)*.38,Math.sin(th)*1.56);
+  });
+ }
 
-  if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))return false;
-  if(Math.abs(p.x)>=HW-2||Math.abs(p.z)>=HH-2)return false;
-  const y=terrain(p.x,p.z);
-  if(y<.62||y>31)return false;
-
-  if(h.type==="crop"){
-   r
+ function refreshBoundary(){
+  try{
+   const pts=domainPoints070();
+   const b=Array.from(pts,p=>({x:p.x,z:p.z}));
+   if(b.length>=3&&b.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.z)))boundary=b;
+   else boundary=[];
+  }catch(e){boundary=[];}
+ }
+ function inside(p){
+  if(!p||boundary.length<3)return false;
+  let result=false;
+  for(let i=0,j=boundary.length-1;i<boundary.length;j=i++){
+   const a=boundary[i],b=boundary[j];
+   if((a.z>p.z)!==(b.z>p.z)&&
+      p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)result=!result;
+  }
+  return result;
+ }
+ function blocked(){
+  return state.paused||document.hidden||
+   (typeof memory050!=="undefined"&&memory050?.open);
+ }
+ function nearest(p){
+  let result=null,best=Infinity;
+  for(const s of structures){
+   const d=dist(s,p);
+   if(d<=s.r+.7&&d<best){result=s;best=d;}
+  }
+  return result;
+ }
+ function checkSite(p,key){
+  if(!p)return "請指向陸地";
+  if(!inside(p))return "超出自己的神力範圍";
+  if(p.y<.35)return "不能在水面建造";
+  if(key==="e

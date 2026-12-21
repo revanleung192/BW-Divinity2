@@ -1,196 +1,192 @@
-e;
-  root.add(floor);
+ n>=20?"希望有人陪伴":"孤單";
+ }
 
-  const origin=new THREE.Vector3(.78,3.29,-.45);
-  h.g.updateWorldMatrix(true,false);
-  h.g.localToWorld(origin);
-
-  const smoke=[];
-
-  for(let i=0;i<6;i++){
-   const material=new THREE.MeshBasicMaterial({
-    color:i%2?0xd4d9d6:0xbfcaca,
-    transparent:true,
-    opacity:0,
-    depthWrite:false,
-    toneMapped:false
-   });
-
-   const m=new THREE.Mesh(homePuffGeo051G6A,material);
-   m.visible=false;
-   m.castShadow=false;
-   m.receiveShadow=false;
-   villageRoot051G6.add(m);
-
-   smoke.push({
-    m,
-    phase:(i/6+index*.137)%1,
-    seed:index*1.7+i*1.29
-   });
-  }
-
+ function newLeisure051G5(p,i){
   return {
-   h,root,windowMat,panes,
-   door,doorMat,floor,floorMat,origin,smoke,
-   intensity:0,
-   light:0,
-   phase:index*1.3,
-   count:0
+   p,
+   id:p.id,
+   tribe:p.tribe,
+   trait:(i*5+Math.floor(i/3)+2)%6,
+   social:55+(i*13)%29,
+   chats:0,
+   walks:0,
+   rests:0,
+   mode:"idle",
+   session:null,
+   target:null,
+   tree:null,
+   path:[],
+   clock:0,
+   retry:(i*7)%5,
+   blocked:0,
+   duration:0,
+   bubble:null,
+   baseTilt:null,
+   last:"尚未進行休閒活動"
   };
  }
 
- function disposeHomeEnvironment051G6A(e){
-  if(e.root.parent)e.root.parent.remove(e.root);
-  e.windowMat.dispose();
-  e.doorMat.dispose();
-  e.floorMat.dispose();
+ function syncLeisure051G5(){
+  const records=new Map(),byId=new Map(),byAgent=new Map();
 
-  for(const o of e.smoke){
-   if(o.m.parent)o.m.parent.remove(o.m);
-   o.m.material.dispose();
-  }
- }
+  civ051.people.forEach((p,i)=>{
+   const old=leisure051G5.records.get(p);
+   const r=old&&old.tribe===p.tribe?old:newLeisure051G5(p,i);
 
- function syncHomes051G6A(){
-  const old=new Map(village051G6.homes.map(e=>[e.h,e]));
-  const list=[];
-
-  home051G3.houses.forEach((h,i)=>{
-   if(!h.g||!h.g.isObject3D)return;
-
-   let e=old.get(h);
-
-   if(e){
-    old.delete(h);
-   }else{
-    e=buildHomeEnvironment051G6A(h,i);
-   }
-
-   list.push(e);
+   records.set(p,r);
+   byId.set(p.id,r);
+   byAgent.set(p.agent,r);
   });
 
-  for(const e of old.values())disposeHomeEnvironment051G6A(e);
-
-  village051G6.homes=list;
+  leisure051G5.records=records;
+  leisure051G5.byId=byId;
+  leisure051G5.byAgent=byAgent;
+  leisure051G5.ready=true;
  }
 
- function countResidents051G6A(h){
-  let count=0;
-
-  for(const r of h.residents){
-   if(r.inside&&r.house===h)count++;
-  }
-
-  h.inside=count;
-  return count;
+ function leisureHours051G5(h){
+  return h>=17&&h<18||h>=19&&h<20.5;
  }
 
- function updatePuffs051G6A(e,t){
-  const origin=e.origin;
-  const far=camera.position.distanceToSquared(origin)>110*110;
+ function statusLeisure051G5(r){
+  if(!r)return "";
 
-  for(const item of e.smoke){
-   const m=item.m;
+  switch(r.mode){
+case "templeWalk052D":return "前往神殿朝拜";
+case "templePray052D":return "在神殿前朝拜";
 
-   if(e.intensity<.015||far){
-    m.visible=false;
-    continue;
-   }
 
-   const f=(t*.176+item.phase)%1;
-   const wind=.49+.17*Math.sin(t*.23+e.phase);
-   const size=.085+.465*f;
-
-   m.visible=true;
-
-   m.position.set(
-    origin.x+wind*f*f+.105*Math.sin(f*5.7+item.seed)*f,
-    origin.y+.07+f*3.2,
-    origin.z+.18*Math.cos(t*.31+item.seed)*f+.22*f*f
-   );
-
-   m.scale.set(size*1.15,size*.88,size);
-
-   m.rotation.x=f*1.15+item.seed;
-   m.rotation.y=t*.175+item.seed;
-
-   m.material.opacity=
-    .53*e.intensity*
-    Math.min(1,f*10)*
-    Math.pow(1-f,.82);
+   case "meet":return "前往與村民交談";
+   case "wait":return "等待聊天同伴";
+   case "chat":return "與村民聊天";
+   case "walk":return "在村莊附近散步";
+   case "arrive":return "散步後短暫停留";
+   case "tree":return "前往樹下乘涼";
+   case "shade":return "在樹下休息";
+   case "rest":return "放鬆及休息";
+   default:return "";
   }
  }
 
- function updateResidential051G6A(e,dt,immediate){
-if(e?.h?.dynamic053C)e.h.nativeResidential053D=true;
+ function leisureAvailable051G5(r){
+if(r?.p?.agent?.construction053A)return false;
 
-  const count=countResidents051G6A(e.h);
-  e.count=count;
+  const p=r.p,a=p.agent;
 
-  const occupied=count>0;
+  if(!a||!a.g.visible||a.grabbed046||a.recovering047||
+     a.sleeping051G3||Number.isFinite(a.health)&&a.health<=0)return false;
 
-  const lightTarget=occupied?1:0;
-  const smokeTarget=occupied?Math.min(1,.76+count*.06):0;
+  if(p.hunger<25)return false;
 
-  const lightBlend=immediate?1:1-Math.exp(-dt*4.4);
-  const smokeBlend=immediate?1:1-Math.exp(-dt*1.4);
+  if(logistics051A.workers.has(p)||
+     labor051B.workers.has(p)||
+     industry051C.workers.has(p))return false;
 
-  e.light+=(lightTarget-e.light)*lightBlend;
-  e.intensity+=(smokeTarget-e.intensity)*smokeBlend;
+  if(mealBusy051G4(p)||mealNight051G4(p))return false;
 
-  if(e.light<.002)e.light=0;
-  if(e.intensity<.002)e.intensity=0;
+  if(typeof homeRecord051G3==="function"){
+   const home=homeRecord051G3(p);
+   if(home&&home.mode!=="day")return false;
+  }
 
-  const t=village051G6.clock;
-  const flicker=.975+.025*Math.sin(t*2.7+e.phase);
-
-  e.windowMat.opacity=e.light*flicker;
-  e.doorMat.opacity=e.light*.83;
-  e.floorMat.opacity=e.light*.68*flicker;
-
-  for(const pane of e.panes)pane.visible=e.light>.008;
-
-  e.door.visible=e.light>.008;
-  e.floor.visible=e.light>.008;
-
-  updatePuffs051G6A(e,t);
+  return leisureHours051G5(hour051());
  }
 
- function villagePose051G6(p,t){
-  const a=p.agent;
-  if(!a||a.type!=="human")return;
+ function startLeisure051G5(r,mode){
+  const a=r.p.agent;
 
-  a.villagePose051G6=null;
+  r.mode=mode;
+  r.clock=0;
+  r.blocked=0;
+  r.baseTilt=a.g.rotation.x;
+  r.path=[];
+  r.target=null;
+  r.tree=null;
 
-  if(!a.g.visible||a.grabbed046||a.recovering047||
-     a.sleeping051G3||
-     Number.isFinite(a.health)&&a.health<=0)return;
+  a.leisure051G5=true;
+  a.path=[];
+  a.target=null;
+  a.wait=0;
+  a.stuck=0;
+ }
 
-  const meal=mealRecord051G4(p);
+ function releaseLeisure051G5(r,delay=2){
+releaseVisit052D(r);
 
-  if(meal?.mode==="eat"&&meal.held){
-   a.villagePose051G6={
-    mode:"eat",
-    t:Number.isFinite(meal.eatTime)?meal.eatTime:t
+
+
+  disposeBubble051G5(r);
+  const a=r.p.agent;
+
+  if(r.baseTilt!==null&&
+     !a.grabbed046&&!a.recovering047&&
+     !workBusy051G4(r.p)){
+   a.g.rotation.x=r.baseTilt;
+  }
+
+  a.leisure051G5=false;
+  r.session=null;
+  r.mode="idle";
+  r.route=[];
+  r.path=[];
+  r.tree=null;
+  r.target=null;
+  r.clock=0;
+  r.blocked=0;
+  r.baseTilt=null;
+  r.retry=delay;
+
+  if(!a.grabbed046&&!a.recovering047&&
+     !a.sleeping051G3&&!workBusy051G4(r.p)&&
+     !mealBusy051G4(r.p)){
+   a.wait=.15;
+  }
+ }
+
+ function stopSession051G5(s,completed=false){
+  if(!s||!leisure051G5.sessions.has(s))return;
+
+  leisure051G5.sessions.delete(s);
+
+  const a=s.a,b=s.b;
+
+  if(completed){
+   const key=bondKey051G5(a.id,b.id);
+   const old=leisure051G5.bonds.get(key)||{
+    a:Math.min(a.id,b.id),
+    b:Math.max(a.id,b.id),
+    value:0,
+    chats:0
    };
-   return;
+
+   const bonus=3+Math.floor(Math.random()*4);
+   const gain=12+(old.value>=35?4:0);
+
+   old.value=Math.min(100,old.value+bonus);
+   old.chats++;
+   leisure051G5.bonds.set(key,old);
+emotionChat052(a,b,old.value);
+chatWitness052B(a.p,b.p);
+
+   a.social=Math.min(100,a.social+gain);
+   b.social=Math.min(100,b.social+gain);
+   a.chats++;
+   b.chats++;
+
+   a.last="與"+(b.p.name||"村民")+"聊天";
+   b.last="與"+(a.p.name||"村民")+"聊天";
   }
 
-  if(meal?.held){
-   a.villagePose051G6={mode:"carry",t};
-   return;
+  releaseLeisure051G5(a,completed?8+Math.random()*8:2.5);
+  releaseLeisure051G5(b,completed?8+Math.random()*8:2.5);
+ }
+
+ function cancelLeisure051G5(r){
+  if(r?.session){
+   stopSession051G5(r.session,false);
+  }else if(r&&r.mode!=="idle"){
+   releaseLeisure051G5(r,2);
   }
+ }
 
-  const r=leisure051G5.records.get(p);
-  if(!r)return;
-
-  if(r.mode==="chat"&&r.session){
-   const s=r.session;
-   const turn=Math.floor(s.clock/1.65)%2;
-
-   a.villagePose051G6={
-    mode:"chat",
-    t:s.clock,
-    speak:s.a===r?turn===0:turn===1
-   };
-  }else if(r.mode==="shade"|
+ function planLeis

@@ -1,7 +1,7 @@
 Function: lineWitness052B
 File ID: lineWitness052B
 Kind: FunctionDeclaration
-Lines: 20493-20560
+Lines: 21193-21260
 Parent: startDivinity
 Bytes: 1558
 Parts: 1

@@ -1,7 +1,7 @@
 Function: opening051G4
 File ID: opening051G4
 Kind: FunctionDeclaration
-Lines: 16489-16575
+Lines: 17189-17275
 Parent: startDivinity
 Bytes: 1823
 Parts: 1

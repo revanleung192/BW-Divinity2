@@ -1,7 +1,7 @@
 Function: durationText051G2
 File ID: durationText051G2
 Kind: FunctionDeclaration
-Lines: 15326-15332
+Lines: 16026-16032
 Parent: startDivinity
 Bytes: 227
 Parts: 1

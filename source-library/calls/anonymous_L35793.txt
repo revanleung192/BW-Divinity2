@@ -1,0 +1,12 @@
+Function: anonymous_L35793
+File ID: anonymous_L35793
+Kind: ArrowFunctionExpression
+Lines: 35793-35793
+Parent: overviewEconomy055C
+Bytes: 39
+Parts: 1
+
+Direct call names:
+ledgerPanel055E
+
+Possible callers by name:

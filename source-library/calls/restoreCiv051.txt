@@ -1,7 +1,7 @@
 Function: restoreCiv051
 File ID: restoreCiv051
 Kind: FunctionDeclaration
-Lines: 10114-10121
+Lines: 10814-10821
 Parent: startDivinity
 Bytes: 244
 Parts: 1

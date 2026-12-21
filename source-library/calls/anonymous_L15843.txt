@@ -1,0 +1,11 @@
+Function: anonymous_L15843
+File ID: anonymous_L15843
+Kind: ArrowFunctionExpression
+Lines: 15843-15854
+Parent: calculateForest051G2
+Bytes: 159
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

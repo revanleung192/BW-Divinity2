@@ -1,0 +1,13 @@
+Function: anonymous_L22442
+File ID: anonymous_L22442
+Kind: ArrowFunctionExpression
+Lines: 22442-22459
+Parent: restoreFaith052C
+Bytes: 345
+Parts: 1
+
+Direct call names:
+Error
+recordFaith052C
+
+Possible callers by name:

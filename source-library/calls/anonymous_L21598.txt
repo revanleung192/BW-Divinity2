@@ -1,12 +1,12 @@
 Function: anonymous_L21598
 File ID: anonymous_L21598
 Kind: ArrowFunctionExpression
-Lines: 21598-21598
-Parent: overviewFaith052C
-Bytes: 41
+Lines: 21598-21608
+Parent: uiMemories052A
+Bytes: 172
 Parts: 1
 
 Direct call names:
-.has
+renderLife051G
 
 Possible callers by name:

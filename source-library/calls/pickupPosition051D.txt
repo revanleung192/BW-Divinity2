@@ -1,7 +1,7 @@
 Function: pickupPosition051D
 File ID: pickupPosition051D
 Kind: FunctionDeclaration
-Lines: 10731-10749
+Lines: 11431-11449
 Parent: startDivinity
 Bytes: 523
 Parts: 1

@@ -1,7 +1,7 @@
 Function: controls077RC3
 File ID: controls077RC3
 Kind: FunctionDeclaration
-Lines: 24965-24980
+Lines: 25665-25680
 Parent: startDivinity
 Bytes: 567
 Parts: 1

@@ -1,0 +1,11 @@
+Function: anonymous_L22922
+File ID: anonymous_L22922
+Kind: ArrowFunctionExpression
+Lines: 22922-22925
+Parent: animate__2
+Bytes: 75
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

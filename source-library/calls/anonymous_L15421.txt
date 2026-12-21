@@ -1,0 +1,11 @@
+Function: anonymous_L15421
+File ID: anonymous_L15421
+Kind: ArrowFunctionExpression
+Lines: 15421-15423
+Parent: snapshotTimber051G1
+Bytes: 47
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

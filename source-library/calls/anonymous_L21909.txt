@@ -1,0 +1,15 @@
+Function: anonymous_L21909
+File ID: anonymous_L21909
+Kind: ArrowFunctionExpression
+Lines: 21909-21914
+Parent: setupHotbar052B
+Bytes: 150
+Parts: 1
+
+Direct call names:
+.has
+.toUpperCase
+String
+observeKey
+
+Possible callers by name:

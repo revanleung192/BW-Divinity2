@@ -1,7 +1,7 @@
 Function: restoreForest051G2
 File ID: restoreForest051G2
 Kind: FunctionDeclaration
-Lines: 15290-15324
+Lines: 15990-16024
 Parent: startDivinity
 Bytes: 864
 Parts: 1

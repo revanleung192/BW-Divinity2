@@ -1,176 +1,164 @@
+sure051G5.records.get(p);
+  if(!r)return;
 
-  ctx.textAlign="center";
-  ctx.textBaseline="middle";
-  ctx.fillText(icon,64,62);
+  if(r.mode==="chat"&&r.session){
+   const s=r.session;
+   const turn=Math.floor(s.clock/1.65)%2;
 
-  const texture=new THREE.CanvasTexture(canvas);
-
-  if(THREE.SRGBColorSpace)texture.colorSpace=THREE.SRGBColorSpace;
-
-  texture.needsUpdate=true;
-  influence052A.textures.set(icon,texture);
-
-  return texture;
- }
-
- function showIcon052A(p,icon,duration=1.8){
-  if(!p||p.tribe!==0||!p.agent)return;
-
-  let entry=influence052A.icons.get(p);
-
-  if(!entry){
-   const mat=new THREE.SpriteMaterial({
-    transparent:true,
-    depthWrite:false,
-    depthTest:true,
-    toneMapped:false,
-    map:reactionTexture052A(icon)
-   });
-
-   const sprite=new THREE.Sprite(mat);
-   sprite.scale.setScalar(.89);
-   sprite.visible=false;
-
-   iconRoot052A.add(sprite);
-
-   entry={sprite,until:0,start:0,duration:0};
-   influence052A.icons.set(p,entry);
-  }
-
-  const now=influence052A.time;
-
-  entry.sprite.material.map=reactionTexture052A(icon);
-  entry.sprite.material.needsUpdate=true;
-  entry.start=now;
-  entry.duration=duration;
-  entry.until=now+duration;
- }
-
- function reactionAllowed052A(p){
-  if(!p||p.tribe!==0)return false;
-
-  const a=p.agent;
-  if(!a||a.type!=="human"||!a.g.visible||
-     a.grabbed046||a.recovering047||a.sleeping051G3||
-     (Number.isFinite(a.health)&&a.health<=0))return false;
-
-  const home=homeRecord051G3(p);
-  if(home?.inside||home?.hold)return false;
-
-  const meal=mealRecord051G4(p);
-
-  if(meal?.held||
-     meal&&meal.mode!=="idle"&&meal.mode!=="paused")return false;
-
-  const leisure=leisure051G5.records.get(p);
-
-  if(leisure&&leisure.mode!=="idle")return false;
-
-  if(typeof hasTask051G3==="function"&&hasTask051G3(p))return false;
-
-  return true;
- }
-
- function beginReaction052A(p){
-  const r=emotion052.records.get(p);
-
-  if(!r||!reactionAllowed052A(p))return;
-
-  const now=influence052A.time;
-  const next=influence052A.cooldown.get(p)||0;
-  if(now<next)return;
-
-  const opinion=opinionEmotion052(r);
-
-  let mode="look",icon="❔",duration=1.35;
-
-  if(opinion.includes("愛戴")){
-   mode="wave";
-   icon="❤️";
-   duration=2.1;
-  }else if(opinion.includes("信任")&&!opinion.includes("不信任")){
-   mode="wave";
-   icon="👋";
-   duration=1.7;
-  }else if(opinion.includes("感激")){
-   mode="thanks";
-   icon="🙏";
-   duration=1.9;
-  }else if(opinion.includes("不滿")){
-   mode="angry";
-   icon="😡";
-   duration=1.6;
-  }else if(opinion.includes("畏懼")||
-           opinion.includes("戒心")||
-           opinion.includes("不信任")||
-           r.values[1]>=55){
-   mode="fear";
-   icon="😨";
-   duration=1.8;
-  }
-
-  p.agent.reaction052A={
-   mode,
-   start:now,
-   until:now+duration
-  };
-
-  influence052A.cooldown.set(p,now+8);
-  showIcon052A(p,icon,duration);
- }
-
- function eventIcon052A(r,kind){
-  if(!r||r.p.tribe!==0)return;
-
-  if(kind==="heal")showIcon052A(r.p,"💗",2);
-  if(kind==="thunder")showIcon052A(r.p,"⚡",2);
-  if(kind==="throw")showIcon052A(r.p,"💥",2.8);
-  if(kind==="gift")showIcon052A(r.p,"🙏",1.9);
- }
-
- function reactionPose052A(a,target){
-  const action=a.reaction052A;
-  if(!action)return;
-
-  const now=influence052A.time;
-
-  if(now>=action.until||a.villagePose051G6||
-     a.grabbed046||a.recovering047||
-     a.sleeping051G3||!a.g.visible){
-   a.reaction052A=null;
-   return;
-  }
-
-  const t=now-action.start;
-
-  if(action.mode==="wave"){
-   target.x1=-1.1-.19*Math.sin(t*7);
-   target.z1=-1.55-.37*Math.sin(t*8);
-   target.head=-.19;
-  }else if(action.mode==="fear"){
-   target.x0=-1.4+.08*Math.sin(t*16);
-   target.x1=-1.4-.08*Math.sin(t*16);
-   target.z0=.35;
-   target.z1=-.35;
-   target.head=.25;
-  }else if(action.mode==="thanks"){
-   target.x0=-.93;
-   target.x1=-.93;
-   target.z0=.25;
-   target.z1=-.25;
-   target.head=.20+.10*Math.sin(t*4);
-  }else if(action.mode==="angry"){
-   target.x1=-.7-.22*Math.sin(t*6);
-   target.z1=-.52;
-   target.head=-.08;
-  }else{
-   target.head=-.2;
+   a.villagePose051G6={
+    mode:"chat",
+    t:s.clock,
+    speak:s.a===r?turn===0:turn===1
+   };
+  }else if(r.mode==="shade"||r.mode==="rest"){
+   a.villagePose051G6={mode:"rest",t:r.clock};
   }
  }
 
- const iconPosition052A=new THREE.Vector3();
+ function updateVillage051G6(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0)return;
 
- function updateInfluence052A(dt){
-    updateDomain070();
-  
-  if(state.paused||(document
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const step=Math.min(.2,dt);
+  village051G6.clock+=step;
+
+  try{
+   if(village051G6.homes.length!==home051G3.houses.length||
+      village051G6.homes.some((e,i)=>e.h!==home051G3.houses[i])){
+    syncHomes051G6A();
+   }
+
+   for(const e of village051G6.homes){
+    updateResidential051G6A(e,step,false);
+   }
+
+   for(const p of civ051.people){
+    villagePose051G6(p,village051G6.clock);
+   }
+  }catch(e){
+   const msg=String(e.message||e);
+
+   if(village051G6.error!==msg){
+    console.warn("Lights of Home",e);
+   }
+
+   village051G6.error=msg;
+  }
+ }
+
+ function renderVillage051G6(){
+  const summary=summaryLife051G;
+  if(!summary)return;
+
+  function section(title){
+   const el=document.createElement("div");
+   el.style.cssText="border-top:1px solid #a9c39b44;margin:14px 0 9px;padding-top:10px;color:#ecd6a4;font-weight:bold;font-size:14px";
+   el.textContent=title;
+   summary.appendChild(el);
+  }
+
+  function line(label,value){
+   const row=document.createElement("div");
+   row.style.cssText="display:flex;justify-content:space-between;gap:8px;margin:5px 0";
+
+   const a=document.createElement("span");
+   const b=document.createElement("span");
+
+   a.textContent=label;
+   b.textContent=String(value);
+   b.style.cssText="color:#e7d4a6;text-align:right";
+
+   row.append(a,b);
+   summary.appendChild(row);
+  }
+
+  const houses=village051G6.homes.filter(e=>e.h.tribe===0);
+
+  section("🏠 住宅夜間生活");
+
+  line("已登記住宅",houses.length+" 座");
+  line("有人在家",houses.filter(e=>e.count>0).length+" 座");
+  line("正在亮燈",houses.filter(e=>e.light>.1).length+" 座");
+  line("正在冒煙",houses.filter(e=>e.intensity>.1).length+" 座");
+  line("住宅內睡眠",houses.reduce((s,e)=>s+e.count,0)+" 人");
+
+  for(const e of houses){
+   const label="住宅 "+String(e.h.number).padStart(2,"0");
+
+   const text=e.count>0?
+    e.count+" 人 · "+(e.light>.1?"🕯️":"亮燈中")+
+    (e.intensity>.1?" 🌫️":""):"無人在家";
+
+   line(label,text);
+  }
+
+  if(village051G6.error){
+   const warning=document.createElement("div");
+   warning.style.cssText="font-size:11px;color:#efb18e;line-height:1.7;margin-top:10px";
+   warning.textContent="住宅系統提示："+village051G6.error;
+   summary.appendChild(warning);
+  }
+ }
+
+ function resetVillage051G6(){
+  village051G6.clock=0;
+  village051G6.error="";
+
+  try{
+   syncHomes051G6A();
+
+   for(const p of civ051.people){
+    p.agent.villagePose051G6=null;
+   }
+
+   updateLights051G3(true);
+
+   for(const e of village051G6.homes){
+    updateResidential051G6A(e,0,true);
+   }
+  }catch(e){
+   village051G6.error=String(e.message||e);
+   console.warn("Residential initialization",e);
+  }
+ }
+
+ resetVillage051G6();
+
+
+// DIVINITY_HUMAN_EMOTIONS_052
+
+ const emotion052={
+  records:new Map(),
+  byAgent:new Map(),
+  labels:["快樂","恐懼","信任","感激","憤怒","悲傷","安全感","個人信仰"],
+  icons:["😊","😨","💙","🙏","😡","😢","🛡️","✨"],
+  colors:["#a8d58c","#b695d3","#81b8e0","#e5bc74","#df806c","#849fce","#77ccb5","#e8d78c"],
+  clock:0,
+  day:1,
+  previous:Number(state.time)||0,
+  lastHour:hour051(),
+  error:""
+ };
+
+ function clampEmotion052(n){
+  return Number.isFinite(n)?Math.max(0,Math.min(100,n)):0;
+ }
+
+ function initialEmotion052(p){
+  const i=p.id;
+
+  return {
+   p,
+   id:i,
+   tribe:p.tribe,
+   values:[
+    60+(i*7+3)%17,
+    5+(i*3)%8,
+    48+(i*5)%13,
+    8+(i*7)%9,
+    (i*7)%6,
+    3+(i*2)%7,
+    62+(i*11)%17,
+    45+(i*7)%16

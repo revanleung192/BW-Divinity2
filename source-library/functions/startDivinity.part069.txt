@@ -1,171 +1,163 @@
-Labor 051B";
- scene.add(laborRoot051B);
+pZ:p.pickupZ,
+   dx:p.dx,dz:p.dz,
+   pile:[]
+  };
 
- const logGeometry051B=new THREE.CylinderGeometry(.5,.5,1,9);
- const ringGeometry051B=new THREE.TorusGeometry(.5,.045,4,12);
-
- function createLogModel051B(){
-  const g=new THREE.Group();
-  g.name="實體木材";
-
-  function part(geo,x,y,z,w,h,d,color){
-   const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({
-    color,roughness:.9,flatShading:true
-   }));
-   m.position.set(x,y,z);
-   m.scale.set(w,h,d);
-   m.castShadow=true;
-   m.receiveShadow=true;
-   g.add(m);
-   return m;
-  }
-
-  const trunk=part(logGeometry051B,0,.15,0,.28,1.05,.28,0x80502e);
-  trunk.rotation.z=Math.PI/2;
-
-  for(const s of [-1,1]){
-   const disk=part(logGeometry051B,s*.529,.15,0,.252,.018,.252,0xc89757);
-   disk.rotation.z=Math.PI/2;
-
-   const ring=part(ringGeometry051B,s*.54,.15,0,.15,.15,.15,0x976033);
-   ring.rotation.y=Math.PI/2;
-  }
-
-  return g;
+  storage051D.sites[tribe]=site;
+  return site;
  }
 
- function makeLog051B(x,z){
-  const g=createLogModel051B();
-  g.position.set(x,terrain(x,z)+.03,z);
-  g.rotation.y=Math.random()*Math.PI;
-  scene.add(g);
+ function inStore051D(item,store){
+  if(!store||!item)return false;
 
-  const item={g,x,z,label:"木材",wood051B:true};
-  looseCrops046.push(item);
-  return item;
+  return Math.hypot(item.x-store.cx,item.z-store.cz)
+   <=store.buildingRadius+.12||
+   Math.hypot(item.x-store.x,item.z-store.z)<=1.45;
  }
 
- function makeWheat051B(x,z){
-  const g=new THREE.Group();
-  g.name="收割小麥";
+ function normalizeFish051D(tribe){
+  const food=Math.max(0,Math.floor(food051(tribe)));
+  storage051D.fish[tribe]=Math.max(0,Math.min(
+   Math.floor(storage051D.fish[tribe]||0),
+   Math.floor(food/2)
+  ));
+  return storage051D.fish[tribe];
+ }
 
-  for(const side of [-1,1]){
-   const stem=new THREE.Mesh(
-    stalkGeometry,
-    new THREE.MeshStandardMaterial({
-     color:0xcda34a,flatShading:true
-    })
-   );
-   const head=new THREE.Mesh(
-    headGeometry,
-    new THREE.MeshStandardMaterial({
-     color:0xf0ce6d,flatShading:true
-    })
+ function refreshStore051D(){
+  for(let i=0;i<2;i++){
+   const store=storage051D.sites[i];
+   if(!store)continue;
+
+   const fish=normalizeFish051D(i);
+   const grainFood=Math.max(0,food051(i)-fish*2);
+   const wood=Math.max(0,civ051.stocks[i].wood);
+   const stone=0;
+   const ratio=Math.min(1,grainFood/500);
+
+   store.grain.visible=grainFood>0;
+   store.grain.scale.set(
+    .23+.77*Math.pow(ratio,.32),
+    .09+.91*Math.pow(ratio,.61),
+    .23+.77*Math.pow(ratio,.32)
    );
 
-   stem.position.set(side*.06,.24,0);
-   stem.scale.set(.9,.72,.9);
-   head.position.set(side*.06,.52,0);
-   head.scale.set(.9,.82,.9);
+   const logCount=wood>0?Math.min(30,Math.ceil(wood/5)):0;
+   store.logs.forEach((pieces,n)=>{
+    for(const m of pieces)m.visible=n<logCount;
+   });
 
-   g.add(stem,head);
+   const stoneCount=stone>0?Math.min(24,Math.ceil(stone/5)):0;
+
+   store.stonePile.forEach((m,n)=>{
+    m.visible=n<stoneCount;
+   });
+
+   const fishCount=fish>0?Math.min(9,Math.ceil(fish/3)):0;
+   store.fishModels.forEach((m,n)=>{
+    m.visible=n<fishCount;
+   });
   }
-
-  g.position.set(x,terrain(x,z)+.025,z);
-  scene.add(g);
-  looseCrops046.push({g,x,z,label:"收割小麥"});
  }
 
- function openDrop051B(a){
-  for(const r of [.65,1,1.4,1.8,2.2]){
-   for(let i=0;i<12;i++){
-    const angle=i/12*Math.PI*2;
-    const x=a.x+Math.sin(angle)*r;
-    const z=a.z+Math.cos(angle)*r;
-    if(!walkable051A(x,z,.18))continue;
+ function manualDelivery051D(){
+  if(grab046.held||force047.flight)return;
+
+  for(let i=looseCrops046.length-1;i>=0;i--){
+   const item=looseCrops046[i];
+
+   if(!isLooseFood051A(item)||
+      handBusyItem051A(item)||
+      logistics051A.claims.has(item))continue;
+
+   for(let tribe=0;tribe<2;tribe++){
+    const store=storage051D.sites[tribe];
+
+    if(!store||!inStore051D(item,store))continue;
+
+    const foodBeforeInfluence052A=Number(state.food);
+const ok=deliver051A(item,tribe);
+if(ok)deliveredGift052A(item,tribe,store,foodBeforeInfluence052A);
+
+    if(ok){
+     if(tribe===0){
+      notify("🏛️ "+resourceText051C(item)+
+       " 已存入中央倉庫，"+deliveryText051C(item));
+     }else{
+      notify("已向另一個部族交付資源");
+     }
+     refreshStore051D();
+    }
+    break;
+   }
+  }
+ }
+
+ function pickupPosition051D(store){
+  for(const d of [0,.65,1.2,1.8,2.4]){
+   for(const side of [0,.8,-.8,1.6,-1.6,2.4,-2.4]){
+    const x=store.pickupX+store.dx*d+store.dz*side;
+    const z=store.pickupZ+store.dz*d-store.dx*side;
+
+    if(!walkable051A(x,z,.24))continue;
+    if(insideFarm(x,z,.3))continue;
+    if(storage051D.sites.some(s=>s&&inStore051D({x,z},s)))continue;
+
     if(looseCrops046.some(o=>
-     !o.flower048&&Math.hypot(o.x-x,o.z-z)<.48
+     Number.isFinite(o.x)&&Math.hypot(o.x-x,o.z-z)<.68
     ))continue;
+
     return {x,z};
    }
   }
   return null;
  }
 
- function warehouseSite051B(tribe){
-  const v=villages051[tribe];
-
-  for(const radius of [9,11,13,15,17,19]){
-   for(let i=0;i<32;i++){
-    const angle=i/32*Math.PI*2+.16;
-    const x=v.x+Math.sin(angle)*radius;
-    const z=v.z+Math.cos(angle)*radius;
-
-    if(!walkable051A(x,z,1.45))continue;
-    if(insideFarm(x,z,2.5))continue;
-    if(logistics051A.depots.some(d=>
-     d&&Math.hypot(d.x-x,d.z-z)<5
-    ))continue;
-
-    if(typeof bridgeNear048==="function"&&bridgeNear048(x,z,2.5))continue;
-
-    const y=terrain(x,z);
-    let valid=true;
-
-    for(const [dx,dz] of [[1.25,1],[-1.25,1],[1.25,-1],[-1.25,-1]]){
-     if(!walkable051A(x+dx,z+dz,.23)||
-        Math.abs(terrain(x+dx,z+dz)-y)>.38){
-      valid=false;break;
-     }
-    }
-
-    if(valid)return {x,z,y};
-   }
-  }
-
-  return null;
+ function unavailable051D(item){
+  const until=storage051D.withdrawn.get(item)||0;
+  return until>storage051D.time;
  }
 
- function createWarehouse051B(tribe){
-  const site=warehouseSite051B(tribe);
-  if(!site)return null;
+ function withdrawStore051D(kind){
+if(arguments.length&&Array.from(arguments).includes("stone"))return false;
 
-  const g=new THREE.Group();
-  g.name=tribe===0?"曙光木材倉庫":"赤日木材倉庫";
+  const store=storage051D.sites[0];
 
-  g.position.set(site.x,site.y+.035,site.z);
-  laborRoot051B.add(g);
-
-  cube051A(g,0,.055,0,2.95,.12,2.12,0x90643e);
-
-  for(const x of [-1.26,1.26]){
-   for(const z of [-.84,.84]){
-    cube051A(g,x,1.02,z,.135,2.03,.135,0x70482d);
-   }
+  if(!store){
+   notify("尚未建立中央倉庫。");return;
   }
 
-  for(const side of [-1,1]){
-   const roof=cube051A(
-    g,0,2.22,side*.61,3.36,.18,1.48,0x89603c
-   );
-   roof.rotation.x=side*.31;
+  if(grab046.held||force047.flight){
+   notify("請先完成神之手目前的操作。");return;
   }
 
-  cube051A(g,0,2.46,0,3.42,.17,.16,0x64432c);
-  cube051A(g,-1.24,2.18,-.87,.073,1.68,.073,0x64452e);
-  cube051A(g,-.91,2.79,-.87,.63,.35,.045,
-   tribe===0?0x397caa:0xb64232);
+  const stock=civ051.stocks[0];
+  const food=food051(0);
+  const fish=normalizeFish051D(0);
 
-  const pile=[];
-  for(let i=0;i<12;i++){
-   const row=Math.floor(i/4),col=i%4;
-   const wood=mesh051A(
-    g,logGeometry051B,
-    -.84+col*.55,.32+row*.34,-.18,
-    .32,1.32,.32,0x89562f
-   );
-   wood.rotation.x=Math.PI/2;
+  if((kind==="grain"&&Math.floor(food)-fish*2<1)||
+     (kind==="wood"&&stock.wood<1)||
+     (kind==="stone"&&stock.stone<1)||
+     (kind==="fish"&&(fish<1||food<2))){
+   notify("中央倉庫沒有足夠的指定資源。");
+   return;
+  }
 
-   const cut=mesh051A(
-    g,logGeometry051B,
-    -.84+col*.55
+  const pos=pickupPosition051D(store);
+
+  if(!pos){
+   notify("倉庫出口暫時沒有足夠空間。");
+   return;
+  }
+
+  const previous=looseCrops046.length;
+  let item=null;
+
+  try{
+   if(kind==="grain"){
+    makeWheat051B(pos.x,pos.z);
+    item=looseCrops046[looseCrops046.length-1];
+   }else if(kind==="wood"){
+    item=makeLog051B(pos.x,pos.z);
+   }else if(kind==="stone"||kind==="fish"){
+    item=makeSpecial051C(ki

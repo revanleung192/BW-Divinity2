@@ -1,7 +1,7 @@
 Function: lifeRecord054B
 File ID: lifeRecord054B
 Kind: FunctionDeclaration
-Lines: 30480-30482
+Lines: 31180-31182
 Parent: startDivinity
 Bytes: 92
 Parts: 1
@@ -13,8 +13,8 @@ identityLife054B
 
 Possible callers by name:
 advanceCalendar054B
-anonymous_L31473
-anonymous_L31475
+anonymous_L32173
+anonymous_L32175
 beginPregnancy054E
 checkMilestones054H
 eventLife054B

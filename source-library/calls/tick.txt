@@ -1,20 +1,24 @@
 Function: tick
 File ID: tick
 Kind: FunctionDeclaration
-Lines: 24018-24046
-Parent: installDivineHousing090
-Bytes: 702
+Lines: 5750-5788
+Parent: createWonderSandbox110
+Bytes: 1143
 Parts: 1
 
 Direct call names:
-.error
-.now
-String
-clearSession
-closePlacement
-dispatch
-drawQueue
-prepare
-say
+.fn
+.keys
+.max
+.min
+.splice
+animateModel
+blocked
+dispose
+farmland
+inside
+previewAt
+refreshBoundary
+updateUI
 
 Possible callers by name:

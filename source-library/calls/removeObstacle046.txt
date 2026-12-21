@@ -1,7 +1,7 @@
 Function: removeObstacle046
 File ID: removeObstacle046
 Kind: FunctionDeclaration
-Lines: 5361-5372
+Lines: 6061-6072
 Parent: startDivinity
 Bytes: 290
 Parts: 1

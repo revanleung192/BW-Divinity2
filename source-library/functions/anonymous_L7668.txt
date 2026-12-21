@@ -1,3 +1,0 @@
-a=>
-     a.kind!=="bird"&&a.kind!=="fish"&&
-     Math.hypot(a.x-x,a.z-z)<def.r+a.def.r+.17

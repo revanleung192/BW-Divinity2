@@ -1,0 +1,16 @@
+Function: tick
+File ID: tick__5
+Kind: FunctionDeclaration
+Lines: 26643-26650
+Parent: runtime100B04
+Bytes: 241
+Parts: 1
+
+Direct call names:
+.getElementById
+.isFinite
+mount
+refresh
+warn
+
+Possible callers by name:

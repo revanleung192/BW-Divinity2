@@ -1,7 +1,7 @@
 Function: recordFaith052C
 File ID: recordFaith052C
 Kind: FunctionDeclaration
-Lines: 21299-21318
+Lines: 21999-22018
 Parent: startDivinity
 Bytes: 339
 Parts: 1
@@ -12,9 +12,9 @@ Direct call names:
 
 Possible callers by name:
 adultPromote056B
-anonymous_L21602
-anonymous_L21681
-anonymous_L21742
+anonymous_L22302
+anonymous_L22381
+anonymous_L22442
 personalPanelFaith052C
 startDivinity
 tryVisit052D

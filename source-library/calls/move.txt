@@ -1,7 +1,7 @@
 Function: move
 File ID: move
 Kind: FunctionDeclaration
-Lines: 20250-20259
+Lines: 20950-20959
 Parent: ensureNav052A
 Bytes: 248
 Parts: 1
@@ -11,5 +11,5 @@ String
 renderLife051G
 
 Possible callers by name:
-anonymous_L20261
-anonymous_L20262
+anonymous_L20961
+anonymous_L20962

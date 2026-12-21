@@ -1,0 +1,4 @@
+function blocked(){
+  return state.paused||document.hidden||
+   (typeof memory050!=="undefined"&&memory050?.open);
+ }

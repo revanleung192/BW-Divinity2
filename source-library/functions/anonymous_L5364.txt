@@ -1,0 +1,1 @@
+s=>dist(s,p)<s.r+spec.r+.4

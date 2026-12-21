@@ -1,0 +1,10 @@
+(age,life,dt)=>{
+   for(let i=1;i<values.length;i+=3){
+    values[i]-=dt*10;
+    if(values[i]<0)values[i]+=7;
+   }
+   geo.attributes.position.needsUpdate=true;
+   const fade=Math.min(1,age*3,(life-age)*2);
+   cloud.forEach(m=>m.scale.set(1.35*fade,.68*fade,fade));
+   drops.material.opacity=.9*fade;
+  }

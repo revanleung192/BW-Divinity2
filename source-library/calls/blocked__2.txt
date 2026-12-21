@@ -1,0 +1,29 @@
+Function: blocked
+File ID: blocked__2
+Kind: FunctionDeclaration
+Lines: 5331-5334
+Parent: createWonderSandbox110
+Bytes: 117
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+attemptSeed048
+canPlace046
+canStand
+childSafe054E
+closeSocial054B
+createWolf
+ecoRock072
+houseSafe081
+inspectSite053
+landOK049
+perform
+plantTree
+pointerDown
+previewAt
+roadSafe053D
+startDivinity
+tick
+walkable051A

@@ -1,0 +1,11 @@
+Function: anonymous_L17857
+File ID: anonymous_L17857
+Kind: ArrowFunctionExpression
+Lines: 17857-17857
+Parent: restoreMeals051G4
+Bytes: 11
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

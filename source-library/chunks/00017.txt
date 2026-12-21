@@ -1,4 +1,6 @@
-(id<0)continue;
+.radius);
+
+  if(id<0)continue;
 
   p.x=cellX(id);
   p.z=cellZ(id);
@@ -248,7 +250,4 @@ if(typeof logistics051A!=="undefined"&&
    x:a.x,z:a.z
   };
 
-  a.progressTime=0;
- }
-
- 
+  a.progre

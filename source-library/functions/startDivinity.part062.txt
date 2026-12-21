@@ -1,156 +1,123 @@
-37,.84,.18,.84,light);
-   tube051D(g,s*2.25,.17,5.37,.88,.32,.88,dark);
-
-   block051D(g,s*2.25,3.05,5.37,.08,1.67,.08,timber);
-   block051D(g,s*2.25,3.24,5.4,.72,.89,.055,faction);
-   block051D(g,s*2.25,3.25,5.44,.115,.43,.035,0xe8c984);
-
-   const brace=block051D(g,s*2.98,.57,4.91,1.43,.2,.21,dark);
-   brace.rotation.y=s*.45;
+dren.some(k=>k.id===c.id)||
+       !["M","F"].includes(c.sex)||
+       !Number.isSafeInteger(c.bornDay)||c.bornDay<0||
+       data.generations054B.day-c.bornDay<54||
+       typeof c.name!=="string"||!c.name.length||c.name.length>50||
+       ![0,1].includes(c.tribe)||c.tribe!==p.tribe||
+       !Number.isSafeInteger(c.mother)||!Number.isSafeInteger(c.father)||
+       c.mother<0||c.father<0||c.mother>=id||c.father>=id||
+       c.mother===c.father||
+       roster[c.mother]?.tribe!==c.tribe||
+       roster[c.father]?.tribe!==c.tribe||
+       life.get(c.mother)?.sex!=="F"||
+       life.get(c.father)?.sex!=="M"||
+       !l||l.sex!==c.sex||
+       l.origin056B?.id!==c.id||
+       l.origin056B?.mother!==c.mother||
+       l.origin056B?.father!==c.father||
+       l.origin056B?.bornDay!==c.bornDay||
+       !data.generations054B.relations.some(r=>
+         r.status===2&&r.family===c.family&&
+         [r.a,r.b].includes(c.mother)&&
+         [r.a,r.b].includes(c.father))||
+       !m.agent||!finite050(m.agent.x,-HW,HW)||
+       !finite050(m.agent.z,-HH,HH)||
+       !validVector050(m.agent.rotation))bad();
+    ids.add(c.id);
+  });
+  for(let i=0;i<base;i++){
+    if(life.get(i)?.origin056B)bad();
   }
+  return checkRoster056BP1(roster);
+}
 
-  block051D(g,0,.57,-2.17,.19,.93,6.24,0xc4af86);
-  block051D(g,0,1.06,-2.17,.25,.1,6.25,light);
-
-  for(const s of [-1,1]){
-   block051D(g,s*3.04,.48,1.29,3.91,.77,.2,sand);
-   block051D(g,s*3.04,.91,1.29,3.94,.09,.25,light);
-  }
-
-  tube051D(g,0,.37,-5.0,3.36,.72,3.36,dark);
-  tube051D(g,0,2.38,-5.0,3.05,4.18,3.05,sand);
-  tube051D(g,0,4.55,-5.0,3.28,.25,3.28,light);
-  tube051D(g,0,4.87,-5.0,2.8,.43,2.8,roof);
-  tube051D(g,0,5.13,-5.0,2.43,.15,2.43,light);
-
-  for(let i=0;i<8;i++){
-   const a=i/8*Math.PI*2;
-   const w=block051D(g,Math.sin(a)*1.49,3.42,
-    -5+Math.cos(a)*1.49,.30,.76,.07,0x554635);
-   w.rotation.y=a;
-  }
-
-  block051D(g,0,1.15,-3.48,1.1,2.1,.08,0x65472f);
-  block051D(g,0,2.29,-3.44,1.37,.22,.16,timber);
-  block051D(g,0,1.17,-3.41,.075,2.09,.04,0x97734a);
-
-  block051D(g,0,5.91,-5,.09,1.66,.09,timber);
-  const flag=block051D(g,.54,6.28,-5,1.08,.7,.06,faction);
-
-  for(const s of [-1,1]){
-   block051D(g,s*2.12,1.22,-4.52,1.43,2.38,1.66,sand);
-   block051D(g,s*2.12,2.5,-4.52,1.6,.19,1.84,light);
-   block051D(g,s*2.12,2.66,-4.52,1.25,.15,1.5,roof);
-   block051D(g,s*2.12,1.18,-3.67,.46,.75,.06,0x564437);
-  }
-
-  const grain=new THREE.Group();
-  grain.position.set(-2.52,.13,-1.1);
-  g.add(grain);
-
-  shape051D(grain,0,0,0,2.01,2.83,2.04,
-   0xd9b45c,grainGeo051D);
-  shape051D(grain,-.38,.5,.18,1.68,2.3,1.76,
-   0xe3c16a,pileGeo051D);
-
-  const grainSeed=new THREE.IcosahedronGeometry(.067,0);
-
-  for(let i=0;i<38;i++){
-   const a=i*2.399;
-   const f=.23+(i%13)/18;
-   const sx=Math.sin(a)*1.84*f;
-   const sz=Math.cos(a)*1.81*f;
-   const y=2.82*Math.sqrt(Math.max(0,1-f*f));
-
-   shape051D(grain,sx,y,sz,1.6,.7,1,
-    i%2?0xefd27f:0xc9a14b,grainSeed);
-  }
-
-  const logs=[];
-  for(let i=0;i<30;i++){
-   const layer=Math.floor(i/6),col=i%6;
-   const x=1.05+col*.55,y=.43+layer*.48,z=-1.34;
-   const pieces=[];
-
-   const body=tube051D(g,x,y,z,.48,3.48,.48,
-    i%2?0x795032:0x875936,logGeo051D);
-   body.rotation.x=Math.PI/2;
-   pieces.push(body);
-
-   for(const side of [-1,1]){
-    const cut=tube051D(g,x,y,z+side*1.75,.431,.035,.431,
-     0xd0a061,logGeo051D);
-    cut.rotation.x=Math.PI/2;
-    pieces.push(cut);
-   }
-
-   const core=tube051D(g,x,y,z+1.775,.201,.026,.201,
-    0xab7643,logGeo051D);
-   core.rotation.x=Math.PI/2;
-   pieces.push(core);
-
-   logs.push(pieces);
-  }
-
-  const stonePile=[];
-
-  for(let i=0;i<24;i++){
-   const layer=Math.floor(i/8),n=i%8;
-   const x=1.03+(n%4)*.76+(layer%2)*.08;
-   const z=2.08+Math.floor(n/4)*.85;
-
-   const stone=shape051D(g,x,.44+layer*.56,z,
-    .438,.35,.436,
-    [0x909c99,0x7b8785,0xa1aaa3][i%3]);
-
-   stone.rotation.y=i*1.91;
-   stone.rotation.z=.08*Math.sin(i);
-   stonePile.push(stone);
-  }
-
-  const fishModels=[];
-
-  for(let i=0;i<3;i++){
-   const x=-1.18-i*1.12,z=2.47;
-   tube051D(g,x,.61,z,.87,.98,.87,0x996a40,logGeo051D);
-
-   for(const y of [.25,.92]){
-    tube051D(g,x,y,z,.95,.093,.95,0x545650,logGeo051D);
-   }
-
-   tube051D(g,x,1.12,z,.83,.045,.83,0x55422e,logGeo051D);
-
-   for(let j=0;j<3;j++){
-    const fish=shape051D(g,x+.06*Math.sin(j*2.1),
-     1.17+j*.082,z+(j-1)*.145,
-     .285,.105,.104,
-     j%2?0x9ec4c5:0x749daa);
-
-    fish.rotation.y=j*.62;
-    fishModels.push(fish);
-   }
-  }
-
-  const site={
-   g,tribe,
-   x:p.entranceX,z:p.entranceZ,
-   y:terrain(p.entranceX,p.entranceZ),
-   cx:p.x,cz:p.z,
-   buildingRadius:p.r,
-   radius:1.65,
-   flag,grain,logs,stonePile,fishModels,
-   pickupX:p.pickupX,pickupZ:p.pickupZ,
-   dx:p.dx,dz:p.dz,
-   pile:[]
+function adultSnapshot056B(){
+  const s=adultState056B();
+  if(!s.members.length)return undefined;
+  return {
+    version:1,
+    members:s.members.map(p=>({
+      id:p.id,
+      origin:{...p.origin056B},
+      agent:packAgent050(p.agent)
+    }))
   };
+}
 
-  storage051D.sites[tribe]=site;
-  return site;
- }
+function adultCreate056B(c,position,job){
+  const s=adultState056B();
+  const id=civ051.people.length;
+  if(id!==humans050.length+s.members.length)
+    throw Error("正式名冊與新世代名冊不同步。");
+  const v=villages051[c.tribe];
+  if(!v)throw Error("找不到所屬村莊。");
+  const before=agents.length;
+  let a=null,badge=null;
+  try{
+    a=createVillager(v);
+    if(!a||agents.length!==before+1||agents[before]!==a||
+       a.type!=="human"||!a.g)
+      throw Error("未能建立唯一正式村民模型。");
+    if(tribeOf051(a)!==c.tribe)
+      throw Error("新模型所屬村莊不符。");
+    restoreAgent050(a,position);
+    const template=civ051.people.find(p=>
+      p.tribe===c.tribe&&p.badge&&p.agent?.g
+    );
+    if(!template)throw Error("找不到職業標記模板。");
+    badge=template.badge.clone();
+    badge.material=badgeMaterials051[job];
+    badge.visible=false;
+    if(!template.badge.parent)throw Error("職業標記尚未初始化。");
+    template.badge.parent.add(badge);
+    const p={
+      agent:a,id,tribe:c.tribe,job,
+      name:c.name,hunger:80,energy:90,
+      activity:"成年生活",lastMeal:-1,
+      badge,height:template.height,
+      origin056B:{...c}
+    };
+    a.health=100;
+    civ051.people.push(p);
+    s.members.push(p);
+    return p;
+  }catch(e){
+    if(badge?.parent)badge.parent.remove(badge);
+    while(agents.length>before){
+      const x=agents.pop();
+      if(x?.g?.parent)x.g.parent.remove(x.g);
+    }
+    throw e;
+  }
+}
 
- function inStore051D(item,store){
-  if(!store||!item)return false;
+function adultRemove056B(p){
+  const s=adultState056B();
+  if(civ051.people.at(-1)!==p||s.members.at(-1)!==p)
+    throw Error("新增村民移除順序錯誤。");
+  const a=p.agent;
+  const equip=labor051B.equipment.get(p);
+  if(equip?.root?.parent)equip.root.parent.remove(equip.root);
+  labor051B.equipment.delete(p);
+  const meal=meals051G4.records.get(p);
+  if(meal?.model?.parent)meal.model.parent.remove(meal.model);
+  for(const map of [
+    meals051G4.records,home051G3.records,
+    leisure051G5.records,emotion052.records,
+    witness052B.records,faith052C.records
+  ])map.delete(p);
+  for(const map of [
+    meals051G4.byAgent,home051G3.peopleByAgent,
+    leisure051G5.byAgent,emotion052.byAgent
+  ])map.delete(a);
+  leisure051G5.byId.delete(p.id);
+  const idx=agents.indexOf(a);
+  if(idx<0)throw Error("行動代理遺失。");
+  agents.splice(idx,1);
+  if(p.badge?.parent)p.badge.parent.remove(p.badge);
+  if(a.g?.parent)a.g.parent.remove(a.g);
+  civ051.people.pop();
+  s.members.pop();
+}
 
-  return Math.hypot(item.x-store.cx,item.z-store.cz)
-   <=store.buildingRadius+.12||
-   Math.hy
+funct

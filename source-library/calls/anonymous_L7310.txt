@@ -1,0 +1,12 @@
+Function: anonymous_L7310
+File ID: anonymous_L7310
+Kind: ArrowFunctionExpression
+Lines: 7310-7314
+Parent: startDivinity
+Bytes: 82
+Parts: 1
+
+Direct call names:
+measure047
+
+Possible callers by name:

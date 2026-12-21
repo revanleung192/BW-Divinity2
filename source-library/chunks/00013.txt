@@ -1,3 +1,5 @@
+push(arm);
+  }
   return {visual,body,head,legs,arms};
  }
  function humanAnimation051G6(a,dt){
@@ -133,4 +135,4 @@ class CharacterAnimation{
     a.blue.emissiveIntensity=1.15+.25*Math.sin(t*2.8)+howl*2.4+joy;
     a.ears.forEach((ear,i)=>{
      const side=i===0?-1:1;
-     ear.rotation.z=side*(.08*Ma
+     ear.rotation

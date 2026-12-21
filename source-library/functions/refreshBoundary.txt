@@ -1,0 +1,8 @@
+function refreshBoundary(){
+  try{
+   const pts=domainPoints070();
+   const b=Array.from(pts,p=>({x:p.x,z:p.z}));
+   if(b.length>=3&&b.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.z)))boundary=b;
+   else boundary=[];
+  }catch(e){boundary=[];}
+ }

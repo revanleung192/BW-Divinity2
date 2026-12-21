@@ -1,7 +1,7 @@
 Function: validateEmotions052
 File ID: validateEmotions052
 Kind: FunctionDeclaration
-Lines: 19296-19361
+Lines: 19996-20061
 Parent: startDivinity
 Bytes: 2253
 Parts: 1
@@ -16,7 +16,7 @@ validateFaith052C
 validateWitness052B
 
 Possible callers by name:
-anonymous_L30838
-anonymous_L30844
+anonymous_L31538
+anonymous_L31544
 restoreEmotions052
 validateCiv051

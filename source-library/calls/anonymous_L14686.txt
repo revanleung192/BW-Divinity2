@@ -1,0 +1,11 @@
+Function: anonymous_L14686
+File ID: anonymous_L14686
+Kind: ArrowFunctionExpression
+Lines: 14686-14686
+Parent: renderOriginalLife052A
+Bytes: 17
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

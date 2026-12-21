@@ -1,7 +1,7 @@
 Function: quotaOpen056A
 File ID: quotaOpen056A
 Kind: FunctionDeclaration
-Lines: 34600-34840
+Lines: 35085-35325
 Parent: startDivinity
 Bytes: 9537
 Parts: 3
@@ -28,5 +28,5 @@ render
 setInterval
 
 Possible callers by name:
-onclick__20
-onclick__21
+onclick__24
+onclick__25

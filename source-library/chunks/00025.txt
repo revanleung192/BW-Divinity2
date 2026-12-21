@@ -1,3 +1,4 @@
+nd.happiness-7);
    setSpiritAction("alert","警戒四周",5);
   }
  }
@@ -179,4 +180,4 @@ beastRing.scale.setScalar(beast.radius);
 debugGroup.add(beastRing);
 
 const debugPath=new THREE.Line(
- new THREE.BufferGeomet
+ new T

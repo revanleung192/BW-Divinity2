@@ -1,7 +1,7 @@
 Function: restoreLabor051B
 File ID: restoreLabor051B
 Kind: FunctionDeclaration
-Lines: 12458-12498
+Lines: 13158-13198
 Parent: startDivinity
 Bytes: 984
 Parts: 1

@@ -1,0 +1,12 @@
+Function: anonymous_L23336
+File ID: anonymous_L23336
+Kind: ArrowFunctionExpression
+Lines: 23336-23336
+Parent: guardianRoute052D
+Bytes: 36
+Parts: 1
+
+Direct call names:
+guardianClear052D
+
+Possible callers by name:

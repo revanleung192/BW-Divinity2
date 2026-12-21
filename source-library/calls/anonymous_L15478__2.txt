@@ -1,0 +1,12 @@
+Function: anonymous_L15478
+File ID: anonymous_L15478__2
+Kind: ArrowFunctionExpression
+Lines: 15478-15478
+Parent: restoreTimber051G1
+Bytes: 21
+Parts: 1
+
+Direct call names:
+treeKey051B
+
+Possible callers by name:

@@ -1,0 +1,12 @@
+Function: anonymous_L14544
+File ID: anonymous_L14544
+Kind: ArrowFunctionExpression
+Lines: 14544-14551
+Parent: snapshotLife051G
+Bytes: 170
+Parts: 1
+
+Direct call names:
+.map
+
+Possible callers by name:

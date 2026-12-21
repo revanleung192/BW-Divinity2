@@ -1,0 +1,12 @@
+Function: anonymous_L20763
+File ID: anonymous_L20763
+Kind: ArrowFunctionExpression
+Lines: 20763-20763
+Parent: uiOverview052A
+Bytes: 45
+Parts: 1
+
+Direct call names:
+.get
+
+Possible callers by name:

@@ -1,7 +1,7 @@
 Function: updateWorker051A
 File ID: updateWorker051A
 Kind: FunctionDeclaration
-Lines: 11239-11370
+Lines: 11939-12070
 Parent: startDivinity
 Bytes: 2726
 Parts: 1

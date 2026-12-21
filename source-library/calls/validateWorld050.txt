@@ -1,7 +1,7 @@
 Function: validateWorld050
 File ID: validateWorld050
 Kind: FunctionDeclaration
-Lines: 8524-8707
+Lines: 9224-9407
 Parent: startDivinity
 Bytes: 6527
 Parts: 2
@@ -23,8 +23,8 @@ validateCiv051
 
 Possible callers by name:
 adultPromote056B
-anonymous_L9207
-anonymous_L9291
+anonymous_L9907
+anonymous_L9991
 applyWorld050
 exportWorld050
 loadWorld050

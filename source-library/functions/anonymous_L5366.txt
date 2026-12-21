@@ -1,0 +1,5 @@
+f=>{
+    const dx=Math.max(0,Math.abs(f.x-p.x)-3.25);
+    const dz=Math.max(0,Math.abs(f.z-p.z)-2.4);
+    return Math.hypot(dx,dz)<spec.r+.3;
+   }

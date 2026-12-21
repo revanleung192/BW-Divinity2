@@ -1,1 +1,1 @@
-ev=>{ev.stopPropagation();try{fn()}catch(error){warn(error)}}
+()=>ui.placing?closePlacement():startPlacement()

@@ -1,0 +1,14 @@
+Function: anonymous_L14489
+File ID: anonymous_L14489
+Kind: ArrowFunctionExpression
+Lines: 14489-14494
+Parent: lifeEntries051G
+Bytes: 158
+Parts: 1
+
+Direct call names:
+.get
+.set
+String
+
+Possible callers by name:

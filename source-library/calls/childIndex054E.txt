@@ -1,7 +1,7 @@
 Function: childIndex054E
 File ID: childIndex054E
 Kind: FunctionDeclaration
-Lines: 31647-31649
+Lines: 32347-32349
 Parent: startDivinity
 Bytes: 78
 Parts: 1
@@ -9,5 +9,5 @@ Parts: 1
 Direct call names:
 
 Possible callers by name:
-anonymous_L32486
+anonymous_L33186
 updateNewLife054E

@@ -1,204 +1,153 @@
-th*.34,leg*.92,width*.36);
-
-    add(l,"box",0x45372c,0,-leg*.93,.023,
-     width*.37,leg*.15,width*.49);
-
-    limbs.push(l);
-   }
-
-   add(body,"box",cloth,0,leg+torso*.5,0,
-    width,torso,width*.72);
-
-   const headY=leg+torso+head*.85;
-
-   add(body,"head",skin,0,headY,0,
-    head,head*1.05,head*.94);
-
-   add(body,"head",hair,0,headY+head*.48,-head*.12,
-    head*1.02,head*.72,head*.97);
-
-   if(c.sex==="F"){
-    add(body,"head",hair,0,headY+head*.08,-head*.76,
-     head*.85,head*.72,head*.42);
-   }
-
-   for(const sign of [-1,1]){
-    add(body,"box",0x32271f,
-     sign*head*.33,headY+head*.035,head*.86,
-     head*.12,head*.15,head*.13);
-
-    const arm=new THREE.Group();
-
-    arm.position.set(sign*width*.62,leg+torso*.87,0);
-    body.add(arm);
-
-    add(arm,"box",cloth,0,-torso*.25,0,
-     width*.26,torso*.55,width*.30);
-
-    add(arm,"box",skin,0,-torso*.72,0,
-     width*.235,torso*.43,width*.26);
-
-    arms.push(arm);
-   }
+ment.createElement("a");
+    a.href=url;a.download="Divinity_056b_P1_Test.txt";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+  });
+  const close=button("關閉",()=>overlay.remove());
+  panel.append(title,report,actions);
+  overlay.appendChild(panel);
+  for(const ev of ["pointerdown","pointerup","pointermove","mousedown",
+    "mouseup","click","dblclick","wheel","contextmenu","keyup"]){
+    overlay.addEventListener(ev,e=>e.stopPropagation());
   }
+  overlay.addEventListener("keydown",e=>{
+    e.stopPropagation();
+    if(e.key==="Escape")overlay.remove();
+  });
+  overlay.addEventListener("click",e=>{
+    if(e.target===overlay)overlay.remove();
+  });
+  document.body.appendChild(overlay);
+  close.focus();
+}
 
-  root.visible=false;
-  w.root.add(root);
-
-  return {
-   root,body,limbs,arms,index,
-   target:null,
-   home:null,
-   floor:0,
-   wait:0,
-   phase:seedLife054B(c.serial,115)*6.28,
-   active:false,
-   activity:"在住宅內休息"
+function populationButton056BP1(root){
+  const btn=document.createElement("button");
+  btn.type="button";
+  btn.textContent="🧪 人口接口測試 · P1";
+  btn.style.cssText=
+    "display:block;width:100%;padding:9px;margin:6px 0;"+
+    "cursor:pointer;background:#244a42;color:#d4e9d8;"+
+    "border:1px solid #638a77;border-radius:7px;font-size:12px";
+  btn.onclick=e=>{
+    e.stopPropagation();showPopulationTest056BP1();
   };
- }
+  root.appendChild(btn);
+}
+window.addEventListener('keydown',function(e){if(e.code!=='KeyU'||!e.altKey||!e.shiftKey||e.ctrlKey||e.metaKey||e.repeat)return;if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;if(typeof memory050!=='undefined'&&memory050?.open)return;e.preventDefault();showPopulationTest056BP1();});
 
- function childSafe054E(x,z){
-  if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+function progressRelation054B(p,q,r){
+  const g=getGeneration054B();
+  const a=lifeRecord054B(p),b=lifeRecord054B(q);
 
-  const y=terrain(x,z);
+  if(!a||!b)return;
 
-  return Number.isFinite(y)&&y>.60&&y<25&&
-   !blocked(x,z,.24);
- }
+  const adult=currentAge054B(a)>=18&&currentAge054B(b)>=18;
+  const compatible=adult&&a.sex!==b.sex&&p.tribe===q.tribe&&!kinGuard056BP1(p,q);
 
- function safeSegment054E(a,b){
-  const d=Math.hypot(a.x-b.x,a.z-b.z);
-  const n=Math.max(1,Math.ceil(d/.28));
-
-  let previous=terrain(a.x,a.z);
-
-  for(let i=1;i<=n;i++){
-   const f=i/n;
-   const x=a.x+(b.x-a.x)*f;
-   const z=a.z+(b.z-a.z)*f;
-
-   if(!childSafe054E(x,z))return false;
-
-   const y=terrain(x,z);
-   if(Math.abs(previous-y)>.20)return false;
-   previous=y;
+  if(r.last!==g.day){
+   r.last=g.day;
+   r.today=0;
   }
 
-  return true;
- }
+  const chatting=/聊天|交談|社交|談話/.test(
+   String(p.activity||"")+" "+String(q.activity||"")
+  );
 
- function childPoint054E(home,angle,distance){
-  return {
-   x:home.x+Math.sin(angle)*distance,
-   z:home.z+Math.cos(angle)*distance
-  };
- }
+  const amount=chatting?2.0:.48;
+  const gain=Math.max(0,Math.min(amount,20-r.today));
 
- function entrance054E(home,c){
-  const offset=(seedLife054B(c.serial,122)-.5)*.62;
+  if(gain>0){
+   const before=r.friendship;
 
-  for(const side of [offset,0,.42,-.42,.80,-.80]){
-   const p=childPoint054E(home,home.angle+side,3.18);
+   r.friendship=Math.min(100,r.friendship+gain);
+   r.today+=gain;
+   r.contacts++;
 
-   if(childSafe054E(p.x,p.z))return p;
-  }
-
-  return null;
- }
-
- function childTarget054E(h,m,c){
-  const radius=[3.4,5,7,9,10][m.index];
-  const a=m.root.position;
-
-  for(let i=0;i<8;i++){
-   const angle=h.angle+(Math.random()-.5)*2.70;
-   const distance=2.95+Math.random()*(radius-2.95);
-   const p=childPoint054E(h,angle,distance);
-
-   if(Math.hypot(a.x-p.x,a.z-p.z)<.40)continue;
-   if(!safeSegment054E(a,p))continue;
-
-   let occupied=false;
-
-   for(const other of lifeWorld054E().models.values()){
-    if(other===m||!other.root.visible)continue;
-    const q=other.root.position;
-
-    if(Math.hypot(q.x-p.x,q.z-p.z)<.55){
-     occupied=true;
-     break;
-    }
+   if(before<45&&r.friendship>=45){
+    eventLife054B(
+     p.tribe,
+     "👥 "+lifeName054B(p)+" 與 "+lifeName054B(q)+" 成為朋友。",
+     [p,q]
+    );
    }
 
-   if(!occupied)return p;
+   if(compatible&&
+      (a.partner===null||a.partner===q.id)&&
+      (b.partner===null||b.partner===p.id)){
+    const factor=compatibility054B(p.id,q.id);
+
+    r.ab=Math.min(100,r.ab+gain*factor*
+     (.79+.28*seedLife054B(r.a,r.b+30)));
+
+    r.ba=Math.min(100,r.ba+gain*factor*
+     (.79+.28*seedLife054B(r.b,r.a+30)));
+   }
   }
 
-  return null;
- }
+  if(!compatible)return;
 
- function updateChild054E(c,m,h,dt,hour){
-  const night=hour<5||hour>=19;
+  if(r.status===0&&
+     a.partner===null&&b.partner===null&&
+     r.friendship>=55&&r.ab>=58&&r.ba>=58&&
+     g.day-r.first>=2){
+   a.partner=q.id;
+   b.partner=p.id;
+   r.status=1;
+   r.since=g.day;
 
-  if(!h||night){
-   m.root.visible=false;
-   m.active=false;
-   m.target=null;
-   m.activity=h?"在住宅內休息":"等待家庭住所";
+   eventLife054B(
+    p.tribe,
+    "❤️ "+lifeName054B(p)+" 與 "+lifeName054B(q)+" 成為戀人。",
+    [p,q],true
+   );
+
+   spawnHeart054B(p,q);
+   r.heartCooldown=g.effectTimer+25;
    return;
   }
 
-  if(!m.active||m.home!==h.key){
-   const p=entrance054E(h,c);
+  if(r.status===1&&
+     a.partner===q.id&&b.partner===p.id&&
+     g.day-r.since>=3&&
+     r.friendship>=78&&r.ab>=80&&r.ba>=80){
 
-   if(!p){
-    m.root.visible=false;
-    m.activity="等待安全住宅入口";
-    return;
-   }
+   const family=g.nextFamily++;
 
-   m.root.position.set(p.x,terrain(p.x,p.z),p.z);
-   m.home=h.key;
-   m.active=true;
-   m.root.visible=true;
-   m.target=null;
-   m.wait=1+Math.random()*3;
-  }
+   a.family=family;
+   b.family=family;
 
-  const pos=m.root.position;
-  const w=lifeWorld054E();
+   r.family=family;
+   r.status=2;
+   r.since=g.day;
 
-  if(m.index===0){
-   m.body.position.y=.015*Math.sin(w.clock*2.3+m.phase);
-   m.activity="在住宅附近休息";
-   m.root.rotation.y=h.angle;
+   eventLife054B(
+    p.tribe,
+    "💍 "+lifeName054B(p)+" 與 "+lifeName054B(q)+" 結為伴侶。",
+    [p,q],true
+   );
+
+   spawnHeart054B(p,q);
+   r.heartCooldown=g.effectTimer+30;
    return;
   }
 
-  const noon=hour>=12&&hour<14;
-  const evening=hour>=17;
-
-  if(noon){
-   m.target=null;
-   m.activity="午間休息";
-   m.wait=1;
+  if(r.status>0&&g.effectTimer>=r.heartCooldown&&
+     Math.random()<.075){
+   spawnHeart054B(p,q);
+   r.heartCooldown=g.effectTimer+35;
   }
+ }
 
-  if(!m.target&&!noon){
-   m.wait-=dt;
+ function socialTick054B(){
+  const groups=[[],[]];
 
-   if(m.wait<=0){
-    if(evening){
-     const door=entrance054E(h,c);
-
-     if(door&&safeSegment054E(pos,door))m.target=door;
-    }else{
-     m.target=childTarget054E(h,m,c);
-    }
-
-    m.wait=1.5+Math.random()*4;
+  for(const p of civ051.people){
+   if((p.tribe===0||p.tribe===1)&&eligibleSocial054B(p)){
+    groups[p.tribe].push(p);
    }
   }
 
-  let moving=false;
-
- 
+  for(const people of groups){
+   for(let i=0;i<people.length;i++){
+    for

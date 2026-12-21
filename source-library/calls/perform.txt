@@ -1,0 +1,33 @@
+Function: perform
+File ID: perform
+Kind: FunctionDeclaration
+Lines: 5619-5675
+Parent: createWonderSandbox110
+Bytes: 1671
+Parts: 1
+
+Direct call names:
+.add
+.includes
+.indexOf
+.max
+.min
+.push
+.set
+.splice
+blocked
+checkSite
+dispose
+farmland
+lightning
+model
+nearest
+particles
+pulse
+rainCloud
+refreshBoundary
+refreshFarm
+say
+
+Possible callers by name:
+pointerDown

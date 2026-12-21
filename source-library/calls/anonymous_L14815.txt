@@ -1,0 +1,11 @@
+Function: anonymous_L14815
+File ID: anonymous_L14815
+Kind: ArrowFunctionExpression
+Lines: 14815-14815
+Parent: updateLife051G
+Bytes: 38
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

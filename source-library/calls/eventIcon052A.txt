@@ -1,7 +1,7 @@
 Function: eventIcon052A
 File ID: eventIcon052A
 Kind: FunctionDeclaration
-Lines: 19716-19723
+Lines: 20416-20423
 Parent: startDivinity
 Bytes: 261
 Parts: 1

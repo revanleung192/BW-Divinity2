@@ -1,7 +1,7 @@
 Function: personalFaith052C
 File ID: personalFaith052C
 Kind: FunctionDeclaration
-Lines: 21252-21274
+Lines: 21952-21974
 Parent: startDivinity
 Bytes: 553
 Parts: 1
@@ -11,7 +11,7 @@ Direct call names:
 clampEmotion052
 
 Possible callers by name:
-anonymous_L21602
+anonymous_L22302
 completeFaith052C
 faithGoal052C
 personalPanelFaith052C

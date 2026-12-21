@@ -1,7 +1,7 @@
 Function: nativeRestore100B05
 File ID: nativeRestore100B05
 Kind: FunctionDeclaration
-Lines: 10048-10113
+Lines: 10748-10813
 Parent: startDivinity
 Bytes: 1899
 Parts: 1

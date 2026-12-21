@@ -1,0 +1,11 @@
+Function: anonymous_L6480
+File ID: anonymous_L6480
+Kind: ArrowFunctionExpression
+Lines: 6480-6480
+Parent: pickOriginal049
+Bytes: 6
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

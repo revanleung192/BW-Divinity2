@@ -1,0 +1,12 @@
+Function: anonymous_L28864
+File ID: anonymous_L28864
+Kind: ArrowFunctionExpression
+Lines: 28864-28867
+Parent: plot061
+Bytes: 92
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

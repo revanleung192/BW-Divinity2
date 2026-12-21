@@ -1,183 +1,160 @@
-054B(p,q,r);
+);
+   entrances.push(ending);
+  }
+
+  if(entrances.length<2)return;
+
+  const connected=[entrances[0]];
+  const waiting=entrances.slice(1);
+
+  while(waiting.length){
+   let choice=null;
+
+   for(const a of connected){
+    for(let i=0;i<waiting.length;i++){
+     const b=waiting[i];
+     const distance=Math.hypot(a.x-b.x,a.z-b.z);
+
+     if(!choice||distance<choice.distance){
+      choice={from:a,to:b,index:i,distance};
+     }
     }
    }
+
+   if(!choice)break;
+
+   connected.push(waiting.splice(choice.index,1)[0]);
+
+   settlement053D.queue.push({
+    tribe,from:choice.from,to:choice.to
+   });
   }
  }
 
- function keepCouple054B(r){
-  const p=r?.p;
+ function clearSettlement053D(){
+  for(const m of settlement053D.root.children.slice()){
+   settlement053D.root.remove(m);
 
-  if(!p)return false;
-
-  const life=lifeRecord054B(p);
-
-  if(!life||life.family===null||life.partner===null)return false;
-
-  const partner=personLife054B(life.partner);
-  const other=partner?homeRecord051G3(partner):null;
-
-  return !!(r.house&&other?.house===r.house);
- }
-
- function householdReady054B(r){
-  const a=r?.p?.agent;
-
-  return !!(r&&a&&!r.inside&&!r.hold&&
-   r.mode==="day"&&!a.grabbed046&&
-   !a.recovering047&&!a.sleeping051G3&&
-   !a.construction053A&&!a.praying052C&&
-   !a.reaction052A&&!unavailable051G3(a)&&
-   !hasTask051G3(r.p));
- }
-
- function joinHousehold054B(p,q,family){
-  const a=homeRecord051G3(p),b=homeRecord051G3(q);
-
-  if(!a||!b||!householdReady054B(a)||
-     !householdReady054B(b))return;
-
-  if(a.house&&a.house===b.house)return;
-
-  const available=home051G3.houses.filter(h=>{
-   if(h.tribe!==p.tribe)return false;
-
-   const need=(a.house===h?0:1)+(b.house===h?0:1);
-
-   return freeBed054H(h)>=need;
-  });
-
-  available.sort((u,v)=>{
-   const rank=h=>(h===a.house||h===b.house)?0:1;
-
-   return rank(u)-rank(v)||
-    u.residents.length-v.residents.length;
-  });
-
-  const target=available[0];
-
-  if(!target)return;
-
-  if(a.house&&!a.house.residents.includes(a))return;
-  if(b.house&&!b.house.residents.includes(b))return;
-  if(a.house!==target&&target.residents.includes(a))return;
-  if(b.house!==target&&target.residents.includes(b))return;
-
-  for(const r of [a,b]){
-   if(r.house===target)continue;
-
-   if(r.house){
-    const index=r.house.residents.indexOf(r);
-    r.house.residents.splice(index,1);
-   }
-
-   r.house=target;
-   target.residents.push(r);
+   if(m.userData.road053D)m.geometry.dispose();
   }
 
-  eventLife054B(
-   p.tribe,
-   "🏠 家庭 "+family+" 搬入住宅 "+target.number+"。",
-   [p,q],true
-  );
-
-  updateLights051G3(true);
+  settlement053D.queue.length=0;
+  settlement053D.active=null;
+  settlement053D.counts=[0,0];
+  settlement053D.skipped=[0,0];
  }
 
- function householdTick054B(){
-  const h=hour051();
+ function refreshSettlement053D(){
+  clearSettlement053D();
 
-  if(h<7||h>=18)return;
-
-  const g=getGeneration054B();
-
-  for(const relation of g.relations.values()){
-   if(relation.status!==2)continue;
-
-   const p=personLife054B(relation.a);
-   const q=personLife054B(relation.b);
-
-   if(!p||!q||p.tribe!==q.tribe)continue;
-
-   joinHousehold054B(p,q,relation.family);
+  for(const h of home051G3.houses){
+   decorateSettlement053D(h);
   }
+
+  queueRoads053D(0);
+  queueRoads053D(1);
  }
 
- function updateGenerations054B(dt){
-  if(!Number.isFinite(dt)||dt<=0||
-     state.paused||(document.hidden&&!living096?.active)||!home051G3.ready||
+ function updateSettlement053D(dt){
+  if(!home051G3.ready||settlement053D.disabled||
+     state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
      typeof memory050!=="undefined"&&memory050?.open)return;
 
-  const g=getGeneration054B();
-
   try{
-   initializeLife054B();
-   if(!g.ready)return;
+   settlement053D.timer+=Math.min(.15,dt);
 
-   const step=Math.min(.20,dt);
+   if(settlement053D.force||settlement053D.timer>=1.8){
+    settlement053D.timer=0;
 
-   advanceCalendar054B();
+    const signature=home051G3.houses.map(h=>
+     h.tribe+":"+h.key+":"+h.angle
+    ).join("|");
 
-   g.timer+=step;
-   g.housingTimer+=step;
-   g.effectTimer+=step;
-
-   updateHearts054B(step);
-
-   if(g.timer>=1.25){
-    g.timer=0;
-    socialTick054B();
+    if(settlement053D.force||
+       signature!==settlement053D.signature){
+     settlement053D.signature=signature;
+     settlement053D.force=false;
+     refreshSettlement053D();
+    }
    }
 
-   if(g.housingTimer>=6){
-    g.housingTimer=0;
-    householdTick054B();
+   if(!settlement053D.active&&settlement053D.queue.length){
+    const task=settlement053D.queue.shift();
+
+    settlement053D.active=roadJob053D(task);
+
+    if(!settlement053D.active){
+     settlement053D.skipped[task.tribe]++;
+     return;
+    }
+   }
+
+   const job=settlement053D.active;
+
+   if(job){
+    const result=advanceRoad053D(job,8);
+
+    if(result!==0){
+     const tribe=job.task.tribe;
+
+     if(result===1)settlement053D.counts[tribe]++;
+     else settlement053D.skipped[tribe]++;
+
+     settlement053D.active=null;
+    }
    }
 
   }catch(e){
-   const msg=String(e.message||e);
-
-   if(g.error!==msg)console.warn("DIVINITY generations",e);
-
-   g.error=msg;
+   settlement053D.disabled=true;
+   settlement053D.errors[0]=String(e.message||e);
+   console.warn("DIVINITY settlement presentation",e);
   }
  }
 
- function snapshotGenerations054B(){
-  initializeLife054B();
+ function settlementTime053D(value){
+  if(!Number.isFinite(value))return "舊世界，時間未記錄";
 
-  const g=getGeneration054B();
+  const n=((value%24)+24)%24;
+  const minute=Math.floor(n*60);
 
-  if(!g.ready)return undefined;
-
-  return {
-   version:1,
-   day:g.day,
-   nextFamily:g.nextFamily,
-   people:Array.from(g.people.values()).map(p=>({
-    ...p,events:p.events.map(e=>({...e}))
-   })),
-   relations:Array.from(g.relations.values()).map(r=>{
-    const {heartCooldown,...record}=r;
-    return record;
-   }),
-   history:g.history.map(e=>({...e}))
-  };
+  return String(Math.floor(minute/60)).padStart(2,"0")+
+   ":"+String(minute%60).padStart(2,"0");
  }
 
- function validateGenerations054B(data,people){
-  if(data===undefined)return true;
+ function settlementOverview053D(nodes,line,text){
+  const homes=home051G3.houses.filter(h=>h.tribe===0);
+  const added=homes.filter(h=>h.dynamic053C);
 
-  const fail=s=>{throw Error("人生系統存檔無效："+s)};
-  const integer=(n,min,max)=>
-   Number.isSafeInteger(n)&&n>=min&&n<=max;
-  const score=n=>Number.isFinite(n)&&n>=0&&n<=100;
+  text("🏘️ 村莊發展","#e6ce98");
 
-  if(!data||data.version!==1||
-     !integer(data.day,0,10000000)||
-     !integer(data.nextFamily,1,10000000)||
-     !Array.isArray(people)||
-     !Array.isArray(data.people)||
-     data.people.length!==people.length||
-     !Array.isArray(data.relations)||
-     data.relations.length>people.length*(people.length-1)/2||
-     !Array.isArray(data.histo
+  line("初始住宅",(homes.length-added.length)+" 座");
+  line("自主興建住宅",added.length+" 座");
+  line("空置住宅",homes.filter(h=>!h.residents.length).length+" 座");
+  line("住宅連接道路",settlement053D.counts[0]+" 條");
+
+  const pending=settlement053D.queue.filter(t=>t.tribe===0).length+
+   (settlement053D.active?.task.tribe===0?1:0);
+
+  if(pending)line("正在規劃道路",pending+" 條");
+
+  if(settlement053D.skipped[0]){
+   line("未能安全連接",settlement053D.skipped[0]+" 條");
+  }
+
+  if(settlement053D.errors[0]){
+   text("村莊環境提示："+settlement053D.errors[0],"#e7a881");
+  }
+
+  const details=document.createElement("details");
+  details.style.cssText=
+   "margin:8px 0;padding:9px;border:1px solid #a9bc8944;border-radius:9px";
+
+  const summary=document.createElement("summary");
+  summary.style.cssText="cursor:pointer;color:#e4c88c;font-size:12px";
+  summary.textContent="📜 文明建築歷史（"+added.length+"）";
+
+  details.appendChild(summary);
+
+  for(const h of added.slice().reverse()){
+   const record=document.createEl

@@ -1,0 +1,12 @@
+Function: anonymous_L20043
+File ID: anonymous_L20043
+Kind: ArrowFunctionExpression
+Lines: 20043-20045
+Parent: anonymous_L20030
+Bytes: 79
+Parts: 1
+
+Direct call names:
+.isSafeInteger
+
+Possible callers by name:

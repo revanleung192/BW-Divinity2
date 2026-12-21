@@ -1,0 +1,15 @@
+Function: anonymous_L24645
+File ID: anonymous_L24645
+Kind: ArrowFunctionExpression
+Lines: 24645-24648
+Parent: drawQueue
+Bytes: 87
+Parts: 1
+
+Direct call names:
+.indexOf
+.splice
+drawQueue
+removeVisual
+
+Possible callers by name:

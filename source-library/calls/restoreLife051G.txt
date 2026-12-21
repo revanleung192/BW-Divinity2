@@ -1,7 +1,7 @@
 Function: restoreLife051G
 File ID: restoreLife051G
 Kind: FunctionDeclaration
-Lines: 13886-13905
+Lines: 14586-14605
 Parent: startDivinity
 Bytes: 588
 Parts: 1

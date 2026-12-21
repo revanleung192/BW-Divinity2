@@ -1,14 +1,13 @@
 Function: onclick
 File ID: onclick__14
 Kind: ArrowFunctionExpression
-Lines: 25813-25813
-Parent: button__2
-Bytes: 61
+Lines: 24785-24785
+Parent: prepare
+Bytes: 48
 Parts: 1
 
 Direct call names:
-.stopPropagation
-fn
-warn
+closePlacement
+startPlacement
 
 Possible callers by name:

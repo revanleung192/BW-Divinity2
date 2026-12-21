@@ -1,7 +1,7 @@
 Function: friendWeight052B
 File ID: friendWeight052B
 Kind: FunctionDeclaration
-Lines: 20472-20478
+Lines: 21172-21178
 Parent: startDivinity
 Bytes: 134
 Parts: 1

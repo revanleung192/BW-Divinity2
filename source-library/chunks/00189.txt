@@ -1,189 +1,184 @@
-rrors[0],"#efae8a");
+
+ const used=constructionUsed053B(site);
+ pr.model.setProgress(progress);
+ if(previous.wood!==used.wood||previous.stone!==used.stone){
+  site.visualKey="";
+  refreshSupplyVisual053A(site);
+ }
+ for(const j of active)
+  j.p.activity="住宅施工："+buildingStage053B(progress);
+ build053B.status[tribe]="協作施工 · "+n+"人 · "+
+  Math.round(wfBuilderRates[n]*100)+"%";
+ if(pr.seconds>=build053B.seconds){
+  pr.completed=true;
+  pr.model.setProgress(100);
+  for(const j of crew)stopBuilder053B(j.p);
+  build053B.status[tribe]="住宅施工完成，正在安全登記";
+  if(tribe===0)notify("🏠 新住宅施工完成，正在進行落成檢查。");
+ }
+}
+
+function builderPose053B(a,target){
+  const j=a.builder053B;
+
+  if(!j||j.phase!=="work"||
+     a.grabbed046||a.recovering047||
+     a.sleeping051G3)return;
+
+  const swing=a.buildSwing053B||0;
+
+  target.x0=-.36;
+  target.x1=-.65-swing*1.26;
+  target.z0=.12;
+  target.z1=-.16;
+  target.head=.12+swing*.09;
+ }
+
+ function updateBuilder053B(p,j,dt){
+  const a=p.agent;
+  const site=supply053A.sites[j.tribe];
+  const pr=build053B.projects[j.tribe];
+
+  if(!pr||pr.site!==j.site||site!==j.site||
+     pr.completed||p.tribe!==j.tribe||
+     site.wood<12||
+     !eligibleBuilder053B(p)){
+   stopBuilder053B(p);
+   return;
   }
+
+  j.age+=dt;
+
+  if(j.phase==="walk"){
+   if(j.age>travelBudget074(j,a,Math.max(.8,(a.speed||1.5)*.90),55)){
+    stopBuilder053B(p);
+    return;
+   }
+
+   const result=moveLeisure051G5(
+    j,dt,Math.max(.8,(a.speed||1.5)*.90),.62
+   );
+
+   p.activity="前往住宅工地";
+
+   if(result<0){
+    stopBuilder053B(p);
+    return;
+   }
+
+   if(result!==1)return;
+
+   if(Math.hypot(a.x-j.target.x,a.z-j.target.z)>.82){
+    stopBuilder053B(p);
+    return;
+   }
+
+   j.phase="work";
+   j.age=0;
+
+   j.hammer=hammer053B();
+   j.hammer.position.set(.33,1.03,.40);
+   a.g.add(j.hammer);
+
+   a.path=[];
+   a.target=null;
+
+   build053B.status[j.tribe]="正在進行住宅施工";
+   return;
+  }
+
+  const distance=Math.hypot(a.x-site.x,a.z-site.z);
+
+  if(distance<1.7||distance>3.75||
+     Math.hypot(a.x-j.target.x,a.z-j.target.z)>.94){
+   stopBuilder053B(p);
+   return;
+  }
+
+  a.g.rotation.y=Math.atan2(site.x-a.x,site.z-a.z);
+
+  /* Shared project progress */
+
+  const oldCycle=Math.floor(j.swing/(Math.PI*2));
+
+  j.swing+=dt*5.1;
+
+  const swing=.5+.5*Math.sin(j.swing);
+
+  a.buildSwing053B=swing;
+
+  if(j.hammer){
+   j.hammer.rotation.x=.48+1.67*(1-swing);
+   j.hammer.rotation.z=-.13;
+   j.hammer.position.y=.94+swing*.30;
+   j.hammer.position.z=.40+(1-swing)*.17;
+  }
+
+  if(Math.floor(j.swing/(Math.PI*2))!==oldCycle){
+   emitDust053B(j);
+  }
+
+  
  }
 
+ function updateBuild053B(dt){
+    try{bootInstant059();}
+    catch(e){console.warn("Instant village initialization",e);}
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     typeof memory050!=="undefined"&&memory050?.open)return;
 
-// DIVINITY_GROWING_SETTLEMENTS_053D
+  if(!home051G3.ready)return;
 
- const settlement053D={
-  root:new THREE.Group(),
-  signature:"",
-  timer:0,
-  force:true,
-  queue:[],
-  active:null,
-  counts:[0,0],
-  skipped:[0,0],
-  errors:["",""],
-  disabled:false
- };
+  const step=Math.min(.15,dt);
 
- settlement053D.root.name="Growing settlements 053D";
- scene.add(settlement053D.root);
+  updateDust053B(step);
+  updateVillage058(step);
 
- const settlementGeometry053D={
-  box:new THREE.BoxGeometry(1,1,1),
-  log:new THREE.CylinderGeometry(.085,.095,.63,7),
-  barrel:new THREE.CylinderGeometry(.205,.195,.51,8),
-  ring:new THREE.CylinderGeometry(.216,.216,.038,8)
- };
+  for(let i=0;i<2;i++){
+   const pr=build053B.projects[i];
 
- const settlementMaterials053D={
-  stone:new THREE.MeshStandardMaterial({
-   color:0x968a74,roughness:1,flatShading:true
-  }),
-  soil:new THREE.MeshStandardMaterial({
-   color:0xa78a5c,roughness:1,flatShading:true,
-   side:THREE.DoubleSide,polygonOffset:true,
-   polygonOffsetFactor:-2,polygonOffsetUnits:-2
-  }),
-  wood:new THREE.MeshStandardMaterial({
-   color:0x865634,roughness:1,flatShading:true
-  }),
-  barrel:new THREE.MeshStandardMaterial({
-   color:0x99683c,roughness:1,flatShading:true
-  }),
-  iron:new THREE.MeshStandardMaterial({
-   color:0x5c5a50,roughness:.9,flatShading:true
-  })
- };
+   if(pr&&pr.site!==supply053A.sites[i]){
+    destroyBuild053B(i);
+   }
+  }
 
- function stableSettlement053D(x,z){
-  const n=Math.sin(
-   Math.round(x*100)*12.9898+
-   Math.round(z*100)*78.233
-  )*43758.5453;
+  for(const [p,j] of Array.from(build053B.jobs)){
+   try{
+    updateBuilder053B(p,j,step);
+   }catch(e){
+    stopBuilder053B(p);
+    build053B.errors[j.tribe]=String(e.message||e);
+    console.warn("Builder work",e);
+   }
+  }
 
-  return n-Math.floor(n);
- }
-
- function localSettlement053D(h,u,v){
-  return {
-   x:h.x+u*Math.cos(h.angle)+v*Math.sin(h.angle),
-   z:h.z-u*Math.sin(h.angle)+v*Math.cos(h.angle)
-  };
- }
-
- function propSettlement053D(h,geometry,material,u,v,
-  height,sx=1,sy=1,sz=1){
-  const point=localSettlement053D(h,u,v);
-  const y=terrain(point.x,point.z);
-
-  if(!Number.isFinite(y))return null;
-
-  const m=new THREE.Mesh(
-   settlementGeometry053D[geometry],
-   settlementMaterials053D[material]
-  );
-
-  m.position.set(point.x,y+height,point.z);
-  m.rotation.y=h.angle;
-  m.scale.set(sx,sy,sz);
-
-  m.raycast=()=>{};
-  m.userData.fixed=true;
-  m.userData.settlement053D=true;
-  m.castShadow=geometry!=="box";
-  m.receiveShadow=true;
-
-  settlement053D.root.add(m);
-  return m;
- }
-
- function decorateSettlement053D(h){
-  propSettlement053D(h,"box","stone",0,1.34,.115,
-   .90,.23,.35);
-
-  propSettlement053D(h,"box","stone",0,1.66,.070,
-   1.03,.14,.32);
-
-  const variant=Math.floor(stableSettlement053D(h.x,h.z)*4);
-
-  if(variant===0||variant===2){
-   for(let i=0;i<3;i++){
-    const log=propSettlement053D(
-     h,"log","wood",
-     -1.53-(i===1?.17:0),
-     -.21,
-     i===2?.24:.09
-    );
-
-    if(log){
-     log.rotation.order="YXZ";
-     log.rotation.x=Math.PI/2;
+  for(let wfTribe=0;wfTribe<2;wfTribe++){
+     try{wfAdvanceBuild(wfTribe,step);}
+     catch(e){
+      build053B.errors[wfTribe]=String(e.message||e);
+      console.warn("Shared construction",e);
+     }
     }
-   }
-  }
+    build053B.timer+=step;
 
-  if(variant===1||variant===2){
-   propSettlement053D(h,"barrel","barrel",1.59,.43,.255);
+  if(build053B.timer>=1.10){
+   build053B.timer=0;
 
-   for(const y of [.105,.385]){
-    propSettlement053D(h,"ring","iron",1.59,.43,y);
+   const tribe=build053B.turn;
+   build053B.turn=1-tribe;
+
+   try{
+    assignBuilder053B(tribe);
+   }catch(e){
+    build053B.errors[tribe]=String(e.message||e);
+    console.warn("Builder assignment",e);
    }
   }
  }
 
- function roadSafe053D(x,z){
-  if(!Number.isFinite(x)||!Number.isFinite(z)||
-     Math.abs(x)>HW-1||Math.abs(z)>HH-1)return false;
+ function overviewBuild053B(nodes,line,text){
+  const site=supply053A.sites[0];
+  const pr=build053B.projects[0];
 
-  const y=terrain(x,z);
-
-  if(!Number.isFinite(y)||y<.72||y>25)return false;
-
-  return !blocked(x,z,.60);
- }
-
- function roadEdge053D(a,b){
-  const d=Math.hypot(a.x-b.x,a.z-b.z);
-  const n=Math.max(1,Math.ceil(d/.36));
-  let previous=terrain(a.x,a.z);
-
-  for(let i=1;i<=n;i++){
-   const f=i/n;
-   const x=a.x+(b.x-a.x)*f;
-   const z=a.z+(b.z-a.z)*f;
-
-   if(!roadSafe053D(x,z))return false;
-
-   const y=terrain(x,z);
-
-   if(Math.abs(y-previous)>.22)return false;
-   previous=y;
-  }
-
-  return true;
- }
-
- function buildRibbon053D(points,width=.80){
-  if(points.length<2)return false;
-
-  const samples=[];
-
-  for(let i=1;i<points.length;i++){
-   const a=points[i-1],b=points[i];
-   const distance=Math.hypot(b.x-a.x,b.z-a.z);
-
-   if(distance<.001)continue;
-
-   const count=Math.max(1,Math.ceil(distance/.44));
-
-   for(let j=0;j<count;j++){
-    const f=j/count;
-
-    samples.push({
-     x:a.x+(b.x-a.x)*f,
-     z:a.z+(b.z-a.z)*f
-    });
-   }
-  }
-
-  samples.push(points[points.length-1]);
-
-  if(samples.length<2)return false;
-
-  const positions=[],indices=[];
-
-  for(let i=0;i<samples.length;i++){
-   const 
+  

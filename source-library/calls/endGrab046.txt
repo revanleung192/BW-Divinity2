@@ -1,7 +1,7 @@
 Function: endGrab046
 File ID: endGrab046
 Kind: FunctionDeclaration
-Lines: 5650-5744
+Lines: 6350-6444
 Parent: startDivinity
 Bytes: 2293
 Parts: 1
@@ -32,11 +32,11 @@ terrain
 updatePointer
 
 Possible callers by name:
-anonymous_L5829
-anonymous_L5835
-anonymous_L5839
-anonymous_L5843
-anonymous_L5847
-anonymous_L5859
+anonymous_L6529
+anonymous_L6535
+anonymous_L6539
+anonymous_L6543
+anonymous_L6547
+anonymous_L6559
 settle047
 updateGrab046

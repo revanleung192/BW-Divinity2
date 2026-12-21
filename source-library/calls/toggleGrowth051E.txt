@@ -1,7 +1,7 @@
 Function: toggleGrowth051E
 File ID: toggleGrowth051E
 Kind: FunctionDeclaration
-Lines: 13579-13583
+Lines: 14279-14283
 Parent: startDivinity
 Bytes: 141
 Parts: 1
@@ -10,5 +10,5 @@ Direct call names:
 renderGrowth051E
 
 Possible callers by name:
-anonymous_L13596
-onclick__7
+anonymous_L14296
+onclick__11

@@ -1,0 +1,12 @@
+Function: anonymous_L9017
+File ID: anonymous_L9017
+Kind: ArrowFunctionExpression
+Lines: 9017-9017
+Parent: startDivinity
+Bytes: 28
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:

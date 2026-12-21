@@ -1,0 +1,13 @@
+Function: anonymous_L9558
+File ID: anonymous_L9558
+Kind: ArrowFunctionExpression
+Lines: 9558-9567
+Parent: applyWorld050
+Bytes: 236
+Parts: 1
+
+Direct call names:
+.set
+applyNumeric050
+
+Possible callers by name:

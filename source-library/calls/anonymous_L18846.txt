@@ -1,0 +1,11 @@
+Function: anonymous_L18846
+File ID: anonymous_L18846
+Kind: ArrowFunctionExpression
+Lines: 18846-18848
+Parent: snapshotLeisure051G5
+Bytes: 55
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

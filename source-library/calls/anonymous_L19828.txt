@@ -1,0 +1,11 @@
+Function: anonymous_L19828
+File ID: anonymous_L19828
+Kind: ArrowFunctionExpression
+Lines: 19828-19828
+Parent: emotionThunder052
+Bytes: 10
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

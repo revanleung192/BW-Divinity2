@@ -1,13 +1,19 @@
 Function: dispose
 File ID: dispose
 Kind: FunctionDeclaration
-Lines: 26728-26732
-Parent: buildHouseStages053B
-Bytes: 112
+Lines: 5164-5176
+Parent: createWonderSandbox110
+Bytes: 351
 Parts: 1
 
 Direct call names:
 .dispose
-.values
+.remove
+.traverse
 
 Possible callers by name:
+addTemporary
+clearMode
+perform
+shutdown
+tick

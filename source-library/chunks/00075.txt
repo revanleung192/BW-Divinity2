@@ -1,130 +1,183 @@
-otal:0,work:0,travel:0}));
- for(const p of civ051.people){
-  if(p.tribe!==0||!Number.isInteger(p.job)||p.job<0||p.job>3)continue;
-  const c=counts[p.job];
-  c.total++;
-  const task=p.job<2?labor051B.workers.get(p):industry051C.workers.get(p);
-  if(task?.phase==="work")c.work++;
-  if(task?.phase==="travel")c.travel++;
- }
- const labels=["🌾 農夫","🪓 伐木工","停用職業","🎣 漁夫"];
- let html='<div style="margin-top:12px;padding:10px;border:1px solid #c0a86a55;border-radius:8px;background:#102d3233">';
- html+='<div style="color:#e8ce94;margin-bottom:7px">文明生產效率</div>';
- html+='<table style="width:100%;font-size:12px;text-align:right;color:#cfdfcf"><tr><th style="text-align:left">職業</th><th>現有</th><th>工作</th><th>前往</th></tr>';
- counts.forEach((c,i)=>{
-  html+='<tr><td style="text-align:left">'+labels[i]+'</td><td>'+c.total+'</td><td style="color:#a7dfad">'+c.work+'</td><td>'+c.travel+'</td></tr>';
- });
- html+='</table>';
- const pending={stone:0,fish:0,wood:0};
- for(const item of looseCrops046){
-  if(owner051A(item)!==0)continue;
-  if(item.resource051C==="stone")pending.stone++;
-  else if(item.resource051C==="fish")pending.fish++;
-  else if(item.wood051B)pending.wood++;
- }
- html+='<div style="margin-top:8px;color:#bbd6ce">地面物資：木材 '+pending.wood+' · 魚獲 '+pending.fish+'</div>';
- if(pending.wood>=18||pending.fish>=12)
-  html+='<div style="color:#efc17c">物流積壓：部分生產暫停接單</div>';
- if(industry051C.reserves[0]<=0)
-  ;
- html+='</div>';
- return html;
-}
-
- function endLabor051B(p){
-  const task=labor051B.workers.get(p);
-  if(!task)return;
-
-  labor051B.claims.delete(task.key);
-  labor051B.workers.delete(p);
-
-  const a=p.agent;
-  a.path=[];
-  a.target=null;
-  a.wait=.22;
-
-  if(task.baseRotation){
-   a.g.rotation.x=task.baseRotation.x;
-   a.g.rotation.z=task.baseRotation.z;
-  }
- }
-
- function ownFarm051B(f,tribe){
-  if(f.faction==="player")return tribe===0;
-  if(f.faction==="enemy")return tribe===1;
-  return owner051A(f)===tribe;
- }
-
- function findFarmWork051B(p){
-  const a=p.agent;
-  const options=[];
-
-  farms.forEach((f,index)=>{
-   if(!ownFarm051B(f,p.tribe))return;
-   if(!Number.isFinite(f.growth)||f.growth<.999)return;
-   if(f.health<=0)return;
-   if(!Array.isArray(f.cells))return;
-
-   for(let i=0;i<f.cells.length;i++){
-    if(f.picked046?.has(i))continue;
-
-    const cell=f.cells[i];
-    if(!cell||!Number.isFinite(cell.x)||!Number.isFinite(cell.z))continue;
-
-    const x=f.x+cell.x;
-    const z=f.z+cell.z;
-    const key="farm:"+index+":"+i;
-    const distance=Math.hypot(a.x-x,a.z-z);
-
-    if(distance>35||labor051B.claims.has(key))continue;
-    options.push({kind:"farm",farm:f,index:i,x,z,key,distance});
+ function pop(){
+   const top=heap[0];
+   const end=heap.pop();
+   if(heap.length){
+    let i=0;
+    while(true){
+     let child=i*2+1;
+     if(child>=heap.length)break;
+     if(child+1<heap.length&&heap[child+1].score<heap[child].score)child++;
+     if(heap[child].score>=end.score)break;
+     heap[i]=heap[child];i=child;
+    }
+    heap[i]=end;
    }
-  });
-
-  options.sort((u,v)=>u.distance-v.distance);
-  return options.filter(o=>!wfFailed(wfLaborFailures,p,o.key)).slice(0,12);
- }
-
- function findWoodWork051B(p){
-if(!allowForest051G2(p))return [];
-
-  const a=p.agent;
-  const v=villages051[p.tribe];
-
-  if(!labor051B.warehouses[p.tribe])return [];
-  if(civ051.stocks[p.tribe].wood>=80)return [];
-
-  const existing=looseCrops046.filter(item=>item.wood051B&&
-   owner051A(item)===p.tribe).length;
-
-  if(existing>=18)return [];
-
-  const options=[];
-  const young=new Set(nature048.youngTrees.map(t=>t.obstacle));
-
-  for(const o of obstacles){
-   if(o.type!=="tree"||young.has(o))continue;
-     if(bannedTree051G1(o))continue;
-
-   const key="wood:"+treeKey051B(o);
-   const dist=Math.hypot(a.x-o.x,a.z-o.z);
-
-   if(dist>30||dist<.1)continue;
-   if(Math.hypot(v.x-o.x,v.z-o.z)>29)continue;
-   if(Math.hypot(
-    labor051B.warehouses[p.tribe].x-o.x,
-    labor051B.warehouses[p.tribe].z-o.z
-   )>27)continue;
-   if(owner051A(o)!==p.tribe)continue;
-   if(labor051B.claims.has(key))continue;
-
-   const until=labor051B.cooldown.get(key)||0;
-   if(until>labor051B.time)continue;
-
-   options.push({
-    kind:"wood",object:o,x:o.x,z:o.z,key,distance:dist
-   });
+   return top;
   }
 
-  options.sort((u,v)=>u.distance-v.distance);
-  return options.filter
+  start.score=distance;
+  push(start);best.set("0,0",0);
+
+  const dirs=[
+   [1,0],[-1,0],[0,1],[0,-1],
+   [1,1],[-1,1],[1,-1],[-1,-1]
+  ];
+
+  let attempts=0;
+
+  while(heap.length&&attempts++<850){
+   const n=pop();
+   const id=key(n.i,n.j);
+   if(closed.has(id))continue;
+   closed.add(id);
+
+   if(Math.hypot(n.x-target.x,n.z-target.z)<=reach){
+    const path=[];
+    let p=n;
+    while(p.parent){
+     path.push({x:p.x,z:p.z});
+     p=p.parent;
+    }
+    return path.reverse();
+   }
+
+   for(const [di,dj] of dirs){
+    const i=n.i+di,j=n.j+dj;
+    const k=key(i,j);
+    if(closed.has(k))continue;
+
+    const x=a.x+i*step,z=a.z+j*step;
+    const length=Math.hypot(di,dj)*step;
+    const cost=n.cost+length;
+
+    if(cost>distance*1.75+9)continue;
+    if(best.has(k)&&best.get(k)<=cost)continue;
+    if(!clearLine051A(n.x,n.z,x,z))continue;
+
+    const remaining=Math.hypot(x-target.x,z-target.z);
+    const next={i,j,x,z,cost,parent:n,score:cost+remaining};
+
+    best.set(k,cost);
+    push(next);
+   }
+  }
+  return null;
+ }
+
+ function assignWorker051A(p){
+if(p?.agent?.construction053A)return;
+
+if(p?.agent?.leisure051G5)return;
+
+if(mealBusy051G4(p))return;
+
+if(lockHome051G3(p))return;
+
+  const a=p.agent;
+  const depot=logistics051A.depots[p.tribe];
+
+  if(a.grabbed046||a.recovering047)return;
+    if(!depot&&!labor051B.warehouses[p.tribe])return;
+  if(Number.isFinite(a.health)&&a.health<=0)return;
+  if(p.energy<20||p.hunger<18)return;
+
+  const h=hour051();
+  if(!((h>=7&&h<12)||(h>=13&&h<17)))return;
+
+  const list=looseCrops046.filter(item=>
+   isLooseFood051A(item)&&!unavailable051D(item)&&
+   !handBusyItem051A(item)&&
+   !logistics051A.claims.has(item)&&
+   owner051A(item)===p.tribe&&
+   (resourceDepot051B(p.tribe,item)&&
+     Math.hypot(
+      item.x-resourceDepot051B(p.tribe,item).x,
+      item.z-resourceDepot051B(p.tribe,item).z
+     )<(item.resource051C?48:30))&&
+   Math.hypot(item.x-a.x,item.z-a.z)<(item.resource051C?47:35)
+  );
+
+  list.sort((u,v)=>
+   Math.hypot(u.x-a.x,u.z-a.z)-Math.hypot(v.x-a.x,v.z-a.z)
+  );
+
+  for(const item of list.slice(0,3)){
+   if(logistics051A.routeBudget<=0)return;
+   logistics051A.routeBudget--;
+
+   const path=route051A(a,item,.92);
+   if(!path)continue;
+
+   logistics051A.claims.set(item,p);
+   logistics051A.workers.set(p,{
+    item,path,carry:false,
+    sourceX:item.x,sourceZ:item.z,
+    elapsed:0,step:0,waiting:0
+   });
+
+   a.path=[];
+   a.target=null;
+   a.wait=0;
+   return;
+  }
+ }
+
+ function updateWorker051A(p,t,dt){
+  const a=p.agent;
+  const item=t.item;
+  const depot=resourceDepot051B(p.tribe,item);
+
+  if(!depot||!looseCrops046.includes(item)){
+   disableWorker051A(p,false);
+   return;
+  }
+
+  if(handBusyItem051A(item)){
+   disableWorker051A(p,false);
+   return;
+  }
+
+  if(a.grabbed046||a.recovering047||
+     Number.isFinite(a.health)&&a.health<=0){
+   disableWorker051A(p,true);
+   return;
+  }
+
+  if(!t.carry&&Math.hypot(
+   item.x-t.sourceX,item.z-t.sourceZ
+  )>.4){
+   disableWorker051A(p,false);
+   return;
+  }
+
+  t.elapsed+=dt;
+
+  if(t.elapsed>75){
+   disableWorker051A(p,true);
+   return;
+  }
+
+  const goal=t.carry?depot:item;
+  const reach=t.carry?1.36:1.0;
+  const distance=Math.hypot(goal.x-a.x,goal.z-a.z);
+
+  if(distance<=reach){
+   if(!t.carry){
+    const returnPath=route051A(a,depot,1.22);
+
+    if(!returnPath){
+     disableWorker051A(p,false);
+     return;
+    }
+
+    t.carry=true;
+    t.path=returnPath;
+    t.elapsed=0;
+    t.step=0;
+   }else{
+    const done=deliver051A(item,p.tribe);
+    disableWorker051A(p,!done);
+
+    if(done&&p.tribe===0){
+     notify("📦 "+p.name+" 已交付"+
+     resourceText051C(item)+"，"+deliveryText051C(item

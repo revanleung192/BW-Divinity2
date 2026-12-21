@@ -1,7 +1,7 @@
 Function: syncSupplySite053A
 File ID: syncSupplySite053A
 Kind: FunctionDeclaration
-Lines: 24654-24708
+Lines: 25354-25408
 Parent: startDivinity
 Bytes: 1429
 Parts: 1
@@ -16,7 +16,7 @@ refreshSupplyVisual053A
 releaseSite053A
 
 Possible callers by name:
-anonymous_L26363
+anonymous_L27063
 dispatch
 restoreSupply053A
 updateSupply053A

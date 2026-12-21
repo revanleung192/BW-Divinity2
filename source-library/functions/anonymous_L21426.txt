@@ -1,0 +1,2 @@
+(u,v)=>
+    (u.hops-v.hops)||(v.e.at-u.e.at)

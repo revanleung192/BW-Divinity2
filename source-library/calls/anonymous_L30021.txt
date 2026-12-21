@@ -1,0 +1,12 @@
+Function: anonymous_L30021
+File ID: anonymous_L30021
+Kind: ArrowFunctionExpression
+Lines: 30021-30021
+Parent: balanceResidents053C
+Bytes: 19
+Parts: 1
+
+Direct call names:
+freeBed054H
+
+Possible callers by name:

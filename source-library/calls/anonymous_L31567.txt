@@ -1,0 +1,12 @@
+Function: anonymous_L31567
+File ID: anonymous_L31567
+Kind: ArrowFunctionExpression
+Lines: 31567-31567
+Parent: anonymous_L31564
+Bytes: 40
+Parts: 1
+
+Direct call names:
+validateFaith052C
+
+Possible callers by name:

@@ -1,7 +1,7 @@
 Function: owner051A
 File ID: owner051A
 Kind: FunctionDeclaration
-Lines: 11010-11018
+Lines: 11710-11718
 Parent: startDivinity
 Bytes: 207
 Parts: 1
@@ -10,17 +10,17 @@ Direct call names:
 .hypot
 
 Possible callers by name:
-anonymous_L11201
-anonymous_L11438
-anonymous_L12175
-anonymous_L12228
-anonymous_L12505
-anonymous_L12849
-anonymous_L13194
-anonymous_L14840
-anonymous_L17823
-anonymous_L24815
-anonymous_L24817
+anonymous_L11901
+anonymous_L12138
+anonymous_L12875
+anonymous_L12928
+anonymous_L13205
+anonymous_L13549
+anonymous_L13894
+anonymous_L15540
+anonymous_L18523
+anonymous_L25515
+anonymous_L25517
 calculateForest051G2
 findWoodWork051B
 ownFarm051B

@@ -1,7 +1,7 @@
 Function: get051
 File ID: get051
 Kind: ArrowFunctionExpression
-Lines: 9573-9573
+Lines: 10273-10273
 Parent: startDivinity
 Bytes: 31
 Parts: 1

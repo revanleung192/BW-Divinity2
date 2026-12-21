@@ -1,7 +1,7 @@
 Function: harvestTimber051G1
 File ID: harvestTimber051G1
 Kind: FunctionDeclaration
-Lines: 14449-14458
+Lines: 15149-15158
 Parent: startDivinity
 Bytes: 228
 Parts: 1

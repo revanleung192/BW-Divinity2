@@ -1,0 +1,14 @@
+function pointerDown(e){
+  if(!mode||!isCanvas(e))return;
+  if(e.button!==0&&e.button!==2)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(e.button===2){cancel();return;}
+  if(blocked()){say("請先解除暫停");return;}
+  const p=getPoint(e.clientX,e.clientY);
+  if(p){
+   try{perform(p);}catch(err){
+    console.error("DIVINITY Wonder action",err);
+    say("操作未完成："+err.message);
+   }
+  }
+ }

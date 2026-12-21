@@ -1,0 +1,12 @@
+Function: anonymous_L26047
+File ID: anonymous_L26047
+Kind: ArrowFunctionExpression
+Lines: 26047-26047
+Parent: init077RC2
+Bytes: 22
+Parts: 1
+
+Direct call names:
+.stopPropagation
+
+Possible callers by name:

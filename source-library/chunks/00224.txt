@@ -1,158 +1,96 @@
-.missed,0,3)||
-      c.served+c.missed>3){
-    fail("家庭飽食度及供餐");
-   }
-
-   seen.add(c.id);
+    "line-height:1.4;min-height:32px");
+    b.type="button";b.onclick=fn;
+    return b;
   }
-
-  const roster=new Map(people.map(p=>[p.id,p]));
-  const tempIds=new Set();
-  const limits=[0,0];
-
-  for(const r of data.temporary){
-   const p=roster.get(r?.id);
-
-   if(!r||!p||tempIds.has(r.id)||
-      ![0,1].includes(r.tribe)||
-      p.tribe!==r.tribe||p.job!==r.job||
-      r.original!==7||![0,1,2,4,5].includes(r.job)||
-      !integer(r.day,0,day)){
-    fail("臨時職業");
-   }
-
-   tempIds.add(r.id);
-
-   if(++limits[r.tribe]>8)fail("臨時職業人數");
+  const dlg=el("div",undefined,
+    "position:fixed;inset:0;z-index:500;display:flex;"+
+    "align-items:center;justify-content:center;background:#020b1399;"+
+    "pointer-events:auto;padding:12px;box-sizing:border-box;"+
+    "font:13px/1.6 Microsoft JhengHei,sans-serif;color:#dbe8dc");
+  dlg.id="workforcePanel056A";
+  const panel=el("div",undefined,
+    "width:min(460px,96vw);max-height:92vh;overflow:auto;"+
+    "border:1px solid #d4b77888;background:linear-gradient(155deg,#1b3c36,#10232b);"+
+    "border-radius:16px;box-shadow:0 18px 70px #0009;"+
+    "padding:18px;box-sizing:border-box;overscroll-behavior:contain");
+  dlg.appendChild(panel);
+  const head=el("div",undefined,
+    "display:flex;justify-content:space-between;align-items:center;gap:8px");
+  head.appendChild(el("div","🏘️ 曙光部族 · 職業管理",
+    "font-weight:bold;font-size:18px;color:#efd296"));
+  head.appendChild(btn("✕",()=>dlg.remove()));
+  panel.appendChild(head);
+    adultInfo056B(panel);
+  panel.appendChild(el("div","VILLAGE WORKFORCE MANAGEMENT",
+    "font-size:10px;letter-spacing:2px;color:#91b5b5;margin:3px 0 12px"));
+  const mode=el("div","","font-size:12px;color:#a6d9b3;margin:8px 0");
+  panel.appendChild(mode);
+  const cards=el("div",undefined,
+    "display:grid;grid-template-columns:repeat(3,1fr);gap:7px");
+  const values=[];
+  for(const label of ["工作人口","目標合計","剩餘／空缺"]){
+    const cell=el("div",undefined,
+      "text-align:center;padding:10px 3px;border-radius:9px;"+
+      "border:1px solid #44645f;background:#0b1d26");
+    cell.appendChild(el("div",label,"font-size:11px;color:#9ebbbd"));
+    const v=el("div","0","font-size:22px;color:#e8ce9c;font-weight:bold");
+    values.push(v);cell.appendChild(v);cards.appendChild(cell);
   }
+  panel.appendChild(cards);
+  const bar=el("div",undefined,
+    "display:flex;overflow:hidden;height:8px;border-radius:7px;"+
+    "background:#071921;margin:13px 0");
+  panel.appendChild(bar);
+  const heading=el("div",undefined,
+    "display:grid;grid-template-columns:1fr 47px 135px;"+
+    "color:#93b6b5;font-size:11px;padding:4px 3px");
+  for(const label of ["職業","現有","目標人數"]){
+    heading.appendChild(el("span",label));
+  }
+  panel.appendChild(heading);
 
-  for(let tribe=0;tribe<2;tribe++){
-   const list=data.history[tribe];
-   const base=data.baseline[tribe];
-   const daily=data.daily[tribe];
-
-   if(!Array.isArray(list)||list.length>14||
-      !base||!daily||
-      !["food","wood","stone"].every(k=>number(base[k],0,1e12))||
-      !integer(daily.served,0,10000)||
-      !integer(daily.missed,0,10000)||
-      !integer(data.adjustments[tribe],0,1e9)){
-    fail("每日資料");
-   }
-
-   let previous=-1;
-
-   for(const entry of list){
-    if(!entry||!integer(entry.day,0,day)||
-       entry.day<=previous||
-       !["food","wood","stone"].every(k=>
-        number(entry[k],-1e12,1e12)
-       )||
-       !integer(entry.served,0,10000)||
-       !integer(entry.missed,0,10000)){
-     fail("經濟歷史");
+  const entries=[];
+  function set(i,n){
+    draft[i]=Math.max(0,Math.min(9999,Math.trunc(n)||0));
+    entries[i].input.value=String(draft[i]);
+    render();
+  }
+  for(let i=0;i<8;i++){
+    const j=jobs051[i];
+    const row=el("div",undefined,
+      "display:grid;grid-template-columns:1fr 47px 135px;"+
+      "align-items:center;min-height:43px;gap:2px;"+
+      "border-bottom:1px solid #3b57584d;padding:4px 0");
+    row.appendChild(el("div",j.icon+" "+j.name,
+      "font-size:13px;color:#e0e9dc"));
+    const actual=el("div","0","font-size:15px;color:#b7daba");
+    row.appendChild(actual);
+    const controls=el("div",undefined,
+      "display:flex;gap:5px;align-items:center;justify-content:center");
+    let input=null;
+    if(i<7){
+      const minus=btn("−",()=>set(i,draft[i]-1));
+      const plus=btn("+",()=>set(i,draft[i]+1));
+      input=el("input",undefined,
+        "width:54px;box-sizing:border-box;font:14px Microsoft JhengHei;"+
+        "text-align:center;color:#ebd5a9;background:#071b24;"+
+        "border:1px solid #54736c;border-radius:6px;padding:6px 1px");
+      input.type="number";input.min="0";input.max="9999";
+      input.step="1";input.value=String(draft[i]);
+      input.oninput=()=>{
+        const n=input.valueAsNumber;
+        if(Number.isSafeInteger(n)&&n>=0&&n<=9999){
+          draft[i]=n;
+        }
+        render();
+      };
+      input.onchange=()=>set(i,input.valueAsNumber);
+      controls.append(minus,input,plus);
     }
-
-    previous=entry.day;
-   }
+    row.appendChild(controls);
+    panel.appendChild(row);
+    entries.push({actual,input,controls});
   }
 
-  return true;
- }
-
- function restoreEconomy055C(data){
-  if(data!==undefined){
-   validateEconomy055C(
-    data,snapshotNewLife054E(),
-    snapshotGenerations054B(),civ051.people
-   );
-  }
-
-  economy055C=undefined;
-
-  const e=getEconomy055C();
-
-  if(!data){
-   if(getGeneration054B().ready){
-    initializeEconomy055C(timeEconomy055C());
-   }
-   return;
-  }
-
-  e.enabled=[data.enabled,true];
-  e.lastHour=data.lastHour;
-  e.lastDay=Math.floor(data.lastHour/24);
-
-  e.children=new Map(data.children.map(c=>[c.id,{...c}]));
-
-  e.temporary=new Map(data.temporary.map(r=>[r.id,{...r}]));
-
-  e.history=data.history.map(list=>list.map(r=>({...r})));
-  e.baseline=data.baseline.map(r=>({...r}));
-  e.daily=data.daily.map(r=>({...r}));
-  e.adjustments=data.adjustments.slice();
-  e.initialized=true;
-  quotaRestore056A(data.quota056A);
-  ledgerSafe055E(e,()=>ledgerRestore055E(e,data));
- }
-
- function overviewEconomy055C(nodes,line,text){
-  const g=getGeneration054B();
-
-  if(!g.ready)return;
-
-  const e=getEconomy055C();
-  const s=economicStats055C(0);
-  const m=s.materials;
-
-  function el(tag,value,style){
-   const d=document.createElement(tag);
-   if(value!==undefined)d.textContent=value;
-   if(style)d.style.cssText=style;
-   return d;
-  }
-
-  function info(parent,value,color="#c6dbc3"){
-   parent.appendChild(el("div",value,
-    "padding:4px 3px;font-size:11px;line-height:1.8;"+
-    "white-space:pre-line;color:"+color));
-  }
-
-  function fold(label,key){
-   const d=el("details",undefined,
-    "margin:7px 0;padding:8px;border:1px solid #a9bc8944;border-radius:9px");
-
-   d.appendChild(el("summary",label,
-    "cursor:pointer;color:#e7cc96;font-size:12px;line-height:1.65"));
-
-   d.open=e.open.has(key);
-
-   d.addEventListener("toggle",()=>{
-    if(d.open)e.open.add(key);
-    else e.open.delete(key);
-   });
-
-   return d;
-  }
-
-  const root=fold("📊 文明經濟及生存","economy");
-
-  info(root,s.status.label,
-   s.status.level>=3?"#f2a57d":"#b5daa0");
-
-  info(root,"🌾 糧食儲備："+Math.floor(s.resources.food)+" 份"+
-   "\n每日預計消耗："+s.daily+" 份"+
-   "\n家庭每日預算："+s.familyDemand+" 份"+
-   "\n可維持："+(Number.isFinite(s.status.days)?
-    s.status.days.toFixed(1)+" 日":"無人口需求"));
-
-  info(root,"🪵 木材："+s.resources.wood+" / "+m.targetWood+
-   "");
-
-  info(root,"👶 家庭人口："+s.children.length+" 人"+
-   "\n今日家庭供餐："+e.daily[0].served+" 份"+
-   "\n未能供餐："+e.daily[0].missed+" 次"+
-   "\n飢餓家庭人口："+s.familyHungry+" 人");
-
-  const toggle=el("button",
-   e.enabled[0]?"停止自主經濟調配":"開啟自主經濟調
+  const summary=el("div","",
+    "white-space:pre-line;font-size:12px;line-height

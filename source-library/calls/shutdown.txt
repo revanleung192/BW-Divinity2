@@ -1,0 +1,14 @@
+Function: shutdown
+File ID: shutdown
+Kind: FunctionDeclaration
+Lines: 5789-5796
+Parent: createWonderSandbox110
+Bytes: 369
+Parts: 1
+
+Direct call names:
+.remove
+.removeEventListener
+dispose
+
+Possible callers by name:

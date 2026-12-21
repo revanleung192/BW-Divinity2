@@ -1,5 +1,4 @@
-()=>{
-   body.hidden=!body.hidden;
-   head.textContent="🏘️ 村莊建築 · V0.6.1 "+(body.hidden?"＋":"－");
-   if(!body.hidden)refreshPanel061();
+e=>{
+   e.stopPropagation();
+   try{fn();refresh()}catch(err){console.warn('DIVINITY B05',err)}
   }

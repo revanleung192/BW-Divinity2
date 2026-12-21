@@ -1,7 +1,7 @@
 Function: animateWild049
 File ID: animateWild049
 Kind: FunctionDeclaration
-Lines: 7482-7558
+Lines: 8182-8258
 Parent: startDivinity
 Bytes: 2064
 Parts: 1

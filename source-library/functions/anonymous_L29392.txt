@@ -1,0 +1,2 @@
+j=>Math.hypot(j.target.x-target.x,
+    j.target.z-target.z)<1.65

@@ -1,0 +1,11 @@
+Function: anonymous_L8840
+File ID: anonymous_L8840
+Kind: ArrowFunctionExpression
+Lines: 8840-8840
+Parent: startDivinity
+Bytes: 24
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

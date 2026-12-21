@@ -1,7 +1,7 @@
 Function: emotionThunder052
 File ID: emotionThunder052
 Kind: FunctionDeclaration
-Lines: 19113-19131
+Lines: 19813-19831
 Parent: startDivinity
 Bytes: 425
 Parts: 1

@@ -1,0 +1,18 @@
+Function: clearMode
+File ID: clearMode
+Kind: FunctionDeclaration
+Lines: 5470-5474
+Parent: createWonderSandbox110
+Bytes: 135
+Parts: 1
+
+Direct call names:
+dispose
+
+Possible callers by name:
+cancel
+choose
+onclick__5
+onclick__6
+onclick__7
+onclick__8

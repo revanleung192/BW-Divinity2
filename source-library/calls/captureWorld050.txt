@@ -1,7 +1,7 @@
 Function: captureWorld050
 File ID: captureWorld050
 Kind: FunctionDeclaration
-Lines: 8434-8522
+Lines: 9134-9222
 Parent: startDivinity
 Bytes: 2225
 Parts: 1
@@ -20,7 +20,7 @@ snapshotCiv051
 
 Possible callers by name:
 adultPromote056B
-anonymous_L9207
-anonymous_L9275
+anonymous_L9907
+anonymous_L9975
 loadWorld050
 updateMemory050

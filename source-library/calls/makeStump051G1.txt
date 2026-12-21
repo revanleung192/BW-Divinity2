@@ -1,7 +1,7 @@
 Function: makeStump051G1
 File ID: makeStump051G1
 Kind: FunctionDeclaration
-Lines: 14338-14356
+Lines: 15038-15056
 Parent: startDivinity
 Bytes: 453
 Parts: 1

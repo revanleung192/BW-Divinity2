@@ -1,0 +1,13 @@
+Function: anonymous_L31430
+File ID: anonymous_L31430
+Kind: ArrowFunctionExpression
+Lines: 31430-31430
+Parent: kinGuard056BP1
+Bytes: 28
+Parts: 1
+
+Direct call names:
+.get
+String
+
+Possible callers by name:

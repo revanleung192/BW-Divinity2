@@ -1,0 +1,14 @@
+Function: find
+File ID: find
+Kind: ArrowFunctionExpression
+Lines: 5463-5463
+Parent: createWonderSandbox110
+Bytes: 22
+Parts: 1
+
+Direct call names:
+.querySelector
+
+Possible callers by name:
+createWonderSandbox110
+drawMenu

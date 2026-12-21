@@ -1,7 +1,7 @@
 Function: hammer053B
 File ID: hammer053B
 Kind: FunctionDeclaration
-Lines: 26793-26813
+Lines: 27493-27513
 Parent: startDivinity
 Bytes: 387
 Parts: 1

@@ -1,7 +1,7 @@
 Function: score051G5
 File ID: score051G5
 Kind: FunctionDeclaration
-Lines: 17410-17412
+Lines: 18110-18112
 Parent: startDivinity
 Bytes: 90
 Parts: 1
@@ -11,6 +11,6 @@ Direct call names:
 bondKey051G5
 
 Possible callers by name:
-anonymous_L18332
+anonymous_L19032
 bondWitness052B
 startChat051G5

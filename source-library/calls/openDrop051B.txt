@@ -1,7 +1,7 @@
 Function: openDrop051B
 File ID: openDrop051B
 Kind: FunctionDeclaration
-Lines: 11679-11693
+Lines: 12379-12393
 Parent: startDivinity
 Bytes: 370
 Parts: 1

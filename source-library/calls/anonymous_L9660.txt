@@ -1,0 +1,17 @@
+Function: anonymous_L9660
+File ID: anonymous_L9660
+Kind: ArrowFunctionExpression
+Lines: 9660-9674
+Parent: dbAction050
+Bytes: 484
+Parts: 1
+
+Direct call names:
+.delete
+.get
+.objectStore
+.put
+.transaction
+reject
+
+Possible callers by name:

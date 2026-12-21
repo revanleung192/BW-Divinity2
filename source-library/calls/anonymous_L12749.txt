@@ -1,0 +1,11 @@
+Function: anonymous_L12749
+File ID: anonymous_L12749
+Kind: ArrowFunctionExpression
+Lines: 12749-12749
+Parent: wfAssignIndustry
+Bytes: 14
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

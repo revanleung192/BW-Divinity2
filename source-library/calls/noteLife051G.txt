@@ -1,7 +1,7 @@
 Function: noteLife051G
 File ID: noteLife051G
 Kind: FunctionDeclaration
-Lines: 13830-13838
+Lines: 14530-14538
 Parent: startDivinity
 Bytes: 197
 Parts: 1
@@ -10,4 +10,4 @@ Direct call names:
 .unshift
 
 Possible callers by name:
-anonymous_L14119
+anonymous_L14819

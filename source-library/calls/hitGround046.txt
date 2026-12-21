@@ -1,7 +1,7 @@
 Function: hitGround046
 File ID: hitGround046
 Kind: FunctionDeclaration
-Lines: 5407-5410
+Lines: 6107-6110
 Parent: startDivinity
 Bytes: 111
 Parts: 1

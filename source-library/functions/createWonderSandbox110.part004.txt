@@ -1,0 +1,114 @@
+caa;border-radius:10px;
+  padding:8px 14px;width:max-content;max-width:90vw;
+  text-align:center;color:#f3d393;pointer-events:none;
+ }
+ @media(max-width:600px){
+  #wonder-sandbox-110{bottom:84px}
+  #wonder-sandbox-110 .w110-tool{min-width:61px;padding:5px}
+  #wonder-sandbox-110 button{padding:6px 8px;font-size:12px}
+  #wonder-sandbox-110 .w110-frame{min-width:min(360px,95vw)}
+ }
+ </style>
+ <div class="w110-note" hidden></div>
+ <div class="w110-frame">
+  <div class="w110-tabs">
+   <button data-w="hand">✋ 神手</button>
+   <button data-w="build">🏛 建築</button>
+   <button data-w="miracle">✦ 神蹟</button>
+   <button data-w="fold">−</button>
+  </div>
+  <div class="w110-tools"></div>
+  <div class="w110-info"></div>
+ </div>`;
+ document.body.appendChild(ui);
+ const find=s=>ui.querySelector(s);
+ const tools=find(".w110-tools");
+ const info=find(".w110-info");
+ const notice=find(".w110-note");
+ function say(text,time=2.6){
+  notice.textContent=text;notice.hidden=false;noticeTime=time;
+ }
+ function clearMode(){
+  mode=null;point=null;pointerKnown=false;
+  ring.visible=false;
+  if(preview){dispose(preview);preview=null;}
+ }
+ function choose(key){
+  clearMode();
+  mode=key;
+  angle=0;
+  if(specs[key].build||key==="bloom"){
+   preview=model(key,true);preview.visible=false;root.add(preview);
+  }
+  drawMenu();
+  say(specs[key].label+"｜"+specs[key].desc);
+ }
+ function drawMenu(){
+  tools.replaceChildren();
+  find('[data-w="build"]').classList.toggle("w110-active",tab==="build");
+  find('[data-w="miracle"]').classList.toggle("w110-active",tab==="miracle");
+  find('[data-w="hand"]').classList.toggle("w110-active",!mode);
+  const list=tab==="build"?
+   ["altar","wind","fountain","garden","erase"]:
+   ["rain","grow","life","bloom","bolt"];
+  for(const key of list){
+   const spec=specs[key];
+   const b=document.createElement("button");
+   b.className="w110-tool"+(key===mode?" w110-active":"");
+   b.dataset.key=key;
+   b.title=spec.desc;
+   b.innerHTML="<b>"+spec.icon+"</b><span>"+spec.label+"</span><small></small>";
+   b.addEventListener("click",()=>choose(key));
+   tools.appendChild(b);
+  }
+  tools.style.display=fold?"none":"flex";
+  info.style.display=fold?"none":"block";
+  find('[data-w="fold"]').textContent=fold?"+":"−";
+  updateUI();
+ }
+ function updateUI(){
+  for(const b of tools.querySelectorAll("[data-key]")){
+   const key=b.dataset.key;
+   const spec=specs[key];
+   const cd=cds[key]||0;
+   b.querySelector("small").textContent=cd>0?cd.toFixed(1)+"秒":
+    spec.cost?"✦ "+spec.cost:"免費";
+   b.style.opacity=cd>0||state.mana<spec.cost?".58":"1";
+  }
+  if(!mode){
+   info.textContent="神造設施 "+structures.length+"/32　｜　選擇建築或神蹟直接操作世界";
+  }else{
+   const reason=point?checkSite(point,mode):"移動滑鼠選擇地點";
+   info.textContent=reason||(
+    specs[mode].build?"左鍵建造　R 旋轉　右鍵取消":
+    mode==="erase"?"左鍵移除新增設施　右鍵取消":"左鍵施放　右鍵取消");
+   info.style.color=reason&&point?"#f4a39b":"#b6dcc8";
+  }
+  if(!mode)info.style.color="#b6dcc8";
+ }
+ find('[data-w="hand"]').onclick=()=>{
+  clearMode();drawMenu();say("已返回原生遊戲控制");
+ };
+ find('[data-w="build"]').onclick=()=>{
+  clearMode();tab="build";fold=false;drawMenu();
+ };
+ find('[data-w="miracle"]').onclick=()=>{
+  clearMode();tab="miracle";fold=false;drawMenu();
+ };
+ find('[data-w="fold"]').onclick=()=>{
+  fold=!fold;if(fold)clearMode();drawMenu();
+ };
+ for(const n of ["mousedown","mouseup","pointerdown","pointerup","wheel","click","contextmenu"]){
+  ui.addEventListener(n,e=>e.stopPropagation());
+ }
+ function addTemporary(obj,life,fn){
+  if(animations.length>=24){
+   const old=animations.shift();dispose(old.obj);
+  }
+  root.add(obj);
+  animations.push({obj,life,age:0,fn});
+ }
+ function pulse(p,color,r){
+  const g=new THREE.Group();g.position.set(p.x,p.y+.24,p.z);
+  const m=make(new THREE.RingGeometry(.94,1,48),color,g,0,0,0,true);
+  m.rotation.x=-Math.PI/2;m.materia

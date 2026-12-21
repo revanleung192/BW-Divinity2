@@ -1,7 +1,7 @@
 Function: grabTreeIndexUpdate046
 File ID: grabTreeIndexUpdate046
 Kind: FunctionDeclaration
-Lines: 5962-5964
+Lines: 6662-6664
 Parent: startDivinity
 Bytes: 62
 Parts: 1

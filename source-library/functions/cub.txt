@@ -1,0 +1,3 @@
+function cub(parent,x,y,z,w,h,d,c){
+  return make(new THREE.BoxGeometry(w,h,d),c,parent,x,y,z);
+ }

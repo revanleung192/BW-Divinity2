@@ -1,143 +1,165 @@
-lookup(n);
-        const origin=life?.origin056B;
-        if(!origin)continue;
-        for(const parent of [origin.mother,origin.father]){
-          if(Number.isSafeInteger(parent)&&parent>=0&&!result.has(parent)){
-            result.add(parent);
-            next.push(parent);
-          }
-        }
-      }
-      current=next;
-    }
-    return result;
-  }
-  const x=ancestors(a),y=ancestors(b);
-  if(x.has(b)||y.has(a))return true;
-  for(const k of x)if(y.has(k))return true;
-  return false;
-}
+)>100){
+    throw Error("新增住宅座標或角度無效。");
+   }
 
-function kinGuard056BP1(p,q){
-  const g=getGeneration054B();
-  return related056BP1(
-    p.id,q.id,id=>g.people.get(String(id))
-  );
-}
+   const y=terrain(h.x,h.z);
 
-function checkRoster056BP1(list){
-  if(!Array.isArray(list)||list.length>10000)
-    throw Error("人口測試名冊格式無效。");
-  for(let i=0;i<list.length;i++){
-    const p=list[i];
-    if(!p||p.id!==i||![0,1].includes(p.tribe))
-      throw Error("測試名冊身份無效："+i);
-  }
-  return list;
-}
+   if(!Number.isFinite(y)||y<.52||y>25){
+    throw Error("新增住宅地形無效。");
+   }
 
-function populationTest056BP1(){
-  const lines=[];
-  let passed=0,failed=0;
-  function test(name,callback){
-    try{
-      callback();
-      lines.push("✓ "+name);passed++;
-    }catch(e){
-      lines.push("✗ "+name+"："+String(e?.message||e));failed++;
-    }
+   const key=homeKey051G3(h.x,h.z);
+
+   if(keys.has(key)){
+    throw Error("永久住宅識別重複："+key);
+   }
+
+   if(accepted.some(q=>
+    Math.hypot(q.x-h.x,q.z-h.z)<4.56
+   )){
+    throw Error("永久住宅位置互相重疊。");
+   }
+
+   if((plans||[]).some(p=>
+    p&&Math.hypot(p.x-h.x,p.z-h.z)<4.56
+   )){
+    throw Error("永久住宅與施工計劃重疊。");
+   }
+
+   keys.set(key,h.tribe);
+   accepted.push(h);
   }
-  function require(ok,message){
-    if(!ok)throw Error(message);
+
+  for(const r of home?.people||[]){
+   if(!r.home)continue;
+
+   if(!keys.has(r.home)){
+    throw Error("村民所屬住宅不存在："+r.home);
+   }
+
+   if(String(r.key).split(":")[0]!==String(keys.get(r.home))){
+    throw Error("村民與住宅所屬文明不一致。");
+   }
   }
-  function reject(fn){
-    let error=null;
-    try{fn()}catch(e){error=e}
-    if(!error)throw Error("錯誤資料未被拒絕");
-    if(error.name!=="Error")throw error;
+
+  return true;
+ }
+
+ function restoreHousing053C(data){
+  validateHousing053C(data);
+
+  const previous=snapshotHousing053C();
+
+  for(const e of housing053C.entries.slice()){
+   removeEntry053C(e);
   }
-  function clone(v){
-    return typeof structuredClone==="function"?
-      structuredClone(v):JSON.parse(JSON.stringify(v));
-  }
+
+  housing053C.transferred.clear();
+  housing053C.nativeEffect=new WeakSet();
+
   try{
-    if(!home051G3.ready||!getGeneration054B().ready||
-      !civ051.people.length)
-      throw Error("文明尚未完成初始化，請稍後再試。");
+   for(const h of data?.houses||[]){
+    createPermanent053C(h);
+   }
 
-    const original=civ051.people;
-    const initialLength=original.length;
-    const base=checkRoster056BP1(
-      original.map(p=>({id:p.id,tribe:p.tribe}))
-    );
-    const roster=base.map(p=>({...p}));
-    const id=roster.length;
-    roster.push({id,tribe:0});
-    checkRoster056BP1(roster);
+   rebuildNavigation();
 
-    const meals={
-      version:1,day:0,
-      stats:[mealStats051G4(),mealStats051G4()],
-      people:roster.map(p=>({
-        id:p.id,tribe:p.tribe,served:-1,
-        kind:null,slot:-1,stamp:-1,eatTime:0,
-        lastKind:"",lastHour:-1,lastDay:-1
-      }))
-    };
-    const leisure={
-      version:1,bonds:[],
-      people:roster.map(p=>({
-        id:p.id,tribe:p.tribe,trait:0,social:50,
-        chats:0,walks:0,rests:0,last:""
-      }))
-    };
-    const witness={
-      version:1,next:1,events:[],
-      people:roster.map(p=>({
-        id:p.id,known:[],news:[]
-      }))
-    };
-    const faith={
-      version:1,day:1,
-      people:roster.map(p=>({
-        id:p.id,tribe:p.tribe,total:0,
-        templeTotal:0,mana:0,today:0,todayMana:0,
-        next:1,last:"尚未祈禱"
-      }))
-    };
-    const emotions={
-      version:1,day:1,clock:1,
-      people:roster.map(p=>({
-        id:p.id,tribe:p.tribe,health:100,
-        values:Array(8).fill(50),
-        daily:[],important:[],
-        counts:{throws:0,heals:0,thunder:0},
-        cooldown:{}
-      })),
-      witness052B:witness
-    };
+  }catch(error){
+   for(const e of housing053C.entries.slice()){
+    removeEntry053C(e);
+   }
 
-    lines.push("DIVINITY V0.5.6b-P1");
-    lines.push("獨立驗證名冊 · 模擬新增一人");
-    lines.push("不建立人物、不改變工作或資源。","");
-    test("進食名冊增加一人",()=>{
-      validateMeals051G4(meals,roster,roster);
-    });
-    test("社交名冊增加一人",()=>{
-      validateLeisure051G5(leisure,roster,roster);
-    });
-    test("目擊記憶名冊增加一人",()=>{
-      validateWitness052B(witness,1,roster);
-    });
-    test("情緒及嵌套記憶名冊",()=>{
-      validateEmotions052(emotions,roster,roster);
-    });
-    test("信仰名冊增加一人",()=>{
-      validateFaith052C(faith,1,roster,roster);
-    });
-    test("情緒、見證及信仰聯合驗證",()=>{
-      const x=clone(emotions);
-      x.faith052C=clone(faith);
-      validateEmotions052(x,roster,roster);
-    });
-    test("拒絕重複村民 
+   for(const h of previous.houses){
+    createPermanent053C(h);
+   }
+
+   rebuildNavigation();
+   throw error;
+  }
+
+  housing053C.timer=0;
+  housing053C.balanceTimer=0;
+  housing053C.clock=0;
+  housing053C.status=["",""];
+  housing053C.errors=["",""];
+  housing053C.processing=false;
+ refreshInfluence074();
+ 
+settlement053D.force=true;
+}
+
+ function overviewHousing053C(nodes,line,text){
+  const homes=home051G3.houses.filter(h=>h.tribe===0);
+  const added=homes.filter(h=>h.dynamic053C);
+
+  const people=civ051.people.filter(p=>p.tribe===0);
+
+  const capacity=homes.reduce((n,h)=>n+h.capacity,0);
+
+  const assigned=homes.reduce((n,h)=>n+h.residents.length,0);
+
+  text("🏘️ 正式住宅及居民","#e6ce98");
+
+  line("自主興建住宅",added.length+" 座");
+  line("正式住宅容量",capacity+" 人");
+  line("已登記居民",assigned+" 人");
+  line("空置床位",Math.max(0,capacity-assigned)+" 個");
+
+  line("住宅使用率",capacity?
+   (people.length/capacity*100).toFixed(1)+"%":"—");
+
+  const root=document.createElement("details");
+
+  root.style.cssText=
+   "margin:8px 0;padding:9px;border:1px solid #a9bc8944;border-radius:9px";
+
+  const summary=document.createElement("summary");
+
+  summary.textContent="🏠 住宅資料（"+homes.length+"）";
+  summary.style.cssText="cursor:pointer;color:#e4c88c;font-size:12px";
+
+  root.appendChild(summary);
+
+  for(const h of homes){
+   const row=document.createElement("details");
+
+   row.style.cssText=
+    "padding:7px 2px;border-bottom:1px solid #9ab69b22;font-size:11px";
+
+   const title=document.createElement("summary");
+
+   title.style.cssText="cursor:pointer;color:#c6dec1";
+
+   title.textContent="住宅 "+String(h.number).padStart(2,"0")+
+    (h.dynamic053C?" 🆕":"")+
+    "　"+h.residents.length+" / "+h.capacity;
+
+   row.appendChild(title);
+
+   const inside=h.residents.filter(r=>r.inside&&r.house===h).length;
+
+   const info=document.createElement("div");
+
+   info.style.cssText="padding:6px;line-height:1.9;color:#b9ceba";
+
+   info.textContent=(h.dynamic053C?
+    "文明自主興建":"原有住宅")+" · 屋內 "+inside+" 人";
+
+   row.appendChild(info);
+
+   for(const r of h.residents){
+    const person=document.createElement("div");
+
+    person.style.cssText="padding:3px 7px;color:#c7d9c5";
+
+    person.textContent="👤 "+
+     String(r.p.name||("村民 "+r.p.id))+
+     (r.inside?" · 正在休息":" · 外出");
+
+    row.appendChild(person);
+   }
+
+   if(!h.residents.length){
+    const empty=document.createElement("div");
+    empty.textContent="暫時沒有居民";
+    empty.style.cssText="padding:5px;color:#b6bba5"

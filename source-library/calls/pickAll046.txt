@@ -1,7 +1,7 @@
 Function: pickAll046
 File ID: pickAll046
 Kind: FunctionDeclaration
-Lines: 5746-5773
+Lines: 6446-6473
 Parent: startDivinity
 Bytes: 890
 Parts: 1
@@ -14,5 +14,5 @@ pickWild049
 terrain
 
 Possible callers by name:
-anonymous_L5801
+anonymous_L6501
 updateGrab046

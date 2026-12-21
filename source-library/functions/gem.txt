@@ -1,0 +1,3 @@
+function gem(parent,x,y,z,r,c,glow=false){
+  return make(new THREE.IcosahedronGeometry(r,0),c,parent,x,y,z,glow);
+ }

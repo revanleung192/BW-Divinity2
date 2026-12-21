@@ -1,125 +1,160 @@
-c.tribe!==p.tribe||
-       !Number.isSafeInteger(c.mother)||!Number.isSafeInteger(c.father)||
-       c.mother<0||c.father<0||c.mother>=id||c.father>=id||
-       c.mother===c.father||
-       roster[c.mother]?.tribe!==c.tribe||
-       roster[c.father]?.tribe!==c.tribe||
-       life.get(c.mother)?.sex!=="F"||
-       life.get(c.father)?.sex!=="M"||
-       !l||l.sex!==c.sex||
-       l.origin056B?.id!==c.id||
-       l.origin056B?.mother!==c.mother||
-       l.origin056B?.father!==c.father||
-       l.origin056B?.bornDay!==c.bornDay||
-       !data.generations054B.relations.some(r=>
-         r.status===2&&r.family===c.family&&
-         [r.a,r.b].includes(c.mother)&&
-         [r.a,r.b].includes(c.father))||
-       !m.agent||!finite050(m.agent.x,-HW,HW)||
-       !finite050(m.agent.z,-HH,HH)||
-       !validVector050(m.agent.rotation))bad();
-    ids.add(c.id);
+emaining=2;
+
+   adultPrepare056B(d.civilization051);
+humans050.forEach((a,i)=>restoreAgent050(a,d.humans[i]));
+
+  farms.forEach((f,i)=>{
+   const s=d.farms[i];
+   f.growth=s.growth;
+   f.health=s.health;
+   f.water=s.water;
+   f.ripe=s.ripe;
+   f.picked046=new Set(s.picked);
+   refreshFarm(f);
   });
-  for(let i=0;i<base;i++){
-    if(life.get(i)?.origin056B)bad();
-  }
-  return checkRoster056BP1(roster);
-}
 
-function adultSnapshot056B(){
-  const s=adultState056B();
-  if(!s.members.length)return undefined;
-  return {
-    version:1,
-    members:s.members.map(p=>({
-      id:p.id,
-      origin:{...p.origin056B},
-      agent:packAgent050(p.agent)
+  nature048.time=d.nature.time;
+  nature048.seed=d.nature.seed>>>0;
+  nature048.totalBorn=d.nature.totalBorn;
+  nature048.forestTimer=d.nature.forestTimer;
+  nature048.growthTimer=0;
+
+  nature048.flowers.forEach((f,i)=>{
+   const s=d.nature.flowers[i];
+   f.x=s.x;f.z=s.z;
+   f.g.position.set(...s.position);
+   f.g.rotation.set(...s.rotation);
+  });
+
+  nature048.youngTrees.length=0;
+  for(const s of d.nature.youngTrees){
+   nature048.youngTrees.push({
+    x:s.x,z:s.z,
+    ground:s.ground,progress:s.progress,
+    obstacle:restored[s.obstacle],
+    parts:s.parts.map(p=>({
+     batch:batches050[p.batch],
+     index:p.index,
+     original:new THREE.Matrix4().fromArray(p.matrix)
     }))
-  };
-}
-
-function adultCreate056B(c,position,job){
-  const s=adultState056B();
-  const id=civ051.people.length;
-  if(id!==humans050.length+s.members.length)
-    throw Error("正式名冊與新世代名冊不同步。");
-  const v=villages051[c.tribe];
-  if(!v)throw Error("找不到所屬村莊。");
-  const before=agents.length;
-  let a=null,badge=null;
-  try{
-    a=createVillager(v);
-    if(!a||agents.length!==before+1||agents[before]!==a||
-       a.type!=="human"||!a.g)
-      throw Error("未能建立唯一正式村民模型。");
-    if(tribeOf051(a)!==c.tribe)
-      throw Error("新模型所屬村莊不符。");
-    restoreAgent050(a,position);
-    const template=civ051.people.find(p=>
-      p.tribe===c.tribe&&p.badge&&p.agent?.g
-    );
-    if(!template)throw Error("找不到職業標記模板。");
-    badge=template.badge.clone();
-    badge.material=badgeMaterials051[job];
-    badge.visible=false;
-    if(!template.badge.parent)throw Error("職業標記尚未初始化。");
-    template.badge.parent.add(badge);
-    const p={
-      agent:a,id,tribe:c.tribe,job,
-      name:c.name,hunger:80,energy:90,
-      activity:"成年生活",lastMeal:-1,
-      badge,height:template.height,
-      origin056B:{...c}
-    };
-    a.health=100;
-    civ051.people.push(p);
-    s.members.push(p);
-    return p;
-  }catch(e){
-    if(badge?.parent)badge.parent.remove(badge);
-    while(agents.length>before){
-      const x=agents.pop();
-      if(x?.g?.parent)x.g.parent.remove(x.g);
-    }
-    throw e;
+   });
   }
-}
 
-function adultRemove056B(p){
-  const s=adultState056B();
-  if(civ051.people.at(-1)!==p||s.members.at(-1)!==p)
-    throw Error("新增村民移除順序錯誤。");
-  const a=p.agent;
-  const equip=labor051B.equipment.get(p);
-  if(equip?.root?.parent)equip.root.parent.remove(equip.root);
-  labor051B.equipment.delete(p);
-  const meal=meals051G4.records.get(p);
-  if(meal?.model?.parent)meal.model.parent.remove(meal.model);
-  for(const map of [
-    meals051G4.records,home051G3.records,
-    leisure051G5.records,emotion052.records,
-    witness052B.records,faith052C.records
-  ])map.delete(p);
-  for(const map of [
-    meals051G4.byAgent,home051G3.peopleByAgent,
-    leisure051G5.byAgent,emotion052.byAgent
-  ])map.delete(a);
-  leisure051G5.byId.delete(p.id);
-  const idx=agents.indexOf(a);
-  if(idx<0)throw Error("行動代理遺失。");
-  agents.splice(idx,1);
-  if(p.badge?.parent)p.badge.parent.remove(p.badge);
-  if(a.g?.parent)a.g.parent.remove(a.g);
-  civ051.people.pop();
-  s.members.pop();
-}
+  if(typeof leafSeeds048!=="undefined"){
+   const trees=restored.filter(o=>o.type==="tree");
+   leafSeeds048.forEach((seed,i)=>{
+    seed.tree=trees.length?trees[i%trees.length]:null;
+   });
+  }
 
-function adultPrepare056B(data){
-  const s=adultState056B();
-  const members=data?.adult056B?.members||[];
-  while(s.members.length)
-    adultRemove056B(s.members.at(-1));
-  for(const m of members){
-    const p=adultCreate056B(m.origin,m.agent,data.people[m.id].job);
-    
+  restoreLoose050(d.loose);
+
+  wild049.time=d.wildlife.time;
+  wild049.seed=d.wildlife.seed>>>0;
+
+  wild049.animals.forEach((a,i)=>{
+   const s=d.wildlife.animals[i];
+   applyNumeric050(a,s.values,animalKeys050);
+   a.mode=s.mode;
+   a.held=false;
+   a.air=false;
+   a.g.position.set(...s.position);
+   a.g.rotation.set(...s.rotation);
+   a.g.visible=true;
+  });
+
+  if(d.ratios&&typeof animalRatios049A!=="undefined"&&
+     typeof applyWorldScale049A==="function"){
+   for(const key of Object.keys(limits050)){
+    animalRatios049A[key]=d.ratios[key];
+   }
+   applyWorldScale049A();
+
+   const panel=document.getElementById("scalePanel049A");
+   if(panel){
+    const list=panel.querySelectorAll('input[type="range"]');
+    const keys=["cow","deer","boar","sheep","rabbit","bird","fish"];
+    list.forEach((input,i)=>{
+     const k=keys[i];
+     if(!k)return;
+     input.value=animalRatios049A[k];
+     const label=input.parentElement.querySelector("strong");
+     if(label)label.textContent=animalRatios049A[k]+"%";
+    });
+   }
+  }
+
+  grab046.hover=null;
+  grabInfo046.style.display="none";
+  restoreCiv051(d.civilization051);
+    memory050.timer=0;
+  if(typeof updateHUD==="function")updateHUD();
+  if(typeof drawMap==="function")drawMap();
+ }
+
+ function loadWorld050(d){
+  invariant050(safeWorld050(),
+   "請先等待目前的物理動作完成。");
+
+  validateWorld050(d);
+  const backup=captureWorld050();
+  validateWorld050(backup);
+
+  try{
+   applyWorld050(d);
+  }catch(err){
+   try{
+    applyWorld050(backup);
+   }catch(rollback){
+    throw Error("讀取及回復均失敗，請重新載入遊戲。"+
+     rollback.message);
+   }
+   throw Error("讀取失敗，已回復先前世界："+err.message);
+  }
+ }
+
+ function openDB050(){
+  if(memory050.db)return Promise.resolve(memory050.db);
+
+  return new Promise((resolve,reject)=>{
+   if(!window.indexedDB){
+    reject(Error("瀏覽器不支援 IndexedDB，請使用 JSON 匯出。"));
+    return;
+   }
+   let request;
+   try{
+    request=indexedDB.open("DIVINITY_LIVING_MEMORY",1);
+   }catch(e){
+    reject(e);return;
+   }
+
+   request.onupgradeneeded=()=>{
+    const db=request.result;
+    if(!db.objectStoreNames.contains("worlds")){
+     db.createObjectStore("worlds");
+    }
+   };
+
+   request.onsuccess=()=>{
+    const db=request.result;
+    memory050.db=db;
+    db.onversionchange=()=>{
+     db.close();
+     memory050.db=null;
+    };
+    resolve(db);
+   };
+
+   request.onerror=()=>reject(
+    request.error||Error("無法開啟瀏覽器存檔空間。")
+   );
+   request.onblocked=()=>reject(Error("請關閉其他遊戲分頁後再試。"));
+  });
+ }
+
+ async function dbAction050(type,key,value){
+  const db=await openDB050();
+  return new Promise((resolve,reject)=>{
+   let tx;
+   try{
+    tx=db.transaction("worlds",type==="get"?"rea

@@ -1,155 +1,150 @@
-.picked);
-   refreshFarm(f);
-  });
+filter(a=>!a.held&&!a.air);
+  const hits=pickRay046.intersectObjects(candidates.map(a=>a.g),true);
+  if(!hits.length)return null;
 
-  nature048.time=d.nature.time;
-  nature048.seed=d.nature.seed>>>0;
-  nature048.totalBorn=d.nature.totalBorn;
-  nature048.forestTimer=d.nature.forestTimer;
-  nature048.growthTimer=0;
+  const hit=hits[0];
+  const ground=pickRay046.intersectObject(land,false)[0];
+  if(ground&&ground.distance+.03<hit.distance)return null;
 
-  nature048.flowers.forEach((f,i)=>{
-   const s=d.nature.flowers[i];
-   f.x=s.x;f.z=s.z;
-   f.g.position.set(...s.position);
-   f.g.rotation.set(...s.rotation);
-  });
+  let node=hit.object;
+  while(node&&!node.userData.wildlife049)node=node.parent;
+  const a=node?.userData.wildlife049;
+  if(!a)return null;
 
-  nature048.youngTrees.length=0;
-  for(const s of d.nature.youngTrees){
-   nature048.youngTrees.push({
-    x:s.x,z:s.z,
-    ground:s.ground,progress:s.progress,
-    obstacle:restored[s.obstacle],
-    parts:s.parts.map(p=>({
-     batch:batches050[p.batch],
-     index:p.index,
-     original:new THREE.Matrix4().fromArray(p.matrix)
-    }))
-   });
+  return {
+   type:"wildlife049",label:a.def.name,
+   animal:a,x:a.x,z:a.z,
+   hitDistance049:hit.distance
+  };
+ }
+
+ function grabWild049(item,e){
+  const a=item.animal;
+  if(!a||a.held||a.air)return false;
+
+  const h={
+   ...item,proxy:a.g,
+   original:a.g.position.clone(),
+   originalRotation049:a.g.rotation.clone(),
+   originalY:a.g.position.y,
+   parts:[]
+  };
+
+  a.held=true;
+  a.air=false;
+  a.speed=0;
+  a.mode="held";
+
+  grab046.held=h;
+  grab046.pointerId=e.pointerId;
+  canvas.setPointerCapture(e.pointerId);
+  handPress=.35;
+  notify(a.def.icon+" 已拿起"+a.def.name);
+  return true;
+ }
+
+ function finishWild049(h,p,cancel){
+  const a=h.animal;
+  let target=null;
+
+  if(!cancel&&p){
+   target=nearestHabitat049(a,p.x,p.z);
   }
 
-  if(typeof leafSeeds048!=="undefined"){
-   const trees=restored.filter(o=>o.type==="tree");
-   leafSeeds048.forEach((seed,i)=>{
-    seed.tree=trees.length?trees[i%trees.length]:null;
-   });
+  if(!target)target={x:h.x,z:h.z};
+
+  a.x=target.x;a.z=target.z;
+  a.homeX=a.x;a.homeZ=a.z;
+  a.held=false;a.air=false;
+  a.mode="flee";
+  a.panic=cancel?0:2.1;
+  a.timer=.8;
+  a.heading+=Math.PI*.6;
+  a.speed=0;
+  a.g.rotation.set(0,a.heading,0);
+
+  const ground=terrain(a.x,a.z);
+  const y=a.kind==="fish"?Math.max(-.32,ground+.15):
+   a.kind==="bird"?Math.max(.1,ground)+.5:ground;
+
+  a.g.position.set(a.x,y,a.z);
+
+  if(cancel&&h.original){
+   a.g.position.copy(h.original);
   }
 
-  restoreLoose050(d.loose);
-
-  wild049.time=d.wildlife.time;
-  wild049.seed=d.wildlife.seed>>>0;
-
-  wild049.animals.forEach((a,i)=>{
-   const s=d.wildlife.animals[i];
-   applyNumeric050(a,s.values,animalKeys050);
-   a.mode=s.mode;
-   a.held=false;
-   a.air=false;
-   a.g.position.set(...s.position);
-   a.g.rotation.set(...s.rotation);
-   a.g.visible=true;
-  });
-
-  if(d.ratios&&typeof animalRatios049A!=="undefined"&&
-     typeof applyWorldScale049A==="function"){
-   for(const key of Object.keys(limits050)){
-    animalRatios049A[key]=d.ratios[key];
-   }
-   applyWorldScale049A();
-
-   const panel=document.getElementById("scalePanel049A");
-   if(panel){
-    const list=panel.querySelectorAll('input[type="range"]');
-    const keys=["cow","deer","boar","sheep","rabbit","bird","fish"];
-    list.forEach((input,i)=>{
-     const k=keys[i];
-     if(!k)return;
-     input.value=animalRatios049A[k];
-     const label=input.parentElement.querySelector("strong");
-     if(label)label.textContent=animalRatios049A[k]+"%";
-    });
-   }
-  }
-
+  grab046.held=null;
   grab046.hover=null;
   grabInfo046.style.display="none";
-  restoreCiv051(d.civilization051);
-    memory050.timer=0;
-  if(typeof updateHUD==="function")updateHUD();
-  if(typeof drawMap==="function")drawMap();
- }
 
- function loadWorld050(d){
-  invariant050(safeWorld050(),
-   "請先等待目前的物理動作完成。");
+  const id=grab046.pointerId;
+  grab046.pointerId=null;
+  if(id!==null&&canvas.hasPointerCapture(id)){
+   canvas.releasePointerCapture(id);
+  }
 
-  validateWorld050(d);
-  const backup=captureWorld050();
-  validateWorld050(backup);
-
-  try{
-   applyWorld050(d);
-  }catch(err){
-   try{
-    applyWorld050(backup);
-   }catch(rollback){
-    throw Error("讀取及回復均失敗，請重新載入遊戲。"+
-     rollback.message);
-   }
-   throw Error("讀取失敗，已回復先前世界："+err.message);
+  if(cancel){
+   notify("已取消搬運，"+a.def.name+"返回原位");
+  }else if(a.kind==="fish"&&p&&
+    Math.hypot(a.x-p.x,a.z-p.z)>1.2){
+   notify("🐟 魚已返回合適水域");
+  }else{
+   notify(a.def.icon+" 已放下"+a.def.name);
   }
  }
 
- function openDB050(){
-  if(memory050.db)return Promise.resolve(memory050.db);
+ function settleWild049(f){
+  const h=f.h;
+  const a=h.animal;
+  force047.flight=null;
+  a.air=false;
 
-  return new Promise((resolve,reject)=>{
-   if(!window.indexedDB){
-    reject(Error("瀏覽器不支援 IndexedDB，請使用 JSON 匯出。"));
-    return;
-   }
-   let request;
-   try{
-    request=indexedDB.open("DIVINITY_LIVING_MEMORY",1);
-   }catch(e){
-    reject(e);return;
-   }
+  finishWild049(h,{x:f.position.x,z:f.position.z},false);
 
-   request.onupgradeneeded=()=>{
-    const db=request.result;
-    if(!db.objectStoreNames.contains("worlds")){
-     db.createObjectStore("worlds");
-    }
-   };
+  const y=a.g.position.y;
+  particles(a.x,y+.14,a.z,
+   a.kind==="fish"?0x9bdce6:0xc2a483,10);
 
-   request.onsuccess=()=>{
-    const db=request.result;
-    memory050.db=db;
-    db.onversionchange=()=>{
-     db.close();
-     memory050.db=null;
-    };
-    resolve(db);
-   };
-
-   request.onerror=()=>reject(
-    request.error||Error("無法開啟瀏覽器存檔空間。")
-   );
-   request.onblocked=()=>reject(Error("請關閉其他遊戲分頁後再試。"));
-  });
+  a.panic=3.5;
+  a.mode="flee";
+  a.timer=.45;
  }
 
- async function dbAction050(type,key,value){
-  const db=await openDB050();
-  return new Promise((resolve,reject)=>{
-   let tx;
-   try{
-    tx=db.transaction("worlds",type==="get"?"readonly":"readwrite");
-    const store=tx.objectStore("worlds");
-    const request=type==="put"?store.put(value,key):
-     type==="delete"?store.delete(key):store.get(key);
+ const wildPanel049=document.createElement("div");
+ wildPanel049.style.cssText=
+  "display:none;position:absolute;right:18px;top:110px;"+
+  "width:218px;max-height:55vh;padding:16px;"+
+  "border:1px solid #a6c09266;border-radius:13px;"+
+  "background:#122c25ee;color:#d7e9d0;font-size:12px;"+
+  "line-height:1.84;pointer-events:none;z-index:11;"+
+  "box-shadow:0 7px 28px #0004";
+ document.getElementById("ui").appendChild(wildPanel049);
 
-    tx.oncomplete=()=>resolve(request.result);
-    tx.onerror=()=>reject(tx.error||Error("存
+ function updateWildPanel049(){
+  let html='<strong style="font-size:15px;color:#eed6a0">🦌 野生世界</strong>';
+
+  for(const kind of Object.keys(defs049)){
+   const def=defs049[kind];
+   const count=wild049.animals.filter(a=>a.kind===kind).length;
+   html+='<div style="display:flex;justify-content:space-between"><span>'+
+    def.icon+" "+def.name+'</span><b>'+count+'</b></div>';
+  }
+
+  html+='<hr style="border-color:#9ab79a33">';
+  html+='<div>動物總數：'+wild049.animals.length+'</div>';
+  html+='<div>正在逃跑：'+
+   wild049.animals.filter(a=>a.mode==="flee").length+'</div>';
+  html+='<div>正在休息：'+
+   wild049.animals.filter(a=>a.mode==="rest").length+'</div>';
+  html+='<div>正在覓食：'+
+   wild049.animals.filter(a=>a.mode==="eat").length+'</div>';
+  html+='<div style="color:#8db8a2;margin-top:6px">B 關閉野生世界資訊</div>';
+
+  wildPanel049.innerHTML=html;
+ }
+
+ window.addEventListener("keydown",e=>{
+  if(e.code!=="KeyB"||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||""))return;
+  wild049.show=!wild049.show;
+  wildPanel049.style.d

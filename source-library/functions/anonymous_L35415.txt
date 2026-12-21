@@ -1,0 +1,4 @@
+p=>
+    p.job===7&&!e.temporary.has(p.id)&&
+    (crisis||!e.cooldown055D.has(p.id))&&
+    jobAvailable055C(p)

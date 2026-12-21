@@ -1,4 +1,3 @@
-s=>{
-  ui.lastStatus=s;
-  if(ui.message)ui.message.textContent=s;
+function say(text,time=2.6){
+  notice.textContent=text;notice.hidden=false;noticeTime=time;
  }

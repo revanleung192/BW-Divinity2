@@ -1,181 +1,173 @@
- }
-  force047.active=h;
-  if(h&&h.type==="human"){
-   force047.rig=makeReactionRig047(h.agent);
-  }
- }
-
- function hidePanel047(){
-  powerPanel047.style.display="none";
-  guide047.visible=false;
- }
-
- function clearHeld047(){
-  if(force047.rig){
-   force047.rig.destroy();
-   force047.rig=null;
-  }
-  force047.active=null;
-  hidePanel047();
-  resetMeasure047();
- }
-
- function displayPower047(h,p){
-  powerPanel047.style.display="block";
-
-  const percent=Math.round(p*100);
-  const color=p<.2?"#79df9e":p<.5?"#f2db75":
-     p<.8?"#f4a553":"#ff7266";
-
-  document.getElementById("p047name").textContent=
-   "🖐️ 正在拿取："+h.label;
-  document.getElementById("p047num").textContent=percent+"%";
-  document.getElementById("p047num").style.color=color;
-  document.getElementById("p047bar").style.width=percent+"%";
-  document.getElementById("p047bar").style.background=color;
-  document.getElementById("p047help").textContent=
-   p<.2?"放開左鍵：正常放下":"放開左鍵：拋出物件";
-
-  if(p<.2){
-   guide047.visible=false;
-   return;
-  }
-
-  guide047.visible=true;
-  const v=launchVector047(h);
-  const start=h.proxy.position;
-  let done=false;
-  for(let i=0;i<dots047.length;i++){
-   const t=(i+1)*.069;
-   const x=start.x+v.x*t;
-   const z=start.z+v.z*t;
-   const y=start.y+v.y*t-.5*gravity047*t*t;
-
-   if(done||Math.abs(x)>HW-1||Math.abs(z)>HH-1){
-    dots047[i].visible=false;
-    continue;
+  if(o.type==="tree"||o.type==="rock"){
+    obstacle046.set(key046(o.x,o.z),o);
    }
-   const ground=terrain(x,z);
-   dots047[i].visible=true;
-   dots047[i].position.set(x,Math.max(ground+.11,y),z);
-   if(y<=ground+.12)done=true;
+  }
+
+  for(const batch of [pines,leaves]){
+   for(let i=0;i<batch.count;i++){
+    const p=instancePos046(batch,i);
+    crown046.set(key046(p.x,p.z),{batch,i});
+   }
+  }
+
+  for(let i=0;i<trunks.count;i++){
+   const p=instancePos046(trunks,i);
+   const entry=crown046.get(key046(p.x,p.z));
+   if(entry)entry.trunk=i;
+  }
+
+  for(const obj of [trunks,pines,leaves,rocks,grass]){
+   obj.computeBoundingSphere();
   }
  }
 
- function beginThrow047(h){
-  if(force047.flight||!h)return false;
-  const power=strength047();
-  if(power<.2)return false;
+ rebuildGrabIndex046();
 
-  prepareHeld047(h);
-
-  const v=launchVector047(h);
-  const spec=h.type==="wildlife049"?
-     h.animal.def.physics:(specs047[h.type]||specs047.rock);
-    if(h.type==="wildlife049"){
-     h.animal.held=false;
-     h.animal.air=true;
-     h.animal.mode="air";
-    }
-  const rig=force047.rig;
-
-  const flight={
-   h,position:h.proxy.position.clone(),
-   velocity:v,
-   rig,
-   spec,
-   power,
-   originalRotation:h.proxy.rotation.clone(),
-   time:0,bounces:0,
-   safe:null,
-   collisionTimer:0,
-   direction:Math.atan2(v.x,v.z)
-  };
-
-  force047.flight=flight;
-emotionLaunch052(flight);
-  force047.rig=null;
-  force047.active=null;
-
-  const id=grab046.pointerId;
-  grab046.held=null;
-  grab046.pointerId=null;
-  grab046.hover=null;
-  grabInfo046.style.display="none";
-
-  if(id!==null&&canvas.hasPointerCapture(id)){
-   canvas.releasePointerCapture(id);
-  }
-
-  hidePanel047();
-  resetMeasure047();
-
-  notify("💨 已拋出"+h.label+" · 力度 "+Math.round(power*100)+"%");
-  return true;
+ function invalidate046(batch){
+  batch.instanceMatrix.needsUpdate=true;
+  batch.computeBoundingSphere();
  }
 
- function safeLanding047(h,x,z){
-  const point={x,z};
+ function removeObstacle046(o){
+  if(!o)return;
+  const key=bucketKey(o.x,o.z);
+  const list=buckets.get(key);
+  if(list){
+   const i=list.indexOf(o);
+   if(i>=0)list.splice(i,1);
+   if(!list.length)buckets.delete(key);
+  }
+  const j=obstacles.indexOf(o);
+  if(j>=0)obstacles.splice(j,1);
+ }
 
-  if(canPlace046(h,point))return point;
+ function restoreObstacle046(o,x,z){
+  if(!o)return;
+  o.x=x;o.z=z;
+  if(!obstacles.includes(o))obstacles.push(o);
+  const key=bucketKey(x,z);
+  if(!buckets.has(key))buckets.set(key,[]);
+  if(!buckets.get(key).includes(o))buckets.get(key).push(o);
+ }
 
-  for(let ring=1;ring<=16;ring++){
-   const radius=ring*.6;
-   const samples=10+ring;
-   for(let i=0;i<samples;i++){
-    const angle=i/samples*Math.PI*2;
-    const q={
-     x:x+Math.cos(angle)*radius,
-     z:z+Math.sin(angle)*radius
+ function navigation046(){
+  rebuildNavigation();
+  for(const a of agents){
+   if(a.grabbed046)continue;
+   a.path=[];
+   a.target=null;
+   a.wait=.1+Math.random()*.3;
+   a.progressAnchor=null;
+   a.stuck=0;
+  }
+ }
+
+ function prepareRay046(e){
+  if(e){
+   pickPos046.set(
+    e.clientX/innerWidth*2-1,
+    1-e.clientY/innerHeight*2
+   );
+  }else{
+   pickPos046.copy(pointer);
+  }
+  pickRay046.setFromCamera(pickPos046,camera);
+ }
+
+ function hitGround046(){
+  const hit=pickRay046.intersectObject(land,false)[0];
+  return hit?hit.point:null;
+ }
+
+ function pick046(e){
+  prepareRay046(e);
+  const roots=[];
+  const lookup=new Map();
+
+  for(const a of agents){
+   if(a.grabbed046||a.recovering047)continue;
+   roots.push(a.g);
+   lookup.set(a.g,{
+    type:a===beast?"beast":"human",
+    label:a===beast?"月影狼":"村民",
+    agent:a
+   });
+  }
+
+  for(const o of obstacles){
+   if((o.type==="house"||o.type==="temple")&&o.object){
+    roots.push(o.object);
+    lookup.set(o.object,{
+     type:"building",
+     label:o.type==="house"?"房屋":"神殿"
+    });
+   }
+  }
+
+  for(const f of farms){
+   roots.push(f.g);
+   lookup.set(f.g,{type:"farm",farm:f,label:"農田"});
+  }
+
+  roots.push(trunks,pines,leaves,rocks,grass,land);
+  const hits=pickRay046.intersectObjects(roots,true);
+
+  for(const hit of hits){
+   const o=hit.object;
+   if(o===land)return null;
+
+   if(o===trunks||o===pines||o===leaves){
+    if(hit.instanceId===undefined)continue;
+    const p=instancePos046(o,hit.instanceId);
+    const key=key046(p.x,p.z);
+    const crown=crown046.get(key);
+    const obstacle=obstacle046.get(key);
+    if(!crown||crown.trunk===undefined||!obstacle)continue;
+    return {
+     type:"tree",label:"樹木",x:p.x,z:p.z,
+     obstacle,
+     instances:[
+      {batch:trunks,index:crown.trunk},
+      {batch:crown.batch,index:crown.i}
+     ]
     };
-    if(canPlace046(h,q))return q;
    }
+
+   if(o===rocks||o===grass){
+    if(hit.instanceId===undefined)continue;
+    const p=instancePos046(o,hit.instanceId);
+    const obstacle=o===rocks?
+     obstacle046.get(key046(p.x,p.z)):null;
+    if(o===rocks&&!obstacle)continue;
+    return {
+     type:o===rocks?"rock":"grass",
+     label:o===rocks?"岩石":"草叢",
+     x:p.x,z:p.z,obstacle,
+     instances:[{batch:o,index:hit.instanceId}]
+    };
+   }
+
+   let node=o;
+   while(node&&!lookup.has(node))node=node.parent;
+   if(!node)continue;
+
+   const item=lookup.get(node);
+   if(item.type==="farm"){
+    const f=item.farm;
+    if((o===f.stems||o===f.ears)&&hit.instanceId!==undefined){
+     return {
+      type:"crop",label:"農作物",farm:f,
+      cropIndex:hit.instanceId
+     };
+    }
+    return {type:"building",label:"固定農田"};
+   }
+   return item;
   }
   return null;
  }
 
- function settle047(f){
-if(f.h.type==="wildlife049"){
-     settleWild049(f);
-     return;
-    }
-
-  const h=f.h;
-  let target=safeLanding047(h,f.position.x,f.position.z);
-
-  if(!target&&f.safe&&canPlace046(h,f.safe)){
-   target=f.safe;
-  }
-  if(!target){
-   target=safeLanding047(h,h.x,h.z);
-  }
-
-  h.proxy.rotation.copy(f.originalRotation);
-  force047.flight=null;
-
-  grab046.held=h;
-  grab046.pointerId=null;
-
-  if(target){
-   endGrab046(false,null,target);
-  }else{
-   endGrab046(true);
-  }
-
-  const x=h.type==="human"?h.agent.x:
-   target?target.x:h.x;
-  const z=h.type==="human"?h.agent.z:
-   target?target.z:h.z;
-  const y=terrain(x,z);
-
-  particles(x,y+.21,z,0xc3a47c,h.type==="grass"?5:17);
-
-  emotionSettle052(f);
-if(f.rig){
-   const a=h.agent;
-   a.recovering047=true;
-   a.wait=2.1;
-   a.g.visible=false;
-   f.rig.root.position.set(a.x,terrain(a.x,a.z),a.z);
-   f.rig.root.rotation.set(0,f.direction,0);
-   f.ri
+ function canPlace046(h,p){
+if(h&&h.type==="wildlife049"){
+     if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))return false;
+ 

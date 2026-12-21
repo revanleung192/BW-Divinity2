@@ -1,7 +1,7 @@
 Function: renderVillage051G6
 File ID: renderVillage051G6
 Kind: FunctionDeclaration
-Lines: 18692-18744
+Lines: 19392-19444
 Parent: startDivinity
 Bytes: 1704
 Parts: 1

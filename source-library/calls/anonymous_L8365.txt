@@ -1,0 +1,11 @@
+Function: anonymous_L8365
+File ID: anonymous_L8365
+Kind: ArrowFunctionExpression
+Lines: 8365-8365
+Parent: spawn049
+Bytes: 18
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

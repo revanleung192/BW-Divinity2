@@ -1,7 +1,7 @@
 Function: syncDayFaith052C
 File ID: syncDayFaith052C
 Kind: FunctionDeclaration
-Lines: 21456-21467
+Lines: 22156-22167
 Parent: startDivinity
 Bytes: 204
 Parts: 1

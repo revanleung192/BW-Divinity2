@@ -1,0 +1,12 @@
+Function: anonymous_L9166
+File ID: anonymous_L9166
+Kind: ArrowFunctionExpression
+Lines: 9166-9171
+Parent: captureWorld050
+Bytes: 135
+Parts: 1
+
+Direct call names:
+.from
+
+Possible callers by name:

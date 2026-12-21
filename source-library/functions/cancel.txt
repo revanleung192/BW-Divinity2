@@ -1,0 +1,3 @@
+function cancel(){
+  clearMode();drawMenu();say("已取消操作",1.4);
+ }

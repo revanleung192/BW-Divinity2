@@ -1,164 +1,156 @@
-,nz)-terrain(a.x,a.z))>.45){
-     disableWorker051A(p,true);
-     return;
-    }
+ const floorGeo051D=new THREE.CylinderGeometry(.5,.5,1,32);
+ const pileGeo051D=new THREE.DodecahedronGeometry(1,1);
+ const stoneGeo051D=new THREE.DodecahedronGeometry(1,0);
+ const logGeo051D=new THREE.CylinderGeometry(.5,.5,1,9);
+ const grainGeo051D=new THREE.SphereGeometry(1,14,8,0,Math.PI*2,0,Math.PI*.5);
 
-    let collision=false;
-
-    for(const other of agents){
-     if(other===a||other.grabbed046||other.sleeping051G3)continue;
-
-     const before=Math.hypot(other.x-a.x,other.z-a.z);
-     const after=Math.hypot(other.x-nx,other.z-nz);
-
-     if(after<.43&&after<before){
-      collision=true;
-      break;
-     }
-    }
-
-    if(collision){
-     t.waiting+=dt;
-     if(t.waiting>1.8)disableWorker051A(p,true);
-     return;
-    }
-
-    t.waiting=0;
-    a.x=nx;a.z=nz;
-    a.g.position.set(nx,terrain(nx,nz),nz);
-    const angle=Math.atan2(dx,dz);
-    a.g.rotation.y=angle;
-    t.step+=amount;
-
-    if(len<=amount+.055)t.path.shift();
-   }
-  }else if(distance>reach){
-   disableWorker051A(p,true);
-   return;
-  }
-
-  if(t.carry){
-   item.x=a.x;
-   item.z=a.z;
-   const y=terrain(a.x,a.z);
-
-   item.g.position.set(
-    a.x+Math.sin(a.g.rotation.y)*.24,
-    y+Math.max(.28,p.height*.52),
-    a.z+Math.cos(a.g.rotation.y)*.24
-   );
-   item.g.rotation.set(
-    .12*Math.sin(t.step*4),a.g.rotation.y,Math.PI*.34
-   );
-  }
-
-  p.activity=(t.carry?"搬運":"前往收集")+resourceText051C(item);
+ function block051D(g,x,y,z,w,h,d,color){
+  return mesh051A(g,wallGeo051D,x,y,z,w,h,d,color);
  }
 
- function updateLogistics051A(dt){
-  if(state.paused||!logistics051A.enabled||
-     !Number.isFinite(dt)||dt<=0)return;
+ function tube051D(g,x,y,z,w,h,d,color,geo=towerGeo051D){
+  return mesh051A(g,geo,x,y,z,w,h,d,color);
+ }
 
-  logistics051A.time+=dt;
+ function shape051D(g,x,y,z,w,h,d,color,geo=stoneGeo051D){
+  return mesh051A(g,geo,x,y,z,w,h,d,color);
+ }
 
-  for(const depot of logistics051A.depots){
-   if(depot){
-    depot.flag.rotation.y=.085*Math.sin(
-     logistics051A.time*2.2+depot.tribe
-    );
-   }
-  }
+ function findStoreSite051D(tribe){
+  const v=villages051[tribe];
+  const candidates=[];
+  const radii=[6.4,5.6,4.8,4.15,3.55];
 
-  for(const [p,task] of Array.from(logistics051A.workers.entries())){
-   updateWorker051A(p,task,dt);
-  }
+  for(const r of radii){
+   for(let dist=9;dist<=26;dist+=2){
+    for(let i=0;i<40;i++){
+     const angle=i/40*Math.PI*2;
+     const x=v.x+Math.sin(angle)*dist;
+     const z=v.z+Math.cos(angle)*dist;
 
-  logistics051A.scan+=dt;
+     if(!walkable051A(x,z,.45))continue;
+     if(insideFarm(x,z,r+.7))continue;
 
-  if(logistics051A.scan>=.7){
-   logistics051A.scan=0;
-   scanResources051B();
+     if(typeof bridgeNear048==="function"&&
+        bridgeNear048(x,z,r+.7))continue;
 
-   if(!grab046.held&&!force047.flight){
-    logistics051A.routeBudget=2;
+     const y=terrain(x,z);
+     if(y<1.35||y>21)continue;
 
-    const candidates=civ051.people.filter(p=>
-     p.job===4&&!logistics051A.workers.has(p)
-    );
+     let high=y,low=y,valid=true;
 
-    if(candidates.length){
-     const offset=Math.floor(logistics051A.time/.7)%candidates.length;
-     for(let i=0;i<candidates.length;i++){
-      assignWorker051A(candidates[(i+offset)%candidates.length]);
+     for(const f of [.45,.9,1.06]){
+      for(let j=0;j<16;j++){
+       const a=j/16*Math.PI*2;
+       const xx=x+Math.sin(a)*r*f;
+       const zz=z+Math.cos(a)*r*f;
+
+       if(!walkable051A(xx,zz,.22)){
+        valid=false;break;
+       }
+
+       const yy=terrain(xx,zz);
+       high=Math.max(high,yy);
+       low=Math.min(low,yy);
+
+       if(high-low>1.0){
+        valid=false;break;
+       }
+      }
+      if(!valid)break;
      }
+
+     if(!valid)continue;
+
+     if(typeof obstacles!=="undefined"&&
+        Array.isArray(obstacles)&&obstacles.some(o=>
+         Number.isFinite(o.x)&&Number.isFinite(o.z)&&
+         Math.hypot(o.x-x,o.z-z)<r+(Number(o.r)||.25)
+        ))continue;
+
+     const dx=(v.x-x)/dist,dz=(v.z-z)/dist;
+     const entranceX=x+dx*r*.88;
+     const entranceZ=z+dz*r*.88;
+     const pickupX=x+dx*(r+2.4);
+     const pickupZ=z+dz*(r+2.4);
+
+     if(!walkable051A(entranceX,entranceZ,.4)||
+        !walkable051A(pickupX,pickupZ,.35))continue;
+
+     if(insideFarm(pickupX,pickupZ,.7))continue;
+
+     candidates.push({
+      x,z,r,dx,dz,
+      y:high+.035,
+      entranceX,entranceZ,pickupX,pickupZ,
+      score:r*8-Math.abs(dist-15)*.5-(high-low)*8
+     });
     }
    }
+
+   if(candidates.length>=3)break;
   }
- }
 
- function hasJob051A(a){
-if(a?.construction053A)return true;
+  candidates.sort((a,b)=>b.score-a.score);
 
-if(a&&a!==beast){
-     for(const person051C of industry051C.workers.keys()){
-      if(person051C.agent===a)return true;
-     }
-    }
+  for(const p of candidates.slice(0,12)){
+   const person=civ051.people.find(q=>
+    q.tribe===tribe&&q.job===4
+   )||civ051.people.find(q=>q.tribe===tribe);
 
-if(a&&a!==beast){
-     for(const person051B of labor051B.workers.keys()){
-      if(person051B.agent===a)return true;
-     }
-    }
+   if(!person)return p;
 
-  if(!a||a===beast)return false;
-  for(const p of logistics051A.workers.keys()){
-   if(p.agent===a)return true;
+   if(route051A(person.agent,{
+    x:p.entranceX,z:p.entranceZ
+   },1.25))return p;
   }
-  return false;
+
+  return null;
  }
 
- function statsLogistics051A(){
-  const depot=logistics051A.depots[0];
+ function createGreatStore051D(tribe){
+  const p=findStoreSite051D(tribe);
 
-  const waiting=looseCrops046.filter(item=>
-   isLooseFood051A(item)&&!item.wood051B&&!item.resource051C&&
-   !logistics051A.claims.has(item)&&
-   owner051A(item)===0&&depot&&
-   Math.hypot(item.x-depot.x,item.z-depot.z)<30
-  ).length;
+  if(!p){
+   console.warn("中央倉庫未找到合適位置，部族",tribe);
+   return null;
+  }
 
-  const carrying=Array.from(logistics051A.workers.entries())
-   .filter(([p,t])=>p.tribe===0&&t.carry).length;
+  const g=new THREE.Group();
+  g.name=tribe===0?"曙光中央倉庫":"赤日中央倉庫";
+  g.position.set(p.x,p.y,p.z);
+  g.rotation.y=Math.atan2(p.dx,p.dz);
 
-  return {
-   waiting,carrying,
-   delivered:logistics051A.delivered[0],
-   ready:!!depot
-  };
- }
+  const scale=p.r/6;
+  g.scale.setScalar(scale);
+  storageRoot051D.add(g);
 
- function renderOwnCivilization051A(){
-  const people=civ051.people.filter(p=>p.tribe===0);
-  const stock=civ051.stocks[0];
-  const avg=k=>people.length?
-   people.reduce((sum,p)=>sum+p[k],0)/people.length:0;
+  const sand=0xc9b990;
+  const dark=0x9e8a67;
+  const light=0xe0d0a5;
+  const roof=0xb6a17a;
+  const timber=0x795033;
+  const faction=tribe===0?0x397caa:0xb64232;
 
-  const hunger=avg("hunger"),energy=avg("energy");
-  const h=hour051();
-  const clock=String(Math.floor(h)).padStart(2,"0")+":"+
-   String(Math.floor((h%1)*60)).padStart(2,"0");
+  tube051D(g,0,-.41,0,12.1,.88,12.1,dark,floorGeo051D);
+  tube051D(g,0,.035,0,11.95,.11,11.95,sand,floorGeo051D);
+  tube051D(g,0,.096,0,11.4,.035,11.4,0xb7a47b,floorGeo051D);
 
-  const log=statsLogistics051A();
+  const sides=24;
+  const length=2*5.84*Math.sin(Math.PI/sides)+.055;
 
-  get051("stats051").innerHTML=
-   '<div style="font-size:15px;color:#a9d6f2;margin-bottom:8px">'+
-   '🔵 曙光部族 · '+clock+'</div>'+
-   '<div>👥 人口：'+people.length+'</div>'+
-   '<div>🍎 糧食：'+Math.floor(food051(0))+'</div>'+
-   '<div>🪵 木材：'+stock.wood+'</div>'+
-   '<div style="margin-top:9px">🍖 平均飽食度：'+
-   Math.round(hunger)+'%</div>'+
-   bar051(hunger,hunger<30?"#dd8063":"#a7c579")+
-   '<div>⚡ 平均精力：'+Math.round(energy)+'%</div>'+
-   bar05
+  for(let i=0;i<sides;i++){
+   const angle=(i+.5)/sides*Math.PI*2;
+   if(Math.cos(angle)>.915)continue;
+
+   const x=Math.sin(angle)*5.83;
+   const z=Math.cos(angle)*5.83;
+
+   const wall=block051D(g,x,.72,z,length,1.32,.34,
+    i%2?sand:0xc1ae86);
+   wall.rotation.y=angle;
+
+   const cap=block051D(g,x,1.415,z,length+.03,.12,.41,light);
+   cap.rotation.y=angle;
+
+   const base=block051D(g,x,.23,z,lengt

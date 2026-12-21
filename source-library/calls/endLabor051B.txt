@@ -1,7 +1,7 @@
 Function: endLabor051B
 File ID: endLabor051B
 Kind: FunctionDeclaration
-Lines: 12112-12128
+Lines: 12812-12828
 Parent: startDivinity
 Bytes: 327
 Parts: 1

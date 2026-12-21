@@ -1,0 +1,11 @@
+Function: anonymous_L21031
+File ID: anonymous_L21031
+Kind: ArrowFunctionExpression
+Lines: 21031-21031
+Parent: subset
+Bytes: 14
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

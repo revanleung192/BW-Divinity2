@@ -1,0 +1,14 @@
+Function: anonymous_L18356
+File ID: anonymous_L18356
+Kind: ArrowFunctionExpression
+Lines: 18356-18365
+Parent: moveLeisure051G5
+Bytes: 265
+Parts: 1
+
+Direct call names:
+.hypot
+.max
+Number
+
+Possible callers by name:

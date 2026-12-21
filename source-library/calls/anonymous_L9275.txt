@@ -1,14 +1,12 @@
 Function: anonymous_L9275
 File ID: anonymous_L9275
 Kind: ArrowFunctionExpression
-Lines: 9275-9279
-Parent: onclick__5
-Bytes: 156
+Lines: 9275-9275
+Parent: anonymous_L9266
+Bytes: 34
 Parts: 1
 
 Direct call names:
-captureWorld050
-exportWorld050
-status050
+.isInteger
 
 Possible callers by name:

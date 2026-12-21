@@ -1,0 +1,12 @@
+Function: anonymous_L5541
+File ID: anonymous_L5541
+Kind: ArrowFunctionExpression
+Lines: 5541-5541
+Parent: createWonderSandbox110
+Bytes: 22
+Parts: 1
+
+Direct call names:
+.stopPropagation
+
+Possible callers by name:

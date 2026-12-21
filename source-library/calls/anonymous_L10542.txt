@@ -1,0 +1,11 @@
+Function: anonymous_L10542
+File ID: anonymous_L10542
+Kind: ArrowFunctionExpression
+Lines: 10542-10542
+Parent: adultPromote056B
+Bytes: 12
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

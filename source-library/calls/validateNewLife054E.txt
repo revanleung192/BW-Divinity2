@@ -1,7 +1,7 @@
 Function: validateNewLife054E
 File ID: validateNewLife054E
 Kind: FunctionDeclaration
-Lines: 32287-32397
+Lines: 32987-33097
 Parent: startDivinity
 Bytes: 2971
 Parts: 1

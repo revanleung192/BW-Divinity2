@@ -1,7 +1,7 @@
 Function: applyWorld050
 File ID: applyWorld050
 Kind: FunctionDeclaration
-Lines: 8760-8896
+Lines: 9460-9596
 Parent: startDivinity
 Bytes: 3569
 Parts: 1

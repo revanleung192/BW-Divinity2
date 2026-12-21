@@ -1,7 +1,7 @@
 Function: box
 File ID: box__2
 Kind: FunctionDeclaration
-Lines: 11840-11842
+Lines: 12540-12542
 Parent: createEquipment051B
 Bytes: 89
 Parts: 1

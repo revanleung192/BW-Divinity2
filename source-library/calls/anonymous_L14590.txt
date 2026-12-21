@@ -1,0 +1,14 @@
+Function: anonymous_L14590
+File ID: anonymous_L14590
+Kind: ArrowFunctionExpression
+Lines: 14590-14601
+Parent: restoreLife051G
+Bytes: 290
+Parts: 1
+
+Direct call names:
+.get
+.map
+createLife051G
+
+Possible callers by name:

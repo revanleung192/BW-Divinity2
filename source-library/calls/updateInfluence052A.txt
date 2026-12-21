@@ -1,7 +1,7 @@
 Function: updateInfluence052A
 File ID: updateInfluence052A
 Kind: FunctionDeclaration
-Lines: 19767-19853
+Lines: 20467-20553
 Parent: startDivinity
 Bytes: 2025
 Parts: 1

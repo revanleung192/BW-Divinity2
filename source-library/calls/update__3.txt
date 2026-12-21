@@ -1,23 +1,20 @@
 Function: update
 File ID: update__3
 Kind: FunctionDeclaration
-Lines: 34136-34170
-Parent: monitorAgriculture100B17
-Bytes: 1651
+Lines: 34728-34775
+Parent: monitor100B15
+Bytes: 2187
 Parts: 1
 
 Direct call names:
 .isFinite
 .join
 .push
+.round
 .toFixed
 Number
 String
-agriculture100B17
-economicStats055C
-pct
-seconds
+reportCivilization100B10
 
 Possible callers by name:
-anonymous_L34190
-anonymous_L34291
+anonymous_L34776

@@ -1,7 +1,7 @@
 Function: bindVisual051G1
 File ID: bindVisual051G1
 Kind: FunctionDeclaration
-Lines: 14381-14391
+Lines: 15081-15091
 Parent: startDivinity
 Bytes: 278
 Parts: 1

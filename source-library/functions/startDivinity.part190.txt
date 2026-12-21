@@ -1,193 +1,170 @@
- raw=Number(hour051());
-  if(!Number.isFinite(raw))return;
-  const hour=((raw%24)+24)%24;
-  if(g.previous!==null){
-    const delta=(hour-g.previous+24)%24;
-    if(hour<g.previous&&g.previous>=18&&hour<6&&delta<6){
-      g.day++;
-      for(const p of civ051.people){
-        const life=lifeRecord054B(p);
-        if(!life)continue;
-        const age=ageAtDay079(life,g.day);
-        const previous=ageAtDay079(life,g.day-1);
-        if(age<=previous)continue;
-        eventLife054B(
-          p.tribe,
-          "🎂 "+lifeName054B(p)+" 今天滿 "+age+" 歲。",
-          [p],true
-        );
-      }
+estroyBuild053B(tribe);
+   removeSupplyVisual053A(site);
+
+   supply053A.sites[tribe]=null;
+   expansion053.plans[tribe]=null;
+
+   if(tribe===0)supply053A.early=false;
+
+   hideConstructionMarker053C(tribe);
+
+   if(expansion053.next&&
+      Number.isFinite(expansion053.clock)){
+    expansion053.next[tribe]=expansion053.clock+12;
+   }
+
+   if(expansion053.reasons){
+    expansion053.reasons[tribe]="住宅落成，重新評估住宅需求";
+   }
+
+   supply053A.status[tribe]="住宅正式落成";
+   build053B.status[tribe]="等待新的建築計劃";
+   housing053C.status[tribe]="住宅正式落成";
+   housing053C.errors[tribe]="";
+ if(tribe===0)refreshInfluence074();
+
+   updateLights051G3(true);
+
+   if(tribe===0){
+    notify("🏠 新住宅正式落成！住宅容量增加 4 人。");
+   }
+
+  }catch(error){
+   if(!registered&&entry){
+    removeEntry053C(entry);
+    rebuildNavigation();
+   }
+
+   if(registered){
+    housing053C.status[tribe]="住宅已登記，工地清理需要檢查";
+   }
+
+   throw error;
+
+  }finally{
+   housing053C.processing=false;
+  }
+ }
+
+ function updatePermanentSmoke053C(dt){
+  for(const entry of housing053C.entries){
+   const e=entry.effect;
+   const h=entry.h;
+
+   if(!e||!h)continue;
+
+   if(h.nativeResidential053D===true){
+    for(const item of e.smoke)item.m.visible=false;
+    continue;
+   }
+
+   const count=h.residents.filter(r=>
+    r.inside&&r.house===h
+   ).length;
+
+   const target=count?Math.min(1,.76+count*.06):0;
+
+   e.intensity+=(target-e.intensity)*
+    (1-Math.exp(-dt*1.4));
+
+   if(e.intensity<.002)e.intensity=0;
+
+   updatePuffs051G6A(e,housing053C.clock);
+  }
+ }
+
+ function updateHousing053C(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     !home051G3.ready||housing053C.processing||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const step=Math.min(.15,dt);
+
+  housing053C.clock+=step;
+  housing053C.timer+=step;
+  housing053C.balanceTimer+=step;
+
+  try{
+   updatePermanentSmoke053C(step);
+  }catch(e){
+   if(housing053C.errors[0]!==e.message){
+    console.warn("新住宅煙霧",e);
+   }
+   housing053C.errors[0]=String(e.message||e);
+  }
+
+  if(housing053C.timer>=.75){
+   housing053C.timer=0;
+
+   for(let tribe=0;tribe<2;tribe++){
+    const pr=build053B.projects[tribe];
+
+    if(!pr?.completed)continue;
+
+    try{
+     finishHouse053C(tribe);
+    }catch(e){
+     const msg=String(e.message||e);
+
+     if(housing053C.errors[tribe]!==msg){
+      console.warn("正式住宅登記",e);
+     }
+
+     housing053C.errors[tribe]=msg;
     }
-  }
-  g.previous=hour;
-}
-
-
- function getRelation054B(p,q){
-  const g=getGeneration054B();
-  const a=Math.min(p.id,q.id),b=Math.max(p.id,q.id);
-  const key=pairKey054B(a,b);
-
-  let r=g.relations.get(key);
-
-  if(!r){
-   r={
-    a,b,
-    friendship:0,
-    ab:0,ba:0,
-    first:g.day,
-    last:g.day,
-    today:0,
-    status:0,
-    since:0,
-    family:null,
-    contacts:0,
-    heartCooldown:0
-   };
-
-   g.relations.set(key,r);
+   }
   }
 
-  return r;
- }
+  if(housing053C.balanceTimer>=4){
+   housing053C.balanceTimer=0;
 
- function eligibleSocial054B(p){
-  const a=p.agent;
-
-  return !!(a&&a.g?.visible&&
-   !a.grabbed046&&!a.recovering047&&
-   !a.sleeping051G3&&!a.construction053A&&
-   !a.praying052C&&!a.reaction052A&&
-   Number.isFinite(a.x)&&Number.isFinite(a.z)&&
-   p.hunger>20&&p.energy>15&&
-   !(Number.isFinite(a.health)&&a.health<=0));
- }
-
- function closeSocial054B(p,q){
-  const a=p.agent,b=q.agent;
-
-  if(Math.hypot(a.x-b.x,a.z-b.z)>2.75)return false;
-
-  const d=Math.hypot(a.x-b.x,a.z-b.z);
-
-  for(let i=1;i<4;i++){
-   const f=i/4;
-   const x=a.x+(b.x-a.x)*f,z=a.z+(b.z-a.z)*f;
-
-   if(blocked(x,z,.08))return false;
-  }
-
-  return d>=.12;
- }
-
- function compatibility054B(a,b){
-  return .65+.70*seedLife054B(
-   Math.min(a,b)*97+Math.max(a,b),19
-  );
- }
-
- function heartTexture054B(){
-  const g=getGeneration054B();
-  if(g.texture)return g.texture;
-
-  const c=document.createElement("canvas");
-  c.width=128;c.height=128;
-
-  const ctx=c.getContext("2d");
-
-  ctx.beginPath();
-  ctx.moveTo(64,110);
-  ctx.bezierCurveTo(49,96,8,70,8,39);
-  ctx.bezierCurveTo(8,9,48,5,64,31);
-  ctx.bezierCurveTo(80,5,120,9,120,39);
-  ctx.bezierCurveTo(120,70,79,96,64,110);
-
-  ctx.fillStyle="#f4899c";
-  ctx.fill();
-  ctx.lineWidth=6;
-  ctx.strokeStyle="#ffe2d7";
-  ctx.stroke();
-
-  g.texture=new THREE.CanvasTexture(c);
-  g.texture.colorSpace=THREE.SRGBColorSpace;
-
-  return g.texture;
- }
-
- function spawnHeart054B(p,q){
-  const g=getGeneration054B();
-
-  if(p.tribe!==0||g.hearts.length>=8)return;
-
-  const material=new THREE.SpriteMaterial({
-   map:heartTexture054B(),
-   transparent:true,
-   depthWrite:false,
-   opacity:.95
-  });
-
-  const sprite=new THREE.Sprite(material);
-
-  const x=(p.agent.x+q.agent.x)/2;
-  const z=(p.agent.z+q.agent.z)/2;
-
-  sprite.position.set(x,terrain(x,z)+2.12,z);
-  sprite.scale.setScalar(.42);
-  sprite.raycast=()=>{};
-
-  scene.add(sprite);
-
-  g.hearts.push({
-   sprite,age:0,
-   y:sprite.position.y,
-   x:sprite.position.x
-  });
- }
-
- function clearHearts054B(){
-  const g=getGeneration054B();
-
-  for(const e of g.hearts){
-   scene.remove(e.sprite);
-   e.sprite.material.dispose();
-  }
-
-  g.hearts.length=0;
- }
-
- function updateHearts054B(dt){
-  const g=getGeneration054B();
-
-  for(let i=g.hearts.length-1;i>=0;i--){
-   const e=g.hearts[i];
-
-   e.age+=dt;
-
-   const f=Math.min(1,e.age/2.25);
-
-   e.sprite.position.y=e.y+f*1.15;
-   e.sprite.position.x=e.x+Math.sin(f*4)*.12;
-   e.sprite.material.opacity=.95*(1-f);
-   e.sprite.scale.setScalar(.40+.14*f);
-
-   if(f>=1){
-    scene.remove(e.sprite);
-    e.sprite.material.dispose();
-    g.hearts.splice(i,1);
+   for(let tribe=0;tribe<2;tribe++){
+    try{
+     balanceResidents053C(tribe);
+    }catch(e){
+     housing053C.errors[tribe]=String(e.message||e);
+     console.warn("住宅居民安排",e);
+    }
    }
   }
  }
 
- // DIVINITY_POPULATION_056B_P1
-function related056BP1(a,b,lookup){
-  if(a===b)return true;
-  function ancestors(id){
-    const result=new Set();
-    let current=[id];
-    for(let depth=0;depth<2;depth++){
-      const next=[];
-      for(const n of current){
-        const life=lookup(n);
-        const origin=life?.origin056B;
-        if(!origin)continue;
-        for(const pa
+ function snapshotHousing053C(){
+  return {
+   version:1,
+   houses:housing053C.entries.map(({h})=>({
+    tribe:h.tribe,
+    x:h.x,z:h.z,
+    angle:h.angle,completedHour053D:Number.isFinite(h.completedHour053D)?h.completedHour053D:null
+   }))
+  };
+ }
+
+ function validateHousing053C(data,plans,home){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.houses)||
+     data.houses.length>256){
+   throw Error("永久住宅存檔格式無效。");
+  }
+
+  const fixed=home051G3.houses.filter(h=>!h.dynamic053C);
+  const accepted=fixed.slice();
+  const keys=new Map(fixed.map(h=>[h.key,h.tribe]));
+
+  for(const h of data.houses){
+if(h&&h.completedHour053D!=null&&(!Number.isFinite(h.completedHour053D)||h.completedHour053D<0||h.completedHour053D>=24))throw Error("住宅落成時間資料無效。");
+
+   if(!h||![0,1].includes(h.tribe)||
+      !Number.isFinite(h.x)||!Number.isFinite(h.z)||
+      !Number.isFinite(h.angle)||
+      Math.abs(h.x)>HW-3||Math.abs(h.z)>HH-3||
+      Math.abs(h.angle)>100){
+    throw Error("新增住宅座標或角度無效。");
+   }
+
+   const y=terrain(h.x,h.z);
+
+   if(!Number.isF

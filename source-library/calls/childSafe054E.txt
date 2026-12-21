@@ -1,7 +1,7 @@
 Function: childSafe054E
 File ID: childSafe054E
 Kind: FunctionDeclaration
-Lines: 32015-32022
+Lines: 32715-32722
 Parent: startDivinity
 Bytes: 182
 Parts: 1

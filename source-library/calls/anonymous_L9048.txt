@@ -1,0 +1,12 @@
+Function: anonymous_L9048
+File ID: anonymous_L9048
+Kind: ArrowFunctionExpression
+Lines: 9048-9048
+Parent: validVector050
+Bytes: 30
+Parts: 1
+
+Direct call names:
+finite050
+
+Possible callers by name:

@@ -1,131 +1,133 @@
-if(p.id!==m.id)throw Error("新增人口恢復順序不一致。");
+donly":"readwrite");
+    const store=tx.objectStore("worlds");
+    const request=type==="put"?store.put(value,key):
+     type==="delete"?store.delete(key):store.get(key);
+
+    tx.oncomplete=()=>resolve(request.result);
+    tx.onerror=()=>reject(tx.error||Error("存檔交易失敗。"));
+    tx.onabort=()=>reject(tx.error||Error("存檔交易已取消。"));
+   }catch(e){
+    reject(e);
+   }
+  });
+ }
+
+ function exportWorld050(d){
+  validateWorld050(d);
+
+  const text=JSON.stringify(d);
+  const blob=new Blob([text],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  const now=new Date();
+  const stamp=now.getFullYear()+
+   String(now.getMonth()+1).padStart(2,"0")+
+   String(now.getDate()).padStart(2,"0")+"_"+ 
+   String(now.getHours()).padStart(2,"0")+
+   String(now.getMinutes()).padStart(2,"0")+
+   String(now.getSeconds()).padStart(2,"0");
+
+  a.href=url;
+  a.download="DIVINITY_World_"+stamp+".json";
+  document.body.appendChild(a);
+  a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }
+
+ const style050=document.createElement("style");
+ style050.textContent=`
+  #memory050{
+   position:fixed;inset:0;z-index:20000;
+   display:none;place-items:center;
+   background:#060b18bf;backdrop-filter:blur(5px);
+   font-family:"Microsoft JhengHei",sans-serif;
+   color:#e3e7f5;pointer-events:auto;
+   padding:15px;box-sizing:border-box
   }
-  syncLife051G();
-  syncMeals051G4();
-  syncLeisure051G5();
-  syncEmotion052();
-  s.timer=0;
-  s.error="";
-  s.stopped=false;
-}
-
-function adultPromote056B(c){
-  const s=adultState056B();
-  const w=lifeWorld054E();
-  const g=getGeneration054B();
-  const h=home051G3.houses.find(h=>
-    h.key===c.home&&h.tribe===c.tribe
-  );
-  if(!h||h.residents.length>=h.capacity)return false;
-  const door=entrance054E(h,c);
-  if(!door||nearestCell(door.x,door.z,.42)<0)return false;
-  if(agents.some(a=>Math.hypot(a.x-door.x,a.z-door.z)<
-    (a.radius||.42)+.45))return false;
-  const index=w.children.indexOf(c);
-  if(index<0||childAge054E(c)<18)return false;
-
-  const backup=captureWorld050();
-  validateWorld050(backup);
-  const job=adultJob056B(c.tribe);
-  try{
-    const p=adultCreate056B(c,{
-      x:door.x,z:door.z,rotation:[0,h.angle||0,0]
-    },job);
-    const life=createLife054B(p);
-    life.sex=c.sex;
-    life.initialAge=18;
-    life.birthday=c.bornDay%30;
-    life.partner=null;
-    life.family=null;
-    life.origin056B={...c};
-    g.people.set(String(p.id),life);
-
-    const old=w.models.get(c.id);
-    if(old?.root?.parent)old.root.parent.remove(old.root);
-    w.models.delete(c.id);
-    w.children.splice(index,1);
-    const remaining=w.children.filter(k=>k.family===c.family);
-    if(remaining.length){
-      w.lastBirth.set(c.family,Math.max(...remaining.map(k=>k.bornDay)));
-    }else{
-      w.lastBirth.delete(c.family);
-    }
-
-    const r=createRecord051G3(p,p.id);
-    r.house=h;
-    h.residents.push(r);
-    home051G3.records.set(p,r);
-    home051G3.peopleByAgent.set(p.agent,r);
-
-    syncLife051G();
-    syncMeals051G4();
-    syncLeisure051G5();
-    syncEmotion052();
-    witnessRecord052B(p);
-    recordFaith052C(p);
-    updateEquipment051B(p);
-    updateLights051G3(true);
-
-    const test=captureWorld050();
-    validateWorld050(test);
-    if(test.civilization051.people.length!==civ051.people.length)
-      throw Error("成年後工作名冊保存不完整。");
-    if(test.civilization051.adult056B?.members.length!==s.members.length)
-      throw Error("新增人口記錄保存不完整。");
-    recordNewLife054E(c.tribe,
-      "🎓 "+c.name+" 已經成年，成為"+jobs051[p.job].name+"。",
-      [p]);
-    return true;
-  }catch(e){
-    try{
-      applyWorld050(backup);
-    }catch(rollback){
-      state.paused=true;
-      throw Error("成年轉換及回復失敗，請重新載入原有備份："+rollback.message);
-    }
-    throw Error("成年轉換未能通過驗證，已嘗試回復："+e.message);
+  #memory050 *{box-sizing:border-box}
+  #memory050 .mframe{
+   width:min(670px,96vw);max-height:93vh;overflow:auto;
+   border-radius:20px;padding:23px;
+   background:linear-gradient(140deg,#29304d,#101a2c);
+   border:1px solid #d6b97b77;
+   box-shadow:0 20px 80px #0008;
+   scrollbar-width:thin
   }
-}
-
-function adultUpdate056B(dt){
-  const s=adultState056B();
-  if(s.busy||s.stopped||state.paused||(document.hidden&&!living096?.active)||
-     !Number.isFinite(dt)||dt<=0||!home051G3.ready||
-     !getGeneration054B().ready||memory050.open)return;
-  s.timer+=Math.min(dt,.2);
-  if(s.timer<3)return;
-  s.timer=0;
-  const h=hour051();
-  if(h<7||h>=18||!safeWorld050()||s.members.length>=128)return;
-  const list=lifeWorld054E().children.filter(c=>childAge054E(c)>=18);
-  if(!list.length)return;
-  s.busy=true;
-  try{
-    for(const c of list){
-      if(adultPromote056B(c))break;
-    }
-  }catch(e){
-    s.error=String(e?.message||e);
-    s.stopped=true;
-    console.error("DIVINITY Adult Employment",e);
-    try{notify("⚠ 成年轉換暫停，請查看職業管理面板。")}catch(_){}
-  }finally{
-    s.busy=false;
+  #memory050 h2{
+   margin:0;text-align:center;font:30px Georgia;
+   letter-spacing:7px;color:#f0d6a0
   }
-}
+  #memory050 .msub{
+   font-size:12px;letter-spacing:5px;
+   text-align:center;color:#c3bce3;margin:8px 0 19px
+  }
+  #memory050 .mslot{
+   padding:15px;border-radius:12px;
+   background:#111d33b8;border:1px solid #9ba5cc44;
+   margin:10px 0
+  }
+  #memory050 .mname{
+   font-size:15px;color:#f0d9a8;font-weight:bold
+  }
+  #memory050 .mdetail{
+   font-size:12px;line-height:1.8;
+   color:#b1c4dd;margin:7px 0
+  }
+  #memory050 .mactions{
+   display:flex;flex-wrap:wrap;gap:7px;margin-top:10px
+  }
+  #memory050 button{
+   border:1px solid #9ba8ca55;border-radius:8px;
+   padding:9px 15px;background:#304464;
+   color:#edf0f9;font-family:inherit;
+   cursor:pointer;min-width:65px;font-size:12px;
+   width:auto;display:inline-block
+  }
+  #memory050 button:hover{filter:brightness(1.25)}
+  #memory050 button:disabled{opacity:.35;cursor:not-allowed}
+  #memory050 .gold{
+   background:#78582e;border-color:#cbac71;color:#ffedbe
+  }
+  #memory050 .green{
+   background:#275d4d;border-color:#73ae91;color:#e0f3e2
+  }
+  #memory050 .danger{
+   background:#572f3a;border-color:#a45f6c;color:#ffd3ce
+  }
+  #memory050 .mstatus{
+   margin-top:14px;padding:12px;
+   background:#0a1528;border-radius:9px;
+   font-size:12px;line-height:1.8;color:#b5d9d1
+  }
+  #memory050 .mfoot{
+   color:#a5b5d0;font-size:11px;
+   line-height:1.8;margin-top:13px
+  }
+  #memory050 .mauto{
+   display:flex;align-items:center;gap:9px;
+   font-size:12px;color:#c1cde0;
+   margin:14px 0
+  }
+  #memory050 input{accent-color:#d6ba80}
+  #memory050 .mreturn{margin-left:auto}
+  @media(max-width:530px){
+   #memory050 .mframe{padding:14px}
+   #memory050 button{padding:9px 10px}
+  }
+ `;
+ document.head.appendChild(style050);
 
-function adultInfo056B(root){
-  const s=adultState056B();
-  const w=lifeWorld054E();
-  const g=getGeneration054B();
-  const people=civ051.people.filter(p=>p.tribe===0);
-  const kids=w.children.filter(c=>c.tribe===0);
-  const young=kids.filter(c=>childAge054E(c)<18);
-  const waiting=kids.length-young.length;
-  const next=young.length?
-    Math.min(...young.map(c=>Math.max(0,c.bornDay+54-g.day))):null;
-
-  const box=document.createElement("div");
-  box.style.cssText="white-space:pre-line;background:#0a2027;"+
-    "border:1px solid #48706466;border-radius:9px;"+
-    "p
+ const overlay050=document.createElement("div");
+ overlay050.id="memory050";
+ overlay050.innerHTML=`
+  <section class="mframe">
+   <h2>DIVINITY</h2>
+   <div class="msub">世界記憶 · LIVING MEMORY</div>
+   <div id="mSlots050"></div>
+   <label class="mauto">
+    <input type="checkbox" id="mAuto050" checked>
+    每 120 秒自動保存世界
+   </label>
+   <div class="mactions">
+    <button class="green" id="mExport050">📤 匯出目前世界</button>
+    <button id="mImport050">📥 匯

@@ -1,0 +1,19 @@
+Function: make
+File ID: make
+Kind: FunctionDeclaration
+Lines: 5145-5154
+Parent: createWonderSandbox110
+Bytes: 335
+Parts: 1
+
+Direct call names:
+.add
+.set
+
+Possible callers by name:
+createWonderSandbox110
+cub
+cylinder
+gem
+model
+pulse__2

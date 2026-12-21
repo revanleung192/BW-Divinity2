@@ -1,0 +1,1 @@
+p=>Number.isFinite(p.x)&&Number.isFinite(p.z)

@@ -1,7 +1,7 @@
 Function: acceptHandSupply053A
 File ID: acceptHandSupply053A
 Kind: FunctionDeclaration
-Lines: 26211-26280
+Lines: 26911-26980
 Parent: startDivinity
 Bytes: 1551
 Parts: 1

@@ -1,7 +1,7 @@
 Function: refreshPanel059
 File ID: refreshPanel059
 Kind: FunctionDeclaration
-Lines: 27971-28005
+Lines: 28671-28705
 Parent: startDivinity
 Bytes: 1273
 Parts: 1
@@ -16,5 +16,5 @@ createPanel059
 location
 
 Possible callers by name:
-anonymous_L27949
+anonymous_L28649
 bootInstant059

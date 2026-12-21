@@ -1,7 +1,7 @@
 Function: validShadeTree051G5
 File ID: validShadeTree051G5
 Kind: FunctionDeclaration
-Lines: 17802-17817
+Lines: 18502-18517
 Parent: startDivinity
 Bytes: 416
 Parts: 1

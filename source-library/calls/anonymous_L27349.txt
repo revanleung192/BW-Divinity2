@@ -1,0 +1,12 @@
+Function: anonymous_L27349
+File ID: anonymous_L27349
+Kind: ArrowFunctionExpression
+Lines: 27349-27352
+Parent: buildHouseStages053B
+Bytes: 74
+Parts: 1
+
+Direct call names:
+piece
+
+Possible callers by name:

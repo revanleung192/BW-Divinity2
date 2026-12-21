@@ -1,7 +1,7 @@
 Function: childTarget054E
 File ID: childTarget054E
 Kind: FunctionDeclaration
-Lines: 32064-32092
+Lines: 32764-32792
 Parent: startDivinity
 Bytes: 653
 Parts: 1

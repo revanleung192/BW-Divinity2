@@ -1,0 +1,114 @@
+;
+   return;
+  }
+  const reason=checkSite(point,mode);
+  const spec=specs[mode];
+  ring.visible=true;
+  ring.position.set(point.x,point.y+.19,point.z);
+  ring.scale.setScalar(spec.r);
+  ring.material.color.setHex(reason?0xf06462:
+   spec.build||mode==="bloom"?0x7aee99:0x81dafe);
+  if(preview){
+   preview.visible=true;
+   preview.position.set(point.x,point.y,point.z);
+   preview.rotation.y=angle;
+   animateModel(preview,clock);
+  }
+ }
+ const isCanvas=e=>e.target===canvas;
+ function cancel(){
+  clearMode();drawMenu();say("已取消操作",1.4);
+ }
+ function pointerMove(e){
+  if(!mode)return;
+  if(!isCanvas(e)){pointerKnown=false;point=null;return;}
+  pointerKnown=true;lastX=e.clientX;lastY=e.clientY;
+ }
+ function pointerDown(e){
+  if(!mode||!isCanvas(e))return;
+  if(e.button!==0&&e.button!==2)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(e.button===2){cancel();return;}
+  if(blocked()){say("請先解除暫停");return;}
+  const p=getPoint(e.clientX,e.clientY);
+  if(p){
+   try{perform(p);}catch(err){
+    console.error("DIVINITY Wonder action",err);
+    say("操作未完成："+err.message);
+   }
+  }
+ }
+ function shieldInput(e){
+  if(!mode||!isCanvas(e))return;
+  if(e.button===0||e.button===2){
+   e.preventDefault();e.stopImmediatePropagation();
+  }
+ }
+ function keyboard(e){
+  if(!mode||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.target?.isContentEditable||
+     /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||""))return;
+  if(e.code==="Escape"){
+   e.preventDefault();e.stopImmediatePropagation();cancel();
+  }else if(e.code==="KeyR"&&preview){
+   angle=(angle+Math.PI/4)%tau;
+   e.preventDefault();e.stopImmediatePropagation();
+  }
+ }
+ window.addEventListener("pointermove",pointerMove,true);
+ window.addEventListener("pointerdown",pointerDown,true);
+ for(const n of ["mousedown","mouseup","pointerup","click","dblclick","contextmenu"])
+  window.addEventListener(n,shieldInput,true);
+ window.addEventListener("keydown",keyboard,true);
+ refreshBoundary();drawMenu();
+ say("✦ 神蹟時代｜選擇建築或神蹟，開始自由創造",5);
+
+ function tick(dt,background){
+  if(blocked()){
+   ring.visible=false;
+   if(preview)preview.visible=false;
+   return;
+  }
+  clock+=dt;edgeClock+=dt;simClock+=dt;uiClock+=dt;
+  if(edgeClock>.65){refreshBoundary();edgeClock=0;}
+  for(const key of Object.keys(cds))cds[key]=Math.max(0,cds[key]-dt);
+  if(simClock>=1){
+   const step=Math.min(simClock,2);
+   simClock=0;
+   for(const s of structures){
+    if(!inside(s))continue;
+    if(s.kind==="altar"){
+     state.mana=Math.min(100,state.mana+.12*step);
+    }else if(s.kind==="wind"){
+     for(const f of farmland(s,12))f.water=Math.min(1,f.water+.008*step);
+    }else if(s.kind==="fountain"){
+     for(const f of farmland(s,10))f.health=Math.min(1,f.health+.003*step);
+    }
+   }
+  }
+  if(!background){
+   previewAt();
+   for(const s of structures)animateModel(s.g,clock);
+   for(let i=animations.length-1;i>=0;i--){
+    const a=animations[i];a.age+=dt;
+    if(a.age>=a.life){
+     dispose(a.obj);animations.splice(i,1);
+    }else a.fn(a.age,a.life,dt);
+   }
+   if(noticeTime>0){
+    noticeTime-=dt;
+    if(noticeTime<=0)notice.hidden=true;
+   }
+   if(uiClock>.18){uiClock=0;updateUI();}
+  }
+ }
+ function shutdown(){
+  window.removeEventListener("pointermove",pointerMove,true);
+  window.removeEventListener("pointerdown",pointerDown,true);
+  for(const n of ["mousedown","mouseup","pointerup","click","dblclick","contextmenu"])
+   window.removeEventListener(n,shieldInput,true);
+  window.removeEventListener("keydown",keyboard,true);
+  ui.remove();dispose(root);
+ }
+ return {tick,shutdown};
+}

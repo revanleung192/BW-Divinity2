@@ -1,0 +1,13 @@
+Function: anonymous_L8235
+File ID: anonymous_L8235
+Kind: ArrowFunctionExpression
+Lines: 8235-8245
+Parent: animateWild049
+Bytes: 280
+Parts: 1
+
+Direct call names:
+.cos
+.sin
+
+Possible callers by name:

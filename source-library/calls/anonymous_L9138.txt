@@ -1,0 +1,11 @@
+Function: anonymous_L9138
+File ID: anonymous_L9138
+Kind: ArrowFunctionExpression
+Lines: 9138-9139
+Parent: captureWorld050
+Bytes: 39
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

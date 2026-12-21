@@ -1,0 +1,13 @@
+Function: anonymous_L14296
+File ID: anonymous_L14296
+Kind: ArrowFunctionExpression
+Lines: 14296-14304
+Parent: startDivinity
+Bytes: 289
+Parts: 1
+
+Direct call names:
+.test
+toggleGrowth051E
+
+Possible callers by name:

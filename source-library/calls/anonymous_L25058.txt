@@ -1,0 +1,17 @@
+Function: anonymous_L25058
+File ID: anonymous_L25058
+Kind: ArrowFunctionExpression
+Lines: 25058-25074
+Parent: validateExpansion053
+Bytes: 421
+Parts: 1
+
+Direct call names:
+.abs
+.hypot
+.includes
+.isFinite
+fail
+villageCenter053
+
+Possible callers by name:

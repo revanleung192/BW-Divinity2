@@ -1,0 +1,11 @@
+Function: anonymous_L17776
+File ID: anonymous_L17776
+Kind: ArrowFunctionExpression
+Lines: 17776-17776
+Parent: snapshotMeals051G4
+Bytes: 11
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

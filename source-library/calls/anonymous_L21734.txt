@@ -1,0 +1,11 @@
+Function: anonymous_L21734
+File ID: anonymous_L21734
+Kind: ArrowFunctionExpression
+Lines: 21734-21734
+Parent: setupHotbar052B
+Bytes: 48
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

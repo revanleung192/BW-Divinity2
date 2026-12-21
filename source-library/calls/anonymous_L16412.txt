@@ -1,0 +1,12 @@
+Function: anonymous_L16412
+File ID: anonymous_L16412
+Kind: ArrowFunctionExpression
+Lines: 16412-16414
+Parent: allocateHomes051G3
+Bytes: 111
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

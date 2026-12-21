@@ -1,7 +1,7 @@
 Function: updateVillage058
 File ID: updateVillage058
 Kind: FunctionDeclaration
-Lines: 27631-27691
+Lines: 28331-28391
 Parent: startDivinity
 Bytes: 1668
 Parts: 1

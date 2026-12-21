@@ -1,0 +1,22 @@
+Function: rainCloud
+File ID: rainCloud
+Kind: FunctionDeclaration
+Lines: 5561-5595
+Parent: createWonderSandbox110
+Bytes: 1129
+Parts: 1
+
+Direct call names:
+.add
+.cos
+.push
+.random
+.set
+.setAttribute
+.sin
+.sqrt
+addTemporary
+gem
+
+Possible callers by name:
+perform

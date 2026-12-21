@@ -1,0 +1,15 @@
+Function: anonymous_L17820
+File ID: anonymous_L17820
+Kind: ArrowFunctionExpression
+Lines: 17820-17836
+Parent: validateMeals051G4
+Bytes: 735
+Parts: 1
+
+Direct call names:
+.includes
+.isFinite
+.isSafeInteger
+Error
+
+Possible callers by name:

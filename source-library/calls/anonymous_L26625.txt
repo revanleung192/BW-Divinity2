@@ -1,0 +1,13 @@
+Function: anonymous_L26625
+File ID: anonymous_L26625
+Kind: ArrowFunctionExpression
+Lines: 26625-26630
+Parent: refresh__4
+Bytes: 213
+Parts: 1
+
+Direct call names:
+.setAttribute
+String
+
+Possible callers by name:

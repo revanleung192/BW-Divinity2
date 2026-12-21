@@ -1,104 +1,185 @@
-sh??"未提供")+'</div></div>'+
-  '<div class="wf077row">'+
-  '<button data-op="auto" class="'+
-   (!w.editing&&!w.manual?"wf077active":"")+'">自動就業</button>'+
-  '<button data-op="manual" class="'+
-   (w.editing||w.manual?"wf077active":"")+'">手動調配</button></div>'+
-  '<div class="wf077job" style="font-size:11px;color:#a5c6bb">'+
-  '<span>職業</span><span>實際</span><span></span><span>目標</span><span></span></div>'+
-  rows+
-  '<div class="wf077card">已分配目標：'+used+" / "+d.capacity+
-  '<br>餘下可分配名額：'+Math.max(0,remaining)+
-  '<br><small style="color:#a3c4b8">容量包括現有專職及已確認的普通成年村民。</small></div>'+
-  '<div class="wf077row">'+
-  '<button data-op="reset" '+(disabled?"disabled":"")+'>按目前人數</button>'+
-  '<button data-op="apply" class="wf077gold" '+
-  (disabled||remaining<0?"disabled":"")+'>確認調配</button></div>'+
-  '<div class="wf077card" id="wf077msg" style="color:#d9dca7"></div>'+
-  work+build+
-  '<div style="font-size:11px;color:#9ebcb0;margin-top:12px">'+
-  'DEV 4 家庭發展候選版 · 未確認年齡的村民不會被強制轉職。'+
-  '原有經濟AI仍存在，請核對目標與實際工作是否一致。</div>';
+備地",
+   ()=>{
+    expansion053.showPreview=!expansion053.showPreview;
+    drawMarker053(0);
+    renderLife051G();
+   }
+  );
 
- w.body.querySelector("#wf077msg").textContent=(w.native078D3?"原生名冊："+w.nativeCount078D3+"人。":"原生名冊未有效返回。")+
-  w.message+" 本次轉職："+w.changed+" 人。";
- const a=w.body.querySelector("#wf077activities");
- if(a){
-  a.style.whiteSpace="pre-wrap";
-  a.textContent=(w.rc3Activities||[]).join("\n");
- }
- const previous078D4=w.body.querySelector("#housing078D4");
-if(previous078D4)previous078D4.remove();
-const familyPanel078D4=housingPanel078D4();
-if(familyPanel078D4){
- const cards078D4=Array.from(w.body.querySelectorAll(".wf077card"));
- const site078D4=cards078D4.find(c=>c.textContent.includes("工地木材"));
- if(site078D4)site078D4.insertAdjacentHTML("beforebegin",familyPanel078D4);
- else w.body.insertAdjacentHTML("beforeend",familyPanel078D4);
-}
-w.panel.scrollTop=scroll;
-}
+  button.style.width="100%";
+  button.style.marginTop="7px";
+  nodes.push(button);
 
-function click077RC3(e){
- const w=workforce077RC2;
- const b=e.target.closest("button");
- if(!b||b.disabled)return;
- const op=b.dataset.op;
- if(op==="close")return;
- e.preventDefault();
- e.stopImmediatePropagation();
- controls077RC3();
- const d=capacity077RC3();
- if(op==="auto"){
-  w.manual=false;
-  w.editing=false;
-  w.targets=d.counts.slice();
-  w.draft=d.counts.slice();
-  persist077RC2();
- w.message="已切換及保存自動就業模式。";
- }else if(op==="manual"){
-  if(!w.editing){
-   w.draft=w.manual?w.targets.slice():d.counts.slice();
+  if(expansion053.errors[0]){
+   text("建築規劃提示："+expansion053.errors[0],"#edab87");
   }
-  w.editing=true;
-  w.message="手動模式：先減少一項職業，再增加另一項職業。";
- }else if(op==="reset"){
-  w.draft=d.counts.slice();
-  w.message="已按目前職業人數重設。";
- }else if(op==="apply"){
-  const total=w.draft.reduce((a,b)=>a+b,0);
-  if(total>d.capacity)return;
-  w.targets=w.draft.slice();
-  w.manual=true;
-  w.editing=true;
-  w.next=0;
-  persist077RC2();
-  w.message=d.eligible.length?
-   "已確認目標，等待合資格村民完成目前活動。":
-   "已確認目標，但未找到合資格成人，未執行轉職。";
- }else if(b.dataset.i!==undefined&&w.editing){
-  const i=Number(b.dataset.i),delta=Number(b.dataset.d);
-  if(!Number.isInteger(i)||i<0||i>5||![-1,1].includes(delta))return;
-  const total=w.draft.reduce((a,b)=>a+b,0);
-  if(w.draft[i]+delta<0)return;
-  if(delta>0&&total>=d.capacity)return;
-  w.draft[i]+=delta;
-  w.message="目標已修改，請按確認調配。";
+
+  uiFold052A(parent,"🏗️ 文明建築及擴張",nodes,"expansion053");
  }
- draw077RC2();
-}
+
+ function snapshotExpansion053(){
+  return {
+   version:1,
+   showPreview:expansion053.showPreview,
+   plans:expansion053.plans.map(p=>p?{
+    kind:"house",
+    tribe:p.tribe,
+    stage:p.stage,
+    x:p.x,
+    z:p.z,
+    angle:p.angle
+   }:null)
+  };
+ }
+
+ function validateExpansion053(data){
+  if(data===undefined)return true;
+
+  const fail=()=>{throw Error("文明建築計劃存檔格式無效。")};
+
+  if(!data||data.version!==1||
+     typeof data.showPreview!=="boolean"||
+     !Array.isArray(data.plans)||data.plans.length!==2)fail();
+
+  data.plans.forEach((p,i)=>{
+   if(p===null)return;
+
+   if(!p||p.kind!=="house"||p.tribe!==i||
+      !["preview","planned"].includes(p.stage)||
+      !Number.isFinite(p.x)||!Number.isFinite(p.z)||
+      !Number.isFinite(p.angle)||
+      Math.abs(p.angle)>Math.PI+.001||
+      Math.abs(p.x)>HW-5||Math.abs(p.z)>HH-5){
+    fail();
+   }
+
+   const v=villageCenter053(i);
+   const d=Math.hypot(p.x-v.x,p.z-v.z);
+
+   if(d<11.8||d>96.01)fail();
+  });
+
+  const a=data.plans[0],b=data.plans[1];
+
+  if(a&&b&&Math.hypot(a.x-b.x,a.z-b.z)<7)fail();
+
+  return true;
+ }
+
+ function restoreExpansion053(data){
+  validateExpansion053(data);
+
+  for(let i=0;i<2;i++)clearMarker053(i);
+
+  expansion053.plans=[null,null];
+  expansion053.scans=[null,null];
+  expansion053.errors=["",""];
+  expansion053.reasons=["等待重新評估","等待重新評估"];
+  expansion053.next=[.25,.50];
+  expansion053.clock=0;
+  expansion053.timer=0;
+  expansion053.turn=0;
+  expansion053.showPreview=data?.showPreview??true;
+
+  if(data){
+   for(let i=0;i<2;i++){
+    const plan=data.plans[i];
+
+    if(plan){
+     const center=villageCenter053(i);
+
+     expansion053.plans[i]={
+      kind:"house",
+      tribe:i,
+      stage:plan.stage,
+      x:plan.x,
+      z:plan.z,
+      angle:Math.atan2(center.x-plan.x,center.z-plan.z)
+     };
+    }
+   }
+  }
+ }
 
 
+// DIVINITY_CONSTRUCTION_LOGISTICS_053A
 
+ const supply053A={
+  jobs:new Map(),
+  sites:[null,null],
+  early:false,
+  timer:0,
+  turn:0,
+  clock:0,
+  lastHeld:null,
+  handCandidates:new Map(),
+  errors:["",""],
+  status:["等待建築計劃","等待建築計劃"],
+  ready:true
+ };
 
-function init077RC2(){
- const w=workforce077RC2;
- if(w.panel||!document.body)return;
- const style=document.createElement("style");
- style.textContent=
-  '#wf077Panel{position:fixed;right:14px;top:78px;'+
-  'width:min(355px,94vw);max-height:79vh;overflow:auto;'+
-  'background:#10292bf7;border:1px solid #bd9d69;'+
-  'border-radius:14px;padding:15px;z-index:810;'+
-  'box-shadow:0 15px 40px #0008;color:#d9e6dc;'+
-  'font:13px/1.75 Mi
+ const supplyRoot053A=new THREE.Group();
+ supplyRoot053A.name="Construction materials 053A";
+ scene.add(supplyRoot053A);
+
+ const supplyGeo053A={
+  wood:new THREE.CylinderGeometry(.105,.12,1.03,7),
+  face:new THREE.CylinderGeometry(.098,.098,.018,7),
+  stone:new THREE.DodecahedronGeometry(.235,0)
+ };
+
+ const supplyMat053A={
+  wood:new THREE.MeshStandardMaterial({
+   color:0x82532f,roughness:.97,flatShading:true
+  }),
+  face:new THREE.MeshStandardMaterial({
+   color:0xd4a678,roughness:.92,flatShading:true
+  }),
+  stone:new THREE.MeshStandardMaterial({
+   color:0x8c9390,roughness:1,flatShading:true
+  })
+ };
+
+ function materialModel053A(kind){
+  const root=new THREE.Group();
+  root.userData.constructionDisplay053A=true;
+
+  function add(key){
+   const mesh=new THREE.Mesh(
+    supplyGeo053A[key],supplyMat053A[key]
+   );
+
+   mesh.raycast=()=>{};
+   mesh.castShadow=true;
+   mesh.receiveShadow=true;
+   root.add(mesh);
+   return mesh;
+  }
+
+  if(kind==="wood"){
+   const log=add("wood");
+   log.rotation.z=Math.PI/2;
+
+   for(const side of [-1,1]){
+    const face=add("face");
+    face.rotation.z=Math.PI/2;
+    face.position.x=side*.52;
+   }
+  }else{
+   const stone=add("stone");
+   stone.scale.set(1.13,.83,1.04);
+   stone.rotation.set(.12,.34,.09);
+  }
+
+  return root;
+ }
+
+ function activeSupply053A(tribe){
+  const p=expansion053.plans[tribe];
+
+  return !!(p&&(p.stage==="planned"||
+   tribe===0&&supply053A.early));
+ }
+
+ function makeSite053A(tribe,plan){
+  r

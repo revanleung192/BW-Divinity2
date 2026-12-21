@@ -1,192 +1,135 @@
- THREE.Color(0xffcf72):
-    night?new THREE.Color(0x302e2a):w.original;
-
-   mat.color.lerp(color,blend);
-
-   if(mat.emissive){
-    const emissive=lit?
-     new THREE.Color(0xffa13b):
-     !night&&w.emissive?w.emissive:new THREE.Color(0x000000);
-
-    mat.emissive.lerp(emissive,blend);
-
-    if(Number.isFinite(mat.emissiveIntensity)){
-     const target=lit?1.35:night?.015:w.intensity;
-     mat.emissiveIntensity+=(target-mat.emissiveIntensity)*blend;
-    }
-   }
+w=document.createElement("div");
+   row.style.cssText="display:flex;justify-content:space-between;gap:9px;margin:5px 0";
+   const a=document.createElement("span");
+   const b=document.createElement("span");
+   a.textContent=label;b.textContent=String(value);
+   b.style.color="#edd4a1";row.append(a,b);body.appendChild(row);
   }
- }
+
+  const cut=Array.from(timber051G1.cut.values()).filter(v=>v.tribe===0);
+  const active=Array.from(timber051G1.active.values()).filter(a=>a.tribe===0);
+  const logs=looseCrops046.filter(item=>
+   item.wood051B&&owner051A(item)===0
+  );
+
+  line("🪓 我方伐木工",
+   civ051.people.filter(p=>p.tribe===0&&p.job===1).length+" 人");
+  line("🌲 正在砍伐",active.length+" 棵");
+  line("🪵 我方樹樁",cut.length+" 個");
+  line("📦 地面木材",logs.length+" 根");
+  line("🏛️ 倉庫木材",civ051.stocks[0].wood+" 根");
+  line("生產庫存目標","80 根");
+
+  for(const a of active){
+   const name=a.phase==="chop"?"揮斧":
+    a.phase==="fall"?"樹木倒下":"分割木材";
+   line("目前工作",name);
+   line("砍伐進度",a.hits+" / "+a.total);
+   line("預計木材",a.yield+" 根");
+
+   const bar=document.createElement("div");
+   bar.style.cssText="height:6px;border-radius:6px;overflow:hidden;background:#081d14";
+   const fill=document.createElement("div");
+   fill.style.cssText="height:100%;background:#a6ce86;width:"+
+    100*a.hits/a.total+"%";
+   bar.appendChild(fill);body.appendChild(bar);
+  }
+
+  if(!active.length){
+   line("狀態",timber051G1.enabled?"等待伐木工作":"特效已停用");
+  }
+
+  if(timber051G1.error){
+   const warning=document.createElement("div");
+   warning.style.color="#edb08d";
+   warning.textContent="整合提示："+timber051G1.error;
+   body.appendChild(warning);
+  }
+ 
+renderForest051G2();
 }
 
- function simulateHome051G3(p,before,elapsed){
-  const r=homeRecord051G3(p);
-  if(!r||!Number.isFinite(before)||
-     !Number.isFinite(elapsed)||elapsed<=0||elapsed>1)return;
-
-  if(r.inside||r.mode==="outdoor"){
-   const rate=r.inside?10:4;
-   const baseline=Math.min(100,before+rate*elapsed);
-   p.energy=Math.min(100,Math.max(
-    Number.isFinite(p.energy)?p.energy:0,baseline
-   ));
-  }
+ function toggleTimber051G1(show){
+  timber051G1.visible=show;
+  timberPanel051G1.style.display=show?"block":"none";
+  if(show)renderTimber051G1();
  }
 
- function updateHome051G3(dt){
-  if(state.paused||(document.hidden&&!living096?.active)||
-     !Number.isFinite(dt)||dt<=0)return;
+ document.getElementById("closeTimber051G1").onclick=()=>{
+  toggleTimber051G1(false);
+ };
 
+ for(const ev of ["pointerdown","pointerup","pointermove",
+  "mousedown","mouseup","click","wheel","contextmenu"]){
+  timberPanel051G1.addEventListener(ev,e=>e.stopPropagation());
+ }
+
+ window.addEventListener("keydown",e=>{
+  if(e.code!=="KeyT"||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||"")||
+     e.target?.isContentEditable)return;
   if(typeof memory050!=="undefined"&&memory050?.open)return;
+  toggleTimber051G1(!timber051G1.visible);
+ });
 
-  if(!home051G3.ready||
-     home051G3.records.size!==civ051.people.length||
-     civ051.people.some(p=>!home051G3.records.has(p))){
-   allocateHomes051G3();
-  }
 
-  const step=Math.min(.2,dt);
-  const hour=hour051();
+// DIVINITY_LIVING_FOREST_051G2
 
-  let budget=1;
-  const records=Array.from(home051G3.records.values());
-  const count=records.length;
+ const forest051G2={
+  records:new Map(),
+  restored:[0,0],
+  protection:[false,false],
+  nextSearch:[0,0],
+  stats:[null,null],
+  clock:0,
+  scan:0,
+  hud:0,
+  initialized:false,
+  lastError:"",
+  regrowthTime:1800
+ };
 
-  for(let j=0;j<count;j++){
-   const r=records[(j+home051G3.routeCursor)%count];
-   const p=r.p,a=p.agent;
+ const mossGeo051G2=new THREE.DodecahedronGeometry(1,0);
+ const mushroomStem051G2=new THREE.CylinderGeometry(.018,.025,.1,5);
+ const mushroomCap051G2=new THREE.ConeGeometry(.079,.065,7);
+ const mossMat051G2=new THREE.MeshStandardMaterial({
+  color:0x6d903b,flatShading:true
+ });
+ const mushroomMat051G2=new THREE.MeshStandardMaterial({
+  color:0xac5939,flatShading:true
+ });
+ const mushroomWhite051G2=new THREE.MeshStandardMaterial({
+  color:0xdcc492,flatShading:true
+ });
+ const agedWood051G2=new THREE.MeshStandardMaterial({
+  color:0x59402d,flatShading:true
+ });
+ const agedCut051G2=new THREE.MeshStandardMaterial({
+  color:0x9b7145,flatShading:true
+ });
+ const rottenWood051G2=new THREE.MeshStandardMaterial({
+  color:0x4f392b,flatShading:true
+ });
+ const rottenCut051G2=new THREE.MeshStandardMaterial({
+  color:0x775839,flatShading:true
+ });
 
-   if(unavailable051G3(a)){
-    if(r.mode!=="day"||r.inside)resetPerson051G3(r);
-    continue;
-   }
+ function durationForest051G2(x,z){
+  let d=20;
 
-   if(!currentNight051G3(r,hour)){
-    if(r.mode!=="day"||r.inside){
-     resetPerson051G3(r);
-     p.activity="起床及離開住宅";
-    }
-    continue;
-   }
+  try{
+   const value=waterDistance(x,z);
+   if(Number.isFinite(value))d=value;
+  }catch(e){}
 
-   if(hasTask051G3(p)||mealBusy051G4(p)&&mealRecord051G4(p)?.mode!=="paused"){
-    if(r.mode!=="day"||r.inside)resetPerson051G3(r);
-    continue;
-   }
-
-   if(r.inside){
-    a.g.visible=false;
-    p.badge.visible=false;
-    a.sleeping051G3=true;
-    p.activity="在住宅內睡眠";
-    continue;
-   }
-
-   if(!r.house){
-    if(r.mode!=="outdoor"){
-     a.path=[];
-     a.target=null;
-     r.mode="outdoor";
-     r.hold=true;
-    }
-    p.activity=statusHome051G3(r);
-    continue;
-   }
-
-   if(r.mode==="day"){
-    if(!a.g.visible)continue;
-
-    a.path=[];
-    a.target=null;
-    a.wait=0;
-
-    r.mode="waiting";
-    r.hold=true;
-    r.failures=0;
-    r.retry=0;
-   }
-
-   if(r.mode==="outdoor"||r.mode==="retry"){
-    r.retry=Math.max(0,r.retry-step);
-
-    if(r.retry<=0){
-     if(r.mode==="outdoor")r.failures=0;
-     r.mode="waiting";
-    }
-   }
-
-   if(r.mode==="waiting"&&budget>0){
-    budget--;
-    home051G3.routeCursor=(j+home051G3.routeCursor+1)%count;
-
-    try{
-     if(!planHome051G3(r))retryHome051G3(r);
-    }catch(e){
-     home051G3.error=String(e.message||e);
-     retryHome051G3(r);
-    }
-   }
-
-   if(r.mode==="return"){
-    const d=r.target?
-     Math.hypot(a.x-r.target.x,a.z-r.target.z):Infinity;
-
-    if(d<=.57){
-     a.path=[];
-     a.target=null;
-     r.mode="entry";
-     r.timer=0;
-
-     a.g.rotation.y=Math.atan2(
-      r.house.x-a.x,r.house.z-a.z
-     );
-    }else{
-     const moved=Math.hypot(a.x-r.lastX,a.z-r.lastZ);
-
-     if(moved>.12){
-      r.lastX=a.x;
-      r.lastZ=a.z;
-      r.stuck=0;
-     }else{
-      r.stuck+=step;
-     }
-
-     if(r.stuck>4.5||!a.path?.length){
-      retryHome051G3(r);
-     }
-    }
-   }
-
-   if(r.mode==="entry"){
-    r.timer+=step;
-
-    if(r.timer>=.7){
-     const h=r.house;
-     const d=Math.hypot(a.x-h.x,a.z-h.z);
-
-     if(d<5.3)hideHome051G3(r);
-     else retryHome051G3(r);
-    }
-   }
-
-   const status=statusHome051G3(r);
-   if(status)p.activity=status;
-  }
-
-  home051G3.lightTimer+=step;
-
-  if(home051G3.lightTimer>=.18){
-   home051G3.lightTimer=0;
-   updateLights051G3();
-  }
+  return (d<6?35:d<12?45:d<25?60:d<40?75:90)*60;
  }
 
- function snapshotHome051G3(){
+ function newForest051G2(key,data){
   return {
-   version:1,
-   people:civ051.people.map((p,i)=>{
-    const r=homeRecord051G3(p);
-    return {
-     key:personKey051G3(p,i),
-     home:r?.house?.key||null,
-     in
+   key,
+   age:0,
+   progress:0,
+   duration:durationForest051G2(data.x,data.z),
+   stage:-1,
+   decorat

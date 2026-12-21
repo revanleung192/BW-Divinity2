@@ -1,0 +1,12 @@
+Function: anonymous_L20121
+File ID: anonymous_L20121
+Kind: ArrowFunctionExpression
+Lines: 20121-20121
+Parent: renderEmotions052
+Bytes: 28
+Parts: 1
+
+Direct call names:
+.get
+
+Possible callers by name:

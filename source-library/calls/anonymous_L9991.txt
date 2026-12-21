@@ -1,0 +1,18 @@
+Function: anonymous_L9991
+File ID: anonymous_L9991
+Kind: ArrowFunctionExpression
+Lines: 9991-10002
+Parent: onchange__2
+Bytes: 374
+Parts: 1
+
+Direct call names:
+.parse
+.text
+confirm
+invariant050
+loadWorld050
+status050
+validateWorld050
+
+Possible callers by name:

@@ -1,0 +1,12 @@
+Function: anonymous_L9289
+File ID: anonymous_L9289
+Kind: ArrowFunctionExpression
+Lines: 9289-9289
+Parent: validateWorld050
+Bytes: 30
+Parts: 1
+
+Direct call names:
+finite050
+
+Possible callers by name:

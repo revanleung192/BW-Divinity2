@@ -1,0 +1,13 @@
+Function: anonymous_L15596
+File ID: anonymous_L15596
+Kind: ArrowFunctionExpression
+Lines: 15596-15602
+Parent: startDivinity
+Bytes: 282
+Parts: 1
+
+Direct call names:
+.test
+toggleTimber051G1
+
+Possible callers by name:

@@ -1,118 +1,150 @@
-t='木材儲備快捷政策';
-  title.style.cssText='display:block;color:#ebcf93;margin-bottom:7px;font-size:13px';
-  box.append(title);
-  const buttons=document.createElement('div');
-  buttons.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:5px';
-  for(const n of [0,12,24,36,48,60]){
-   const btn=document.createElement('button');
-   btn.type='button';
-   btn.textContent=n===0?'自由使用':n+' 木材';
-   btn.style.cssText='height:auto;width:auto;min-width:0;padding:8px 3px;font-size:12px;background:#294d57;color:#f3ddb2;border:1px solid #56808b;border-radius:6px;cursor:pointer';
-   btn.onclick=e=>{
-    e.stopPropagation();
-    try{
-     const core=divinity100B04();
-     const old=core.readB05();
-     core.writeB05({reserve:n,paused:old.paused});
-     core.refreshB05();
-     refresh();
-    }catch(err){console.warn('DIVINITY B06 reserve',err)}
-   };
-   buttons.append(btn);
-  }
-  box.append(buttons);
-  panelInfo=document.createElement('div');
-  panelInfo.style.cssText='white-space:pre-line;line-height:1.65;font-size:12px;color:#a8d8c5;margin-top:10px';
-  box.append(panelInfo);
-  const note=document.createElement('div');
-  note.textContent='B06 · 用餐位置密度分配已載入';
-  note.style.cssText='font-size:11px;color:#8eb8c6;margin:8px 0';
-  box.append(note);
-  parent.append(box);
-  refresh();
+e;
+ const keys=[p,a,p.id];
+ function has(m){
+  if(!m||typeof m.has!=="function")return false;
+  return keys.some(k=>k!=null&&m.has(k));
  }
- function tick(dt){
-  if(!Number.isFinite(dt)||dt<=0)return;
-  lastMount+=dt;
-  if(lastMount<.5)return;
-  lastMount=0;
-  try{
-   if(!panelInfo?.isConnected)mount();
-   if(panelInfo?.offsetParent!==null&&panelInfo)refresh();
-  }catch(e){
-   if(!tick.warned){
-    tick.warned=true;console.warn('DIVINITY B06 UI',e);
+ try{
+  if(has(labor051B.workers)||has(logistics051A.workers)||
+     has(supply053A.jobs)||has(build053B.jobs)||
+     has(industry051C.workers)||has(industry051C.jobs))
+   return true;
+ }catch(e){return true;}
+ const activity=String(p.activity||"");
+ if(!activity)return true;
+ if(!/等待|閒置|休息|短暫停留|自由活動|待命|沒有工作|散步/.test(activity))
+  return true;
+ if(/睡|進食|早餐|午餐|晚餐|搬運|運送|砍伐|伐木|採集|捕魚|施工|收割|祈禱/.test(activity))
+  return true;
+ return false;
+}
+
+function persist077RC2(){
+ const w=workforce077RC2;
+ try{
+  localStorage.setItem(w.key,JSON.stringify({
+   targets:w.targets,version:1
+  }));
+ }catch(e){
+  w.message="本機儲存不可用；本次設定只在目前遊戲有效";
+ }
+}
+
+function load077RC2(){
+ const w=workforce077RC2;
+ const p=people077RC2();
+ if(!p.length)return false;
+ w.targets=count077RC2(p);
+ try{
+  const saved=JSON.parse(localStorage.getItem(w.key)||"null");
+  if(saved&&saved.version===1&&Array.isArray(saved.targets)&&
+     saved.targets.length===6&&saved.targets.every(n=>
+      Number.isSafeInteger(n)&&n>=0&&n<=100000)){
+   w.targets=saved.targets.slice();
+   w.message="已讀取之前的目標配額；目前仍為自動模式";
+  }
+ }catch(e){}
+ w.ready=true;
+ return true;
+}
+
+
+// DIVINITY_WORKFORCE_077_RC3
+
+function nativeAge077RC3(p){
+ const original=age077RC2(p);
+ if(original!==null)return original;
+ const secondary=[
+  p.life054B?.age,
+  p.life054B?.years,
+  p.age054B,
+  p.agent?.age054B,
+  p.agent?.life054B?.age,
+  p.profile?.age,
+  p.demographics?.age
+ ];
+ for(const value of secondary){
+  if(typeof value==="number"&&Number.isFinite(value)&&
+     value>=0&&value<=130)return value;
+ }
+ return null;
+}
+
+
+// DIVINITY DEV3 native workforce bridge
+function roster078D3(){
+ const all=people077RC2().filter(p=>
+  p&&p.tribe===0&&p.alive!==false&&p.dead!==true
+ );
+ const allowed=new Set(all);
+ let result=null;
+ try{
+  if(typeof quotaPeople056A==="function"){
+   const original=quotaPeople056A(0);
+   if(Array.isArray(original)){
+    const people=original.filter(p=>allowed.has(p));
+    if(people.length>0||original.length===0){
+     result=new Set(people);
+    }
    }
   }
- }
- return {choose,tick};
+ }catch(e){}
+ return {all,native:result};
 }
-function divinity100B06(){
- if(!divinity100B06.instance)divinity100B06.instance=runtimeB06();
- return divinity100B06.instance;
+
+function eligibility078D3(p,data){
+ if(!p||p.tribe!==0||p.dead===true||p.alive===false||
+    p.child===true||p.isChild===true||p.infant===true||
+    p.isBaby===true||p.job===2)return false;
+ if(data.native!==null&&!data.native.has(p))return false;
+ const age=nativeAge077RC3(p);
+ if(typeof age==="number"&&Number.isFinite(age)){
+  if(age<18)return false;
+  return true;
+ }
+ if(data.native!==null&&data.native.has(p)){
+  return false ? true : null;
+ }
+ return null;
 }
-function divinity100B05(){
- if(!divinity100B05.instance){
- divinity100B05.instance=(function extensionB05(opt,economy,normalize){
- 'use strict';
- let buffer=false,manual=false,latch=false;
- let clock=0,acc=0;
- let statusNode=null,estimateNode=null,bufferButton=null,housingButton=null;
- let lastReserve=null;
- const claims=new Map();
- function core(){
-  return divinity100B04();
- }
- function block(t,wood,reserve,paused){
-  if(t!==0)return false;
-  if(reserve!==lastReserve){
-   latch=false;lastReserve=reserve;
-  }
-  const decision=economy(t,wood,reserve,paused,buffer,latch);
-  latch=decision.latch;
-  return decision.blocked;
- }
- function pauseAuto(t){
-  if(!opt.housing||!manual||t!==0)return false;
-  try{
-   return !expansion053.plans[0]&&!supply053A.sites[0]&&!build053B.projects[0];
-  }catch(e){return false}
- }
- function save(){
-  const old=core().readB05();
-  return normalize({
-   version:1,reserve:old.reserve,paused:old.paused,
-   buffer,manual,latch
-  },opt.housing);
- }
- function restore(data){
-  const d=normalize(data,opt.housing);
-  buffer=d.buffer;manual=d.manual;latch=d.latch;
-  lastReserve=d.reserve;
-  claims.clear();clock=0;acc=0;
-  core().writeB05(d);
-  refresh();
- }
- function button(parent,fn){
-  const b=document.createElement('button');
-  b.type='button';
-  b.style.cssText='display:block;width:100%;height:auto;margin:7px 0;padding:9px 8px;border:1px solid #50737e;border-radius:7px;background:#244550;color:#f2deaf;cursor:pointer;font:13px Microsoft JhengHei,sans-serif;line-height:1.5';
-  b.onclick=e=>{
-   e.stopPropagation();
-   try{fn();refresh()}catch(err){console.warn('DIVINITY B05',err)}
-  };
-  parent.append(b);
-  return b;
- }
- function mount(){
-  const panel=document.getElementById('divinityB04Panel');
-  if(!panel||document.getElementById('divinityB05Policies'))return;
-  const box=document.createElement('div');
-  box.id='divinityB05Policies';
-  box.style.cssText='margin-top:15px;border-top:1px solid #57717a;padding-top:13px';
-  const title=document.createElement('strong');
-  title.textContent='文明發展政策';
-  title.style.cssText='font-size:14px;color:#f0d190';
-  box.append(title);
-  bufferButton=button(box,()=>{
-   bu
+
+function eligibility077RC3(p){
+ return eligibility078D3(p,roster078D3());
+}
+
+
+
+function capacity077RC3(){
+ const w=workforce077RC2;
+ const data=roster078D3();
+ const all=data.all;
+ const assigned=all.filter(p=>w.ids.includes(p.job));
+ const eligible=all.filter(p=>eligibility078D3(p,data)===true);
+ const freeAdults=eligible.filter(p=>p.job===7);
+ const unknown=all.filter(p=>eligibility078D3(p,data)===null);
+ w.native078D3=data.native!==null;
+ w.nativeCount078D3=data.native===null?0:data.native.size;
+ return {
+  all,assigned,eligible,freeAdults,unknown,
+  capacity:assigned.length+freeAdults.length,
+  counts:count077RC2(all)
+ };
+}
+
+
+
+function controls077RC3(){
+ const w=workforce077RC2;
+ if(w.rc3Initialized)return;
+ w.rc3Initialized=true;
+ const current=count077RC2(people077RC2());
+ const valid=w.manual===true&&
+  Array.isArray(w.targets)&&w.targets.length===current.length&&
+  w.targets.every(n=>Number.isSafeInteger(n)&&n>=0)&&
+  w.targets.reduce((a,b)=>a+b,0)<=people077RC2().length;
+ w.manual=valid;
+ w.editing=valid;
+ w.targets=valid?w.targets.slice():current.slice();
+ w.draft=w.targets.slice();
+ w.changed=0;
+ w.message=valid?"已

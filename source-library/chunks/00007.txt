@@ -1,4 +1,4 @@
-){
+ of definitions){
    let best=null,bestScore=Infinity;
    for(const scale of [1,.88,1.12,.78,1.25,1.4]){
     for(let k=0;k<48;k++){
@@ -183,4 +183,4 @@ let collisionChecks=0;
 
 function blocked(x,z,r){
 
- for(const o of nearby(x,z,r+4))
+ for(const o of n

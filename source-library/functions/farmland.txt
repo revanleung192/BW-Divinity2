@@ -1,0 +1,3 @@
+function farmland(p,r){
+  return farms.filter(f=>f&&ownFarm051B(f,0)&&dist(f,p)<=r);
+ }

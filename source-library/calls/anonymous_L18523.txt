@@ -1,0 +1,13 @@
+Function: anonymous_L18523
+File ID: anonymous_L18523
+Kind: ArrowFunctionExpression
+Lines: 18523-18527
+Parent: startShade051G5
+Bytes: 122
+Parts: 1
+
+Direct call names:
+.hypot
+owner051A
+
+Possible callers by name:

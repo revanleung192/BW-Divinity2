@@ -1,7 +1,7 @@
 Function: settleWild049
 File ID: settleWild049
 Kind: FunctionDeclaration
-Lines: 8038-8053
+Lines: 8738-8753
 Parent: startDivinity
 Bytes: 306
 Parts: 1

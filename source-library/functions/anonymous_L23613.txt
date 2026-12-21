@@ -1,1 +1,1 @@
-(a,b)=>b.score-a.score
+v=>v.phase==="worship"

@@ -1,0 +1,11 @@
+()=>{
+   if(quotaState056A().active){quotaOpen056A();return;}
+   e.enabled[0]=!e.enabled[0];
+
+   toggle.textContent=e.enabled[0]?
+    "停止自主經濟調配":"開啟自主經濟調配";
+
+   notify(e.enabled[0]?
+    "🧠 已開啟曙光部族自主職業調配。":
+    "👥 已停止新增調配，現有臨時人員在安全時回復原職。");
+  }

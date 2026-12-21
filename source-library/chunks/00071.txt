@@ -1,121 +1,152 @@
-hunger<30?"#dd8063":"#a7c579")+
-   '<div>⚡ 平均精力：'+Math.round(energy)+'%</div>'+
-   bar051(energy,energy<30?"#d88b66":"#d5bc6b")+
-   '<div>飢餓：'+people.filter(p=>p.hunger<25).length+
-   ' 人　疲倦：'+people.filter(p=>p.energy<25).length+' 人</div>'+
-   '<div style="border-top:1px solid #87b5ae44;'+
-   'margin-top:11px;padding-top:10px;color:#b8d8cb">'+
-   '<div>🏚️ 中央倉庫・糧食區：'+(log.ready?"已建立":"未找到合適位置")+'</div>'+
-   '<div>🌾 待搬運農作物：'+log.waiting+'</div>'+
-   '<div>📦 正在搬運：'+log.carrying+'</div>'+
-   '<div>🍎 累計交付：'+log.delivered+'</div></div>';
+ock051D(g,x,1.415,z,length+.03,.12,.41,light);
+   cap.rotation.y=angle;
 
-  let html='<div style="display:grid;grid-template-columns:1fr 1fr;'+
-   'gap:5px;margin-top:12px;padding-top:10px;'+
-   'border-top:1px solid #96b69a33">';
+   const base=block051D(g,x,.23,z,length+.03,.31,.44,dark);
+   base.rotation.y=angle;
 
-  jobs051.forEach((j,i)=>{
-   html+='<div><span style="color:#'+
-    j.color.toString(16).padStart(6,"0")+'">◆</span> '+
-    j.icon+' '+j.name+' '+people.filter(p=>p.job===i).length+'</div>';
-  });
-
-  get051("roles051").innerHTML=html+"</div>";
-
-  get051("stats051").insertAdjacentHTML(
-     "beforeend",storageStats051D()+laborStats051B()+industryStats051C()
-    );
-    const list=get051("list051");
-  list.textContent="";
-
-  for(const p of people){
-   const card=document.createElement("div");
-   card.style.cssText=
-    "padding:9px 10px;margin-bottom:6px;"+
-    "background:#0b211b;border:1px solid #8fab8b24;"+
-    "border-radius:8px";
-
-   const job=jobs051[p.job];
-   const title=document.createElement("div");
-   title.style.cssText="color:#e8d5a7;font-weight:bold";
-   title.textContent=job.icon+" "+p.name+" · "+job.name;
-
-   const detail=document.createElement("div");
-   detail.style.cssText="color:#b2cfb5;font-size:11px";
-
-   const task=logistics051A.workers.get(p);
-   const activeLabor051B=labor051B.workers.get(p);
-    const activeIndustry051C=industry051C.workers.get(p);
-    const status=task?
-     (task.carry?"搬運":"前往收集")+resourceText051C(task.item):
-     activeIndustry051C?
-      (activeIndustry051C.kind==="stone"?
-       (activeIndustry051C.phase==="work"?"正在礦洞採礦":"前往山中礦洞"):
-       (activeIndustry051C.phase==="work"?"正在釣魚":"前往水岸")):
-     activeLabor051B?
-      (activeLabor051B.kind==="farm"?
-       (activeLabor051B.phase==="work"?"正在收割":"前往農田"):
-       (activeLabor051B.phase==="work"?"正在採集木材":"前往森林")):
-     p.activity;
-
-   detail.textContent=status+" ｜ 🍖 "+
-    Math.round(p.hunger)+"% ｜ ⚡ "+Math.round(p.energy)+"%";
-
-   card.append(title,detail);
-   list.appendChild(card);
-  }
- }
-
- const oldButton051A=get051("dawn051");
- if(oldButton051A)oldButton051A.parentElement.remove();
-
- const title051A=panel051.firstElementChild;
- if(title051A)title051A.textContent="🏘️ 我的文明";
-
- const footer051A=panel051.lastElementChild;
- if(footer051A){
-  footer051A.innerHTML=
-   "部族主權 · 資源搬運<br>只顯示所屬部族的文明資料<br>P 關閉文明管理";
- }
-
- const head051A=panel051.children[1];
- if(head051A)head051A.textContent="CIVILIZATION · V0.5.1a";
-
- const check051A=get051("badges051");
- if(check051A&&check051A.parentElement){
-  for(const n of check051A.parentElement.childNodes){
-   if(n.nodeType===3)n.nodeValue=" 顯示我方職業識別標記";
-  }
- }
-
- function restoreLogistics051A(data){
-  logistics051A.workers.clear();
-  logistics051A.claims.clear();
-  logistics051A.scan=0;
-  logistics051A.delivered=[
-   data?.delivered?.[0]??0,
-   data?.delivered?.[1]??0
-  ];
-
-  for(const item of looseCrops046){
-   if(!isLooseFood051A(item))continue;
-   const ground=terrain(item.x,item.z);
-   if(item.g.position.y>ground+.25){
-    item.g.position.set(item.x,ground+.025,item.z);
-    item.g.rotation.set(0,0,0);
+   if(i%3===0){
+    const pillar=block051D(g,x,.79,z,.43,1.54,.48,0xd3bf96);
+    pillar.rotation.y=angle;
    }
   }
- }
 
+  for(const s of [-1,1]){
+   tube051D(g,s*2.25,1.1,5.37,.69,2.2,.69,sand);
+   tube051D(g,s*2.25,2.23,5.37,.84,.18,.84,light);
+   tube051D(g,s*2.25,.17,5.37,.88,.32,.88,dark);
 
-// DIVINITY_HARVEST_LABOR_051B
+   block051D(g,s*2.25,3.05,5.37,.08,1.67,.08,timber);
+   block051D(g,s*2.25,3.24,5.4,.72,.89,.055,faction);
+   block051D(g,s*2.25,3.25,5.44,.115,.43,.035,0xe8c984);
 
- const labor051B={
-  time:0,scan:0,
-  workers:new Map(),
-  claims:new Set(),
-  cooldown:new Map(),
-  warehouses:[],
-  equipment:new Map(),
-  harvested:[0,0],
-  collected:[0,
+   const brace=block051D(g,s*2.98,.57,4.91,1.43,.2,.21,dark);
+   brace.rotation.y=s*.45;
+  }
+
+  block051D(g,0,.57,-2.17,.19,.93,6.24,0xc4af86);
+  block051D(g,0,1.06,-2.17,.25,.1,6.25,light);
+
+  for(const s of [-1,1]){
+   block051D(g,s*3.04,.48,1.29,3.91,.77,.2,sand);
+   block051D(g,s*3.04,.91,1.29,3.94,.09,.25,light);
+  }
+
+  tube051D(g,0,.37,-5.0,3.36,.72,3.36,dark);
+  tube051D(g,0,2.38,-5.0,3.05,4.18,3.05,sand);
+  tube051D(g,0,4.55,-5.0,3.28,.25,3.28,light);
+  tube051D(g,0,4.87,-5.0,2.8,.43,2.8,roof);
+  tube051D(g,0,5.13,-5.0,2.43,.15,2.43,light);
+
+  for(let i=0;i<8;i++){
+   const a=i/8*Math.PI*2;
+   const w=block051D(g,Math.sin(a)*1.49,3.42,
+    -5+Math.cos(a)*1.49,.30,.76,.07,0x554635);
+   w.rotation.y=a;
+  }
+
+  block051D(g,0,1.15,-3.48,1.1,2.1,.08,0x65472f);
+  block051D(g,0,2.29,-3.44,1.37,.22,.16,timber);
+  block051D(g,0,1.17,-3.41,.075,2.09,.04,0x97734a);
+
+  block051D(g,0,5.91,-5,.09,1.66,.09,timber);
+  const flag=block051D(g,.54,6.28,-5,1.08,.7,.06,faction);
+
+  for(const s of [-1,1]){
+   block051D(g,s*2.12,1.22,-4.52,1.43,2.38,1.66,sand);
+   block051D(g,s*2.12,2.5,-4.52,1.6,.19,1.84,light);
+   block051D(g,s*2.12,2.66,-4.52,1.25,.15,1.5,roof);
+   block051D(g,s*2.12,1.18,-3.67,.46,.75,.06,0x564437);
+  }
+
+  const grain=new THREE.Group();
+  grain.position.set(-2.52,.13,-1.1);
+  g.add(grain);
+
+  shape051D(grain,0,0,0,2.01,2.83,2.04,
+   0xd9b45c,grainGeo051D);
+  shape051D(grain,-.38,.5,.18,1.68,2.3,1.76,
+   0xe3c16a,pileGeo051D);
+
+  const grainSeed=new THREE.IcosahedronGeometry(.067,0);
+
+  for(let i=0;i<38;i++){
+   const a=i*2.399;
+   const f=.23+(i%13)/18;
+   const sx=Math.sin(a)*1.84*f;
+   const sz=Math.cos(a)*1.81*f;
+   const y=2.82*Math.sqrt(Math.max(0,1-f*f));
+
+   shape051D(grain,sx,y,sz,1.6,.7,1,
+    i%2?0xefd27f:0xc9a14b,grainSeed);
+  }
+
+  const logs=[];
+  for(let i=0;i<30;i++){
+   const layer=Math.floor(i/6),col=i%6;
+   const x=1.05+col*.55,y=.43+layer*.48,z=-1.34;
+   const pieces=[];
+
+   const body=tube051D(g,x,y,z,.48,3.48,.48,
+    i%2?0x795032:0x875936,logGeo051D);
+   body.rotation.x=Math.PI/2;
+   pieces.push(body);
+
+   for(const side of [-1,1]){
+    const cut=tube051D(g,x,y,z+side*1.75,.431,.035,.431,
+     0xd0a061,logGeo051D);
+    cut.rotation.x=Math.PI/2;
+    pieces.push(cut);
+   }
+
+   const core=tube051D(g,x,y,z+1.775,.201,.026,.201,
+    0xab7643,logGeo051D);
+   core.rotation.x=Math.PI/2;
+   pieces.push(core);
+
+   logs.push(pieces);
+  }
+
+  const stonePile=[];
+
+  for(let i=0;i<24;i++){
+   const layer=Math.floor(i/8),n=i%8;
+   const x=1.03+(n%4)*.76+(layer%2)*.08;
+   const z=2.08+Math.floor(n/4)*.85;
+
+   const stone=shape051D(g,x,.44+layer*.56,z,
+    .438,.35,.436,
+    [0x909c99,0x7b8785,0xa1aaa3][i%3]);
+
+   stone.rotation.y=i*1.91;
+   stone.rotation.z=.08*Math.sin(i);
+   stonePile.push(stone);
+  }
+
+  const fishModels=[];
+
+  for(let i=0;i<3;i++){
+   const x=-1.18-i*1.12,z=2.47;
+   tube051D(g,x,.61,z,.87,.98,.87,0x996a40,logGeo051D);
+
+   for(const y of [.25,.92]){
+    tube051D(g,x,y,z,.95,.093,.95,0x545650,logGeo051D);
+   }
+
+   tube051D(g,x,1.12,z,.83,.045,.83,0x55422e,logGeo051D);
+
+   for(let j=0;j<3;j++){
+    const fish=shape051D(g,x+.06*Math.sin(j*2.1),
+     1.17+j*.082,z+(j-1)*.145,
+     .285,.105,.104,
+     j%2?0x9ec4c5:0x749daa);
+
+    fish.rotation.y=j*.62;
+    fishModels.push(fish);
+   }
+  }
+
+  const site={
+   g,tribe,
+   x:p.entranceX,z:p.entranceZ,
+   y:terrain(p.entranceX,p.entranceZ),
+   cx:p.x,cz

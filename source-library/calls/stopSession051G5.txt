@@ -1,7 +1,7 @@
 Function: stopSession051G5
 File ID: stopSession051G5
 Kind: FunctionDeclaration
-Lines: 17571-17607
+Lines: 18271-18307
 Parent: startDivinity
 Bytes: 904
 Parts: 1

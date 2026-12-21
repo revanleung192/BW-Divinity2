@@ -1,7 +1,7 @@
 Function: uiButton052A
 File ID: uiButton052A
 Kind: FunctionDeclaration
-Lines: 19936-19951
+Lines: 20636-20651
 Parent: startDivinity
 Bytes: 424
 Parts: 1
@@ -11,7 +11,7 @@ Direct call names:
 uiNode052A
 
 Possible callers by name:
-anonymous_L20232
+anonymous_L20932
 ensureNav052A
 originalMemories052B
 overviewExpansion053

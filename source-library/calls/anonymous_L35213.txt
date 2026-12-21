@@ -1,11 +1,14 @@
 Function: anonymous_L35213
 File ID: anonymous_L35213
 Kind: ArrowFunctionExpression
-Lines: 35213-35213
-Parent: restoreEconomy055C
-Bytes: 16
+Lines: 35213-35214
+Parent: quotaOpen056A
+Bytes: 77
 Parts: 1
 
 Direct call names:
+install
+quotaPeople056A
+quotaPreset056A
 
 Possible callers by name:

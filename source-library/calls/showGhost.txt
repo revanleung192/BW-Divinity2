@@ -1,7 +1,7 @@
 Function: showGhost
 File ID: showGhost
 Kind: FunctionDeclaration
-Lines: 23788-23793
+Lines: 24488-24493
 Parent: installDivineHousing090
 Bytes: 164
 Parts: 1

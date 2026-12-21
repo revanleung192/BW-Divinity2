@@ -1,0 +1,11 @@
+Function: anonymous_L9068
+File ID: anonymous_L9068
+Kind: ArrowFunctionExpression
+Lines: 9068-9068
+Parent: safeWorld050
+Bytes: 32
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

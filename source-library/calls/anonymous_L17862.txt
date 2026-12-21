@@ -1,0 +1,15 @@
+Function: anonymous_L17862
+File ID: anonymous_L17862
+Kind: ArrowFunctionExpression
+Lines: 17862-17883
+Parent: restoreMeals051G4
+Bytes: 458
+Parts: 1
+
+Direct call names:
+drawMeal051G4
+mealNight051G4
+mealRecord051G4
+mealUnavailable051G4
+
+Possible callers by name:

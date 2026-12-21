@@ -1,7 +1,7 @@
 Function: toggleLife051G
 File ID: toggleLife051G
 Kind: FunctionDeclaration
-Lines: 14067-14071
+Lines: 14767-14771
 Parent: startDivinity
 Bytes: 137
 Parts: 1
@@ -10,5 +10,5 @@ Direct call names:
 renderLife051G
 
 Possible callers by name:
-anonymous_L14087
-onclick__8
+anonymous_L14787
+onclick__12

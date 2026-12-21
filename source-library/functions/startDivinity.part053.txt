@@ -1,148 +1,159 @@
-viousPause=state.paused;
-  state.paused=true;
-  memory050.open=true;
-  overlay050.style.display="grid";
-  el050("mAuto050").checked=memory050.auto;
 
-  task050(refreshSlots050);
- }
-
- function closeMemory050(){
-  if(!memory050.open||memory050.busy)return;
-  overlay050.style.display="none";
-  memory050.open=false;
-  state.paused=memory050.previousPause;
- }
-
- el050("mAuto050").onchange=e=>{
-  memory050.auto=e.target.checked;
-  memory050.timer=0;
-  memory050.error=false;
-  status050(memory050.auto?"已啟用自動存檔。":"已停用自動存檔。");
- };
-
- el050("mClose050").onclick=closeMemory050;
-
- el050("mExport050").onclick=()=>{
-  task050(async()=>{
-   const snapshot=captureWorld050();
-   exportWorld050(snapshot);
-   status050("✓ 已要求瀏覽器下載目前世界的 JSON 備份。");
   });
- };
-
- el050("mImport050").onclick=()=>{
-  if(!memory050.busy)el050("mFile050").click();
- };
-
- el050("mFile050").onchange=e=>{
-  const file=e.target.files[0];
-  e.target.value="";
-  if(!file)return;
-
-  task050(async()=>{
-   invariant050(file.size<=50*1024*1024,
-    "存檔超過 50 MB 限制。");
-
-   const text=await file.text();
-   const d=JSON.parse(text);
-   validateWorld050(d);
-
-   if(!confirm("確認匯入世界？目前未保存的進度將會被取代。"))return;
-   loadWorld050(d);
-   status050("✓ JSON 世界匯入成功。請選擇手動存檔位置保存。");
-  });
- };
-
- for(const ev of ["pointerdown","pointerup","pointermove",
-  "mousedown","mouseup","click","wheel","contextmenu"]){
-  overlay050.addEventListener(ev,e=>e.stopPropagation());
  }
 
- window.addEventListener("keydown",e=>{
-  if(e.code==="KeyM"&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
-   e.preventDefault();
-   e.stopImmediatePropagation();
-   if(memory050.open)closeMemory050();
-   else openMemory050();
-   return;
-  }
+ const fingerprint050=worldFingerprint050();
 
-  if(memory050.open){
-   if(e.code==="Escape"){
-    e.preventDefault();
-    closeMemory050();
-   }
-   e.stopImmediatePropagation();
-  }
- },true);
-
- function updateMemory050(dt){
-  if(!memory050.auto||memory050.open||memory050.busy||
-     state.paused||!Number.isFinite(dt)||dt<=0)return;
-
-  memory050.timer+=dt;
-
-  if(memory050.timer<memory050.interval)return;
-  if(!safeWorld050())return;
-
-  memory050.timer=0;
-  memory050.busy=true;
-
-  try{
-   const d=captureWorld050();
-   validateWorld050(d);
-
-   dbAction050("put","auto",d).then(()=>{
-    memory050.lastSaved=Date.now();
-    memory050.error=false;
-    notify("💾 世界已自動保存");
-   }).catch(err=>{
-    memory050.auto=false;
-    memory050.error=true;
-    notify("⚠ 自動存檔失敗，請按 M 匯出 JSON。");
-    console.warn("DIVINITY autosave",err);
-   }).finally(()=>{
-    memory050.busy=false;
-   });
-  }catch(err){
-   memory050.busy=false;
-   memory050.auto=false;
-   memory050.error=true;
-   notify("⚠ 世界快照檢查失敗，請按 M 查看。");
-   console.warn("DIVINITY snapshot",err);
-  }
+ function packBatch050(batch){
+  const count=batch.count;
+  return {
+   count,
+   matrix:Array.from(
+    batch.instanceMatrix.array.subarray(0,count*16),
+    n=>Number(n.toFixed(6))
+   )
+  };
  }
 
- console.info("DIVINITY V0.5.5c Living Memory initialized.");
+ function packAgent050(a){
+  return {
+   x:a.x,z:a.z,
+   rotation:vector050(a.g.rotation)
+  };
+ }
 
+ function batchName050(batch){
+  for(const [name,b] of Object.entries(batches050)){
+   if(b===batch)return name;
+  }
+  return null;
+ }
 
-// DIVINITY_CIVILIZATION_051
+ function packLoose050(item){
+  return {
+   x:item.x,z:item.z,
+   position:vector050(item.g.position),
+   rotation:vector050(item.g.rotation),
+   parts:item.g.children.filter(o=>o.isMesh).map(o=>({
+    geometry:o.geometry===stalkGeometry?"stem":"ear",
+    position:vector050(o.position),
+    rotation:vector050(o.rotation),
+    scale:vector050(o.scale),
+    color:o.material.color.getHex()
+   }))
+  };
+ }
 
- const jobs051=[
-  {id:"farmer",name:"農夫",icon:"👨‍🌾",color:0xcba154},
-  {id:"wood",name:"伐木工",icon:"🪓",color:0x39784a},
-  {id:"miner",name:"礦工",icon:"⛏️",color:0x89949d},
-  {id:"fisher",name:"漁夫",icon:"🎣",color:0x63a6ce},
-  {id:"porter",name:"搬運工",icon:"📦",color:0xbd8244},
-  {id:"builder",name:"建築工",icon:"🔨",color:0xde873c},
-  {id:"priest",name:"信徒",icon:"🙏",color:0xe9dfbc},
-  {id:"citizen",name:"普通村民",icon:"🧑",color:0x657e89}
- ];
+ function captureWorld050(){
+  invariant050(safeWorld050(),
+   "請等待物件落地、村民起身，並先放下手上的物件。");
 
- const distribution051=[0,0,0,1,1,2,3,4,4,5,6,7,7];
- const names051=[
-  "艾倫","莉亞","羅恩","艾莎","米洛","伊芙","奧林",
-  "諾亞","凱特","洛克","艾琳","傑克","露娜",
-  "凱恩","芙蕾","雷恩","希雅","莫爾","妮娜","里昂",
-  "索菲","安德","維娜","艾德","梅雅","卡爾"
- ];
+  const staticObjects=obstacles.filter(o=>
+   o.type==="tree"||o.type==="rock"
+  );
 
- const civ051={
-  people:[],show:false,selected:0,
-  previousTime:Number(state.time)||0,
-  hudTimer:0,showBadges:false,
-  stocks:[
-   {wood:100,stone:0},
-   {wood:0,stone:0}
-  
+  return {
+   format:memory050.format,
+     schema:memory050.schema,
+     civilization051:snapshotCiv051(),
+   version:"0.5.1e1",savedAt:new Date().toISOString(),
+   fingerprint:fingerprint050,
+
+   summary:{
+    humans:humans050.length,
+    animals:wild049.animals.length,
+    trees:staticObjects.filter(o=>o.type==="tree").length,
+    time:state.time,
+    love:state.love,
+    food:state.food
+   },
+
+   state:numeric050(state,numericStateKeys050),
+   hand:!!showHand,
+   enemyFood:foodByFaction.enemy,
+
+   beast:packAgent050(beast),
+   mind:numeric050(mind,mindKeys050),
+   humans:humans050.map(packAgent050),
+
+   farms:farms.map(f=>({
+    x:f.x,z:f.z,
+    growth:f.growth,health:f.health,
+    water:f.water,ripe:f.ripe,
+    picked:Array.from(f.picked046||[])
+   })),
+
+   batches:Object.fromEntries(
+    Object.entries(batches050).map(([k,b])=>[k,packBatch050(b)])
+   ),
+
+   objects:staticObjects.map(o=>({
+    type:o.type,x:o.x,z:o.z,r:o.r
+   })),
+
+   nature:{
+    time:nature048.time,
+    seed:nature048.seed,
+    totalBorn:nature048.totalBorn,
+    forestTimer:nature048.forestTimer,
+    flowers:nature048.flowers.map(f=>({
+     x:f.x,z:f.z,
+     kind:f.kind,
+     position:vector050(f.g.position),
+     rotation:vector050(f.g.rotation)
+    })),
+    youngTrees:nature048.youngTrees.map(t=>({
+     obstacle:staticObjects.indexOf(t.obstacle),
+     x:t.x,z:t.z,ground:t.ground,progress:t.progress,
+     parts:t.parts.map(p=>({
+      batch:batchName050(p.batch),
+      index:p.index,
+      matrix:p.original.toArray()
+     }))
+    }))
+   },
+
+   loose:looseCrops046.filter(
+     f=>!f.flower048&&!f.wood051B&&!f.resource051C
+    ).map(packLoose050),
+
+   wildlife:{
+    time:wild049.time,
+    seed:wild049.seed,
+    animals:wild049.animals.map(a=>({
+     kind:a.kind,
+     mode:a.mode,
+     values:numeric050(a,animalKeys050),
+     position:vector050(a.g.position),
+     rotation:vector050(a.g.rotation)
+    }))
+   },
+
+   ratios:typeof animalRatios049A!=="undefined"?
+    {...animalRatios049A}:null
+  };
+ }
+
+ function validateWorld050(d){
+     validateCiv051(d?.civilization051);
+  invariant050(d&&typeof d==="object","存檔不是有效物件。");
+  invariant050(d.format===memory050.format,"不是 DIVINITY 世界存檔。");
+  invariant050(d.schema===1,"存檔格式版本不兼容。");
+  invariant050(d.fingerprint===fingerprint050,
+   "世界地形、村莊或人口結構不同，暫時不能直接匯入。");
+
+  invariant050(d.state&&d.mind&&d.nature&&d.wildlife,
+   "缺少世界核心資料。");
+
+  for(const k of numericStateKeys050){
+   invariant050(finite050(d.state[k],-1e6,1e12),
+    "世界數值無效："+k);
+  }
+
+  if("power" in d.state){
+   invariant050(Number.isInteger(d.state.power)&&
+    d.state.power>=0&&d.state.power<=4,"神蹟選擇無效。");
+  }
+
+  invariant050(finite050(d.enemyFood,0,1e12),"敵方糧食資料無效。");
+  invariant050(typeof d.hand

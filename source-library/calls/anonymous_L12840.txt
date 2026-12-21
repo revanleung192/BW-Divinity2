@@ -1,0 +1,17 @@
+Function: anonymous_L12840
+File ID: anonymous_L12840
+Kind: ArrowFunctionExpression
+Lines: 12840-12860
+Parent: findFarmWork051B
+Bytes: 608
+Parts: 1
+
+Direct call names:
+.has
+.hypot
+.isArray
+.isFinite
+.push
+ownFarm051B
+
+Possible callers by name:

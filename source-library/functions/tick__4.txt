@@ -1,8 +1,20 @@
 function tick(dt){
+  if(!Number.isFinite(dt)||dt<=0||state.paused)return;
+  clock+=dt;acc+=dt;
+  if(acc<.4)return;
+  acc=0;
   try{
-   if(!panel&&!document.getElementById('divinityB04Control'))mount();
-   if(!open||document.hidden)return;
-   if(Number.isFinite(dt)&&dt>0)elapsed+=dt;
-   if(elapsed>=.3){elapsed=0;refresh()}
-  }catch(e){warn(e)}
+   if(!document.getElementById('divinityB05Policies'))mount();
+   if(statusNode&&statusNode.offsetParent!==null)refresh();
+   for(const [p,c] of claims){
+    const a=p?.agent;
+    if(!a||c.until<=clock||a.grabbed046||a.sleeping051G3||
+      a.health<=0||!a.g?.visible||!civ051.people.includes(p))
+     claims.delete(p);
+   }
+  }catch(e){
+   if(!tick.warned){
+    tick.warned=true;console.warn('DIVINITY B05 update',e);
+   }
+  }
  }

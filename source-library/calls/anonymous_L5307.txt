@@ -1,0 +1,14 @@
+Function: anonymous_L5307
+File ID: anonymous_L5307
+Kind: ArrowFunctionExpression
+Lines: 5307-5310
+Parent: animateModel
+Bytes: 126
+Parts: 1
+
+Direct call names:
+.cos
+.set
+.sin
+
+Possible callers by name:

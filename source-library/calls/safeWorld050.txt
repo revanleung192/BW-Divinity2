@@ -1,7 +1,7 @@
 Function: safeWorld050
 File ID: safeWorld050
 Kind: FunctionDeclaration
-Lines: 8365-8369
+Lines: 9065-9069
 Parent: startDivinity
 Bytes: 154
 Parts: 1

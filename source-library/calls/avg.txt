@@ -1,7 +1,7 @@
 Function: avg
 File ID: avg
 Kind: ArrowFunctionExpression
-Lines: 11458-11459
+Lines: 12158-12159
 Parent: renderOwnCivilization051A
 Bytes: 71
 Parts: 1

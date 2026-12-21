@@ -2,11 +2,10 @@ Function: anonymous_L9307
 File ID: anonymous_L9307
 Kind: ArrowFunctionExpression
 Lines: 9307-9307
-Parent: startDivinity
-Bytes: 22
+Parent: validateWorld050
+Bytes: 18
 Parts: 1
 
 Direct call names:
-.stopPropagation
 
 Possible callers by name:

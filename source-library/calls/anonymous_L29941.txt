@@ -1,0 +1,11 @@
+Function: anonymous_L29941
+File ID: anonymous_L29941
+Kind: ArrowFunctionExpression
+Lines: 29941-29942
+Parent: createPermanent053C
+Bytes: 63
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

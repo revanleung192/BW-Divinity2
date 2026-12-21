@@ -1,7 +1,7 @@
 Function: finite050
 File ID: finite050
 Kind: FunctionDeclaration
-Lines: 8338-8340
+Lines: 9038-9040
 Parent: startDivinity
 Bytes: 108
 Parts: 1
@@ -10,12 +10,12 @@ Direct call names:
 .isFinite
 
 Possible callers by name:
-anonymous_L8348
-anonymous_L8566
-anonymous_L8589
-anonymous_L8626
-anonymous_L8649
-anonymous_L8684
-anonymous_L9657
+anonymous_L10357
+anonymous_L9048
+anonymous_L9266
+anonymous_L9289
+anonymous_L9326
+anonymous_L9349
+anonymous_L9384
 checkAgent
 validateWorld050

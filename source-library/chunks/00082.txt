@@ -1,154 +1,168 @@
-岸")+'</div>'+
-   '<div>🐟 累計漁獲：'+industry051C.caught[0]+'</div>'+
-   '<div>📦 待搬運漁獲：'+pending+'</div>'+
-   '<div>🍎 漁獲提供糧食：'+industry051C.fishDelivered[0]*2+'</div></div>';
- 
-}
+if(labor051B.claims.has(key))continue;
 
- 
-// DIVINITY_RESOURCE_REFORM_075
-function normalizeResources075(){
- if(!Array.isArray(civ051.people))return;
- for(const p of civ051.people){
-  if(p.job!==2)continue;
-  p.job=7;
-  if(typeof p.activity==="string"&&
-     /礦洞|採礦|採石|礦場/.test(p.activity)){
-   p.activity="等待安排工作";
+   const until=labor051B.cooldown.get(key)||0;
+   if(until>labor051B.time)continue;
+
+   options.push({
+    kind:"wood",object:o,x:o.x,z:o.z,key,distance:dist
+   });
+  }
+
+  options.sort((u,v)=>u.distance-v.distance);
+  return options.filter(o=>!wfFailed(wfLaborFailures,p,o.key)).slice(0,12);
+ }
+
+ function assignLabor051B(p){
+if(p?.agent?.leisure051G5)return;
+
+if(mealBusy051G4(p))return;
+
+if(lockHome051G3(p))return;
+
+  const a=p.agent;
+  if(p.job!==0&&p.job!==1)return;
+  if(a.grabbed046||a.recovering047)return;
+  if(Number.isFinite(a.health)&&a.health<=0)return;
+  if(p.energy<22||p.hunger<20)return;
+  if(labor051B.workers.has(p)||logistics051A.workers.has(p))return;
+
+  const h=hour051();
+  if(!((h>=7&&h<12)||(h>=13&&h<17)))return;
+
+  const loose=looseCrops046.filter(o=>
+   !o.flower048&&!o.wood051B&&!o.resource051C&&owner051A(o)===p.tribe
+  ).length;
+
+  if(p.job===0&&(loose>=24||!logistics051A.depots[p.tribe]))return;
+
+  const options=p.job===0?findFarmWork051B(p):findWoodWork051B(p);
+
+  for(const task of options.slice(0,2)){
+   if(labor051B.budget<=0)return;
+   labor051B.budget--;
+
+   const reach=task.kind==="wood"?
+    Math.max(1.18,(task.object.r||.45)+.73):1.25;
+
+   const path=route051A(a,task,reach);
+   if(!path){wfRemember(wfLaborFailures,p,task.key);continue;}
+
+   task.reach=reach;
+   task.path=path;
+   task.phase="travel";
+   task.work=0;
+   task.elapsed=0;
+   task.hit=0;
+   task.blocked=0;
+   task.baseRotation=a.g.rotation.clone();
+
+   labor051B.claims.add(task.key);
+   labor051B.workers.set(p,task);
+
+   a.path=[];
+   a.target=null;
+   a.wait=0;
+   return;
   }
  }
- for(const s of civ051.stocks){
-  if(s)s.stone=0;
+
+ function validLabor051B(task){
+  if(task.kind==="farm"){
+   return task.farm.growth>=.999&&task.farm.health>0&&
+    !task.farm.picked046?.has(task.index);
+  }
+
+  const o=task.object;
+  return obstacles.includes(o)&&
+   Math.hypot(o.x-task.x,o.z-task.z)<.08&&
+   grab046.held?.obstacle!==o&&
+   force047.flight?.h?.obstacle!==o&&
+   !nature048.youngTrees.some(t=>t.obstacle===o);
  }
-}
 
-function woodReady075(site){
- return !!site&&site.wood>=12;
-}
+ function completeLabor051B(p,task){
+  if(!validLabor051B(task))return;
+  const drop=openDrop051B(p.agent);
+  if(!drop)return;
 
-function updateIndustry051C(dt){
-  if(state.paused||!Number.isFinite(dt)||dt<=0)return;
+  if(task.kind==="farm"){
+   const f=task.farm;
+   if(!f.picked046)f.picked046=new Set();
 
-  normalizeResources075();
- industry051C.time+=dt;
+   if(f.picked046.has(task.index))return;
+   f.picked046.add(task.index);
+   refreshFarm(f);
+   makeWheat051B(drop.x,drop.z);
+   labor051B.harvested[p.tribe]++;
+  }else{
+   harvestTimber051G1(p,task,drop);
+   labor051B.collected[p.tribe]++;
 
-  for(const f of industry051C.flames){
-   const t=industry051C.time;
-   const k=Math.sin(t*11+f.phase);
-   f.fire.scale.y=.29+.06*k;
-   f.fire.position.x+=0;
-   f.fire.rotation.z=.16*Math.sin(t*6.7+f.phase);
-   f.inner.scale.y=.17+.035*Math.cos(t*13+f.phase);
+   labor051B.cooldown.set(task.key,labor051B.time+180);
   }
 
-  for(const [p,t] of Array.from(industry051C.workers.entries())){
-   updateIndustryWorker051C(p,t,dt);
+  p.energy=Math.max(0,p.energy-(task.kind==="wood"?3.2:1.6));
+  p.hunger=Math.max(0,p.hunger-.5);
+ }
+
+ function updateLaborWorker051B(p,task,dt){
+  const a=p.agent;
+
+  if(a.grabbed046||a.recovering047||
+     Number.isFinite(a.health)&&a.health<=0||
+     !validLabor051B(task)){
+   endLabor051B(p);
+   return;
   }
 
-  industry051C.scan+=dt;
+  task.elapsed+=dt;
+  if(task.elapsed>65){
+   endLabor051B(p);
+   return;
+  }
 
-  if(industry051C.scan>=1.5){
-   industry051C.scan=0;
-   industry051C.budget=2;
+  const dx=task.x-a.x,dz=task.z-a.z;
+  const dist=Math.hypot(dx,dz);
 
-   refreshStone051C();
+  if(task.phase==="travel"&&dist<=task.reach+.08){
+   task.phase="work";
+   task.path=[];
+   a.g.rotation.y=Math.atan2(dx,dz);
+  }
 
-   if(!grab046.held&&!force047.flight){
-    const workers=civ051.people.filter(p=>p.job===3);
+  if(task.phase==="travel"){
+   p.activity=task.kind==="farm"?"前往成熟農田":"前往成年樹木";
 
-    if(workers.length){
-     const offset=Math.floor(industry051C.time/1.5)%workers.length;
-
-     for(let i=0;i<workers.length&&industry051C.budget>0;i++){
-      assignIndustry051C(workers[(i+offset)%workers.length]);
-     }
-    }
+   if(!task.path.length){
+    endLabor051B(p);
+    return;
    }
-  }
- }
 
- for(let tribe=0;tribe<2;tribe++){
-  industry051C.mines[tribe]=buildMine051C(tribe);
-  industry051C.shores[tribe]=searchShore051C(tribe);
-  buildStonePile051C(tribe);
- }
+   const next=task.path[0];
+   const vx=next.x-a.x,vz=next.z-a.z;
+   const len=Math.hypot(vx,vz);
 
- refreshStone051C();
- industry051C.initialized=true;
+   if(len<.065){
+    task.path.shift();
+    return;
+   }
 
- if(typeof head051A!=="undefined"&&head051A){
-  head051A.textContent="CIVILIZATION · V0.5.1c";
- }
+   const amount=Math.min(len,1.8*Math.min(dt,.09));
+   const x=a.x+vx/len*amount,z=a.z+vz/len*amount;
 
- if(typeof footer051A!=="undefined"&&footer051A){
-  footer051A.innerHTML=
-   "山中礦業 · 河岸漁業<br>只顯示所屬文明資料<br>P 關閉文明管理";
- }
+   if(!walkable051A(x,z,.24)||
+      Math.abs(terrain(x,z)-terrain(a.x,a.z))>.45){
+    endLabor051B(p);
+    return;
+   }
 
-startStore051D();
-// DIVINITY_GROWTH_051E
+   const occupied=agents.some(b=>{
+    if(b===a||b.grabbed046||b.sleeping051G3)return false;
+    const before=Math.hypot(b.x-a.x,b.z-a.z);
+    const after=Math.hypot(b.x-x,b.z-z);
+    return after<.43&&after<before;
+   });
 
- // DIVINITY_SCALE_051E1
-const stages051E=[
-  {hour:0,ratio:3.5,name:"🐾 初生幼獸",note:"牠正在慢慢認識這個世界。"},
-  {hour:2,ratio:3.8,name:"🍼 幼獸期",note:"牠對周圍的一切都充滿好奇。"},
-  {hour:6,ratio:4.5,name:"🐺 幼年期",note:"牠開始熟悉村莊及附近的環境。"},
-  {hour:15,ratio:5.5,name:"🌱 少年期",note:"牠的身體正在逐漸強壯。"},
-  {hour:30,ratio:7,name:"💪 青年期",note:"牠已經擁有相當可觀的力量。"},
-  {hour:50,ratio:9,name:"🐺 成年期",note:"牠已成長為成熟的神聖生命。"},
-  {hour:70,ratio:11,name:"👑 成熟期",note:"牠的身影已經比大部分樹木高大。"},
-  {hour:100,ratio:13.5,name:"✨ 巨大神獸",note:"牠的身影已成為村莊的一部分。"},
-  {hour:120,ratio:15,name:"🌟 最大體型",note:"牠已經達到完整的神獸體型。"}
- ];
-
- const growth051E={
-  age:0,
-  development:0,
-  referenceHeight:0,
-  originalHeight:0,
-  originalScale:null,
-  lastMultiplier:1,
-  previousFrame:performance.now(),
-  lastStage:0,
-  lastRatio:3.5,
-  uiTimer:0,
-  scaleTimer:0,
-  panelOpen:false,
-  ready:false,
-  error:"",
-  shapeWarning:false,
-  stageNotice:0,
-  rate:1
- };
-
- function growthAt051E(seconds){
-  const hour=Math.max(0,Math.min(120,seconds/3600));
-
-  if(hour>=120){
-   return {
-    index:8,stage:stages051E[8],next:null,
-    ratio:15,fraction:1,overall:1
-   };
-  }
-
-  let index=0;
-
-  while(index<7&&hour>=stages051E[index+1].hour)index++;
-
-  const a=stages051E[index],b=stages051E[index+1];
-  const f=Math.max(0,Math.min(1,
-   (hour-a.hour)/(b.hour-a.hour)
-  ));
-
-  return {
-   index,stage:a,next:b,
-   ratio:a.ratio+(b.ratio-a.ratio)*f,
-   fraction:f,overall:hour/120
-  };
- }
-
- function metric051E(name){
-  const possibilities=[];
-
-  if(beast&&typeof beast==="object"){
-   possibiliti
+   if(occupied){
+    task.blocked+=dt;
+    if(task.blocked>2.2){wfRemember(wfLaborFa

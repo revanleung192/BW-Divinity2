@@ -1,0 +1,15 @@
+Function: inside
+File ID: inside__2
+Kind: FunctionDeclaration
+Lines: 24391-24393
+Parent: footprint
+Bytes: 66
+Parts: 1
+
+Direct call names:
+safeDomain
+
+Possible callers by name:
+checkSite
+footprint
+tick

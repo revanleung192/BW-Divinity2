@@ -1,139 +1,140 @@
-x.needsUpdate=true;
-   }
-  }catch(e){
-   undoTreeDisplay051G1();
-   timber051G1.error=String(e.message||e);
-   timber051G1.enabled=false;
-   for(const a of Array.from(timber051G1.active.values())){
-    releaseTimber051G1(a);
-   }
-   console.warn("Timberfall visual disabled",e);
-  }
- };
+)||0;
+   counters.set(tribe,local+1);
+   return {p,key:String(tribe)+":"+local,tribe,local};
+  });
+ }
 
- scene.onAfterRender=function(...args){
-  undoTreeDisplay051G1();
-  if(typeof originalAfterTimber051G1==="function"){
-   originalAfterTimber051G1.apply(this,args);
-  }
- };
+ function createLife051G(entry){
+  const position=position051G(entry.p);
+  return {
+   key:entry.key,
+   energy:94,
+   distance:0,
+   active:0,
+   resting:0,
+   idle:0,
+   mode:position?"自由活動":"等待位置資料",
+   history:[],
+   pos:position,
+   moving:false
+  };
+ }
 
- function snapshotTimber051G1(){
+ function syncLife051G(){
+  const old=new Map(life051G.people.map(p=>[p.key,p]));
+  life051G.people=lifeEntries051G().map(entry=>
+   old.get(entry.key)||createLife051G(entry)
+  );
+ }
+
+ function timeLife051G(seconds){
+  const v=Math.floor(Math.max(0,seconds));
+  const h=Math.floor(v/3600);
+  const m=Math.floor(v%3600/60);
+  const s=v%60;
+  return String(h).padStart(2,"0")+":"+
+   String(m).padStart(2,"0")+":"+
+   String(s).padStart(2,"0");
+ }
+
+ function noteLife051G(life,text){
+  if(life.mode===text)return;
+  life.mode=text;
+  life.history.unshift({
+   at:life051G.elapsed,
+   text
+  });
+  if(life.history.length>8)life.history.length=8;
+ }
+
+ function snapshotLife051G(){
   return {
    version:1,
-   produced:timber051G1.produced,
-   cut:Array.from(timber051G1.cut.values()).map(v=>({
-    x:v.x,z:v.z,s:v.s,tribe:v.tribe
+   elapsed:life051G.elapsed,
+   records:life051G.people.map(p=>({
+    key:p.key,
+    energy:p.energy,
+    distance:p.distance,
+    active:p.active,
+    resting:p.resting,
+    history:p.history.map(h=>({at:h.at,text:h.text}))
    }))
   };
  }
 
- function validateTimber051G1(data){
+ function validateLife051G(data){
   if(data===undefined)return true;
-
+  const bounded=(v,max)=>Number.isFinite(v)&&v>=0&&v<=max;
   if(!data||data.version!==1||
-     !Array.isArray(data.cut)||data.cut.length>20000||
-     !Number.isSafeInteger(data.produced)||data.produced<0||
-     data.produced>100000000){
-   throw Error("森林砍伐資料無效。");
+     !bounded(data.elapsed,1e11)||
+     !Array.isArray(data.records)||data.records.length>10000){
+   throw Error("村民生活存檔格式無效。");
   }
 
   const keys=new Set();
-
-  for(const r of data.cut){
-   if(!r||!Number.isFinite(r.x)||!Number.isFinite(r.z)||
-      Math.abs(r.x)>10000||Math.abs(r.z)>10000||
-      !Number.isFinite(r.s)||r.s<.5||r.s>2||
-      !Number.isInteger(r.tribe)||r.tribe<0||r.tribe>100){
-    throw Error("樹樁存檔資料無效。");
+  for(const r of data.records){
+   if(!r||typeof r.key!=="string"||r.key.length>80||
+      keys.has(r.key)||
+      !bounded(r.energy,100)||
+      !bounded(r.distance,1e12)||
+      !bounded(r.active,1e11)||
+      !bounded(r.resting,1e11)||
+      !Array.isArray(r.history)||r.history.length>8){
+    throw Error("村民生活資料無效。");
    }
-
-   const k=treeKey051B(r);
-
-   if(keys.has(k))throw Error("樹樁位置重複。");
-   keys.add(k);
+   keys.add(r.key);
+   for(const h of r.history){
+    if(!h||!bounded(h.at,1e11)||
+       typeof h.text!=="string"||h.text.length>80){
+     throw Error("村民活動紀錄無效。");
+    }
+   }
   }
-
   return true;
  }
 
- function restoreTimber051G1(data){
-  validateTimber051G1(data);
-  undoTreeDisplay051G1();
-
-  for(const a of Array.from(timber051G1.active.values())){
-   releaseTimber051G1(a);
-  }
-
-  for(const v of timber051G1.visuals.values()){
-   timberRoot051G1.remove(v.stump);
-  }
-
-  timber051G1.visuals.clear();
-  timber051G1.cut.clear();
-  timber051G1.index=null;
-  timber051G1.produced=data?.produced||0;
-  timber051G1.fallback=0;
-  timber051G1.error="";
-
-  if(!data)return;
-
-  const trees=new Map(
-   obstacles.filter(o=>o.type==="tree").map(o=>[treeKey051B(o),o])
-  );
-
-  for(const r of data.cut){
-   const key=treeKey051B(r);
-   const o=trees.get(key);
-   if(!o)continue;
-
-   const parts=treeParts051G1(o);
-   if(!parts){
-    timber051G1.fallback++;
-    continue;
+ function restoreLife051G(data){
+  validateLife051G(data);
+  const saved=new Map((data?.records||[]).map(r=>[r.key,r]));
+  life051G.elapsed=data?.elapsed||0;
+  life051G.people=lifeEntries051G().map(entry=>{
+   const fresh=createLife051G(entry);
+   const r=saved.get(entry.key);
+   if(r){
+    fresh.energy=r.energy;
+    fresh.distance=r.distance;
+    fresh.active=r.active;
+    fresh.resting=r.resting;
+    fresh.history=r.history.map(h=>({at:h.at,text:h.text}));
    }
-
-   timber051G1.cut.set(key,{...r});
-   bindVisual051G1(o,r,parts);
-  }
+   return fresh;
+  });
+  life051G.sample=0;
+  life051G.last=performance.now();
+  if(life051G.visible)renderLife051G();
  }
 
- const timberPanel051G1=document.createElement("section");
- timberPanel051G1.id="timberPanel051G1";
- timberPanel051G1.style.cssText=
-  "display:none;position:fixed;left:18px;top:50%;"+
-  "transform:translateY(-50%);width:min(315px,94vw);"+
-  "max-height:86vh;overflow:auto;z-index:125;"+
-  "background:linear-gradient(155deg,#294834f7,#10261df7);"+
-  "color:#e3ebdb;border:1px solid #a9c39088;"+
-  "border-radius:16px;padding:18px;pointer-events:auto;"+
-  "font:13px Microsoft JhengHei,sans-serif;line-height:1.8;"+
-  "box-shadow:0 14px 42px #0008";
+ const panelLife051G=document.createElement("section");
+ panelLife051G.id="dailyLifePanel051G";
+ panelLife051G.style.cssText=
+  "display:none;position:fixed;right:16px;top:50%;"+
+  "transform:translateY(-50%);width:min(350px,94vw);"+
+  "max-height:88vh;overflow:auto;z-index:124;"+
+  "background:linear-gradient(155deg,#234633f7,#10271ff7);"+
+  "border:1px solid #b9cc9988;border-radius:16px;"+
+  "box-shadow:0 15px 45px #0008;color:#e4eddf;"+
+  "padding:18px;font:13px Microsoft JhengHei,sans-serif;"+
+  "line-height:1.75;pointer-events:auto;";
 
- timberPanel051G1.innerHTML=
-  '<div style="display:flex;align-items:center;justify-content:space-between">'+
-  '<div style="font-weight:bold;color:#edd6a4;font-size:18px">'+
-  '🌲 森林生命系統</div>'+
-  '<button id="closeTimber051G1" style="width:auto;padding:4px 10px;'+
-  'border-radius:6px;border:1px solid #8dad78;background:#31583e;'+
-  'color:#fff;cursor:pointer">×</button></div>'+
-  '<div style="color:#a3c7a6;font-size:10px;letter-spacing:2px">'+
-  'LIVING FOREST · V0.5.1g2</div>'+
-  '<div id="timberBody051G1" style="margin:12px 0"></div>'+
-  '<div style="font-size:11px;color:#a0bfa3">'+
-  '只顯示我方伐木及木材資料。<br>'+
-  '樹樁仍保留原有障礙範圍。<br>T 關閉</div>';
-
- document.body.appendChild(timberPanel051G1);
-
- function renderTimber051G1(){
-  const body=document.getElementById("timberBody051G1");
-  body.replaceChildren();
-
-  function line(label,value){
-   const row=document.createElement("div");
-   row.style.cssText="display:flex;justify-content:space-between;gap:9px;margin:5px 0";
-   const a=document.createElement("span");
-   const b=document.createElement("span");
-   a.textContent=label;b.textContent=String(value);
-   b.style.color="#edd4
+ panelLife051G.innerHTML=
+  '<div style="display:flex;justify-content:space-between;align-items:center">'+
+  '<div><div style="font-size:18px;font-weight:bold;color:#ead4a1">'+
+  '🏠 村民日常生活</div>'+
+  '<small style="color:#a2c4a8">CIVILIZATION ECONOMY · V0.5.5c</small></div>'+
+  '<button id="lifeClose051G" style="padding:4px 10px;'+
+  'width:auto;display:block;background:#325741;color:#fff;'+
+  'border:1px solid #829e80;border-radius:8px;cursor:pointer">×</button>'+
+  '</div>'+
+  '<div id="lifeSummary051G" style="margin:13px 0"></div>'+
+  '<select id="lifeSelect051G" style="width:100%;padding:10px;'+
+  'font-fa

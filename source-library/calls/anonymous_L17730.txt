@@ -1,0 +1,12 @@
+Function: anonymous_L17730
+File ID: anonymous_L17730
+Kind: ArrowFunctionExpression
+Lines: 17730-17730
+Parent: updateMeals051G4
+Bytes: 29
+Parts: 1
+
+Direct call names:
+.has
+
+Possible callers by name:

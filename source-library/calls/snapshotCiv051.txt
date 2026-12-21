@@ -1,7 +1,7 @@
 Function: snapshotCiv051
 File ID: snapshotCiv051
 Kind: FunctionDeclaration
-Lines: 9979-9984
+Lines: 10679-10684
 Parent: startDivinity
 Bytes: 269
 Parts: 1

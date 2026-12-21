@@ -1,7 +1,7 @@
 Function: witnessRecord052B
 File ID: witnessRecord052B
 Kind: FunctionDeclaration
-Lines: 20448-20455
+Lines: 21148-21155
 Parent: startDivinity
 Bytes: 160
 Parts: 1
@@ -12,8 +12,8 @@ Direct call names:
 
 Possible callers by name:
 adultPromote056B
-anonymous_L20748
-anonymous_L20830
+anonymous_L21448
+anonymous_L21530
 chatWitness052B
 publishWitness052B
 receiveWitness052B

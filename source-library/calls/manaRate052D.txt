@@ -1,7 +1,7 @@
 Function: manaRate052D
 File ID: manaRate052D
 Kind: FunctionDeclaration
-Lines: 22259-22270
+Lines: 22959-22970
 Parent: startDivinity
 Bytes: 305
 Parts: 1

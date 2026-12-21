@@ -1,0 +1,7 @@
+function addTemporary(obj,life,fn){
+  if(animations.length>=24){
+   const old=animations.shift();dispose(old.obj);
+  }
+  root.add(obj);
+  animations.push({obj,life,age:0,fn});
+ }

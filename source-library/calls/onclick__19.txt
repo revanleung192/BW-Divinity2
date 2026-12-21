@@ -1,13 +1,11 @@
 Function: onclick
 File ID: onclick__19
 Kind: ArrowFunctionExpression
-Lines: 30972-30974
-Parent: populationButton056BP1
-Bytes: 60
+Lines: 28658-28661
+Parent: createPanel059
+Bytes: 82
 Parts: 1
 
 Direct call names:
-.stopPropagation
-showPopulationTest056BP1
 
 Possible callers by name:

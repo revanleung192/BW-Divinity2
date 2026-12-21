@@ -1,0 +1,12 @@
+Function: anonymous_L9430
+File ID: anonymous_L9430
+Kind: ArrowFunctionExpression
+Lines: 9430-9432
+Parent: restoreLoose050
+Bytes: 59
+Parts: 1
+
+Direct call names:
+.dispose
+
+Possible callers by name:

@@ -1,0 +1,11 @@
+Function: anonymous_L31185
+File ID: anonymous_L31185
+Kind: ArrowFunctionExpression
+Lines: 31185-31185
+Parent: personLife054B
+Bytes: 12
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

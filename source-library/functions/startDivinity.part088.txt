@@ -1,166 +1,163 @@
-ive.values())){
-   if(busyTree051G1(a.o)||!obstacles.includes(a.o)||
-      treeKey051B(a.o)!==a.key){
-    releaseTimber051G1(a);
-    continue;
-   }
+o.toFixed(3)+" 倍村民");
+  html+=row051E("👑 最大體型","15 倍村民");
 
-   a.clock+=step;
+  if(growth051E.ready){
+   html+=row051E("村民高度基準",
+    growth051E.referenceHeight.toFixed(2)+" 世界單位");
+  }
 
-   if(a.phase==="chop"){
-    const period=1.05;
-    const f=Math.min(1,a.clock/period);
-    a.axe.rotation.z=-.35-Math.sin(f*Math.PI)*1.8;
-    a.angle=.018*Math.sin(f*Math.PI*2);
+  html+='<div style="border-top:1px solid #a3c1d033;'+
+   'padding-top:12px;margin-top:13px">'+
+   row051E("🌱 整體成長",percent.toFixed(3)+"%")+
+   meter051E(percent,"#89c8e4")+
+   row051E("🐾 本階段成長",(data.fraction*100).toFixed(2)+"%")+
+   meter051E(data.fraction*100,"#dfc584")+
+   row051E("成長效率",data.next?
+    (growth051E.rate*100).toFixed(0)+"%":"已達上限")+
+   '</div>';
 
-    if(a.clock>=period){
-     a.clock-=period;
-     a.hits++;
+  if(data.next){
+   const remaining=Math.max(0,
+    data.next.hour*3600-growth051E.development);
 
-     effects051G1(
-      a.x-a.dx*.15,a.y+.62,a.z-a.dz*.15,
-      0xe3bd84,5
-     );
+   html+=row051E("下一階段",data.next.name);
 
-     if(a.hits%2===0){
-      effects051G1(a.x,a.y+2.45*a.s,a.z,0x79a957,2);
-     }
+   html+=row051E("預計剩餘陪伴時間",
+    formatDuration051E(remaining/Math.max(.01,growth051E.rate)));
+  }
 
-     if(a.hits>=a.total){
-      a.phase="fall";a.clock=0;
-      a.axe.visible=false;
-     }
+  html+='<div style="border-top:1px solid #a3c1d033;'+
+   'padding-top:12px;margin-top:13px;color:#e8d8b0;'+
+   'font-size:14px">生活狀況</div>';
+
+  const stats=[
+   ["health","❤️ 健康","#de8880"],
+   ["energy","⚡ 精力","#e1c369"],
+   ["happiness","😊 快樂","#83cfa1"],
+   ["loneliness","🥺 孤獨","#ac9dd6"]
+  ];
+
+  for(const [key,label,color] of stats){
+   const value=metric051E(key);
+
+   html+=row051E(label,value===null?
+    "未接駁":Math.round(value)+"%");
+
+   if(value!==null)html+=meter051E(value,color);
+  }
+
+  if(growth051E.error){
+   html+='<div style="color:#efb090;font-size:11px;'+
+    'margin-top:10px">'+growth051E.error+'</div>';
+  }
+
+  if(growth051E.shapeWarning){
+   html+='<div style="color:#e6c895;font-size:11px;'+
+    'margin-top:10px">大型體型：專用導航尚未接駁。</div>';
+  }
+
+  content.innerHTML=html;
+ }
+
+ function updateGrowth051E(dt){
+  const now=performance.now();
+  const realElapsed=living096?.active?dt:(now-growth051E.previousFrame)/1000;
+
+  growth051E.previousFrame=now;
+
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     !Number.isFinite(realElapsed)||
+     realElapsed<=0||realElapsed>1.5)return;
+
+  if(typeof memory050!=="undefined"&&memory050.open)return;
+
+  const elapsed=Math.min(.5,realElapsed);
+
+  growth051E.rate=rate051E();
+  growth051E.age+=elapsed;
+
+  growth051E.development=Math.min(
+   432000,
+   growth051E.development+elapsed*growth051E.rate
+  );
+
+  growth051E.scaleTimer+=elapsed;
+  growth051E.uiTimer+=elapsed;
+
+  if(growth051E.scaleTimer>=.5){
+   growth051E.scaleTimer=0;
+
+   if(growth051E.ready)applyScale051E();
+
+   const data=growthAt051E(growth051E.development);
+
+   if(data.index>growth051E.lastStage){
+    growth051E.lastStage=data.index;
+
+    if(typeof notify==="function"){
+     notify("🐺 月影狼已成長至「"+data.stage.name+"」！");
     }
-   }else if(a.phase==="fall"){
-    const f=Math.min(1,a.clock/2.6);
-    a.angle=f*f*Math.PI*.485;
-
-    if(f>=1){
-     a.phase="ground";a.clock=0;
-     effects051G1(
-      a.x+a.dx*1.7*a.s,a.y+.25,
-      a.z+a.dz*1.7*a.s,0xbda77c,13
-     );
-    }
-   }else if(a.phase==="ground"&&a.clock>=1.15){
-    finishTimber051G1(a);
    }
   }
 
-  timber051G1.refresh+=step;
-  if(timber051G1.refresh>2){
-   timber051G1.refresh=0;
-   const current=new Set(obstacles);
-
-   for(const [key,v] of timber051G1.visuals){
-    if(busyTree051G1(v.o)){
-     v.stump.visible=false;
-     continue;
-    }
-
-    if(!current.has(v.o)||treeKey051B(v.o)!==key){
-     timberRoot051G1.remove(v.stump);
-     timber051G1.visuals.delete(key);
-     timber051G1.cut.delete(key);
-     timber051G1.index=null;
-    }else{
-     v.stump.visible=
-     (forest051G2.records.get(key)?.age??0)<1800;
-    }
-   }
-  }
-
-  timber051G1.hudTime+=step;
-
-  if(timber051G1.visible&&timber051G1.hudTime>.35){
-   timber051G1.hudTime=0;
-   renderTimber051G1();
+  if(growth051E.panelOpen&&growth051E.uiTimer>=.5){
+   growth051E.uiTimer=0;
+   renderGrowth051E();
   }
  }
 
- const originalBeforeTimber051G1=scene.onBeforeRender;
- const originalAfterTimber051G1=scene.onAfterRender;
- const renderBackup051G1=[];
- const modifiedBatches051G1=new Set();
- const mRead051G1=new THREE.Matrix4();
- const mOut051G1=new THREE.Matrix4();
- const mRot051G1=new THREE.Matrix4();
- const mPivot051G1=new THREE.Matrix4();
- const mBack051G1=new THREE.Matrix4();
- const hidden051G1=new THREE.Matrix4().makeScale(0,0,0);
+ document.addEventListener("visibilitychange",()=>{
+  growth051E.previousFrame=performance.now();
+ });
 
- function writeVisual051G1(part,x,z,transform){
-  const batch=part.batch;
+ window.addEventListener("focus",()=>{
+  growth051E.previousFrame=performance.now();
+ });
 
-  if(part.index<0||part.index>=batch.count)return;
+ if(initializeGrowth051E()){
+  applyScale051E();
+ }else{
+  console.warn("神獸體型校準未完成："+growth051E.error);
+ }
 
-  batch.getMatrixAt(part.index,mRead051G1);
 
-  const e=mRead051G1.elements;
-  if(Math.hypot(e[12]-x,e[14]-z)>.03)return;
+// DIVINITY_LIFECORE_051G
 
-  renderBackup051G1.push({
-   batch,index:part.index,matrix:mRead051G1.clone()
+ const life051G={
+  version:1,
+  people:[],
+  elapsed:0,
+  last:performance.now(),
+  visible:false,
+  renderTimer:0,
+  sample:0,
+  selected:0
+ };
+
+ function position051G(person){
+  const a=person?.agent;
+  if(!a)return null;
+  if(Number.isFinite(a.x)&&Number.isFinite(a.z)){
+   return {x:a.x,z:a.z};
+  }
+  const pos=a.g?.position;
+  if(pos&&Number.isFinite(pos.x)&&Number.isFinite(pos.z)){
+   return {x:pos.x,z:pos.z};
+  }
+  return null;
+ }
+
+ function lifeEntries051G(){
+  if(!Array.isArray(civ051.people))return [];
+  const counters=new Map();
+
+  return civ051.people.map(p=>{
+   const tribe=p.tribe;
+   const local=counters.get(tribe)||0;
+   counters.set(tribe,local+1);
+   return {p,key:String(tribe)+":"+local,tribe,local};
   });
-
-  if(transform){
-   mOut051G1.multiplyMatrices(transform,mRead051G1);
-  }else{
-   mOut051G1.copy(hidden051G1);
-   mOut051G1.setPosition(e[12],e[13],e[14]);
-  }
-
-  batch.setMatrixAt(part.index,mOut051G1);
-  modifiedBatches051G1.add(batch);
  }
 
- function undoTreeDisplay051G1(){
-  for(let i=renderBackup051G1.length-1;i>=0;i--){
-   const b=renderBackup051G1[i];
-   b.batch.setMatrixAt(b.index,b.matrix);
-  }
-  renderBackup051G1.length=0;
-
-  for(const batch of modifiedBatches051G1){
-   batch.instanceMatrix.needsUpdate=true;
-  }
-  modifiedBatches051G1.clear();
- }
-
- scene.onBeforeRender=function(...args){
-  if(typeof originalBeforeTimber051G1==="function"){
-   originalBeforeTimber051G1.apply(this,args);
-  }
-
-  if(!timber051G1.enabled)return;
-
-  try{
-   if(renderBackup051G1.length)undoTreeDisplay051G1();
-
-   for(const v of timber051G1.visuals.values()){
-    if(busyTree051G1(v.o))continue;
-    for(const part of v.parts){
-     displayForest051G2(v,part);
-    }
-   }
-
-   for(const a of timber051G1.active.values()){
-    if(busyTree051G1(a.o))continue;
-    const pivotY=a.y+.19*a.s;
-
-    mRot051G1.makeRotationAxis(a.axis,a.angle);
-    mBack051G1.makeTranslation(-a.x,-pivotY,-a.z);
-    mPivot051G1.makeTranslation(a.x,pivotY,a.z);
-    mPivot051G1.multiply(mRot051G1).multiply(mBack051G1);
-
-    for(const part of a.parts){
-     writeVisual051G1(part,a.x,a.z,mPivot051G1);
-    }
-   }
-
-   for(const batch of modifiedBatches051G1){
-    batch.instanceMatrix.needsUpdate=true;
-   }
-  }catch(e){
-   undoTreeDisplay051G1();
-   timber051G1.error=String(e.messag
+ function cr

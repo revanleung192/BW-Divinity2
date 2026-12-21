@@ -12,4 +12,6 @@ account
 simulate
 
 Possible callers by name:
+lightning__2
 onmessage
+perform

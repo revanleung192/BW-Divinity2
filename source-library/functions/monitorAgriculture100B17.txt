@@ -1,6 +1,0 @@
-DIVINITY MULTIPART SOURCE
-Name: monitorAgriculture100B17
-Parts: 2
-First: monitorAgriculture100B17.part001.txt
-Last: monitorAgriculture100B17.part002.txt
-Concatenate parts without inserting extra characters.

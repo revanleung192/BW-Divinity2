@@ -1,169 +1,166 @@
- if(kind==="shade"){
-   eventEmotion052(e,"shade","🌳 在樹下乘涼",
-    [r.trait===5?5:2,-1,0,0,0,-1,1,0],false,.5);
+  if(result<0||r.clock>15){
+    releaseLeisure051G5(r,3);
+    return;
+   }
+
+   if(result===1){
+    r.mode=r.mode==="walk"?"arrive":"shade";
+    r.clock=0;
+    r.path=[];
+   }
+  }else if(r.mode==="rest"||r.mode==="shade"||r.mode==="arrive"){
+   a.g.rotation.x=(r.baseTilt||0)+.025*Math.sin(r.clock*1.8);
+
+   if(r.clock>=r.duration){
+    if(r.mode==="arrive"){
+     r.walks++;
+emotionRest052(r,"walk");
+     r.social=Math.min(100,r.social+2);
+     r.last="完成村莊散步";
+    }else{
+     r.rests++;
+     r.p.energy=Math.min(100,r.p.energy+(r.mode==="shade"?2.5:1.5));
+
+     if(r.mode==="shade"){
+      r.social=Math.min(100,r.social+2);
+      r.last="在樹下乘涼";
+emotionRest052(r,"shade");
+     }else{
+      r.last="短暫休息";
+     }
+    }
+
+    releaseLeisure051G5(r,5+Math.random()*6);
+    return;
+   }
+  }
+
+  if(r.mode!=="idle")r.p.activity=statusLeisure051G5(r);
+ }
+
+ function updateLeisure051G5(dt){
+  const now=Number(state.time)||0;
+
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     typeof memory050!=="undefined"&&memory050?.open){
+   leisure051G5.previousTime=now;
+   return;
+  }
+
+  if(!leisure051G5.ready||
+     leisure051G5.records.size!==civ051.people.length||
+     civ051.people.some(p=>!leisure051G5.records.has(p)||
+      leisure051G5.records.get(p).tribe!==p.tribe)){
+   for(const s of Array.from(leisure051G5.sessions)){
+    stopSession051G5(s,false);
+   }
+
+   for(const r of leisure051G5.records.values()){
+    cancelLeisure051G5(r);
+   }
+
+   syncLeisure051G5();
+
+   for(const [key,bond] of leisure051G5.bonds){
+    const x=leisure051G5.byId.get(bond.a);
+    const y=leisure051G5.byId.get(bond.b);
+    if(!x||!y||x.tribe!==y.tribe)leisure051G5.bonds.delete(key);
+   }
+  }
+
+  let elapsed=now-leisure051G5.previousTime;
+  leisure051G5.previousTime=now;
+
+  if(!Number.isFinite(elapsed)||elapsed<0||elapsed>1)elapsed=0;
+
+  const step=Math.min(.2,dt);
+
+  leisure051G5.clock+=step;
+  leisure051G5.routeBudget=2;
+
+  for(const r of leisure051G5.records.values()){
+   r.retry=Math.max(0,r.retry-step);
+   r.social=Math.max(0,r.social-.8*elapsed);
+  }
+
+  for(const s of Array.from(leisure051G5.sessions)){
+   try{
+    updateChat051G5(s,step);
+   }catch(e){
+    leisure051G5.error=String(e.message||e);
+    stopSession051G5(s,false);
+    console.warn("Village chat",e);
+   }
+  }
+
+  for(const r of leisure051G5.records.values()){
+   if(r.session||r.mode==="idle")continue;
+
+   try{
+    updateSolo051G5(r,step);
+   }catch(e){
+    leisure051G5.error=String(e.message||e);
+    cancelLeisure051G5(r);
+    console.warn("Village leisure",e);
+   }
+  }
+
+  if(!leisureHours051G5(hour051()))return;
+
+  if(leisure051G5.clock>=leisure051G5.nextScan){
+   leisure051G5.nextScan=leisure051G5.clock+.55;
+
+   const list=Array.from(leisure051G5.records.values());
+   const offset=Math.floor(leisure051G5.clock*3)%Math.max(1,list.length);
+
+   let assignments=0;
+
+   for(let i=0;i<list.length&&assignments<3;i++){
+    const r=list[(offset+i)%list.length];
+
+    if(r.mode!=="idle"||r.retry>0||!leisureAvailable051G5(r))continue;
+    if(Math.random()>.72)continue;
+
+    try{
+     chooseLeisure051G5(r);
+     if(r.mode!=="idle")assignments++;
+    }catch(e){
+     leisure051G5.error=String(e.message||e);
+     cancelLeisure051G5(r);
+     r.retry=5;
+     console.warn("Leisure assignment",e);
+    }
+   }
   }
  }
 
- function emotionGrab052(h){
-  if(!h||h.type!=="human")return;
-  const r=emotion052.byAgent.get(h.agent);
+ function snapshotLeisure051G5(){
+  return {
+   version:1,
+   people:civ051.people.map((p,i)=>{
+    const r=leisure051G5.records.get(p)||newLeisure051G5(p,i);
 
-  if(!r||r.held)return;
-  r.held=true;
-
-  h.emotionThrow052=false;
-
-  eventEmotion052(
-   r,"grab","🖐️ 突然被神之手拿起",
-   [0,3,0,0,0,0,-2,0]
-  );
+    return {
+     id:p.id,
+     tribe:p.tribe,
+     trait:r.trait,
+     social:r.social,
+     chats:r.chats,
+     walks:r.walks,
+     rests:r.rests,
+     last:r.last
+    };
+   }),
+   bonds:Array.from(leisure051G5.bonds.values()).map(b=>({
+    a:b.a,b:b.b,value:b.value,chats:b.chats
+   }))
+  };
  }
 
- function emotionRelease052(h,valid,cancel){
-  if(!h||h.type!=="human")return;
+ function validateLeisure051G5(data,peopleData,roster056BP1=civ051.people){
+  if(data===undefined)return true;
 
-  const r=emotion052.byAgent.get(h.agent);
-  if(!r||!r.held)return;
-
-  if(h.emotionThrow052)return;
-
-  r.held=false;
-
-  eventEmotion052(
-   r,"release",
-   valid&&!cancel?"🖐️ 神明將我安全放下":"🖐️ 回到原來的位置",
-   [0,-2,0,0,0,0,2,0]
-  );
- }
-
- function emotionLaunch052(f){
-  if(!f||f.h.type!=="human")return;
-
-  f.h.emotionThrow052=true;
-  f.emotionImpact052=0;
-  f.emotionFall052=0;
-  f.emotionHit052="";
-  f.emotionSettled052=false;
- }
-
- function emotionCollision052(f,o,dot){
-  if(f.h.type!=="human")return;
-
-  const speed=Math.abs(Number(dot)||0);
-
-  if(speed>(f.emotionImpact052||0)){
-   f.emotionImpact052=speed;
-
-   f.emotionHit052=o.type==="tree"?"樹木":
-    o.type==="rock"?"岩石":
-    o.type==="house"?"住宅":
-    o.type==="temple"?"神殿":"障礙物";
-  }
- }
-
- function emotionFall052(f,vy){
-  if(f.h.type!=="human")return;
-  f.emotionFall052=Math.max(f.emotionFall052||0,Math.abs(vy));
- }
-
- function emotionSettle052(f){
-  if(!f||f.h.type!=="human"||f.emotionSettled052)return;
-
-  f.emotionSettled052=true;
-
-  const r=emotion052.byAgent.get(f.h.agent);
-
-  if(!r)return;
-
-  r.held=false;
-  f.h.emotionThrow052=false;
-
-  const power=Math.max(0,Math.min(1,Number(f.power)||0));
-  const impact=Math.max(0,Number(f.emotionImpact052)||0);
-  const fall=Math.max(0,Number(f.emotionFall052)||0);
-
-  const severity=Math.min(1,
-   power*.78+
-   Math.min(.20,impact/60)+
-   Math.min(.12,Math.max(0,fall-7)/80)
-  );
-
-  const fear=Math.round(7+26*severity);
-  const anger=Math.round(2+14*severity);
-  const trust=Math.round(3+17*severity);
-
-  const message="💨 被神明拋出・力度 "+Math.round(power*100)+"%"+
-   (f.emotionHit052?"・撞到"+f.emotionHit052+
-     "（"+impact.toFixed(1)+"）":"")+
-   "・落地速度 "+fall.toFixed(1)+
-   "・反彈 "+Math.max(0,Math.floor(f.bounces||0))+" 次";
-
-  r.counts.throws++;
-
-  eventEmotion052(
-   r,"throw",message,
-   [-Math.round(3+12*severity),
-    fear,-trust,0,anger,
-    Math.round(2+5*severity),
-    -Math.round(6+18*severity),0],
-   true
-  );
- }
-
- function emotionHealing052(a,before){
-  const r=emotion052.byAgent.get(a);
-  if(!r)return;
-
-  const amount=Math.max(0,a.health-before);
-  if(!Number.isFinite(amount)||amount<=0)return;
-
-  const now=emotion052.clock;
-  const last=r.cooldown.healReward;
-  const factor=Number.isFinite(last)&&now-last<12?.2:1;
-  const scale=Math.min(1,amount/30)*factor;
-
-  r.cooldown.healReward=now;
-  r.counts.heals++;
-
-  eventEmotion052(
-   r,"heal",
-   "❤️ 神明治療了我的傷勢・恢復 "+
-    Math.round(amount*10)/10+" 點健康",
-   [8,-8,12,24,0,0,10,4].map(n=>n*scale),
-   true
-  );
- }
-
- function emotionThunder052(a,before){
-  const r=emotion052.byAgent.get(a);
-  if(!r)return;
-
-  const damage=Math.max(0,before-a.health);
-  if(!Number.isFinite(damage)||damage<=0)return;
-
-  const scale=Math.min(1,damage/30);
-
-  r.counts.thunder++;
-
-  eventEmotion052(
-   r,"thunder",
-   "⚡ 神罰傷害了我・損失 "+
-    Math.round(damage*10)/10+" 點健康",
-   [-16,32,-22,0,18,8,-24,3].map(n=>n*scale),
-   true
-  );
- }
-
- function simulateEmotion052(r,elapsed){
-  const p=r.p,a=p.agent;
-
-  if(!a||!Number.isFinite(a.health)||a.health<=0)return;
-
-  const home=homeRecord051G3(p);
-  const inside=!!home?.inside;
-  const socialRecord=leisure051G5.records.get(p);
-  const trait=socialRecord?.trait??1;
-  const social=clampEmotion052(socialRecord?.social??55);
-  const food=clampEmotion052(p.hunger);
-  const energy=clampEmotion052(p.energy);
-  const health=clampEmotion052(a.health)
+  if(!data||data.version!==1||
+     !Array.isArray(data.people)||
+     dat

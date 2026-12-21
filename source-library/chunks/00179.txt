@@ -1,128 +1,146 @@
-function material061(color){
- if(!village061.materials.has(color)){
-  village061.materials.set(color,
-   new THREE.MeshStandardMaterial({
-    color,flatShading:true,roughness:.96
-   }));
- }
- return village061.materials.get(color);
-}
+const z of [-2.73,-2.17])
+  box(root,-3,troughY+.39,z,1.85,.28,.09,0x926a40);
 
-function cemetery061(tribe){
- if(village061.cemeteries[tribe])return true;
- const key=tribe+":cemetery";
- try{
-  const p=plot061(tribe,"cemetery");
-  if(!p)return false;
-  if(!village061.geometries){
-   village061.geometries={
-    box:new THREE.BoxGeometry(1,1,1),
-    stone:new THREE.DodecahedronGeometry(1,0)
-   };
-  }
-  const g=village061.geometries;
-  const root=new THREE.Group();
-  root.name="DIVINITY Cemetery 061";
-  root.position.set(p.x,p.y+.06,p.z);
-  root.rotation.y=p.yaw;
-  root.userData.fixedBuilding061=true;
-  root.userData.tribe061=tribe;
-  const sites=[];
-  function box(x,y,z,w,h,d,color,geometry){
-   const m=new THREE.Mesh(geometry||g.box,material061(color));
-   m.position.set(x,y,z);
-   m.scale.set(w,h,d);
-   m.castShadow=true;
-   m.receiveShadow=true;
-   root.add(m);
-   return m;
-  }
-  box(0,-.14,0,7.5,.44,7.3,0x78866a);
-  box(0,.09,0,7.34,.06,7.14,0x82946c);
-  const stone=0x93978b;
-  const cap=0xb1b2a0;
-  for(const side of [-1,1]){
-   box(side*3.65,.46,0,.25,.75,7.25,stone);
-   box(side*3.65,.87,0,.31,.11,7.29,cap);
-   box(side*2.32,.46,3.54,2.76,.75,.25,stone);
-   box(side*2.32,.87,3.54,2.84,.11,.31,cap);
-   for(const z of [-3.54,3.54]){
-    box(side*3.65,.66,z,.4,1.15,.4,stone);
-    box(side*3.65,1.29,z,.53,.15,.53,cap);
+ for(let i=0;i<27;i++){
+  const x=Math.sin(i*13.25)*3.8;
+  const z=Math.cos(i*17.82)*2.85;
+  if(z<-1&&x>1)continue;
+  const blade=box(root,x,ground(x,z)+.085,z,
+   .05,.19,.055,i%2?0x769850:0x91ac5a);
+  blade.rotation.z=.35*Math.sin(i);
+ }
+
+ const animals=[];
+ function animal(kind,x,z,index){
+  const cow=kind==="cow";
+  const g=new THREE.Group();
+  root.add(g);
+  const coat=cow?0xe4d8bb:0xe8e3d1;
+  const dark=cow?0x6c4838:0x665749;
+  const legs=[];
+  const head=new THREE.Group();
+  g.add(head);
+  head.position.set(0,cow?.93:.71,cow?.49:.36);
+
+  if(cow){
+   box(g,0,.78,0,.65,.61,1.16,coat);
+   box(g,-.325,.81,-.19,.018,.37,.38,dark);
+   box(g,.325,.75,.22,.018,.32,.34,dark);
+   box(g,0,1.09,-.25,.41,.025,.38,dark);
+   box(head,0,0,.18,.45,.43,.43,dark);
+   box(head,0,-.095,.43,.38,.21,.19,0xc18d76);
+   for(const side of [-1,1]){
+    box(head,side*.26,.1,.13,.18,.085,.14,dark);
+    const horn=box(head,side*.19,.26,.15,.075,.22,.075,0xd8cda8);
+    horn.rotation.z=-side*.45;
+    box(head,side*.17,.045,.398,.044,.046,.036,0x242323);
    }
-   box(side*.98,.95,3.54,.36,1.77,.36,stone);
-   box(side*.98,1.89,3.54,.51,.17,.51,cap);
-  }
-  box(0,.46,-3.54,7.3,.75,.25,stone);
-  box(0,.87,-3.54,7.36,.11,.31,cap);
-  box(0,.145,.12,1.24,.055,6.84,0xb9a98a);
-  for(let i=0;i<9;i++){
-   box(0,.19,3.1-i*.69,1.05,.055,.57,
-    i%2===0?0xb7b19d:0xaaa691);
-  }
-  box(0,.37,-2.88,1.25,.44,.92,stone);
-  box(0,.7,-2.88,.98,.24,.76,cap);
-  box(0,1.39,-2.88,.65,1.21,.52,0xa3a89c);
-  const top=box(0,2.06,-2.88,.41,.36,.41,
-   0xbfc2b3,g.stone);
-  top.rotation.y=.6;
-  for(const side of [-1,1]){
-   for(let col=0;col<2;col++){
-    for(let row=0;row<3;row++){
-     const x=side*(1.39+col*1.39);
-     const z=-1.95+row*1.88;
-     sites.push({
-      index:sites.length,
-      localX:x,localZ:z,
-      occupied:false,personId:null
-     });
-     box(x,.14,z,1.04,.045,1.44,0x8c9c76);
-     box(x,.18,z-.7,1.08,.07,.09,0xa2a996);
+   const tail=box(g,0,.72,-.64,.055,.46,.055,dark);
+   tail.rotation.x=.2;
+  }else{
+   box(g,0,.61,0,.47,.48,.8,coat);
+   for(const side of [-1,1]){
+    for(const row of [-1,1]){
+     box(g,side*.175,.67,row*.2,.265,.29,.29,
+      row>0?0xf0eadd:0xe8e1cb,stoneGeometry);
     }
    }
+   box(head,0,-.025,.14,.32,.32,.38,dark);
+   for(const side of [-1,1]){
+    box(head,side*.2,.04,.08,.15,.078,.12,dark);
+    box(head,side*.105,.012,.34,.035,.045,.03,0x232423);
+   }
   }
-  scene.add(root);
-  village061.cemeteries[tribe]={
-   root,x:p.x,z:p.z,tribe,sites,r:p.r
-  };
-  village061.errors[tribe].delete("cemetery");
-  return true;
- }catch(e){
-  village061.reservations.delete(key);
-  village061.errors[tribe].set("cemetery",String(e.message||e));
-  console.warn("DIVINITY 061 cemetery",e);
-  return false;
+  for(const side of [-1,1]){
+   for(const end of [-1,1]){
+    const leg=new THREE.Group();
+    leg.position.set(side*(cow?.22:.15),cow?.56:.4,
+     end*(cow?.38:.24));
+    g.add(leg);
+    const h=cow?.54:.38;
+    box(leg,0,-h/2,0,cow?.11:.085,h,cow?.12:.09,dark);
+    box(leg,0,-h+.025,0,cow?.13:.095,.09,cow?.14:.11,0x45382c);
+    legs.push(leg);
+   }
+  }
+  g.position.set(x,ground(x,z),z);
+  g.rotation.y=index*1.7;
+  animals.push({
+   g,head,legs,kind,x,z,tx:x,tz:z,
+   mode:"rest",timer:1+index*.8,
+   phase:index*2.1,speed:cow?.47:.62,
+   radius:cow?.65:.47,
+   seed:(tribe+1)*4001+index*7919+17
+  });
  }
+ animal("cow",-2.3,.5,0);
+ animal("cow",1.9,1.25,1);
+ animal("sheep",-.2,-1.25,2);
+ animal("sheep",-1.1,1.8,3);
+ animal("sheep",.75,.15,4);
+
+ scene.add(root);
+ return {
+  root,tribe,x:position.x,z:position.z,y:position.y,
+  animals,geometry,stoneGeometry,mats,ground
+ };
 }
 
-function refreshPanel061(){
- if(!village061.config.panel||!document.body)return;
- if(!village061.ui){
-  const root=document.createElement("div");
-  root.id="divinityVillage061";
-  root.style.cssText="position:fixed;right:12px;top:145px;"+
-   "z-index:9488;background:#102932ed;border:1px solid #b99e64;"+
-   "border-radius:10px;color:#e2e9da;padding:9px;"+
-   "width:228px;max-height:40vh;overflow:auto;"+
-   "font:12px/1.7 Microsoft JhengHei,sans-serif;pointer-events:auto";
-  const head=document.createElement("button");
-  head.textContent="🏘️ 村莊建築 · V0.6.1 ＋";
-  head.style.cssText="width:100%;padding:7px;color:#edd39c";
-  const body=document.createElement("div");
-  body.hidden=true;
-  const info=document.createElement("div");
-  info.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0";
-  const retry=document.createElement("button");
-  retry.textContent="重新搜尋墳場位置";
-  retry.style.cssText="padding:7px;width:100%";
-  retry.onclick=()=>{
-   if(!village061.cemeteries[0])cemetery061(0);
-   refreshPanel061();
-  };
-  head.onclick=()=>{
-   body.hidden=!body.hidden;
-   head.textContent="🏘️ 村莊建築 · V0.6.1 "+(body.hidden?"＋":"－");
-   if(!body.hidden)refreshPanel061();
-  };
-  body.append(info,retry);
-  root.a
+function random058(a){
+ a.seed=(Math.imul(a.seed,1664525)+1013904223)>>>0;
+ return a.seed/4294967296;
+}
+
+function animalSpace058(r,a,x,z){
+ if(Math.abs(x)>4.25-a.radius||Math.abs(z)>3.15-a.radius)
+  return false;
+ if(x>.68&&z<-.48)return false;
+ if(x<-1.7&&z<-1.55)return false;
+ const wx=r.x+x,wz=r.z+z;
+ if(!walkable051A(wx,wz,.24))return false;
+ if(Math.abs(r.ground(x,z)-r.ground(a.x,a.z))>.35)return false;
+ if(agents.some(p=>!p.grabbed046&&!p.sleeping051G3&&
+   Math.hypot(p.x-wx,p.z-wz)<a.radius+.23))return false;
+ for(const b of r.animals){
+  if(b===a)continue;
+  if(Math.hypot(b.x-x,b.z-z)<a.radius+b.radius+.08)return false;
+ }
+ return true;
+}
+
+function updateAnimal058(r,a,dt){
+ a.timer-=dt;
+ a.phase+=dt;
+ if(a.timer<=0){
+  const q=random058(a);
+  if(q<.5){
+   let found=false;
+   for(let i=0;i<10;i++){
+    const x=random058(a)*6.6-3.3;
+    const z=random058(a)*4.7-2.35;
+    if(!animalSpace058(r,a,x,z))continue;
+    a.tx=x;a.tz=z;a.mode="walk";
+    a.timer=12;found=true;break;
+   }
+   if(!found){a.mode="rest";a.timer=2;}
+  }else{
+   a.mode=q<.83?"graze":"rest";
+   a.timer=2.5+random058(a)*5;
+  }
+ }
+
+ if(a.mode==="walk"){
+  const dx=a.tx-a.x,dz=a.tz-a.z;
+  const d=Math.hypot(dx,dz);
+  if(d<.08){
+   a.mode="graze";
+   a.timer=2+random058(a)*4;
+  }else{
+   const step=Math.min(d,a.speed*dt);
+   const x=a.x+dx/d*step,z=a.z+dz/d*step;
+   if(animalSpace058(r,a,x,z)){
+    a.x=x;a.z=z;
+    a.g.position.set(x,r.ground(x,z),z);
+    const target=Math.atan2(dx,dz);
+    const delta=Math.atan2(
+     Math.s

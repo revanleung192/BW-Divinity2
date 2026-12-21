@@ -1,7 +1,7 @@
 Function: industryStats051C
 File ID: industryStats051C
 Kind: FunctionDeclaration
-Lines: 13191-13204
+Lines: 13891-13904
 Parent: startDivinity
 Bytes: 658
 Parts: 1

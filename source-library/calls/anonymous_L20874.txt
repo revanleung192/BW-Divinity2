@@ -1,0 +1,12 @@
+Function: anonymous_L20874
+File ID: anonymous_L20874
+Kind: ArrowFunctionExpression
+Lines: 20874-20876
+Parent: originalMemories052B
+Bytes: 72
+Parts: 1
+
+Direct call names:
+.abs
+
+Possible callers by name:

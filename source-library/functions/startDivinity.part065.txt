@@ -1,174 +1,141 @@
-gistics051A.depots=[
-     createGreatStore051D(0),
-     createGreatStore051D(1)
-    ];
+格式不兼容。");
+  }
 
-
- function disableWorker051A(worker,drop=true){
-  const task=logistics051A.workers.get(worker);
-  if(!task)return;
-
-  if(task.item){
-   logistics051A.claims.delete(task.item);
-
-   if(task.carry&&drop&&looseCrops046.includes(task.item)){
-    const a=worker.agent;
-    const item=task.item;
-    item.x=a.x;
-    item.z=a.z;
-    item.g.position.set(a.x,terrain(a.x,a.z)+.025,a.z);
-    item.g.rotation.set(0,0,0);
+  for(const s of data.stocks){
+   if(!s||!Number.isFinite(s.wood)||s.wood<0||s.wood>1e8||
+      !Number.isFinite(s.stone)||s.stone<0||s.stone>1e8){
+    throw Error("文明資源數值無效。");
    }
   }
 
-  logistics051A.workers.delete(worker);
-  worker.agent.path=[];
-  worker.agent.target=null;
-  worker.agent.wait=.12;
+  data.people.forEach((p,i)=>{
+   if(!p||p.id!==i||![0,1].includes(p.tribe)||
+      !Number.isInteger(p.job)||p.job<0||p.job>=jobs051.length||
+      !Number.isFinite(p.hunger)||p.hunger<0||p.hunger>100||
+      !Number.isFinite(p.energy)||p.energy<0||p.energy>100||
+      ![-1,0,1,2].includes(p.lastMeal)){
+    throw Error("村民生活資料無效："+(i+1));
+   }
+  });
+
+  return true;
  }
 
- function stopLogistics051A(){
-  for(const p of Array.from(logistics051A.workers.keys())){
-   disableWorker051A(p,true);
-  }
-  logistics051A.claims.clear();
- }
+ function nativeRestore100B05(data){
+ try{if(divinity100B04.instance)divinity100B04.instance.reset()}catch(err100B04){console.warn("DIVINITY B04 restore",err100B04)}
 
- function isLooseFood051A(item){
-  return item&&!item.flower048&&item.g&&
-   Number.isFinite(item.x)&&Number.isFinite(item.z);
- }
+restoreLogistics051A(data);
 
- function handBusyItem051A(item){
-  const h=grab046.held;
-  const f=force047.flight?.h;
+  validateCiv051(data);
 
-  return !!(
-   h&&(h.loose===item||h.proxy===item.g)||
-   f&&(f.loose===item||f.proxy===item.g)
-  );
- }
+  if(data){
+   data.people.forEach((s,i)=>{
+    const p=civ051.people[i];
+    p.tribe=s.tribe;p.job=s.job;
+    p.hunger=s.hunger;p.energy=s.energy;
+    p.lastMeal=s.lastMeal;
+    p.badge.material=badgeMaterials051[p.job];
+   });
 
- function owner051A(item){
-  const d0=Math.hypot(
-   item.x-villages051[0].x,item.z-villages051[0].z
-  );
-  const d1=Math.hypot(
-   item.x-villages051[1].x,item.z-villages051[1].z
-  );
-  return d0<=d1?0:1;
- }
-
- function deliver051A(item,tribe){
-if(item?.resource051C)return deliverSpecial051C(item,tribe);
-
-if(item?.wood051B)return deliverWood051B(item,tribe);
-
-  const index=looseCrops046.indexOf(item);
-  if(index<0||!isLooseFood051A(item)||handBusyItem051A(item))return false;
-
-  looseCrops046.splice(index,1);
-  logistics051A.claims.delete(item);
-
-  if(item.g.parent)item.g.parent.remove(item.g);
-
-  if(tribe===0){
-   state.food=Math.max(0,Number(state.food)||0)+1;
+   civ051.stocks=data.stocks.map(s=>({
+    wood:s.wood,stone:s.stone
+   }));
   }else{
-   foodByFaction.enemy=Math.max(0,Number(foodByFaction.enemy)||0)+1;
+   const counts=[0,0];
+
+   civ051.people.forEach((p,i)=>{
+    p.tribe=tribeOf051(p.agent);
+    p.job=[0,1,3,4,5,7,0,1,4,3,5,6,0,1,4,7,0,3,5,6,1,4,0,7][counts[p.tribe]++%24];
+    p.hunger=80+(i*7)%19;
+    p.energy=78+(i*11)%21;
+    p.lastMeal=-1;
+    p.badge.material=badgeMaterials051[p.job];
+   });
+
+   civ051.stocks=[
+    {wood:0,stone:0},{wood:0,stone:0}
+   ];
   }
 
-  logistics051A.delivered[tribe]++;
-
-  const depot=logistics051A.depots[tribe];
-
-  if(depot&&typeof particles==="function"){
-   particles(depot.x,depot.y+.34,depot.z,0xe2c86a,6);
+  restoreLabor051B(data?.labor051B);
+    restoreIndustry051C(data?.industry051C);
+     restoreStore051D(data?.store051D);
+    restoreGrowth051E(data?.growth051E);
+restoreTimber051G1(data?.timber051G1);
+restoreForest051G2(data?.forest051G2);
+restoreLife051G(data?.life051G);
+    civ051.previousTime=Number(state.time)||0;
+  for(const p of civ051.people){
+   p.activity=schedule051(p,hour051());
   }
-  return true;
+  restoreHousing053C(data?.housing053C);
+restoreHome051G3(data?.home051G3);
+clearBuild053B();
+restoreExpansion053(data?.expansion053);
+restoreSupply053A(data?.supply053A);
+restoreBuild053B(data?.build053B);
+     restoreMeals051G4(data?.meals051G4);
+restoreLeisure051G5(data?.leisure051G5);
+restoreEmotions052(data?.emotions052);
+restoreGenerations054B(data?.generations054B);
+restoreNewLife054E(data?.newLife054E);
+restoreLegacy054H(data?.legacy054H);
+restoreEconomy055C(data?.economy055C);
+resetInfluence052A();
+resetVillage051G6();
+if(civ051.show)renderPanel051();
+ 
+ normalizeResources075();
+}
+ function restoreCiv051(data){
+ const result=nativeRestore100B05.apply(this,arguments);
+ if(result!==false){
+ try{divinity100B05().restore(data?.constructionPolicy100B05);}
+ catch(e){console.warn("DIVINITY B05 restore",e);}
+ }
+ return result;
  }
 
- function scanDelivery051A(){
-  if(grab046.held||force047.flight)return;
 
-  for(let i=looseCrops046.length-1;i>=0;i--){
-   const item=looseCrops046[i];
+ function updateCivilization051(dt){
+  if(state.paused||!Number.isFinite(dt)||dt<=0)return;
 
-   if(!isLooseFood051A(item)||
-      logistics051A.claims.has(item)||handBusyItem051A(item))continue;
+  const now=Number(state.time)||0;
+  let elapsed=now-civ051.previousTime;
+  if(elapsed<0&&elapsed>-24.1)elapsed+=24;
+  civ051.previousTime=now;
 
-   for(const depot of logistics051A.depots){
-    if(!depot)continue;
+  if(!Number.isFinite(elapsed)||elapsed<0||elapsed>1){
+   elapsed=0;
+  }
 
-    const distance=Math.hypot(item.x-depot.x,item.z-depot.z);
+  const h=hour051();
 
-    if(distance<=depot.radius){
-     const ok=deliver051A(item,depot.tribe);
-     if(ok){
-      notify(depot.tribe===0?
-       "🌾 曙光部族收到農作物，糧食 +1":
-       "🌾 已向另一個部族交付農作物");
+  for(const p of civ051.people){
+   const energyBeforeHome051G3=p.energy;
+     simulatePerson051(p,elapsed,h);
+     simulateHome051G3(p,energyBeforeHome051G3,elapsed);
+     const recordHome051G3=homeRecord051G3(p);
+     const labelHome051G3=statusHome051G3(recordHome051G3);
+     if(labelHome051G3)p.activity=labelHome051G3;
+
+   const a=p.agent;
+     if(a.leisure051G5){
+      const activeLeisure051G5=leisure051G5.records.get(p);
+      const leisureText051G5=statusLeisure051G5(activeLeisure051G5);
+      if(leisureText051G5)p.activity=leisureText051G5;
      }
-     break;
-    }
+   p.badge.visible=p.tribe===0&&civ051.showBadges&&a.g.visible&&
+    !a.grabbed046&&!a.recovering047;
+
+   if(p.badge.visible){
+    const position=new THREE.Vector3();
+    a.g.getWorldPosition(position);
+    p.badge.position.set(
+     position.x,position.y+p.height+.23,position.z
+    );
+    p.badge.rotation.y+=dt*1.4;
    }
   }
- }
 
- function clearLine051A(x,z,tx,tz){
-  const distance=Math.hypot(tx-x,tz-z);
-  const steps=Math.max(1,Math.ceil(distance/.32));
-  let last=terrain(x,z);
-
-  for(let i=1;i<=steps;i++){
-   const k=i/steps;
-   const xx=x+(tx-x)*k,zz=z+(tz-z)*k;
-   if(!walkable051A(xx,zz,.25))return false;
-   const y=terrain(xx,zz);
-   if(Math.abs(y-last)>.42)return false;
-   last=y;
-  }
-  return true;
- }
-
- function route051A(a,target,reach){
-  const distance=Math.hypot(target.x-a.x,target.z-a.z);
-  if(distance<=reach)return [];
-  if(distance>48)return null;
-
-  const step=.85;
-  const key=(x,z)=>x+","+z;
-  const start={i:0,j:0,x:a.x,z:a.z,cost:0,parent:null};
-  const heap=[];
-  const best=new Map();
-  const closed=new Set();
-
-  function push(n){
-   let i=heap.length;
-   heap.push(n);
-   while(i>0){
-    const p=(i-1)>>1;
-    if(heap[p].score<=n.score)break;
-    heap[i]=heap[p];i=p;
-   }
-   heap[i]=n;
-  }
-
-  function pop(){
-   const top=heap[0];
-   const end=heap.pop();
-   if(heap.length){
-    let i=0;
-    while(true){
-     let child=i*2+1;
-     if(child>=heap.length)break;
-     if(child+1<heap.length&&heap[child+1].score<heap[child].score)child++;
-     if(heap[child].score>=end.score)break;
-     heap[i]=heap[child];i=child;
-    }
-    heap[i]=end;
-   }
-   return top;
-  }
-
-  start
+  

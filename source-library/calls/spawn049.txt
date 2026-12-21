@@ -1,7 +1,7 @@
 Function: spawn049
 File ID: spawn049
 Kind: FunctionDeclaration
-Lines: 7616-7703
+Lines: 8316-8403
 Parent: startDivinity
 Bytes: 2382
 Parts: 1

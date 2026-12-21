@@ -1,0 +1,21 @@
+Function: lightning
+File ID: lightning__2
+Kind: FunctionDeclaration
+Lines: 5596-5615
+Parent: createWonderSandbox110
+Bytes: 659
+Parts: 1
+
+Direct call names:
+.add
+.push
+.random
+.set
+.setFromPoints
+addTemporary
+particles
+pulse
+
+Possible callers by name:
+cast
+perform

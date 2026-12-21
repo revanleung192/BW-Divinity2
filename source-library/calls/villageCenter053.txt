@@ -1,7 +1,7 @@
 Function: villageCenter053
 File ID: villageCenter053
 Kind: FunctionDeclaration
-Lines: 23032-23040
+Lines: 23732-23740
 Parent: startDivinity
 Bytes: 184
 Parts: 1
@@ -12,7 +12,7 @@ Error
 
 Possible callers by name:
 accessibleSite053
-anonymous_L24358
+anonymous_L25058
 beginScan053
 createBuild053B
 drawMarker053

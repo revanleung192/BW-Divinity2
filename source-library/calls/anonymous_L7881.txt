@@ -1,0 +1,12 @@
+Function: anonymous_L7881
+File ID: anonymous_L7881
+Kind: ArrowFunctionExpression
+Lines: 7881-7884
+Parent: updateNature048
+Bytes: 98
+Parts: 1
+
+Direct call names:
+.sin
+
+Possible callers by name:

@@ -1,155 +1,189 @@
-nst day of list.slice(-14).reverse()){
-    const item=fold(dateLife054B(day.day)+" · 糧食 "+sign(day.food),
-      "ledger-day055E-"+day.day);
-    if(ledgerValid055E(day.ledger055E)){
-      showLedger(item,day.ledger055E);
-    }else{
-      info(item,"此日只有原有經濟結餘資料。"+
-        "\n🌾 糧食："+sign(day.food)+
-        "\n🪵 木材："+sign(day.wood)+
-        
-        "\n家庭供餐："+day.served+
-        "\n未能供餐："+day.missed);
+ home:destination.key
+  });
+
+  const model=w.models.get(c.id);
+
+  if(model){
+   model.active=false;
+   model.target=null;
+   model.root.visible=false;
+   model.home=null;
+  }
+
+  legacyEvent054H(c.tribe,
+   "🏠 "+c.name+" 已經獨立生活，搬入住宅 "+
+   destination.number+"。"
+  );
+
+  return true;
+ }
+
+ function updateLegacy054H(dt){
+  if(!Number.isFinite(dt)||dt<=0||
+     state.paused||(document.hidden&&!living096?.active)||!home051G3.ready||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const g=getGeneration054B();
+
+  if(!g.ready)return;
+
+  const s=getLegacy054H();
+
+  try{
+   checkMilestones054H();
+
+   s.timer+=Math.min(.15,dt);
+
+   if(s.timer<7)return;
+
+   s.timer=0;
+   const hour=hour051();
+
+   if(hour<7||hour>=18)return;
+
+   const children=lifeWorld054E().children;
+
+   for(let tribe=0;tribe<2;tribe++){
+    const candidates=children.filter(c=>
+     c.tribe===tribe&&childAge054E(c)>=18&&
+     !independent054H(c)
+    ).sort((a,b)=>a.bornDay-b.bornDay);
+
+    for(const c of candidates){
+     if(moveIndependent054H(c))break;
     }
-    archive.appendChild(item);
-  }
-  if(!list.length)info(archive,"尚未完成第一個經濟結算日。");
-  if(e.ledgerError055E){
-    info(archive,"帳目系統提示："+e.ledgerError055E,"#eea781");
-  }
-  root.appendChild(archive);
-}
+   }
+  }catch(e){
+   const message=String(e.message||e);
 
-function closeEconomyDay055C(day){
-  const e=getEconomy055C();
+   if(s.error!==message){
+    console.warn("DIVINITY Legacy",e);
+   }
 
-  for(let tribe=0;tribe<2;tribe++){
-   const end=resourceEconomy055C(tribe);
-   const start=e.baseline[tribe]||end;
-   const meals=e.daily[tribe];
-
-   e.history[tribe].push({
-    day,
-    food:end.food-start.food,
-    wood:end.wood-start.wood,
-    stone:end.stone-start.stone,
-    served:meals.served,
-    missed:meals.missed
-   });
-
-   ledgerSafe055E(e,()=>ledgerClose055E(e,tribe,day));
-if(e.history[tribe].length>14)e.history[tribe].shift();
-
-   e.baseline[tribe]=end;
-   e.daily[tribe]={served:0,missed:0};
-   ledgerSafe055E(e,()=>ledgerNext055E(e,tribe,day,end));
-  }
-
-  for(const r of e.children.values()){
-   r.day=day+1;
-   r.served=0;
-   r.missed=0;
+   s.error=message;
   }
  }
 
- function economicStats055C(tribe){
-  const e=getEconomy055C();
+ function siblingLabel054H(c,other){
+  if(c.bornDay===other.bornDay){
+   return other.sex==="M"?"同日出生兄弟":"同日出生姊妹";
+  }
+
+  const older=other.bornDay<c.bornDay;
+
+  return other.sex==="M"?
+   older?"兄長":"弟弟":
+   older?"姊姊":"妹妹";
+ }
+
+ function snapshotLegacy054H(){
+  const s=getLegacy054H();
+
+  return {
+   version:1,
+   independent:Array.from(s.independent.values()).map(r=>({...r})),
+   history:s.history.map(e=>({...e}))
+  };
+ }
+
+ function validateLegacy054H(data,generations,newLife){
+  if(data===undefined)return true;
+
+  const fail=message=>{
+   throw Error("世代傳承資料無效："+message);
+  };
+
+  if(!data||data.version!==1||!generations||!newLife||
+     !Array.isArray(newLife.children)||
+     !Array.isArray(data.independent)||
+     data.independent.length>128||
+     !Array.isArray(data.history)||
+     data.history.length>180){
+   fail("基本格式");
+  }
+
+  const children=new Map(
+   newLife.children.map(c=>[c.id,c])
+  );
+
+  const ids=new Set();
+
+  for(const r of data.independent){
+   const c=children.get(r?.id);
+
+   if(!c||ids.has(r.id)||
+      !Number.isSafeInteger(r.day)||
+      r.day<0||r.day>generations.day||
+      r.day-c.bornDay<54||
+      typeof r.home!=="string"||
+      typeof r.from!=="string"||
+      r.home.length>60||r.from.length>60||
+      !/^-?\d+:-?\d+$/.test(r.home)||
+      !/^-?\d+:-?\d+$/.test(r.from)||
+      r.home===r.from||c.home!==r.home){
+    fail("成年子女住所");
+   }
+
+   ids.add(r.id);
+  }
+
+  for(const e of data.history){
+   if(!e||![0,1].includes(e.tribe)||
+      !Number.isSafeInteger(e.day)||
+      e.day<0||e.day>generations.day||
+      typeof e.message!=="string"||e.message.length>240){
+    fail("人生里程碑");
+   }
+  }
+
+  return true;
+ }
+
+ function restoreLegacy054H(data){
+  const g=getGeneration054B();
+  const s=getLegacy054H();
+
+  if(data!==undefined){
+   validateLegacy054H(
+    data,snapshotGenerations054B(),snapshotNewLife054E()
+   );
+  }
+
+  s.independent.clear();
+  s.history=[];
+  s.timer=0;
+  s.lastDay=g.day;
+  s.error="";
+  s.open.clear();
+
+  if(!data)return;
+
+  for(const r of data.independent){
+   s.independent.set(r.id,{...r});
+  }
+
+  s.history=data.history.map(e=>({...e}));
+ }
+
+ function overviewLegacy054H(nodes,line,text){
+  const s=getLegacy054H();
+  const g=getGeneration054B();
+
+  if(!g.ready)return;
+
+  const p=population054H(0);
   const w=lifeWorld054E();
 
-  const people=civ051.people.filter(p=>p.tribe===tribe);
-  const children=w.children.filter(c=>c.tribe===tribe);
-  const resources=resourceEconomy055C(tribe);
-
-  const familyDemand=children.reduce((sum,c)=>
-   sum+mealSlots055C(childAge054E(c)).length,0
-  );
-
-  const daily=people.length*3+familyDemand;
-  const status=foodLevel055C(resources.food,daily);
-
-  const site=supply053A.sites[tribe];
-  const plan=expansion053.plans[tribe];
-
-  let transitWood=0,transitStone=0;
-
-  for(const job of supply053A.jobs.values()){
-   if(job.tribe!==tribe||!job.loaded)continue;
-
-   if(job.kind==="wood")transitWood+=cargo093(job);
-   if(job.kind==="stone")transitStone++;
+  function element(tag,value,style){
+   const e=document.createElement(tag);
+   if(value!==undefined)e.textContent=value;
+   if(style)e.style.cssText=style;
+   return e;
   }
 
-  const planned=!!site||plan?.stage==="planned";
+  function section(label,key){
+   const d=element("details",undefined,
+    "margin:7px 0;padding:8px;border:1px solid #a9bc8944;border-radius:9px");
 
-  const materials=budget055C(
-   resources.wood,resources.stone,
-   site?.wood||0,site?.stone||0,
-   transitWood,transitStone,planned
-  );
-
-  const count=job=>people.filter(p=>p.job===job).length;
-
-  return {
-   people,children,resources,daily,familyDemand,status,
-   site,plan,materials,planned,transitWood,transitStone,
-   farmers:count(0),
-   builders:count(5),
-   porters:count(4),
-   citizens:count(7),
-   familyHungry:children.filter(c=>
-    (e.children.get(c.id)?.hunger??85)<40
-   ).length
-  };
- }
-
- function jobAvailable055C(p){
-  const a=p?.agent;
-  const home=homeRecord051G3(p);
-
-  if(!a||!a.g?.visible||!home||
-     home.inside||home.hold||home.mode!=="day"||
-     a.grabbed046||a.recovering047||
-     a.sleeping051G3||a.construction053A||
-     a.builder053B||a.praying052C||
-     a.reaction052A||a.leisure051G5||
-     a.constructionCarry053A||
-     p.hunger<35||p.energy<35||
-     Number.isFinite(a.health)&&a.health<=0)return false;
-
-  if(hasTask051G3(p)||mealAgentBusy051G4(a))return false;
-
-  return true;
- }
-
- function setJob055C(p,job){
-  if(!Number.isInteger(job)||job<0||job>=jobs051.length||
-     !p.badge||!badgeMaterials051[job])return false;
-
-  p.job=job;
-  p.badge.material=badgeMaterials051[job];
-
-  p.activity="準備工作："+jobs051[job].name;
-
-  return true;
- }
-
- // DIVINITY_ADAPTIVE_055D
-function limit055D(n){
-  return n<=20?2:n<=35?3:n<=50?4:n<=70?5:n<=90?6:8;
-}
-
-function trend055D(tribe){
-  const list=getEconomy055C().history[tribe];
-  function average(key,n){
-    if(list.length<n)return null;
-    return list.slice(-n).reduce((sum,d)=>sum+d[key],0)/n;
-  }
-  return {
-    food3:average("food",3),
-    food7:average("food",7),
-    wood3:average("wood",3),
-    stone3:average("stone",3)
-  };
-}
-
-function p
+   d.appendChild(element("summary",label,
+    "c

@@ -1,7 +1,7 @@
 Function: prepare
 File ID: prepare
 Kind: FunctionDeclaration
-Lines: 24047-24130
+Lines: 24747-24830
 Parent: installDivineHousing090
 Bytes: 4704
 Parts: 2
@@ -16,4 +16,4 @@ ghost
 say
 
 Possible callers by name:
-tick
+tick__2

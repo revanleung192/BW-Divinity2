@@ -1,100 +1,113 @@
-box,()=>{
-    manual=!manual;
-    core().refreshB05();
-   });
-  }
-  statusNode=document.createElement('div');
-  statusNode.style.cssText='font-size:12px;color:#a8d9c5;margin:9px 0;line-height:1.7';
-  estimateNode=document.createElement('div');
-  estimateNode.style.cssText='font-size:12px;color:#d9c79b;margin:8px 0;white-space:pre-line';
-  box.append(statusNode,estimateNode);
-  const note=document.createElement('div');
-  note.textContent='B05 · 政策隨文明存檔保存，交通預約不寫入世界存檔。';
-  note.style.cssText='font-size:11px;color:#8aafbe;padding-top:7px';
-  box.append(note);
-  for(const child of [...panel.children]){
-   if(child.children.length===0&&
-      (child.textContent.includes('政策於重新讀檔後重設')||
-       child.textContent.includes('V1.0.0 DEV B04 · Candidate')))
-    child.style.display='none';
-  }
-  panel.append(box);
-  refresh();
+w.manual||state.paused)return;
+ const h=hour051();
+ if(!((h>=7&&h<12)||(h>=13&&h<17))){
+  w.message="等待日間工作時段，不中斷進食或睡眠。";
+  return;
  }
- function refresh(){
-  if(!statusNode)return;
-  const p=core().readB05();
-  const wood=civ051.stocks?.[0]?.wood;
-  const cost=expansion053.types?.house?.wood;
-  const capacity=expansion053.types?.house?.capacity;
-  const available=Number.isFinite(wood)?Math.max(0,wood-p.reserve):null;
-  const possible=available!==null&&Number.isFinite(cost)&&cost>0?
-   Math.floor(available/cost):null;
-  bufferButton.textContent='自動供應緩衝：'+(buffer?'開啟':'關閉');
-  bufferButton.style.background=buffer?'#285944':'#244550';
-  if(housingButton){
-   housingButton.textContent='住宅模式：'+(manual?'神明規劃':'自主發展');
-   housingButton.style.background=manual?'#765b32':'#244550';
-  }
-  const state=economy(0,wood,p.reserve,p.paused,buffer,latch);
-  statusNode.textContent=p.paused?'建材供應已手動暫停':
-   state.blocked&&p.reserve>0?
-   '供應等待：木材達到 '+(p.reserve+(buffer&&state.latch?12:6))+' 後恢復':
-   '建材供應政策：允許原生派工';
-  estimateNode.textContent=
-   '可支配木材：'+(available??'—')+
-   '\n住宅材料上限估算：'+(possible??'—')+' 間'+
-   '\n相應床位上限估算：'+
-   (possible!==null&&Number.isFinite(capacity)?possible*capacity:'—')+
-   '\n（未扣除在途及已排隊工程的材料承諾）';
+ const data=capacity077RC3();
+ const counts=data.counts;
+ const target=w.targets;
+ if(target.reduce((a,b)=>a+b,0)>data.capacity){
+  w.message="人口已變動，請重新確認職業目標。";
+  w.manual=false;
+  return;
  }
- function release(p){if(p)claims.delete(p)}
- function occupied(p,x,z){
-  if(!opt.traffic||!p?.agent||!Number.isFinite(x)||!Number.isFinite(z))
-   return false;
+ const missing=w.ids.map((job,i)=>({
+  job,i,n:target[i]-counts[i]
+ })).filter(q=>q.n>0).sort((a,b)=>b.n-a.n);
+ const surplus=p=>{
+  const i=w.ids.indexOf(p.job);
+  return i>=0&&counts[i]>target[i];
+ };
+ const idle=data.eligible.filter(p=>
+  eligibility077RC3(p)===true&&!busy077RC2(p));
+ let worker=null,to=7;
+ if(missing.length){
+  worker=idle.find(p=>p.job===7)||idle.find(surplus);
+  to=missing[0].job;
+ }else{
+  worker=idle.find(surplus);
+ }
+
+ if(!worker){
+  if(counts.every((v,i)=>v===target[i]))
+   w.message="實際職業已符合目前目標。";
+  else if(!data.eligible.length)
+   w.message="已保存目標，但原有成年資格尚未辨認，未強制轉職。";
+  else
+   w.message="已保存目標，等待有資格且閒置的村民。";
+  return;
+ }
+
+ if(![0,1,3,4,5,6,7].includes(worker.job)||
+    ![0,1,3,4,5,6,7].includes(to))return;
+ if(worker.job===to)return;
+ if(eligibility077RC3(worker)!==true||busy077RC2(worker))return;
+ worker.job=to;
+ w.changed++;
+ w.message="已調整一名合資格閒置村民，等候原有系統分派工作。";
+}
+
+
+function housingOriginal079(){
+ let demand;
+ try{
+  demand=housingDemand053(0);
+ }catch(e){return "";}
+ if(!demand)return "";
+ const pop=Number(demand.population);
+ const beds=Number(demand.capacity);
+ const houses=Number(demand.houses);
+ if(!Number.isFinite(pop)||!Number.isFinite(beds)||
+    !Number.isFinite(houses)||pop<0||beds<0||houses<0)return "";
+ const rate=beds>0?100*pop/beds:0;
+ const remaining=Math.max(0,beds-pop);
+ const shortage=Math.max(0,pop-beds);
+ const trigger=Math.ceil(beds*0.8);
+ const need=Math.max(0,trigger-pop);
+ let color=rate>=100?"#ec9b83":rate>=80?"#e8c378":"#99cda5";
+ let desc=beds===0?"目前沒有可用住宅床位。":
+  shortage>0?"住宅床位不足："+shortage+"人。":
+  need>0?"距離80%使用率尚欠 "+need+" 人。":
+  "已達80%住宅使用率參考線。";
+ const rateText=beds>0?rate.toFixed(1)+"%":"—";
+ return '<div class="wf077card" id="housing078D4">'+
+  '<b style="color:#eed29c">🏠 住宅與人口發展</b>'+
+  '<div>住宅：'+houses+' 間</div>'+
+  '<div>住宅需求人口：'+pop+' 人</div>'+
+  '<div>總床位：'+beds+' 個</div>'+
+  '<div style="color:#a5dcb0">空置床位：'+remaining+' 個</div>'+
+  '<div style="margin-top:7px">住宅使用率：'+rateText+'</div>'+
+  '<div style="background:#071b20;height:8px;border-radius:8px;overflow:hidden;margin:7px 0">'+
+  '<div style="height:100%;background:'+color+';width:'+Math.min(100,Math.max(0,rate))+'%"></div></div>'+
+  '<div style="color:'+color+'">'+desc+'</div>'+
+  '<div style="font-size:11px;color:#9fbcb5;margin-top:6px">'+
+  '80%為擴建參考線，實際建屋仍由原生住宅規劃及供料系統決定。</div></div>';
+}
+
+function familyPanel079(){
   try{
-   for(const [other,c] of claims){
-    if(other!==p&&c.until>clock&&Math.hypot(c.x-x,c.z-z)<.9)return true;
-   }
-   for(const other of civ051.people){
-    if(other===p)continue;
-    const a=other?.agent;
-    if(!a?.g?.visible||a.grabbed046||a.sleeping051G3||a.health<=0)continue;
-    if(Number.isFinite(a.x)&&Number.isFinite(a.z)&&Math.hypot(a.x-x,a.z-z)<.75)
-     return true;
-   }
-  }catch(e){return false}
-  return false;
- }
- function reserve(p,x,z){
-  if(!opt.traffic||!p?.agent||!Number.isFinite(x)||!Number.isFinite(z))return;
-  claims.set(p,{x,z,until:clock+12});
- }
- function tick(dt){
-  if(!Number.isFinite(dt)||dt<=0||state.paused)return;
-  clock+=dt;acc+=dt;
-  if(acc<.4)return;
-  acc=0;
-  try{
-   if(!document.getElementById('divinityB05Policies'))mount();
-   if(statusNode&&statusNode.offsetParent!==null)refresh();
-   for(const [p,c] of claims){
-    const a=p?.agent;
-    if(!a||c.until<=clock||a.grabbed046||a.sleeping051G3||
-      a.health<=0||!a.g?.visible||!civ051.people.includes(p))
-     claims.delete(p);
-   }
-  }catch(e){
-   if(!tick.warned){
-    tick.warned=true;console.warn('DIVINITY B05 update',e);
-   }
-  }
- }
- return {block,pauseAuto,save,restore,tick,occupied,reserve,release,chooseB06(list,p){return divinity100B06().choose(list,p,claims,clock)}};
-})({"housing":true,"traffic":true},function economyB05(t,wood,reserve,paused,buffer,latch){
- if(t!==0)return {blocked:false,latch:false};
- if(paused)return {blocked:true,latch:!!latch};
- if(reserve===0)return {blocked:false,latch:false};
- if(!Number.isFinite(wood)||wood<0)return {blocked:true,latch:true};
- const needed=reserve+((buffer&&latch)?12:6);
- const 
+    const w=lifeWorld054E();
+    const today=getGeneration054B().day;
+    const people=civ051.people.filter(p=>p.tribe===0);
+    const children=w.children.filter(c=>c.tribe===0);
+    const pregnancies=w.pregnancies.filter(p=>p.tribe===0);
+    const d=housingDemand053(0);
+    const families=new Set();
+    for(const p of people){
+      const life=lifeRecord054B(p);
+      if(Number.isInteger(life?.family))families.add(life.family);
+    }
+    let infant=0,toddler=0,kid=0,youth=0,waiting=0;
+    let nextAdult=Infinity,nextBirth=Infinity;
+    for(const c of children){
+      const age=childAge054E(c);
+      if(age<3)infant++;
+      else if(age<7)toddler++;
+      else if(age<13)kid++;
+      else if(age<18)youth++;
+      else waiting++;
+      if(age<18)nextAdult=Math.min(nextAdult,c.bornDay+54);
+    }
+    for(const p of pregnancies){
+  

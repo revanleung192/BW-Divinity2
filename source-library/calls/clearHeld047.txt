@@ -1,7 +1,7 @@
 Function: clearHeld047
 File ID: clearHeld047
 Kind: FunctionDeclaration
-Lines: 6270-6278
+Lines: 6970-6978
 Parent: startDivinity
 Bytes: 163
 Parts: 1

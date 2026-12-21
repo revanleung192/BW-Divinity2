@@ -1,7 +1,7 @@
 Function: finiteHeight051E
 File ID: finiteHeight051E
 Kind: FunctionDeclaration
-Lines: 13398-13408
+Lines: 14098-14108
 Parent: startDivinity
 Bytes: 276
 Parts: 1
@@ -12,5 +12,5 @@ Direct call names:
 .updateWorldMatrix
 
 Possible callers by name:
-anonymous_L13411
+anonymous_L14111
 initializeGrowth051E

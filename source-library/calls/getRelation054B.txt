@@ -1,7 +1,7 @@
 Function: getRelation054B
 File ID: getRelation054B
 Kind: FunctionDeclaration
-Lines: 30543-30569
+Lines: 31243-31269
 Parent: startDivinity
 Bytes: 415
 Parts: 1

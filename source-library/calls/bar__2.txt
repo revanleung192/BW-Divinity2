@@ -1,7 +1,7 @@
 Function: bar
 File ID: bar__2
 Kind: FunctionDeclaration
-Lines: 19447-19457
+Lines: 20147-20157
 Parent: renderEmotions052
 Bytes: 402
 Parts: 1
@@ -12,6 +12,6 @@ Direct call names:
 clampEmotion052
 
 Possible callers by name:
-anonymous_L19483
+anonymous_L20183
 renderEmotions052
 renderLeisure051G5

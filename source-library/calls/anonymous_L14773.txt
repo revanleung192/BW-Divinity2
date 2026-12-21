@@ -1,0 +1,13 @@
+Function: anonymous_L14773
+File ID: anonymous_L14773
+Kind: ArrowFunctionExpression
+Lines: 14773-14776
+Parent: startDivinity
+Bytes: 78
+Parts: 1
+
+Direct call names:
+Number
+renderLife051G
+
+Possible callers by name:

@@ -1,0 +1,13 @@
+Function: anonymous_L34284
+File ID: anonymous_L34284
+Kind: ArrowFunctionExpression
+Lines: 34284-34287
+Parent: anonymous_L34282
+Bytes: 107
+Parts: 1
+
+Direct call names:
+ledgerCopy055E
+ledgerValid055E
+
+Possible callers by name:

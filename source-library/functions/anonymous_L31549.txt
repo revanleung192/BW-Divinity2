@@ -1,1 +1,5 @@
-r=>r.friendship>=10
+()=>{
+      const x=clone(meals);
+      x.people[id].id=0;
+      reject(()=>validateMeals051G4(x,roster,roster));
+    }

@@ -1,148 +1,191 @@
-Math.sin(a.phase*7+(i===0||i===3?0:Math.PI))*.33:0;
- }
- const desired=a.mode==="graze"?
-  .88+.08*Math.sin(a.phase*3):
-  .035*Math.sin(a.phase*1.8);
- a.head.rotation.x+=(desired-a.head.rotation.x)*Math.min(1,dt*4);
- a.head.rotation.y=.11*Math.sin(a.phase*1.4);
-}
-
-function removeRanch058(tribe){
- const r=village058.ranches[tribe];
- if(!r)return;
- village058.ranches[tribe]=null;
- if(r.root.parent)r.root.parent.remove(r.root);
- r.geometry.dispose();
- r.stoneGeometry.dispose();
- for(const m of r.mats.values())m.dispose();
- r.mats.clear();
- r.animals.length=0;
-}
-
-function resetVillage058(){
-  resetInstant059();
- for(let i=0;i<2;i++)removeRanch058(i);
- village058.anchors=[null,null];
- village058.nextFactory=[0,0];
- village058.nextRanch=[0,0];
- village058.errors=["",""];
- village058.time=0;
- village058.scan=0;
- village058.turn=0;
-}
-
-function permanentFactory058(tribe){
- let r=industry057.records[tribe];
- const site=supply053A.sites[tribe];
- const project=build053B.projects[tribe];
- const active=site&&activeSupply053A(tribe)&&
-  !(project&&project.site===site&&project.completed);
-
- if(!r){
-  if(village062A.factories[tribe])return;
-  if(village058.time<village058.nextFactory[tribe])return;
-  const base=centerVillage059(tribe);
-  if(!base)return;
-  if(!village058.anchors[tribe]){
-   village058.anchors[tribe]={
-    x:base.x,z:base.z,tribe,angle:tribe===0?.4:-.4,
-    wood:0,stone:0
-   };
-  }
-  const anchor=village058.anchors[tribe];
-  const position=factoryPosition057(anchor,tribe);
-  if(!position){
-   village058.nextFactory[tribe]=village058.time+16;
-   return;
-  }
-  if(village058.ranches.some(q=>q&&
-     Math.hypot(q.x-position.x,q.z-position.z)<8.7)||
-     supply053A.sites.some(q=>q&&
-     Math.hypot(q.x-position.x,q.z-position.z)<5.8)){
-   anchor.angle+=.71;
-   village058.nextFactory[tribe]=village058.time+8;
-   return;
-  }
-  r=makeFactory057(anchor,tribe,position);
-  r.root.name="V058 常設建築工場";
-  industry057.records[tribe]=r;
+{
+  wood=6+Math.min(3,Math.floor((p-55)/25*3+1e-7));
  }
 
- const anchor=village058.anchors[tribe];
- if(active){
-  r.site=site;
-  refreshFactory057(r);
- }else{
-  r.site=anchor;
-  r.working=false;
-  r.wood=0;r.stone=0;
-  for(const group of r.logs)group.visible=false;
-  for(const stone of r.stones)stone.visible=false;
+ if(p>=80){
+  wood=9+Math.min(3,Math.floor((p-80)/20*3+1e-7));
  }
+
+ return {wood,stone};
 }
 
-function updateVillage058(dt){
- if(!Number.isFinite(dt)||dt<=0)return;
- village058.time+=dt;
- village058.scan+=dt;
- industry057.time+=dt;
+function buildHouseStages053B(T,roofColor){
+ const root=new T.Group();
+ root.name="Residential Construction 053B";
+ root.userData.fixed=true;
 
- for(let tribe=0;tribe<2;tribe++){
-  const r=village058.ranches[tribe];
-  if(r){
-   try{
-    for(const a of r.animals)updateAnimal058(r,a,Math.min(dt,.1));
-   }catch(e){
-    village058.errors[tribe]=String(e.message||e);
-    removeRanch058(tribe);
-    village058.nextRanch[tribe]=village058.time+30;
+ const materials=new Map();
+ const parts=[];
+
+ const boxGeo=new T.BoxGeometry(1,1,1);
+ const roofGeo=new T.ConeGeometry(2.26,1.70,4);
+
+ function material(color){
+  if(!materials.has(color)){
+   materials.set(color,new T.MeshStandardMaterial({
+    color,
+    roughness:.94,
+    flatShading:true
+   }));
+  }
+  return materials.get(color);
+ }
+
+ function piece(start,end,x,y,z,w,h,d,color,axis="y",geo=boxGeo){
+  const m=new T.Mesh(geo,material(color));
+
+  m.position.set(x,y,z);
+  m.scale.set(w,h,d);
+  m.castShadow=true;
+  m.receiveShadow=true;
+  m.raycast=()=>{};
+  m.userData.fixed=true;
+
+  root.add(m);
+
+  parts.push({
+   m,start,end,axis,
+   baseY:y,
+   fullX:w,fullY:h,fullZ:d
+  });
+
+  return m;
+ }
+
+ piece(.01,10,0,.025,0,3.45,.055,3.15,0x9a7753,"x");
+
+ for(let i=0;i<6;i++){
+  const col=i%3,row=Math.floor(i/3);
+
+  piece(10+i*20/6,10+(i+1)*20/6,
+   (col-1)*.90,.18,(row-.5)*1.20,
+   .90,.36,1.20,
+   i%2?0x8d8070:0x82756a);
+ }
+
+ const corners=[
+  [-1.17,-1.025],[1.17,-1.025],
+  [1.17,1.025],[-1.17,1.025]
+ ];
+
+ corners.forEach(([x,z],i)=>{
+  piece(30+i*3,33+i*3,
+   x,1.16,z,.15,1.68,.15,0x83502e);
+ });
+
+ for(const side of [-1,1]){
+  const n=side===-1?0:1;
+
+  piece(42+n*3,45+n*3,
+   0,1.99,side*1.03,2.57,.16,.16,0x8e5932,"x");
+
+  piece(48+n*3,51+n*3,
+   side*1.18,1.99,0,.16,.16,2.21,0x8e5932,"z");
+ }
+
+ piece(53,55,0,2.05,0,2.5,.10,2.17,0xb1814c,"x");
+
+ piece(55,61,0,1.14,-1.055,2.55,1.64,.14,0xe7cda4);
+
+ piece(60,66,-1.21,1.14,0,.13,1.64,2.18,0xe6c79d);
+
+ piece(65,71,1.21,1.14,0,.13,1.64,2.18,0xe6c79d);
+
+ piece(70,76,-.82,1.14,1.055,.91,1.64,.14,0xe7cda4);
+ piece(70,76,.82,1.14,1.055,.91,1.64,.14,0xe7cda4);
+
+ piece(76,80,0,1.82,1.055,.74,.29,.14,0xe7cda4);
+
+ const roof=piece(
+  80,93,0,2.88,0,1,1,1,
+  Number.isFinite(roofColor)?roofColor:0x9d5a3f,
+  "roof",roofGeo
+ );
+
+ roof.rotation.y=Math.PI/4;
+
+ piece(89,94,0,.99,1.14,.65,1.43,.09,0x714529);
+
+ for(const s of [-1,1]){
+  piece(92,96,s*.85,1.09,1.14,.54,.61,.09,0x765039);
+
+  piece(94,97,s*.85,1.09,1.195,.44,.50,.05,0x394e51);
+
+  piece(96,98,s*.85,1.09,1.226,.045,.50,.03,0x956942);
+  piece(96,98,s*.85,1.09,1.226,.44,.045,.03,0x956942);
+ }
+
+ piece(94,99,.78,2.67,-.45,.36,1.20,.36,0x876d5a);
+ piece(98,100,.78,3.30,-.45,.46,.15,.46,0xa18c78);
+
+ function setProgress(value){
+  const p=Math.max(0,Math.min(100,value));
+
+  for(const item of parts){
+   const {m,axis,start,end,baseY,fullX,fullY,fullZ}=item;
+
+   const q=Math.max(0,Math.min(1,(p-start)/(end-start)));
+
+   m.visible=q>.001;
+
+   if(!m.visible)continue;
+
+   m.scale.set(fullX,fullY,fullZ);
+   m.position.y=baseY;
+
+   if(axis==="y"){
+    m.scale.y=fullY*q;
+    m.position.y=baseY-fullY*(1-q)/2;
+   }else if(axis==="x"){
+    m.scale.x=fullX*q;
+   }else if(axis==="z"){
+    m.scale.z=fullZ*q;
+   }else if(axis==="roof"){
+    m.scale.y=q;
+    m.position.y=2.03+.85*q;
    }
   }
-  const f=industry057.records[tribe];
-  if(f){
-   if(f.working){
-    f.hammer.rotation.z=-.83+.74*Math.sin(village058.time*5.1);
-    f.hammer.rotation.x=.12*Math.cos(village058.time*5.1);
-   }else{
-    f.hammer.rotation.z=-1.25;
-    f.hammer.rotation.x=0;
-   }
-  }
  }
- if(village058.scan<.7)return;
- village058.scan=0;
 
- const tribe=village058.turn;
-    village058.turn=1-tribe;
-    try{
-     if(industry057.records[tribe]){
-      permanentFactory058(tribe);
-     }else if(village058.time>=village058.nextFactory[tribe]){
-      if(instant059.config.factory&&
-         (tribe===0||instant059.config.both)){
-       setupFactory059(tribe);
-       village058.nextFactory[tribe]=village058.time+12;
-      }else{
-       permanentFactory058(tribe);
-      }
-     }
-    }catch(e){
-     instant059.errors[tribe].factory=String(e.message||e);
-     village058.nextFactory[tribe]=village058.time+20;
-    }
+ function dispose(){
+  boxGeo.dispose();
+  roofGeo.dispose();
+  for(const m of materials.values())m.dispose();
+ }
 
-    try{
-     if(!village058.ranches[tribe]&&
-        village058.time>=village058.nextRanch[tribe]){
-      village058.nextRanch[tribe]=village058.time+15;
-      setupRanch059(tribe);
-     }
-    }catch(e){
-     instant059.errors[tribe].ranch=String(e.message||e);
-     village058.nextRanch[tribe]=village058.time+20;
-    }
-   }
+ setProgress(0);
 
-   function overviewVillage058(nodes,line,text){
- const ranch=village058.ranches[0];
- const facto
+ return {root,setProgress,dispose};
+}
+
+ const build053B={
+  projects:[null,null],
+  jobs:new Map(),
+  errors:["",""],
+  status:["等待材料","等待材料"],
+  timer:0,
+  turn:0,
+  seconds:120
+ };
+
+ const buildRoot053B=new THREE.Group();
+ buildRoot053B.name="Active construction 053B";
+ scene.add(buildRoot053B);
+
+ const hammerGeo053B=new THREE.BoxGeometry(1,1,1);
+
+ const hammerMat053B={
+  wood:new THREE.MeshStandardMaterial({
+   color:0x895632,roughness:.96,flatShading:true
+  }),
+  head:new THREE.MeshStandardMaterial({
+   color:0x707777,roughness:.74,flatShading:true
+  })
+ };
+
+ const dustGeo053B=new THREE.IcosahedronGeometry(.05,0);
+ const dustMat053B=new THREE.MeshStandardMaterial({
+  color:0xd5b085,roughness:1,flatShading:true
+ });
+
+ const dust053B=[];

@@ -1,0 +1,12 @@
+Function: anonymous_L30332
+File ID: anonymous_L30332
+Kind: ArrowFunctionExpression
+Lines: 30332-30333
+Parent: validateHousing053C
+Bytes: 40
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

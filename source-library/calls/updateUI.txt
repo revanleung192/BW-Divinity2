@@ -1,0 +1,17 @@
+Function: updateUI
+File ID: updateUI
+Kind: FunctionDeclaration
+Lines: 5508-5527
+Parent: createWonderSandbox110
+Bytes: 814
+Parts: 1
+
+Direct call names:
+.querySelector
+.querySelectorAll
+.toFixed
+checkSite
+
+Possible callers by name:
+drawMenu
+tick

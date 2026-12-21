@@ -1,128 +1,179 @@
-side:!!r?.inside
-    };
-   })
+ion:null,
+   stump:null
   };
  }
 
- function validateHome051G3(data){
-  if(data===undefined)return true;
-
-  if(!data||data.version!==1||
-     !Array.isArray(data.people)||data.people.length>10000){
-   throw Error("住宅存檔格式無效。");
-  }
-
-  const keys=new Set();
-  const occupancy=new Map();
-
-  for(const r of data.people){
-   if(!r||typeof r.key!=="string"||
-      r.key.length>120||keys.has(r.key)||
-      typeof r.inside!=="boolean"||
-      r.home!==null&&(
-       typeof r.home!=="string"||
-       r.home.length>60||
-       !/^-?\d+:-?\d+$/.test(r.home)
-      )){
-    throw Error("村民住宅分配資料無效。");
-   }
-
-   if(r.inside&&!r.home){
-    throw Error("睡眠村民缺少住宅紀錄。");
-   }
-
-   keys.add(r.key);
-
-   if(r.home){
-    const n=(occupancy.get(r.home)||0)+1;
-    if(n>4)throw Error("住宅入住人數超出容量。");
-    occupancy.set(r.home,n);
-   }
-  }
-
-  return true;
+ function stepForest051G2(record){
+  if(record.age<300)return 0;
+  if(record.age<720)return 1;
+  if(record.age<1200)return 2;
+  if(record.age<1800)return 3;
+  if(record.progress<.2)return 4;
+  if(record.progress<.5)return 5;
+  if(record.progress<1)return 6;
+  return 7;
  }
 
- function restoreHome051G3(data){
-  validateHome051G3(data);
-  home051G3.error="";
-  allocateHomes051G3(data);
+ function decorateForest051G2(r,v,data){
+  if(!v?.stump)return;
+
+  const stage=stepForest051G2(r);
+  const stump=v.stump;
+
+  if(r.stump!==stump){
+   r.stage=-1;
+   r.stump=stump;
+   r.decoration=null;
+  }
+
+  if(r.stage!==stage){
+   r.stage=stage;
+
+   if(r.decoration?.parent){
+    r.decoration.parent.remove(r.decoration);
+   }
+
+   r.decoration=null;
+
+   const base=stump.children[0];
+   const cut=stump.children[1];
+
+   if(base&&cut){
+    base.material=stage===0?matTimber051G1:
+     stage<3?agedWood051G2:rottenWood051G2;
+    cut.material=stage===0?matCut051G1:
+     stage<3?agedCut051G2:rottenCut051G2;
+   }
+
+   if(stage===2||stage===3){
+    const g=new THREE.Group();
+    g.name="Forest moss and fungi";
+    stump.add(g);
+    r.decoration=g;
+
+    for(let i=0;i<5;i++){
+     const a=i*1.2566;
+     const moss=new THREE.Mesh(mossGeo051G2,mossMat051G2);
+     moss.position.set(Math.cos(a)*.138,.345,Math.sin(a)*.138);
+     moss.scale.set(.069,.032,.05);
+     g.add(moss);
+    }
+
+    if(stage===3){
+     for(let i=0;i<3;i++){
+      const a=i*2.094+.6;
+      const size=.7+i*.16;
+      const mushroom=new THREE.Group();
+
+      mushroom.position.set(
+       Math.cos(a)*.245,.005,Math.sin(a)*.245
+      );
+      mushroom.scale.setScalar(size);
+      const stem=new THREE.Mesh(mushroomStem051G2,mushroomWhite051G2);
+      stem.position.y=.05;
+
+      const cap=new THREE.Mesh(mushroomCap051G2,mushroomMat051G2);
+      cap.position.y=.12;
+
+      mushroom.add(stem,cap);
+      g.add(mushroom);
+     }
+    }
+   }
+  }
+
+  if(stage<4){
+   const fraction=Math.max(0,Math.min(1,(r.age-1200)/600));
+   const height=1-fraction*.88;
+   const width=1-fraction*.38;
+
+   stump.scale.set(
+    data.s*width,
+    data.s*height,
+    data.s*width
+   );
+
+   stump.visible=!busyTree051G1(v.o);
+  }else{
+   stump.visible=false;
+  }
  }
 
- function renderHome051G3(){
-  const details=document.getElementById("lifeDetails051G");
-  const summary=document.getElementById("lifeSummary051G");
-  const select=document.getElementById("lifeSelect051G");
+ const forestScaleMatrix051G2=new THREE.Matrix4();
+ const forestBackMatrix051G2=new THREE.Matrix4();
+ const forestLocalMatrix051G2=new THREE.Matrix4();
 
-  if(!details||!summary||!select)return;
+ function displayForest051G2(v,part){
+  const r=forest051G2.records.get(v.key);
 
-  const people=civ051.people.filter(p=>p.tribe===0);
-  const p=people[Number(select.value)||0];
-  if(!p)return;
-
-  const r=homeRecord051G3(p);
-  if(!r)return;
-
-  const houses=home051G3.houses.filter(h=>h.tribe===0);
-  const records=people.map(p=>homeRecord051G3(p)).filter(Boolean);
-
-  function section(parent,title){
-   const element=document.createElement("div");
-   element.style.cssText="border-top:1px solid #aac69844;margin:14px 0 9px;padding-top:10px;color:#ecd6a3;font-weight:bold;font-size:14px";
-   element.textContent=title;
-   parent.appendChild(element);
+  if(!r||r.age<1800){
+   writeVisual051G1(part,v.x,v.z,null);
+   return;
   }
 
-  function line(parent,label,value){
-   const row=document.createElement("div");
-   row.style.cssText="display:flex;justify-content:space-between;gap:9px;margin:5px 0";
-   const a=document.createElement("span");
-   const b=document.createElement("span");
-   a.textContent=label;
-   b.textContent=String(value);
-   b.style.cssText="color:#e7d5a6;text-align:right";
-   row.append(a,b);
-   parent.appendChild(row);
+  const p=Math.max(0,Math.min(1,r.progress));
+  const smooth=p*p*(3-2*p);
+  const s=.08+.92*smooth;
+  const y=terrain(v.x,v.z);
+
+  forestScaleMatrix051G2.makeTranslation(v.x,y,v.z);
+  forestLocalMatrix051G2.makeScale(s,s,s);
+  forestBackMatrix051G2.makeTranslation(-v.x,-y,-v.z);
+
+  forestScaleMatrix051G2
+   .multiply(forestLocalMatrix051G2)
+   .multiply(forestBackMatrix051G2);
+
+  writeVisual051G1(
+   part,v.x,v.z,forestScaleMatrix051G2
+  );
+ }
+
+ function syncForest051G2(){
+  for(const [key,data] of timber051G1.cut){
+   if(!forest051G2.records.has(key)){
+    forest051G2.records.set(key,newForest051G2(key,data));
+   }
   }
 
-  section(summary,"🏘️ 我方住宅");
+  for(const [key,record] of forest051G2.records){
+   if(timber051G1.cut.has(key))continue;
 
-  line(summary,"世界時間",homeHour051G3(hour051()));
-  line(summary,"住宅數量",houses.length+" 座");
-  line(summary,"住宅總容量",houses.length*4+" 人");
-  line(summary,"已分配住所",records.filter(r=>r.house).length+" 人");
-  line(summary,"正在回家",records.filter(r=>r.mode==="return"||r.mode==="entry").length+" 人");
-  line(summary,"住宅內睡眠",records.filter(r=>r.inside).length+" 人");
-  line(summary,"無固定住所",records.filter(r=>!r.house).length+" 人");
+   if(record.decoration?.parent){
+    record.decoration.parent.remove(record.decoration);
+   }
 
-  section(details,"🏠 個人住所");
+   forest051G2.records.delete(key);
+  }
+ }
 
-  line(details,"住所",r.house?
-   "住宅 "+String(r.house.number).padStart(2,"0"):"未分配");
+ function finishForest051G2(key,data,r,v){
+  if(!v||!v.o||busyTree051G1(v.o))return;
 
-  if(r.house){
-   line(details,"居住人數",r.house.residents.length+" / 4");
-   line(details,"目前在家",r.house.residents.filter(q=>q.inside).length+" 人");
+  if(!obstacles.includes(v.o)||treeKey051B(v.o)!==key)return;
+
+  if(v.stump?.parent)v.stump.parent.remove(v.stump);
+
+  timber051G1.visuals.delete(key);
+  timber051G1.cut.delete(key);
+  forest051G2.records.delete(key);
+  timber051G1.index=null;
+
+  const woodKey="wood:"+key;
+
+  if(labor051B.cooldown instanceof Map){
+   labor051B.cooldown.set(woodKey,labor051B.time+30);
   }
 
-  line(details,"目前生活",statusHome051G3(r)||p.activity||"自由活動");
-  line(details,"回家時間",homeHour051G3(r.bedtime));
-  line(details,"起床時間",homeHour051G3(r.wake));
-  line(details,"工作精力",Math.round(p.energy)+"%");
-  line(details,"飽食度",Math.round(p.hunger)+"%");
-
-  if(r.house){
-   const roommates=r.house.residents
-    .filter(q=>q!==r&&q.p.tribe===0)
-    .map(q=>q.p.name||"村民");
-
-   const div=document.createElement("div");
-   div.style.cssText="font-size:11px;line-height:1.8;color:#b5d0b7;background:#234332;padding:9px;border-radius:8px;margin-top:9px";
-   div.textContent=roommates.length?
-    "共同居住："+roommates.join("、"):"目前獨自居住";
-   details.appendChild(div);
+  if(data.tribe===0||data.tribe===1){
+   forest051G2.restored[data.tribe]++;
   }
 
-  if(home051G3.error){
-   const div=document.createElement("div");
-   div.style.cssText="font-size:11px;color:#efb18e;margin-
+  if(typeof particles==="function"){
+   try{
+    particles(data.x,terrain(data.x,data.z)+.45,data.z,0x89c55e,5);
+   }catch(e){}
+  }
+ }
+
+ function calculateForest051G2(

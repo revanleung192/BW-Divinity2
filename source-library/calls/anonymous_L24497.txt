@@ -1,0 +1,12 @@
+Function: anonymous_L24497
+File ID: anonymous_L24497
+Kind: ArrowFunctionExpression
+Lines: 24497-24497
+Parent: disposeGhost
+Bytes: 39
+Parts: 1
+
+Direct call names:
+.dispose
+
+Possible callers by name:

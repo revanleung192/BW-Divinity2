@@ -1,5 +1,13 @@
-function dispose(){
-  boxGeo.dispose();
-  roofGeo.dispose();
-  for(const m of materials.values())m.dispose();
+function dispose(obj){
+  if(!obj)return;
+  if(obj.parent)obj.parent.remove(obj);
+  const gs=new Set(),ms=new Set();
+  obj.traverse(o=>{
+   if(o.geometry)gs.add(o.geometry);
+   if(o.material){
+    for(const m of Array.isArray(o.material)?o.material:[o.material])ms.add(m);
+   }
+  });
+  for(const g of gs)g.dispose();
+  for(const m of ms)m.dispose();
  }

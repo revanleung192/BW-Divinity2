@@ -1,0 +1,13 @@
+Function: anonymous_L12718
+File ID: anonymous_L12718
+Kind: ArrowFunctionExpression
+Lines: 12718-12719
+Parent: wfPositions
+Bytes: 47
+Parts: 1
+
+Direct call names:
+.abs
+terrain
+
+Possible callers by name:

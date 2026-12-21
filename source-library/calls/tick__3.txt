@@ -1,15 +1,12 @@
 Function: tick
 File ID: tick__3
 Kind: FunctionDeclaration
-Lines: 25721-25740
-Parent: extensionB05
-Bytes: 561
+Lines: 26261-26274
+Parent: runtimeB06
+Bytes: 324
 Parts: 1
 
 Direct call names:
-.delete
-.getElementById
-.includes
 .isFinite
 .warn
 mount

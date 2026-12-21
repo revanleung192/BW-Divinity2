@@ -1,0 +1,12 @@
+Function: anonymous_L24028
+File ID: anonymous_L24028
+Kind: ArrowFunctionExpression
+Lines: 24028-24030
+Parent: homes074
+Bytes: 97
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:

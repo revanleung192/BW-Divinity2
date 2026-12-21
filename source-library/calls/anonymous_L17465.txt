@@ -1,0 +1,14 @@
+Function: anonymous_L17465
+File ID: anonymous_L17465
+Kind: ArrowFunctionExpression
+Lines: 17465-17474
+Parent: moveMeal051G4
+Bytes: 279
+Parts: 1
+
+Direct call names:
+.hypot
+.max
+.min
+
+Possible callers by name:

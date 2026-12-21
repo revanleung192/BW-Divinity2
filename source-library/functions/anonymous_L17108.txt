@@ -1,2 +1,0 @@
-k=>
-    Number.isSafeInteger(s[k])&&s[k]>=0&&s[k]<1e9

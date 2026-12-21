@@ -1,0 +1,20 @@
+function updateUI(){
+  for(const b of tools.querySelectorAll("[data-key]")){
+   const key=b.dataset.key;
+   const spec=specs[key];
+   const cd=cds[key]||0;
+   b.querySelector("small").textContent=cd>0?cd.toFixed(1)+"秒":
+    spec.cost?"✦ "+spec.cost:"免費";
+   b.style.opacity=cd>0||state.mana<spec.cost?".58":"1";
+  }
+  if(!mode){
+   info.textContent="神造設施 "+structures.length+"/32　｜　選擇建築或神蹟直接操作世界";
+  }else{
+   const reason=point?checkSite(point,mode):"移動滑鼠選擇地點";
+   info.textContent=reason||(
+    specs[mode].build?"左鍵建造　R 旋轉　右鍵取消":
+    mode==="erase"?"左鍵移除新增設施　右鍵取消":"左鍵施放　右鍵取消");
+   info.style.color=reason&&point?"#f4a39b":"#b6dcc8";
+  }
+  if(!mode)info.style.color="#b6dcc8";
+ }

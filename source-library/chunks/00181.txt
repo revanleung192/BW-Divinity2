@@ -1,133 +1,130 @@
-eateRanch058(tribe,p);
- if(!r||!r.root||!Array.isArray(r.animals))
-  throw Error("牧場模型或牲畜記錄缺失");
- r.root.name="V062a 初始畜牧場";
- r.root.userData.fixed=true;
- r.root.userData.initialBuilding062A=true;
- r.root.updateMatrixWorld(true);
- village058.ranches[tribe]=r;
- return r;
-}
-
-function grave062A(tribe){
- let c=village061.cemeteries[tribe];
- if(c&&c.root){
-  if(!c.root.parent)scene.add(c.root);
-  c.root.updateMatrixWorld(true);
-  return c;
- }
- if(!getLot062A(tribe,"cemetery"))
-  throw Error("未能配置墳場乾土地皮");
- cemetery061(tribe);
- c=village061.cemeteries[tribe];
- if(!c||!c.root)
-  throw Error(village061.errors[tribe].get("cemetery")||
-   "墳場模型建立失敗");
- fixed062A(c.root);
- return c;
-}
-
-function attached062A(root){
- if(!root||!root.visible)return false;
- for(let p=root;p;p=p.parent){
-  if(!p.visible)return false;
-  if(p===scene)return true;
- }
- return false;
-}
-
-function display062A(){
- if(!document.body)return;
- if(!village062A.panel){
-  const root=document.createElement("div");
-  root.id="divinityInitialVillage062A";
-  root.style.cssText="position:fixed;right:12px;top:145px;"+
-   "z-index:9450;background:#102932ee;"+
-   "border:1px solid #b99e64;border-radius:11px;"+
-   "color:#e5eddd;padding:9px;width:228px;"+
-   "max-height:42vh;overflow:auto;pointer-events:auto;"+
-   "font:12px/1.7 Microsoft JhengHei,sans-serif";
-  const head=document.createElement("button");
-  head.style.cssText="width:100%;padding:7px;color:#ecd29a";
-  head.textContent="🏘️ 初始村莊 · V0.6.2a ＋";
-  const info=document.createElement("div");
-  info.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0";
-  info.hidden=true;
-  head.onclick=()=>{
-   info.hidden=!info.hidden;
-   head.textContent="🏘️ 初始村莊 · V0.6.2a "+
-    (info.hidden?"＋":"－");
-   if(!info.hidden)display062A();
-  };
-  root.append(head,info);
-  for(const t of ["pointerdown","pointerup","mousedown",
-    "mouseup","click","wheel"])
-   root.addEventListener(t,e=>e.stopPropagation());
-  document.body.append(root);
-  village062A.panel={root,info};
- }
- const lines=["曙光文明 · 初始建築",""];
- const list=[
-  ["建築廠","factory",village062A.factories[0]],
-  ["牧場","ranch",village058.ranches[0]],
-  ["墳場","cemetery",village061.cemeteries[0]]
- ];
- for(const [label,kind,r] of list){
-  if(r&&attached062A(r.root)){
-   lines.push("✓ "+label+" 已加入場景");
-   if(Number.isFinite(r.x)&&Number.isFinite(r.z))
-    lines.push("   "+r.x.toFixed(1)+", "+r.z.toFixed(1));
-   if(kind==="ranch"&&Array.isArray(r.animals)){
-    const cows=r.animals.filter(a=>a.kind==="cow").length;
-    const sheep=r.animals.filter(a=>a.kind==="sheep").length;
-    lines.push("   牛 "+cows+"　羊 "+sheep);
-   }
-  }else{
-   lines.push("✗ "+label+"："+(
-    village062A.errors[0].get(kind)||"未建立"));
-  }
- }
- village062A.panel.info.textContent=lines.join("\n");
-}
-
-function startVillage062A(){
- if(village062A.busy||village062A.complete)return;
- village062A.busy=true;
- try{
-  village062A.attempts++;
-  const builders=[
-   ["factory",factory062A],
-   ["ranch",ranch062A],
-   ["cemetery",grave062A]
-  ];
-  let made=0;
-  for(let tribe=0;tribe<2;tribe++){
-   for(const [kind,fn] of builders){
-    try{
-     const r=fn(tribe);
-     if(!r||!attached062A(r.root))
-      throw Error("模型沒有加入場景");
-     village062A.errors[tribe].delete(kind);
-     made++;
+age058.time+15;
+      setupRanch059(tribe);
+     }
     }catch(e){
-     const message=String(e.message||e);
-     if(village062A.errors[tribe].get(kind)!==message)
-      console.warn("DIVINITY 062a",tribe,kind,message);
-     village062A.errors[tribe].set(kind,message);
+     instant059.errors[tribe].ranch=String(e.message||e);
+     village058.nextRanch[tribe]=village058.time+20;
     }
    }
-  }
-  village062A.complete=made===6;
-  display062A();
- }finally{
-  village062A.busy=false;
+
+   function overviewVillage058(nodes,line,text){
+ const ranch=village058.ranches[0];
+ const factory=industry057.records[0];
+ text("🏘️ 村莊發展 · V0.5.9","#e9ce94");
+ line("常設建築工場",factory?
+  factory.working?"正在配合施工":"已設立":"尋找合適位置");
+ line("畜牧場",ranch?"已設立":"尋找合適平地");
+
+ if(ranch){
+  const animals=ranch.animals;
+  line("🐄 牛隻",animals.filter(a=>a.kind==="cow").length+" 隻");
+  line("🐑 羊群",animals.filter(a=>a.kind==="sheep").length+" 隻");
+  line("低頭吃草",animals.filter(a=>a.mode==="graze").length+" 隻");
+  line("自由活動",animals.filter(a=>a.mode==="walk").length+" 隻");
+  line("休息中",animals.filter(a=>a.mode==="rest").length+" 隻");
+  text("牧場目前為生活模擬，尚未計算牲畜糧食產出。","#a6c9b1");
  }
+ if(village058.errors[0])
+  text("設施提示："+village058.errors[0],"#ebbc86");
 }
 
-function resetVillage062A(){
- for(const r of village062A.factories){
-  if(!r)continue;
-  if(r.root&&r.root.parent)r.root.parent.remove(r.root);
-  for(const g of r.geometries||[])g.dispose();
-  if(r.materials)
-   for(const m of r.materials.valu
+ 
+// DIVINITY_INSTANT_VILLAGE_059
+const instant059={
+ config:{"factory":true,"ranch":true,"both":true,"panel":true},
+ started:false,
+ generation:0,
+ nextAttempt:0,
+ attempts:0,
+ lastPanel:0,
+ scanning:false,
+ panel:null,
+ status:[
+  {factory:"等待初始化",ranch:"等待初始化"},
+  {factory:"等待初始化",ranch:"等待初始化"}
+ ],
+ errors:[
+  {factory:"",ranch:""},
+  {factory:"",ranch:""}
+ ]
+};
+
+function centerVillage059(tribe){
+ const options=[];
+ if(typeof labor051B!=="undefined"&&labor051B.warehouses)
+  options.push(labor051B.warehouses[tribe]);
+ if(typeof logistics051A!=="undefined"&&logistics051A.depots)
+  options.push(logistics051A.depots[tribe]);
+ if(typeof storage051D!=="undefined"&&storage051D.sites)
+  options.push(storage051D.sites[tribe]);
+ if(typeof villages051!=="undefined")
+  options.push(villages051[tribe]);
+ return options.find(v=>v&&Number.isFinite(v.x)&&Number.isFinite(v.z))||null;
+}
+
+function worldReady059(){
+ try{
+  return typeof THREE!=="undefined"&&
+   typeof scene!=="undefined"&&scene&&
+   typeof terrain==="function"&&
+   typeof walkable051A==="function"&&
+   typeof owner051A==="function"&&
+   typeof industry057!=="undefined"&&
+   typeof village058!=="undefined"&&
+   typeof supply053A!=="undefined"&&
+   Array.isArray(supply053A.sites)&&
+   typeof agents!=="undefined"&&Array.isArray(agents)&&
+   typeof looseCrops046!=="undefined"&&Array.isArray(looseCrops046)&&
+   !!centerVillage059(0);
+ }catch(e){return false;}
+}
+
+function setupFactory059(tribe){
+ const status=instant059.status[tribe];
+ const errors=instant059.errors[tribe];
+ if(industry057.records[tribe]){
+  status.factory="已建立";
+  errors.factory="";
+  return true;
+ }
+ const center=centerVillage059(tribe);
+ if(!center){
+  status.factory="等待村莊資料";
+  return false;
+ }
+ try{
+  const anchor={
+   x:center.x,z:center.z,tribe,
+   angle:.23+tribe*1.21+instant059.attempts*.39,
+   wood:0,stone:0
+  };
+  let selected=null;
+  for(let pass=0;pass<5&&!selected;pass++){
+   anchor.angle+=.37;
+   const p=factoryPosition057(anchor,tribe);
+   if(!p)continue;
+   const avoidRanch=village058.ranches.some(q=>
+    q&&Math.hypot(q.x-p.x,q.z-p.z)<8.7);
+   const avoidSite=supply053A.sites.some(q=>
+    q&&Math.hypot(q.x-p.x,q.z-p.z)<5.8);
+   if(!avoidRanch&&!avoidSite)selected=p;
+  }
+  if(!selected){
+   status.factory="未找到合適平地";
+   village058.nextFactory[tribe]=village058.time+12;
+   return false;
+  }
+  village058.anchors[tribe]=anchor;
+  const record=makeFactory057(anchor,tribe,selected);
+  record.root.name="V059 初始建築工場";
+  record.wood=0;record.stone=0;
+  record.working=false;
+  for(const g of record.logs)g.visible=false;
+  for(const g of record.stones)g.visible=false;
+  industry057.records[tribe]=record;
+  status.factory="已建立";
+  errors.factory="";
+  return true;
+ }catch(e){
+  status.factory="建立失敗";
+  errors.factory=Strin

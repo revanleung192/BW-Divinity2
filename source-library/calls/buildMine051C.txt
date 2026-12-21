@@ -1,7 +1,7 @@
 Function: buildMine051C
 File ID: buildMine051C
 Kind: FunctionDeclaration
-Lines: 12642-12644
+Lines: 13342-13344
 Parent: startDivinity
 Bytes: 45
 Parts: 1

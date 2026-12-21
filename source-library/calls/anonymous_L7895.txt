@@ -1,0 +1,12 @@
+Function: anonymous_L7895
+File ID: anonymous_L7895
+Kind: ArrowFunctionExpression
+Lines: 7895-7900
+Parent: updateNature048
+Bytes: 133
+Parts: 1
+
+Direct call names:
+.set
+
+Possible callers by name:

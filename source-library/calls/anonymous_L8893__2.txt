@@ -1,0 +1,11 @@
+Function: anonymous_L8893
+File ID: anonymous_L8893__2
+Kind: ArrowFunctionExpression
+Lines: 8893-8893
+Parent: applyWorldScale049A
+Bytes: 10
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

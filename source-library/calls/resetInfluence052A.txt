@@ -1,7 +1,7 @@
 Function: resetInfluence052A
 File ID: resetInfluence052A
 Kind: FunctionDeclaration
-Lines: 19906-19925
+Lines: 20606-20625
 Parent: startDivinity
 Bytes: 469
 Parts: 1

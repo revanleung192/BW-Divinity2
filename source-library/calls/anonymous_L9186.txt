@@ -1,0 +1,12 @@
+Function: anonymous_L9186
+File ID: anonymous_L9186
+Kind: ArrowFunctionExpression
+Lines: 9186-9191
+Parent: captureWorld050
+Bytes: 125
+Parts: 1
+
+Direct call names:
+vector050
+
+Possible callers by name:

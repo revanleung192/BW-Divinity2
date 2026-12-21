@@ -1,7 +1,7 @@
 Function: updateEquipment051B
 File ID: updateEquipment051B
 Kind: FunctionDeclaration
-Lines: 11909-11937
+Lines: 12609-12637
 Parent: startDivinity
 Bytes: 823
 Parts: 1

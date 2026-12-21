@@ -1,7 +1,7 @@
 Function: loadWorld050
 File ID: loadWorld050
 Kind: FunctionDeclaration
-Lines: 8898-8917
+Lines: 9598-9617
 Parent: startDivinity
 Bytes: 470
 Parts: 1
@@ -15,5 +15,5 @@ safeWorld050
 validateWorld050
 
 Possible callers by name:
-anonymous_L9190
-anonymous_L9291
+anonymous_L9890
+anonymous_L9991

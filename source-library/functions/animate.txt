@@ -153,5 +153,6 @@ updateHousing053C(dt);
 updateSettlement053D(dt);
 updateLife051G(dt);
 updateMemory050(dt);
+    updateWonderSandbox110(dt,background096);
     if(!background096)renderer.render(scene,camera);
 }

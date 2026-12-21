@@ -1,7 +1,7 @@
 Function: updateNaturePanel048
 File ID: updateNaturePanel048
 Kind: FunctionDeclaration
-Lines: 7138-7152
+Lines: 7838-7852
 Parent: startDivinity
 Bytes: 741
 Parts: 1
@@ -10,5 +10,5 @@ Direct call names:
 .filter
 
 Possible callers by name:
-anonymous_L7154
+anonymous_L7854
 updateNature048

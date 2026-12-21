@@ -1,7 +1,7 @@
 Function: validLabor051B
 File ID: validLabor051B
 Kind: FunctionDeclaration
-Lines: 12265-12277
+Lines: 12965-12977
 Parent: startDivinity
 Bytes: 381
 Parts: 1

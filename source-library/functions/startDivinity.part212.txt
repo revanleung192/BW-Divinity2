@@ -1,122 +1,192 @@
-h+dt*.001);
-  if(growth<1){
-   growth=Math.min(1,growth+dt*(.0045+.0055*water)*(.4+.6*health));
-   if(growth>=1)mature=tick*dt;
-  }else{
-   ripe+=dt;
-   if(ripe>=25){
-    harvest=tick*dt;
-    amount=Math.round(18*health*available/24);
-    break;
+load.free<0){
+    info(d,"⚠ 超額使用 "+(-load.free)+" 個床位","#efae82");
    }
+
+   homes.appendChild(d);
   }
- }
- return {mature,harvest,amount,now,available};
-}
 
-function validateFarmSnapshot100B17(data){
- if(!data||data.schema!=="DIVINITY_FARM_SNAPSHOT"||
-    data.version!==1||!Array.isArray(data.farms)||
-    data.farms.length>10000)return false;
- const used=new Set();
- for(const row of data.farms){
-  if(!row||!Number.isFinite(row.x)||!Number.isFinite(row.z)||
-     ![0,1].includes(row.tribe))return false;
-  if(![row.growth,row.health,row.water].every(
-     n=>Number.isFinite(n)&&n>=0&&n<=1))return false;
-  if(!Number.isFinite(row.ripe)||row.ripe<0)return false;
-  if(!Array.isArray(row.picked)||row.picked.length>24||
-     new Set(row.picked).size!==row.picked.length||
-     !row.picked.every(n=>Number.isInteger(n)&&n>=0&&n<24))return false;
-  if(!Array.isArray(row.cells)||row.cells.length!==24||
-     !row.cells.every(c=>c&&[c.x,c.z,c.h].every(Number.isFinite)&&c.h>0))
-     return false;
-  const key=row.x+":"+row.z;
-  if(used.has(key))return false;
-  used.add(key);
- }
- return true;
-}
+  root.appendChild(homes);
 
-function agriculture100B17(tribe){
- const result={
-  total:0,ripe:0,low:0,water:0,health:0,growth:0,
-  now:0,in30:0,in60:0,in120:0,picked:0,
-  mature:Infinity,harvest:Infinity,invalid:0
- };
- for(const f of farms){
-  if(!f||!ownFarm051B(f,tribe))continue;
-  const prediction=cropForecast100B17(f);
-  if(!prediction){result.invalid++;continue;}
-  result.total++;
-  result.water+=f.water;
-  result.health+=f.health;
-  result.growth+=f.growth;
-  if(f.growth>=1)result.ripe++;
-  if(f.water<.3)result.low++;
-  result.picked+=24-prediction.available;
-  result.now+=prediction.now;
-  if(f.growth<1&&prediction.mature!==null)
-   result.mature=Math.min(result.mature,prediction.mature);
-  if(prediction.harvest!==null){
-   result.harvest=Math.min(result.harvest,prediction.harvest);
-   if(prediction.harvest<=30)result.in30+=prediction.amount;
-   if(prediction.harvest<=60)result.in60+=prediction.amount;
-   if(prediction.harvest<=120)result.in120+=prediction.amount;
+  const adults=section("🧑 成年子女及獨立生活","adults");
+  const grown=p.children.filter(c=>childAge054E(c)>=18);
+
+  for(const c of grown){
+   const record=s.independent.get(c.id);
+   const h=p.homes.find(q=>q.key===c.home);
+
+   info(adults,
+    c.name+" · "+childAge054E(c)+" 歲"+
+    "\n"+(record?"獨立生活":"等待合適住宅")+
+    "\n住所："+(h?"住宅 "+h.number:"未找到")+
+    "\n職業方向："+c.aspiration+
+    "\n工作狀態：等待正式職業 AI 接管"
+   );
   }
- }
- for(const key of ["growth","water","health"]){
-  result[key]=result.total?result[key]/result.total:0;
- }
- return result;
-}
 
-function makeFarmSnapshot100B17(){
- const data={
-  schema:"DIVINITY_FARM_SNAPSHOT",
-  version:1,
-  game:"B17-RC1",
-  createdAt:new Date().toISOString(),
-  farms:farms.map(f=>({
-   x:f.x,z:f.z,
-   tribe:ownFarm051B(f,0)?0:ownFarm051B(f,1)?1:-1,
-   growth:f.growth,water:f.water,health:f.health,ripe:f.ripe,
-   picked:Array.from(f.picked046||[]),
-   cells:f.cells.map(c=>({x:c.x,z:c.z,h:c.h}))
-  }))
+  if(!grown.length)info(adults,"目前沒有已成年子女。");
+  root.appendChild(adults);
+
+  const elders=section("👴 文明長者","elders");
+  const old=p.ages.filter(a=>a.age>=65)
+   .sort((a,b)=>b.age-a.age);
+
+  for(const person of old){
+   info(elders,
+    person.name+" · "+person.age+" 歲 · "+
+    (person.age>=100?"百歲長者":person.age>=80?"高齡長者":"長者")
+   );
+  }
+
+  if(!old.length)info(elders,"目前沒有 65 歲以上的居民。");
+
+  root.appendChild(elders);
+
+  const history=section("📜 人生里程碑","history");
+
+  const events=[
+   ...g.history,
+   ...s.history
+  ].filter(e=>e.tribe===0)
+   .sort((a,b)=>b.day-a.day)
+   .slice(0,50);
+
+  for(const event of events){
+   info(history,dateLife054B(event.day)+"\n"+event.message);
+  }
+
+  if(!events.length)info(history,"暫時沒有重要人生事件。");
+
+  root.appendChild(history);
+
+  if(s.error)info(root,"世代系統提示："+s.error,"#eeac8a");
+
+  nodes.push(root);
+ }
+
+
+// DIVINITY_ECONOMY_055C
+function foodLevel055C(food,daily){
+ const days=daily>0?food/daily:Infinity;
+ let level=0,label="🟢 糧食充裕";
+
+ if(food<=0&&daily>0){
+  level=5;label="🚨 糧食耗盡";
+ }else if(days<1){
+  level=4;label="🔴 飢荒風險";
+ }else if(days<2){
+  level=3;label="🟠 糧食短缺";
+ }else if(days<4){
+  level=2;label="🟡 需要補充";
+ }else if(days<7){
+  level=1;label="🟢 糧食穩定";
+ }
+
+ return {days,level,label};
+}
+function mealSlots055C(age){
+ return age<7?[1]:age<18?[0,2]:[0,1,2];
+}
+function budget055C(wood,stone,deliveredWood,deliveredStone,
+ transitWood,transitStone,planned){
+ const needWood=planned?
+  Math.max(0,12-deliveredWood-transitWood):0;
+ const needStone=0;
+
+ return {
+  needWood,needStone,
+  missingWood:Math.max(0,needWood-wood),
+  missingStone:0,
+  targetWood:24+needWood,
+  targetStone:0
  };
- if(!validateFarmSnapshot100B17(data))
-  throw new Error("農田資料未通過格式驗證");
- return data;
 }
 
-function monitorAgriculture100B17(){
- let panel=null,timer=null,body=null,message=null;
- function close(){
-  if(timer!==null)clearInterval(timer);
-  timer=null;
-  if(panel)panel.remove();
-  panel=null;body=null;message=null;
+ var economy055C;
+
+ function getEconomy055C(){
+  if(!economy055C){
+   economy055C={
+    enabled:[false,true],
+    children:new Map(),
+    temporary:new Map(),
+    history:[[],[]],
+    baseline:[null,null],
+    daily:[
+     {served:0,missed:0},
+     {served:0,missed:0}
+    ],
+    lastDay:null,
+    lastHour:null,
+    adjustments:[0,0],
+    warnings:[-1,-1],
+    open:new Set(),
+    timer:0,
+    initialized:false,
+    error:""
+   };
+  }
+
+  return economy055C;
  }
- function seconds(n){
-  return Number.isFinite(n)?n.toFixed(1)+" 秒":"—";
+
+ function timeEconomy055C(){
+  return getGeneration054B().day*24+hour051();
  }
- function update(){
-  if(!panel||document.hidden)return;
-  try{
-   const lines=["DIVINITY B17 RC1　農業生產監察",
-    "F9 關閉｜時間為模擬秒",""];
-   for(const tribe of [0,1]){
-    const a=agriculture100B17(tribe);
-    const s=economicStats055C(tribe);
-    const pct=n=>Math.round(n*100)+"%";
-    lines.push(tribe===0?"◆ 曙光部族":"◆ 赤日部族");
-    lines.push("農田 "+a.total+"　成熟 "+a.ripe+"　缺水 "+a.low);
-    lines.push("平均成長度 "+pct(a.growth));
-    lines.push("平均水分 "+pct(a.water)+"　健康 "+pct(a.health));
-    lines.push("已採摘作物 "+a.picked+" 株");
-    lines.push("現時可收成 "+a.now+" 糧食");
-    lines.push("30秒內自動收成估算 "+a.in30);
-    lines.push("60秒內自動收成估算 "+a.in60);
-    lines.push("120秒內自動收成估算 "+a.in120);
-   
+
+ function resourceEconomy055C(tribe){
+  const stock=civ051.stocks[tribe];
+
+  return {
+   food:Math.max(0,Number(food051(tribe))||0),
+   wood:Math.max(0,Number(stock.wood)||0),
+   stone:0
+  };
+ }
+
+ function childEconomy055C(c,now){
+  const e=getEconomy055C();
+  let r=e.children.get(c.id);
+
+  if(!r){
+   r={
+    id:c.id,
+    hunger:85,
+    lastTime:now,
+    lastMeal:null,
+    lastStamp:-1,
+    day:Math.floor(now/24),
+    served:0,
+    missed:0
+   };
+
+   e.children.set(c.id,r);
+  }
+
+  return r;
+ }
+
+ function speedEconomy055C(c){
+  if(!economy055C)return 1;
+
+  const r=economy055C.children.get(c.id);
+
+  return !r?1:r.hunger<20?.65:r.hunger<40?.85:1;
+ }
+
+ function takeFamilyFood055C(tribe){
+  const food=Number(food051(tribe));
+
+  if(!Number.isFinite(food)||food<1)return false;
+
+  if(tribe===0){
+   state.food=food-1;
+  }else if(tribe===1){
+   foodByFaction.enemy=food-1;
+  }else{
+   return false;
+  }
+
+  return true;
+ }
+
+ function consumeMeal055C(c,r,day,slot,time)

@@ -1,7 +1,7 @@
 Function: suitable051C
 File ID: suitable051C
 Kind: FunctionDeclaration
-Lines: 12598-12611
+Lines: 13298-13311
 Parent: startDivinity
 Bytes: 385
 Parts: 1
@@ -15,5 +15,5 @@ walkable051A
 
 Possible callers by name:
 accept
-anonymous_L12045
+anonymous_L12745
 searchShore051C

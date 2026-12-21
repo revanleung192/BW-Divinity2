@@ -1,0 +1,13 @@
+Function: anonymous_L20896
+File ID: anonymous_L20896
+Kind: ArrowFunctionExpression
+Lines: 20896-20899
+Parent: originalMemories052B
+Bytes: 70
+Parts: 1
+
+Direct call names:
+.min
+renderLife051G
+
+Possible callers by name:

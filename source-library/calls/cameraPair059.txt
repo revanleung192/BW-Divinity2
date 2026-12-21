@@ -1,7 +1,7 @@
 Function: cameraPair059
 File ID: cameraPair059
 Kind: FunctionDeclaration
-Lines: 27875-27891
+Lines: 28575-28591
 Parent: startDivinity
 Bytes: 579
 Parts: 1

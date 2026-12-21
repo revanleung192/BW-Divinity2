@@ -1,4 +1,5 @@
-0],
+
+ [135,-76,13,10],
  [26,104,15,10]
 ];
 
@@ -201,4 +202,4 @@ function prepareLots062A(){
   const v=bases[tribe],other=bases[1-tribe];
   if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.z))
    continue;
-  for(const spec of definitions
+  for(const spec

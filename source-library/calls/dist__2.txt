@@ -1,0 +1,27 @@
+Function: dist
+File ID: dist__2
+Kind: ArrowFunctionExpression
+Lines: 5142-5142
+Parent: createWonderSandbox110
+Bytes: 34
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:
+anonymous_L2715
+anonymous_L4343
+anonymous_L4345
+anonymous_L4397
+anonymous_L5364
+anonymous_L5617
+cast
+chooseSpiritAction
+chooseTarget
+farmMiracle
+findPath
+nearest
+spiritThunder
+updateAgent
+updateHand

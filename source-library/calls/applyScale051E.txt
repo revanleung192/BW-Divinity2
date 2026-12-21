@@ -1,7 +1,7 @@
 Function: applyScale051E
 File ID: applyScale051E
 Kind: FunctionDeclaration
-Lines: 13465-13489
+Lines: 14165-14189
 Parent: startDivinity
 Bytes: 675
 Parts: 1

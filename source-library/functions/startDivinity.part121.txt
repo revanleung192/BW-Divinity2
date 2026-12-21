@@ -1,145 +1,168 @@
- }
+al=clampEmotion052(socialRecord?.social??55);
+  const food=clampEmotion052(p.hunger);
+  const energy=clampEmotion052(p.energy);
+  const health=clampEmotion052(a.health);
 
-  const houses=village051G6.homes.filter(e=>e.h.tribe===0);
-
-  uiSection052A(parent,"🕯️ 住宅近況");
-
-  uiLine052A(parent,"已登記住宅",houses.length+" 座");
-  uiLine052A(parent,"正在亮燈",
-   houses.filter(e=>e.light>.1).length+" 座");
-  uiLine052A(parent,"正在冒煙",
-   houses.filter(e=>e.intensity>.1).length+" 座");
- }
-
- function uiEmotion052A(parent,r){
-  const card=uiNode052A("div",
-   "text-align:center;background:linear-gradient(135deg,#284b3b,#203c31);border:1px solid #a3c19144;border-radius:11px;padding:14px 5px;margin:10px 0 13px"
-  );
-
-  card.append(
-   uiNode052A("div","color:#abc7ad;font-size:11px","對神明的看法"),
-   uiNode052A("div","color:#f0d5a1;font-weight:bold;font-size:19px;margin:9px 0",opinionEmotion052(r)),
-   uiNode052A("div","color:#cae0c4;font-size:12px","目前心情："+moodEmotion052(r))
-  );
-
-  parent.appendChild(card);
-
-  for(let i=0;i<8;i++){
-   uiMeter052A(
-    parent,
-    emotion052.icons[i]+" "+(i===7?"信仰":emotion052.labels[i]),
-    r.values[i],
-    emotion052.colors[i]
+  if(inside&&!r.wasInside){
+   eventEmotion052(
+    r,"sleep","🏠 回到住宅內睡眠",
+    [2,-1,0,0,0,-1,3,0],false,8
    );
   }
 
-  uiSection052A(parent,"🖐️ 神明互動");
-  uiLine052A(parent,"被神明拋擲",r.counts.throws+" 次");
-  uiLine052A(parent,"接受治療",r.counts.heals+" 次");
-  uiLine052A(parent,"受到神罰",r.counts.thunder+" 次");
- }
+  r.wasInside=inside;
 
- function originalMemories052B(parent,r){
-  const ui=influence052A;
+  if(food<20&&!r.hungry){
+   eventEmotion052(
+    r,"hungry","🍞 我開始感到非常飢餓",
+    [-3,1,0,0,0,3,-2,0],false,5
+   );
+  }
 
-  const buttons=uiNode052A("div",
-   "display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0"
+  if(food<20)r.hungry=true;
+  if(food>28)r.hungry=false;
+
+  if(elapsed<=0)return;
+
+  const v=r.values;
+
+  const lonely=Math.max(0,40-social)/40;
+  const hungry=Math.max(0,40-food)/40;
+  const tired=Math.max(0,35-energy)/35;
+  const hurt=Math.max(0,100-health)/100;
+
+  const lonelyFactor=trait===0?1.35:trait===1?.55:1;
+
+  const joyTarget=clampEmotion052(
+   31+food*.20+energy*.16+social*.18+
+   (home?.house?9:-5)+health*.08-
+   lonely*10*lonelyFactor-
+   hungry*18-tired*(trait===4?14:7)-
+   v[1]*.13-v[4]*.10-v[5]*.08
   );
 
-  for(const [kind,label] of [
-   ["important","⭐ 重要記憶"],["daily","📖 日常記憶"]
-  ]){
-   const b=uiButton052A(label+" "+r[kind].length,()=>{
-    ui.memoryType=kind;
-    ui.page=0;
-    renderLife051G();
-   });
+  const securityTarget=clampEmotion052(
+   33+(home?.house?23:0)+(inside?12:0)+
+   health*.22+food*.08-
+   hungry*13-hurt*12-v[1]*.18
+  );
 
-   if(ui.memoryType===kind){
-    b.style.background="#795c35";
-    b.style.borderColor="#d2b476";
-    b.style.color="#fff0ca";
+  const sadTarget=clampEmotion052(
+   3+lonely*38*lonelyFactor+
+   hungry*23+tired*8+hurt*22+
+   (home?.house?0:8)
+  );
+
+  function approach(index,target,rate){
+   v[index]=clampEmotion052(
+    v[index]+(target-v[index])*(1-Math.exp(-rate*elapsed))
+   );
+  }
+
+  approach(0,joyTarget,.105);
+  approach(5,sadTarget,.060);
+  approach(6,securityTarget,.075);
+
+  if(!a.grabbed046&&!a.recovering047){
+   const normalFear=3+hurt*12+hungry*7;
+   approach(1,normalFear,inside?.115:.056);
+   approach(4,0,inside?.042:.025);
+  }
+
+  approach(3,4,.0075);
+
+  const faithTarget=faithGoal052C(r);
+approach(7,faithTarget,.008);
+
+  for(let i=0;i<8;i++)v[i]=clampEmotion052(v[i]);
+ }
+
+ function updateEmotions052(dt){
+  const now=Number(state.time)||0;
+  const hour=hour051();
+
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     typeof memory050!=="undefined"&&memory050?.open){
+   emotion052.previous=now;
+   emotion052.lastHour=hour;
+   return;
+  }
+
+  try{
+   if(emotion052.records.size!==civ051.people.length||
+      civ051.people.some(p=>
+       !emotion052.records.has(p)||
+       emotion052.records.get(p).tribe!==p.tribe
+      )){
+    syncEmotion052();
    }
 
-   buttons.appendChild(b);
+   let elapsed=now-emotion052.previous;
+   emotion052.previous=now;
+
+   if(elapsed<0&&elapsed>-24.1)elapsed+=24;
+
+   if(!Number.isFinite(elapsed)||elapsed<0||elapsed>1){
+    elapsed=0;
+   }
+
+   if(elapsed>0&&emotion052.lastHour>23&&hour<1){
+    emotion052.day++;
+   }
+
+   emotion052.lastHour=hour;
+   emotion052.clock+=elapsed;
+
+   for(const r of emotion052.records.values()){
+    simulateEmotion052(r,elapsed);
+   }
+  }catch(e){
+   const msg=String(e.message||e);
+
+   if(emotion052.error!==msg){
+    console.warn("Human Emotions",e);
+   }
+
+   emotion052.error=msg;
   }
-
-  parent.appendChild(buttons);
-
-  const list=r[ui.memoryType];
-  const size=4;
-  const pages=Math.max(1,Math.ceil(list.length/size));
-
-  ui.page=Math.max(0,Math.min(ui.page,pages-1));
-
-  if(!list.length){
-   parent.appendChild(uiNode052A("div",
-    "color:#a9c4ac;font-size:12px;padding:20px 0;text-align:center",
-    "尚未有相關記憶。"
-   ));
-  }
-
-  for(const m of list.slice(ui.page*size,ui.page*size+size)){
-   const box=uiNode052A("div",
-    "padding:10px;background:#0c231a99;border-left:3px solid #bea46b88;margin:9px 0;border-radius:6px;font-size:12px;line-height:1.6"
-   );
-
-   const hh=String(Math.floor(m.minute/60)).padStart(2,"0");
-   const mm=String(m.minute%60).padStart(2,"0");
-
-   const time=uiNode052A("div","color:#a6c2a6;font-size:11px",
-    (m.relative?"情緒紀元 ":"遊戲日序 ")+m.day+" · "+hh+":"+mm);
-
-   const text=uiNode052A("div",
-    "color:#eddbb8;overflow-wrap:anywhere;margin:3px 0",m.text);
-
-   const changes=m.changes.map((n,i)=>
-    Math.abs(n)>=.1?emotion052.labels[i]+
-     (n>0?"+":"")+n:""
-   ).filter(Boolean).join(" · ");
-
-   box.append(
-    time,text,
-    uiNode052A("div","font-size:11px;color:#9bcab5",changes)
-   );
-
-   parent.appendChild(box);
-  }
-
-  const pager=uiNode052A("div",
-   "display:grid;grid-template-columns:38px 1fr 38px;align-items:center;gap:6px;margin-top:12px;text-align:center"
-  );
-
-  const prev=uiButton052A("◀",()=>{
-   ui.page=Math.max(0,ui.page-1);
-   renderLife051G();
-  });
-
-  const next=uiButton052A("▶",()=>{
-   ui.page=Math.min(pages-1,ui.page+1);
-   renderLife051G();
-  });
-
-  prev.disabled=ui.page===0;
-  next.disabled=ui.page>=pages-1;
-
-  prev.style.opacity=prev.disabled?".35":"1";
-  next.style.opacity=next.disabled?".35":"1";
-
-  pager.append(
-   prev,
-   uiNode052A("span","font-size:12px;color:#d9c696",
-    (ui.page+1)+" / "+pages),
-   next
-  );
-
-  parent.appendChild(pager);
  }
 
- function ensureNav052A(){
-  const ui=influence052A;
+ function snapshotEmotions052(){
+  return {
+   version:1,
+   clock:emotion052.clock,
+witness052B:saveWitness052B(),
+faith052C:snapshotFaith052C(),
+   day:emotion052.day,
+   people:civ051.people.map(p=>{
+    const r=emotion052.records.get(p)||initialEmotion052(p);
 
-  if(ui.nav?.root.isConnected)return ui.nav;
+    return {
+     id:p.id,
+     tribe:p.tribe,
+     health:clampEmotion052(p.agent.health),
+     values:r.values.slice(),
+     daily:r.daily.map(m=>({...m,changes:m.changes.slice()})),
+     important:r.important.map(m=>({...m,changes:m.changes.slice()})),
+     counts:{...r.counts},
+     cooldown:{...r.cooldown}
+    };
+   })
+  };
+ }
 
-  const root=uiNode052A("div",
-   "position:sticky;top:0;z-index:5;background:#163226;padding:7px 0 9px;margin-bottom:8px;border-bottom:1px solid #b
+ function validateEmotions052(data,peopleData,roster056BP1=civ051.people){
+  if(data===undefined)return true;
+
+  const valid=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
+
+  if(!data||data.version!==1||
+     !valid(data.clock,0,1e12)||
+     !Number.isSafeInteger(data.day)||data.day<1||data.day>1e9||
+     !Array.isArray(data.people)||
+     data.people.length!==roster056BP1.length){
+   throw Error("情緒及個人記憶存檔格式無效。");
+  }
+
+  validateWitness052B(data.witness052B,da

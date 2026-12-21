@@ -1,7 +1,7 @@
 Function: stopLogistics051A
 File ID: stopLogistics051A
 Kind: FunctionDeclaration
-Lines: 10988-10993
+Lines: 11688-11693
 Parent: startDivinity
 Bytes: 158
 Parts: 1

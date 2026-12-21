@@ -1,0 +1,11 @@
+Function: anonymous_L19000
+File ID: anonymous_L19000
+Kind: ArrowFunctionExpression
+Lines: 19000-19000
+Parent: renderLeisure051G5
+Bytes: 14
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

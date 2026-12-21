@@ -1,7 +1,7 @@
 Function: row051E
 File ID: row051E
 Kind: FunctionDeclaration
-Lines: 13614-13618
+Lines: 14314-14318
 Parent: startDivinity
 Bytes: 209
 Parts: 1

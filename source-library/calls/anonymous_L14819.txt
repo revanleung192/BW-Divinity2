@@ -1,0 +1,22 @@
+Function: anonymous_L14819
+File ID: anonymous_L14819
+Kind: ArrowFunctionExpression
+Lines: 14819-14900
+Parent: updateLife051G
+Bytes: 2460
+Parts: 1
+
+Direct call names:
+.get
+.hypot
+.isFinite
+.max
+.min
+homeRecord051G3
+mealRecord051G4
+mealStatus051G4
+noteLife051G
+position051G
+statusLeisure051G5
+
+Possible callers by name:

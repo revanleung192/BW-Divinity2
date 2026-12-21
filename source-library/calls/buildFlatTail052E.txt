@@ -1,7 +1,7 @@
 Function: buildFlatTail052E
 File ID: buildFlatTail052E
 Kind: FunctionDeclaration
-Lines: 21774-22034
+Lines: 22474-22734
 Parent: startDivinity
 Bytes: 5538
 Parts: 2

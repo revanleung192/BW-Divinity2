@@ -1,7 +1,7 @@
 Function: disableWorker051A
 File ID: disableWorker051A
 Kind: FunctionDeclaration
-Lines: 10965-10986
+Lines: 11665-11686
 Parent: startDivinity
 Bytes: 536
 Parts: 1

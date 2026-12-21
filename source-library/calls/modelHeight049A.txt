@@ -1,7 +1,7 @@
 Function: modelHeight049A
 File ID: modelHeight049A
 Kind: FunctionDeclaration
-Lines: 8132-8137
+Lines: 8832-8837
 Parent: startDivinity
 Bytes: 218
 Parts: 1
@@ -12,5 +12,5 @@ Direct call names:
 .updateWorldMatrix
 
 Possible callers by name:
-anonymous_L8141
+anonymous_L8841
 calibrateAnimal049A

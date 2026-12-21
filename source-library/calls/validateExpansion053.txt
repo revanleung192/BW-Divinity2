@@ -1,7 +1,7 @@
 Function: validateExpansion053
 File ID: validateExpansion053
 Kind: FunctionDeclaration
-Lines: 24349-24381
+Lines: 25049-25081
 Parent: startDivinity
 Bytes: 842
 Parts: 1

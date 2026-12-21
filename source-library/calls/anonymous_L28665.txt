@@ -2,10 +2,11 @@ Function: anonymous_L28665
 File ID: anonymous_L28665
 Kind: ArrowFunctionExpression
 Lines: 28665-28665
-Parent: assignBuilder053B
-Bytes: 33
+Parent: createPanel059
+Bytes: 22
 Parts: 1
 
 Direct call names:
+.stopPropagation
 
 Possible callers by name:

@@ -1,7 +1,7 @@
 Function: updateIndustry051C
 File ID: updateIndustry051C
 Kind: FunctionDeclaration
-Lines: 13227-13266
+Lines: 13927-13966
 Parent: startDivinity
 Bytes: 982
 Parts: 1

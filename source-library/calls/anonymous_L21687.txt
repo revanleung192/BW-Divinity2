@@ -1,0 +1,13 @@
+Function: anonymous_L21687
+File ID: anonymous_L21687
+Kind: ArrowFunctionExpression
+Lines: 21687-21690
+Parent: uiMemories052A
+Bytes: 70
+Parts: 1
+
+Direct call names:
+.max
+renderLife051G
+
+Possible callers by name:

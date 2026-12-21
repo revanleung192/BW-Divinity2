@@ -1,100 +1,133 @@
-nst ledger=r.logistics;
-     const pending=ledger.pending;
-     const loaded=ledger.loaded;
-     const n=Number(r.foodDays);
-     const days=Number.isFinite(n)?n.toFixed(1):"—";
-     const priority=r.jobPriority[0]?.reason||"維持目前分工";
-     lines.push(tribe===0?"◆ 曙光部族":"◆ 赤日部族");
-     lines.push("成人 "+r.population+"　兒童 "+r.childCount);
-     lines.push("每日糧食需求 "+r.daily+"　儲備 "+days+" 日");
-     lines.push("木材庫存 "+r.wood+"　農田 "+f.total);
-     lines.push("成熟 "+f.ripe+"　即將成熟 "+f.nearRipe+"　缺水 "+f.lowWater);
-     lines.push("現時可收成估算 "+f.harvestNow+" 糧食");
-     lines.push("成熟收成可供應 "+
-      (r.daily>0?(f.harvestNow/r.daily).toFixed(2):"—")+" 日");
-     lines.push("平均健康度 "+Math.round(f.averageHealth*100)+"%");
-     lines.push("住宅 "+(h.hasSite?
-      h.deliveredWood+"/"+expansion053.types.house.wood+" 木材":"沒有工地"));
-     lines.push("待取貨 "+pending+"　實際在途 "+loaded);
-     lines.push("工地扣除在途後尚欠 "+ledger.remaining);
-     lines.push("尚未預約 "+ledger.unreserved+
-      "　可用庫存 "+ledger.free);
-     lines.push("物流範圍木材合計 "+ledger.total);
-     lines.push("建築工 "+h.builders+"　搬運工 "+h.porters);
-     lines.push("施工保護 "+(h.locked?"已鎖定":"未鎖定"));
-     lines.push("工地狀態："+(h.supplyStatus||"—"));
-     lines.push("需求："+priority);
-     if(ledger.warnings.length){
-      for(const warning of ledger.warnings)
-       lines.push("⚠ "+warning);
-     }else{
-      lines.push("物流帳本：未發現數量異常");
-     }
-     lines.push("");
-    }
-    panel.textContent=lines.join("\n");
-   }catch(error){
-    panel.textContent="B16 文明監察暫時未能讀取資料\n"+
-     String(error.message||error)+"\nF8 關閉";
-   }
+tHour/24);
+  for(let tribe=0;tribe<2;tribe++){
+    ledgerObserve055E(e,tribe,day);
   }
-  document.addEventListener("keydown",event=>{
-   if(event.code!=="F8"||event.repeat||
-      event.ctrlKey||event.metaKey||event.altKey)return;
-   if(event.target?.isContentEditable||
-      /^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName||""))return;
-   event.preventDefault();
-   if(panel){clean();return;}
-   if(!document.body)return;
-   panel=document.createElement("div");
-   panel.id="divinity-monitor-100b15";
-   panel.style.cssText=
-    "position:fixed;right:14px;top:14px;z-index:100000;"+
-    "width:min(340px,calc(100vw - 28px));max-height:90vh;"+
-    "overflow:auto;box-sizing:border-box;padding:15px;"+
-    "border:1px solid #9d8a5c;border-radius:12px;"+
-    "background:rgba(10,23,31,.94);color:#e6d7b9;"+
-    "white-space:pre-wrap;font:13px/1.58 system-ui,sans-serif;"+
-    "box-shadow:0 10px 35px #0007;user-select:text;";
-   for(const name of ["mousedown","mouseup","pointerdown","pointerup","wheel"]){
-    panel.addEventListener(name,e=>e.stopPropagation());
-   }
-   document.body.appendChild(panel);
-   update();
-   timer=setInterval(update,1500);
-  });
- }
- monitor100B15();
+}
 
- function scores055D(tribe,s){
-  const m=s.materials;
-  const t=trend055D(tribe);
-  const days=s.status.days;
-  const list=[];
-  const add=(job,score,reason)=>{
-    if(score>0)list.push({job,score:Math.round(score),reason});
-  };
-  if(days<1){
-    add(0,100,"糧食不足一日");
-  }else if(days<2){
-    add(0,98,"糧食不足兩日");
-  }else{
-    if(days<4)add(0,90,"增加日常糧食供應");
-    else if(days<5&&t.food3!==null&&t.food3<0)
-      add(0,65,"近期糧食儲備下降");
+function ledgerClose055E(e,tribe,day){
+  const r=ledgerObserve055E(e,tribe,day);
+  if(!r||!ledgerValid055E(r))return;
+  const list=e.history[tribe];
+  const item=list[list.length-1];
+  if(!item||item.day!==day)return;
+  if(item.served!==r.served)return;
+  for(const k of ["food","wood","stone"]){
+    if(Math.abs(item[k]-(r.previous[k]-r.start[k]))>.001)
+      return;
+  }
+  item.ledger055E=ledgerCopy055E(r);
+}
 
-    const project=build053B.projects[tribe];
-    if(s.site&&s.site.wood>=12&&
-      s.builders===0&&!project?.completed){
-      const ready100B10=days>=4||
-     (days>=3&&farmPressure100B09(tribe,s).harvestNow>=
-      Math.max(3,Math.ceil(s.people.length*.25)));
-    add(5,ready100B10?94:86,
-     ready100B10?
-      "農業供應許可，優先完成已備料住宅":
-      "住宅建材齊備，需要建築工");
+function ledgerNext055E(e,tribe,day,end){
+  if(!e.ledger055E)e.ledger055E=[null,null];
+  e.ledger055E[tribe]=ledgerEmpty055E(day+1,end,false);
+}
+
+function ledgerSafe055E(e,fn){
+  try{
+    return fn();
+  }catch(err){
+    const message=String(err?.message||err);
+    if(e.ledgerError055E!==message){
+      console.warn("DIVINITY Ledger",err);
     }
-    if(s.planned&&s.porters===0&&
-      ((m.needWood>0&&s.resources.wood>=1)||
-       false)){
-  
+    e.ledgerError055E=message;
+    return null;
+  }
+}
+
+function ledgerRestore055E(e,data){
+  e.ledger055E=[null,null];
+  for(let tribe=0;tribe<2;tribe++){
+    const list=e.history[tribe];
+    for(const entry of list){
+      const r=entry.ledger055E;
+      if(!r)continue;
+      if(!ledgerValid055E(r)||r.day!==entry.day||
+        r.served!==entry.served||
+        ["food","wood","stone"].some(k=>
+          Math.abs(entry[k]-(r.previous[k]-r.start[k]))>.001)){
+        delete entry.ledger055E;
+      }else{
+        entry.ledger055E=ledgerCopy055E(r);
+      }
+    }
+    const saved=data?.ledger055E?.[tribe];
+    if(ledgerValid055E(saved)&&
+      saved.day===Math.floor(e.lastHour/24)&&
+      saved.served===e.daily[tribe].served&&
+      ["food","wood","stone"].every(k=>
+        Math.abs(saved.start[k]-e.baseline[tribe][k])<.001)){
+      e.ledger055E[tribe]=ledgerCopy055E(saved);
+    }
+  }
+}
+
+function ledgerSnapshot055E(e){
+  return ledgerSafe055E(e,()=>{
+    ledgerSample055E(e);
+    return [0,1].map(tribe=>{
+      const r=e.ledger055E?.[tribe];
+      return ledgerValid055E(r)?ledgerCopy055E(r):null;
+    });
+  })||[null,null];
+}
+
+function ledgerPanel055E(root,fold,info,s,e){
+  const names={
+    food:"🌾 糧食",wood:"🪵 木材",stone:"🪨 石材"
+  };
+  const keys=["food","wood"];
+  const fmt=n=>Number.isFinite(n)?
+    String(Number(n.toFixed(2))):"—";
+  const sign=n=>(n>0?"+":"")+fmt(n);
+  const list=e.history[0];
+  const today=e.ledger055E?.[0];
+
+  function meter(parent,label,value,total,color){
+    const track=document.createElement("div");
+    track.style.cssText="background:#06151c;border-radius:5px;"+
+      "height:7px;overflow:hidden;margin:4px 3px 10px";
+    const fill=document.createElement("div");
+    const ratio=total>0?Math.min(1,Math.max(0,value/total)):0;
+    fill.style.cssText="height:100%;border-radius:5px;background:"+color+
+      ";width:"+(ratio*100).toFixed(1)+"%";
+    track.appendChild(fill);
+    info(parent,label+"："+fmt(value)+" / "+fmt(total));
+    parent.appendChild(track);
+  }
+
+  function averages(key,n){
+    if(list.length<n)return null;
+    const rows=list.slice(-n);
+    for(let i=1;i<rows.length;i++){
+      if(rows[i].day!==rows[i-1].day+1)return null;
+    }
+    return rows.reduce((sum,d)=>sum+d[key],0)/n;
+  }
+
+  function showLedger(parent,r){
+    for(const k of keys){
+      const start=r.start[k];
+      const end=r.previous[k];
+      const incoming=r.incoming[k];
+      const outgoing=r.outgoing[k];
+      const family=k==="food"?r.served:0;
+      info(parent,
+        names[k]+
+        "\n日初："+fmt(start)+
+        "\n觀測增加：+"+fmt(incoming)+
+        "\n"+(k==="food"?"其他觀測減少":"觀測減少")+"：-"+fmt(outgoing)+
+        (k==="food"?"\n家庭實際供餐：-"+fmt(family):"")+
+        "\n結餘："+fmt(end)+"　淨變化："+sign(end-start),
+        end-start<0?"#e7b193":"#c4dec3"
+      );
+    }
+    if(r.partial){
+      info(parent,"⚠ 本日包含未完整觀測的時段，流入及流出只作參考。","#e7bd83");
+    }
+  }
+
+  const account=fold("📒 今日資源帳目","ledger-today055E");
+  if(ledgerValid055E(today)){
+    info(account,dat

@@ -1,3 +1,0 @@
-c=>
-     c.tribe===tribe&&childAge054E(c)>=18&&
-     !independent054H(c)

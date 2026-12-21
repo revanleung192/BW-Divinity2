@@ -1,7 +1,7 @@
 Function: wfPositions
 File ID: wfPositions
 Kind: FunctionDeclaration
-Lines: 11974-12028
+Lines: 12674-12728
 Parent: startDivinity
 Bytes: 1776
 Parts: 1

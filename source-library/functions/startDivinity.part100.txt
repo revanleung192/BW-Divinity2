@@ -1,192 +1,198 @@
-4){
-     score+=(2.4-d)*.65;
+
+ };
+
+ function homeKey051G3(x,z){
+  return Math.round(x*1000)+":"+Math.round(z*1000);
+ }
+
+ function homeHour051G3(h){
+  const n=((h%24)+24)%24;
+  return String(Math.floor(n)).padStart(2,"0")+":"+
+   String(Math.floor(n%1*60)).padStart(2,"0");
+ }
+
+ function registerHomes051G3(){
+  home051G3.houses=[];
+
+  for(const raw of house.registered051G3||[]){
+   if(!raw.g||!Number.isFinite(raw.x)||
+      !Number.isFinite(raw.z)||!Number.isFinite(raw.angle))continue;
+
+   const distances=villages051.slice(0,2).map(v=>
+    Math.hypot(v.x-raw.x,v.z-raw.z)
+   );
+
+   const tribe=distances[0]<=distances[1]?0:1;
+   const windows=[];
+
+   raw.g.traverse(o=>{
+    if(!o.isMesh||!o.material||
+       Array.isArray(o.material)||!o.material.color)return;
+
+    const q=o.position;
+
+    if(Math.abs(Math.abs(q.x)-.85)<.03&&
+       Math.abs(q.y-1.09)<.03&&
+       Math.abs(q.z-1.15)<.03){
+     const material=o.material.clone();
+     o.material=material;
+
+     windows.push({
+      mesh:o,
+      material,
+      original:material.color.clone(),
+      emissive:material.emissive?.clone()||null,
+      intensity:Number.isFinite(material.emissiveIntensity)?
+       material.emissiveIntensity:1
+     });
     }
-   }
+   });
 
-   const travel=Math.hypot(x-a.x,z-a.z);
+   const index=home051G3.houses.filter(h=>h.tribe===tribe).length;
 
-   if(Number.isFinite(travel))
-    score+=travel*.075;
-
-   if(score<bestScore){
-    bestScore=score;
-    best={x,z};
-   }
+   home051G3.houses.push({
+    ...raw,
+    tribe,
+    key:homeKey051G3(raw.x,raw.z),
+    number:index+1,
+    capacity:4,
+    residents:[],
+    windows,
+    inside:0
+   });
   }
-
-  return best;
  }
 
- function diningPoint051G4(r,store){
-  const options=[
-   [-2.2,.3],[2.2,.3],[-3.2,.8],[3.2,.8],
-   [-1.5,1.6],[1.5,1.6],[-4,1.8],[4,1.8],
-   [-2.4,2.6],[2.4,2.6],[0,3.2],
-   [-3.3,3.5],[3.3,3.5]
-  ];
-
-  
- const options100B06=[];
-for(let i=0;i<options.length;i++){
-   const [side,forward]=options[(r.id+i)%options.length];
-
-   const x=store.pickupX+store.dx*forward+store.dz*side;
-   const z=store.pickupZ+store.dz*forward-store.dx*side;
-
-   if(!walkable051A(x,z,.32)||insideFarm(x,z,.35))continue;
-   if(inStore051D({x,z},store))continue;
-
-   if(Array.from(meals051G4.records.values()).some(q=>
-    q!==r&&q.target&&q.p.tribe===r.p.tribe&&
-    (q.mode==="carry"||q.mode==="eat")&&
-    Math.hypot(q.target.x-x,q.target.z-z)<.85
-   ))continue;
-
-   
- options100B06.push({x,z});
- if(options100B06.length>=32)break;
-  }
- if(options100B06.length){
- const chosen100B06=divinity100B05().chooseB06(options100B06,r.p);
- if(chosen100B06)return chosen100B06;
-}
-
-
-
-  return null;
+ function homeRecord051G3(p){
+  return home051G3.records.get(p);
  }
 
- function chooseMeal051G4(p){
-  const food=Math.max(0,Math.floor(food051(p.tribe)));
-  const fish=normalizeFish051D(p.tribe);
-  const grain=Math.max(0,food-fish*2);
-
-  if(food<1)return null;
-  if(fish>=1&&food>=2&&(p.hunger<=45||grain<1))return "fish";
-  if(grain>=1)return "grain";
-  if(fish>=1&&food>=2)return "fish";
-
-  return null;
+ function personKey051G3(p,i){
+  return String(p.tribe)+":"+String(p.id??i);
  }
 
- function issueMeal051G4(r,store){
-  if(r.held||!store)return false;
+ function createRecord051G3(p,i){
+  return {
+   p,
+   key:personKey051G3(p,i),
+   house:null,
+   offset:(i*23+7)%61,
+   wake:5+((i*17+11)%60)/60,
+   bedtime:20.5+((i*23+7)%61)/60,
+   mode:"day",
+   inside:false,
+   timer:0,
+   retry:0,
+   failures:0,
+   target:null,
+   lastX:p.agent.x,
+   lastZ:p.agent.z,
+   stuck:0,
+   hold:false,
+   wasVisible:true,
+   lastStatus:""
+  };
+ }
 
+ function currentNight051G3(r,h=hour051()){
+  return h>=r.bedtime||h<r.wake;
+ }
+
+ function unavailable051G3(a){
+  return !a||a.grabbed046||a.recovering047||
+   Number.isFinite(a.health)&&a.health<=0;
+ }
+
+ function hasTask051G3(p){
+if(p?.agent?.construction053A)return true;
+
+  return logistics051A.workers.has(p)||
+   labor051B.workers.has(p)||
+   industry051C.workers.has(p);
+ }
+
+ function lockHome051G3(p){
+  const r=homeRecord051G3(p);
+  if(!r)return false;
+
+  if(r.inside||r.mode==="return"||r.mode==="outdoor")return true;
+
+  return currentNight051G3(r);
+ }
+
+ function wantsHome051G3(a){
+  const r=home051G3.peopleByAgent.get(a);
+  return !!r&&(r.inside||r.mode==="outdoor"||
+   r.mode==="entry"||r.mode==="waiting"||
+   r.mode==="return"||r.mode==="retry");
+ }
+
+ function hideHome051G3(r){
   const p=r.p,a=p.agent;
-  if(mealUnavailable051G4(p)||mealNight051G4(p))return false;
 
-  if(Math.hypot(a.x-store.x,a.z-store.z)>2.28)return false;
+  if(!r.inside){
+   r.wasVisible=a.g.visible;
+  }
 
-  const kind=chooseMeal051G4(p);
-  if(!kind)return false;
-
-  const amount=kind==="fish"?2:1;
-  const tribe=p.tribe;
-  const food=food051(tribe);
-
-  if(!Number.isFinite(food)||food<amount)return false;
-  if(kind==="fish"&&storage051D.fish[tribe]<1)return false;
-
-  const model=foodModel051G4(kind);
-
-  if(tribe===0)state.food=food-amount;
-  else foodByFaction.enemy=food-amount;
-
-  if(kind==="fish")storage051D.fish[tribe]--;
-
-  normalizeFish051D(tribe);
-
-  r.model=model;
-  r.kind=kind;
-  r.held=true;
-  r.reserved=false;
-  r.served=r.stamp;
-  r.eatTime=0;
-  r.clock=0;
-  r.trip=0;
-  r.route=[];
+  r.inside=true;
+  r.mode="sleep";
   r.target=null;
+  r.hold=false;
+  a.path=[];
+  a.target=null;
+  a.wait=0;
+  a.g.visible=false;
+  a.sleeping051G3=true;
+  p.badge.visible=false;
+  p.activity="在住宅內睡眠";
 
-  p.lastMeal=r.slot>=0?r.slot:-1;
+  const equip=labor051B.equipment.get(p);
+  if(equip?.root)equip.root.visible=false;
+ }
 
-  const stats=meals051G4.stats[tribe];
+ function showHome051G3(r){
+  const p=r.p,a=p.agent;
 
-  if(r.slot===0)stats.breakfast++;
-  else if(r.slot===1)stats.lunch++;
-  else if(r.slot===2)stats.dinner++;
-  else stats.emergency++;
+  if(r.inside||a.sleeping051G3){
+   a.g.visible=r.wasVisible!==false;
+   a.sleeping051G3=false;
 
-  stats[kind]++;
-  stats.units+=amount;
-
-  meals051G4.refresh=true;
-
-  r.mode="eat";
-
-  if(meals051G4.routeBudget>0){
-   const pos=diningPoint051G4(r,store);
-
-   if(pos){
-    meals051G4.routeBudget--;
-
-    const route=route051A(a,pos,.72);
-
-    if(Array.isArray(route)&&route.length){
-     r.target=pos;
-     r.route=route;
-     r.mode="carry";
-    }
+   if(!unavailable051G3(a)){
+    a.g.position.set(a.x,terrain(a.x,a.z),a.z);
+    a.animation?.sync?.();
    }
   }
 
-  drawMeal051G4(r);
-  return true;
+  r.inside=false;
+  r.hold=false;
  }
 
- function finishMeal051G4(r){
- if(divinity100B05.instance)divinity100B05.instance.release(r?.p);
+ function clearRoute051G3(r){
+  const a=r.p.agent;
 
-  if(!r.held||!r.kind)return;
-
-  const p=r.p;
-  const fish=r.kind==="fish";
-
-  const beforeMealEmotion052=p.hunger;
-p.hunger=100; /* warehouse095 */
-emotionMeal052(p,fish,beforeMealEmotion052);
-  p.energy=Math.min(100,p.energy+(fish?7:3));
-
-  r.lastKind=r.kind;
-  r.lastHour=hour051();
-  r.lastDay=mealDay051G4();
-
-  meals051G4.stats[p.tribe].completed++;
-
-  if(typeof particles==="function"){
-   try{
-    particles(p.agent.x,terrain(p.agent.x,p.agent.z)+.72,
-     p.agent.z,fish?0x9ec9cd:0xe6c577,3);
-   }catch(e){}
+  if(r.mode==="return"||r.mode==="entry"||
+     r.mode==="retry"||r.mode==="outdoor"||
+     r.mode==="sleep"||r.mode==="waiting"){
+   a.path=[];
+   a.target=null;
+   a.wait=.12;
+   a.stuck=0;
+   a.progressAnchor=null;
   }
 
-  clearMeal051G4(r);
-  r.retry=8;
-  p.activity="完成進食";
+  r.target=null;
  }
 
- function moveMeal051G4(r,dt){
-  const a=r.p.agent;
-  const target=r.target;
+ function resetPerson051G3(r){
+  showHome051G3(r);
+  clearRoute051G3(r);
+  r.mode="day";
+  r.failures=0;
+  r.timer=0;
+  r.retry=0;
+  r.stuck=0;
+  r.hold=false;
+ }
 
-  if(!target)return -1;
-
-  const remaining=Math.hypot(a.x-target.x,a.z-target.z);
-  const threshold=r.mode==="carry"?.83:.72;
-
-  if(remaining<=threshold)return 1;
-
-  if(!r.route.length)return -1;
-
-  const n=r.route[0];
-  const dx=n.x-a.x,dz=n.z-a.z;
- 
+ function allocateHomes051G3(saved=null){
+  for(const old of home051G3.records.values()

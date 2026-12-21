@@ -1,6 +1,1 @@
-()=>{
-   info.hidden=!info.hidden;
-   head.textContent="🏘️ 初始村莊 · V0.6.2a "+
-    (info.hidden?"＋":"－");
-   if(!info.hidden)display062A();
-  }
+ev=>{ev.stopPropagation();try{fn()}catch(error){warn(error)}}

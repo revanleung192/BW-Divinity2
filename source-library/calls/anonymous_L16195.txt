@@ -1,0 +1,16 @@
+Function: anonymous_L16195
+File ID: anonymous_L16195
+Kind: ArrowFunctionExpression
+Lines: 16195-16216
+Parent: registerHomes051G3
+Bytes: 549
+Parts: 1
+
+Direct call names:
+.abs
+.clone
+.isArray
+.isFinite
+.push
+
+Possible callers by name:

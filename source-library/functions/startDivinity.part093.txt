@@ -1,152 +1,177 @@
-value/60)).padStart(2,"0")+":"+
-   String(value%60).padStart(2,"0");
+ THREE.Mesh(geoCut051G1,matCut051G1);
+  cut.position.y=.36;
+  cut.receiveShadow=true;
+  g.add(cut);
+
+  timberRoot051G1.add(g);
+  return g;
  }
 
- function renderForest051G2(){
-  const body=document.getElementById("timberBody051G1");
-  if(!body)return;
+ function axe051G1(){
+  const g=new THREE.Group();
 
-  const s=forest051G2.stats[0];
-  if(!s)return;
+  const handle=new THREE.Mesh(geoAxe051G1,matTimber051G1);
+  handle.scale.set(.055,.68,.055);
+  handle.position.y=.29;
+  g.add(handle);
 
-  const divider=document.createElement("div");
-  divider.style.cssText="border-top:1px solid #a7c69644;margin:15px 0 10px";
-  body.appendChild(divider);
+  const head=new THREE.Mesh(geoAxe051G1,matIron051G1);
+  head.scale.set(.31,.18,.085);
+  head.position.set(.09,.57,0);
+  g.add(head);
 
-  const title=document.createElement("div");
-  title.textContent="🌱 附近森林生命";
-  title.style.cssText="color:#eed8a6;font-weight:bold;font-size:15px;margin-bottom:8px";
-  body.appendChild(title);
+  timberRoot051G1.add(g);
+  return g;
+ }
 
-  function line(label,value){
-   const row=document.createElement("div");
-   row.style.cssText="display:flex;justify-content:space-between;gap:8px;margin:5px 0";
-   const a=document.createElement("span");
-   const b=document.createElement("span");
-   a.textContent=label;b.textContent=String(value);
-   b.style.color="#e6d7a7";
-   row.append(a,b);body.appendChild(row);
-  }
-
-  line("🌲 成年樹木",s.mature+" 棵");
-  line("🌳 青年樹木",s.juvenile+" 棵");
-  line("🌿 幼樹",s.young+s.oldYoung+" 棵");
-  line("🌱 新生樹苗",s.sapling+" 棵");
-  line("🪵 腐化樹樁",s.stumps+" 個");
-
-  const ratio=s.total?s.ratio*100:0;
-
-  line("成熟森林比例",s.total?ratio.toFixed(1)+"%":"—");
-
-  const bar=document.createElement("div");
-  bar.style.cssText="height:7px;border-radius:8px;background:#071b13;overflow:hidden;margin:7px 0 10px";
-  const fill=document.createElement("div");
-  fill.style.cssText="height:100%;width:"+ratio+"%;background:"+
-   (ratio<30?"#dc8974":ratio<55?"#ddbe76":"#99ce82");
-
-  bar.appendChild(fill);body.appendChild(bar);
-
-  const mode=forest051G2.protection[0]?"🔴 森林保護期":
-   s.total<4?"⚪ 樣本不足":
-   s.ratio<.4?"🟠 限制砍伐":
-   s.ratio<.6?"🟡 減少砍伐":"🟢 正常伐木";
-
-  line("保護狀態",mode);
-  line("已完成再生",forest051G2.restored[0]+" 棵");
-  line("下一棵發芽",durationText051G2(s.germination));
-  line("下一棵成年",durationText051G2(s.next));
-
-  if(forest051G2.lastError){
-   const warning=document.createElement("div");
-   warning.style.color="#f0af8d";
-   warning.textContent="森林更新提示："+forest051G2.lastError;
-   body.appendChild(warning);
+ function effects051G1(x,y,z,color,n){
+  if(typeof particles==="function"){
+   try{particles(x,y,z,color,n)}catch(e){}
   }
  }
 
- function updateForest051G2(dt){
-  if(state.paused||(document.hidden&&!living096?.active)||
-     !Number.isFinite(dt)||dt<=0)return;
+ function bindVisual051G1(o,data,parts){
+  const key=treeKey051B(o);
+  const old=timber051G1.visuals.get(key);
+  if(old?.stump)timberRoot051G1.remove(old.stump);
 
-  if(typeof memory050!=="undefined"&&memory050?.open)return;
+  const stump=makeStump051G1(data);
 
-  const step=Math.min(.25,dt);
-  forest051G2.clock+=step;
-  forest051G2.scan+=step;
+  timber051G1.visuals.set(key,{
+   o,parts,stump,key,x:data.x,z:data.z
+  });
+ }
 
-  if(forest051G2.scan<.5)return;
+ function startTimber051G1(p,task,drop){
+  const o=task?.object;
 
-  const delta=forest051G2.scan;
-  forest051G2.scan=0;
+  if(!o||o.type!=="tree"||!obstacles.includes(o)||
+     !drop||!Number.isFinite(drop.x)||!Number.isFinite(drop.z)){
+   return false;
+  }
+
+  const key=treeKey051B(o);
+  if(timber051G1.active.has(key)||timber051G1.cut.has(key)){
+   return true;
+  }
+
+  if(!timber051G1.enabled||busyTree051G1(o)||
+     nature048.youngTrees.some(t=>t.obstacle===o)){
+   return false;
+  }
+
+  const parts=treeParts051G1(o);
+  if(!parts){
+   timber051G1.fallback++;
+   return false;
+  }
+
+  const size=timberSize051G1(o);
+  const ax=p?.agent?.x,az=p?.agent?.z;
+  let dx=o.x-(Number.isFinite(ax)?ax:o.x-1);
+  let dz=o.z-(Number.isFinite(az)?az:o.z);
+  const d=Math.hypot(dx,dz);
+
+  if(d>.001){dx/=d;dz/=d}else{dx=1;dz=0}
+
+  const y=terrain(o.x,o.z);
+  const axe=axe051G1();
+
+  const a={
+   key,o,parts,p,
+   x:o.x,z:o.z,y,
+   s:size,
+   tribe:p.tribe,
+   dx,dz,
+   drop:{x:drop.x,z:drop.z},
+   axis:new THREE.Vector3(dz,0,-dx).normalize(),
+   hits:0,total:timberHits051G1(size),
+   yield:timberYield051G1(size),
+   phase:"chop",clock:0,
+   angle:0,axe
+  };
+
+  axe.position.set(o.x-dx*.62,y+.57,o.z-dz*.62);
+  axe.rotation.y=Math.atan2(-dz,dx);
+
+  timber051G1.active.set(key,a);
+  return true;
+ }
+
+ function harvestTimber051G1(p,task,drop){
+  try{
+   if(startTimber051G1(p,task,drop))return;
+  }catch(e){
+   timber051G1.error=String(e.message||e);
+   console.warn("Timberfall fallback",e);
+  }
+
+  makeLog051B(drop.x,drop.z);
+ }
+
+ function releaseTimber051G1(a){
+  if(a.axe?.parent)a.axe.parent.remove(a.axe);
+  timber051G1.active.delete(a.key);
+ }
+
+ function finishTimber051G1(a){
+  if(!obstacles.includes(a.o)||busyTree051G1(a.o)||
+     treeKey051B(a.o)!==a.key){
+   releaseTimber051G1(a);
+   return;
+  }
+
+  const data={x:a.x,z:a.z,s:a.s,tribe:a.tribe};
+  const added=[];
 
   try{
-   syncForest051G2();
+   for(let i=0;i<a.yield;i++){
+    let position=null;
 
-   for(const [key,r] of Array.from(forest051G2.records)){
-    const v=timber051G1.visuals.get(key);
-    const data=timber051G1.cut.get(key);
+    for(let k=0;k<18;k++){
+     const angle=i*2.399+k*.71;
+     const radius=i===0&&k===0?0:.4+(k%5)*.35+i*.12;
+     const x=a.drop.x+Math.cos(angle)*radius;
+     const z=a.drop.z+Math.sin(angle)*radius;
 
-    if(!v||!data||busyTree051G1(v.o))continue;
+     if(!Number.isFinite(terrain(x,z)))continue;
 
-    let remaining=delta;
+     if(typeof walkable051A==="function"&&
+        !walkable051A(x,z,.15))continue;
 
-    if(r.age<1800){
-     const d=Math.min(1800-r.age,remaining);
-     r.age+=d;
-     remaining-=d;
+     if(typeof insideFarm==="function"&&insideFarm(x,z,.15))continue;
+
+     if(added.some(item=>Math.hypot(item.x-x,item.z-z)<.45))continue;
+
+     position={x,z};break;
     }
 
-    if(r.age>=1800){
-     r.progress=Math.min(1,r.progress+remaining/r.duration);
-    }
+    if(!position)position={x:a.drop.x,z:a.drop.z};
 
-    decorateForest051G2(r,v,data);
+    const item=makeLog051B(position.x,position.z);
 
-    if(r.progress>=1){
-     finishForest051G2(key,data,r,v);
+    if(!item||!item.g||!item.wood051B||
+       !looseCrops046.includes(item)){
+     throw Error("木材生成接口不相符");
     }
+    added.push(item);
    }
 
-   forest051G2.hud+=delta;
-
-   if(forest051G2.hud>=5||!forest051G2.initialized){
-    forest051G2.hud=0;
-    calculateForest051G2();
-    forest051G2.initialized=true;
-   }
+   bindVisual051G1(a.o,data,a.parts);
+   timber051G1.cut.set(a.key,data);
+   timber051G1.produced+=added.length;
 
   }catch(e){
-   forest051G2.lastError=String(e.message||e);
-   console.warn("Living Forest update",e);
+   for(const item of added){
+    const i=looseCrops046.indexOf(item);
+    if(i>=0)looseCrops046.splice(i,1);
+    if(item.g?.parent)item.g.parent.remove(item.g);
+   }
+
+   timber051G1.error=String(e.message||e);
+   console.warn("Timberfall production",e);
+   releaseTimber051G1(a);
+   return;
   }
- }
 
- syncForest051G2();
- calculateForest051G2();
- forest051G2.initialized=true;
-
-
-// DIVINITY_HOME_SLEEP_051G3
-
- const home051G3={
-  houses:[],
-  records:new Map(),
-  peopleByAgent:new Map(),
-  ready:false,
-  timer:0,
-  lightTimer:0,
-  error:"",
-  routeCursor:0
- };
-
- function homeKey051G3(x,z){
-  return Math.round(x*1000)+":"+Math.round(z*1000);
- }
-
- function homeHour051G3(h){
-  const n=((h%24)+24)%24;
-  return String(Math.floor(n)).padStart(2,"0")+":"+
-   String(Math.floor(n%1*60)).padStart(2,"0");
- }
-
- function registerHo
+  r

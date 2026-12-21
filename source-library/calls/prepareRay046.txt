@@ -1,7 +1,7 @@
 Function: prepareRay046
 File ID: prepareRay046
 Kind: FunctionDeclaration
-Lines: 5395-5405
+Lines: 6095-6105
 Parent: startDivinity
 Bytes: 212
 Parts: 1

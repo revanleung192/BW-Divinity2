@@ -1,146 +1,111 @@
-er(v=>v.tribe===0);
-  const active=Array.from(timber051G1.active.values()).filter(a=>a.tribe===0);
-  const logs=looseCrops046.filter(item=>
-   item.wood051B&&owner051A(item)===0
-  );
+iv id="lifeDetails051G"></div>'+
+  '<div style="margin-top:14px;color:#a2c0a2;font-size:11px">'+
+  '只顯示信奉你的文明。<br>'+
+  '住宅及生活精力已接駁原有文明資料。<br>'+
+  'L 關閉面板</div>';
 
-  line("🪓 我方伐木工",
-   civ051.people.filter(p=>p.tribe===0&&p.job===1).length+" 人");
-  line("🌲 正在砍伐",active.length+" 棵");
-  line("🪵 我方樹樁",cut.length+" 個");
-  line("📦 地面木材",logs.length+" 根");
-  line("🏛️ 倉庫木材",civ051.stocks[0].wood+" 根");
-  line("生產庫存目標","80 根");
+ document.body.appendChild(panelLife051G);
 
-  for(const a of active){
-   const name=a.phase==="chop"?"揮斧":
-    a.phase==="fall"?"樹木倒下":"分割木材";
-   line("目前工作",name);
-   line("砍伐進度",a.hits+" / "+a.total);
-   line("預計木材",a.yield+" 根");
+ const selectLife051G=document.getElementById("lifeSelect051G");
+ const summaryLife051G=document.getElementById("lifeSummary051G");
+ const detailsLife051G=document.getElementById("lifeDetails051G");
 
-   const bar=document.createElement("div");
-   bar.style.cssText="height:6px;border-radius:6px;overflow:hidden;background:#081d14";
-   const fill=document.createElement("div");
-   fill.style.cssText="height:100%;background:#a6ce86;width:"+
-    100*a.hits/a.total+"%";
-   bar.appendChild(fill);body.appendChild(bar);
+ function lineLife051G(parent,label,value){
+  const row=document.createElement("div");
+  row.style.cssText="display:flex;justify-content:space-between;gap:8px;margin:5px 0";
+  const a=document.createElement("span");
+  const b=document.createElement("span");
+  a.textContent=label;b.textContent=String(value);
+  b.style.color="#e7d8a6";
+  row.append(a,b);parent.appendChild(row);
+ }
+
+ function renderOriginalLife052A(){
+  const entries=lifeEntries051G();
+  const table=new Map(life051G.people.map(p=>[p.key,p]));
+  const own=entries.filter(e=>e.tribe===0&&table.has(e.key));
+
+  summaryLife051G.replaceChildren();
+  detailsLife051G.replaceChildren();
+
+  if(!own.length){
+   summaryLife051G.textContent="正在等待我方文明資料。";
+   return;
   }
 
-  if(!active.length){
-   line("狀態",timber051G1.enabled?"等待伐木工作":"特效已停用");
+  if(selectLife051G.options.length!==own.length){
+   selectLife051G.replaceChildren();
+
+   own.forEach((entry,i)=>{
+    const option=document.createElement("option");
+    option.value=String(i);
+    const p=entry.p;
+    const name=typeof p.name==="string"&&p.name.trim()?
+     p.name:"村民 "+String(entry.local+1).padStart(2,"0");
+    option.textContent=name;
+    selectLife051G.appendChild(option);
+   });
   }
 
-  if(timber051G1.error){
-   const warning=document.createElement("div");
-   warning.style.color="#edb08d";
-   warning.textContent="整合提示："+timber051G1.error;
-   body.appendChild(warning);
+  life051G.selected=Math.max(0,
+   Math.min(own.length-1,life051G.selected));
+  selectLife051G.value=String(life051G.selected);
+
+  const records=own.map(e=>table.get(e.key));
+  const average=records.reduce((a,r)=>a+r.energy,0)/records.length;
+
+  lineLife051G(summaryLife051G,"👥 我方人口",own.length+" 人");
+  lineLife051G(summaryLife051G,"🚶 移動中",
+   records.filter(r=>r.moving).length+" 人");
+  lineLife051G(summaryLife051G,"⚡ 平均精力",average.toFixed(1)+"%");
+  lineLife051G(summaryLife051G,"💤 疲倦",
+   records.filter(r=>r.energy<30).length+" 人");
+
+  const entry=own[life051G.selected];
+  const p=table.get(entry.key);
+  const source=entry.p;
+  const divider=document.createElement("div");
+  divider.style.cssText="margin:14px 0;border-top:1px solid #aac39b33";
+  detailsLife051G.appendChild(divider);
+
+  lineLife051G(detailsLife051G,"目前活動",p.mode);
+
+  const job=typeof source.job==="string"?
+   source.job:typeof source.jobName==="string"?source.jobName:null;
+
+  if(job)lineLife051G(detailsLife051G,"職業",job);
+
+  lineLife051G(detailsLife051G,"⚡ 活動精力",p.energy.toFixed(1)+"%");
+
+  const track=document.createElement("div");
+  track.style.cssText="height:7px;background:#071c14;border-radius:6px;overflow:hidden;margin:6px 0 12px";
+  const fill=document.createElement("div");
+  fill.style.cssText="height:100%;width:"+p.energy+"%;background:"+
+   (p.energy<25?"#e38e71":"#a4d188");
+  track.appendChild(fill);detailsLife051G.appendChild(track);
+
+  lineLife051G(detailsLife051G,"累積移動時間",timeLife051G(p.active));
+  lineLife051G(detailsLife051G,"靜止恢復時間",timeLife051G(p.resting));
+  lineLife051G(detailsLife051G,"移動距離",p.distance.toFixed(1));
+
+  const fields=[
+   ["health","❤️ 原有健康"],
+   ["hunger","🍞 原有飢餓值"],
+   ["happiness","😊 原有快樂"]
+  ];
+
+  for(const [field,label] of fields){
+   const n=source[field];
+   if(Number.isFinite(n)){
+    lineLife051G(detailsLife051G,label,n.toFixed(1));
+   }
   }
- 
-renderForest051G2();
-}
 
- function toggleTimber051G1(show){
-  timber051G1.visible=show;
-  timberPanel051G1.style.display=show?"block":"none";
-  if(show)renderTimber051G1();
- }
+  const title=document.createElement("div");
+  title.style.cssText="margin-top:14px;color:#ebd6a3;font-weight:bold";
+  title.textContent="📖 最近活動紀錄";
+  detailsLife051G.appendChild(title);
 
- document.getElementById("closeTimber051G1").onclick=()=>{
-  toggleTimber051G1(false);
- };
-
- for(const ev of ["pointerdown","pointerup","pointermove",
-  "mousedown","mouseup","click","wheel","contextmenu"]){
-  timberPanel051G1.addEventListener(ev,e=>e.stopPropagation());
- }
-
- window.addEventListener("keydown",e=>{
-  if(e.code!=="KeyT"||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
-  if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||"")||
-     e.target?.isContentEditable)return;
-  if(typeof memory050!=="undefined"&&memory050?.open)return;
-  toggleTimber051G1(!timber051G1.visible);
- });
-
-
-// DIVINITY_LIVING_FOREST_051G2
-
- const forest051G2={
-  records:new Map(),
-  restored:[0,0],
-  protection:[false,false],
-  nextSearch:[0,0],
-  stats:[null,null],
-  clock:0,
-  scan:0,
-  hud:0,
-  initialized:false,
-  lastError:"",
-  regrowthTime:1800
- };
-
- const mossGeo051G2=new THREE.DodecahedronGeometry(1,0);
- const mushroomStem051G2=new THREE.CylinderGeometry(.018,.025,.1,5);
- const mushroomCap051G2=new THREE.ConeGeometry(.079,.065,7);
- const mossMat051G2=new THREE.MeshStandardMaterial({
-  color:0x6d903b,flatShading:true
- });
- const mushroomMat051G2=new THREE.MeshStandardMaterial({
-  color:0xac5939,flatShading:true
- });
- const mushroomWhite051G2=new THREE.MeshStandardMaterial({
-  color:0xdcc492,flatShading:true
- });
- const agedWood051G2=new THREE.MeshStandardMaterial({
-  color:0x59402d,flatShading:true
- });
- const agedCut051G2=new THREE.MeshStandardMaterial({
-  color:0x9b7145,flatShading:true
- });
- const rottenWood051G2=new THREE.MeshStandardMaterial({
-  color:0x4f392b,flatShading:true
- });
- const rottenCut051G2=new THREE.MeshStandardMaterial({
-  color:0x775839,flatShading:true
- });
-
- function durationForest051G2(x,z){
-  let d=20;
-
-  try{
-   const value=waterDistance(x,z);
-   if(Number.isFinite(value))d=value;
-  }catch(e){}
-
-  return (d<6?35:d<12?45:d<25?60:d<40?75:90)*60;
- }
-
- function newForest051G2(key,data){
-  return {
-   key,
-   age:0,
-   progress:0,
-   duration:durationForest051G2(data.x,data.z),
-   stage:-1,
-   decoration:null,
-   stump:null
-  };
- }
-
- function stepForest051G2(record){
-  if(record.age<300)return 0;
-  if(record.age<720)return 1;
-  if(record.age<1200)return 2;
-  if(record.age<1800)return 3;
-  if(record.progress<.2)return 4;
-  if(record.progress<.5)return 5;
-  if(record.progress<1)return 6;
-  return 7;
- }
-
- function decorateForest051G2(r,v,data){
-  if(!v?.stump)return;
-
-  const sta
+  for(const item of p.history.slice(0,5)){
+   const line=document.createElement("div");
+   line.style.cssText="font-size:11px;color:#b5cdb8;margi

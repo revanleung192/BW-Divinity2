@@ -1,0 +1,15 @@
+function updateWonderSandbox110(dt,background){
+ if(updateWonderSandbox110.failed)return;
+ try{
+  if(!updateWonderSandbox110.instance){
+   if(background||!document.body||!renderer?.domElement)return;
+   updateWonderSandbox110.instance=createWonderSandbox110();
+  }
+  updateWonderSandbox110.instance.tick(dt,background);
+ }catch(err){
+  updateWonderSandbox110.failed=true;
+  console.error("DIVINITY V1.1.0 sandbox suspended",err);
+  try{updateWonderSandbox110.instance?.shutdown();}catch(ignore){}
+  try{notify("神造沙盒暫停，原生遊戲繼續運作");}catch(ignore){}
+ }
+}

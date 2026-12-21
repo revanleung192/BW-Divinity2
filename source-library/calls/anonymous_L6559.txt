@@ -1,0 +1,12 @@
+Function: anonymous_L6559
+File ID: anonymous_L6559
+Kind: ArrowFunctionExpression
+Lines: 6559-6561
+Parent: startDivinity
+Bytes: 46
+Parts: 1
+
+Direct call names:
+endGrab046
+
+Possible callers by name:

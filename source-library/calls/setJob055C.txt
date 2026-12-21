@@ -1,7 +1,7 @@
 Function: setJob055C
 File ID: setJob055C
 Kind: FunctionDeclaration
-Lines: 33880-33890
+Lines: 34580-34590
 Parent: startDivinity
 Bytes: 265
 Parts: 1

@@ -1,0 +1,12 @@
+Function: anonymous_L35708
+File ID: anonymous_L35708
+Kind: ArrowFunctionExpression
+Lines: 35708-35708
+Parent: restoreEconomy055C
+Bytes: 29
+Parts: 1
+
+Direct call names:
+ledgerRestore055E
+
+Possible callers by name:

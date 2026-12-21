@@ -1,0 +1,8 @@
+function nearest(p){
+  let result=null,best=Infinity;
+  for(const s of structures){
+   const d=dist(s,p);
+   if(d<=s.r+.7&&d<best){result=s;best=d;}
+  }
+  return result;
+ }

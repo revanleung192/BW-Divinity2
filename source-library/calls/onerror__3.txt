@@ -1,8 +1,8 @@
 Function: onerror
 File ID: onerror__3
 Kind: ArrowFunctionExpression
-Lines: 8969-8969
-Parent: anonymous_L8960
+Lines: 9669-9669
+Parent: anonymous_L9660
 Bytes: 52
 Parts: 1
 

@@ -1,0 +1,12 @@
+Function: anonymous_L5610
+File ID: anonymous_L5610
+Kind: ArrowFunctionExpression
+Lines: 5610-5612
+Parent: lightning__2
+Bytes: 86
+Parts: 1
+
+Direct call names:
+.forEach
+
+Possible callers by name:

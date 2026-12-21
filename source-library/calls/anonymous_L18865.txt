@@ -1,0 +1,17 @@
+Function: anonymous_L18865
+File ID: anonymous_L18865
+Kind: ArrowFunctionExpression
+Lines: 18865-18879
+Parent: validateLeisure051G5
+Bytes: 489
+Parts: 1
+
+Direct call names:
+.every
+.includes
+.isFinite
+.isInteger
+.set
+Error
+
+Possible callers by name:

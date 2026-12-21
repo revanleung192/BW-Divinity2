@@ -1,7 +1,7 @@
 Function: updateWildAgent049
 File ID: updateWildAgent049
 Kind: FunctionDeclaration
-Lines: 7843-7939
+Lines: 8543-8639
 Parent: startDivinity
 Bytes: 2404
 Parts: 1

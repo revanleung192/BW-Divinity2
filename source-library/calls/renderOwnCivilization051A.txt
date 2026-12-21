@@ -1,7 +1,7 @@
 Function: renderOwnCivilization051A
 File ID: renderOwnCivilization051A
 Kind: FunctionDeclaration
-Lines: 11455-11542
+Lines: 12155-12242
 Parent: startDivinity
 Bytes: 3452
 Parts: 1

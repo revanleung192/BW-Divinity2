@@ -1,0 +1,13 @@
+Function: anonymous_L10044
+File ID: anonymous_L10044
+Kind: ArrowFunctionExpression
+Lines: 10044-10048
+Parent: updateMemory050
+Bytes: 115
+Parts: 1
+
+Direct call names:
+.now
+notify
+
+Possible callers by name:

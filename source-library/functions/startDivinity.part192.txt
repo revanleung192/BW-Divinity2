@@ -1,96 +1,184 @@
-x,roster,roster));
-    });
-    test("拒絕錯誤部族身份",()=>{
-      const x=clone(leisure);
-      x.people[id].tribe=1;
-      reject(()=>validateLeisure051G5(x,roster,roster));
-    });
-    test("拒絕缺少村民的見證名冊",()=>{
-      const x=clone(witness);
-      x.people.pop();
-      reject(()=>validateWitness052B(x,1,roster));
-    });
-    test("拒絕錯誤信仰身份",()=>{
-      const x=clone(faith);
-      x.people[id].id=0;
-      reject(()=>validateFaith052C(x,1,roster,roster));
-    });
-    test("保留原有固定名冊防護",()=>{
-      reject(()=>validateMeals051G4(meals,roster));
-    });
-    test("親屬關係保護演算",()=>{
-      const relatives=new Map([
-        [0,{}],[1,{}],[2,{}],[3,{}],
-        [4,{origin056B:{mother:0,father:1}}],
-        [5,{origin056B:{mother:0,father:1}}],
-        [6,{origin056B:{mother:4,father:3}}],
-        [7,{origin056B:{mother:0,father:2}}]
-      ]);
-      const lookup=id=>relatives.get(id);
-      require(related056BP1(0,4,lookup),"父母未受保護");
-      require(related056BP1(4,5,lookup),"兄弟姊妹未受保護");
-      require(related056BP1(0,6,lookup),"祖父母未受保護");
-      require(related056BP1(4,7,lookup),"同母親屬未受保護");
-      require(!related056BP1(1,2,lookup),"非親屬被誤判");
-    });
-    test("正式工作名冊未被替換",()=>{
-      require(civ051.people===original&&
-        civ051.people.length===initialLength,
-        "正式名冊出現意外變化");
-    });
-  }catch(e){
-    failed++;
-    lines.push("✗ 測試初始化："+String(e?.message||e));
+mpleted&&housing053C.status[0]){
+   text("落成狀態："+housing053C.status[0],"#e7c88a");
   }
-  lines.push("","通過："+passed+"　失敗："+failed);
-  lines.push("此為資料驗證測試，不代表已完成成年就業。");
-  return {lines,passed,failed};
-}
 
-function showPopulationTest056BP1(){
-  const old=document.getElementById("populationTest056BP1");
-  if(old){old.remove();return;}
-  const result=populationTest056BP1();
-  const overlay=document.createElement("div");
-  overlay.id="populationTest056BP1";
-  overlay.style.cssText=
-    "position:fixed;inset:0;z-index:10000;display:flex;"+
-    "align-items:center;justify-content:center;background:#020b13aa;"+
-    "padding:14px;box-sizing:border-box;pointer-events:auto;";
-  const panel=document.createElement("div");
-  panel.style.cssText=
-    "width:min(490px,96vw);max-height:90vh;overflow:auto;"+
-    "background:linear-gradient(155deg,#1d3c37,#10232c);"+
-    "border:1px solid #d5b77588;border-radius:15px;padding:19px;"+
-    "box-sizing:border-box;color:#d9e9df;font:13px Microsoft JhengHei,sans-serif;";
-  const title=document.createElement("div");
-  title.style.cssText="font-size:18px;color:#efd09a;font-weight:bold;margin-bottom:14px";
-  title.textContent="👥 人口系統相容性測試";
-  const report=document.createElement("pre");
-  report.style.cssText=
-    "white-space:pre-wrap;overflow-wrap:anywhere;background:#081922;"+
-    "border-radius:9px;padding:13px;font:12px/1.95 Consolas,Microsoft JhengHei,monospace;"+
-    "user-select:text;color:"+(result.failed?"#ffc09d":"#a8e2b8");
-  report.textContent=result.lines.join("\n");
-  const actions=document.createElement("div");
-  actions.style.cssText="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px";
-  function button(name,fn){
-    const b=document.createElement("button");
-    b.type="button";b.textContent=name;b.onclick=fn;
-    b.style.cssText=
-      "cursor:pointer;flex:1;padding:10px;border-radius:7px;"+
-      "background:#285045;border:1px solid #668e7b;color:#e0efe1;font-size:13px";
-    actions.appendChild(b);
-    return b;
+  if(housing053C.errors[0]){
+   text("住宅提示："+housing053C.errors[0],"#efae8a");
   }
-  button("下載測試記錄",()=>{
-    const url=URL.createObjectURL(new Blob([report.textContent],{
-      type:"text/plain;charset=utf-8"
-    }));
-    const a=document.createElement("a");
-    a.href=url;a.download="Divinity_056b_P1_Test.txt";
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),10000);
-  });
-  const close=button("關閉",()=>overlay.remove());
-  panel.append(title
+ }
+
+
+// DIVINITY_GROWING_SETTLEMENTS_053D
+
+ const settlement053D={
+  root:new THREE.Group(),
+  signature:"",
+  timer:0,
+  force:true,
+  queue:[],
+  active:null,
+  counts:[0,0],
+  skipped:[0,0],
+  errors:["",""],
+  disabled:false
+ };
+
+ settlement053D.root.name="Growing settlements 053D";
+ scene.add(settlement053D.root);
+
+ const settlementGeometry053D={
+  box:new THREE.BoxGeometry(1,1,1),
+  log:new THREE.CylinderGeometry(.085,.095,.63,7),
+  barrel:new THREE.CylinderGeometry(.205,.195,.51,8),
+  ring:new THREE.CylinderGeometry(.216,.216,.038,8)
+ };
+
+ const settlementMaterials053D={
+  stone:new THREE.MeshStandardMaterial({
+   color:0x968a74,roughness:1,flatShading:true
+  }),
+  soil:new THREE.MeshStandardMaterial({
+   color:0xa78a5c,roughness:1,flatShading:true,
+   side:THREE.DoubleSide,polygonOffset:true,
+   polygonOffsetFactor:-2,polygonOffsetUnits:-2
+  }),
+  wood:new THREE.MeshStandardMaterial({
+   color:0x865634,roughness:1,flatShading:true
+  }),
+  barrel:new THREE.MeshStandardMaterial({
+   color:0x99683c,roughness:1,flatShading:true
+  }),
+  iron:new THREE.MeshStandardMaterial({
+   color:0x5c5a50,roughness:.9,flatShading:true
+  })
+ };
+
+ function stableSettlement053D(x,z){
+  const n=Math.sin(
+   Math.round(x*100)*12.9898+
+   Math.round(z*100)*78.233
+  )*43758.5453;
+
+  return n-Math.floor(n);
+ }
+
+ function localSettlement053D(h,u,v){
+  return {
+   x:h.x+u*Math.cos(h.angle)+v*Math.sin(h.angle),
+   z:h.z-u*Math.sin(h.angle)+v*Math.cos(h.angle)
+  };
+ }
+
+ function propSettlement053D(h,geometry,material,u,v,
+  height,sx=1,sy=1,sz=1){
+  const point=localSettlement053D(h,u,v);
+  const y=terrain(point.x,point.z);
+
+  if(!Number.isFinite(y))return null;
+
+  const m=new THREE.Mesh(
+   settlementGeometry053D[geometry],
+   settlementMaterials053D[material]
+  );
+
+  m.position.set(point.x,y+height,point.z);
+  m.rotation.y=h.angle;
+  m.scale.set(sx,sy,sz);
+
+  m.raycast=()=>{};
+  m.userData.fixed=true;
+  m.userData.settlement053D=true;
+  m.castShadow=geometry!=="box";
+  m.receiveShadow=true;
+
+  settlement053D.root.add(m);
+  return m;
+ }
+
+ function decorateSettlement053D(h){
+  propSettlement053D(h,"box","stone",0,1.34,.115,
+   .90,.23,.35);
+
+  propSettlement053D(h,"box","stone",0,1.66,.070,
+   1.03,.14,.32);
+
+  const variant=Math.floor(stableSettlement053D(h.x,h.z)*4);
+
+  if(variant===0||variant===2){
+   for(let i=0;i<3;i++){
+    const log=propSettlement053D(
+     h,"log","wood",
+     -1.53-(i===1?.17:0),
+     -.21,
+     i===2?.24:.09
+    );
+
+    if(log){
+     log.rotation.order="YXZ";
+     log.rotation.x=Math.PI/2;
+    }
+   }
+  }
+
+  if(variant===1||variant===2){
+   propSettlement053D(h,"barrel","barrel",1.59,.43,.255);
+
+   for(const y of [.105,.385]){
+    propSettlement053D(h,"ring","iron",1.59,.43,y);
+   }
+  }
+ }
+
+ function roadSafe053D(x,z){
+  if(!Number.isFinite(x)||!Number.isFinite(z)||
+     Math.abs(x)>HW-1||Math.abs(z)>HH-1)return false;
+
+  const y=terrain(x,z);
+
+  if(!Number.isFinite(y)||y<.72||y>25)return false;
+
+  return !blocked(x,z,.60);
+ }
+
+ function roadEdge053D(a,b){
+  const d=Math.hypot(a.x-b.x,a.z-b.z);
+  const n=Math.max(1,Math.ceil(d/.36));
+  let previous=terrain(a.x,a.z);
+
+  for(let i=1;i<=n;i++){
+   const f=i/n;
+   const x=a.x+(b.x-a.x)*f;
+   const z=a.z+(b.z-a.z)*f;
+
+   if(!roadSafe053D(x,z))return false;
+
+   const y=terrain(x,z);
+
+   if(Math.abs(y-previous)>.22)return false;
+   previous=y;
+  }
+
+  return true;
+ }
+
+ function buildRibbon053D(points,width=.80){
+  if(points.length<2)return false;
+
+  const samples=[];
+
+  for(let i=1;i<points.length;i++){
+   const a=points[i-1],b=points[i];
+   const distance=Math.hypot(b.x-a.x,b.z-a.z);
+
+   if(distance<.001)continue;
+
+   const count=Math.max(1,Math.ceil(distance/.44));
+
+   for(let j=0;j<count;j++){
+    const f=j/count;
+
+    samples.push({
+     x:a.x+(b.x-a.x)*f,
+     z:a.z+(b.z-a.z)*f
+    });
+   

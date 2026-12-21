@@ -1,178 +1,149 @@
-nst hour=hour051();
-
-  if(hour<7||hour>=18)return;
-  if(!home051G3.ready)return;
-
-  const homes=home051G3.houses.filter(h=>h.tribe===tribe);
-  const added=homes.filter(h=>h.dynamic053C);
-
-  if(!added.length)return;
-
-  const records=Array.from(home051G3.records.values()).filter(r=>
-   r.p.tribe===tribe
-  );
-
-  for(const r of records){
-   if(r.house||!residentAvailable053C(r))continue;
-
-   const a=r.p.agent;
-
-   const candidates=homes.filter(h=>
-    freeBed054H(h)>0
-   ).sort((u,v)=>
-    u.residents.length-v.residents.length||
-    Math.hypot(a.x-u.x,a.z-u.z)-
-    Math.hypot(a.x-v.x,a.z-v.z)
-   );
-
-   if(candidates.length){
-    moveResident053C(r,candidates[0]);
-   }
-  }
-
-  if(records.some(r=>!r.house))return;
-
-  const dest=added.filter(h=>freeBed054H(h)>0).sort((a,b)=>
-   a.residents.length-b.residents.length
-  )[0];
-
-  if(!dest||freeBed054H(dest)<=0)return;
-
-  const sources=homes.filter(h=>
-   h!==dest&&h.residents.length>=dest.residents.length+2
-  ).sort((a,b)=>b.residents.length-a.residents.length);
-
-  for(const source of sources){
-   const candidate=source.residents.filter(r=>
-    residentAvailable053C(r)&&
-    !housing053C.transferred.has(r)&&!keepCouple054B(r)
-   ).sort((a,b)=>
-    Math.hypot(a.p.agent.x-dest.x,a.p.agent.z-dest.z)-
-    Math.hypot(b.p.agent.x-dest.x,b.p.agent.z-dest.z)
-   )[0];
-
-   if(candidate&&moveResident053C(candidate,dest)){
-    housing053C.transferred.add(candidate);
-    break;
-   }
+.hidden;
+   head.textContent="🏘️ 村莊建築 · V0.6.1 "+(body.hidden?"＋":"－");
+   if(!body.hidden)refreshPanel061();
+  };
+  body.append(info,retry);
+  root.append(head,body);
+  for(const name of ["pointerdown","pointerup","mousedown","mouseup","click","wheel"])
+   root.addEventListener(name,e=>e.stopPropagation());
+  document.body.append(root);
+  village061.ui={root,info,retry};
+ }
+ const lines=["玩家文明設施",village061.config.mode,""];
+ for(const kind of ["factory","ranch","cemetery"]){
+  const key="0:"+kind;
+  const p=village061.reservations.get(key);
+  let existing=null;
+  if(kind==="factory"&&typeof industry057!=="undefined")
+   existing=industry057.records&&industry057.records[0];
+  if(kind==="ranch"&&typeof village058!=="undefined")
+   existing=village058.ranches&&village058.ranches[0];
+  if(kind==="cemetery")existing=village061.cemeteries[0];
+  const actual=point061(existing);
+  const err=village061.errors[0].get(kind);
+  const label=specs061[kind].label;
+  if(existing&&actual){
+   lines.push(label+"：有建築記錄");
+   lines.push("座標 "+actual.x.toFixed(1)+", "+actual.z.toFixed(1));
+  }else if(p){
+   lines.push(label+"：已選址，待確認");
+  }else{
+   lines.push(label+"："+(err||"等待初始化"));
   }
  }
-
- function canFinish053C(site){
-  if(!site||!Number.isFinite(site.x)||
-     !Number.isFinite(site.z)||!Number.isFinite(site.angle)){
-   return "住宅位置資料無效";
-  }
-
-  const y=terrain(site.x,site.z);
-
-  if(!Number.isFinite(y)||y<.52||y>25){
-   return "住宅地形不適合";
-  }
-
-  for(const o of obstacles){
-   if(Math.hypot(o.x-site.x,o.z-site.z)<
-      2.28+o.r+.03){
-    return "住宅範圍有其他障礙物";
-   }
-  }
-
-  const x=site.x+Math.sin(site.angle)*3.38;
-  const z=site.z+Math.cos(site.angle)*3.38;
-
-  if(!walkable051A(x,z,.32)){
-   return "住宅正門通道受到阻擋";
-  }
-
-  for(const a of agents){
-   if(!a||a.sleeping051G3||a.grabbed046||
-      !Number.isFinite(a.x)||!Number.isFinite(a.z))continue;
-
-   const radius=Number.isFinite(a.radius)?a.radius:.40;
-
-   if(Math.hypot(a.x-site.x,a.z-site.z)<
-      2.28+Math.max(.36,radius)+.06){
-    return "等待住宅範圍內的活動實體離開";
-   }
-  }
-
-  if(grab046.held||force047.flight){
-   return "等待神之手操作完成";
-  }
-
-  return "";
+ const c=village061.cemeteries[0];
+ if(c){
+  lines.push("");
+  lines.push("預留墓位："+c.sites.length);
+  lines.push("死亡接駁：尚未啟用");
  }
+ village061.ui.retry.disabled=!!c;
+ village061.ui.info.textContent=lines.join("\n");
+}
 
- function hideConstructionMarker053C(tribe){
-  for(const field of ["marker","markers"]){
-   const m=expansion053[field]?.[tribe];
-
-   if(m&&m.isObject3D){
-    m.visible=false;
-   }
-  }
-
+function boot061(){
+    startVillage062A();
+    return;
+  
+ if(village061.active||!instant059.started||!worldReady059())return;
+ village061.active=true;
+ const epoch=village061.epoch;
+ let tribe=0;
+ function next(){
+  if(epoch!==village061.epoch)return;
   try{
-   drawMarker053(tribe);
+   if(!village061.cemeteries[tribe]){
+    village061.attempts[tribe]++;
+    cemetery061(tribe);
+   }
+   refreshPanel061();
   }catch(e){
-   console.warn("住宅工地標記清理",e);
+   console.warn("DIVINITY 061 initialization",e);
   }
+  tribe++;
+  if(tribe<2)requestAnimationFrame(next);
  }
+ requestAnimationFrame(next);
+}
 
- function finishHouse053C(tribe){
-  const pr=build053B.projects[tribe];
-  const site=supply053A.sites[tribe];
-  const plan=expansion053.plans[tribe];
+function reset061(){
+    resetVillage062A();
+  
+ village061.epoch++;
+ village061.active=false;
+ village061.reservations.clear();
+ for(let i=0;i<2;i++){
+  const c=village061.cemeteries[i];
+  if(c&&c.root.parent)c.root.parent.remove(c.root);
+  village061.cemeteries[i]=null;
+  village061.errors[i].clear();
+  village061.attempts[i]=0;
+ }
+ if(village061.geometries){
+  for(const geo of Object.values(village061.geometries))geo.dispose();
+  village061.geometries=null;
+ }
+ for(const m of village061.materials.values())m.dispose();
+ village061.materials.clear();
+ if(village061.ui)village061.ui.root.remove();
+ village061.ui=null;
+}
 
-  if(!pr||!pr.completed||!site||!plan||
-     pr.site!==site||
-     pr.seconds<build053B.seconds||
-     site.wood!==12)return;
 
-  if(Math.hypot(plan.x-site.x,plan.z-site.z)>.01){
-   housing053C.status[tribe]="工地與住宅計劃位置不一致";
-   return;
-  }
+ 
+// DIVINITY_INITIAL_BUILDINGS_062A
+const village062A={
+ factories:[null,null],
+ busy:false,
+ complete:false,
+ attempts:0,
+ errors:[new Map(),new Map()],
+ panel:null,
+ nextCheck:0
+};
 
-  if(Array.from(supply053A.jobs.values()).some(j=>
-   j.tribe===tribe
-  )){
-   housing053C.status[tribe]="等待最後一項搬運任務完成";
-   return;
-  }
+function getLot062A(tribe,kind){
+ const p=initialLots062A.find(
+  v=>v.tribe===tribe&&v.kind===kind);
+ if(!p)return null;
+ const result={...p,y:terrain(p.x,p.z)};
+ village061.reservations.set(tribe+":"+kind,result);
+ return result;
+}
 
-  const reason=canFinish053C(site);
+function fixed062A(root){
+ root.userData.fixed=true;
+ root.userData.initialBuilding062A=true;
+ root.traverse(o=>{
+  if(o.isMesh)o.userData.fixed=true;
+ });
+ root.updateMatrixWorld(true);
+}
 
-  if(reason){
-   housing053C.status[tribe]=reason;
-   return;
-  }
+function factory062A(tribe){
+ let r=village062A.factories[tribe];
+ if(r&&r.root){
+  if(!r.root.parent)scene.add(r.root);
+  return r;
+ }
+ const p=getLot062A(tribe,"factory");
+ if(!p)throw Error("未能配置建築廠乾土地皮");
+ const anchor={
+  x:p.x,z:p.z,tribe,
+  angle:p.yaw,wood:0,stone:0,
+  initial062A:true
+ };
+ r=makeFactory057(anchor,tribe,p);
+ if(!r||!r.root)throw Error("建築廠模型建立失敗");
+ r.root.name="V062a 初始常設建築廠";
+ fixed062A(r.root);
+ for(const m of r.logs||[])m.visible=false;
+ for(const m of r.stones||[])m.visible=false;
+ village062A.factories[tribe]=r;
+ return r;
+}
 
-  housing053C.processing=true;
-
-  let entry=null;
-  let registered=false;
-
-  try{
-   entry=createPermanent053C({
-    tribe,x:site.x,z:site.z,angle:site.angle
-   });
-
-   rebuildNavigation();
-
-   registered=true;
-entry.h.completedHour053D=((hour051()%24)+24)%24;
-settlement053D.force=true;
-
-   destroyBuild053B(tribe);
-   removeSupplyVisual053A(site);
-
-   supply053A.sites[tribe]=null;
-   expansion053.plans[tribe]=null;
-
-   if(tribe===0)supply053A.early=false;
-
-   hideConstructionMarker053C(tribe);
-
-   if(expansion053.next&&
-      Number.isFinite(expansion0
+function ranch062A(tribe){
+ let r=village058.ranches[tribe];
+ if(r&&r.root){
+  if(!r.root.pa

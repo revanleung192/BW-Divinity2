@@ -1,9 +1,9 @@
 Function: animate
 File ID: animate
 Kind: FunctionDeclaration
-Lines: 5117-5273
+Lines: 5816-5973
 Parent: startDivinity
-Bytes: 2742
+Bytes: 2788
 Parts: 1
 
 Direct call names:
@@ -62,6 +62,7 @@ updateSupply053A
 updateTimber051G1
 updateVillage051G6
 updateWildlife049
+updateWonderSandbox110
 
 Possible callers by name:
 simulate

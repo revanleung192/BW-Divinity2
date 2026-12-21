@@ -1,7 +1,7 @@
 Function: fishingVisual051C
 File ID: fishingVisual051C
 Kind: FunctionDeclaration
-Lines: 12887-12928
+Lines: 13587-13628
 Parent: startDivinity
 Bytes: 1088
 Parts: 1

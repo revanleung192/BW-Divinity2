@@ -1,159 +1,131 @@
-pot(item.x-store.x,item.z-store.z)<=1.45;
- }
-
- function normalizeFish051D(tribe){
-  const food=Math.max(0,Math.floor(food051(tribe)));
-  storage051D.fish[tribe]=Math.max(0,Math.min(
-   Math.floor(storage051D.fish[tribe]||0),
-   Math.floor(food/2)
-  ));
-  return storage051D.fish[tribe];
- }
-
- function refreshStore051D(){
-  for(let i=0;i<2;i++){
-   const store=storage051D.sites[i];
-   if(!store)continue;
-
-   const fish=normalizeFish051D(i);
-   const grainFood=Math.max(0,food051(i)-fish*2);
-   const wood=Math.max(0,civ051.stocks[i].wood);
-   const stone=0;
-   const ratio=Math.min(1,grainFood/500);
-
-   store.grain.visible=grainFood>0;
-   store.grain.scale.set(
-    .23+.77*Math.pow(ratio,.32),
-    .09+.91*Math.pow(ratio,.61),
-    .23+.77*Math.pow(ratio,.32)
-   );
-
-   const logCount=wood>0?Math.min(30,Math.ceil(wood/5)):0;
-   store.logs.forEach((pieces,n)=>{
-    for(const m of pieces)m.visible=n<logCount;
-   });
-
-   const stoneCount=stone>0?Math.min(24,Math.ceil(stone/5)):0;
-
-   store.stonePile.forEach((m,n)=>{
-    m.visible=n<stoneCount;
-   });
-
-   const fishCount=fish>0?Math.min(9,Math.ceil(fish/3)):0;
-   store.fishModels.forEach((m,n)=>{
-    m.visible=n<fishCount;
-   });
+ion adultPrepare056B(data){
+  const s=adultState056B();
+  const members=data?.adult056B?.members||[];
+  while(s.members.length)
+    adultRemove056B(s.members.at(-1));
+  for(const m of members){
+    const p=adultCreate056B(m.origin,m.agent,data.people[m.id].job);
+    if(p.id!==m.id)throw Error("新增人口恢復順序不一致。");
   }
- }
+  syncLife051G();
+  syncMeals051G4();
+  syncLeisure051G5();
+  syncEmotion052();
+  s.timer=0;
+  s.error="";
+  s.stopped=false;
+}
 
- function manualDelivery051D(){
-  if(grab046.held||force047.flight)return;
+function adultPromote056B(c){
+  const s=adultState056B();
+  const w=lifeWorld054E();
+  const g=getGeneration054B();
+  const h=home051G3.houses.find(h=>
+    h.key===c.home&&h.tribe===c.tribe
+  );
+  if(!h||h.residents.length>=h.capacity)return false;
+  const door=entrance054E(h,c);
+  if(!door||nearestCell(door.x,door.z,.42)<0)return false;
+  if(agents.some(a=>Math.hypot(a.x-door.x,a.z-door.z)<
+    (a.radius||.42)+.45))return false;
+  const index=w.children.indexOf(c);
+  if(index<0||childAge054E(c)<18)return false;
 
-  for(let i=looseCrops046.length-1;i>=0;i--){
-   const item=looseCrops046[i];
-
-   if(!isLooseFood051A(item)||
-      handBusyItem051A(item)||
-      logistics051A.claims.has(item))continue;
-
-   for(let tribe=0;tribe<2;tribe++){
-    const store=storage051D.sites[tribe];
-
-    if(!store||!inStore051D(item,store))continue;
-
-    const foodBeforeInfluence052A=Number(state.food);
-const ok=deliver051A(item,tribe);
-if(ok)deliveredGift052A(item,tribe,store,foodBeforeInfluence052A);
-
-    if(ok){
-     if(tribe===0){
-      notify("🏛️ "+resourceText051C(item)+
-       " 已存入中央倉庫，"+deliveryText051C(item));
-     }else{
-      notify("已向另一個部族交付資源");
-     }
-     refreshStore051D();
-    }
-    break;
-   }
-  }
- }
-
- function pickupPosition051D(store){
-  for(const d of [0,.65,1.2,1.8,2.4]){
-   for(const side of [0,.8,-.8,1.6,-1.6,2.4,-2.4]){
-    const x=store.pickupX+store.dx*d+store.dz*side;
-    const z=store.pickupZ+store.dz*d-store.dx*side;
-
-    if(!walkable051A(x,z,.24))continue;
-    if(insideFarm(x,z,.3))continue;
-    if(storage051D.sites.some(s=>s&&inStore051D({x,z},s)))continue;
-
-    if(looseCrops046.some(o=>
-     Number.isFinite(o.x)&&Math.hypot(o.x-x,o.z-z)<.68
-    ))continue;
-
-    return {x,z};
-   }
-  }
-  return null;
- }
-
- function unavailable051D(item){
-  const until=storage051D.withdrawn.get(item)||0;
-  return until>storage051D.time;
- }
-
- function withdrawStore051D(kind){
-if(arguments.length&&Array.from(arguments).includes("stone"))return false;
-
-  const store=storage051D.sites[0];
-
-  if(!store){
-   notify("尚未建立中央倉庫。");return;
-  }
-
-  if(grab046.held||force047.flight){
-   notify("請先完成神之手目前的操作。");return;
-  }
-
-  const stock=civ051.stocks[0];
-  const food=food051(0);
-  const fish=normalizeFish051D(0);
-
-  if((kind==="grain"&&Math.floor(food)-fish*2<1)||
-     (kind==="wood"&&stock.wood<1)||
-     (kind==="stone"&&stock.stone<1)||
-     (kind==="fish"&&(fish<1||food<2))){
-   notify("中央倉庫沒有足夠的指定資源。");
-   return;
-  }
-
-  const pos=pickupPosition051D(store);
-
-  if(!pos){
-   notify("倉庫出口暫時沒有足夠空間。");
-   return;
-  }
-
-  const previous=looseCrops046.length;
-  let item=null;
-
+  const backup=captureWorld050();
+  validateWorld050(backup);
+  const job=adultJob056B(c.tribe);
   try{
-   if(kind==="grain"){
-    makeWheat051B(pos.x,pos.z);
-    item=looseCrops046[looseCrops046.length-1];
-   }else if(kind==="wood"){
-    item=makeLog051B(pos.x,pos.z);
-   }else if(kind==="stone"||kind==="fish"){
-    item=makeSpecial051C(kind,pos.x,pos.z);
-   }else return;
+    const p=adultCreate056B(c,{
+      x:door.x,z:door.z,rotation:[0,h.angle||0,0]
+    },job);
+    const life=createLife054B(p);
+    life.sex=c.sex;
+    life.initialAge=18;
+    life.birthday=c.bornDay%30;
+    life.partner=null;
+    life.family=null;
+    life.origin056B={...c};
+    g.people.set(String(p.id),life);
 
-   if(!item||!item.g||looseCrops046.length!==previous+1||
-      !looseCrops046.includes(item)){
-    throw Error("物件建立失敗");
-   }
+    const old=w.models.get(c.id);
+    if(old?.root?.parent)old.root.parent.remove(old.root);
+    w.models.delete(c.id);
+    w.children.splice(index,1);
+    const remaining=w.children.filter(k=>k.family===c.family);
+    if(remaining.length){
+      w.lastBirth.set(c.family,Math.max(...remaining.map(k=>k.bornDay)));
+    }else{
+      w.lastBirth.delete(c.family);
+    }
 
-   storage051D.withdrawn.set(item,storage051D.time+45);
+    const r=createRecord051G3(p,p.id);
+    r.house=h;
+    h.residents.push(r);
+    home051G3.records.set(p,r);
+    home051G3.peopleByAgent.set(p.agent,r);
 
-   if(kind==="grain")state.food=fo
+    syncLife051G();
+    syncMeals051G4();
+    syncLeisure051G5();
+    syncEmotion052();
+    witnessRecord052B(p);
+    recordFaith052C(p);
+    updateEquipment051B(p);
+    updateLights051G3(true);
+
+    const test=captureWorld050();
+    validateWorld050(test);
+    if(test.civilization051.people.length!==civ051.people.length)
+      throw Error("成年後工作名冊保存不完整。");
+    if(test.civilization051.adult056B?.members.length!==s.members.length)
+      throw Error("新增人口記錄保存不完整。");
+    recordNewLife054E(c.tribe,
+      "🎓 "+c.name+" 已經成年，成為"+jobs051[p.job].name+"。",
+      [p]);
+    return true;
+  }catch(e){
+    try{
+      applyWorld050(backup);
+    }catch(rollback){
+      state.paused=true;
+      throw Error("成年轉換及回復失敗，請重新載入原有備份："+rollback.message);
+    }
+    throw Error("成年轉換未能通過驗證，已嘗試回復："+e.message);
+  }
+}
+
+function adultUpdate056B(dt){
+  const s=adultState056B();
+  if(s.busy||s.stopped||state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||!home051G3.ready||
+     !getGeneration054B().ready||memory050.open)return;
+  s.timer+=Math.min(dt,.2);
+  if(s.timer<3)return;
+  s.timer=0;
+  const h=hour051();
+  if(h<7||h>=18||!safeWorld050()||s.members.length>=128)return;
+  const list=lifeWorld054E().children.filter(c=>childAge054E(c)>=18);
+  if(!list.length)return;
+  s.busy=true;
+  try{
+    for(const c of list){
+      if(adultPromote056B(c))break;
+    }
+  }catch(e){
+    s.error=String(e?.message||e);
+    s.stopped=true;
+    console.error("DIVINITY Adult Employment",e);
+    try{notify("⚠ 成年轉換暫停，請查看職業管理面板。")}catch(_){}
+  }finally{
+    s.busy=false;
+  }
+}
+
+function adultInfo056B(root){
+  const s=adultState056B();
+  const w=lifeWorld054E();
+  const g=getGeneration054B();
+  const people=civ051.people.filter(p=>p.tribe===0);
+  const kids=w.children.filter(c=>c.tribe===0);
+  const young=kids.filter(c=>childAge054E(c)<18);
+  const waiting=kids.length-young.len

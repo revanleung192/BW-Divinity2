@@ -1,7 +1,7 @@
 Function: ledgerValid055E
 File ID: ledgerValid055E
 Kind: FunctionDeclaration
-Lines: 33450-33472
+Lines: 34150-34172
 Parent: startDivinity
 Bytes: 823
 Parts: 1
@@ -13,7 +13,7 @@ Direct call names:
 .max
 
 Possible callers by name:
-anonymous_L33584
+anonymous_L34284
 ledgerClose055E
 ledgerPanel055E
 ledgerRestore055E

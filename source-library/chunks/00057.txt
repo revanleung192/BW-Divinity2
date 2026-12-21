@@ -1,153 +1,113 @@
-te.time)||0,
-  hudTimer:0,showBadges:false,
-  stocks:[
-   {wood:100,stone:0},
-   {wood:0,stone:0}
-  ]
- };
-
- const villages051=[
-  villages.find(v=>v.faction==="player")||villages[0],
-  villages.find(v=>v.faction==="enemy")||villages[1]
- ];
-
- const factionNames051=["曙光部族","赤日部族"];
-
- function tribeOf051(a){
-  if(a.faction==="player")return 0;
-  if(a.faction==="enemy")return 1;
-  if(a.village&&a.village===villages051[0])return 0;
-  if(a.village&&a.village===villages051[1])return 1;
-
-  const d0=Math.hypot(
-   a.x-villages051[0].x,a.z-villages051[0].z
-  );
-  const d1=Math.hypot(
-   a.x-villages051[1].x,a.z-villages051[1].z
-  );
-  return d0<=d1?0:1;
- }
-
- const counts051=[0,0];
-
- humans050.forEach((a,i)=>{
-  const tribe=tribeOf051(a);
-  const order=counts051[tribe]++;
-  const job=[0,1,3,4,5,7,0,1,4,3,5,6,0,1,4,7,0,3,5,6,1,4,0,7][order%24];
-
-  const p={
-   agent:a,
-   id:i,
-   tribe,job,
-   name:names051[i]||"村民 "+(i+1),
-   hunger:80+(i*7)%19,
-   energy:78+(i*11)%21,
-   activity:"自由活動",
-   lastMeal:-1,
-   badge:null
-  };
-
-  civ051.people.push(p);
- });
-
- function food051(tribe){
-  return tribe===0?Number(state.food)||0:
-   Number(foodByFaction.enemy)||0;
- }
-
- function eat051(p){
-  const food=food051(p.tribe);
-  if(food<1)return false;
-
-  if(p.tribe===0){
-   state.food=Math.max(0,food-1);
-  }else{
-   foodByFaction.enemy=Math.max(0,food-1);
+");
   }
-  p.hunger=Math.min(100,p.hunger+28);
-  return true;
- }
 
- function hour051(){
-  return ((Number(state.time)%24)+24)%24;
- }
+  invariant050(finite050(d.enemyFood,0,1e12),"敵方糧食資料無效。");
+  invariant050(typeof d.hand==="boolean","神之手設定無效。");
 
- function schedule051(p,h){
-  const a=p.agent;
-  if(a.grabbed046)return "被神之手拿起";
-  if(a.recovering047)return "跌倒恢復";
-  if(Number.isFinite(a.health)&&a.health<=0)return "失去活動能力";
-  if(h>=21||h<5)return "睡眠時段";
-  if(p.energy<15)return "疲倦休息";
-  if(p.hunger<20)return "尋找食物";
+  for(const k of mindKeys050){
+   invariant050(finite050(d.mind[k],-1,1e12),
+    "神獸狀態無效："+k);
+  }
 
-  if(h<6)return "起床";
-  if(h<7)return "早餐";
-  if(h<12)return p.job===7?"自由活動":"上午工作時段";
-  if(h<13)return "午餐";
-  if(h<17)return p.job===7?"自由活動":"下午工作時段";
-  if(h<18)return "收工";
-  if(h<19)return "晚餐";
-  return p.job===6?"祈禱時段":"自由活動";
- }
+  function checkAgent(a){
+   invariant050(a&&finite050(a.x,-HW,HW)&&finite050(a.z,-HH,HH)&&
+    validVector050(a.rotation),"角色位置或朝向無效。");
+  }
 
- function simulatePerson051(p,elapsed,h){
-  const a=p.agent;
-  p.activity=schedule051(p,h);
+  checkAgent(d.beast);
+  invariant050(Array.isArray(d.humans)&&
+   d.humans.length===humans050.length,"村民人數不一致。");
+  d.humans.forEach(checkAgent);
 
-  if(a.grabbed046||a.recovering047)return;
-  if(Number.isFinite(a.health)&&a.health<=0)return;
+  invariant050(Array.isArray(d.farms)&&d.farms.length===farms.length,
+   "農田數量不兼容。");
 
-  const sleep=h>=21||h<5;
-  const work=(h>=7&&h<12)||(h>=13&&h<17);
-  const resting=sleep||p.energy<15;
-
-  const hungerRate=sleep?.65:work&&p.job!==7?2.6:1.65;
-  const energyRate=sleep?9.7:
-   resting?6.5:work&&p.job!==7?-5.1:
-   h>=12&&h<13?2.4:-1.1;
-
-  p.hunger=Math.max(0,p.hunger-hungerRate*elapsed);
-  p.energy=Math.max(0,Math.min(100,p.energy+energyRate*elapsed));
-
-  
-    // DIVINITY 051G4: meals handled by physical store visits.
-    const mealRecordLocal051G4=mealRecord051G4(p);
-    const mealStatusLocal051G4=mealStatus051G4(mealRecordLocal051G4);
-    if(mealStatusLocal051G4)p.activity=mealStatusLocal051G4;
+  d.farms.forEach((s,i)=>{
+   const f=farms[i];
+   invariant050(finite050(s.x,-HW,HW)&&finite050(s.z,-HH,HH)&&
+    Math.hypot(f.x-s.x,f.z-s.z)<.25,"農田位置不一致。");
+   for(const k of ["growth","health","water"]){
+    invariant050(finite050(s[k],0,1),"農田數值無效。");
    }
+   invariant050(finite050(s.ripe,0,1000000),"成熟時間無效。");
+   invariant050(Array.isArray(s.picked)&&s.picked.length<=24&&
+    s.picked.every(n=>Number.isInteger(n)&&n>=0&&n<24),
+    "農作物索引無效。");
+  });
 
- const badgeMaterials051=jobs051.map(j=>
-  new THREE.MeshBasicMaterial({color:j.color})
- );
+  invariant050(d.batches&&typeof d.batches==="object",
+   "缺少自然物件資料。");
 
- const badgeGeometry051=new THREE.OctahedronGeometry(.09,0);
+  for(const [k,b] of Object.entries(batches050)){
+   const saved=d.batches[k];
+   invariant050(saved&&Number.isInteger(saved.count)&&
+    saved.count>=0&&saved.count<=b.instanceMatrix.count,
+    "物件容量不兼容："+k);
+   invariant050(Array.isArray(saved.matrix)&&
+    saved.matrix.length===saved.count*16&&
+    saved.matrix.every(n=>finite050(n,-100000,100000)),
+    "模型矩陣錯誤："+k);
+   for(let i=0;i<saved.count;i++){
+    const m=i*16;
+    invariant050(
+     Math.abs(saved.matrix[m+12])<=HW+5&&
+     Math.abs(saved.matrix[m+14])<=HH+5&&
+     Math.abs(saved.matrix[m+13])<1000&&
+     Math.abs(saved.matrix[m+15]-1)<.01,
+     "模型的位置資料超出世界範圍："+k
+    );
+   }
+  }
 
- for(const p of civ051.people){
-  const marker=new THREE.Mesh(
-   badgeGeometry051,badgeMaterials051[p.job]
-  );
-  marker.visible=false;
-  scene.add(marker);
-  p.badge=marker;
+  invariant050(Array.isArray(d.objects)&&d.objects.length<=30000,
+   "自然障礙資料過多或無效。");
 
-  const box=new THREE.Box3().setFromObject(p.agent.g);
-  const height=box.max.y-box.min.y;
-  p.height=Number.isFinite(height)&&height>0&&height<8?
-   height:1.6;
- }
+  const treeCount=d.objects.filter(o=>o.type==="tree").length;
+  const rockCount=d.objects.filter(o=>o.type==="rock").length;
 
- const panel051=document.createElement("div");
- panel051.id="civilization051";
- panel051.style.cssText=
-  "display:none;position:fixed;right:18px;top:50%;"+
-  "transform:translateY(-50%);width:min(345px,93vw);"+
-  "max-height:87vh;overflow:auto;z-index:110;"+
-  "pointer-events:auto;background:#122a24f5;"+
-  "border:1px solid #d6b77880;border-radius:15px;"+
-  "padding:18px;color:#dfebd7;font-size:12px;"+
-  "font-family:Microsoft JhengHei,sans-serif;"+
-  "box-shadow:0 12px 42px #0007;line-height:1.65;";
+  invariant050(treeCount===d.batches.trunks.count,
+   "樹木及樹幹數量不一致。");
+  invariant050(treeCount===d.batches.pines.count+d.batches.leaves.count,
+   "樹木及樹冠數量不一致。");
+  invariant050(rockCount===d.batches.rocks.count,
+   "岩石模型數量不一致。");
 
- panel051.innerHTML=`
-  <
+  for(const o of d.objects){
+   invariant050(["tree","rock"].includes(o.type)&&
+    finite050(o.x,-HW,HW)&&finite050(o.z,-HH,HH)&&
+    finite050(o.r,.001,30),"障礙物資料無效。");
+  }
+
+  invariant050(Array.isArray(d.nature.flowers)&&
+   d.nature.flowers.length===nature048.flowers.length,
+   "野花數量與目前世界不同。");
+
+  d.nature.flowers.forEach((f,i)=>{
+   invariant050(finite050(f.x,-HW,HW)&&finite050(f.z,-HH,HH)&&
+    f.kind===nature048.flowers[i].kind&&
+    validVector050(f.position)&&validVector050(f.rotation),
+    "野花資料不兼容。");
+  });
+
+  invariant050(Array.isArray(d.nature.youngTrees)&&
+   d.nature.youngTrees.length<=32,"樹苗資料無效。");
+
+  for(const t of d.nature.youngTrees){
+   invariant050(Number.isInteger(t.obstacle)&&
+    d.objects[t.obstacle]?.type==="tree"&&
+    finite050(t.progress,0,1)&&finite050(t.x,-HW,HW)&&
+    finite050(t.z,-HH,HH)&&finite050(t.ground,-100,500),
+    "樹苗位置或成長資料無效。");
+   invariant050(Array.isArray(t.parts)&&t.parts.length===2,
+    "樹苗模型資料無效。");
+   for(const p of t.parts){
+    invariant050(["trunks","pines","leaves"].includes(p.batch)&&
+     Number.isInteger(p.index)&&p.index>=0&&
+     p.index<d.batches[p.batch].count&&
+     Array.isArray(p.matrix)&&p.matrix.length===16&&
+     p.matrix.every(n=>finite050(n,-10000,10000)),
+     "樹苗矩陣無效。");
+   }
+  }
+
+  for(const k of ["time","seed","totalBorn","f

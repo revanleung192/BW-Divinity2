@@ -1,7 +1,7 @@
 Function: scoreB06
 File ID: scoreB06
 Kind: FunctionDeclaration
-Lines: 25432-25451
+Lines: 26132-26151
 Parent: startDivinity
 Bytes: 501
 Parts: 1

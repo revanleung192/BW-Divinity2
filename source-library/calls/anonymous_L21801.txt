@@ -1,0 +1,12 @@
+Function: anonymous_L21801
+File ID: anonymous_L21801
+Kind: ArrowFunctionExpression
+Lines: 21801-21819
+Parent: observeKey
+Bytes: 448
+Parts: 1
+
+Direct call names:
+requestAnimationFrame
+
+Possible callers by name:

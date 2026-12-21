@@ -1,0 +1,14 @@
+Function: isCanvas
+File ID: isCanvas
+Kind: ArrowFunctionExpression
+Lines: 5702-5702
+Parent: createWonderSandbox110
+Bytes: 20
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+pointerDown
+pointerMove
+shieldInput

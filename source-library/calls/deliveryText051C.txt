@@ -1,7 +1,7 @@
 Function: deliveryText051C
 File ID: deliveryText051C
 Kind: FunctionDeclaration
-Lines: 12813-12818
+Lines: 13513-13518
 Parent: startDivinity
 Bytes: 201
 Parts: 1

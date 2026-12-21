@@ -1,7 +1,7 @@
 Function: snapshotEmotions052
 File ID: snapshotEmotions052
 Kind: FunctionDeclaration
-Lines: 19272-19294
+Lines: 19972-19994
 Parent: startDivinity
 Bytes: 597
 Parts: 1

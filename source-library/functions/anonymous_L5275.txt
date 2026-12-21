@@ -1,8 +1,7 @@
-()=>{
-
- camera.aspect=innerWidth/innerHeight;
-
- camera.updateProjectionMatrix();
-
- renderer.setSize(innerWidth,innerHeight);
-}
+o=>{
+    if(!o.material)return;
+    o.castShadow=false;
+    o.material.transparent=true;
+    o.material.opacity=.53;
+    o.material.depthWrite=false;
+   }

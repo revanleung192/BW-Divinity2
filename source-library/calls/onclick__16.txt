@@ -1,13 +1,18 @@
 Function: onclick
 File ID: onclick__16
 Kind: ArrowFunctionExpression
-Lines: 28331-28334
-Parent: refreshPanel061
-Bytes: 79
+Lines: 26238-26247
+Parent: mount
+Bytes: 257
 Parts: 1
 
 Direct call names:
-cemetery061
-refreshPanel061
+.readB05
+.refreshB05
+.stopPropagation
+.warn
+.writeB05
+divinity100B04
+refresh
 
 Possible callers by name:

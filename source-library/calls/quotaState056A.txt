@@ -1,7 +1,7 @@
 Function: quotaState056A
 File ID: quotaState056A
 Kind: FunctionDeclaration
-Lines: 34456-34468
+Lines: 34941-34953
 Parent: startDivinity
 Bytes: 254
 Parts: 1
@@ -15,7 +15,7 @@ quotaPeople056A
 Possible callers by name:
 adjustWork055C
 adultJob056B
-onclick__21
+onclick__25
 overviewEconomy055C
 quotaOpen056A
 quotaPanel056A

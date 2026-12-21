@@ -1,13 +1,12 @@
 Function: anonymous_L20830
 File ID: anonymous_L20830
 Kind: ArrowFunctionExpression
-Lines: 20830-20843
-Parent: restoreWitness052B
-Bytes: 266
+Lines: 20830-20834
+Parent: originalMemories052B
+Bytes: 71
 Parts: 1
 
 Direct call names:
-.map
-witnessRecord052B
+renderLife051G
 
 Possible callers by name:

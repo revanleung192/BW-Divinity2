@@ -1,7 +1,7 @@
 Function: instancePos046
 File ID: instancePos046
 Kind: FunctionDeclaration
-Lines: 5321-5324
+Lines: 6021-6024
 Parent: startDivinity
 Bytes: 129
 Parts: 1

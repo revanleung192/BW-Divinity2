@@ -1,135 +1,147 @@
-049()*Math.PI*2;
-  const radius=40+rand049()*45;
-  x=v.x+Math.cos(angle)*radius;
-  z=v.z+Math.sin(angle)*radius;
- }
+));
+  natureRoot048.add(g);
+  g.name="天然岩石泉源";
 
- if(kind!=="fish"&&kind!=="bird"){
-  if(nearVillage(x,z,32))continue;
-  if(kind==="cow"||kind==="sheep"){
-   if(attempt<120&&terrain(x,z)>8)continue;
-  }
- }
- if(kind==="bird"&&attempt<110&&terrain(x,z)<.1)continue;
+  const fallHeight=3.7+random048()*1.1;
 
-if(!habitat049(kind,x,z,def.r))continue;
-
-   if((kind==="deer"||kind==="boar")&&attempt<55&&
-      !nearby(x,z,12).some(o=>o.type==="tree"))continue;
-
-   if(kind!=="bird"&&kind!=="fish"){
-    if(wild049.animals.some(a=>
-     a.kind!=="bird"&&a.kind!=="fish"&&
-     Math.hypot(a.x-x,a.z-z)<def.r+a.def.r+.17
-    ))continue;
-   }
-
-   found={x,z};break;
+  for(let i=0;i<17;i++){
+   const x=(random048()-.5)*5.6;
+   const z=-1-random048()*2.1;
+   const h=1.2+random048()*2.7;
+   const rock=object048(g,geometry048.gem,
+    [0x687876,0x596c67,0x74817b][i%3],
+    x,h*.34,z,
+    .85+random048()*1.2,h*.88,.9+random048()*.9
+   );
+   rock.rotation.y=random048()*Math.PI;
+   rock.rotation.z=(random048()-.5)*.3;
   }
 
-  if(!found)return;
+  object048(g,geometry048.gem,0x647872,
+   0,fallHeight*.43,-1.13,2.13,fallHeight*.63,1.58);
 
-  const model=builder049.create(kind,index);
-  const g=model.root;
-  const y=kind==="fish"?-.31:
-   kind==="bird"?Math.max(.2,terrain(found.x,found.z))+4+rand049()*4:
-   terrain(found.x,found.z);
+  box048(g,0,fallHeight-.15,-.65,2.95,.27,1.88,0x659797);
 
-  g.position.set(found.x,y,found.z);
+  const streams=[];
+  for(let i=0;i<11;i++){
+   const x=(i-5)*.228;
+   const height=fallHeight+random048()*.12;
+   const strip=object048(g,geometry048.cube,
+    i%3===0?waterfallLight048:waterfallMat048,
+    x,height*.5,.29+random048()*.1,
+    .241,height,.19+random048()*.13);
+   strip.rotation.x=-.042;
+
+   const line=object048(g,geometry048.cube,
+    waterfallLight048,x,height*.72,.51,.065,.57,.035);
+
+   streams.push({line,offset:random048(),height});
+  }
+
+  const foam=[];
+  for(let i=0;i<20;i++){
+   const o=object048(g,geometry048.gem,foamMat048,
+    (random048()-.5)*3,.13,.5+random048(),
+    .22+random048()*.28,.1+random048()*.11,.3);
+   foam.push(o);
+  }
+
+  const splash=[];
+  for(let i=0;i<25;i++){
+   const o=object048(g,geometry048.drop,foamMat048,
+    0,0,0,.041,.055,.041);
+   splash.push({
+    o,offset:random048(),x:(random048()-.5)*2.5,
+    dx:(random048()-.5)*.8,
+    dz:.4+random048()*.9,
+    height:.2+random048()*.67
+   });
+  }
+
+  const rings=[];
+  for(let i=0;i<3;i++){
+   const mat=new THREE.MeshBasicMaterial({
+    color:0xc0edf0,transparent:true,opacity:.5,
+    side:THREE.DoubleSide,depthWrite:false
+   });
+   const o=new THREE.Mesh(geometry048.ring,mat);
+   o.rotation.x=-Math.PI/2;
+   o.position.set(0,.09,.97);
+   g.add(o);rings.push(o);
+  }
+
+  nature048.waterfalls.push({g,streams,foam,splash,rings});
+  return true;
+ }
+
+ if(makeFall048(-27*continentScale070,13*continentScale070,
+    12*continentScale070,9*continentScale070))eco072.falls++;
+ if(makeFall048(41*continentScale070,-5*continentScale070,
+    11*continentScale070,8*continentScale070))eco072.falls++;
+
+ const flowerColors048=[
+  0xf0ca5b,0xe2696c,0xb08ae0,0xf3ede1,0x87d8eb
+ ];
+
+ function makeFlower048(x,z,kind){
+  const y=terrain(x,z);
+  const g=new THREE.Group();
+  g.position.set(x,y+.025,z);
   scene.add(g);
+  const h=.26+random048()*.25;
 
-  const a={
-   kind,def,model,g,x:found.x,z:found.z,
-   homeX:found.x,homeZ:found.z,
-   cluster:Math.floor(index/5),
-   heading:rand049()*Math.PI*2,
-   timer:rand049()*4,
-   panic:0,held:false,air:false,
-   mode:"walk",altitude:4+rand049()*4,
-   speed:0,avoidTimer:0,
-   lastX:found.x,lastZ:found.z
+  object048(g,geometry048.stem,0x5f923e,
+   0,h*.5,0,1,h,1);
+
+  const green=object048(g,geometry048.gem,0x6caa4d,
+   .048,h*.44,0,.092,.028,.044);
+  green.rotation.z=.58;
+
+  object048(g,geometry048.gem,flowerColors048[kind],
+   0,h,0,.128,.078,.125);
+
+  object048(g,geometry048.gem,
+   kind===0?0xae6f2a:0xf4cd5d,
+   0,h+.055,0,.055,.042,.055);
+
+  const info={
+   g,x,z,label:"野花",flower048:true,kind,
+   phase:random048()*Math.PI*2
   };
-
-  g.userData.wildlife049=a;
-  g.rotation.y=a.heading;
-  wild049.animals.push(a);
+  looseCrops046.push(info);
+  nature048.flowers.push(info);
  }
 
- for(const kind of Object.keys(defs049)){
-  for(let i=0;i<defs049[kind].count;i++)spawn049(kind,i);
- }
+ for(let cluster=0;cluster<130&&nature048.flowers.length<220;cluster++){
+  const cx=(random048()-.5)*(HW*2-18);
+  const cz=(random048()-.5)*(HH*2-18);
+  const height=terrain(cx,cz);
 
- 
+  if(height<1.15||height>8.8)continue;
+  if(insideFarm(cx,cz,2)||bridgeNear048(cx,cz,2))continue;
 
-// DIVINITY_ECOLOGY_DIAGNOSTIC_072
-for(const k072 of Object.keys(defs049)){
- eco072.requested[k072]=defs049[k072].count;
- eco072.wildlife[k072]=wild049.animals.filter(a=>a.kind===k072).length;
-}
+  const water=waterDistance(cx,cz);
+  const kind=water<7?4:
+   nearby(cx,cz,6).some(o=>o.type==="tree")?
+   2:Math.floor(random048()*4);
 
-if(eco072.config.diagnostic){
- const ecoPanel072=document.createElement("div");
- ecoPanel072.id="ecoPanel072";
- ecoPanel072.style.cssText=
-  "display:none;position:fixed;right:18px;top:88px;"+
-  "max-height:68vh;overflow:auto;pointer-events:auto;"+
-  "width:min(300px,90vw);z-index:200;"+
-  "background:#0c2527ef;border:1px solid #b8a16c99;"+
-  "border-radius:14px;padding:16px;"+
-  "font:13px/1.9 Microsoft JhengHei,sans-serif;"+
-  "color:#c3e6ca;white-space:pre-wrap;"+
-  "box-shadow:0 12px 36px #0007";
- document.body.append(ecoPanel072);
- const labels072={
-  deer:"鹿",cow:"野生牛",sheep:"野生羊",
-  rabbit:"兔",bird:"雀鳥",boar:"野豬",fish:"魚"
- };
+  const n=3+Math.floor(random048()*5);
 
- function renderEco072(){
-  const b=eco072.beast;
-  const lines=[
-   "DIVINITY · 0.7.2",
-   "自然生態初始化診斷",
-   "─────────────────",
-   "樹木："+eco072.trees+" / "+eco072.limits.treeTarget072,
-   "岩石："+eco072.rocks+" / "+eco072.limits.rockTarget072,
-   "草叢："+eco072.grass+" / "+eco072.limits.grassTarget072,
-   "瀑布："+eco072.falls+" / 2",
-   "自然資源生成："+eco072.generationMs.toFixed(0)+" ms",
-   "─────────────────"
-  ];
-  const own072=villages.findIndex(v=>v.faction==="player");
-  const ownResources072=eco072.starter[own072];
-  if(ownResources072){
-   lines.push("曙光村落初期木材："+ownResources072.trees);
-   
+  for(let i=0;i<n&&nature048.flowers.length<220;i++){
+   const x=cx+(random048()-.5)*4.8;
+   const z=cz+(random048()-.5)*4.8;
+   const y=terrain(x,z);
+   if(y<.95||y>9)continue;
+   if(blocked(x,z,.18)||insideFarm(x,z,.45))continue;
+   if(bridgeNear048(x,z,.35))continue;
+   if(Math.abs(terrain(x+.24,z)-y)>.24)continue;
+   makeFlower048(x,z,kind);
   }
-  if(b)lines.push("神獸出生距離："+b.distance.toFixed(1));
-  lines.push("─────────────────");
-  for(const k of Object.keys(eco072.wildlife)){
-   lines.push((labels072[k]||k)+"："+eco072.wildlife[k]+
-    " / "+eco072.requested[k]);
-  }
-  lines.push("─────────────────");
-  lines.push("開局生成記錄 · F8 關閉");
-  ecoPanel072.textContent=lines.join("\n");
  }
- window.addEventListener("keydown",e=>{
-  if(e.code!=="F8"||e.repeat)return;
-  e.preventDefault();
-  if(ecoPanel072.style.display==="none"){
-   renderEco072();
-   ecoPanel072.style.display="block";
-  }else ecoPanel072.style.display="none";
- });
-}
 
-function scareWild049(p,radius=14){
-  for(const a of wild049.animals){
-   if(a.held||a.air)continue;
-   const dx=a.x-p.x,dz=a.z-p.z;
-   const d=Math.hypot(dx,dz);
-   if(d<radius){
-    a.panic=2.6+rand049()*3.5;
-    a.heading=Math.atan2(dx,dz);
-  
+ function createNatureParticles048(count,color,size){
+  const data=new Float32Array(count*3);
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute("position",
+   new THREE.BufferAttribute(data,3));
+  const mat=

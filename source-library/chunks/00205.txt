@@ -1,158 +1,140 @@
-4?"成年待就業":label)+"："+count+" 人");
-  });
+content!==undefined)e.textContent=content;
+   if(css)e.style.cssText=css;
 
-  info(root,"🤰 懷孕家庭："+pregnancies.length+" 戶");
-  info(root,"家庭人口及預留："+(total+pregnancies.length)+
-   " / "+capacity+" 床位");
-
-  const conflicts=homes.filter(h=>availableBed054E(h)<0);
-
-  if(conflicts.length){
-   info(root,"⚠ "+conflicts.length+
-    " 間住宅的家庭預留與原有居民分配衝突。","#e7ac80");
+   return e;
   }
 
-  const maternity=section(
-   "🤰 懷孕及出生預期（"+pregnancies.length+"）","maternity"
-  );
+  function section(label,id){
+   const d=element("details",undefined,
+    "margin:7px 0;padding:8px;border:1px solid #a9bc8944;border-radius:9px");
 
-  for(const p of pregnancies){
-   const mother=personLife054B(p.mother);
-   const father=personLife054B(p.father);
+   d.appendChild(element("summary",label,
+    "cursor:pointer;color:#e7cc96;font-size:12px;line-height:1.6"));
 
-   if(!mother||!father)continue;
+   d.open=g.open.has(id);
 
-   const elapsed=g.day-p.start;
+   d.addEventListener("toggle",()=>{
+    if(d.open)g.open.add(id);
+    else g.open.delete(id);
+   });
 
-   info(maternity,
-    "家庭 "+p.family+" · "+lifeName054B(mother)+
-    " 與 "+lifeName054B(father)+
-    "\n進度："+elapsed+" / 22 日"+
-    "\n預期出生："+dateLife054B(p.due)+
-    "\n狀態："+(elapsed<7?"初期":elapsed<15?"中期":"後期")
-   );
+   return d;
   }
 
-  if(!pregnancies.length)info(maternity,"目前沒有家庭正在懷孕。");
-
-  root.appendChild(maternity);
-
-  const persons=section(
-   "👶 子女人生資料（"+children.length+"）","children"
-  );
-
-  for(const c of children){
-   const age=childAge054E(c);
-   const mother=personLife054B(c.mother);
-   const father=personLife054B(c.father);
-   const model=w.models.get(c.id);
-
-   const d=section(
-    c.name+" · "+age+" 歲 · "+stage054E(age),c.id
-   );
-
-   info(d,
-    "性別："+(c.sex==="M"?"男性":"女性")+
-    "\n出生："+dateLife054B(c.bornDay)+
-    "\n家庭："+c.family+
-    "\n父親："+(father?lifeName054B(father):"未知")+
-    "\n母親："+(mother?lifeName054B(mother):"未知")+
-    "\n活動："+(model?.activity||"等待住宅初始化")
-   );
-
-   if(age>=7)info(d,"職業興趣："+c.aspiration,"#e3c78f");
-
-   if(age>=18)info(d,"成年身份已登記，等待正式工作系統。","#e6b580");
-
-   persons.appendChild(d);
+  function info(parent,value,color="#c6dbc3"){
+   parent.appendChild(element("div",value,
+    "padding:4px 3px;font-size:11px;line-height:1.75;"+
+    "white-space:pre-line;color:"+color));
   }
 
-  if(!children.length)info(persons,"文明尚未迎來第一名子女。");
+  const root=section("👨‍👩‍👧‍👦 人生、關係及家庭","root");
+
+  const males=people.filter(p=>lifeRecord054B(p)?.sex==="M").length;
+
+  const average=people.reduce((sum,p)=>
+   sum+currentAge054B(lifeRecord054B(p)),0
+  )/Math.max(1,people.length);
+
+  info(root,"🗓️ 人生曆："+dateLife054B(g.day),"#ecd09b");
+  info(root,"👥 人口："+people.length+
+   " 人　男性："+males+"　女性："+(people.length-males));
+
+  info(root,"平均年齡："+average.toFixed(1)+" 歲");
+
+  const together=married.filter(r=>{
+   const a=homeRecord051G3(byId.get(r.a));
+   const b=homeRecord051G3(byId.get(r.b));
+
+   return a?.house&&a.house===b?.house;
+  }).length;
+
+  info(root,"❤️ 戀人："+relations.filter(r=>r.status===1).length+
+   " 對　💍 已婚："+married.length+" 對");
+
+  info(root,"🏠 共同居住："+together+" 戶");
+
+  const persons=section("👤 村民人生資料（"+people.length+"）","persons");
+
+  for(const p of people){
+   const life=lifeRecord054B(p);
+   const age=currentAge054B(life);
+
+   const individual=section(
+    (life.sex==="M"?"👨 ":"👩 ")+lifeName054B(p)+
+    " · "+age+" 歲","person"+p.id
+   );
+
+   const home=homeRecord051G3(p)?.house;
+
+   info(individual,
+    "性別："+(life.sex==="M"?"男性":"女性")+
+    "\n人生階段："+ageStage054B(age)+
+    "\n生日：每年第 "+(life.birthday+1)+" 日"+
+    "\n住所："+(home?"住宅 "+home.number:"暫無住宅")
+   );
+
+   const partner=byId.get(life.partner);
+
+   info(individual,life.family!==null?
+    "💍 配偶："+(partner?lifeName054B(partner):"未顯示"):
+    life.partner!==null?
+    "❤️ 戀人："+(partner?lifeName054B(partner):"未顯示"):
+    "目前單身","#e5b4af");
+
+   const friends=relations.filter(r=>
+    (r.a===p.id||r.b===p.id)&&r.friendship>=45
+   );
+
+   info(individual,"👥 朋友："+friends.length+" 人");
+
+   const personal=section("📜 人生記錄","events"+p.id);
+
+   for(const event of life.events.slice(-12).reverse()){
+    if(event.tribe===0){
+     info(personal,dateLife054B(event.day)+"\n"+event.message);
+    }
+   }
+
+   if(!life.events.length)info(personal,"暫時沒有重要人生事件。");
+
+   individual.appendChild(personal);
+   persons.appendChild(individual);
+  }
 
   root.appendChild(persons);
 
-  const tree=section("👨‍👩‍👧‍👦 家庭族譜","tree");
+  const friends=section("👥 人際關係","relations");
 
-  const married=Array.from(g.relations.values()).filter(r=>
-   r.status===2&&personLife054B(r.a)?.tribe===0
-  );
+  const ordered=relations.filter(r=>r.friendship>=10)
+   .sort((a,b)=>b.friendship-a.friendship);
 
-  for(const r of married){
-   const parents=familyParents054E(r);
+  for(const r of ordered){
+   const p=byId.get(r.a),q=byId.get(r.b);
 
-   if(!parents)continue;
+   const label=r.status===2?"💍 夫妻":
+    r.status===1?"❤️ 戀人":friendStage054B(r.friendship);
 
-   const list=children.filter(c=>c.family===r.family);
-
-   info(tree,
-    "家庭 "+r.family+
-    "\n"+lifeName054B(parents.father)+" ❤️ "+
-    lifeName054B(parents.mother)+
-    (list.length?"\n└ "+list.map(c=>
-     c.name+"（"+childAge054E(c)+" 歲）"
-    ).join("\n└ "):"\n暫時沒有子女")
+   info(friends,
+    lifeName054B(p)+" · "+lifeName054B(q)+
+    "\n"+label+"　友誼 "+Math.floor(r.friendship)+
+    "　好感 "+Math.floor(r.ab)+" / "+Math.floor(r.ba)
    );
   }
 
-  if(!married.length)info(tree,"等待第一個家庭成立。");
+  if(!ordered.length)info(friends,"村民正在逐漸認識彼此。");
 
-  root.appendChild(tree);
+  root.appendChild(friends);
 
-  const history=section("📜 出生及成長歷史","history");
-  const events=w.history.filter(e=>e.tribe===0).slice(-30).reverse();
+  const families=section("💍 家庭資料（"+married.length+"）","families");
 
-  for(const event of events){
-   info(history,dateLife054B(event.day)+"\n"+event.message);
-  }
+  for(const r of married){
+   const p=byId.get(r.a),q=byId.get(r.b);
 
-  if(!events.length)info(history,"尚未有出生及成長事件。");
+   const a=homeRecord051G3(p)?.house;
+   const b=homeRecord051G3(q)?.house;
 
-  root.appendChild(history);
-
-  if(w.error)info(root,"人口系統提示："+w.error,"#ef9e7f");
-
-  nodes.push(root);
- }
-
-
-// DIVINITY_LEGACY_054H
-function pressure054H(population,beds){
- const rate=beds?population/beds:population?Infinity:0;
- return {
-  rate,
-  label:rate>=1?"🔴 住宅飽和":
-   rate>=.8?"🟠 需要住宅":
-   rate>=.6?"🟡 預備擴張":"🟢 住宅充裕"
- };
-}
-
- var legacy054H;
-
- function getLegacy054H(){
-  if(!legacy054H){
-   legacy054H={
-    independent:new Map(),
-    history:[],
-    lastDay:null,
-    timer:0,
-    open:new Set(),
-    error:""
-   };
-  }
-
-  return legacy054H;
- }
-
- function independent054H(c){
-  return getLegacy054H().independent.has(c.id);
- }
-
- function familyExtra054H(tribe){
-  if(typeof newLife054E==="undefined"||!newLife054E)return 0;
-
-  return newLife054E.children.filter(c=>c.tribe===tribe).length+
-   newLife054E.pregnancies.filter(p=>p.tribe===tribe).length;
- }
-
- function homeLoad054H(h){
-  const w=lif
+   info(families,
+    "家庭 "+r.family+
+    "\n"+lifeName054B(p)+" ❤️ "+lifeName054B(q)+
+    "\n結婚："+dateLife054B(r.since)+
+    "\n"+(a&&a===b?"共同住宅

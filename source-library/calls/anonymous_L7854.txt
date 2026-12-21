@@ -1,0 +1,13 @@
+Function: anonymous_L7854
+File ID: anonymous_L7854
+Kind: ArrowFunctionExpression
+Lines: 7854-7860
+Parent: startDivinity
+Bytes: 282
+Parts: 1
+
+Direct call names:
+.test
+updateNaturePanel048
+
+Possible callers by name:

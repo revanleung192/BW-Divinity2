@@ -1,7 +1,7 @@
 Function: disposeFishing051C
 File ID: disposeFishing051C
 Kind: FunctionDeclaration
-Lines: 12858-12869
+Lines: 13558-13569
 Parent: startDivinity
 Bytes: 237
 Parts: 1

@@ -1,157 +1,117 @@
-;
-     return;
-    }
-
-  const h=grab046.held;
-  if(!h)return;
-
-  if(e){
-   updatePointer(e);
-   prepareRay046(e);
-  }else{
-   prepareRay046();
-  }
-
-  const point=landing047||hitGround046();
-  const valid=!cancel&&canPlace046(h,point);
-  const x=valid?point.x:h.x;
-  const z=valid?point.z:h.z;
-  const y=terrain(x,z);
-
-  if(h.type==="human"){
-   const a=h.agent;
-   a.x=x;a.z=z;
-   a.g.position.set(x,y,z);
-   a.grabbed046=false;
-emotionRelease052(h,valid,cancel);
-   a.wait=.65;
-   a.stuck=0;
-   a.progressAnchor=null;
-   a.animation?.sync();
-  }else if(h.type==="crop"){
-   if(valid){
-    h.proxy.position.set(x,y+.05,z);
-    looseCrops046.push({
-     g:h.proxy,x,z,label:"農作物"
-    });
-markGift052A(looseCrops046[looseCrops046.length-1]);
-   }else{
-    h.farm.picked046.delete(h.cropIndex);
-    for(const p of h.parts){
-     p.batch.setMatrixAt(p.index,p.matrix);
-     p.batch.instanceMatrix.needsUpdate=true;
-    }
-    h.proxy.children.forEach(o=>o.material.dispose());
-    scene.remove(h.proxy);
-   }
-  }else if(h.type==="looseCrop"){
-   h.proxy.position.set(x,y+.05,z);
-   h.loose.x=x;h.loose.z=z;
-if(valid&&!cancel)markGift052A(h.loose);
-else influence052A.gifts.delete(h.loose);
-  }else{
-   for(const p of h.parts){
-    const m=p.matrix.clone();
-    m.elements[12]+=x-h.x;
-    m.elements[13]+=y-h.originalY;
-    m.elements[14]+=z-h.z;
-    p.batch.setMatrixAt(p.index,m);
-    invalidate046(p.batch);
-   }
-   scene.remove(h.proxy);
-   if(h.obstacle){
-    restoreObstacle046(h.obstacle,x,z);
-    navigation046();
-   }
-   rebuildGrabIndex046();
-  }
-
-  grab046.held=null;
-  grab046.hover=null;
-  grabInfo046.style.display="none";
-  const id=grab046.pointerId;
-  grab046.pointerId=null;
-
-  if(id!==null&&canvas.hasPointerCapture(id)){
-   canvas.releasePointerCapture(id);
-  }
-
-  if(valid){
-   notify("🖐️ 已放下"+h.label);
-  }else{
-   notify(cancel?"已取消搬運，物件返回原位":
-    "無法在此放下，物件已返回原位");
-  }
+iv class="w110-tabs">
+   <button data-w="hand">✋ 神手</button>
+   <button data-w="build">🏛 建築</button>
+   <button data-w="miracle">✦ 神蹟</button>
+   <button data-w="fold">−</button>
+  </div>
+  <div class="w110-tools"></div>
+  <div class="w110-info"></div>
+ </div>`;
+ document.body.appendChild(ui);
+ const find=s=>ui.querySelector(s);
+ const tools=find(".w110-tools");
+ const info=find(".w110-info");
+ const notice=find(".w110-note");
+ function say(text,time=2.6){
+  notice.textContent=text;notice.hidden=false;noticeTime=time;
  }
-
- function pickAll046(e){
-     const normal049=pickOriginal049(e);
-     const animal049=pickWild049(e);
-     if(!animal049)return normal049;
-     if(!normal049)return animal049;
-     if(normal049.type==="beast"||
-        normal049.type==="building"||
-        normal049.type==="human")return normal049;
-
-     let aim049=null;
-     if(normal049.type==="crop"&&normal049.farm){
-      const cell049=normal049.farm.cells[normal049.cropIndex];
-      aim049={
-       x:normal049.farm.x+cell049.x,
-       z:normal049.farm.z+cell049.z
-      };
-     }else{
-      aim049=normal049;
-     }
-     if(Number.isFinite(aim049.x)&&Number.isFinite(aim049.z)){
-      const ref049=new THREE.Vector3(
-       aim049.x,terrain(aim049.x,aim049.z)+.5,aim049.z
-      );
-      const d049=ref049.distanceTo(camera.position);
-      if(d049<animal049.hitDistance049-.45)return normal049;
-     }
-     return animal049;
-    }
-
-    function pickOriginal049(e){
-  const regular=pick046(e);
-  if(!looseCrops046.length)return regular;
-  prepareRay046(e);
-  const hit=pickRay046.intersectObjects(
-   looseCrops046.map(o=>o.g),true
-  )[0];
-
-  if(!hit)return regular;
-
-  const ground=pickRay046.intersectObject(land,false)[0];
-  if(ground&&ground.distance<hit.distance)return regular;
-
-  if(regular&&["building","beast","human"].includes(regular.type)){
-   return regular;
-  }
-
-  const loose=looseCrops046.find(o=>o.g===hit.object.parent);
-  return loose?{
-   type:"looseCrop",label:loose.resource051C?
-     (loose.resource051C==="stone"?"石材":"漁獲"):
-     loose.wood051B?"木材":loose.flower048?"野花":"農作物",loose,
-   x:loose.x,z:loose.z
-  }:regular;
+ function clearMode(){
+  mode=null;point=null;pointerKnown=false;
+  ring.visible=false;
+  if(preview){dispose(preview);preview=null;}
  }
-
- canvas.addEventListener("pointerdown",e=>{
-  if(e.button!==0||state.paused||state.power!==0)return;
-  updatePointer(e);
-  const item=pickAll046(e);
-  if(!item)return;
-  if(item.type==="beast")return;
-  if(item.type==="building"){
-   e.stopImmediatePropagation();
-   notify("🏛️ 建築及固定設施不能拿取");
-   return;
+ function choose(key){
+  clearMode();
+  mode=key;
+  angle=0;
+  if(specs[key].build||key==="bloom"){
+   preview=model(key,true);preview.visible=false;root.add(preview);
   }
-
-  e.preventDefault();
-  e.stopImmediatePropagation();
-
-  if(item.type==="
+  drawMenu();
+  say(specs[key].label+"｜"+specs[key].desc);
+ }
+ function drawMenu(){
+  tools.replaceChildren();
+  find('[data-w="build"]').classList.toggle("w110-active",tab==="build");
+  find('[data-w="miracle"]').classList.toggle("w110-active",tab==="miracle");
+  find('[data-w="hand"]').classList.toggle("w110-active",!mode);
+  const list=tab==="build"?
+   ["altar","wind","fountain","garden","erase"]:
+   ["rain","grow","life","bloom","bolt"];
+  for(const key of list){
+   const spec=specs[key];
+   const b=document.createElement("button");
+   b.className="w110-tool"+(key===mode?" w110-active":"");
+   b.dataset.key=key;
+   b.title=spec.desc;
+   b.innerHTML="<b>"+spec.icon+"</b><span>"+spec.label+"</span><small></small>";
+   b.addEventListener("click",()=>choose(key));
+   tools.appendChild(b);
+  }
+  tools.style.display=fold?"none":"flex";
+  info.style.display=fold?"none":"block";
+  find('[data-w="fold"]').textContent=fold?"+":"−";
+  updateUI();
+ }
+ function updateUI(){
+  for(const b of tools.querySelectorAll("[data-key]")){
+   const key=b.dataset.key;
+   const spec=specs[key];
+   const cd=cds[key]||0;
+   b.querySelector("small").textContent=cd>0?cd.toFixed(1)+"秒":
+    spec.cost?"✦ "+spec.cost:"免費";
+   b.style.opacity=cd>0||state.mana<spec.cost?".58":"1";
+  }
+  if(!mode){
+   info.textContent="神造設施 "+structures.length+"/32　｜　選擇建築或神蹟直接操作世界";
+  }else{
+   const reason=point?checkSite(point,mode):"移動滑鼠選擇地點";
+   info.textContent=reason||(
+    specs[mode].build?"左鍵建造　R 旋轉　右鍵取消":
+    mode==="erase"?"左鍵移除新增設施　右鍵取消":"左鍵施放　右鍵取消");
+   info.style.color=reason&&point?"#f4a39b":"#b6dcc8";
+  }
+  if(!mode)info.style.color="#b6dcc8";
+ }
+ find('[data-w="hand"]').onclick=()=>{
+  clearMode();drawMenu();say("已返回原生遊戲控制");
+ };
+ find('[data-w="build"]').onclick=()=>{
+  clearMode();tab="build";fold=false;drawMenu();
+ };
+ find('[data-w="miracle"]').onclick=()=>{
+  clearMode();tab="miracle";fold=false;drawMenu();
+ };
+ find('[data-w="fold"]').onclick=()=>{
+  fold=!fold;if(fold)clearMode();drawMenu();
+ };
+ for(const n of ["mousedown","mouseup","pointerdown","pointerup","wheel","click","contextmenu"]){
+  ui.addEventListener(n,e=>e.stopPropagation());
+ }
+ function addTemporary(obj,life,fn){
+  if(animations.length>=24){
+   const old=animations.shift();dispose(old.obj);
+  }
+  root.add(obj);
+  animations.push({obj,life,age:0,fn});
+ }
+ function pulse(p,color,r){
+  const g=new THREE.Group();g.position.set(p.x,p.y+.24,p.z);
+  const m=make(new THREE.RingGeometry(.94,1,48),color,g,0,0,0,true);
+  m.rotation.x=-Math.PI/2;m.material.transparent=true;
+  m.material.depthWrite=false;m.material.side=THREE.DoubleSide;
+  addTemporary(g,1.2,(age,life)=>{
+   const f=age/life;
+   m.scale.setScalar(.3+r*f);
+   m.material.opacity=1-f;
+  });
+ }
+ function rainCloud(p){
+  const g=new THREE.Group();
+  g.position.set(p.x,p.y,p.z);
+  const cloud=[];
+  for(let i=0;i<7;i++){
+   const th=i*tau/7;
+   const m=gem(g,Math.cos(th)*1.7,7.7+Math.sin(i*3)*.42,
+    Math.sin(th)*1.2,1.45+i%3*.24,0xa3b8c5);
+   m.

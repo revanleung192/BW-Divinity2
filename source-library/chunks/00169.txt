@@ -1,201 +1,95 @@
-gress053B(site));
+Y','font:19px Georgia,serif;letter-spacing:4px;color:#f1d393');
+  node('div',heading,'建築及資源管理','font-size:13px;color:#a9c7d0;margin-top:5px');
+  button(title,'×',()=>toggle(false));
+  divider();
+  node('strong',panel,'中央倉庫','color:#f0d294;font-size:14px');
+  line(panel,'木材庫存','stock');
+  line(panel,'文明儲備','reserve');
+  line(panel,'超出儲備','available');
+  const holder=node('div',panel,null,
+   'display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0');
+  buttons=levels.map(n=>button(holder,String(n),()=>{
+   reserve=n;refresh();
+  }));
+  node('div',panel,'儲備大於0時，新增派工需要額外6木材緩衝。已出發的任務不會取消。',
+   'font-size:11px;color:#93b5c1');
+  divider();
+  node('strong',panel,'當前住宅工程','color:#f0d294;font-size:14px');
+  line(panel,'工程階段','stage');
+  line(panel,'已交付木材','delivered');
+  const track=node('div',panel,null,
+   'height:8px;background:#071822;border-radius:7px;overflow:hidden;margin:10px 0');
+  refs.fill=node('div',track,null,
+   'height:100%;width:0;background:linear-gradient(90deg,#498e85,#c7d286);transition:width .25s');
+  line(panel,'在途木材（可辨認）','transit');
+  line(panel,'尚欠木材','missing');
+  line(panel,'施工工作記錄','builders');
+  refs.pause=button(panel,'暫停新增建材供應',()=>{
+   paused=!paused;refresh();
+  });
+  refs.pause.style.width='100%';
+  refs.pause.style.marginTop='9px';
+  divider();
+  refs.status=node('div',panel,'正常供應',
+   'font-size:13px;text-align:center;border-radius:8px;padding:10px;background:#1b463b;color:#a7edbd');
+  node('div',panel,'只管理自己的文明。政策於重新讀檔後重設，不改寫世界存檔。',
+   'font-size:11px;color:#8fb0bc;margin-top:10px');
+  node('div',panel,'V1.0.0 DEV B04 · Candidate',
+   'font:10px monospace;letter-spacing:1px;color:#7298a5;margin-top:11px;text-align:center');
  }
-
- function lockedBuild053B(tribe){
-  const pr=build053B.projects[tribe];
-  return !!(pr&&pr.seconds>0);
+ function toggle(value){
+  if(!panel)mount();
+  if(!panel)return;
+  open=typeof value==='boolean'?value:!open;
+  panel.style.display=open?'block':'none';
+  if(open)refresh();
  }
-
- function isBuilder053B(p){
-  return !!p&&jobs051[p.job]?.id==="builder";
- }
-
- function hammer053B(){
-  const g=new THREE.Group();
-
-  function piece(mat,x,y,z,w,h,d){
-   const m=new THREE.Mesh(
-    hammerGeo053B,hammerMat053B[mat]
-   );
-
-   m.position.set(x,y,z);
-   m.scale.set(w,h,d);
-   m.raycast=()=>{};
-   m.castShadow=true;
-   g.add(m);
+ function transit(){
+  let sum=0,known=true;
+  for(const [p,j] of supply053A.jobs){
+   if(!j)continue;
+   const t=Number.isInteger(j.tribe)?j.tribe:p?.tribe;
+   if(t!==0)continue;
+   if(j.kind!=='wood')continue;
+   if(typeof j.loaded!=='boolean'){known=false;continue}
+   if(!j.loaded)continue;
+   if(typeof cargo093!=='function'){known=false;continue}
+   const n=cargo093(j);
+   if(Number.isFinite(n)&&n>=0)sum+=n;else known=false;
   }
-
-  piece("wood",0,.24,0,.065,.58,.065);
-  piece("head",0,.53,0,.14,.15,.34);
-
-  g.name="Builder hammer";
-  return g;
+  return known?sum:null;
  }
-
- function emitDust053B(j){
-  if(dust053B.length>=28)return;
-
-  const a=j.p.agent;
-  const angle=a.g.rotation.y;
-
-  for(let i=0;i<3;i++){
-   if(dust053B.length>=28)break;
-
-   const m=new THREE.Mesh(dustGeo053B,dustMat053B);
-   const x=a.x+Math.sin(angle)*.70+(Math.random()-.5)*.34;
-   const z=a.z+Math.cos(angle)*.70+(Math.random()-.5)*.34;
-
-   m.position.set(x,terrain(x,z)+.18,z);
-   m.raycast=()=>{};
-
-   buildRoot053B.add(m);
-
-   dust053B.push({
-    m,age:0,
-    dx:(Math.random()-.5)*.45,
-    dz:(Math.random()-.5)*.45,
-    up:.40+Math.random()*.39
+ function refresh(){
+  if(!panel||!open)return;
+  try{
+   const wood=stock();
+   const plan=expansion053.plans?.[0];
+   const site=supply053A.sites?.[0];
+   const project=build053B.projects?.[0];
+   const cost=expansion053.types?.house?.wood;
+   const delivered=Number.isFinite(site?.wood)?site.wood:null;
+   const needed=Number.isFinite(cost)?cost:12;
+   refs.stock.textContent=wood??'—';
+   refs.reserve.textContent=reserve;
+   refs.available.textContent=wood==null?'—':Math.max(0,wood-reserve);
+   refs.stage.textContent=project?'施工中':
+    site?'材料供應中':plan?'已有計劃':'等待建築計劃';
+   refs.delivered.textContent=delivered==null?'—':delivered+' / '+needed;
+   refs.fill.style.width=(delivered==null?0:
+    Math.max(0,Math.min(100,delivered/needed*100)))+'%';
+   refs.transit.textContent=transit()??'—';
+   refs.missing.textContent=delivered==null?'—':Math.max(0,needed-delivered);
+   let workers=0,known=true;
+   for(const [p,j] of build053B.jobs){
+    const t=Number.isInteger(p?.tribe)?p.tribe:j?.tribe;
+    if(t==null)known=false;
+    if(t===0)workers++;
+   }
+   refs.builders.textContent=known?workers:'—';
+   buttons.forEach((b,i)=>{
+    const selected=levels[i]===reserve;
+    b.style.background=selected?'#806337':'#24434e';
+    b.style.borderColor=selected?'#e6c47c':'#52717b';
+    b.setAttribute('aria-pressed',String(selected));
    });
-  }
- }
-
- function updateDust053B(dt){
-  for(let i=dust053B.length-1;i>=0;i--){
-   const q=dust053B[i];
-
-   q.age+=dt;
-   q.m.position.x+=q.dx*dt;
-   q.m.position.z+=q.dz*dt;
-   q.m.position.y+=q.up*dt;
-
-   q.m.scale.setScalar(Math.max(.01,1-q.age/.55));
-
-   if(q.age>=.55){
-    buildRoot053B.remove(q.m);
-    dust053B.splice(i,1);
-   }
-  }
- }
-
- function destroyBuild053B(tribe){
-  const pr=build053B.projects[tribe];
-
-  if(!pr)return;
-
-  for(const [p,j] of Array.from(build053B.jobs)){
-   if(j.tribe===tribe)stopBuilder053B(p);
-  }
-
-  buildRoot053B.remove(pr.model.root);
-  pr.model.dispose();
-  build053B.projects[tribe]=null;
- }
-
- function createBuild053B(site,seconds=0){
-  const tribe=site.tribe;
-  const current=build053B.projects[tribe];
-
-  if(current&&current.site===site)return current;
-
-  destroyBuild053B(tribe);
-
-  const village=villageCenter053(tribe);
-
-  const model=buildHouseStages053B(
-   THREE,Number.isFinite(village.color)?
-    village.color:tribe===0?0x9e583a:0xb36d36
-  );
-
-  model.root.position.set(site.x,terrain(site.x,site.z),site.z);
-  model.root.rotation.y=site.angle;
-
-  buildRoot053B.add(model.root);
-
-  const pr={
-   site,model,seconds,
-   completed:seconds>=build053B.seconds
-  };
-
-  build053B.projects[tribe]=pr;
-  model.setProgress(constructionProgress053B(site));
-
-  site.visualKey="";
-  refreshSupplyVisual053A(site);
-
-  return pr;
- }
-
- function stopBuilder053B(p){
-  const j=build053B.jobs.get(p);
-  if(!j)return;
-
-  build053B.jobs.delete(p);
-
-  if(j.hammer?.parent){
-   j.hammer.parent.remove(j.hammer);
-  }
-
-  const a=p.agent;
-
-  if(a&&a.builder053B===j){
-   a.builder053B=null;
-   a.construction053A=false;
-   a.buildSwing053B=0;
-
-   if(!a.grabbed046&&!a.recovering047&&
-      !a.sleeping051G3){
-    a.wait=.15;
-   }
-
-   if(typeof p.activity==="string"&&
-      /住宅工地|住宅施工|正在建造/.test(p.activity)){
-    p.activity="施工暫停";
-   }
-  }
- }
-
- function eligibleBuilder053B(p){
-  const a=p?.agent;
-
-  if(!isBuilder053B(p)||!a||!a.g?.visible||
-     a.health<=0||a.grabbed046||a.recovering047||
-     a.sleeping051G3||a.praying052C||
-     a.reaction052A||p.energy<23||p.hunger<30)return false;
-
-  const hour=hour051();
-
-  if(!((hour>=7&&hour<12)||
-       (hour>=13&&hour<19)))return false;
-
-  if(supply053A.jobs.has(p)||
-     logistics051A.workers.has(p)||
-     labor051B.workers.has(p)||
-     industry051C.workers.has(p))return false;
-
-  if(mealBusy051G4(p)||mealNight051G4(p))return false;
-
-  const h=homeRecord051G3(p);
-
-  if(h&&(h.inside||h.hold||h.mode!=="day"))return false;
-
-  const l=leisure051G5.records.get(p);
-
-  if(l&&l.mode!=="idle")return false;
-
-  return true;
- }
-
- 
-
-// DIVINITY_CONSTRUCTION_INDUSTRY_057
-const industry057={
- records:[null,null],
- timer:0,
- time:0,
- failures:[0,0],
- errors:["",""]
-};
-
-function factoryPosition057(site,tribe){
-    try{
-     return plot
+   refs.pause

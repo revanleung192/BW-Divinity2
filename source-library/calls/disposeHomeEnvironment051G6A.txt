@@ -1,7 +1,7 @@
 Function: disposeHomeEnvironment051G6A
 File ID: disposeHomeEnvironment051G6A
 Kind: FunctionDeclaration
-Lines: 18500-18510
+Lines: 19200-19210
 Parent: startDivinity
 Bytes: 265
 Parts: 1

@@ -23,7 +23,9 @@ deliverWood051B
 effects051G1
 finishForest051G2
 finishMeal051G4
+lightning__2
 obstacleHit047
+perform
 settle047
 settleWild049
 stepFlight047

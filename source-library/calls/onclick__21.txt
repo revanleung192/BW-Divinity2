@@ -1,14 +1,12 @@
 Function: onclick
 File ID: onclick__21
 Kind: ArrowFunctionExpression
-Lines: 35292-35302
-Parent: overviewEconomy055C
-Bytes: 355
+Lines: 29035-29039
+Parent: refreshPanel061
+Bytes: 157
 Parts: 1
 
 Direct call names:
-notify
-quotaOpen056A
-quotaState056A
+refreshPanel061
 
 Possible callers by name:

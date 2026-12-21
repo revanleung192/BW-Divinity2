@@ -1,29 +1,39 @@
-function tick(){
-  try{
-   if(!ui.prepared)prepare();
-   if(!ui.prepared)return;
-   if(typeof memory050!=="undefined"&&memory050?.open){
-    ui.lastMemory=true;closePlacement();return;
-   }
-   if(ui.lastMemory){
-    ui.lastMemory=false;
-    if(ui.active&&expansion053.plans[0]!==ui.active.plan){
-     clearSession();
+function tick(dt,background){
+  if(blocked()){
+   ring.visible=false;
+   if(preview)preview.visible=false;
+   return;
+  }
+  clock+=dt;edgeClock+=dt;simClock+=dt;uiClock+=dt;
+  if(edgeClock>.65){refreshBoundary();edgeClock=0;}
+  for(const key of Object.keys(cds))cds[key]=Math.max(0,cds[key]-dt);
+  if(simClock>=1){
+   const step=Math.min(simClock,2);
+   simClock=0;
+   for(const s of structures){
+    if(!inside(s))continue;
+    if(s.kind==="altar"){
+     state.mana=Math.min(100,state.mana+.12*step);
+    }else if(s.kind==="wind"){
+     for(const f of farmland(s,12))f.water=Math.min(1,f.water+.008*step);
+    }else if(s.kind==="fountain"){
+     for(const f of farmland(s,10))f.health=Math.min(1,f.health+.003*step);
     }
    }
-   const t=performance.now();
-   if(t-ui.lastDraw>700){
-    ui.lastDraw=t;drawQueue();
+  }
+  if(!background){
+   previewAt();
+   for(const s of structures)animateModel(s.g,clock);
+   for(let i=animations.length-1;i>=0;i--){
+    const a=animations[i];a.age+=dt;
+    if(a.age>=a.life){
+     dispose(a.obj);animations.splice(i,1);
+    }else a.fn(a.age,a.life,dt);
    }
-   if(state.paused||(document.hidden&&!living096?.active))return;
-   if(t-ui.lastCheck>1200){
-    ui.lastCheck=t;dispatch();
+   if(noticeTime>0){
+    noticeTime-=dt;
+    if(noticeTime<=0)notice.hidden=true;
    }
-  }catch(e){
-   if(ui.error!==String(e)){
-    ui.error=String(e);
-    say("建設系統："+e.message);
-    console.error("DIVINITY 090",e);
-   }
+   if(uiClock>.18){uiClock=0;updateUI();}
   }
  }

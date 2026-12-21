@@ -1,0 +1,12 @@
+Function: pointerMove
+File ID: pointerMove
+Kind: FunctionDeclaration
+Lines: 5706-5710
+Parent: createWonderSandbox110
+Bytes: 157
+Parts: 1
+
+Direct call names:
+isCanvas
+
+Possible callers by name:

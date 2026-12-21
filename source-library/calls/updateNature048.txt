@@ -1,7 +1,7 @@
 Function: updateNature048
 File ID: updateNature048
 Kind: FunctionDeclaration
-Lines: 7162-7224
+Lines: 7862-7924
 Parent: startDivinity
 Bytes: 1433
 Parts: 1

@@ -2,8 +2,8 @@ Function: anonymous_L28192
 File ID: anonymous_L28192
 Kind: ArrowFunctionExpression
 Lines: 28192-28193
-Parent: plot061
-Bytes: 56
+Parent: animalSpace058
+Bytes: 78
 Parts: 1
 
 Direct call names:

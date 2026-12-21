@@ -1,13 +1,12 @@
 Function: onclick
 File ID: onclick__11
 Kind: ArrowFunctionExpression
-Lines: 25344-25344
-Parent: init077RC2
-Bytes: 34
+Lines: 14285-14287
+Parent: startDivinity
+Bytes: 35
 Parts: 1
 
 Direct call names:
-.stopPropagation
-toggle
+toggleGrowth051E
 
 Possible callers by name:

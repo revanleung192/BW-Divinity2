@@ -1,0 +1,25 @@
+Function: drawMenu
+File ID: drawMenu
+Kind: FunctionDeclaration
+Lines: 5485-5507
+Parent: createWonderSandbox110
+Bytes: 896
+Parts: 1
+
+Direct call names:
+.addEventListener
+.appendChild
+.createElement
+.replaceChildren
+.toggle
+find
+updateUI
+
+Possible callers by name:
+cancel
+choose
+createWonderSandbox110
+onclick__5
+onclick__6
+onclick__7
+onclick__8

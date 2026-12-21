@@ -1,7 +1,7 @@
 Function: grabWild049
 File ID: grabWild049
 Kind: FunctionDeclaration
-Lines: 7963-7986
+Lines: 8663-8686
 Parent: startDivinity
 Bytes: 484
 Parts: 1

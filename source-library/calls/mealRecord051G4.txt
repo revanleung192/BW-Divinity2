@@ -1,7 +1,7 @@
 Function: mealRecord051G4
 File ID: mealRecord051G4
 Kind: FunctionDeclaration
-Lines: 16285-16287
+Lines: 16985-16987
 Parent: startDivinity
 Bytes: 67
 Parts: 1
@@ -10,10 +10,10 @@ Direct call names:
 .get
 
 Possible callers by name:
-anonymous_L14119
-anonymous_L17077
-anonymous_L17162
-anonymous_L17198
+anonymous_L14819
+anonymous_L17777
+anonymous_L17862
+anonymous_L17898
 eligibleFaith052C
 mealBusy051G4
 reactionAllowed052A

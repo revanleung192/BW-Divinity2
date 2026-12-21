@@ -1,7 +1,7 @@
 Function: restoreGrowth051E
 File ID: restoreGrowth051E
 Kind: FunctionDeclaration
-Lines: 13525-13542
+Lines: 14225-14242
 Parent: startDivinity
 Bytes: 454
 Parts: 1

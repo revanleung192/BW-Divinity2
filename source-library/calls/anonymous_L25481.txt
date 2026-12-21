@@ -1,0 +1,12 @@
+Function: anonymous_L25481
+File ID: anonymous_L25481
+Kind: ArrowFunctionExpression
+Lines: 25481-25483
+Parent: people077RC2
+Bytes: 100
+Parts: 1
+
+Direct call names:
+.isInteger
+
+Possible callers by name:

@@ -1,0 +1,12 @@
+Function: anonymous_L25517
+File ID: anonymous_L25517
+Kind: ArrowFunctionExpression
+Lines: 25517-25518
+Parent: resource077RC2
+Bytes: 48
+Parts: 1
+
+Direct call names:
+owner051A
+
+Possible callers by name:

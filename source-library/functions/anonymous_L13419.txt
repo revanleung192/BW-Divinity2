@@ -1,1 +1,0 @@
-h=>Number.isFinite(h)&&h>.15&&h<8

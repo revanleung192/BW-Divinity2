@@ -1,7 +1,7 @@
 Function: panels
 File ID: panels
 Kind: FunctionDeclaration
-Lines: 21061-21080
+Lines: 21761-21780
 Parent: setupHotbar052B
 Bytes: 529
 Parts: 1
@@ -15,5 +15,5 @@ Direct call names:
 visible
 
 Possible callers by name:
-anonymous_L21101__2
+anonymous_L21801__2
 observeKey

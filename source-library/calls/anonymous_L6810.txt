@@ -1,0 +1,14 @@
+Function: anonymous_L6810
+File ID: anonymous_L6810
+Kind: ArrowFunctionExpression
+Lines: 6810-6819
+Parent: makeReactionRig047
+Bytes: 262
+Parts: 1
+
+Direct call names:
+.abs
+.getHSL
+.getHex
+
+Possible callers by name:

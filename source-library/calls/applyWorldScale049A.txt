@@ -1,7 +1,7 @@
 Function: applyWorldScale049A
 File ID: applyWorldScale049A
 Kind: FunctionDeclaration
-Lines: 8185-8203
+Lines: 8885-8903
 Parent: startDivinity
 Bytes: 598
 Parts: 1
@@ -16,6 +16,6 @@ Direct call names:
 calibrateAnimal049A
 
 Possible callers by name:
-anonymous_L8258
+anonymous_L8958
 applyWorld050
 startDivinity

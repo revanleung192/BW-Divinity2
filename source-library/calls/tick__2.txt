@@ -1,15 +1,20 @@
 Function: tick
 File ID: tick__2
 Kind: FunctionDeclaration
-Lines: 25561-25574
-Parent: runtimeB06
-Bytes: 324
+Lines: 24718-24746
+Parent: installDivineHousing090
+Bytes: 702
 Parts: 1
 
 Direct call names:
-.isFinite
-.warn
-mount
-refresh
+.error
+.now
+String
+clearSession
+closePlacement
+dispatch
+drawQueue
+prepare
+say
 
 Possible callers by name:

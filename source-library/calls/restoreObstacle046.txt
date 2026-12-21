@@ -1,7 +1,7 @@
 Function: restoreObstacle046
 File ID: restoreObstacle046
 Kind: FunctionDeclaration
-Lines: 5374-5381
+Lines: 6074-6081
 Parent: startDivinity
 Bytes: 249
 Parts: 1

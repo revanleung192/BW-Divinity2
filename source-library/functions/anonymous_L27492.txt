@@ -1,2 +1,0 @@
-p=>!p.grabbed046&&!p.sleeping051G3&&
-   Math.hypot(p.x-wx,p.z-wz)<a.radius+.23

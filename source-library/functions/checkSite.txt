@@ -1,0 +1,35 @@
+function checkSite(p,key){
+  if(!p)return "請指向陸地";
+  if(!inside(p))return "超出自己的神力範圍";
+  if(p.y<.35)return "不能在水面建造";
+  if(key==="erase")return nearest(p)?"":"請指向新增設施";
+  const spec=specs[key];
+  if(!Number.isFinite(state.mana)||state.mana<spec.cost)return "神力不足";
+  if((cds[key]||0)>0)return "神蹟冷卻中";
+  if(spec.build||key==="bloom"){
+   if(structures.length>=32)return "本次沙盒設施已達32件";
+   if(key==="altar"&&structures.filter(s=>s.kind==="altar").length>=3)
+    return "聖壇上限為3座";
+   for(let i=0;i<12;i++){
+    const a=tau*i/12;
+    const x=p.x+Math.cos(a)*spec.r,z=p.z+Math.sin(a)*spec.r;
+    if(Math.abs(x)>=HW||Math.abs(z)>=HH||!inside({x,z}))
+     return "建築邊緣超出神力範圍";
+    const h=terrain(x,z);
+    if(!Number.isFinite(h)||h<.35||Math.abs(h-p.y)>.48)
+     return "需要較平坦的地面";
+   }
+   if(structures.some(s=>dist(s,p)<s.r+spec.r+.4))
+    return "太接近其他神造設施";
+   if(farms.some(f=>{
+    const dx=Math.max(0,Math.abs(f.x-p.x)-3.25);
+    const dz=Math.max(0,Math.abs(f.z-p.z)-2.4);
+    return Math.hypot(dx,dz)<spec.r+.3;
+   }))return "不能覆蓋農田";
+   const obstacles=nearby(p.x,p.z,spec.r+8);
+   if(obstacles.some(o=>Number.isFinite(o.x)&&Number.isFinite(o.z)&&
+     Math.hypot(o.x-p.x,o.z-p.z)<spec.r+(Number(o.r)||.4)+.2))
+    return "位置被樹木或建築佔用";
+  }
+  return "";
+ }

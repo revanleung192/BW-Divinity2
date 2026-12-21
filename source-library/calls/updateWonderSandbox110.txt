@@ -1,0 +1,17 @@
+Function: updateWonderSandbox110
+File ID: updateWonderSandbox110
+Kind: FunctionDeclaration
+Lines: 5800-5814
+Parent: startDivinity
+Bytes: 580
+Parts: 1
+
+Direct call names:
+.error
+.shutdown
+.tick
+createWonderSandbox110
+notify
+
+Possible callers by name:
+animate

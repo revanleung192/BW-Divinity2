@@ -1,0 +1,12 @@
+Function: anonymous_L13055
+File ID: anonymous_L13055
+Kind: ArrowFunctionExpression
+Lines: 13055-13060
+Parent: updateLaborWorker051B
+Bytes: 190
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

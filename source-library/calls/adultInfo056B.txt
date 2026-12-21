@@ -1,7 +1,7 @@
 Function: adultInfo056B
 File ID: adultInfo056B
 Kind: FunctionDeclaration
-Lines: 9910-9940
+Lines: 10610-10640
 Parent: startDivinity
 Bytes: 1306
 Parts: 1

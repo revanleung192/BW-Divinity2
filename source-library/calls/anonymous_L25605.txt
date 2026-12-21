@@ -1,0 +1,11 @@
+Function: anonymous_L25605
+File ID: anonymous_L25605
+Kind: ArrowFunctionExpression
+Lines: 25605-25606
+Parent: roster078D3
+Bytes: 52
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

@@ -1,97 +1,97 @@
-blocked=wood<needed;
- return {blocked,latch:buffer&&blocked};
-},function normalizeB05(data,housing){
- const valid=data&&typeof data==='object'&&!Array.isArray(data)&&data.version===1;
- return {
-  version:1,
-  reserve:valid&&[0,12,24,36,48,60].includes(data.reserve)?data.reserve:0,
-  paused:!!(valid&&data.paused===true),
-  buffer:!!(valid&&data.buffer===true),
-  manual:!!(valid&&housing&&data.manual===true),
-  latch:!!(valid&&data.buffer===true&&data.latch===true)
- };
-});
- }
- return divinity100B05.instance;
+    if(Number.isFinite(p.due))nextBirth=Math.min(nextBirth,p.due);
+    }
+    const date=t=>!Number.isFinite(t)?"暫無":
+     t<=today?"已到期，等待登記":"第 "+t+" 日（尚餘 "+(t-today)+" 日）";
+
+    return '<div class="wf077card" id="familyPanel079">'+
+     '<b style="color:#efd39a">👨‍👩‍👧 家庭與世代發展</b>'+
+     '<div>世界日期：第 '+today+' 日</div>'+
+     '<div>實際總人口：'+(people.length+children.length)+' 人</div>'+
+     '<div>正式村民：'+people.length+' 人</div>'+
+     '<div>已登記家庭：'+families.size+' 個</div>'+
+     '<div>未成年人口：'+(infant+toddler+kid+youth)+' 人</div>'+
+     '<div style="color:#b9d9c5">嬰兒 '+infant+' · 幼童 '+toddler+
+     ' · 兒童 '+kid+' · 少年 '+youth+'</div>'+
+     '<div>懷孕家庭：'+pregnancies.length+' 個</div>'+
+     '<div>最近預產日：'+date(nextBirth)+'</div>'+
+     '<div>最快成年：'+date(nextAdult)+'</div>'+
+     (waiting?'<div style="color:#efc582">等待成年登記：'+waiting+' 人</div>':'')+
+     '<div style="border-top:1px solid #ffffff22;margin-top:7px;padding-top:7px">'+
+     '住宅狀態：'+d.label+'</div>'+
+     '<div>未獲安置：'+d.homeless+' 人</div>'+
+     '<div>建築工：'+d.builders+' 人</div>'+
+     '</div>';
+  }catch(e){
+    return '<div class="wf077card">家庭資料尚未就緒。</div>';
+  }
 }
 
-function divinity100B04(){
- if(!divinity100B04.instance){
-  divinity100B04.instance=(function runtime100B04(policy){
- 'use strict';
- const levels=[0,12,24,36,48,60];
- let reserve=0,paused=false,open=false;
- let panel=null,launcher=null,elapsed=0;
- let lastError='',disabled=false;
- let refs={},buttons=[];
- function stock(){
-  const n=civ051.stocks?.[0]?.wood;
-  return Number.isFinite(n)?n:null;
+function housingPanel078D4(){
+  return familyPanel079()+housingOriginal079();
+}
+
+
+function draw077RC2(){
+ const w=workforce077RC2;
+ if(!w.body||w.panel.style.display==="none")return;
+ controls077RC3();
+ const d=capacity077RC3();
+ const res=resource077RC2();
+ const counts=d.counts;
+ if(!w.editing&&!w.manual){
+  w.draft=counts.slice();
+  w.targets=counts.slice();
  }
- function block(t){
-  if(disabled||t!==0)return false;
-  return divinity100B05().block(t,stock(),reserve,paused);
- }
- function reset(){
-  reserve=0;paused=false;disabled=false;
-  elapsed=0;lastError='';
-  if(open)refresh();
- }
- function warn(e){
-  const message=String(e.message||e);
-  if(message!==lastError){
-   lastError=message;
-   console.warn('DIVINITY B04',e);
-  }
- }
- function node(tag,parent,text,style){
-  const e=document.createElement(tag);
-  if(text!=null)e.textContent=text;
-  if(style)e.style.cssText=style;
-  if(parent)parent.append(e);
-  return e;
- }
- function stopEvents(e){
-  for(const n of ['pointerdown','pointerup','pointermove','mousedown','mouseup','click','dblclick','touchstart','touchend','wheel','contextmenu']){
-   e.addEventListener(n,ev=>{
-    ev.stopPropagation();
-    if(n==='contextmenu')ev.preventDefault();
-   });
-  }
- }
- function button(parent,label,fn){
-  const e=node('button',parent,label,
-   'font:13px Microsoft JhengHei,sans-serif;color:#f4dfb6;background:#24434e;border:1px solid #52717b;padding:8px 10px;border-radius:7px;cursor:pointer;width:auto;height:auto;line-height:1.4');
-  e.type='button';
-  e.onclick=ev=>{ev.stopPropagation();try{fn()}catch(error){warn(error)}};
-  return e;
- }
- function line(parent,label,key){
-  const row=node('div',parent,null,
-   'display:flex;justify-content:space-between;gap:10px;align-items:center;margin:7px 0;color:#bbd1d5');
-  node('span',row,label);
-  refs[key]=node('b',row,'—','color:#f2d49a;font-weight:500');
- }
- function divider(){
-  node('div',panel,null,'border-top:1px solid #49616a;margin:13px 0');
- }
- function mount(){
-  if(!document.body)return;
-  if(document.getElementById('divinityB04Control'))return;
-  launcher=button(document.body,'建築管理 · F2',()=>toggle());
-  launcher.id='divinityB04Control';
-  launcher.style.cssText+=';position:fixed;bottom:252px;right:18px;z-index:9800;pointer-events:auto;background:#18333deb;border:1px solid #b79a62;color:#f1d398;padding:9px 14px;box-shadow:0 4px 12px #0005';
-  stopEvents(launcher);
-  panel=node('div',document.body,null,
-   'display:none;position:fixed;z-index:9801;right:18px;top:78px;width:min(330px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;pointer-events:auto;box-sizing:border-box;padding:18px;background:linear-gradient(145deg,#173542fa,#0d202bfa);color:#ebdfc5;border:1px solid #b99b62;border-radius:14px;box-shadow:0 12px 35px #0007;font:13px/1.65 Microsoft JhengHei,sans-serif;user-select:none');
-  panel.id='divinityB04Panel';stopEvents(panel);
-  const title=node('div',panel,null,'display:flex;justify-content:space-between;align-items:center');
-  const heading=node('div',title);
-  node('div',heading,'DIVINITY','font:19px Georgia,serif;letter-spacing:4px;color:#f1d393');
-  node('div',heading,'建築及資源管理','font-size:13px;color:#a9c7d0;margin-top:5px');
-  button(title,'×',()=>toggle(false));
-  divider();
-  node('strong',panel,'中央倉庫','color:#f0d294;font-size:14px');
-  line(panel,'木材庫存','stock');
-  line(panel,'文明儲備','reserve');
-  line(panel,'超出儲備'
+ if(!Array.isArray(w.draft))w.draft=counts.slice();
+ const target=w.draft;
+ const used=target.reduce((a,b)=>a+b,0);
+ const remaining=d.capacity-used;
+ const disabled=!w.editing;
+ const scroll=w.panel.scrollTop;
+ let build="";
+ try{
+  const site=supply053A.sites[0];
+  const demand=housingDemand053(0);
+  const plan=expansion053.plans[0];
+  build='<div class="wf077card"><b>🏠 住宅發展</b>'+
+   '<div>住宅：'+demand.houses+' 間 · 床位：'+demand.capacity+'</div>'+
+   '<div>住宅需求：'+demand.population+'</div>'+
+   '<div>建築計劃：'+(!plan?"未建立":
+    plan.stage==="planned"?"正式建造":"預備用地")+'</div>'+
+   '<div>工地木材：'+(site?site.wood+" / 12":"未建立工地")+'</div>'+
+   '<div>施工：'+(site?
+    constructionProgress053B(site).toFixed(1)+"%":"—")+'</div></div>';
+ }catch(e){}
+
+ let work="";
+ try{
+  const cutters=d.all.filter(p=>p.job===1);
+  const fishers=d.all.filter(p=>p.job===3);
+  const active=cutters.filter(p=>labor051B.workers.has(p)).length;
+  const activities=cutters.concat(fishers).map(p=>
+   (p.job===1?"🪓 ":"🎣 ")+String(p.activity||"等待任務"));
+  work='<div class="wf077card"><b>🌲 實際工作情況</b>'+
+   '<div>執行伐木任務：'+active+" / "+cutters.length+'</div>'+
+   '<div id="wf077activities"></div></div>';
+  w.rc3Activities=activities;
+ }catch(e){w.rc3Activities=[];}
+
+ const rows=w.labels.map((label,i)=>
+  '<div class="wf077job"><span>'+label+'</span>'+
+  '<b>'+counts[i]+'</b>'+
+  '<button data-i="'+i+'" data-d="-1" '+
+   (disabled||target[i]<=0?"disabled":"")+'>−</button>'+
+  '<strong>'+target[i]+'</strong>'+
+  '<button data-i="'+i+'" data-d="1" '+
+   (disabled||remaining<=0?"disabled":"")+'>＋</button></div>'
+ ).join("");
+
+ w.body.innerHTML=
+  '<div class="wf077card"><b style="color:#9ad9ff">🔵 曙光文明</b>'+
+  '<div>基礎村民：'+d.all.length+'</div>'+
+  '<div>現任專職村民：'+d.assigned.length+'</div>'+
+  '<div>已確認成年資格：'+d.eligible.length+'</div>'+
+  '<div>年齡或資格未確認：'+d.unknown.length+'</div>'+
+  '<div>可加入工作的普通村民：'+d.freeAdults.length+'</div></div>'+
+  '<div class="wf077card"><b>📦 中央倉庫</b>'+
+  '<div>🪵 實際木材：'+res.wood+'</div>'+

@@ -1,0 +1,12 @@
+Function: anonymous_L5317
+File ID: anonymous_L5317
+Kind: ArrowFunctionExpression
+Lines: 5317-5317
+Parent: refreshBoundary
+Bytes: 45
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:

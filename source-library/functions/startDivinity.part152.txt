@@ -1,109 +1,103 @@
-duce((a,b)=>a+b,0)>data.capacity){
-  w.message="人口已變動，請重新確認職業目標。";
-  w.manual=false;
-  return;
+data-status]");
+  ui.place=panel.querySelector("[data-place]");
+  const layer=document.createElement("div");
+  layer.style.cssText="position:fixed;inset:0;display:none;z-index:19000;background:transparent;cursor:crosshair;touch-action:none";
+  document.body.appendChild(layer);ui.layer=layer;
+  const button=document.createElement("button");
+  button.textContent=ui.keyboardG?"🏗️ G 建設":"🏗️ 建設";
+  button.style.cssText="position:fixed;right:18px;bottom:235px;z-index:19002;pointer-events:auto;background:#183a39ed;border:1px solid #c4a76f;color:#eed7ab;border-radius:9px;padding:10px 14px;font:13px Microsoft JhengHei,sans-serif";
+  document.body.appendChild(button);
+  function toggle(){
+   const opening=panel.style.display==="none";
+   panel.style.display=opening?"block":"none";
+   if(!opening)closePlacement();
+   drawQueue();
+  }
+  button.onclick=toggle;
+  panel.querySelector("[data-close]").onclick=toggle;
+  ui.place.onclick=()=>ui.placing?closePlacement():startPlacement();
+  ui.preview=ghost();
+  function updatePreview(){
+   if(!ui.placing||!ui.mouse)return;
+   const p=ground(ui.mouse);
+   if(!p){ui.preview.visible=false;say("找不到地面或遊戲相機。");return}
+   const result=validate(p.x,p.z,ui.turn,null,false);
+   const center=villageCenter053(0);
+   const angle=Math.atan2(center.x-p.x,center.z-p.z)+ui.turn*Math.PI/2;
+   showGhost(ui.preview,p.x,p.z,angle,result.spot?0x83f2a0:0xff6868);
+   say(result.spot?"🟢 地形及神力檢查通過，左鍵確認村民通行。":result.reason);
+  }
+  let raf=0;
+  layer.addEventListener("pointermove",e=>{
+   ui.mouse={clientX:e.clientX,clientY:e.clientY};
+   if(!raf)raf=requestAnimationFrame(()=>{
+    raf=0;
+    try{updatePreview()}catch(e){say(e.message)}
+   });
+  });
+  layer.addEventListener("pointerdown",e=>{
+   e.preventDefault();e.stopPropagation();
+   if(e.button===2){closePlacement();return}
+   if(e.button!==0||!ui.placing)return;
+   try{submit(ground(e),e.shiftKey)}catch(err){say(err.message)}
+  });
+  layer.addEventListener("contextmenu",e=>e.preventDefault());
+  window.addEventListener("keydown",e=>{
+   if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||
+      e.target?.matches?.("input,textarea,select,[contenteditable=true]"))return;
+   if(typeof memory050!=="undefined"&&memory050?.open)return;
+   if(e.code==="KeyG"&&ui.keyboardG){
+    e.preventDefault();e.stopImmediatePropagation();toggle();
+   }else if(ui.placing&&e.code==="KeyR"){
+    e.preventDefault();e.stopImmediatePropagation();
+    ui.turn=(ui.turn+1)%4;
+    try{updatePreview()}catch(err){say(err.message)}
+   }else if(e.code==="Escape"&&panel.style.display!=="none"){
+    e.preventDefault();e.stopImmediatePropagation();
+    if(ui.placing)closePlacement();else toggle();
+   }
+  },true);
+  ui.prepared=true;
+  say(domainCheck090?"🔵 選擇住宅，在神力範圍內規劃建築。":"原生神力邊界未確認，放置已鎖定。");
+  drawQueue();
  }
- const missing=w.ids.map((job,i)=>({
-  job,i,n:target[i]-counts[i]
- })).filter(q=>q.n>0).sort((a,b)=>b.n-a.n);
- const surplus=p=>{
-  const i=w.ids.indexOf(p.job);
-  return i>=0&&counts[i]>target[i];
- };
- const idle=data.eligible.filter(p=>
-  eligibility077RC3(p)===true&&!busy077RC2(p));
- let worker=null,to=7;
- if(missing.length){
-  worker=idle.find(p=>p.job===7)||idle.find(surplus);
-  to=missing[0].job;
- }else{
-  worker=idle.find(surplus);
+ return {tick,protect,clearSession,setKeyboard(v){ui.keyboardG=v}};
+};
+ const instance090=create090((x,z)=>inside070(x,z));
+ instance090.setKeyboard(true);
+ getDivineHousing090.instance=instance090;
  }
+ return getDivineHousing090.instance;
+}
+function reviewExpansion053(tribe){
+ if(tribe===0&&getDivineHousing090().protect(tribe))return;
+ if(divinity100B05().pauseAuto(tribe))return;
 
- if(!worker){
-  if(counts.every((v,i)=>v===target[i]))
-   w.message="實際職業已符合目前目標。";
-  else if(!data.eligible.length)
-   w.message="已保存目標，但原有成年資格尚未辨認，未強制轉職。";
-  else
-   w.message="已保存目標，等待有資格且閒置的村民。";
-  return;
- }
 
- if(![0,1,3,4,5,6,7].includes(worker.job)||
-    ![0,1,3,4,5,6,7].includes(to))return;
- if(worker.job===to)return;
- if(eligibility077RC3(worker)!==true||busy077RC2(worker))return;
- worker.job=to;
- w.changed++;
- w.message="已調整一名合資格閒置村民，等候原有系統分派工作。";
+if(lockedBuild053B(tribe)){
+expansion053.next[tribe]=expansion053.clock+20;
+expansion053.reasons[tribe]="住宅工程已經開始";
+return;
 }
 
+  const demand=housingDemand053(tribe);
+  const plan=expansion053.plans[tribe];
 
-function housingOriginal079(){
- let demand;
- try{
-  demand=housingDemand053(0);
- }catch(e){return "";}
- if(!demand)return "";
- const pop=Number(demand.population);
- const beds=Number(demand.capacity);
- const houses=Number(demand.houses);
- if(!Number.isFinite(pop)||!Number.isFinite(beds)||
-    !Number.isFinite(houses)||pop<0||beds<0||houses<0)return "";
- const rate=beds>0?100*pop/beds:0;
- const remaining=Math.max(0,beds-pop);
- const shortage=Math.max(0,pop-beds);
- const trigger=Math.ceil(beds*0.8);
- const need=Math.max(0,trigger-pop);
- let color=rate>=100?"#ec9b83":rate>=80?"#e8c378":"#99cda5";
- let desc=beds===0?"目前沒有可用住宅床位。":
-  shortage>0?"住宅床位不足："+shortage+"人。":
-  need>0?"距離80%使用率尚欠 "+need+" 人。":
-  "已達80%住宅使用率參考線。";
- const rateText=beds>0?rate.toFixed(1)+"%":"—";
- return '<div class="wf077card" id="housing078D4">'+
-  '<b style="color:#eed29c">🏠 住宅與人口發展</b>'+
-  '<div>住宅：'+houses+' 間</div>'+
-  '<div>住宅需求人口：'+pop+' 人</div>'+
-  '<div>總床位：'+beds+' 個</div>'+
-  '<div style="color:#a5dcb0">空置床位：'+remaining+' 個</div>'+
-  '<div style="margin-top:7px">住宅使用率：'+rateText+'</div>'+
-  '<div style="background:#071b20;height:8px;border-radius:8px;overflow:hidden;margin:7px 0">'+
-  '<div style="height:100%;background:'+color+';width:'+Math.min(100,Math.max(0,rate))+'%"></div></div>'+
-  '<div style="color:'+color+'">'+desc+'</div>'+
-  '<div style="font-size:11px;color:#9fbcb5;margin-top:6px">'+
-  '80%為擴建參考線，實際建屋仍由原生住宅規劃及供料系統決定。</div></div>';
-}
+  if(demand.level===0){
+   expansion053.plans[tribe]=null;
+   expansion053.scans[tribe]=null;
+   expansion053.reasons[tribe]="住宅供應充裕";
+   expansion053.next[tribe]=expansion053.clock+12;
+   clearMarker053(tribe);
+   return;
+  }
 
-function familyPanel079(){
-  try{
-    const w=lifeWorld054E();
-    const today=getGeneration054B().day;
-    const people=civ051.people.filter(p=>p.tribe===0);
-    const children=w.children.filter(c=>c.tribe===0);
-    const pregnancies=w.pregnancies.filter(p=>p.tribe===0);
-    const d=housingDemand053(0);
-    const families=new Set();
-    for(const p of people){
-      const life=lifeRecord054B(p);
-      if(Number.isInteger(life?.family))families.add(life.family);
-    }
-    let infant=0,toddler=0,kid=0,youth=0,waiting=0;
-    let nextAdult=Infinity,nextBirth=Infinity;
-    for(const c of children){
-      const age=childAge054E(c);
-      if(age<3)infant++;
-      else if(age<7)toddler++;
-      else if(age<13)kid++;
-      else if(age<18)youth++;
-      else waiting++;
-      if(age<18)nextAdult=Math.min(nextAdult,c.bornDay+54);
-    }
-    for(const p of pregnancies){
-      if(Number.isFinite(p.due))nextBirth=Math.min(nextBirth,p.due);
-    }
-    const date=t=>!Number.isFinite(t)?"暫無":
-     t<=today?"已到期，等待登記":"第 "+t+" 日（尚餘 "+(t-today)+" 日）";
+  if(plan){
+   const site=inspectSite053(
+    tribe,plan.x,plan.z,storePoints053()
+   );
 
-    return '<div class="wf077card" id="familyPanel079">'
+   if(!site||!accessibleSite053(tribe,site)){
+    expansion053.plans[tribe]=null;
+    clearMarker053(tribe);
+    expansion053.reasons[

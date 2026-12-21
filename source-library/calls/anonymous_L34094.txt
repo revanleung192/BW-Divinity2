@@ -1,0 +1,12 @@
+Function: anonymous_L34094
+File ID: anonymous_L34094
+Kind: ArrowFunctionExpression
+Lines: 34094-34099
+Parent: processFood055C
+Bytes: 135
+Parts: 1
+
+Direct call names:
+childEconomy055C
+
+Possible callers by name:

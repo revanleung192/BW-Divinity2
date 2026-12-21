@@ -1,7 +1,7 @@
 Function: displayPower047
 File ID: displayPower047
 Kind: FunctionDeclaration
-Lines: 6280-6320
+Lines: 6980-7020
 Parent: startDivinity
 Bytes: 1200
 Parts: 1

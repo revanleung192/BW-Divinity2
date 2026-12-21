@@ -1,7 +1,7 @@
 Function: showPopulationTest056BP1
 File ID: showPopulationTest056BP1
 Kind: FunctionDeclaration
-Lines: 30901-30962
+Lines: 31601-31662
 Parent: startDivinity
 Bytes: 2749
 Parts: 1
@@ -19,5 +19,5 @@ button
 populationTest056BP1
 
 Possible callers by name:
-anonymous_L30977
-onclick__19
+anonymous_L31677
+onclick__23

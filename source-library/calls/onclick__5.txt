@@ -1,12 +1,14 @@
 Function: onclick
 File ID: onclick__5
 Kind: ArrowFunctionExpression
-Lines: 9274-9280
-Parent: startDivinity
-Bytes: 177
+Lines: 5528-5530
+Parent: createWonderSandbox110
+Bytes: 69
 Parts: 1
 
 Direct call names:
-task050
+clearMode
+drawMenu
+say
 
 Possible callers by name:

@@ -1,0 +1,16 @@
+Function: anonymous_L20077
+File ID: anonymous_L20077
+Kind: ArrowFunctionExpression
+Lines: 20077-20105
+Parent: restoreEmotions052
+Bytes: 642
+Parts: 1
+
+Direct call names:
+.get
+.map
+.slice
+Error
+homeRecord051G3
+
+Possible callers by name:

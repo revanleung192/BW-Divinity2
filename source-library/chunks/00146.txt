@@ -1,109 +1,170 @@
-
- function ghost(){
-  const g=new THREE.Group();
-  const mat=new THREE.MeshBasicMaterial({
-   color:0x8bffad,transparent:true,opacity:.44,
-   depthWrite:false,side:THREE.DoubleSide
-  });
-  function add(geometry,y){
-   const m=new THREE.Mesh(geometry,mat);
-   m.position.y=y;g.add(m);return m;
+data||data.version!==1){
+   throw Error("第二文明神獸存檔版本不兼容。");
   }
-  add(new THREE.BoxGeometry(3.5,2.4,3.5),1.25);
-  const roof=add(new THREE.ConeGeometry(3.1,1.7,4),3.25);
-  roof.rotation.y=Math.PI/4;
-  add(new THREE.BoxGeometry(4.9,.10,4.9),.08);
-  const entrance=add(new THREE.BoxGeometry(1.3,.13,1.5),.12);
-  entrance.position.z=3.35;
-  g.traverse(o=>{
-   o.userData.fixed=true;
-   if(o.isMesh)o.raycast=()=>{};
-  });
-  g.userData.material=mat;g.visible=false;
-  scene.add(g);return g;
+
+  const g=data.guardian;
+
+  if(g===null)return;
+
+  if(!g||
+     !Number.isFinite(g.x)||!Number.isFinite(g.z)||
+     Math.abs(g.x)>HW||Math.abs(g.z)>HH||
+     !Number.isFinite(g.yaw)||Math.abs(g.yaw)>1e9||
+     !Number.isFinite(g.energy)||g.energy<0||g.energy>100||
+     typeof g.resting!=="boolean"){
+   throw Error("第二文明神獸存檔資料無效。");
+  }
  }
- function showGhost(g,x,z,angle,color){
-  g.position.set(x,terrain(x,z)+.12,z);
-  g.rotation.y=angle;
-  g.userData.material.color.setHex(color);
-  g.visible=true;
+
+ function restoreSacred052D(data){
+  validateSacred052D(data);
+  resetVisits052D();
+
+  sacred052D.temple=findRivalTemple052D();
+
+  try{
+   const g=sacred052D.guardian||createRival052D();
+   const saved=data?.guardian;
+
+   const valid=saved&&guardianClear052D(saved.x,saved.z)&&
+    Math.hypot(
+     saved.x-sacred052D.temple.x,
+     saved.z-sacred052D.temple.z
+    )<=30;
+
+   const position=valid?saved:guardianSpawn052D();
+
+   if(!position)throw Error("找不到神獸安全讀檔位置。");
+
+   g.x=position.x;
+   g.z=position.z;
+   g.energy=saved?.energy??86;
+   g.yaw=saved?.yaw??0;
+   g.action=saved?.resting?"rest":"observe";
+   g.remaining=3;
+   g.path=[];
+   g.target=null;
+   g.blocked=0;
+
+   g.model.root.position.set(g.x,terrain(g.x,g.z),g.z);
+   g.model.root.rotation.y=g.yaw;
+
+  }catch(e){
+   sacred052D.error=String(e.message||e);
+   console.warn("Guardian restore",e);
+  }
  }
- function disposeGhost(g){
-  if(!g)return;
-  g.removeFromParent();
-  g.traverse(o=>{if(o.geometry)o.geometry.dispose()});
-  g.userData.material?.dispose();
+
+ function overviewSacred052D(parent){
+  const nodes=[];
+
+  function line(label,value){
+   const el=uiNode052A("div","");
+   uiLine052A(el,label,value);
+   nodes.push(el);
+  }
+
+  const visits=Array.from(sacred052D.visits.values());
+
+  line("可用地形位置",sacredSlots052D().length+" / 8");
+  line("已預約位置",sacred052D.slotOwners.size+" / 8");
+  line("前往神殿",visits.filter(v=>v.phase==="walk").length+" 人");
+  line("正在朝拜",visits.filter(v=>v.phase==="worship").length+" 人");
+
+  line("基礎神力","0.20 / 秒");
+
+  line("信徒持續神力",
+   "+"+Math.max(0,manaRate052D()-.2).toFixed(2)+" / 秒");
+
+  line("持續合計","+"+manaRate052D().toFixed(2)+" / 秒");
+
+  uiFold052A(parent,"🏛️ 神殿及神力來源",nodes,"sacred052D");
+
+  if(sacred052D.error){
+   parent.appendChild(uiNode052A("div",
+    "font-size:11px;color:#edb18c;margin-top:8px",
+    "守護者系統提示："+sacred052D.error
+   ));
+  }
  }
- function removeVisual(q){
-  disposeGhost(ui.visuals.get(q.id));
-  ui.visuals.delete(q.id);
+
+ sacred052D.ready=true;
+ sacred052D.rate=manaRate052D();
+
+ try{
+  createRival052D();
+ }catch(e){
+  sacred052D.error=String(e.message||e);
+  console.warn("Second guardian",e);
  }
- function clearSession(){
-  for(const q of ui.queue)removeVisual(q);
-  ui.queue.length=0;ui.active=null;
-  closePlacement();
-  say("世界狀態已改變，待建隊列已清除。");
-  drawQueue();
+
+
+// DIVINITY_EXPANSION_053
+
+ const expansion053={
+  version:1,
+  showPreview:true,
+  timer:0,
+  turn:0,
+  types:{
+   house:{
+    name:"普通住宅",
+    capacity:4,
+    wood:12,
+    stone:0,
+    radius:2.28
+   }
+  },
+  plans:[null,null],
+  scans:[null,null],
+  next:[0,0],
+  reasons:["等待評估住宅需求","等待評估住宅需求"],
+  marker:[null,null],
+  clock:0,
+  errors:["",""]
+ };
+
+ const planningRoot053=new THREE.Group();
+ planningRoot053.name="Civilization planning 053";
+ planningRoot053.userData.planning053=true;
+ scene.add(planningRoot053);
+
+ const planningGeometry053=new THREE.BoxGeometry(1,1,1);
+ const planningMaterials053=new Map();
+
+ function planningMaterial053(color,opacity=1){
+  const key=color+":"+opacity;
+
+  if(!planningMaterials053.has(key)){
+   planningMaterials053.set(key,new THREE.MeshStandardMaterial({
+    color,
+    opacity,
+    transparent:opacity<1,
+    depthWrite:opacity>=1,
+    roughness:.94,
+    flatShading:true
+   }));
+  }
+
+  return planningMaterials053.get(key);
  }
- function closePlacement(){
-  ui.placing=false;
-  ui.mouse=null;
-  if(ui.preview)ui.preview.visible=false;
-  if(ui.layer)ui.layer.style.display="none";
-  if(ui.place)ui.place.textContent="🏠 放置住宅";
- }
- function startPlacement(){
-  if(!domainCheck090){say("未確認原生神力範圍，不能放置。");return}
-  if(!ready()){say("請等待文明初始化完成。");return}
-  ui.placing=true;ui.turn=0;
-  ui.layer.style.display="block";
-  ui.place.textContent="取消放置";
-  say("移動滑鼠選址 · R旋轉 · 左鍵確認");
- }
- function submit(p,repeat){
-  if(!p)return say("未能選取地面。");
-  if(ui.queue.length>=8)return say("待建住宅已達8間。");
-  const result=validate(p.x,p.z,ui.turn);
-  if(!result.spot)return say(result.reason);
-  const q={id:++ui.serial,x:p.x,z:p.z,turn:ui.turn,paused:false,reason:"等待上一項工程完成"};
-  ui.queue.push(q);
-  const g=ghost();
-  showGhost(g,q.x,q.z,result.spot.angle,0xf5cf82);
-  g.userData.material.opacity=.20;
-  ui.visuals.set(q.id,g);
-  if(!repeat)closePlacement();
-  say("已加入住宅藍圖 #"+q.id+"，等待村民施工。");
-  drawQueue();
- }
- 
-function createInfo091(){
- if(!ui.panel||ui.info091)return;
- const box=document.createElement("div");
- box.style.cssText="margin:10px 0;padding:11px;background:linear-gradient(135deg,#254b40,#102b30);border:1px solid #8eac7855;border-radius:10px;color:#dce9db";
- function row(label){
-  const r=document.createElement("div");
-  r.style.cssText="display:flex;justify-content:space-between;gap:6px;font-size:12px;margin:5px 0";
-  const a=document.createElement("span");
-  const b=document.createElement("strong");
-  a.textContent=label;b.style.color="#f0d59f";b.textContent="—";
-  r.append(a,b);box.append(r);return b;
- }
- const pop=row("👥 文明人口");
- const houses=row("🏠 正式住宅");
- const beds=row("🛏️ 人口／床位");
- const usage=row("📊 住宅使用率");
- const future=row("📋 待建床位");
- const predicted=row("預計住宅使用率");
- const border=document.createElement("div");
- border.style.cssText="height:1px;background:#adc49933;margin:9px 0";
- box.append(border);
- const domain=row("🔵 神力限制");
- domain.textContent="神力範圍";
- const material=row("🪵 工地木材");
- const track=document.createElement("div");
- track.style.cssText="height:7px;border-radius:7px;overflow:hidden;background:#071c21;margin:7px 0";
- const bar=document.createElement("div");
- bar.style.cssText="height:100%;width:0;background:linear-gradient(90deg,#b58d55,#ecd394);transition:width .3s";
- track.append(bar);box.append(track);
- const supply=document.createElement("div");
- sup
+
+ function housingDemand053(tribe){
+  const people=civ051.people.filter(p=>p.tribe===tribe);
+
+  const houses=home051G3.houses.filter(h=>h.tribe===tribe);
+  const capacity=houses.length*4;
+  const population=people.length+familyExtra054H(tribe);
+
+  const homeless=people.filter(p=>
+   !homeRecord051G3(p)?.house
+  ).length;
+
+  const builders=people.filter(p=>
+   jobs051[p.job]?.id==="builder"
+  ).length;
+
+  const rate=capacity?population/capacity:
+   population?1:0;
+
+  let level=0,label="🟢 住宅

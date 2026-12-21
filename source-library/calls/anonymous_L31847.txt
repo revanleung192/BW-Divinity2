@@ -1,0 +1,12 @@
+Function: anonymous_L31847
+File ID: anonymous_L31847
+Kind: ArrowFunctionExpression
+Lines: 31847-31852
+Parent: joinHousehold054B
+Bytes: 133
+Parts: 1
+
+Direct call names:
+rank
+
+Possible callers by name:

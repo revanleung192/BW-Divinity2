@@ -1,0 +1,12 @@
+Function: anonymous_L20975
+File ID: anonymous_L20975
+Kind: ArrowFunctionExpression
+Lines: 20975-20975
+Parent: ensureNav052A
+Bytes: 22
+Parts: 1
+
+Direct call names:
+.stopPropagation
+
+Possible callers by name:

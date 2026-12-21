@@ -1,191 +1,188 @@
-=reach)return [];
+te(b.x)||!Number.isFinite(b.z))
+     continue;
 
-  const path=route051A(a,target,reach);
-  return Array.isArray(path)?path:null;
+    const dx=b.x-x,dz=b.z-z;
+
+    if(Math.abs(dx)>4||Math.abs(dz)>4)continue;
+
+    const d=Math.hypot(dx,dz);
+
+    const radius=b.type==="human"?.49:
+     Math.max(.45,Math.min(2.5,(b.radius||.4)+.2));
+
+    if(d<radius+.08){
+     score+=80+(radius+.08-d)*22;
+    }else if(d<radius+.65){
+     score+=(radius+.65-d)*12;
+    }else if(d<2.4){
+     score+=(2.4-d)*.65;
+    }
+   }
+
+   const travel=Math.hypot(x-a.x,z-a.z);
+
+   if(Number.isFinite(travel))
+    score+=travel*.075;
+
+   if(score<bestScore){
+    bestScore=score;
+    best={x,z};
+   }
+  }
+
+  return best;
  }
 
- function moveLeisure051G5(r,dt,speed,reach){
-  const a=r.p.agent,t=r.target;
+ function diningPoint051G4(r,store){
+  const options=[
+   [-2.2,.3],[2.2,.3],[-3.2,.8],[3.2,.8],
+   [-1.5,1.6],[1.5,1.6],[-4,1.8],[4,1.8],
+   [-2.4,2.6],[2.4,2.6],[0,3.2],
+   [-3.3,3.5],[3.3,3.5]
+  ];
 
-  if(!t)return -1;
+  
+ const options100B06=[];
+for(let i=0;i<options.length;i++){
+   const [side,forward]=options[(r.id+i)%options.length];
 
-  const distance=Math.hypot(t.x-a.x,t.z-a.z);
-  if(distance<=reach)return 1;
-  if(!r.path.length)return -1;
+   const x=store.pickupX+store.dx*forward+store.dz*side;
+   const z=store.pickupZ+store.dz*forward-store.dx*side;
 
-  const point=r.path[0];
-  const dx=point.x-a.x,dz=point.z-a.z;
-  const d=Math.hypot(dx,dz);
+   if(!walkable051A(x,z,.32)||insideFarm(x,z,.35))continue;
+   if(inStore051D({x,z},store))continue;
 
-  if(d<.065){
-   r.path.shift();
-   return 0;
+   if(Array.from(meals051G4.records.values()).some(q=>
+    q!==r&&q.target&&q.p.tribe===r.p.tribe&&
+    (q.mode==="carry"||q.mode==="eat")&&
+    Math.hypot(q.target.x-x,q.target.z-z)<.85
+   ))continue;
+
+   
+ options100B06.push({x,z});
+ if(options100B06.length>=32)break;
   }
+ if(options100B06.length){
+ const chosen100B06=divinity100B05().chooseB06(options100B06,r.p);
+ if(chosen100B06)return chosen100B06;
+}
 
-  const k=Math.min(d,speed*Math.min(dt,.1));
-  const x=a.x+dx/d*k;
-  const z=a.z+dz/d*k;
 
-  if(!walkable051A(x,z,.28)||
-     Math.abs(terrain(x,z)-terrain(a.x,a.z))>.4){
-   return -1;
-  }
 
-  const occupied=agents.some(b=>{
-   if(b===a||b.grabbed046||b.sleeping051G3)return false;
-
-   const old=Math.hypot(b.x-a.x,b.z-a.z);
-   const next=Math.hypot(b.x-x,b.z-z);
-   const radius=b.type==="human"?.68:
-    Math.max(.55,(Number(b.radius)||.4)+.25);
-
-   return next<radius&&next<old;
-  });
-
-  if(occupied){
-   r.blocked+=dt;
-   return r.blocked>2.2?-1:0;
-  }
-
-  r.blocked=0;
-  a.x=x;
-  a.z=z;
-  a.g.position.set(x,terrain(x,z),z);
-  a.g.rotation.y=Math.atan2(dx,dz);
-
-  if(d<=k+.065)r.path.shift();
-
-  return 0;
+  return null;
  }
 
- function startChat051G5(r){
-  const a=r.p.agent;
-  const options=[];
+ function chooseMeal051G4(p){
+  const food=Math.max(0,Math.floor(food051(p.tribe)));
+  const fish=normalizeFish051D(p.tribe);
+  const grain=Math.max(0,food-fish*2);
 
-  for(const other of leisure051G5.records.values()){
-   if(other===r||other.tribe!==r.tribe||
-      other.mode!=="idle"||other.retry>0||
-      other.p.energy<18||!leisureAvailable051G5(other))continue;
+  if(food<1)return null;
+  if(fish>=1&&food>=2&&(p.hunger<=45||grain<1))return "fish";
+  if(grain>=1)return "grain";
+  if(fish>=1&&food>=2)return "fish";
 
-   const b=other.p.agent;
-   const distance=Math.hypot(a.x-b.x,a.z-b.z);
-
-   if(distance<.75||distance>8)continue;
-
-   const bond=score051G5(r.id,other.id);
-
-   const preference=distance-
-    bond*(r.trait===3?.07:.018)+Math.random()*2;
-
-   options.push({other,distance,preference});
-  }
-
-  options.sort((a,b)=>a.preference-b.preference);
-
-  for(const option of options.slice(0,3)){
-   const other=option.other;
-   const b=other.p.agent;
-
-   const target={x:b.x,z:b.z};
-   const path=planLeisure051G5(r,target,1.4);
-
-   if(path===null)continue;
-
-   startLeisure051G5(r,"meet");
-   startLeisure051G5(other,"wait");
-
-   const session={
-    a:r,b:other,
-    phase:"meet",
-    clock:0,
-    duration:5.8+Math.random()*3.8
-   };
-
-   r.target=target;
-   r.path=path;
-   r.session=session;
-   other.session=session;
-
-   leisure051G5.sessions.add(session);
-   return true;
-  }
-
-  return false;
+  return null;
  }
 
- function updateChat051G5(s,dt){
-  const r=s.a,q=s.b;
-  const a=r.p.agent,b=q.p.agent;
+ function issueMeal051G4(r,store){
+  if(r.held||!store)return false;
 
-  if(!leisureAvailable051G5(r)||!leisureAvailable051G5(q)){
-   stopSession051G5(s,false);
-   return;
-  }
+  const p=r.p,a=p.agent;
+  if(mealUnavailable051G4(p)||mealNight051G4(p))return false;
 
-  s.clock+=dt;
+  if(Math.hypot(a.x-store.x,a.z-store.z)>2.28)return false;
 
-  const dx=b.x-a.x,dz=b.z-a.z;
-  const d=Math.hypot(dx,dz);
+  const kind=chooseMeal051G4(p);
+  if(!kind)return false;
 
-  if(s.phase==="meet"){
-   b.g.rotation.y=Math.atan2(-dx,-dz);
+  const amount=kind==="fish"?2:1;
+  const tribe=p.tribe;
+  const food=food051(tribe);
 
-   if(d<=1.53&&d>=.65){
-    s.phase="chat";
-    s.clock=0;
-    r.mode="chat";
-    q.mode="chat";
-    r.path=[];
-   }else{
-    const result=moveLeisure051G5(r,dt,1.35,1.45);
+  if(!Number.isFinite(food)||food<amount)return false;
+  if(kind==="fish"&&storage051D.fish[tribe]<1)return false;
 
-    if(result<0||s.clock>10||d<.65){
-     stopSession051G5(s,false);
-     return;
+  const model=foodModel051G4(kind);
+
+  if(tribe===0)state.food=food-amount;
+  else foodByFaction.enemy=food-amount;
+
+  if(kind==="fish")storage051D.fish[tribe]--;
+
+  normalizeFish051D(tribe);
+
+  r.model=model;
+  r.kind=kind;
+  r.held=true;
+  r.reserved=false;
+  r.served=r.stamp;
+  r.eatTime=0;
+  r.clock=0;
+  r.trip=0;
+  r.route=[];
+  r.target=null;
+
+  p.lastMeal=r.slot>=0?r.slot:-1;
+
+  const stats=meals051G4.stats[tribe];
+
+  if(r.slot===0)stats.breakfast++;
+  else if(r.slot===1)stats.lunch++;
+  else if(r.slot===2)stats.dinner++;
+  else stats.emergency++;
+
+  stats[kind]++;
+  stats.units+=amount;
+
+  meals051G4.refresh=true;
+
+  r.mode="eat";
+
+  if(meals051G4.routeBudget>0){
+   const pos=diningPoint051G4(r,store);
+
+   if(pos){
+    meals051G4.routeBudget--;
+
+    const route=route051A(a,pos,.72);
+
+    if(Array.isArray(route)&&route.length){
+     r.target=pos;
+     r.route=route;
+     r.mode="carry";
     }
    }
   }
 
-  if(s.phase==="chat"){
-   if(d>2.1||d<.5){
-    stopSession051G5(s,false);
-    return;
-   }
-
-   a.g.rotation.y=Math.atan2(dx,dz);
-   b.g.rotation.y=Math.atan2(-dx,-dz);
-
-   const turn=Math.floor(s.clock/1.65)%2;
-   const wave=Math.sin(s.clock*4.7);
-
-   a.g.rotation.x=(r.baseTilt||0)+wave*(turn===0?.045:.017);
-   b.g.rotation.x=(q.baseTilt||0)-wave*(turn===1?.045:.017);
-
-   showBubble051G5(r,turn===0,s.clock);
-   showBubble051G5(q,turn===1,s.clock);
-
-   r.p.activity="與"+(q.p.name||"村民")+"聊天";
-   q.p.activity="與"+(r.p.name||"村民")+"聊天";
-
-   if(s.clock>=s.duration){
-    stopSession051G5(s,true);
-    return;
-   }
-  }else{
-   r.p.activity=statusLeisure051G5(r);
-   q.p.activity=statusLeisure051G5(q);
-  }
+  drawMeal051G4(r);
+  return true;
  }
 
- function validShadeTree051G5(o){
-  if(!o||o.type!=="tree"||!obstacles.includes(o))return false;
+ function finishMeal051G4(r){
+ if(divinity100B05.instance)divinity100B05.instance.release(r?.p);
 
-  if(grab046.held?.obstacle===o||
-     force047.flight?.h?.obstacle===o)return false;
+  if(!r.held||!r.kind)return;
 
-  if(nature048.youngTrees.some(t=>t.obstacle===o))return false;
+  const p=r.p;
+  const fish=r.kind==="fish";
 
-  const key=treeKey051B(o);
+  const beforeMealEmotion052=p.hunger;
+p.hunger=100; /* warehouse095 */
+emotionMeal052(p,fish,beforeMealEmotion052);
+  p.energy=Math.min(100,p.energy+(fish?7:3));
 
-  if(timber051G1.cut.has(key)||
-     timber051G1.act
+  r.lastKind=r.kind;
+  r.lastHour=hour051();
+  r.lastDay=mealDay051G4();
+
+  meals051G4.stats[p.tribe].completed++;
+
+  if(typeof particles==="function"){
+   try{
+    particles(p.agent.x,terrain(p.agent.x,p.agent.z)+.72,
+     p.agent.z,fish?0x9ec9cd:0xe6c577,3);
+   }catch(e){}
+  }
+
+  clearMeal05

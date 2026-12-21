@@ -1,0 +1,11 @@
+Function: anonymous_L10350
+File ID: anonymous_L10350
+Kind: ArrowFunctionExpression
+Lines: 10350-10350
+Parent: adultRoster056B
+Bytes: 11
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

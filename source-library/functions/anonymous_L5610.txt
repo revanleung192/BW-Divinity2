@@ -1,0 +1,3 @@
+(age,life)=>{
+   g.children.forEach(m=>m.material.opacity=Math.max(0,1-age/life));
+  }

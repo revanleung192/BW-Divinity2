@@ -1,0 +1,8 @@
+function shutdown(){
+  window.removeEventListener("pointermove",pointerMove,true);
+  window.removeEventListener("pointerdown",pointerDown,true);
+  for(const n of ["mousedown","mouseup","pointerup","click","dblclick","contextmenu"])
+   window.removeEventListener(n,shieldInput,true);
+  window.removeEventListener("keydown",keyboard,true);
+  ui.remove();dispose(root);
+ }

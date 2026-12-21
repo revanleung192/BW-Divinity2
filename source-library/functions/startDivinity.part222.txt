@@ -1,154 +1,99 @@
-lid #89ad85;"+
-   "background:#315641;color:#e4efd9;font-size:12px");
-
-  toggle.type="button";
-
-  toggle.onclick=()=>{
-   if(quotaState056A().active){quotaOpen056A();return;}
-   e.enabled[0]=!e.enabled[0];
-
-   toggle.textContent=e.enabled[0]?
-    "停止自主經濟調配":"開啟自主經濟調配";
-
-   notify(e.enabled[0]?
-    "🧠 已開啟曙光部族自主職業調配。":
-    "👥 已停止新增調配，現有臨時人員在安全時回復原職。");
-  };
-
-  quotaPanel056A(root,info);
-  if(!quotaState056A().active)root.appendChild(toggle);
-
-  adaptivePanel055D(root,fold,info,s,e);
-  ledgerSafe055E(e,()=>ledgerPanel055E(root,fold,info,s,e));
-
-  const meals=fold("🍎 家庭供餐及飽食度","meals");
-
-  for(const c of s.children){
-   const r=e.children.get(c.id);
-   const age=childAge054E(c);
-
-   const hunger=Math.round(r?.hunger??85);
-
-   const label=hunger<20?"🔴 嚴重飢餓":
-    hunger<40?"🟠 飢餓":hunger<60?"🟡 有點肚餓":
-    hunger<80?"🟢 正常":"🟢 飽足";
-
-   info(meals,
-    c.name+" · "+age+" 歲"+
-    "\n"+label+"　"+hunger+"%"+
-    "\n今日供餐："+(r?.served||0)+" / "+
-    mealSlots055C(age).length+
-    "\n未能供餐："+(r?.missed||0)+" 次",
-    hunger<40?"#efae80":"#c6dbc3"
-   );
+onst presets=el("div",undefined,
+    "display:flex;flex-wrap:wrap;gap:6px;margin:12px 0");
+  function install(v){
+    draft=v.slice();
+    for(let i=0;i<7;i++)entries[i].input.value=String(draft[i]);
+    render();
   }
-
-  if(!s.children.length)info(meals,"目前沒有家庭子女。");
-
-  root.appendChild(meals);
-
-  const construction=fold("🏗️ 建築材料及資源預算","construction");
-
-  info(construction,s.planned?
-   "已有住宅施工或正式計劃":"目前沒有需要供應的住宅工程");
-
-  info(construction,
-   "工地木材："+(s.site?.wood||0)+
-   
-   "\n搬運途中木材："+s.transitWood+
-   
-   "\n仍需運送木材："+m.needWood+
-   
-   "\n倉庫木材缺口："+m.missingWood+
-   ""
+  presets.append(
+    btn("平均分配",()=>install(quotaPreset056A(
+      quotaPeople056A().length,[0,1,2,3,4,5,6]))),
+    btn("資源型",()=>install(quotaPreset056A(
+      quotaPeople056A().length,[1,2,3]))),
+    btn("目前配置",()=>install(
+      quotaCounts056A(quotaPeople056A()).slice(0,7))),
+    btn("清空",()=>install(Array(7).fill(0)))
   );
+  panel.appendChild(presets);
 
-  root.appendChild(construction);
+  const message=el("div","",
+    "font-size:12px;white-space:pre-line;color:#e8c187;margin:8px 0");
+  panel.appendChild(message);
+  const actions=el("div",undefined,
+    "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px");
+  const auto=btn("恢復自主經濟",()=>{
+    q.active=false;e.enabled[0]=true;
+    q.timer=0;
+    notify("🧠 已停止固定職業配置，恢復自主經濟。");
+    dlg.remove();
+  });
+  const apply=btn("確認職業分配",()=>{
+    try{
+      const next=entries.slice(0,7).map(x=>x.input.valueAsNumber);
+      quotaSet056A(next);
+      notify("🏘️ 職業配置已保存，村民將在安全時段陸續轉職。");
+      dlg.remove();
+    }catch(err){
+      message.textContent=String(err.message||err);
+    }
+  },true);
+  auto.style.flex="1";apply.style.flex="1";
+  actions.append(auto,apply);panel.appendChild(actions);
 
-  const workers=fold("👨‍🌾 自主職業調配","workers");
+  panel.appendChild(el("div",
+    "工作時段：07:00–18:00。正在工作、休息或進食的村民會等待安全時機轉職。目標可超過目前工作人口，空缺將保留。",
+    "font-size:11px;color:#93b5b8;line-height:1.7;margin-top:13px"));
 
-  info(workers,
-   "管理模式："+(e.enabled[0]?"自主調配":"手動管理")+
-   "\n普通村民："+s.citizens+" 人"+
-   "\n累計調配及回復："+e.adjustments[0]+" 次"
-  );
-
-  const temporary=Array.from(e.temporary.values())
-   .filter(r=>r.tribe===0);
-
-  for(const r of temporary){
-   const p=civ051.people.find(p=>p.id===r.id);
-
-   if(p){
-    info(workers,
-     lifeName054B(p)+" → "+jobs051[r.job].name+
-     "\n開始："+dateLife054B(r.day)
-    );
-   }
+  function render(){
+    const list=quotaPeople056A();
+    const n=list.length;
+    const counts=quotaCounts056A(list);
+    const total=draft.reduce((a,b)=>a+b,0);
+    const remaining=n-total;
+    const target=quotaTargets056A(draft,n);
+    const plan=quotaPlan056A(counts,target);
+    values[0].textContent=n;
+    values[1].textContent=total;
+    values[2].textContent=remaining<0?
+      "缺 "+(-remaining):String(remaining);
+    values[2].style.color=remaining<0?"#f0a77c":"#afdfb1";
+    mode.textContent=q.active?"👑 玩家指定職業人數":
+      e.enabled[0]?"🧠 原有自主經濟":"👤 未啟用固定配置";
+    bar.replaceChildren();
+    for(let i=0;i<8;i++){
+      const count=target[i];
+      if(count){
+        const segment=el("div");
+        const color="#"+jobs051[i].color.toString(16).padStart(6,"0");
+        segment.style.cssText="flex:"+count+";background:"+color;
+        segment.title=jobs051[i].name+"："+count;
+        bar.appendChild(segment);
+      }
+      entries[i].actual.textContent=counts[i];
+      entries[i].actual.style.color=counts[i]<target[i]?
+        "#f0b588":counts[i]>target[i]?"#a7c8e5":"#a8dbad";
+    }
+    entries[7].controls.textContent="自動："+target[7]+" 人";
+    const pending=plan.excess.reduce((a,b)=>a+b.count,0);
+    const h=hour051();
+    const lines=[
+      "按目前草稿需轉職："+pending+" 人",
+      "已完成職業轉換："+q.changes+" 次"
+    ];
+    if(remaining<0)lines.push("預留未來職業空缺："+(-remaining)+" 人");
+    if(h<7||h>=18)lines.push("目前非轉職時段，等待日間工作時間。");
+    if(q.active&&draft.some((v,i)=>v!==q.target[i]))
+      lines.push("目前為未確認的配置草稿。");
+    if(q.error)lines.push("轉職提示："+q.error);
+    summary.textContent=lines.join("\n");
+    const warnings=[];
+    if(draft[0]+draft[3]===0)
+      warnings.push("⚠ 未安排農夫或漁夫，請留意糧食供應。");
+    if(draft[4]===0)
+      warnings.push("⚠ 未安排搬運工，部分物資可能無法入庫。");
+    if(draft[5]===0)
+      warnings.push("⚠ 未安排建築工，住宅施工可能停頓。");
+    message.textContent=warnings.join("\n");
   }
-
-  if(!temporary.length)info(workers,"目前沒有臨時調配人員。");
-
-  const recommended=jobDemand055C(0);
-
-  info(workers,recommended<0?
-   "目前沒有額外支援需求。":
-   "建議支援："+jobs051[recommended].name,"#e6c98f");
-
-  root.appendChild(workers);
-
-  const history=fold("📜 每日經濟歷史","history");
-  const signed=n=>(n>0?"+":"")+Number(n.toFixed(2));
-
-  for(const day of e.history[0].slice().reverse()){
-   info(history,
-    dateLife054B(day.day)+
-    "\n🌾 糧食淨變化："+signed(day.food)+
-    "\n🪵 木材淨變化："+signed(day.wood)+
-    
-    "\n家庭供餐："+day.served+"　未能供餐："+day.missed
-   );
-  }
-
-  if(!e.history[0].length){
-   info(history,"等待下一個午夜建立經濟結餘。");
-  }
-
-  root.appendChild(history);
-
-  if(e.error)info(root,"經濟系統提示："+e.error,"#eeac8a");
-
-  nodes.push(root);
- }
-
-await loadStage(7,96);
-
-load();
-for(const a of agents){
- if(a.animation)a.animation.sync();
-}
-moveCamera();
-
-updateHUD();
-drawMap();
-
-await loadStage(8,100);
-
-await new Promise(
- resolve=>setTimeout(resolve,350)
-);
-
-$("loading").style.display="none";
-previous=performance.now();
-
-fpsStart=previous;
-
-notify("🐾 月影狼初生體型已調整至 3.5 倍！按 K 查看成長。");
-
-{
- living096=livingWorld096();
- try{living096.start();}catch(e){console.error('DIVINITY 096 HF1 initialization',e);}
- requestAnimationFrame(animate);
-}
-
-}
+  for(const name of ["pointerdown","pointerup","mousedown",
+    "mouseup","click

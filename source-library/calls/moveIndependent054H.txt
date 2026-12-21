@@ -1,7 +1,7 @@
 Function: moveIndependent054H
 File ID: moveIndependent054H
 Kind: FunctionDeclaration
-Lines: 32788-32854
+Lines: 33488-33554
 Parent: startDivinity
 Bytes: 1295
 Parts: 1

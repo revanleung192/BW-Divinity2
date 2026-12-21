@@ -1,7 +1,7 @@
 Function: stock
 File ID: stock
 Kind: FunctionDeclaration
-Lines: 25774-25777
+Lines: 26474-26477
 Parent: runtime100B04
 Bytes: 92
 Parts: 1

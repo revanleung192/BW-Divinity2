@@ -1,0 +1,13 @@
+Function: anonymous_L35228
+File ID: anonymous_L35228
+Kind: ArrowFunctionExpression
+Lines: 35228-35233
+Parent: quotaOpen056A
+Bytes: 152
+Parts: 1
+
+Direct call names:
+.remove
+notify
+
+Possible callers by name:

@@ -1,204 +1,143 @@
-.14){
-   g.action="rest";
-   g.remaining=6+Math.random()*8;
-   return;
-  }
-
-  const pick=Math.random();
-
-  if(pick<.18){
-   g.action="observe";
-   g.remaining=2+Math.random()*5;
-   return;
-  }
-
-  const villagers=civ051.people.filter(p=>
-   p.tribe===1&&p.agent?.g?.visible&&
-   !p.agent.grabbed046&&!p.agent.sleeping051G3
-  );
-
-  let center=t;
-  let radius=6+Math.random()*8;
-  let mode="patrol";
-
-  if(Math.hypot(g.x-t.x,g.z-t.z)>23||pick<.35){
-   radius=5+Math.random()*3;
-   mode="return";
-  }else if(pick<.63&&villagers.length){
-   const p=villagers[Math.floor(Math.random()*villagers.length)];
-
-   if(Math.hypot(p.agent.x-t.x,p.agent.z-t.z)<20){
-    center=p.agent;
-    radius=2.5+Math.random()*1.5;
-    mode="observeVillagers";
-   }
-  }else if(pick>.79){
-   radius=13+Math.random()*8;
-   mode="explore";
-  }
-
-  for(let i=0;i<3;i++){
-   const angle=Math.random()*Math.PI*2;
-
-   const target={
-    x:center.x+Math.sin(angle)*radius,
-    z:center.z+Math.cos(angle)*radius
-   };
-
-   if(Math.hypot(target.x-t.x,target.z-t.z)>25)continue;
-
-   const path=guardianRoute052D(g,target);
-
-   if(!path||!path.length)continue;
-
-   g.action=mode;
-   g.path=path;
-   g.target=target;
-   g.remaining=22;
-   return;
-  }
-
-  g.action="observe";
-  g.remaining=2+Math.random()*3;
- }
-
- function updateGuardian052D(dt){
-  const g=sacred052D.guardian;
-
-  if(!g)return;
-
-  const step=Math.min(.12,dt);
-  const resting=g.action==="rest";
-
-  g.remaining-=step;
-
-  if(g.remaining<=0){
-   chooseGuardian052D(g);
-  }
-
-  let moving=false;
-
-  if(g.path.length&&g.action!=="rest"){
-   const q=g.path[0];
-   const dx=q.x-g.x,dz=q.z-g.z;
-   const d=Math.hypot(dx,dz);
-
-   if(d<.15){
-    g.path.shift();
-
-    if(!g.path.length){
-     g.remaining=2+Math.random()*4;
-     g.action="observe";
-    }
-   }else{
-    const amount=Math.min(d,step*2.15);
-    const x=g.x+dx/d*amount;
-    const z=g.z+dz/d*amount;
-
-    if(guardianClear052D(x,z)){
-     g.x=x;
-     g.z=z;
-     g.blocked=0;
-     moving=true;
-
-     const desired=Math.atan2(dx,dz);
-     const diff=Math.atan2(
-      Math.sin(desired-g.yaw),
-      Math.cos(desired-g.yaw)
-     );
-
-     g.yaw+=diff*Math.min(1,step*8);
-    }else{
-     g.blocked+=step;
-
-     if(g.blocked>1.5){
-      g.path=[];
-      g.action="observe";
-      g.remaining=1.4;
-      g.blocked=0;
-     }
+eIntensity+=
+      (target-gem.material.emissiveIntensity)*
+      (1-Math.exp(-step*4));
     }
    }
-  }
-
-  g.energy=Math.max(0,Math.min(100,
-   g.energy+step*(resting?3.4:moving?-.48:-.10)
-  ));
-
-  if(!guardianClear052D(g.x,g.z,false)){
-   const point=guardianSpawn052D();
-
-   if(point){
-    g.x=point.x;
-    g.z=point.z;
-    g.path=[];
-    g.action="observe";
-    g.remaining=2;
-   }
-  }
-
-  g.model.root.position.set(g.x,terrain(g.x,g.z),g.z);
-  g.model.root.rotation.y=g.yaw;
-  g.model.animate(step,moving,g.action==="rest");
- }
-
- function updateSacred052D(dt){
-  if(state.paused||(document.hidden&&!living096?.active)||
-     !Number.isFinite(dt)||dt<=0||
-     typeof memory050!=="undefined"&&memory050?.open)return;
-
-  try{
-   sacred052D.rate=manaRate052D();
-
-   for(const [r] of sacred052D.visits){
-    if(!["templeWalk052D","templePray052D"].includes(r.mode)||
-       !leisure051G5.records.has(r.p)){
-     releaseVisit052D(r);
-    }
-   }
-
-   updateGuardian052D(dt);
-
   }catch(e){
-   const msg=String(e.message||e);
-
-   if(sacred052D.error!==msg){
-    console.warn("Sacred Guardians",e);
+   const message=String(e.message||e);
+   if(faith052C.error!==message){
+    console.warn("Faith and Fear",e);
    }
 
-   sacred052D.error=msg;
+   faith052C.error=message;
   }
  }
 
- function snapshotSacred052D(){
-  const g=sacred052D.guardian;
+ function poseFaith052C(a,target){
+  const action=a.praying052C;
+
+  if(!action||a.grabbed046||a.recovering047||
+     a.sleeping051G3||a.villagePose051G6||
+     a.reaction052A)return;
+
+  const t=action.elapsed;
+  const rate=Math.min(1,t*4,Math.max(0,action.duration-t)*4);
+
+  target.x0=target.x0*(1-rate)-1.12*rate;
+  target.x1=target.x1*(1-rate)-1.12*rate;
+  target.z0=target.z0*(1-rate)+.29*rate;
+  target.z1=target.z1*(1-rate)-.29*rate;
+  target.head=target.head*(1-rate)+
+   (.22+.035*Math.sin(t*3))*rate;
+ }
+
+ function overviewFaith052C(parent,own){
+  const people=own.filter(p=>p.tribe===0&&emotion052.records.has(p));
+
+  if(!people.length)return;
+
+  const all=people.map(p=>({
+   p,
+   d:personalFaith052C(emotion052.records.get(p)),
+   f:recordFaith052C(p)
+  }));
+
+  const sum=fn=>all.reduce((n,x)=>n+fn(x),0);
+  const mean=fn=>sum(fn)/all.length;
+
+  uiSection052A(parent,"🙏 文明信仰");
+
+  uiMeter052A(parent,"✨ 信仰",mean(x=>x.d.faith),"#e4c780");
+  uiLine052A(parent,"❤️ 平均愛戴",mean(x=>x.d.love).toFixed(1)+"%");
+  uiLine052A(parent,"😨 平均畏懼",mean(x=>x.d.dread).toFixed(1)+"%");
+
+  uiLine052A(parent,"🙏 正在祈禱",
+   all.filter(x=>x.f.action).length+" 人");
+
+  uiLine052A(parent,"🏛️ 神殿附近祈禱",
+   all.filter(x=>x.f.action?.temple).length+" 人");
+
+  uiLine052A(parent,"今日完成祈禱",sum(x=>x.f.today)+" 次");
+  uiLine052A(parent,"今日實收神力","+"+sum(x=>x.f.todayMana).toFixed(2));
+
+  const details=[];
+
+  function add(label,value){
+   const el=uiNode052A("div","");
+   uiLine052A(el,label,value);
+   details.push(el);
+  }
+
+  add("累積完成祈禱",sum(x=>x.f.total)+" 次");
+  add("神殿附近祈禱",sum(x=>x.f.templeTotal)+" 次");
+  add("累積實收神力","+"+sum(x=>x.f.mana).toFixed(2));
+
+  add("愛戴型",all.filter(x=>x.d.type.includes("愛戴")).length+" 人");
+  add("畏懼型",all.filter(x=>x.d.type.includes("畏懼")).length+" 人");
+  add("信仰薄弱",all.filter(x=>x.d.faith<25).length+" 人");
+
+  add("我方神殿",faith052C.temple?"已連接":"未能識別");
+  add("神力上限",faith052C.manaCap);
+
+  uiFold052A(parent,"✨ 詳細信仰統計",details,"faith052C");
+
+  if(faith052C.error){
+   parent.appendChild(uiNode052A("div",
+    "color:#edb288;font-size:11px;margin-top:8px",
+    "信仰系統提示："+faith052C.error
+   ));
+  }
+ }
+
+ function personalPanelFaith052C(parent,r){
+  if(!r||r.p.tribe!==0)return;
+
+  const d=personalFaith052C(r);
+  const f=recordFaith052C(r.p);
+
+  uiSection052A(parent,"🙏 個人信仰");
+  uiLine052A(parent,"信仰傾向",d.type);
+
+  uiMeter052A(parent,"❤️ 愛戴",d.love,"#dc938c");
+  uiMeter052A(parent,"😨 畏懼",d.dread,"#b99ad1");
+  uiMeter052A(parent,"🙏 祈禱意願",d.will,"#dfc27f");
+
+  uiLine052A(parent,"今日祈禱",f.today+" 次");
+  uiLine052A(parent,"累積祈禱",f.total+" 次");
+  uiLine052A(parent,"累積神力","+"+f.mana.toFixed(2));
+  uiLine052A(parent,"最近狀態",f.last);
+ }
+
+ function snapshotFaith052C(){
+  syncDayFaith052C();
 
   return {
    version:1,
-   guardian:g?{
-    x:g.x,
-    z:g.z,
-    yaw:g.yaw,
-    energy:g.energy,
-    resting:g.action==="rest"
-   }:null
+   day:faith052C.day,
+sacred052D:snapshotSacred052D(),
+   people:civ051.people.map(p=>{
+    const f=recordFaith052C(p);
+
+    return {
+     id:p.id,
+     tribe:p.tribe,
+     total:f.total,
+     templeTotal:f.templeTotal,
+     mana:f.mana,
+     today:f.today,
+     todayMana:f.todayMana,
+     next:f.next,
+     last:f.action?"祈禱未完成":f.last
+    };
+   })
   };
  }
 
- function validateSacred052D(data){
-  if(data===undefined)return;
+ function validateFaith052C(data,clock,people,roster056BP1=civ051.people){
+  if(data===undefined)return true;
 
-  if(!data||data.version!==1){
-   throw Error("第二文明神獸存檔版本不兼容。");
-  }
+  const valid=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
+  const integer=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
 
-  const g=data.guardian;
-
-  if(g===null)return;
-
-  if(!g||
-     !Number.isFinite(g.x)||!Number.isFinite(g.z)||
-     Math.abs(g.x)>HW||Math.abs(g.z)>HH||
-     !Number.isFinite(g.yaw)||Math.abs(g.yaw)>1e9||
-     !Number.isFinite(g.energy)||g.energy<0||g.energy>100||
-     typeof g.resting!=="
+  if(!data||data.version!==1||!integer(data.day,1e9)||
+     !Array.isArray(data.peop

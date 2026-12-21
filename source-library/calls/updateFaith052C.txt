@@ -1,7 +1,7 @@
 Function: updateFaith052C
 File ID: updateFaith052C
 Kind: FunctionDeclaration
-Lines: 21469-21577
+Lines: 22169-22277
 Parent: startDivinity
 Bytes: 2311
 Parts: 1

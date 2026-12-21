@@ -1,7 +1,7 @@
 Function: base051C
 File ID: base051C
 Kind: FunctionDeclaration
-Lines: 12593-12596
+Lines: 13293-13296
 Parent: startDivinity
 Bytes: 118
 Parts: 1

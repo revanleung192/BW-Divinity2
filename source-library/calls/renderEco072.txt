@@ -1,7 +1,7 @@
 Function: renderEco072
 File ID: renderEco072
 Kind: FunctionDeclaration
-Lines: 7735-7763
+Lines: 8435-8463
 Parent: startDivinity
 Bytes: 1182
 Parts: 1
@@ -14,4 +14,4 @@ Direct call names:
 .toFixed
 
 Possible callers by name:
-anonymous_L7764
+anonymous_L8464

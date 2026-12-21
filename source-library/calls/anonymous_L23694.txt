@@ -1,0 +1,11 @@
+Function: anonymous_L23694
+File ID: anonymous_L23694
+Kind: ArrowFunctionExpression
+Lines: 23694-23694
+Parent: housingDemand053
+Bytes: 18
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

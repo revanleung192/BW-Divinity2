@@ -1,7 +1,7 @@
 Function: beginPregnancy054E
 File ID: beginPregnancy054E
 Kind: FunctionDeclaration
-Lines: 31717-31775
+Lines: 32417-32475
 Parent: startDivinity
 Bytes: 1398
 Parts: 1

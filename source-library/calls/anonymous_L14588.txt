@@ -1,0 +1,11 @@
+Function: anonymous_L14588
+File ID: anonymous_L14588
+Kind: ArrowFunctionExpression
+Lines: 14588-14588
+Parent: restoreLife051G
+Bytes: 12
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

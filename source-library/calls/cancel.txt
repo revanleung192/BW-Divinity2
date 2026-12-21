@@ -1,0 +1,16 @@
+Function: cancel
+File ID: cancel
+Kind: FunctionDeclaration
+Lines: 5703-5705
+Parent: createWonderSandbox110
+Bytes: 74
+Parts: 1
+
+Direct call names:
+clearMode
+drawMenu
+say
+
+Possible callers by name:
+keyboard
+pointerDown

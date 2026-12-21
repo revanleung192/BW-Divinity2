@@ -1,7 +1,7 @@
 Function: opinionEmotion052
 File ID: opinionEmotion052
 Kind: FunctionDeclaration
-Lines: 18915-18928
+Lines: 19615-19628
 Parent: startDivinity
 Bytes: 524
 Parts: 1

@@ -1,0 +1,11 @@
+Function: anonymous_L27152
+File ID: anonymous_L27152
+Kind: ArrowFunctionExpression
+Lines: 27152-27157
+Parent: snapshotSupply053A
+Bytes: 129
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

@@ -1,7 +1,7 @@
 Function: invariant050
 File ID: invariant050
 Kind: FunctionDeclaration
-Lines: 8334-8336
+Lines: 9034-9036
 Parent: startDivinity
 Bytes: 68
 Parts: 1
@@ -10,10 +10,10 @@ Direct call names:
 Error
 
 Possible callers by name:
-anonymous_L8566
-anonymous_L8626
-anonymous_L8684
-anonymous_L9291
+anonymous_L9266
+anonymous_L9326
+anonymous_L9384
+anonymous_L9991
 captureWorld050
 checkAgent
 loadWorld050

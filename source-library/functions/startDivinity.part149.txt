@@ -1,165 +1,114 @@
-emainWood053B=Math.max(0,site.wood-used053B.wood);
-const remainStone053B=0;
-const key=remainWood053B+":"+remainStone053B;
-
-  if(site.root&&site.visualKey===key)return;
-
-  removeSupplyVisual053A(site);
-
-  const root=new THREE.Group();
-  root.name="住宅工地已交付材料";
-  root.userData.fixed=true;
-
-  const co=Math.cos(site.angle),si=Math.sin(site.angle);
-
-  function place(kind,u,v,h,rotation=0){
-   const x=site.x+u*co+v*si;
-   const z=site.z-u*si+v*co;
-   const y=terrain(x,z);
-
-   const item=materialModel053A(kind);
-
-   item.position.set(x,y+h,z);
-   item.rotation.y=site.angle+rotation;
-   root.add(item);
+rrain(p.x,p.z))a=mid;else b=mid;
+    }
+    ray.ray.at(b,p);
+    return {x:Math.round(p.x*2)/2,z:Math.round(p.z*2)/2};
+   }
+   above=p.y>h;prev=d;
   }
-
-  for(let i=0;i<remainWood053B;i++){
-   const layer=Math.floor(i/4);
-   const row=i%4;
-
-   place("wood",-1.25,-1.60+row*.28,
-    .135+layer*.245,layer%2?.045:0);
-  }
-
-  for(let i=0;i<remainStone053B;i++){
-   const row=i%3,layer=Math.floor(i/3);
-
-   place("stone",.74+row*.49,-1.30,
-    .21+layer*.35,i*.54);
-  }
-
-  supplyRoot053A.add(root);
-  site.root=root;
-  site.visualKey=key;
+  return null;
  }
-
+ function ghost(){
+  const g=new THREE.Group();
+  const mat=new THREE.MeshBasicMaterial({
+   color:0x8bffad,transparent:true,opacity:.44,
+   depthWrite:false,side:THREE.DoubleSide
+  });
+  function add(geometry,y){
+   const m=new THREE.Mesh(geometry,mat);
+   m.position.y=y;g.add(m);return m;
+  }
+  add(new THREE.BoxGeometry(3.5,2.4,3.5),1.25);
+  const roof=add(new THREE.ConeGeometry(3.1,1.7,4),3.25);
+  roof.rotation.y=Math.PI/4;
+  add(new THREE.BoxGeometry(4.9,.10,4.9),.08);
+  const entrance=add(new THREE.BoxGeometry(1.3,.13,1.5),.12);
+  entrance.position.z=3.35;
+  g.traverse(o=>{
+   o.userData.fixed=true;
+   if(o.isMesh)o.raycast=()=>{};
+  });
+  g.userData.material=mat;g.visible=false;
+  scene.add(g);return g;
+ }
+ function showGhost(g,x,z,angle,color){
+  g.position.set(x,terrain(x,z)+.12,z);
+  g.rotation.y=angle;
+  g.userData.material.color.setHex(color);
+  g.visible=true;
+ }
+ function disposeGhost(g){
+  if(!g)return;
+  g.removeFromParent();
+  g.traverse(o=>{if(o.geometry)o.geometry.dispose()});
+  g.userData.material?.dispose();
+ }
+ function removeVisual(q){
+  disposeGhost(ui.visuals.get(q.id));
+  ui.visuals.delete(q.id);
+ }
+ function clearSession(){
+  for(const q of ui.queue)removeVisual(q);
+  ui.queue.length=0;ui.active=null;
+  closePlacement();
+  say("世界狀態已改變，待建隊列已清除。");
+  drawQueue();
+ }
+ function closePlacement(){
+  ui.placing=false;
+  ui.mouse=null;
+  if(ui.preview)ui.preview.visible=false;
+  if(ui.layer)ui.layer.style.display="none";
+  if(ui.place)ui.place.textContent="🏠 放置住宅";
+ }
+ function startPlacement(){
+  if(!domainCheck090){say("未確認原生神力範圍，不能放置。");return}
+  if(!ready()){say("請等待文明初始化完成。");return}
+  ui.placing=true;ui.turn=0;
+  ui.layer.style.display="block";
+  ui.place.textContent="取消放置";
+  say("移動滑鼠選址 · R旋轉 · 左鍵確認");
+ }
+ function submit(p,repeat){
+  if(!p)return say("未能選取地面。");
+  if(ui.queue.length>=8)return say("待建住宅已達8間。");
+  const result=validate(p.x,p.z,ui.turn);
+  if(!result.spot)return say(result.reason);
+  const q={id:++ui.serial,x:p.x,z:p.z,turn:ui.turn,paused:false,reason:"等待上一項工程完成"};
+  ui.queue.push(q);
+  const g=ghost();
+  showGhost(g,q.x,q.z,result.spot.angle,0xf5cf82);
+  g.userData.material.opacity=.20;
+  ui.visuals.set(q.id,g);
+  if(!repeat)closePlacement();
+  say("已加入住宅藍圖 #"+q.id+"，等待村民施工。");
+  drawQueue();
+ }
  
-function cargo093(j){
- return Number.isInteger(j?.amount093)&&j.amount093>=1&&j.amount093<=3?
-  j.amount093:1;
-}
-function assignBatch093(tribe,kind,site){
- if(kind!=="wood"||!site||supply053A.sites[tribe]!==site)return 0;
- if(!Number.isFinite(site.wood)||site.wood<0)return 0;
- let pending=0;
- for(const j of supply053A.jobs.values()){
-  if(j.tribe===tribe&&j.kind===kind&&!j.loaded){
-   const amount=cargo093(j);
-   if(!Number.isFinite(amount)||amount<0)return 0;
-   pending+=amount;
-  }
+function createInfo091(){
+ if(!ui.panel||ui.info091)return;
+ const box=document.createElement("div");
+ box.style.cssText="margin:10px 0;padding:11px;background:linear-gradient(135deg,#254b40,#102b30);border:1px solid #8eac7855;border-radius:10px;color:#dce9db";
+ function row(label){
+  const r=document.createElement("div");
+  r.style.cssText="display:flex;justify-content:space-between;gap:6px;font-size:12px;margin:5px 0";
+  const a=document.createElement("span");
+  const b=document.createElement("strong");
+  a.textContent=label;b.style.color="#f0d59f";b.textContent="—";
+  r.append(a,b);box.append(r);return b;
  }
- const stock=Math.floor(Number(civ051.stocks[tribe][kind]));
- const reserved=reservedSupply053A(tribe,kind);
- const cost=expansion053.types.house[kind];
- if(!Number.isFinite(stock)||!Number.isFinite(reserved)||
-    !Number.isFinite(cost)||reserved<0||cost<=0)return 0;
- const missing=cost-site[kind]-reserved;
- const capacity=6-reserved;
- return Math.max(0,Math.floor(Math.min(
-  3,stock-pending,missing,capacity
- )));
-}
-function refundBatch093(j,amount){
- if(!Number.isInteger(amount)||amount<=0)return;
- civ051.stocks[j.tribe][j.kind]+=amount;
-}
-function validTransit093HF2(t){
- return !!t&&typeof t==="object"&&!Array.isArray(t)&&
-  Number.isSafeInteger(t.wood)&&t.wood>=0&&t.wood<=6&&
-  Number.isSafeInteger(t.stone)&&t.stone>=0&&t.stone<=2&&
-  t.wood+t.stone<=6;
-}
-function cancelSupply053A(p,refund=true){
-  const j=supply053A.jobs.get(p);
-  if(!j)return;
-
-  supply053A.jobs.delete(p);
-
-  if(j.loaded&&refund){
-   refundBatch093(j,cargo093(j));
-   j.loaded=false;
-  }
-
-  if(j.model?.parent)j.model.parent.remove(j.model);
-
-  const a=p.agent;
-
-  if(a){
-   a.construction053A=false;
-   a.constructionCarry053A=false;
-
-   if(!a.grabbed046&&!a.recovering047&&
-      !a.sleeping051G3){
-    a.wait=.12;
-   }
-  }
-
-  if(refund)refreshStore051D();
- }
-
- function releaseSite053A(tribe){
-if(lockedBuild053B(tribe))return;
-destroyBuild053B(tribe);
-
-  const site=supply053A.sites[tribe];
-
-  for(const [p,j] of Array.from(supply053A.jobs)){
-   if(j.tribe===tribe)cancelSupply053A(p,true);
-  }
-
-  if(site){
-   const stock=civ051.stocks[tribe];
-
-   stock.wood+=site.wood;
-   
-
-   removeSupplyVisual053A(site);
-   supply053A.sites[tribe]=null;
-
-   refreshStore051D();
-  }
- }
-
- function syncSupplySite053A(tribe){
-  const plan=expansion053.plans[tribe];
-
-  let site=supply053A.sites[tribe];
-  /* DIVINITY B08: protect construction identity */
-  const locked100B08=lockedBuild053B(tribe);
-  if(site&&locked100B08&&
-     (!plan||Math.hypot(site.x-plan.x,site.z-plan.z)>.01||
-      !activeSupply053A(tribe))){
-   supply053A.status[tribe]="保留施工中住宅，等待原生工程完成";
-   return;
-  }
-
-  if(site&&(!plan||
-     Math.hypot(site.x-plan.x,site.z-plan.z)>.01)){
-   releaseSite053A(tribe);
-   if(supply053A.sites[tribe]){
-    supply053A.status[tribe]="現有住宅工程仍在使用工地";
-    return;
-   }
-   site=null;
-  }
-
-  if(!plan){
-   if(tribe===0)supply053A.early=false;
-   supply053A.status[tribe]="等待合適住宅用地";
-   return;
-  }
-
-  if(!activeSupply053A(tribe)){
-   if(site)re
+ const pop=row("👥 文明人口");
+ const houses=row("🏠 正式住宅");
+ const beds=row("🛏️ 人口／床位");
+ const usage=row("📊 住宅使用率");
+ const future=row("📋 待建床位");
+ const predicted=row("預計住宅使用率");
+ const border=document.createElement("div");
+ border.style.cssText="height:1px;background:#adc49933;margin:9px 0";
+ box.append(border);
+ const domain=row("🔵 神力限制");
+ domain.textContent="神力範圍";
+ const material=row("🪵 工地木材");
+ const track=document.createElement("div");
+ track.style.cssText="height:7px;border-radius:7px;overflow:hidden;background:#071c21;margin:7px 0";
+ const bar=document.createElement("div");
+ bar.style.cssText="height:100%;w

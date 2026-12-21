@@ -1,190 +1,219 @@
-artShade051G5(r){
-  const a=r.p.agent;
-  const v=villages051[r.tribe];
+target=r.target;
 
-  const nearbyTrees=obstacles.filter(o=>
-   o.type==="tree"&&
-   Math.hypot(o.x-a.x,o.z-a.z)<10&&
-   Math.hypot(o.x-v.x,o.z-v.z)<26&&
-   owner051A(o)===r.tribe
-  );
+  if(!target)return -1;
 
-  nearbyTrees.sort((u,v)=>
-   Math.hypot(u.x-a.x,u.z-a.z)-Math.hypot(v.x-a.x,v.z-a.z)
-  );
+  const remaining=Math.hypot(a.x-target.x,a.z-target.z);
+  const threshold=r.mode==="carry"?.83:.72;
 
-  for(const tree of nearbyTrees.slice(0,8)){
-   if(!validShadeTree051G5(tree))continue;
+  if(remaining<=threshold)return 1;
 
-   const dx=a.x-tree.x,dz=a.z-tree.z;
-   const angle=Math.atan2(dx,dz);
+  if(!r.route.length)return -1;
 
-   for(const offset of [0,.8,-.8,1.6,-1.6]){
-    const distance=(tree.r||1.2)+.85;
-    const point={
-     x:tree.x+Math.sin(angle+offset)*distance,
-     z:tree.z+Math.cos(angle+offset)*distance
-    };
+  const n=r.route[0];
+  const dx=n.x-a.x,dz=n.z-a.z;
+  const d=Math.hypot(dx,dz);
 
-    if(!walkable051A(point.x,point.z,.4))continue;
-    if(insideFarm(point.x,point.z,.35))continue;
+  if(d<.07){
+   r.route.shift();
+   return 0;
+  }
 
-    if(Array.from(leisure051G5.records.values()).some(other=>
-     other!==r&&other.target&&
-     Math.hypot(other.target.x-point.x,other.target.z-point.z)<1
-    ))continue;
+  const amount=Math.min(d,(r.held?1.48:1.86)*Math.min(dt,.09));
+  const x=a.x+dx/d*amount;
+  const z=a.z+dz/d*amount;
 
-    const path=planLeisure051G5(r,point,.7);
+  if(!walkable051A(x,z,.24)||
+     Math.abs(terrain(x,z)-terrain(a.x,a.z))>.45){
+   return -1;
+  }
 
-    if(path===null)continue;
+  const occupied=agents.some(b=>{
+   if(a===b||b.grabbed046||b.sleeping051G3)return false;
 
-    startLeisure051G5(r,path.length?"tree":"shade");
-    r.tree=tree;
-    r.target=point;
-    r.path=path;
-    r.duration=5+Math.random()*5;
+   const before=Math.hypot(a.x-b.x,a.z-b.z);
+   const after=Math.hypot(x-b.x,z-b.z);
+   const radius=b.type==="human"?.49:
+    Math.max(.45,Math.min(2.5,(b.radius||.4)+.2));
 
-    return true;
+   return after<radius&&after<before;
+  });
+
+  if(occupied){
+   r.blocked+=dt;
+   return r.blocked>2.8?-1:0;
+  }
+
+  r.blocked=0;
+  a.x=x;
+  a.z=z;
+  a.g.position.set(x,terrain(x,z),z);
+  a.g.rotation.y=Math.atan2(dx,dz);
+
+  if(d<=amount+.07)r.route.shift();
+
+  return 0;
+ }
+
+ function retryMeal051G4(r){
+  r.reserved=false;
+  r.target=null;
+  r.route=[];
+  r.blocked=0;
+  r.attempts++;
+
+  if(r.held){
+   r.mode="eat";
+   r.clock=0;
+   return;
+  }
+
+  if(r.attempts>=5){
+   clearMeal051G4(r);
+   r.retry=5;
+   r.reason="暫時找不到取食路線";
+   return;
+  }
+
+  r.mode="retry";
+  r.clock=0;
+ }
+
+ function updateOneMeal051G4(r,dt,h,day){
+  /* Warehouse095: preserve normal trip and original issueMeal. */
+  const meal095=r;
+  const heldBefore095=!!meal095?.held;
+  try {
+ 
+  const p=r.p,a=p.agent;
+
+  if(mealUnavailable051G4(p)||mealNight051G4(p)){
+   if(r.mode!=="idle"&&r.mode!=="paused"){
+    pauseMeal051G4(r);
    }
+
+   if(r.model)r.model.visible=false;
+   return;
   }
 
-  return false;
- }
-
- function startWalk051G5(r){
-  const a=r.p.agent;
-  const v=villages051[r.tribe];
-
-  for(let i=0;i<10;i++){
-   const angle=Math.random()*Math.PI*2;
-   const d=2.5+Math.random()*5;
-
-   const x=a.x+Math.sin(angle)*d;
-   const z=a.z+Math.cos(angle)*d;
-
-   if(Math.hypot(x-v.x,z-v.z)>17)continue;
-   if(owner051A({x,z})!==r.tribe)continue;
-   if(!walkable051A(x,z,.45)||insideFarm(x,z,.35))continue;
-
-   if(storage051D.sites.some(s=>s&&inStore051D({x,z},s))){
-    continue;
+  if(r.mode==="paused"){
+   if(r.held&&!workBusy051G4(p)){
+    r.mode="eat";
+    r.clock=0;
+    drawMeal051G4(r);
    }
-
-   const target={x,z};
-   const path=planLeisure051G5(r,target,.7);
-
-   if(!path||!path.length)continue;
-
-   startLeisure051G5(r,"walk");
-   r.target=target;
-   r.path=path;
-   r.duration=2.5+Math.random()*2;
-
-   return true;
-  }
-
-  return false;
- }
-
- function startRest051G5(r){
-  const a=r.p.agent;
-
-  if(!walkable051A(a.x,a.z,.22))return false;
-
-  if(storage051D.sites.some(s=>s&&
-     Math.hypot(a.x-s.x,a.z-s.z)<2.6))return false;
-
-  startLeisure051G5(r,"rest");
-  r.duration=4.5+Math.random()*4;
-  return true;
- }
-
- function chooseLeisure051G5(r){
-  if(r.mode!=="idle"||r.retry>0||!leisureAvailable051G5(r))return;
-
-
-  const p=r.p;
-
-  if(p.energy<25){
-   if(!startShade051G5(r))startRest051G5(r);
    return;
   }
 
-  if(tryVisit052D(r))return;
-const weights=[
-   [65,12,14,9],
-   [14,17,42,27],
-   [21,57,12,10],
-   [68,12,10,10],
-   [15,12,23,50],
-   [15,29,46,10]
-  ][r.trait].slice();
-
-  if(r.social<40)weights[0]+=35;
-  if(r.social<20)weights[0]+=55;
-
-  let choice=Math.random()*weights.reduce((s,n)=>s+n,0);
-  let action=0;
-
-  for(let i=0;i<weights.length;i++){
-   choice-=weights[i];
-   if(choice<0){action=i;break}
-  }
-
-  let ok=false;
-
-  if(action===0)ok=startChat051G5(r);
-  if(action===1)ok=startWalk051G5(r);
-  if(action===2)ok=startShade051G5(r);
-  if(action===3)ok=startRest051G5(r);
-
-  if(!ok&&leisure051G5.routeBudget>0){
-   ok=startWalk051G5(r);
-  }
-
-  if(!ok)ok=startRest051G5(r);
-  if(!ok)r.retry=2.5;
- }
-
- function updateSolo051G5(r,dt){
-if(r.mode==="templeWalk052D"||r.mode==="templePray052D"){updateVisit052D(r,dt);return;}
-
-
-
-  if(!leisureAvailable051G5(r)){
-   releaseLeisure051G5(r,2);
+  if(workBusy051G4(p)){
+   if(r.mode!=="idle")pauseMeal051G4(r);
    return;
   }
 
-  const a=r.p.agent;
-  r.clock+=dt;
+  r.retry=Math.max(0,r.retry-dt);
 
-  if(r.tree&&!validShadeTree051G5(r.tree)){
-   releaseLeisure051G5(r,1);
-   return;
-  }
+  const slot=mealSlot051G4(h);
 
-  if(r.mode==="walk"||r.mode==="tree"){
-   const result=moveLeisure051G5(
-    r,dt,
-    r.mode==="walk"?Math.max(.65,a.speed*.65):1.15,
-    .8
-   );
+  if(slot<0&&!r.held)p.lastMeal=-1;
 
-   if(result<0||r.clock>15){
-    releaseLeisure051G5(r,3);
+  if(r.mode==="idle"){
+   if(r.retry>0)return;
+
+   const emergency=p.hunger<20&&h>=5&&h<21;
+   const regular=slot>=0&&p.hunger<82&&
+    h>=[6,12,18][slot]+r.offset;
+
+   if(!regular&&!emergency)return;
+
+   if(!storage051D.sites[p.tribe]){
+    r.reason="尚未建立中央倉庫";
+    r.retry=5;
     return;
    }
 
-   if(result===1){
-    r.mode=r.mode==="walk"?"arrive":"shade";
-    r.clock=0;
-    r.path=[];
-   }
-  }else if(r.mode==="rest"||r.mode==="shade"||r.mode==="arrive"){
-   a.g.rotation.x=(r.baseTilt||0)+.025*Math.sin(r.clock*1.8);
+   const actualSlot=slot>=0?slot:-1;
+   const stamp=actualSlot>=0?day*3+actualSlot:-2;
 
-   if(r.clock>=r.duration){
-    if(r.mode==="arrive"){
-     r.walks++;
-emotion
+   if(actualSlot>=0&&
+      (r.served===stamp||p.lastMeal===actualSlot))return;
+
+   if(chooseMeal051G4(p)===null){
+    r.reason="中央倉庫糧食不足";
+    r.retry=3;
+    p.activity=r.reason;
+    return;
+   }
+
+   requestMeal051G4(r,actualSlot,stamp);
+  }
+
+  r.clock+=dt;
+  r.trip+=dt;
+
+  if(!r.held&&r.trip>65){
+   clearMeal051G4(r);
+   r.retry=5;
+   r.reason="取食行程逾時";
+   return;
+  }
+
+  const store=storage051D.sites[p.tribe];
+
+  if(!store&&!r.held){
+   clearMeal051G4(r);
+   r.retry=5;
+   return;
+  }
+
+  if(r.mode==="retry"){
+   if(r.clock>=1.2+r.attempts*.4){
+    r.mode="plan";
+    r.clock=0;
+   }
+  }
+
+  if(r.mode==="plan"&&meals051G4.routeBudget>0){
+   const target=opening051G4(r,store);
+
+   if(!target){
+    if(r.clock>3)retryMeal051G4(r);
+    return;
+   }
+
+   meals051G4.routeBudget--;
+
+   let path=route051A(a,target,.66);
+
+   if(!path&&Math.hypot(a.x-target.x,a.z-target.z)>48){
+    const far=findPath(a,target);
+    if(Array.isArray(far)&&far.length)path=far;
+   }
+
+   if(!Array.isArray(path)){
+    retryMeal051G4(r);
+    return;
+   }
+
+   r.target=target;
+   r.route=path;
+   r.reserved=true;
+   r.mode="walk";
+   r.clock=0;
+  }
+
+  if(r.mode==="walk"){
+   const result=moveMeal051G4(r,dt);
+
+   if(result===1){
+    if(Math.hypot(a.x-store.x,a.z-store.z)>2.28){
+     retryMeal051G4(r);
+     return;
+    }
+
+    r.mode="queue";
+    r.clock=0;
+
+    a.g.rotation.y=Math.atan2(
+     store.cx-a.x,store.cz-a.z
+    );
+   }else if(result<0){
+    retr

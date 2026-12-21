@@ -1,7 +1,7 @@
 Function: writeVisual051G1
 File ID: writeVisual051G1
 Kind: FunctionDeclaration
-Lines: 14627-14650
+Lines: 15327-15350
 Parent: startDivinity
 Bytes: 575
 Parts: 1

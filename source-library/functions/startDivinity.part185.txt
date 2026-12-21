@@ -1,168 +1,120 @@
-  throw Error("永久住宅位置互相重疊。");
-   }
-
-   if((plans||[]).some(p=>
-    p&&Math.hypot(p.x-h.x,p.z-h.z)<4.56
-   )){
-    throw Error("永久住宅與施工計劃重疊。");
-   }
-
-   keys.set(key,h.tribe);
-   accepted.push(h);
-  }
-
-  for(const r of home?.people||[]){
-   if(!r.home)continue;
-
-   if(!keys.has(r.home)){
-    throw Error("村民所屬住宅不存在："+r.home);
-   }
-
-   if(String(r.key).split(":")[0]!==String(keys.get(r.home))){
-    throw Error("村民與住宅所屬文明不一致。");
-   }
-  }
-
-  return true;
+r)continue;
+  if(r.root&&r.root.parent)r.root.parent.remove(r.root);
+  for(const g of r.geometries||[])g.dispose();
+  if(r.materials)
+   for(const m of r.materials.values())m.dispose();
  }
-
- function restoreHousing053C(data){
-  validateHousing053C(data);
-
-  const previous=snapshotHousing053C();
-
-  for(const e of housing053C.entries.slice()){
-   removeEntry053C(e);
-  }
-
-  housing053C.transferred.clear();
-  housing053C.nativeEffect=new WeakSet();
-
-  try{
-   for(const h of data?.houses||[]){
-    createPermanent053C(h);
-   }
-
-   rebuildNavigation();
-
-  }catch(error){
-   for(const e of housing053C.entries.slice()){
-    removeEntry053C(e);
-   }
-
-   for(const h of previous.houses){
-    createPermanent053C(h);
-   }
-
-   rebuildNavigation();
-   throw error;
-  }
-
-  housing053C.timer=0;
-  housing053C.balanceTimer=0;
-  housing053C.clock=0;
-  housing053C.status=["",""];
-  housing053C.errors=["",""];
-  housing053C.processing=false;
- refreshInfluence074();
- 
-settlement053D.force=true;
+ village062A.factories=[null,null];
+ village062A.attempts=0;
+ village062A.complete=false;
+ village062A.busy=false;
+ village062A.nextCheck=0;
+ for(const m of village062A.errors)m.clear();
+ if(village062A.panel)village062A.panel.root.remove();
+ village062A.panel=null;
 }
 
- function overviewHousing053C(nodes,line,text){
-  const homes=home051G3.houses.filter(h=>h.tribe===0);
-  const added=homes.filter(h=>h.dynamic053C);
-
-  const people=civ051.people.filter(p=>p.tribe===0);
-
-  const capacity=homes.reduce((n,h)=>n+h.capacity,0);
-
-  const assigned=homes.reduce((n,h)=>n+h.residents.length,0);
-
-  text("🏘️ 正式住宅及居民","#e6ce98");
-
-  line("自主興建住宅",added.length+" 座");
-  line("正式住宅容量",capacity+" 人");
-  line("已登記居民",assigned+" 人");
-  line("空置床位",Math.max(0,capacity-assigned)+" 個");
-
-  line("住宅使用率",capacity?
-   (people.length/capacity*100).toFixed(1)+"%":"—");
-
-  const root=document.createElement("details");
-
-  root.style.cssText=
-   "margin:8px 0;padding:9px;border:1px solid #a9bc8944;border-radius:9px";
-
-  const summary=document.createElement("summary");
-
-  summary.textContent="🏠 住宅資料（"+homes.length+"）";
-  summary.style.cssText="cursor:pointer;color:#e4c88c;font-size:12px";
-
-  root.appendChild(summary);
-
-  for(const h of homes){
-   const row=document.createElement("details");
-
-   row.style.cssText=
-    "padding:7px 2px;border-bottom:1px solid #9ab69b22;font-size:11px";
-
-   const title=document.createElement("summary");
-
-   title.style.cssText="cursor:pointer;color:#c6dec1";
-
-   title.textContent="住宅 "+String(h.number).padStart(2,"0")+
-    (h.dynamic053C?" 🆕":"")+
-    "　"+h.residents.length+" / "+h.capacity;
-
-   row.appendChild(title);
-
-   const inside=h.residents.filter(r=>r.inside&&r.house===h).length;
-
-   const info=document.createElement("div");
-
-   info.style.cssText="padding:6px;line-height:1.9;color:#b9ceba";
-
-   info.textContent=(h.dynamic053C?
-    "文明自主興建":"原有住宅")+" · 屋內 "+inside+" 人";
-
-   row.appendChild(info);
-
-   for(const r of h.residents){
-    const person=document.createElement("div");
-
-    person.style.cssText="padding:3px 7px;color:#c7d9c5";
-
-    person.textContent="👤 "+
-     String(r.p.name||("村民 "+r.p.id))+
-     (r.inside?" · 正在休息":" · 外出");
-
-    row.appendChild(person);
-   }
-
-   if(!h.residents.length){
-    const empty=document.createElement("div");
-    empty.textContent="暫時沒有居民";
-    empty.style.cssText="padding:5px;color:#b6bba5";
-    row.appendChild(empty);
-   }
-
-   root.appendChild(row);
+function installSceneHook062A(){
+ if(!scene||scene.userData.hook062A)return;
+ const previous=scene.onBeforeRender;
+ scene.onBeforeRender=function(){
+  if(typeof previous==="function")
+   previous.apply(this,arguments);
+  try{
+   if(village062A.complete||village062A.busy||
+     village062A.attempts>=3)return;
+   const now=performance.now();
+   if(now<village062A.nextCheck)return;
+   village062A.nextCheck=now+250;
+   startVillage062A();
+  }catch(e){
+   console.warn("DIVINITY 062a render initialization",e);
   }
+ };
+ scene.userData.hook062A=true;
+}
+installSceneHook062A();
 
-  nodes.push(root);
-
-  if(build053B.projects[0]?.completed&&housing053C.status[0]){
-   text("落成狀態："+housing053C.status[0],"#e7c88a");
-  }
-
-  if(housing053C.errors[0]){
-   text("住宅提示："+housing053C.errors[0],"#efae8a");
+function assignBuilder053B(tribe){
+ const site=supply053A.sites[tribe];
+ if(!site||!activeSupply053A(tribe)||site.wood<12){
+  build053B.status[tribe]="等待建築材料";return;
+ }
+ const pr=createBuild053B(site);
+ if(pr.completed){
+  build053B.status[tribe]="住宅施工完成，正在安全登記";return;
+ }
+ const crew=Array.from(build053B.jobs.values())
+  .filter(j=>j.tribe===tribe&&j.site===site);
+ if(crew.length>=5)return;
+ const population=civ051.people.filter(p=>
+  p.tribe===tribe&&isBuilder053B(p));
+ if(!population.length){
+  build053B.status[tribe]="文明目前沒有建築工";return;
+ }
+ const available=population.filter(p=>
+  !build053B.jobs.has(p)&&eligibleBuilder053B(p)
+ ).sort((a,b)=>
+  Math.hypot(a.agent.x-site.x,a.agent.z-site.z)-
+  Math.hypot(b.agent.x-site.x,b.agent.z-site.z));
+ if(!available.length){
+  if(!crew.length)build053B.status[tribe]="等待建築工或工作時段";
+  return;
+ }
+ let attempts=0,added=0;
+ for(const p of available){
+  if(attempts>=12||added>=3||crew.length>=5)break;
+  const a=p.agent;
+  for(const offset of [.48,-.48,1.57,-1.57,Math.PI,2.35,-2.35,0]){
+   const angle=site.angle+offset;
+   const target={
+    x:site.x+Math.sin(angle)*2.85,
+    z:site.z+Math.cos(angle)*2.85
+   };
+   if(!walkable051A(target.x,target.z,.38))continue;
+   if(crew.some(j=>Math.hypot(j.target.x-target.x,
+    j.target.z-target.z)<1.65))continue;
+   if(agents.some(b=>b!==a&&!b.grabbed046&&!b.sleeping051G3&&
+    Math.hypot(b.x-target.x,b.z-target.z)<.85))continue;
+   if(attempts>=12)break;
+   attempts++;
+   const path=route051A(a,target,.62);
+   if(!path)continue;
+   const job={p,tribe,site,target,path,
+    phase:"walk",age:0,blocked:0,swing:0,hammer:null};
+   build053B.jobs.set(p,job);
+   crew.push(job);added++;
+   a.construction053A=true;
+   a.builder053B=job;
+   a.path=[];a.target=null;a.wait=0;
+   p.activity="前往住宅工地";
+   break;
   }
  }
+ if(!crew.length)build053B.status[tribe]="等待可行走的施工位置";
+ else if(!crew.some(j=>j.phase==="work"))
+  build053B.status[tribe]="建築工正前往工地";
+}
 
-
-// DIVINITY_GROWING_SETTLEMENTS_053D
-
- const settlement053D={
-  root:
+function wfAdvanceBuild(tribe,step){
+ const site=supply053A.sites[tribe],pr=build053B.projects[tribe];
+ if(!site||!pr||pr.site!==site||pr.completed||
+    site.wood<12)return;
+ const crew=Array.from(build053B.jobs.values())
+  .filter(j=>j.tribe===tribe&&j.site===site);
+ const active=crew.filter(j=>{
+  const a=j.p?.agent;
+  if(j.phase!=="work"||!a||a.grabbed046||
+     a.recovering047||a.health<=0)return false;
+  const d=Math.hypot(a.x-site.x,a.z-site.z);
+  return d>=1.7&&d<=3.75&&
+   Math.hypot(a.x-j.target.x,a.z-j.target.z)<=.94;
+ });
+ const n=Math.min(5,active.length);
+ if(!n)return;
+ const previous=constructionUsed053B(site);
+ pr.seconds=Math.min(build053B.seconds,pr.seconds+((step*wfBuilderRates[n])*4/*rapid092*/));
+ const progress=constructionProgress053B(site);
+ const used=constructionUsed053B(site);
+ pr.model.setProgress(progress);
+ if(previous.wood!==used.wood||previous.ston

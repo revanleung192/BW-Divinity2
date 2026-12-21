@@ -1,13 +1,13 @@
 Function: onclick
 File ID: onclick__20
 Kind: ArrowFunctionExpression
-Lines: 34851-34854
-Parent: quotaPanel056A
-Bytes: 62
+Lines: 29031-29034
+Parent: refreshPanel061
+Bytes: 79
 Parts: 1
 
 Direct call names:
-.stopPropagation
-quotaOpen056A
+cemetery061
+refreshPanel061
 
 Possible callers by name:

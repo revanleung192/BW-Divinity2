@@ -1,7 +1,7 @@
 Function: resourceText051C
 File ID: resourceText051C
 Kind: FunctionDeclaration
-Lines: 12806-12811
+Lines: 13506-13511
 Parent: startDivinity
 Bytes: 192
 Parts: 1
@@ -9,7 +9,7 @@ Parts: 1
 Direct call names:
 
 Possible callers by name:
-anonymous_L5801
+anonymous_L6501
 manualDelivery051D
 renderOwnCivilization051A
 updateWorker051A

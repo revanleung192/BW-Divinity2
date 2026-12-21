@@ -1,4 +1,4 @@
-owBounds?
+  notify(state.showBounds?
     "碰撞顯示已開啟":"碰撞顯示已關閉");
 
    break;
@@ -178,12 +178,13 @@ function updateParticles(dt){
  }
 }
 
-function animate(now,backgroundDt096=0){
- const background096=backgroundDt096>0;
-
- if(!background096){
-  requestAnimationFrame(animate);
-  if(document.hidden){previous=now;return;}
- }else if(!living096?.active||state.paused||(typeof memory050!=="undefined"&&memory050?.open))return;
-
- const dt=background096?backgroundDt096:Math.max(0,Math.min(.05,(now-previous)/
+function createWonderSandbox110(){
+ const canvas=renderer.domElement;
+ const root=new THREE.Group();
+ root.name="DIVINITY_WONDERS_110";
+ scene.add(root);
+ const structures=[],animations=[];
+ const ray110=new THREE.Raycaster();
+ const mouse110=new THREE.Vector2();
+ const specs={
+  altar:{label:"晨曦聖壇",icon:"🏛️",cost:35,r:2.9,build:tr

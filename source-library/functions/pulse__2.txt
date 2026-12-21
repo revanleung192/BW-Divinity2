@@ -1,0 +1,11 @@
+function pulse(p,color,r){
+  const g=new THREE.Group();g.position.set(p.x,p.y+.24,p.z);
+  const m=make(new THREE.RingGeometry(.94,1,48),color,g,0,0,0,true);
+  m.rotation.x=-Math.PI/2;m.material.transparent=true;
+  m.material.depthWrite=false;m.material.side=THREE.DoubleSide;
+  addTemporary(g,1.2,(age,life)=>{
+   const f=age/life;
+   m.scale.setScalar(.3+r*f);
+   m.material.opacity=1-f;
+  });
+ }

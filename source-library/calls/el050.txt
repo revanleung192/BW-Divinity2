@@ -1,7 +1,7 @@
 Function: el050
 File ID: el050
 Kind: ArrowFunctionExpression
-Lines: 9110-9110
+Lines: 9810-9810
 Parent: startDivinity
 Bytes: 31
 Parts: 1
@@ -10,7 +10,7 @@ Direct call names:
 .getElementById
 
 Possible callers by name:
-onclick__6
+onclick__10
 openMemory050
 refreshSlots050
 startDivinity

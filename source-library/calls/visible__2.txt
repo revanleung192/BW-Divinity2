@@ -1,7 +1,7 @@
 Function: visible
 File ID: visible__2
 Kind: FunctionDeclaration
-Lines: 25468-25472
+Lines: 26168-26172
 Parent: runtimeB06
 Bytes: 166
 Parts: 1
@@ -10,7 +10,7 @@ Direct call names:
 .isFinite
 
 Possible callers by name:
-anonymous_L21101__2
-choose
+anonymous_L21801__2
+choose__2
 paint
 panels

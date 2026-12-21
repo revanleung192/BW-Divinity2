@@ -1,7 +1,7 @@
 Function: validateIndustry051C
 File ID: validateIndustry051C
 Kind: FunctionDeclaration
-Lines: 13113-13140
+Lines: 13813-13840
 Parent: startDivinity
 Bytes: 847
 Parts: 1

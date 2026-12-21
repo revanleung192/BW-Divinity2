@@ -1,151 +1,188 @@
-ce={from:a,to:b,index:i,distance};
-     }
-    }
-   }
+e);
 
-   if(!choice)break;
+  if(raw?.g?.parent)raw.g.parent.remove(raw.g);
 
-   connected.push(waiting.splice(choice.index,1)[0]);
+  if(raw){
+   const ri=house.registered051G3.indexOf(raw);
+   if(ri>=0)house.registered051G3.splice(ri,1);
+  }
 
-   settlement053D.queue.push({
-    tribe,from:choice.from,to:choice.to
+  if(h){
+   const hi=home051G3.houses.indexOf(h);
+   if(hi>=0)home051G3.houses.splice(hi,1);
+  }
+
+  const index=housing053C.entries.indexOf(entry);
+  if(index>=0)housing053C.entries.splice(index,1);
+ }
+
+ function makeSmoke053C(h){
+  h.g.updateWorldMatrix(true,false);
+
+  const origin=h.g.localToWorld(
+   new THREE.Vector3(.78,3.25,-.45)
+  );
+
+  const e={
+   h,
+   origin,
+   intensity:0,
+   phase:Math.random()*Math.PI*2,
+   smoke:[]
+  };
+
+  for(let i=0;i<6;i++){
+   const mat=new THREE.MeshBasicMaterial({
+    color:0xe3e3dc,
+    opacity:0,
+    transparent:true,
+    depthWrite:false
+   });
+
+   const m=new THREE.Mesh(housingSmokeGeo053C,mat);
+   m.visible=false;
+   m.raycast=()=>{};
+   housingSmokeRoot053C.add(m);
+
+   e.smoke.push({
+    m,
+    phase:i/6,
+    seed:Math.random()*5
    });
   }
+
+  return e;
  }
 
- function clearSettlement053D(){
-  for(const m of settlement053D.root.children.slice()){
-   settlement053D.root.remove(m);
+ function createPermanent053C(record){
+  const tribe=record.tribe;
+  const village=villages[tribe];
+  const key=homeKey051G3(record.x,record.z);
 
-   if(m.userData.road053D)m.geometry.dispose();
+  if(home051G3.houses.some(h=>h.key===key)){
+   throw Error("住宅座標已經登記："+key);
   }
 
-  settlement053D.queue.length=0;
-  settlement053D.active=null;
-  settlement053D.counts=[0,0];
-  settlement053D.skipped=[0,0];
- }
-
- function refreshSettlement053D(){
-  clearSettlement053D();
-
-  for(const h of home051G3.houses){
-   decorateSettlement053D(h);
+  if(!village||!Number.isFinite(village.color)){
+   throw Error("無法識別住宅所屬文明。");
   }
 
-  queueRoads053D(0);
-  queueRoads053D(1);
- }
+  const beforeRaw=house.registered051G3.length;
+  const beforeObstacle=obstacles.length;
 
- function updateSettlement053D(dt){
-  if(!home051G3.ready||settlement053D.disabled||
-     state.paused||(document.hidden&&!living096?.active)||
-     !Number.isFinite(dt)||dt<=0||
-     typeof memory050!=="undefined"&&memory050?.open)return;
+  const entry={
+   raw:null,h:null,obstacle:null,effect:null
+  };
 
   try{
-   settlement053D.timer+=Math.min(.15,dt);
+   house(record.x,record.z,record.angle,village.color);
 
-   if(settlement053D.force||settlement053D.timer>=1.8){
-    settlement053D.timer=0;
-
-    const signature=home051G3.houses.map(h=>
-     h.tribe+":"+h.key+":"+h.angle
-    ).join("|");
-
-    if(settlement053D.force||
-       signature!==settlement053D.signature){
-     settlement053D.signature=signature;
-     settlement053D.force=false;
-     refreshSettlement053D();
-    }
+   if(house.registered051G3.length!==beforeRaw+1){
+    throw Error("原有住宅生成函式沒有正常登記。");
    }
 
-   if(!settlement053D.active&&settlement053D.queue.length){
-    const task=settlement053D.queue.shift();
+   const raw=house.registered051G3[beforeRaw];
 
-    settlement053D.active=roadJob053D(task);
+   entry.raw=raw;
 
-    if(!settlement053D.active){
-     settlement053D.skipped[task.tribe]++;
-     return;
-    }
+   const obstacle=obstacles.slice(beforeObstacle).find(o=>
+    o.type==="house"&&o.object===raw.g
+   );
+
+   if(!obstacle)throw Error("找不到新住宅永久碰撞。");
+
+   entry.obstacle=obstacle;
+
+   const windows=[];
+
+   raw.g.traverse(m=>{
+    if(!m.isMesh||!m.material||
+       Array.isArray(m.material)||!m.material.color)return;
+
+    if(Math.abs(Math.abs(m.position.x)-.85)>.02||
+       Math.abs(m.position.y-1.09)>.02||
+       Math.abs(m.position.z-1.15)>.02)return;
+
+    const mat=m.material.clone();
+    m.material=mat;
+
+    windows.push({
+     material:mat,
+     original:mat.color.clone(),
+     emissive:mat.emissive?.clone()||null,
+     intensity:Number.isFinite(mat.emissiveIntensity)?
+      mat.emissiveIntensity:0,
+     private053C:true
+    });
+   });
+
+   const h={
+    ...raw,
+    tribe,
+    key,
+    number:home051G3.houses.filter(q=>q.tribe===tribe).length+1,
+    capacity:4,
+    residents:[],
+    windows,
+    inside:0,
+    dynamic053C:true
+   };
+
+   entry.h=h;
+h.completedHour053D=Number.isFinite(record.completedHour053D)?record.completedHour053D:null;
+
+   if(windows.length!==2){
+    throw Error("住宅窗戶識別數量不正確："+windows.length);
    }
 
-   const job=settlement053D.active;
+   home051G3.houses.push(h);
 
-   if(job){
-    const result=advanceRoad053D(job,8);
+   entry.effect=makeSmoke053C(h);
+   housing053C.entries.push(entry);
 
-    if(result!==0){
-     const tribe=job.task.tribe;
+   raw.g.userData.fixed=true;
+   raw.g.userData.permanentHouse053C=true;
 
-     if(result===1)settlement053D.counts[tribe]++;
-     else settlement053D.skipped[tribe]++;
+   return entry;
 
-     settlement053D.active=null;
-    }
+  }catch(error){
+   if(!entry.raw&&house.registered051G3.length>beforeRaw){
+    entry.raw=house.registered051G3[beforeRaw];
    }
 
-  }catch(e){
-   settlement053D.disabled=true;
-   settlement053D.errors[0]=String(e.message||e);
-   console.warn("DIVINITY settlement presentation",e);
+   if(!entry.obstacle&&obstacles.length>beforeObstacle){
+    entry.obstacle=obstacles.slice(beforeObstacle).find(o=>
+     o.type==="house"&&(!entry.raw||o.object===entry.raw.g)
+    );
+   }
+
+   removeEntry053C(entry);
+   throw error;
   }
  }
 
- function settlementTime053D(value){
-  if(!Number.isFinite(value))return "舊世界，時間未記錄";
+ function moveResident053C(r,destination){
+  if(!r||!destination||r.house===destination||
+     r.p.tribe!==destination.tribe||
+     freeBed054H(destination)<=0||
+     destination.residents.includes(r))return false;
 
-  const n=((value%24)+24)%24;
-  const minute=Math.floor(n*60);
+  const old=r.house;
 
-  return String(Math.floor(minute/60)).padStart(2,"0")+
-   ":"+String(minute%60).padStart(2,"0");
+  if(old){
+   const i=old.residents.indexOf(r);
+   if(i<0)return false;
+   old.residents.splice(i,1);
+  }
+
+  r.house=destination;
+  destination.residents.push(r);
+
+  return true;
  }
 
- function settlementOverview053D(nodes,line,text){
-  const homes=home051G3.houses.filter(h=>h.tribe===0);
-  const added=homes.filter(h=>h.dynamic053C);
+ function residentAvailable053C(r){
+  const a=r.p?.agent;
 
-  text("🏘️ 村莊發展","#e6ce98");
-
-  line("初始住宅",(homes.length-added.length)+" 座");
-  line("自主興建住宅",added.length+" 座");
-  line("空置住宅",homes.filter(h=>!h.residents.length).length+" 座");
-  line("住宅連接道路",settlement053D.counts[0]+" 條");
-
-  const pending=settlement053D.queue.filter(t=>t.tribe===0).length+
-   (settlement053D.active?.task.tribe===0?1:0);
-
-  if(pending)line("正在規劃道路",pending+" 條");
-
-  if(settlement053D.skipped[0]){
-   line("未能安全連接",settlement053D.skipped[0]+" 條");
-  }
-
-  if(settlement053D.errors[0]){
-   text("村莊環境提示："+settlement053D.errors[0],"#e7a881");
-  }
-
-  const details=document.createElement("details");
-  details.style.cssText=
-   "margin:8px 0;padding:9px;border:1px solid #a9bc8944;border-radius:9px";
-
-  const summary=document.createElement("summary");
-  summary.style.cssText="cursor:pointer;color:#e4c88c;font-size:12px";
-  summary.textContent="📜 文明建築歷史（"+added.length+"）";
-
-  details.appendChild(summary);
-
-  for(const h of added.slice().reverse()){
-   const record=document.createElement("div");
-
-   record.style.cssText=
-    "margin-top:8px;padding:8px;border-top:1px solid #acc6a733;color:#c5d9bd;font-size:11px;line-height:1.9;white-space:pre-line";
-
-   record.textContent=
-    "🏠 住宅 "+String(h.number).padStart(2,"0")+
-    "\n落成時間："+settlementTime053D(h.completedHour053D)+
-    "\n建築材料：12 木材"+
-    "\n新增床位："+h.capacity+
+  if(!a||r.inside||r.hold||
+ 

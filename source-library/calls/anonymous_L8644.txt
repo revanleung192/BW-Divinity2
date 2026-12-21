@@ -1,0 +1,11 @@
+Function: anonymous_L8644
+File ID: anonymous_L8644
+Kind: ArrowFunctionExpression
+Lines: 8644-8644
+Parent: pickWild049
+Bytes: 6
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

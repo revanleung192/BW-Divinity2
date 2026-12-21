@@ -1,188 +1,96 @@
-roofGeo=new T.ConeGeometry(2.26,1.70,4);
-
- function material(color){
-  if(!materials.has(color)){
-   materials.set(color,new T.MeshStandardMaterial({
-    color,
-    roughness:.94,
-    flatShading:true
-   }));
-  }
-  return materials.get(color);
+f(t!==0)return {blocked:false,latch:false};
+ if(paused)return {blocked:true,latch:!!latch};
+ if(reserve===0)return {blocked:false,latch:false};
+ if(!Number.isFinite(wood)||wood<0)return {blocked:true,latch:true};
+ const needed=reserve+((buffer&&latch)?12:6);
+ const blocked=wood<needed;
+ return {blocked,latch:buffer&&blocked};
+},function normalizeB05(data,housing){
+ const valid=data&&typeof data==='object'&&!Array.isArray(data)&&data.version===1;
+ return {
+  version:1,
+  reserve:valid&&[0,12,24,36,48,60].includes(data.reserve)?data.reserve:0,
+  paused:!!(valid&&data.paused===true),
+  buffer:!!(valid&&data.buffer===true),
+  manual:!!(valid&&housing&&data.manual===true),
+  latch:!!(valid&&data.buffer===true&&data.latch===true)
+ };
+});
  }
-
- function piece(start,end,x,y,z,w,h,d,color,axis="y",geo=boxGeo){
-  const m=new T.Mesh(geo,material(color));
-
-  m.position.set(x,y,z);
-  m.scale.set(w,h,d);
-  m.castShadow=true;
-  m.receiveShadow=true;
-  m.raycast=()=>{};
-  m.userData.fixed=true;
-
-  root.add(m);
-
-  parts.push({
-   m,start,end,axis,
-   baseY:y,
-   fullX:w,fullY:h,fullZ:d
-  });
-
-  return m;
- }
-
- piece(.01,10,0,.025,0,3.45,.055,3.15,0x9a7753,"x");
-
- for(let i=0;i<6;i++){
-  const col=i%3,row=Math.floor(i/3);
-
-  piece(10+i*20/6,10+(i+1)*20/6,
-   (col-1)*.90,.18,(row-.5)*1.20,
-   .90,.36,1.20,
-   i%2?0x8d8070:0x82756a);
- }
-
- const corners=[
-  [-1.17,-1.025],[1.17,-1.025],
-  [1.17,1.025],[-1.17,1.025]
- ];
-
- corners.forEach(([x,z],i)=>{
-  piece(30+i*3,33+i*3,
-   x,1.16,z,.15,1.68,.15,0x83502e);
- });
-
- for(const side of [-1,1]){
-  const n=side===-1?0:1;
-
-  piece(42+n*3,45+n*3,
-   0,1.99,side*1.03,2.57,.16,.16,0x8e5932,"x");
-
-  piece(48+n*3,51+n*3,
-   side*1.18,1.99,0,.16,.16,2.21,0x8e5932,"z");
- }
-
- piece(53,55,0,2.05,0,2.5,.10,2.17,0xb1814c,"x");
-
- piece(55,61,0,1.14,-1.055,2.55,1.64,.14,0xe7cda4);
-
- piece(60,66,-1.21,1.14,0,.13,1.64,2.18,0xe6c79d);
-
- piece(65,71,1.21,1.14,0,.13,1.64,2.18,0xe6c79d);
-
- piece(70,76,-.82,1.14,1.055,.91,1.64,.14,0xe7cda4);
- piece(70,76,.82,1.14,1.055,.91,1.64,.14,0xe7cda4);
-
- piece(76,80,0,1.82,1.055,.74,.29,.14,0xe7cda4);
-
- const roof=piece(
-  80,93,0,2.88,0,1,1,1,
-  Number.isFinite(roofColor)?roofColor:0x9d5a3f,
-  "roof",roofGeo
- );
-
- roof.rotation.y=Math.PI/4;
-
- piece(89,94,0,.99,1.14,.65,1.43,.09,0x714529);
-
- for(const s of [-1,1]){
-  piece(92,96,s*.85,1.09,1.14,.54,.61,.09,0x765039);
-
-  piece(94,97,s*.85,1.09,1.195,.44,.50,.05,0x394e51);
-
-  piece(96,98,s*.85,1.09,1.226,.045,.50,.03,0x956942);
-  piece(96,98,s*.85,1.09,1.226,.44,.045,.03,0x956942);
- }
-
- piece(94,99,.78,2.67,-.45,.36,1.20,.36,0x876d5a);
- piece(98,100,.78,3.30,-.45,.46,.15,.46,0xa18c78);
-
- function setProgress(value){
-  const p=Math.max(0,Math.min(100,value));
-
-  for(const item of parts){
-   const {m,axis,start,end,baseY,fullX,fullY,fullZ}=item;
-
-   const q=Math.max(0,Math.min(1,(p-start)/(end-start)));
-
-   m.visible=q>.001;
-
-   if(!m.visible)continue;
-
-   m.scale.set(fullX,fullY,fullZ);
-   m.position.y=baseY;
-
-   if(axis==="y"){
-    m.scale.y=fullY*q;
-    m.position.y=baseY-fullY*(1-q)/2;
-   }else if(axis==="x"){
-    m.scale.x=fullX*q;
-   }else if(axis==="z"){
-    m.scale.z=fullZ*q;
-   }else if(axis==="roof"){
-    m.scale.y=q;
-    m.position.y=2.03+.85*q;
-   }
-  }
- }
-
- function dispose(){
-  boxGeo.dispose();
-  roofGeo.dispose();
-  for(const m of materials.values())m.dispose();
- }
-
- setProgress(0);
-
- return {root,setProgress,dispose};
+ return divinity100B05.instance;
 }
 
- const build053B={
-  projects:[null,null],
-  jobs:new Map(),
-  errors:["",""],
-  status:["等待材料","等待材料"],
-  timer:0,
-  turn:0,
-  seconds:120
- };
-
- const buildRoot053B=new THREE.Group();
- buildRoot053B.name="Active construction 053B";
- scene.add(buildRoot053B);
-
- const hammerGeo053B=new THREE.BoxGeometry(1,1,1);
-
- const hammerMat053B={
-  wood:new THREE.MeshStandardMaterial({
-   color:0x895632,roughness:.96,flatShading:true
-  }),
-  head:new THREE.MeshStandardMaterial({
-   color:0x707777,roughness:.74,flatShading:true
-  })
- };
-
- const dustGeo053B=new THREE.IcosahedronGeometry(.05,0);
- const dustMat053B=new THREE.MeshStandardMaterial({
-  color:0xd5b085,roughness:1,flatShading:true
- });
-
- const dust053B=[];
-
- function constructionProgress053B(site){
-  if(!site)return 0;
-
-  const pr=build053B.projects[site.tribe];
-
-  return pr&&pr.site===site?
-   Math.max(0,Math.min(100,pr.seconds/build053B.seconds*100)):0;
+function divinity100B04(){
+ if(!divinity100B04.instance){
+  divinity100B04.instance=(function runtime100B04(policy){
+ 'use strict';
+ const levels=[0,12,24,36,48,60];
+ let reserve=0,paused=false,open=false;
+ let panel=null,launcher=null,elapsed=0;
+ let lastError='',disabled=false;
+ let refs={},buttons=[];
+ function stock(){
+  const n=civ051.stocks?.[0]?.wood;
+  return Number.isFinite(n)?n:null;
  }
-
- function constructionUsed053B(site){
-  return materialUse053B(constructionProgress053B(site));
+ function block(t){
+  if(disabled||t!==0)return false;
+  return divinity100B05().block(t,stock(),reserve,paused);
  }
-
- function lockedBuild053B(tribe){
-  const pr=build053B.projects[tribe];
-  ret
+ function reset(){
+  reserve=0;paused=false;disabled=false;
+  elapsed=0;lastError='';
+  if(open)refresh();
+ }
+ function warn(e){
+  const message=String(e.message||e);
+  if(message!==lastError){
+   lastError=message;
+   console.warn('DIVINITY B04',e);
+  }
+ }
+ function node(tag,parent,text,style){
+  const e=document.createElement(tag);
+  if(text!=null)e.textContent=text;
+  if(style)e.style.cssText=style;
+  if(parent)parent.append(e);
+  return e;
+ }
+ function stopEvents(e){
+  for(const n of ['pointerdown','pointerup','pointermove','mousedown','mouseup','click','dblclick','touchstart','touchend','wheel','contextmenu']){
+   e.addEventListener(n,ev=>{
+    ev.stopPropagation();
+    if(n==='contextmenu')ev.preventDefault();
+   });
+  }
+ }
+ function button(parent,label,fn){
+  const e=node('button',parent,label,
+   'font:13px Microsoft JhengHei,sans-serif;color:#f4dfb6;background:#24434e;border:1px solid #52717b;padding:8px 10px;border-radius:7px;cursor:pointer;width:auto;height:auto;line-height:1.4');
+  e.type='button';
+  e.onclick=ev=>{ev.stopPropagation();try{fn()}catch(error){warn(error)}};
+  return e;
+ }
+ function line(parent,label,key){
+  const row=node('div',parent,null,
+   'display:flex;justify-content:space-between;gap:10px;align-items:center;margin:7px 0;color:#bbd1d5');
+  node('span',row,label);
+  refs[key]=node('b',row,'—','color:#f2d49a;font-weight:500');
+ }
+ function divider(){
+  node('div',panel,null,'border-top:1px solid #49616a;margin:13px 0');
+ }
+ function mount(){
+  if(!document.body)return;
+  if(document.getElementById('divinityB04Control'))return;
+  launcher=button(document.body,'建築管理 · F2',()=>toggle());
+  launcher.id='divinityB04Control';
+  launcher.style.cssText+=';position:fixed;bottom:252px;right:18px;z-index:9800;pointer-events:auto;background:#18333deb;border:1px solid #b79a62;color:#f1d398;padding:9px 14px;box-shadow:0 4px 12px #0005';
+  stopEvents(launcher);
+  panel=node('div',document.body,null,
+   'display:none;position:fixed;z-index:9801;right:18px;top:78px;width:min(330px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;pointer-events:auto;box-sizing:border-box;padding:18px;background:linear-gradient(145deg,#173542fa,#0d202bfa);color:#ebdfc5;border:1px solid #b99b62;border-radius:14px;box-shadow:0 12px 35px #0007;font:13px/1.65 Microsoft JhengHei,sans-serif;user-select:none');
+  panel.id='divinityB04Panel';stopEvents(panel);
+  const title=node('div',panel,null,'display:flex;justify-content:space-between;align-items:center');
+  const heading=node('div',title);
+  node('div',heading,'DIVINITY','font:19px Georgia,serif;letter-spacing:4px;color:#f1d393');
+  node('div',heading,'建築及資源管理','font-size

@@ -14,6 +14,7 @@ Direct call names:
 Possible callers by name:
 attemptSeed048
 blocked
+checkSite
 chooseSpiritAction
 farmSuitable
 obstacleHit047

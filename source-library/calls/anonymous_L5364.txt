@@ -1,0 +1,12 @@
+Function: anonymous_L5364
+File ID: anonymous_L5364
+Kind: ArrowFunctionExpression
+Lines: 5364-5364
+Parent: checkSite
+Bytes: 26
+Parts: 1
+
+Direct call names:
+dist
+
+Possible callers by name:

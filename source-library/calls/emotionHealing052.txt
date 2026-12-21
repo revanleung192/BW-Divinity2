@@ -1,7 +1,7 @@
 Function: emotionHealing052
 File ID: emotionHealing052
 Kind: FunctionDeclaration
-Lines: 19089-19111
+Lines: 19789-19811
 Parent: startDivinity
 Bytes: 586
 Parts: 1

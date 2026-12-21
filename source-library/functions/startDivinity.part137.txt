@@ -1,173 +1,181 @@
-boolean"){
-   throw Error("第二文明神獸存檔資料無效。");
-  }
- }
-
- function restoreSacred052D(data){
-  validateSacred052D(data);
-  resetVisits052D();
-
-  sacred052D.temple=findRivalTemple052D();
-
-  try{
-   const g=sacred052D.guardian||createRival052D();
-   const saved=data?.guardian;
-
-   const valid=saved&&guardianClear052D(saved.x,saved.z)&&
-    Math.hypot(
-     saved.x-sacred052D.temple.x,
-     saved.z-sacred052D.temple.z
-    )<=30;
-
-   const position=valid?saved:guardianSpawn052D();
-
-   if(!position)throw Error("找不到神獸安全讀檔位置。");
-
-   g.x=position.x;
-   g.z=position.z;
-   g.energy=saved?.energy??86;
-   g.yaw=saved?.yaw??0;
-   g.action=saved?.resting?"rest":"observe";
-   g.remaining=3;
-   g.path=[];
-   g.target=null;
-   g.blocked=0;
-
-   g.model.root.position.set(g.x,terrain(g.x,g.z),g.z);
-   g.model.root.rotation.y=g.yaw;
-
-  }catch(e){
-   sacred052D.error=String(e.message||e);
-   console.warn("Guardian restore",e);
-  }
- }
-
- function overviewSacred052D(parent){
-  const nodes=[];
-
-  function line(label,value){
-   const el=uiNode052A("div","");
-   uiLine052A(el,label,value);
-   nodes.push(el);
+le)||
+     data.people.length!==roster056BP1.length){
+   throw Error("信仰及祈禱存檔格式無效。");
   }
 
-  const visits=Array.from(sacred052D.visits.values());
-
-  line("可用地形位置",sacredSlots052D().length+" / 8");
-  line("已預約位置",sacred052D.slotOwners.size+" / 8");
-  line("前往神殿",visits.filter(v=>v.phase==="walk").length+" 人");
-  line("正在朝拜",visits.filter(v=>v.phase==="worship").length+" 人");
-
-  line("基礎神力","0.20 / 秒");
-
-  line("信徒持續神力",
-   "+"+Math.max(0,manaRate052D()-.2).toFixed(2)+" / 秒");
-
-  line("持續合計","+"+manaRate052D().toFixed(2)+" / 秒");
-
-  uiFold052A(parent,"🏛️ 神殿及神力來源",nodes,"sacred052D");
-
-  if(sacred052D.error){
-   parent.appendChild(uiNode052A("div",
-    "font-size:11px;color:#edb18c;margin-top:8px",
-    "守護者系統提示："+sacred052D.error
-   ));
-  }
- }
-
- sacred052D.ready=true;
- sacred052D.rate=manaRate052D();
-
- try{
-  createRival052D();
- }catch(e){
-  sacred052D.error=String(e.message||e);
-  console.warn("Second guardian",e);
- }
-
-
-// DIVINITY_EXPANSION_053
-
- const expansion053={
-  version:1,
-  showPreview:true,
-  timer:0,
-  turn:0,
-  types:{
-   house:{
-    name:"普通住宅",
-    capacity:4,
-    wood:12,
-    stone:0,
-    radius:2.28
+  validateSacred052D(data.sacred052D);
+data.people.forEach((f,i)=>{
+   if(!f||f.id!==roster056BP1[i].id||
+      ![0,1].includes(f.tribe)||
+      people?.[i]&&people[i].tribe!==f.tribe||
+      !integer(f.total,1e9)||
+      !integer(f.templeTotal,f.total)||
+      !integer(f.today,3)||f.today>f.total||
+      !valid(f.mana,0,2e9)||
+      !valid(f.todayMana,0,f.mana+.000001)||
+      !valid(f.next,0,clock+20)||
+      typeof f.last!=="string"||f.last.length>80){
+    throw Error("村民信仰資料無效："+(i+1));
    }
-  },
-  plans:[null,null],
-  scans:[null,null],
-  next:[0,0],
-  reasons:["等待評估住宅需求","等待評估住宅需求"],
-  marker:[null,null],
-  clock:0,
-  errors:["",""]
- };
+  });
 
- const planningRoot053=new THREE.Group();
- planningRoot053.name="Civilization planning 053";
- planningRoot053.userData.planning053=true;
- scene.add(planningRoot053);
-
- const planningGeometry053=new THREE.BoxGeometry(1,1,1);
- const planningMaterials053=new Map();
-
- function planningMaterial053(color,opacity=1){
-  const key=color+":"+opacity;
-
-  if(!planningMaterials053.has(key)){
-   planningMaterials053.set(key,new THREE.MeshStandardMaterial({
-    color,
-    opacity,
-    transparent:opacity<1,
-    depthWrite:opacity>=1,
-    roughness:.94,
-    flatShading:true
-   }));
-  }
-
-  return planningMaterials053.get(key);
+  return true;
  }
 
- function housingDemand053(tribe){
-  const people=civ051.people.filter(p=>p.tribe===tribe);
+ function restoreFaith052C(data){
+  validateFaith052C(data,emotion052.clock);
 
-  const houses=home051G3.houses.filter(h=>h.tribe===tribe);
-  const capacity=houses.length*4;
-  const population=people.length+familyExtra054H(tribe);
+  faith052C.records.clear();
+  faith052C.day=data?.day??emotionTime052().day;
+  faith052C.last=emotion052.clock;
+  faith052C.check=0;
+  faith052C.pulse=0;
+  faith052C.error="";
 
-  const homeless=people.filter(p=>
-   !homeRecord051G3(p)?.house
-  ).length;
+  findTemple052C();
 
-  const builders=people.filter(p=>
-   jobs051[p.job]?.id==="builder"
-  ).length;
+  civ051.people.forEach((p,i)=>{
+   p.agent.praying052C=null;
 
-  const rate=capacity?population/capacity:
-   population?1:0;
+   const f=recordFaith052C(p);
+   const s=data?.people?.[i];
 
-  let level=0,label="🟢 住宅充裕";
+   if(!s)return;
 
-  if(population>capacity||homeless>0){
-   level=4;label="🚨 需要安置村民";
-  }else if(population>0&&rate>=1){
-   level=3;label="🔴 住宅飽和";
-  }else if(rate>=.75){
-   level=2;label="🟠 住宅緊張";
-  }else if(rate>=.6){
-   level=1;label="🟡 預備擴張";
+   if(s.tribe!==p.tribe)throw Error("村民信仰身份不符。");
+
+   f.total=s.total;
+   f.templeTotal=s.templeTotal;
+   f.mana=s.mana;
+   f.today=s.today;
+   f.todayMana=s.todayMana;
+   f.next=s.next;
+   f.last=s.last;
+  });
+
+  syncDayFaith052C();
+ 
+restoreSacred052D(data?.sacred052D);
+}
+
+ findTemple052C();
+
+ for(const p of civ051.people)recordFaith052C(p);
+
+
+// DIVINITY_SACRED_GUARDIANS_052D
+
+// DIVINITY_EMBERTAIL_052E
+function buildFlatTail052E(T){
+ const tail=new T.Group();
+ tail.name="Embertail · flattened knob tail";
+ tail.userData.tail052E=true;
+
+ const rings=[
+  [0,.245,.150,.000],
+  [.105,.322,.157,-.022],
+  [.225,.485,.164,-.055],
+  [.375,.670,.174,-.093],
+  [.555,.785,.179,-.129],
+  [.740,.840,.180,-.168],
+  [.930,.833,.177,-.198],
+  [1.105,.785,.171,-.226],
+  [1.255,.690,.160,-.250],
+  [1.385,.558,.145,-.271],
+  [1.485,.397,.119,-.285],
+  [1.550,.232,.092,-.296],
+  [1.590,.120,.068,-.301],
+  [1.645,.068,.055,-.298],
+  [1.720,.054,.048,-.285],
+  [1.780,.052,.047,-.267]
+ ];
+
+ const N=18;
+ const positions=[],colors=[],indices=[];
+
+ const skin=new T.Color(0xb95c32);
+ const dark=new T.Color(0x793e32);
+ const light=new T.Color(0xdf8650);
+ const edge=new T.Color(0xe9aa79);
+ const cream=new T.Color(0xecc5a5);
+ const belly=new T.Color(0xe4ad83);
+
+ function tint(i,j,s,c){
+  const q=i/(rings.length-1);
+
+  const noise=.5+.5*Math.sin(
+   i*1.72+j*.91+Math.sin(i*.74+j*1.27)
+  );
+
+  const blend=.5+.5*Math.cos(i*1.25+j*.55);
+
+  let color=skin.clone();
+
+  if(s<-.23){
+   color=belly.clone().lerp(cream,Math.min(.8,-s*.62));
+  }else if(Math.abs(c)>.945){
+   color=edge.clone().lerp(cream,.28+noise*.30);
+  }else{
+   color.lerp(light,noise*.30);
+
+   const patch=Math.max(0,
+    Math.sin(i*1.05+j*.67)*.58+
+    Math.cos(i*.72-j*.8)*.34
+   );
+
+   color.lerp(dark,Math.min(.72,patch*.64+blend*.12));
+
+   if(q>.72)color.lerp(dark,.24);
   }
 
-  return {
-   houses:houses.length,
-   population,
-   capacity,
-   available:Math.max(0,capa
+  return color;
+ }
+
+ for(let i=0;i<rings.length;i++){
+  const [length,width,height,centerY]=rings[i];
+
+  for(let j=0;j<N;j++){
+   const angle=j*Math.PI*2/N;
+   const c=Math.cos(angle),s=Math.sin(angle);
+
+   const rounded=c===0?0:
+    Math.sign(c)*Math.pow(Math.abs(c),.91);
+
+   const flat=s===0?0:
+    Math.sign(s)*Math.pow(Math.abs(s),.79);
+
+   const irregular=1+.014*Math.sin(i*2.12+j*1.6);
+
+   const x=rounded*width*irregular;
+   const y=centerY+flat*height;
+   const z=-length;
+
+   positions.push(x,y,z);
+
+   const color=tint(i,j,s,c);
+   colors.push(color.r,color.g,color.b);
+  }
+ }
+
+ for(let i=0;i<rings.length-1;i++){
+  for(let j=0;j<N;j++){
+   const a=i*N+j;
+   const b=i*N+(j+1)%N;
+   const c=(i+1)*N+j;
+   const d=(i+1)*N+(j+1)%N;
+
+   indices.push(a,c,b,b,c,d);
+  }
+ }
+
+ const firstCenter=positions.length/3;
+ positions.push(0,rings[0][3],0);
+ colors.push(skin.r,skin.g,skin.b);
+
+ const lastCenter=positions.length/3;
+ const last=rings[rings.length-1];
+
+ positions.push(0,last[3],-last[0]);
+ colors.push(dark.r,dark.g,dark.b);
+
+ for(let j=0;j<N;j++){

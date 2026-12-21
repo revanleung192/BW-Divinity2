@@ -1,7 +1,7 @@
 Function: launchVector047
 File ID: launchVector047
 Kind: FunctionDeclaration
-Lines: 6080-6091
+Lines: 6780-6791
 Parent: startDivinity
 Bytes: 365
 Parts: 1

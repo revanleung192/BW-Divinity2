@@ -1,0 +1,11 @@
+Function: anonymous_L10764
+File ID: anonymous_L10764
+Kind: ArrowFunctionExpression
+Lines: 10764-10766
+Parent: nativeRestore100B05
+Bytes: 41
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

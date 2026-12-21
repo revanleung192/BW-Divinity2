@@ -1,0 +1,18 @@
+Function: getPoint
+File ID: getPoint
+Kind: FunctionDeclaration
+Lines: 5378-5386
+Parent: createWonderSandbox110
+Bytes: 348
+Parts: 1
+
+Direct call names:
+.clone
+.getBoundingClientRect
+.intersectObject
+.set
+.setFromCamera
+
+Possible callers by name:
+pointerDown
+previewAt

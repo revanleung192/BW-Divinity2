@@ -1,0 +1,35 @@
+function rainCloud(p){
+  const g=new THREE.Group();
+  g.position.set(p.x,p.y,p.z);
+  const cloud=[];
+  for(let i=0;i<7;i++){
+   const th=i*tau/7;
+   const m=gem(g,Math.cos(th)*1.7,7.7+Math.sin(i*3)*.42,
+    Math.sin(th)*1.2,1.45+i%3*.24,0xa3b8c5);
+   m.scale.set(1.35,.68,1);
+   cloud.push(m);
+  }
+  const values=new Float32Array(110*3);
+  for(let i=0;i<110;i++){
+   const th=Math.random()*tau,r=Math.sqrt(Math.random())*5.7;
+   values[i*3]=Math.cos(th)*r;
+   values[i*3+1]=Math.random()*7;
+   values[i*3+2]=Math.sin(th)*r;
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.BufferAttribute(values,3));
+  const drops=new THREE.Points(geo,new THREE.PointsMaterial({
+   color:0x8cdfff,size:.14,transparent:true,opacity:.9
+  }));
+  drops.frustumCulled=false;g.add(drops);
+  addTemporary(g,5,(age,life,dt)=>{
+   for(let i=1;i<values.length;i+=3){
+    values[i]-=dt*10;
+    if(values[i]<0)values[i]+=7;
+   }
+   geo.attributes.position.needsUpdate=true;
+   const fade=Math.min(1,age*3,(life-age)*2);
+   cloud.forEach(m=>m.scale.set(1.35*fade,.68*fade,fade));
+   drops.material.opacity=.9*fade;
+  });
+ }

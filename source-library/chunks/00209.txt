@@ -1,192 +1,190 @@
-("🧑 成年子女及獨立生活","adults");
-  const grown=p.children.filter(c=>childAge054E(c)>=18);
+t evening=hour>=17;
 
-  for(const c of grown){
-   const record=s.independent.get(c.id);
-   const h=p.homes.find(q=>q.key===c.home);
-
-   info(adults,
-    c.name+" · "+childAge054E(c)+" 歲"+
-    "\n"+(record?"獨立生活":"等待合適住宅")+
-    "\n住所："+(h?"住宅 "+h.number:"未找到")+
-    "\n職業方向："+c.aspiration+
-    "\n工作狀態：等待正式職業 AI 接管"
-   );
+  if(noon){
+   m.target=null;
+   m.activity="午間休息";
+   m.wait=1;
   }
 
-  if(!grown.length)info(adults,"目前沒有已成年子女。");
-  root.appendChild(adults);
+  if(!m.target&&!noon){
+   m.wait-=dt;
 
-  const elders=section("👴 文明長者","elders");
-  const old=p.ages.filter(a=>a.age>=65)
-   .sort((a,b)=>b.age-a.age);
+   if(m.wait<=0){
+    if(evening){
+     const door=entrance054E(h,c);
 
-  for(const person of old){
-   info(elders,
-    person.name+" · "+person.age+" 歲 · "+
-    (person.age>=100?"百歲長者":person.age>=80?"高齡長者":"長者")
-   );
+     if(door&&safeSegment054E(pos,door))m.target=door;
+    }else{
+     m.target=childTarget054E(h,m,c);
+    }
+
+    m.wait=1.5+Math.random()*4;
+   }
   }
 
-  if(!old.length)info(elders,"目前沒有 65 歲以上的居民。");
+  let moving=false;
 
-  root.appendChild(elders);
+  if(m.target){
+   const dx=m.target.x-pos.x;
+   const dz=m.target.z-pos.z;
+   const d=Math.hypot(dx,dz);
 
-  const history=section("📜 人生里程碑","history");
+   if(d<.09){
+    m.target=null;
+   }else{
+    const speed=[0,.60,.84,1.03,1.12][m.index]*speedEconomy055C(c);
+    const step=Math.min(d,speed*dt);
 
-  const events=[
-   ...g.history,
-   ...s.history
-  ].filter(e=>e.tribe===0)
-   .sort((a,b)=>b.day-a.day)
-   .slice(0,50);
+    const next={
+     x:pos.x+dx/d*step,
+     z:pos.z+dz/d*step
+    };
 
-  for(const event of events){
-   info(history,dateLife054B(event.day)+"\n"+event.message);
+    if(childSafe054E(next.x,next.z)&&
+       Math.abs(terrain(next.x,next.z)-pos.y)<.22){
+
+     pos.x=next.x;
+     pos.z=next.z;
+     pos.y=terrain(pos.x,pos.z);
+
+     m.root.rotation.y=Math.atan2(dx,dz);
+
+     moving=true;
+     m.phase+=dt*(m.index===1?8:6);
+    }else{
+     m.target=null;
+    }
+   }
   }
 
-  if(!events.length)info(history,"暫時沒有重要人生事件。");
+  const swing=moving?Math.sin(m.phase)*.42:0;
 
-  root.appendChild(history);
+  m.limbs[0].rotation.x=swing;
+  m.limbs[1].rotation.x=-swing;
+  m.arms[0].rotation.x=-swing*.75;
+  m.arms[1].rotation.x=swing*.75;
 
-  if(s.error)info(root,"世代系統提示："+s.error,"#eeac8a");
+  m.body.position.y=moving?
+   Math.abs(Math.sin(m.phase))*.026:0;
 
-  nodes.push(root);
- }
-
-
-// DIVINITY_ECONOMY_055C
-function foodLevel055C(food,daily){
- const days=daily>0?food/daily:Infinity;
- let level=0,label="🟢 糧食充裕";
-
- if(food<=0&&daily>0){
-  level=5;label="🚨 糧食耗盡";
- }else if(days<1){
-  level=4;label="🔴 飢荒風險";
- }else if(days<2){
-  level=3;label="🟠 糧食短缺";
- }else if(days<4){
-  level=2;label="🟡 需要補充";
- }else if(days<7){
-  level=1;label="🟢 糧食穩定";
- }
-
- return {days,level,label};
-}
-function mealSlots055C(age){
- return age<7?[1]:age<18?[0,2]:[0,1,2];
-}
-function budget055C(wood,stone,deliveredWood,deliveredStone,
- transitWood,transitStone,planned){
- const needWood=planned?
-  Math.max(0,12-deliveredWood-transitWood):0;
- const needStone=0;
-
- return {
-  needWood,needStone,
-  missingWood:Math.max(0,needWood-wood),
-  missingStone:0,
-  targetWood:24+needWood,
-  targetStone:0
- };
-}
-
- var economy055C;
-
- function getEconomy055C(){
-  if(!economy055C){
-   economy055C={
-    enabled:[false,true],
-    children:new Map(),
-    temporary:new Map(),
-    history:[[],[]],
-    baseline:[null,null],
-    daily:[
-     {served:0,missed:0},
-     {served:0,missed:0}
-    ],
-    lastDay:null,
-    lastHour:null,
-    adjustments:[0,0],
-    warnings:[-1,-1],
-    open:new Set(),
-    timer:0,
-    initialized:false,
-    error:""
-   };
+  if(!noon){
+   m.activity=evening?"返回住宅附近":
+    m.index===4?"成年，等待職業登記":
+    m.index===3?"觀察及學習生活技能":
+    moving?"在住宅附近玩耍":"休息及觀察";
   }
-
-  return economy055C;
  }
 
- function timeEconomy055C(){
-  return getGeneration054B().day*24+hour051();
+ function updateNewLife054E(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     !home051G3.ready||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const g=getGeneration054B();
+  if(!g.ready)return;
+
+  const w=lifeWorld054E();
+
+  try{
+      adultUpdate056B(dt);
+const step=Math.min(.15,dt);
+
+   w.clock+=step;
+   w.timer+=step;
+
+   if(w.lastDay===null)w.lastDay=g.day;
+
+   if(g.day>w.lastDay){
+    const previous=w.lastDay;
+    w.lastDay=g.day;
+
+    for(let day=previous+1;day<=g.day;day++){
+     processNewDay054E(day);
+    }
+   }
+
+   if(w.timer>=3){
+    w.timer=0;
+    syncFamilyHomes054E();
+   }
+
+   const hour=hour051();
+
+   for(const c of w.children){
+    const age=childAge054E(c);
+    const index=childIndex054E(age);
+
+    let m=w.models.get(c.id);
+
+    if(!m||m.index!==index){
+     if(m)w.root.remove(m.root);
+
+     m=buildChild054E(c,index);
+     w.models.set(c.id,m);
+    }
+
+    const home=home051G3.houses.find(h=>
+     h.key===c.home&&h.tribe===c.tribe
+    );
+
+    updateChild054E(c,m,home,step,hour);
+   }
+
+  }catch(e){
+   const msg=String(e.message||e);
+
+   if(w.error!==msg)console.warn("DIVINITY New Life",e);
+   w.error=msg;
+  }
  }
 
- function resourceEconomy055C(tribe){
-  const stock=civ051.stocks[tribe];
+ function snapshotNewLife054E(){
+  const w=lifeWorld054E();
 
   return {
-   food:Math.max(0,Number(food051(tribe))||0),
-   wood:Math.max(0,Number(stock.wood)||0),
-   stone:0
+   version:1,
+   next:w.next,
+   children:w.children.map(c=>({...c})),
+   pregnancies:w.pregnancies.map(p=>({...p})),
+   lastBirth:Array.from(w.lastBirth.entries()),
+   history:w.history.map(e=>({...e}))
   };
  }
 
- function childEconomy055C(c,now){
-  const e=getEconomy055C();
-  let r=e.children.get(c.id);
+ function validateNewLife054E(data,generations,people){
+  if(data===undefined)return true;
 
-  if(!r){
-   r={
-    id:c.id,
-    hunger:85,
-    lastTime:now,
-    lastMeal:null,
-    lastStamp:-1,
-    day:Math.floor(now/24),
-    served:0,
-    missed:0
-   };
+  const fail=s=>{throw Error("家庭人口存檔無效："+s)};
 
-   e.children.set(c.id,r);
+  const integer=(n,min,max)=>
+   Number.isSafeInteger(n)&&n>=min&&n<=max;
+
+  if(!data||data.version!==1||!generations||
+     !Array.isArray(people)||
+     !Array.isArray(data.children)||
+     !Array.isArray(data.pregnancies)||
+     !Array.isArray(data.lastBirth)||
+     !Array.isArray(data.history)||
+     !integer(data.next,1,1000000)||
+     data.children.length+data.pregnancies.length>128||
+     data.history.length>160||
+     data.lastBirth.length>128){
+   fail("基本格式");
   }
 
-  return r;
- }
+  const day=generations.day;
 
- function speedEconomy055C(c){
-  if(!economy055C)return 1;
+  const families=new Map(
+   generations.relations.filter(r=>r.status===2)
+    .map(r=>[r.family,r])
+  );
 
-  const r=economy055C.children.get(c.id);
+  const lives=new Map(generations.people.map(p=>[p.id,p]));
+  const roster=new Map(people.map(p=>[p.id,p]));
 
-  return !r?1:r.hunger<20?.65:r.hunger<40?.85:1;
- }
+  const ids=new Set(),pregnant=new Set(),births=new Set();
+  const counts=new Map();
 
- function takeFamilyFood055C(tribe){
-  const food=Number(food051(tribe));
-
-  if(!Number.isFinite(food)||food<1)return false;
-
-  if(tribe===0){
-   state.food=food-1;
-  }else if(tribe===1){
-   foodByFaction.enemy=food-1;
-  }else{
-   return false;
-  }
-
-  return true;
- }
-
- function consumeMeal055C(c,r,day,slot,time){
-  const e=getEconomy055C();
-  const stamp=day*3+slot;
-
-  if(r.lastStamp>=stamp)return;
-
-  r.lastStamp=stamp;
-
-  const daily=e.daily[c.tribe];
-  const portions=mealSlot
+  function validateParents(c){
+   const

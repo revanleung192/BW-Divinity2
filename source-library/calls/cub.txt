@@ -1,0 +1,13 @@
+Function: cub
+File ID: cub
+Kind: FunctionDeclaration
+Lines: 5155-5157
+Parent: createWonderSandbox110
+Bytes: 98
+Parts: 1
+
+Direct call names:
+make
+
+Possible callers by name:
+model

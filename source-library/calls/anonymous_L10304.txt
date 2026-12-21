@@ -1,0 +1,13 @@
+Function: anonymous_L10304
+File ID: anonymous_L10304
+Kind: ArrowFunctionExpression
+Lines: 10304-10313
+Parent: startDivinity
+Bytes: 283
+Parts: 1
+
+Direct call names:
+.test
+renderPanel051
+
+Possible callers by name:

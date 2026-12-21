@@ -1,7 +1,7 @@
 Function: renderGrowth051E
 File ID: renderGrowth051E
 Kind: FunctionDeclaration
-Lines: 13620-13694
+Lines: 14320-14394
 Parent: startDivinity
 Bytes: 2459
 Parts: 1

@@ -14,11 +14,14 @@ anonymous_L2715
 anonymous_L4343
 anonymous_L4345
 anonymous_L4397
+anonymous_L5364
+anonymous_L5617
 cast
 chooseSpiritAction
 chooseTarget
 farmMiracle
 findPath
+nearest
 spiritThunder
 updateAgent
 updateHand

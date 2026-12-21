@@ -1,0 +1,4 @@
+s=>{
+  ui.lastStatus=s;
+  if(ui.message)ui.message.textContent=s;
+ }

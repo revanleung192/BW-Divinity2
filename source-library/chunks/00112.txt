@@ -1,101 +1,86 @@
-056BP1[i].id||
-      ![0,1].includes(r.tribe)||
-      peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
-      !Number.isInteger(r.trait)||r.trait<0||r.trait>=6||
-      !Number.isFinite(r.social)||r.social<0||r.social>100||
-      ![r.chats,r.walks,r.rests].every(n=>
-       Number.isSafeInteger(n)&&n>=0&&n<1e9
-      )||
-      typeof r.last!=="string"||r.last.length>300){
-    throw Error("村民社交資料無效："+(i+1));
+erved)||r.served< -2||
+      ![null,"grain","fish"].includes(r.kind)||
+      ![-1,0,1,2].includes(r.slot)||
+      !Number.isSafeInteger(r.stamp)||r.stamp< -2||
+      !Number.isFinite(r.eatTime)||r.eatTime<0||r.eatTime>5.4||
+      !["","grain","fish"].includes(r.lastKind)||
+      !Number.isFinite(r.lastHour)||r.lastHour< -1||r.lastHour>=24||
+      !Number.isSafeInteger(r.lastDay)||r.lastDay< -1||
+      r.kind===null&&(r.eatTime!==0||r.slot!==-1||r.stamp!==-1)||
+      r.kind!==null&&r.stamp!==r.served){
+    throw Error("村民用餐資料無效："+(i+1));
    }
-
-   people.set(r.id,r);
   });
-
-  const seen=new Set();
-
-  for(const b of data.bonds){
-   if(!b||!Number.isInteger(b.a)||!Number.isInteger(b.b)||
-      b.a>=b.b||!people.has(b.a)||!people.has(b.b)||
-      people.get(b.a).tribe!==people.get(b.b).tribe||
-      !Number.isInteger(b.value)||b.value<1||b.value>100||
-      !Number.isSafeInteger(b.chats)||b.chats<1||b.chats>1e9){
-    throw Error("人際關係資料無效。");
-   }
-
-   const key=bondKey051G5(b.a,b.b);
-
-   if(seen.has(key))throw Error("人際關係紀錄重複。");
-   seen.add(key);
-  }
 
   return true;
  }
 
- function restoreLeisure051G5(data){
-  validateLeisure051G5(data);
+ function restoreMeals051G4(data){
+  validateMeals051G4(data);
 
-  for(const r of leisure051G5.records.values()){
-   disposeBubble051G5(r);
-   r.p.agent.leisure051G5=false;
+  for(const r of meals051G4.records.values()){
+   removeMealModel051G4(r);
   }
 
-  leisure051G5.sessions.clear();
-  leisure051G5.records.clear();
-  leisure051G5.byId.clear();
-  leisure051G5.byAgent.clear();
-  leisure051G5.bonds.clear();
-  leisure051G5.previousTime=Number(state.time)||0;
-  leisure051G5.clock=0;
-  leisure051G5.nextScan=0;
-  leisure051G5.error="";
+  meals051G4.records.clear();
+  meals051G4.byAgent.clear();
+  meals051G4.error="";
+  meals051G4.refresh=false;
 
-  syncLeisure051G5();
+  syncMeals051G4();
+
+  meals051G4.day=data?.day??mealDay051G4();
+  meals051G4.stats=data?
+   data.stats.map(s=>({...s})):
+   [mealStats051G4(),mealStats051G4()];
 
   if(!data)return;
 
-  for(const p of data.people){
-   const r=leisure051G5.byId.get(p.id);
+  data.people.forEach((saved,i)=>{
+   const p=civ051.people[i];
+   const r=mealRecord051G4(p);
 
-   if(!r||r.tribe!==p.tribe)continue;
+   r.served=saved.served;
+   r.lastKind=saved.lastKind;
+   r.lastHour=saved.lastHour;
+   r.lastDay=saved.lastDay;
 
-   r.trait=p.trait;
-   r.social=p.social;
-   r.chats=p.chats;
-   r.walks=p.walks;
-   r.rests=p.rests;
-   r.last=p.last;
-  }
+   if(saved.kind){
+    r.kind=saved.kind;
+    r.held=true;
+    r.slot=saved.slot;
+    r.stamp=saved.stamp;
+    r.eatTime=saved.eatTime;
+    r.mode=mealNight051G4(p)?"paused":"eat";
 
-  for(const b of data.bonds){
-   leisure051G5.bonds.set(
-    bondKey051G5(b.a,b.b),
-    {a:b.a,b:b.b,value:b.value,chats:b.chats}
-   );
-  }
+    if(r.mode==="eat"&&!mealUnavailable051G4(p)){
+     drawMeal051G4(r);
+    }
+   }
+  });
  }
 
- function renderLeisure051G5(){
-  const summary=summaryLife051G;
-  const details=detailsLife051G;
-  const select=selectLife051G;
+ function renderMeals051G4(){
+  const summary=document.getElementById("lifeSummary051G");
+  const details=document.getElementById("lifeDetails051G");
+  const select=document.getElementById("lifeSelect051G");
 
   if(!summary||!details||!select)return;
 
-  const own=civ051.people.filter(p=>p.tribe===0);
-  const person=own[Number(select.value)||0];
-  const r=leisure051G5.records.get(person);
+  const people=civ051.people.filter(p=>p.tribe===0);
+  const p=people[Number(select.value)||0];
 
-  if(!r||!person||person.tribe!==0)return;
+  if(!p)return;
 
-  const records=own.map(p=>leisure051G5.records.get(p)).filter(Boolean);
+  const records=people.map(p=>mealRecord051G4(p)).filter(Boolean);
+  const r=mealRecord051G4(p);
+  const stats=meals051G4.stats[0];
+
+  if(!r||!stats)return;
 
   function section(parent,title){
    const div=document.createElement("div");
-
-   div.style.cssText="border-top:1px solid #a9c39b44;margin:14px 0 9px;padding-top:10px;color:#ecd6a4;font-weight:bold;font-size:14px";
-
+   div.style.cssText="border-top:1px solid #a9c39b44;margin:14px 0 9px;padding-top:10px;color:#ebd6a4;font-weight:bold;font-size:14px";
    div.textContent=title;
    parent.appendChild(div);
   }
@@ -103,42 +88,41 @@
   function line(parent,label,value){
    const row=document.createElement("div");
    row.style.cssText="display:flex;justify-content:space-between;gap:8px;margin:5px 0";
-
    const a=document.createElement("span");
    const b=document.createElement("span");
-
    a.textContent=label;
    b.textContent=String(value);
    b.style.cssText="color:#e8d5a6;text-align:right";
-
    row.append(a,b);
    parent.appendChild(row);
   }
 
-  function bar(parent,n,color){
-   const track=document.createElement("div");
-   track.style.cssText="height:6px;background:#071b14;border-radius:8px;overflow:hidden;margin:6px 0 10px";
+  const food=Math.floor(food051(0));
+  const fish=normalizeFish051D(0);
 
-   const fill=document.createElement("div");
-   fill.style.cssText="height:100%;width:"+
-    Math.max(0,Math.min(100,n))+"%;background:"+color;
+  section(summary,"🍽️ 今日村民用餐");
 
-   track.appendChild(fill);
-   parent.appendChild(track);
-  }
+  line(summary,"🌾 穀物庫存",Math.max(0,food-fish*2)+" 份");
+  line(summary,"🐟 漁獲庫存",fish+" 條");
+  line(summary,"前往倉庫",records.filter(q=>q.mode==="walk"||q.mode==="plan").length+" 人");
+  line(summary,"正在進食",records.filter(q=>q.mode==="eat").length+" 人");
+  line(summary,"嚴重飢餓",people.filter(q=>q.hunger<20).length+" 人");
 
-  section(summary,"👥 村莊休閒生活");
+  line(summary,"早餐領取",stats.breakfast+" 份");
+  line(summary,"午餐領取",stats.lunch+" 份");
+  line(summary,"晚餐領取",stats.dinner+" 份");
+  line(summary,"緊急補餐",stats.emergency+" 份");
+  line(summary,"今日糧食消耗",stats.units+" 單位");
+  line(summary,"今日完成進食",stats.completed+" 次");
 
-  line(summary,"正在聊天",records.filter(q=>q.mode==="chat").length+" 人");
-  line(summary,"正在散步",records.filter(q=>q.mode==="walk").length+" 人");
-  line(summary,"正在休息",records.filter(q=>q.mode==="rest"||q.mode==="shade").length+" 人");
-  line(summary,"感到孤單",records.filter(q=>q.social<20).length+" 人");
+  section(details,"🍞 個人飲食");
 
-  const mean=records.length?
-   records.reduce((sum,q)=>sum+q.social,0)/records.length:0;
+  line(details,"目前活動",mealStatus051G4(r)||p.activity||"自由活動");
+  line(details,"飽食度",Math.round(p.hunger)+"%");
 
-  line(summary,"平均社交滿足度",mean.toFixed(1)+"%");
+  const track=document.createElement("div");
+  track.style.cssText="height:7px;background:#071b14;border-radius:8px;overflow:hidden;margin:6px 0 10px";
 
-  const ownIds=new Set(own.map(p=>p.id));
-
-  const f
+  const fill=document.createElement("div");
+  fill.style.cssText="height:100%;width:"+
+   Math.max(0,Math.min(1

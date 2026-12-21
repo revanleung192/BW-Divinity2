@@ -1,0 +1,19 @@
+Function: anonymous_L20030
+File ID: anonymous_L20030
+Kind: ArrowFunctionExpression
+Lines: 20030-20058
+Parent: validateEmotions052
+Bytes: 921
+Parts: 1
+
+Direct call names:
+.every
+.includes
+.isArray
+.keys
+.some
+Error
+checkMemories
+valid
+
+Possible callers by name:

@@ -1,0 +1,14 @@
+Function: anonymous_L18157
+File ID: anonymous_L18157
+Kind: ArrowFunctionExpression
+Lines: 18157-18164
+Parent: syncLeisure051G5
+Bytes: 186
+Parts: 1
+
+Direct call names:
+.get
+.set
+newLeisure051G5
+
+Possible callers by name:

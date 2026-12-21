@@ -1,0 +1,13 @@
+Function: anonymous_L23248
+File ID: anonymous_L23248
+Kind: ArrowFunctionExpression
+Lines: 23248-23250
+Parent: findRivalTemple052D
+Bytes: 93
+Parts: 1
+
+Direct call names:
+.hypot
+.isFinite
+
+Possible callers by name:

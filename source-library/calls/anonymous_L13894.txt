@@ -1,0 +1,13 @@
+Function: anonymous_L13894
+File ID: anonymous_L13894
+Kind: ArrowFunctionExpression
+Lines: 13894-13896
+Parent: industryStats051C
+Bytes: 82
+Parts: 1
+
+Direct call names:
+.has
+owner051A
+
+Possible callers by name:

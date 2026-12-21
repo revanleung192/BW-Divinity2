@@ -1,1 +1,1 @@
-p=>p.id
+e=>e.h.tribe===0

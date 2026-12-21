@@ -1,7 +1,7 @@
 Function: countResidents051G6A
 File ID: countResidents051G6A
 Kind: FunctionDeclaration
-Lines: 18535-18544
+Lines: 19235-19244
 Parent: startDivinity
 Bytes: 159
 Parts: 1

@@ -1,7 +1,7 @@
 Function: safeSegment054E
 File ID: safeSegment054E
 Kind: FunctionDeclaration
-Lines: 32024-32043
+Lines: 32724-32743
 Parent: startDivinity
 Bytes: 391
 Parts: 1

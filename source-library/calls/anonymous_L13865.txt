@@ -1,0 +1,12 @@
+Function: anonymous_L13865
+File ID: anonymous_L13865
+Kind: ArrowFunctionExpression
+Lines: 13865-13867
+Parent: restoreIndustry051C
+Bytes: 59
+Parts: 1
+
+Direct call names:
+.dispose
+
+Possible callers by name:

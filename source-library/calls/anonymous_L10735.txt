@@ -1,0 +1,15 @@
+Function: anonymous_L10735
+File ID: anonymous_L10735
+Kind: ArrowFunctionExpression
+Lines: 10735-10743
+Parent: validateCiv051
+Bytes: 346
+Parts: 1
+
+Direct call names:
+.includes
+.isFinite
+.isInteger
+Error
+
+Possible callers by name:

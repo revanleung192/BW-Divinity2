@@ -1,7 +1,7 @@
 Function: speedEconomy055C
 File ID: speedEconomy055C
 Kind: FunctionDeclaration
-Lines: 33340-33346
+Lines: 34040-34046
 Parent: startDivinity
 Bytes: 153
 Parts: 1

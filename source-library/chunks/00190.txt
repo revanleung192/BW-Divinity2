@@ -1,194 +1,167 @@
-p=samples[i];
-   const prev=samples[Math.max(0,i-1)];
-   const next=samples[Math.min(samples.length-1,i+1)];
+const progress=constructionProgress053B(site);
+  const used=constructionUsed053B(site);
 
-   const dx=next.x-prev.x,dz=next.z-prev.z;
-   const length=Math.hypot(dx,dz)||1;
+  const wfCrew=Array.from(build053B.jobs.values())
+      .filter(j=>j.tribe===0&&j.site===site);
+     const wfActive=wfCrew.filter(j=>j.phase==="work");
+     const wfWalking=wfCrew.filter(j=>j.phase==="walk");
 
-   const half=width*(.46+.07*stableSettlement053D(p.x,p.z));
+     overviewVillage058(nodes,line,text);
+  overviewIndustry057(nodes,line,text);
+  text("🔨 住宅施工","#ecd39b");
 
-   for(const sign of [-1,1]){
-    const x=p.x+sign*(-dz/length)*half;
-    const z=p.z+sign*(dx/length)*half;
-    const y=terrain(x,z);
+  line("目前階段",!site||site.wood<12?
+   "等待材料":buildingStage053B(progress));
 
-    if(!Number.isFinite(y)||y<.52||y>25)return false;
+  const meter=uiNode052A("div","");
 
-    positions.push(x,y+.045,z);
-   }
+  uiMeter052A(meter,"建築進度",progress,"#deb06f");
+  nodes.push(meter);
 
-   if(i){
-    const k=i*2;
-    indices.push(k-2,k-1,k,k,k-1,k+1);
-   }
+  line("實際進度",progress.toFixed(1)+"%");
+  line("已使用木材",used.wood+" / 12");
+
+  line("工地剩餘木材",Math.max(0,(site?.wood||0)-used.wood));
+
+  line("等效施工進度",(pr?.seconds||0).toFixed(1)+" 秒");
+
+  line("實際施工",wfActive.length+" / 5 人");
+     line("前往工地",wfWalking.length+" 人");
+     line("施工效率",Math.round(wfBuilderRates[Math.min(5,wfActive.length)]*100)+"%");
+     for(const j of wfCrew){
+      line(j.phase==="work"?"🔨 施工中":"🚶 前往工地",
+       String(j.p.name||("村民 "+j.p.id)));
+     }
+     text(build053B.status[0],"#b8d8b1");
+
+  if(pr?.completed){
+   text("住宅施工完成，正在檢查永久住宅登記。","#e2bf86");
   }
 
-  const geometry=new THREE.BufferGeometry();
+  if(build053B.errors[0]){
+   text("施工提示："+build053B.errors[0],"#efaa88");
+  }
+ }
 
-  geometry.setAttribute("position",
-   new THREE.Float32BufferAttribute(positions,3)
-  );
+ function snapshotBuild053B(){
+  return {
+   version:1,
+   projects:build053B.projects.map(pr=>pr?{
+    tribe:pr.site.tribe,
+    x:pr.site.x,z:pr.site.z,
+    seconds:pr.seconds
+   }:null)
+  };
+ }
 
-  geometry.setIndex(indices);
-  geometry.computeVertexNormals();
-  geometry.computeBoundingSphere();
+ function validateBuild053B(data,sites){
+  if(data===undefined)return true;
 
-  const m=new THREE.Mesh(geometry,settlementMaterials053D.soil);
+  const fail=()=>{throw Error("住宅施工進度存檔格式無效。")};
 
-  m.raycast=()=>{};
-  m.receiveShadow=true;
-  m.userData.road053D=true;
-  m.userData.fixed=true;
+  if(!data||data.version!==1||
+     !Array.isArray(data.projects)||
+     data.projects.length!==2)fail();
 
-  settlement053D.root.add(m);
+  data.projects.forEach((pr,i)=>{
+   if(pr===null)return;
+
+   const s=sites?.[i];
+
+   if(!pr||!s||pr.tribe!==i||
+      !Number.isFinite(pr.x)||!Number.isFinite(pr.z)||
+      !Number.isFinite(pr.seconds)||
+      pr.seconds<0||pr.seconds>120||
+      Math.hypot(pr.x-s.x,pr.z-s.z)>.01||
+      s.wood!==12)fail();
+  });
+
   return true;
  }
 
- function roadJob053D(task){
-  const from=task.from,to=task.to;
+ function clearBuild053B(){
+  queueMicrotask(()=>scheduleInstant059());
+  resetVillage058();
+  resetIndustry057();
+  for(const p of Array.from(build053B.jobs.keys())){
+   stopBuilder053B(p);
+  }
 
-  if(!roadSafe053D(from.x,from.z)||
-     !roadSafe053D(to.x,to.z))return null;
+  for(let i=0;i<2;i++)destroyBuild053B(i);
 
-  const distance=Math.hypot(to.x-from.x,to.z-from.z);
+  for(const d of dust053B)buildRoot053B.remove(d.m);
 
-  if(distance>46||distance<.20)return null;
-
-  const start={
-   i:0,j:0,x:from.x,z:from.z,
-   g:0,f:distance,parent:null
-  };
-
-  return {
-   task,
-   open:[start],
-   best:new Map([["0:0",0]]),
-   closed:new Set(),
-   attempts:0
-  };
+  dust053B.length=0;
+  build053B.timer=0;
+  build053B.turn=0;
+  build053B.errors=["",""];
+  build053B.status=["等待材料","等待材料"];
  }
 
- function advanceRoad053D(job,budget){
-  const target=job.task.to;
+ function restoreBuild053B(data){
+  validateBuild053B(data,supply053A.sites);
 
-  const directions=[
-   [1,0],[-1,0],[0,1],[0,-1],
-   [1,1],[-1,1],[1,-1],[-1,-1]
-  ];
+  clearBuild053B();
 
-  for(let k=0;k<budget;k++){
-   if(!job.open.length||job.attempts>=650)return -1;
+  for(const p of civ051.people){
+   p.agent.builder053B=null;
+   p.agent.buildSwing053B=0;
+  }
 
-   let best=0;
+  if(!data)return;
 
-   for(let i=1;i<job.open.length;i++){
-    if(job.open[i].f<job.open[best].f)best=i;
+  for(let i=0;i<2;i++){
+   const saved=data.projects[i];
+   const site=supply053A.sites[i];
+
+   if(saved&&site){
+    const pr=createBuild053B(site,saved.seconds);
+
+    build053B.status[i]=pr.completed?
+     "住宅施工完成，正在安全登記":
+     "恢復施工進度，等待建築工";
    }
+  }
+ }
 
-   const current=job.open.splice(best,1)[0];
-   const key=current.i+":"+current.j;
 
-   if(job.closed.has(key))continue;
+// DIVINITY_PERMANENT_HOUSING_053C
 
-   job.closed.add(key);
-   job.attempts++;
+ const housing053C={
+  entries:[],
+  timer:0,
+  balanceTimer:0,
+  clock:0,
+  status:["",""],
+  errors:["",""],
+  processing:false,
+  nativeEffect:new WeakSet(),
+  transferred:new Set()
+ };
 
-   const remaining=Math.hypot(
-    current.x-target.x,current.z-target.z
-   );
+ const housingSmokeRoot053C=new THREE.Group();
+ housingSmokeRoot053C.name="Permanent residential smoke 053C";
+ scene.add(housingSmokeRoot053C);
 
-   if(remaining<1.15&&roadEdge053D(current,target)){
-    const path=[target];
+ const housingSmokeGeo053C=new THREE.IcosahedronGeometry(1,0);
 
-    for(let p=current;p;p=p.parent){
-     path.push({x:p.x,z:p.z});
-    }
+ function dynamicHomes053C(tribe){
+  return home051G3.houses.filter(h=>
+   h.dynamic053C&&h.tribe===tribe
+  );
+ }
 
-    path.reverse();
+ function removeEntry053C(entry){
+  if(!entry)return;
 
-    const smooth=[path[0]];
+  const {raw,h,obstacle,effect}=entry;
 
-    for(let i=0;i<path.length-1;){
-     let next=Math.min(i+5,path.length-1);
-
-     while(next>i+1&&!roadEdge053D(path[i],path[next])){
-      next--;
-     }
-
-     smooth.push(path[next]);
-     i=next;
-    }
-
-    return buildRibbon053D(smooth,.86)?1:-1;
-   }
-
-   for(const [di,dj] of directions){
-    const i=current.i+di,j=current.j+dj;
-
-    if(Math.abs(i)>48||Math.abs(j)>48)continue;
-
-    const nextKey=i+":"+j;
-
-    if(job.closed.has(nextKey))continue;
-
-    const x=job.task.from.x+i*.90;
-    const z=job.task.from.z+j*.90;
-    const next={x,z};
-
-    if(!roadEdge053D(current,next))continue;
-
-    const slope=Math.abs(
-     terrain(x,z)-terrain(current.x,current.z)
-    );
-
-    const g=current.g+Math.hypot(di,dj)*.90+slope*2;
-
-    if(g>65||g>=(job.best.get(nextKey)??Infinity))continue;
-
-    job.best.set(nextKey,g);
-
-    job.open.push({
-     i,j,x,z,g,
-     f:g+Math.hypot(x-target.x,z-target.z),
-     parent:current
-    });
+  if(effect){
+   for(const item of effect.smoke){
+    if(item.m.parent)item.m.parent.remove(item.m);
+    item.m.material.dispose();
    }
   }
 
-  return 0;
- }
-
- function queueRoads053D(tribe){
-  const homes=home051G3.houses.filter(h=>h.tribe===tribe);
-  const entrances=[];
-
-  for(const h of homes){
-   const start=localSettlement053D(h,0,1.83);
-   const ending=localSettlement053D(h,0,3.20);
-
-   const y0=terrain(start.x,start.z);
-   const y1=terrain(ending.x,ending.z);
-
-   const safeEntrance=Number.isFinite(y0)&&
-    Number.isFinite(y1)&&
-    Math.abs(y0-y1)<.65&&
-    roadSafe053D(ending.x,ending.z);
-
-   if(!safeEntrance)continue;
-
-   buildRibbon053D([start,ending],.78);
-   entrances.push(ending);
-  }
-
-  if(entrances.length<2)return;
-
-  const connected=[entrances[0]];
-  const waiting=entrances.slice(1);
-
-  while(waiting.length){
-   let choice=null;
-
-   for(const a of connected){
-    for(let i=0;i<waiting.length;i++){
-     const b=waiting[i];
-     
+  if(h){
+   for(c

@@ -1,0 +1,12 @@
+Function: anonymous_L10403
+File ID: anonymous_L10403
+Kind: ArrowFunctionExpression
+Lines: 10403-10407
+Parent: adultSnapshot056B
+Bytes: 93
+Parts: 1
+
+Direct call names:
+packAgent050
+
+Possible callers by name:

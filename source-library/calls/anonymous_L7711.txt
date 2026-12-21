@@ -1,0 +1,12 @@
+Function: anonymous_L7711
+File ID: anonymous_L7711
+Kind: ArrowFunctionExpression
+Lines: 7711-7712
+Parent: attemptSeed048
+Bytes: 69
+Parts: 1
+
+Direct call names:
+.some
+
+Possible callers by name:

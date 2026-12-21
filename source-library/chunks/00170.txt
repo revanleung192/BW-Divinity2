@@ -1,147 +1,144 @@
-061(tribe,"factory");
-    }catch(e){
-     console.warn("DIVINITY 061 factory",e);
-     village061.errors[tribe].set("factory",String(e.message||e));
-     return null;
-    }
+.textContent=paused?'恢復新增建材供應':'暫停新增建材供應';
+   refs.pause.style.background=paused?'#23594a':'#64483a';
+   const blocked=block(0);
+   refs.status.textContent=disabled?'政策已停用':
+    paused?'已暫停新增建材供應':
+    wood==null?'無法辨認木材庫存':
+    blocked?'等待木材補充（詳見文明發展政策）':
+    reserve===0?'原生供應模式':'儲備達標 · 允許原生派工';
+   refs.status.style.background=blocked?'#584329':'#1b463b';
+   refs.status.style.color=blocked?'#f0d08b':'#a7edbd';
+  }catch(e){warn(e)}
+ }
+ function tick(dt){
+  try{
+   if(!panel&&!document.getElementById('divinityB04Control'))mount();
+   if(!open||document.hidden)return;
+   if(Number.isFinite(dt)&&dt>0)elapsed+=dt;
+   if(elapsed>=.3){elapsed=0;refresh()}
+  }catch(e){warn(e)}
+ }
+ window.addEventListener('keydown',e=>{
+  if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||
+     e.target?.isContentEditable||
+     /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;
+  if(e.code==='F2'){
+   e.preventDefault();
+   try{toggle()}catch(error){warn(error)}
+  }
+ });
+ return {block,tick,reset,readB05(){return {reserve,paused}},writeB05(d){reserve=d.reserve;paused=d.paused;if(open)refresh()},refreshB05(){if(open)refresh()}};
+})(function policy100B04(tribe,wood,reserve,paused){
+ if(tribe!==0)return false;
+ if(paused)return true;
+ if(reserve===0)return false;
+ if(!Number.isFinite(wood)||wood<0)return true;
+ return wood<reserve+6;
+});
+ }
+ return divinity100B04.instance;
+}
+
+function assignSupply053A(tribe){
+ if(tribe===0){
+  try{if(divinity100B04().block(tribe))return;}catch(err100B04){if(!divinity100B04.warned){divinity100B04.warned=true;console.warn("DIVINITY B04 policy",err100B04)}}
+ }
+
+  const site=supply053A.sites[tribe];
+  const store=storage051D.sites[tribe];
+
+  if(!site||!activeSupply053A(tribe))return;
+  /* DIVINITY B08: full sites do not need new deliveries */
+  if(site.wood>=expansion053.types.house.wood)return;
+
+  if(!store||!Number.isFinite(store.pickupX)||
+     !Number.isFinite(store.pickupZ)){
+   supply053A.status[tribe]="找不到中央倉庫取貨位置";
+   return;
+  }
+
+  const workers=civ051.people.filter(p=>
+   p.tribe===tribe&&p.job===4
+  );
+
+  const active=Array.from(supply053A.jobs.values())
+   .filter(j=>j.tribe===tribe).length;
+
+  if(active>=Math.min(2,workers.length))return;
+
+  const stock=civ051.stocks[tribe];
+
+  const choices=["wood"].filter(kind=>{
+   if(!wantsSupply053A(tribe,kind))return false;
+
+   let pending=0;
+
+   for(const j of supply053A.jobs.values()){
+    if(j.tribe===tribe&&j.kind===kind&&!j.loaded)pending+=cargo093(j);
    }
 
-   function makeFactory057(site,tribe,position){
- const root=new THREE.Group();
- root.name="V057 臨時建築工場";
- root.position.set(position.x,position.y+.035,position.z);
- root.rotation.y=position.yaw;
- const geometries=new Set(),materials=new Map();
- const boxGeometry=new THREE.BoxGeometry(1,1,1);
- const rockGeometry=new THREE.DodecahedronGeometry(1,0);
- const timberGeometry=new THREE.CylinderGeometry(1,1,1,7);
- geometries.add(boxGeometry);
- geometries.add(rockGeometry);
- geometries.add(timberGeometry);
+   return stock[kind]>=1+pending;
+  });
 
- function material(color){
-  if(!materials.has(color)){
-   materials.set(color,new THREE.MeshStandardMaterial({
-    color,roughness:.92,flatShading:true
-   }));
+  choices.sort((a,b)=>
+   (site[a]+reservedSupply053A(tribe,a))/
+    expansion053.types.house[a]-
+   (site[b]+reservedSupply053A(tribe,b))/
+    expansion053.types.house[b]
+  );
+
+  if(!choices.length){
+   if(site.wood<12){
+    supply053A.status[tribe]="等待倉庫材料或現有運輸";
+   }
+   return;
   }
-  return materials.get(color);
- }
 
- function part(parent,geometry,x,y,z,w,h,d,color){
-  const m=new THREE.Mesh(geometry,material(color));
-  m.position.set(x,y,z);
-  m.scale.set(w,h,d);
-  m.castShadow=true;
-  m.receiveShadow=true;
-  parent.add(m);
-  return m;
- }
- function box(parent,x,y,z,w,h,d,color){
-  return part(parent,boxGeometry,x,y,z,w,h,d,color);
- }
+  const list=workers.filter(p=>
+   !supply053A.jobs.has(p)&&suitableCarrier053A(p)
+  );
 
- const timber=0x815630,light=0xb3804a,dark=0x59402b;
- box(root,0,.035,0,3.5,.09,2.18,0x9b774d);
- for(let i=0;i<8;i++){
-  box(root,-1.54+i*.44,.095,0,.42,.045,2.12,
-   i%2?0x9d794e:0xab8658);
- }
+  list.sort((a,b)=>
+   Math.hypot(a.agent.x-store.pickupX,a.agent.z-store.pickupZ)-
+   Math.hypot(b.agent.x-store.pickupX,b.agent.z-store.pickupZ)
+  );
 
- for(const x of [-1.52,1.52]){
-  for(const z of [-.88,.88]){
-   box(root,x,1.07,z,.15,2.12,.15,timber);
-   box(root,x,.19,z,.22,.3,.22,0x6a736e);
-   const brace=box(root,x*.91,1.83,z,.12,.55,.13,light);
-   brace.rotation.z=x<0?-.72:.72;
-  }
- }
+  const goal={x:store.pickupX,z:store.pickupZ};
 
- for(const z of [-.88,.88]){
-  box(root,0,2.09,z,3.42,.17,.17,dark);
- }
- for(const x of [-1.52,1.52]){
-  box(root,x,2.09,0,.15,.15,2.13,timber);
- }
+  if(!walkable051A(goal.x,goal.z,.28))return;
 
- for(const side of [-1,1]){
-  const roof=box(root,0,2.39,side*.63,3.94,.15,1.48,
-   side<0?0x8c5336:0xa86940);
-  roof.rotation.x=side*.39;
-  for(let i=0;i<7;i++){
-   const line=box(root,-1.68+i*.56,2.47,side*.63,
-     .045,.045,1.48,0x745037);
-   line.rotation.x=side*.39;
+  for(const p of list.slice(0,2)){
+   const a=p.agent;
+   const path=route051A(a,goal,.85);
+
+   if(!path)continue;
+
+   const quantity093=assignBatch093(tribe,choices[0],site);
+   if(quantity093<1)return;
+   const j={tribe,kind:choices[0],amount093:quantity093,
+    p,site,
+    phase:"pickup",
+    target:goal,
+    path,
+    loaded:false,
+    model:null,
+    blocked:0,
+    age:0
+   };
+
+   supply053A.jobs.set(p,j);
+
+   a.construction053A=true;
+   a.constructionCarry053A=false;
+   a.path=[];
+   a.target=null;
+   a.wait=0;
+
+   p.activity="前往中央倉庫領取建築材料";
+   return;
   }
  }
- box(root,0,2.71,0,4.02,.14,.16,0x674329);
 
- for(const x of [-.69,.69]){
-  for(const z of [-.22,.22]){
-   box(root,x,.48,z,.12,.78,.12,dark);
-  }
- }
- box(root,0,.88,0,1.72,.15,.74,light);
- box(root,0,.36,0,1.46,.08,.42,timber);
- box(root,-.32,1.005,.01,.92,.11,.23,0xc9975e);
- box(root,.5,1.03,-.09,.24,.16,.22,0x6f7a7a);
-
- const hammer=new THREE.Group();
- hammer.position.set(.15,1.04,.14);
- root.add(hammer);
- box(hammer,0,.29,0,.06,.62,.06,0x7b4f2c);
- box(hammer,0,.59,0,.32,.16,.14,0x687578);
- box(hammer,.14,.59,0,.08,.17,.15,0x87918f);
- hammer.rotation.z=-1.25;
-
- box(root,-1.39,2.73,-.7,.065,1.45,.065,timber);
- box(root,-1.06,3.22,-.7,.63,.37,.035,
-  tribe===0?0x397caa:0xb64232);
-
- const logs=[],stones=[];
- for(let i=0;i<12;i++){
-  const g=new THREE.Group();
-  const row=Math.floor(i/4),col=i%4;
-  g.position.set(-1.17+col*.33,.24+row*.29,1.27);
-  root.add(g);
-  const log=part(g,timberGeometry,0,0,0,.135,.68,.135,
-   i%2?0x8e5b31:0x97653b);
-  log.rotation.x=Math.PI/2;
-  for(const side of [-1,1]){
-   const cut=part(g,timberGeometry,0,0,side*.345,
-    .128,.018,.128,0xc99c64);
-   cut.rotation.x=Math.PI/2;
-  }
-  logs.push(g);
- }
- for(let i=0;i<6;i++){
-  const stone=part(root,rockGeometry,
-   .45+(i%3)*.44,.24+Math.floor(i/3)*.34,1.26,
-   .26,.22,.28,
-   [0x87918b,0x737f7b,0x98a199][i%3]);
-  stone.rotation.y=i*1.17;
-  stone.rotation.z=.13*Math.sin(i);
-  stones.push(stone);
- }
-
- scene.add(root);
- return {
-  root,site,tribe,x:position.x,z:position.z,
-  logs,stones,hammer,geometries,materials,
-  wood:-1,stone:-1,working:false
- };
-}
-
-function disposeFactory057(tribe){
- const r=industry057.records[tribe];
- if(!r)return;
- industry057.records[tribe]=null;
- if(r.root.parent)r.root.parent.remove(r.root);
- for(const geo of r.geometries)geo.dispose();
- for(const mat of r.materials.values())mat.dispose();
- r.materials.clear();
- r.geometries.clear();
-}
-
-function resetIndustry057(){
- for(let i=0;i
+ function updateCarrier053A(p,j,dt){
+  const a=p.agent;
+  const site=supply053A.sites[

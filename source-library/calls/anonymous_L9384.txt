@@ -1,0 +1,16 @@
+Function: anonymous_L9384
+File ID: anonymous_L9384
+Kind: ArrowFunctionExpression
+Lines: 9384-9397
+Parent: validateWorld050
+Bytes: 454
+Parts: 1
+
+Direct call names:
+.abs
+.includes
+finite050
+invariant050
+validVector050
+
+Possible callers by name:

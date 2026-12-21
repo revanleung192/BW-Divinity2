@@ -1,190 +1,126 @@
-053");
- }
+,
+     x:valid.x,
+     z:valid.z,
+     angle:valid.angle,
+     stage:demand.level>=2?"planned":"preview"
+    };
 
- function snapshotExpansion053(){
-  return {
-   version:1,
-   showPreview:expansion053.showPreview,
-   plans:expansion053.plans.map(p=>p?{
-    kind:"house",
-    tribe:p.tribe,
-    stage:p.stage,
-    x:p.x,
-    z:p.z,
-    angle:p.angle
-   }:null)
-  };
- }
+    expansion053.scans[tribe]=null;
+    expansion053.next[tribe]=expansion053.clock+20;
 
- function validateExpansion053(data){
-  if(data===undefined)return true;
+    expansion053.reasons[tribe]=demand.level>=2?
+     "已建立住宅建築計劃":"已找到住宅預備土地";
 
-  const fail=()=>{throw Error("文明建築計劃存檔格式無效。")};
+    drawMarker053(tribe);
 
-  if(!data||data.version!==1||
-     typeof data.showPreview!=="boolean"||
-     !Array.isArray(data.plans)||data.plans.length!==2)fail();
-
-  data.plans.forEach((p,i)=>{
-   if(p===null)return;
-
-   if(!p||p.kind!=="house"||p.tribe!==i||
-      !["preview","planned"].includes(p.stage)||
-      !Number.isFinite(p.x)||!Number.isFinite(p.z)||
-      !Number.isFinite(p.angle)||
-      Math.abs(p.angle)>Math.PI+.001||
-      Math.abs(p.x)>HW-5||Math.abs(p.z)>HH-5){
-    fail();
-   }
-
-   const v=villageCenter053(i);
-   const d=Math.hypot(p.x-v.x,p.z-v.z);
-
-   if(d<11.8||d>96.01)fail();
-  });
-
-  const a=data.plans[0],b=data.plans[1];
-
-  if(a&&b&&Math.hypot(a.x-b.x,a.z-b.z)<7)fail();
-
-  return true;
- }
-
- function restoreExpansion053(data){
-  validateExpansion053(data);
-
-  for(let i=0;i<2;i++)clearMarker053(i);
-
-  expansion053.plans=[null,null];
-  expansion053.scans=[null,null];
-  expansion053.errors=["",""];
-  expansion053.reasons=["等待重新評估","等待重新評估"];
-  expansion053.next=[.25,.50];
-  expansion053.clock=0;
-  expansion053.timer=0;
-  expansion053.turn=0;
-  expansion053.showPreview=data?.showPreview??true;
-
-  if(data){
-   for(let i=0;i<2;i++){
-    const plan=data.plans[i];
-
-    if(plan){
-     const center=villageCenter053(i);
-
-     expansion053.plans[i]={
-      kind:"house",
-      tribe:i,
-      stage:plan.stage,
-      x:plan.x,
-      z:plan.z,
-      angle:Math.atan2(center.x-plan.x,center.z-plan.z)
-     };
+    if(tribe===0&&demand.level>=2&&typeof notify==="function"){
+     notify("🏗️ 文明已自主規劃新住宅用地");
     }
+
+    return;
    }
+
+   if(scan.routes<24&&scan.best.length)return;
   }
+
+  expansion053.scans[tribe]=null;
+  expansion053.next[tribe]=expansion053.clock+24;
+  expansion053.reasons[tribe]="未找到合適土地，稍後重新勘察";
  }
 
-
-// DIVINITY_CONSTRUCTION_LOGISTICS_053A
-
- const supply053A={
-  jobs:new Map(),
-  sites:[null,null],
-  early:false,
-  timer:0,
-  turn:0,
-  clock:0,
-  lastHeld:null,
-  handCandidates:new Map(),
-  errors:["",""],
-  status:["等待建築計劃","等待建築計劃"],
-  ready:true
+ 
+function getDivineHousing090(){
+ if(!getDivineHousing090.instance){
+ const create090=function installDivineHousing090(domainCheck090){
+ const state090={
+  queue:[],active:null,serial:0,placing:false,turn:0,
+  mouse:null,panel:null,box:null,preview:null,
+  lastCheck:0,lastDraw:0,prepared:false,
+  error:"",lastStatus:"",visuals:new Map(),
+  lastMemory:false,keyboardG:false
  };
-
- const supplyRoot053A=new THREE.Group();
- supplyRoot053A.name="Construction materials 053A";
- scene.add(supplyRoot053A);
-
- const supplyGeo053A={
-  wood:new THREE.CylinderGeometry(.105,.12,1.03,7),
-  face:new THREE.CylinderGeometry(.098,.098,.018,7),
-  stone:new THREE.DodecahedronGeometry(.235,0)
+ const ui=state090;
+ const canvas=document.getElementById("game");
+ const say=s=>{
+  ui.lastStatus=s;
+  if(ui.message)ui.message.textContent=s;
  };
-
- const supplyMat053A={
-  wood:new THREE.MeshStandardMaterial({
-   color:0x82532f,roughness:.97,flatShading:true
-  }),
-  face:new THREE.MeshStandardMaterial({
-   color:0xd4a678,roughness:.92,flatShading:true
-  }),
-  stone:new THREE.MeshStandardMaterial({
-   color:0x8c9390,roughness:1,flatShading:true
-  })
- };
-
- function materialModel053A(kind){
-  const root=new THREE.Group();
-  root.userData.constructionDisplay053A=true;
-
-  function add(key){
-   const mesh=new THREE.Mesh(
-    supplyGeo053A[key],supplyMat053A[key]
-   );
-
-   mesh.raycast=()=>{};
-   mesh.castShadow=true;
-   mesh.receiveShadow=true;
-   root.add(mesh);
-   return mesh;
-  }
-
-  if(kind==="wood"){
-   const log=add("wood");
-   log.rotation.z=Math.PI/2;
-
-   for(const side of [-1,1]){
-    const face=add("face");
-    face.rotation.z=Math.PI/2;
-    face.position.x=side*.52;
-   }
-  }else{
-   const stone=add("stone");
-   stone.scale.set(1.13,.83,1.04);
-   stone.rotation.set(.12,.34,.09);
-  }
-
-  return root;
+ function safeDomain(x,z){
+  if(!domainCheck090)return false;
+  try{return domainCheck090(x,z)===true}catch(e){return false}
  }
-
- function activeSupply053A(tribe){
-  const p=expansion053.plans[tribe];
-
-  return !!(p&&(p.stage==="planned"||
-   tribe===0&&supply053A.early));
+ function ready(){
+  return home051G3.ready&&
+    home051G3.records.size===civ051.people.length&&
+    !(typeof memory050!=="undefined"&&memory050?.open);
  }
-
- function makeSite053A(tribe,plan){
-  return {
-   tribe,
-   x:plan.x,z:plan.z,
-   angle:plan.angle,
-   wood:0,stone:0,
-   handWood:0,handStone:0,
-   root:null,
-   visualKey:""
-  };
+ function footprint(x,z,angle){
+ if(!Number.isFinite(x)||!Number.isFinite(z)||
+    !Number.isFinite(angle))return false;
+ const c=Math.cos(angle),s=Math.sin(angle);
+ function inside(u,v){
+  return safeDomain(x+u*c+v*s,z-u*s+v*c);
  }
-
- function removeSupplyVisual053A(site){
-  if(site?.root){
-   supplyRoot053A.remove(site.root);
-   site.root=null;
-   site.visualKey="";
+ if(!inside(0,0))return false;
+ for(let i=0;i<=12;i++){
+  const q=-2.45+4.9*i/12;
+  if(!inside(-2.45,q)||!inside(2.45,q)||
+     !inside(q,-2.45)||!inside(q,2.45))return false;
+ }
+ for(const u of [-1.8,-1.2,-.6,0,.6,1.2,1.8]){
+  for(const v of [-1.8,-1.2,-.6,0,.6,1.2,1.8]){
+   if(!inside(u,v))return false;
   }
  }
-
- function refreshSupplyVisual053A(site){
-  const used053B=constructionUsed053B(site);
-const r
+ for(const d of [2.7,3,3.42,3.6,4.2,4.8]){
+  for(const side of [-.6,0,.6]){
+   if(!inside(side,d))return false;
+  }
+ }
+ return true;
+}
+ function validate(x,z,turn,ignore=null,full=true){
+  if(!domainCheck090)return {reason:"尚未辨認原生神力邊界，禁止放置"};
+  if(!ready())return {reason:"文明尚未準備完成"};
+  if(!Number.isFinite(x)||!Number.isFinite(z))return {reason:"找不到地面"};
+  const center=villageCenter053(0);
+  const angle=Math.atan2(center.x-x,center.z-z)+turn*Math.PI/2;
+  if(!footprint(x,z,angle))return {reason:"超出玩家神力範圍"};
+  for(const q of ui.queue){
+   if(q!==ignore&&Math.hypot(q.x-x,q.z-z)<7.5)
+     return {reason:"與待建住宅太接近"};
+  }
+  const plan=expansion053.plans[0];
+  if(plan&&plan.stage==="planned"&&
+     Math.hypot(plan.x-x,plan.z-z)<7.5)
+    return {reason:"與現有住宅工程重疊"};
+  const spot=inspectSite053(0,x,z,storePoints053(),angle);
+  if(!spot)return {reason:"此位置無法建造，請檢查地形、建築間距及出入口"};
+  if(full&&!accessibleSite053(0,spot))
+   return {reason:"沒有合適的村民通行路線"};
+  return {spot};
+ }
+ function ground(e){
+  const rect=canvas.getBoundingClientRect();
+  if(!rect.width||!rect.height)return null;
+  const cam=typeof camera!=="undefined"?camera:null;
+  if(!cam||!cam.isCamera)return null;
+  const ray=new THREE.Raycaster();
+  const pos=new THREE.Vector2(
+   (e.clientX-rect.left)/rect.width*2-1,
+   -(e.clientY-rect.top)/rect.height*2+1
+  );
+  cam.updateMatrixWorld();
+  ray.setFromCamera(pos,cam);
+  const p=new THREE.Vector3();
+  let prev=0,above=false;
+  for(let d=.2;d<=1700;d+=1.5){
+   ray.ray.at(d,p);
+   if(Math.abs(p.x)>HW||Math.abs(p.z)>HH){prev=d;above=false;continue}
+   const h=terrain(p.x,p.z);
+   if(!Number.isFinite(h))return null;
+   if(p.y<=h&&above){
+    let a=prev,b=d;
+    for(let i=0;i<12;i++){
+     const mid=(a+b)/2;ray.ray.at(mid,p);
+     if(p.y>te

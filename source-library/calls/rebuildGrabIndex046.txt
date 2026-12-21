@@ -1,7 +1,7 @@
 Function: rebuildGrabIndex046
 File ID: rebuildGrabIndex046
 Kind: FunctionDeclaration
-Lines: 5326-5352
+Lines: 6026-6052
 Parent: startDivinity
 Bytes: 604
 Parts: 1

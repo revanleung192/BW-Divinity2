@@ -1,0 +1,13 @@
+Function: anonymous_L9043
+File ID: anonymous_L9043
+Kind: ArrowFunctionExpression
+Lines: 9043-9043
+Parent: vector050
+Bytes: 23
+Parts: 1
+
+Direct call names:
+.toFixed
+Number
+
+Possible callers by name:

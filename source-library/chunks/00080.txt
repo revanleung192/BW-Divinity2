@@ -1,181 +1,143 @@
-.line);
-   t.line.geometry.dispose();
-   t.line.material.dispose();
-   t.line=null;
-  }
-  if(t.float){
-   industryRoot051C.remove(t.float);
-   t.float=null;
-  }
- }
+quaternion);
 
- function finishIndustry051C(p){
-  const t=industry051C.workers.get(p);
-  if(!t)return;
+  const task=labor051B.workers.get(p);
 
-  disposeFishing051C(t);
-  industry051C.claims.delete(t.key);
-  industry051C.workers.delete(p);
-
-  const a=p.agent;
-  a.path=[];
-  a.target=null;
-  a.wait=.22;
-  a.g.rotation.x=t.rotation.x;
-  a.g.rotation.z=t.rotation.z;
- }
-
- function fishingVisual051C(p,t){
-  const a=p.agent;
-  const water=t.site.water;
-  const equip=labor051B.equipment.get(p);
-
-  if(!t.line){
-   const geom=new THREE.BufferGeometry();
-   geom.setAttribute("position",new THREE.BufferAttribute(
-    new Float32Array(9),3
-   ));
-   t.line=new THREE.Line(geom,new THREE.LineBasicMaterial({
-    color:0xe3e4cf,transparent:true,opacity:.83
-   }));
-   t.line.frustumCulled=false;
-   industryRoot051C.add(t.line);
-
-   t.float=rock051C(industryRoot051C,
-    water.x,.11,water.z,.075,.11,.075,0xe65842);
-  }
-
-  const tip=new THREE.Vector3(.026,1.14,.02);
-
-  if(equip){
-   equip.tool.localToWorld(tip);
+  if(task&&task.phase==="work"){
+   const wave=Math.sin(task.work*(p.job===0?5.8:5.2));
+   equip.tool.rotation.x=.28+wave*.9;
+   equip.tool.rotation.z=-.27+wave*.42;
   }else{
-   tip.set(a.x,a.g.position.y+p.height,a.z);
+   equip.tool.rotation.x=.18;
+   equip.tool.rotation.z=-.27;
   }
-
-  const y=.105+.045*Math.sin(t.work*3.7);
-
-  t.float.position.set(water.x,y,water.z);
-
-  const array=t.line.geometry.attributes.position.array;
-
-  array[0]=tip.x;array[1]=tip.y;array[2]=tip.z;
-  array[3]=(tip.x+water.x)*.5;
-  array[4]=(tip.y+y)*.5-.18;
-  array[5]=(tip.z+water.z)*.5;
-  array[6]=water.x;array[7]=y;array[8]=water.z;
-
-  t.line.geometry.attributes.position.needsUpdate=true;
  }
 
- function updateIndustryWorker051C(p,t,dt){
-  const a=p.agent;
-  const mine=t.kind==="stone";
-     if(t.wfMain&&(
-      p.tribe!==t.wfTribe||p.job!==(mine?2:3)||
-      (mine?industry051C.mines[p.tribe]:industry051C.shores[p.tribe])!==t.wfMain||
-      (mine&&industry051C.reserves[p.tribe]<=0)
-     )){
-      finishIndustry051C(p);return;
-     }
+ function treeKey051B(o){
+  return Math.round(o.x*100)+":"+Math.round(o.z*100);
+ }
 
-  if(a.grabbed046||a.recovering047||
-     Number.isFinite(a.health)&&a.health<=0){
-   finishIndustry051C(p);
-   return;
+ 
+// DIVINITY_INTEGRATED_WORKFORCE_056C
+let wfLaborFailures=new WeakMap();
+let wfIndustryFailures=new WeakMap();
+let wfIndustrySites=new WeakMap();
+let wfLaborCursor=0;
+const wfBuilderRates=[0,1,1.8,2.4,2.8,3];
+
+function wfFailed(map,p,key){
+ const m=map.get(p);
+ if(!m)return false;
+ const t=m.get(key);
+ if(t===undefined)return false;
+ if(t<=labor051B.time){
+  m.delete(key);return false;
+ }
+ return true;
+}
+
+function wfRemember(map,p,key){
+ let m=map.get(p);
+ if(!m){
+  m=new Map();map.set(p,m);
+ }
+ for(const [k,t] of m){
+  if(t<=labor051B.time)m.delete(k);
+ }
+ m.set(key,labor051B.time+6);
+ if(m.size>32)m.delete(m.keys().next().value);
+}
+
+function wfPositions(tribe,kind,main){
+ const cached=wfIndustrySites.get(main);
+ if(cached&&cached.tribe===tribe&&cached.kind===kind)
+  return cached.slots;
+ const slots=[];
+ function accept(site,gap){
+  if(!site||!Number.isFinite(site.x)||!Number.isFinite(site.z))return;
+  if(Math.abs(site.x)>HW-4||Math.abs(site.z)>HH-4)return;
+  if(!suitable051C(site.x,site.z,tribe))return;
+  if(slots.some(o=>Math.hypot(o.x-site.x,o.z-site.z)<gap))return;
+  slots.push(site);
+ }
+
+ if(kind==="fish"){
+  if(main.water)accept(main,3);
+  const shore=searchShore051C(tribe,true)||[];
+  for(const s of shore){
+   if(slots.length>=12)break;
+   if(!s.water||terrain(s.water.x,s.water.z)>=-.48)continue;
+   accept(s,3);
   }
-
-  t.elapsed+=dt;
-
-  if(t.elapsed>95){
-   finishIndustry051C(p);
-   return;
+ }else{
+  const ex=main.entranceX,ez=main.entranceZ;
+  const dx=main.dx,dz=main.dz;
+  const size=Math.hypot(dx,dz);
+  if([ex,ez,dx,dz,size].every(Number.isFinite)&&size>.8){
+   const fx=-dx/size,fz=-dz/size;
+   const sx=-dz/size,sz=dx/size;
+   const points=[
+    [-2.9,1.75],[2.9,1.75],
+    [-2.9,3.5],[2.9,3.5],
+    [-1.25,4.35],[1.25,4.35],
+    [-4.65,2.25],[4.65,2.25],
+    [-4.65,4.05],[4.65,4.05],
+    [-2.9,5.25],[2.9,5.25],
+    [-1.25,6.05],[1.25,6.05]
+   ];
+   for(const [side,front] of points){
+    if(slots.length>=10)break;
+    const x=ex+fx*front+sx*side;
+    const z=ez+fz*front+sz*side;
+    const y=terrain(x,z);
+    if(!Number.isFinite(y)||Math.abs(y-terrain(ex,ez))>1.8)continue;
+    if(!walkable051A(x,z,.42))continue;
+    if([[.3,0],[-.3,0],[0,.3],[0,-.3]].some(([u,v])=>
+     Math.abs(terrain(x+u,z+v)-y)>.38))continue;
+    accept({x,z,y,dx,dz,entranceX:ex,entranceZ:ez},1.6);
+   }
   }
+  if(!slots.length&&walkable051A(main.x,main.z,.32)&&
+     owner051A(main)===tribe)slots.push(main);
+ }
+ wfIndustrySites.set(main,{tribe,kind,slots});
+ return slots;
+}
 
-  const dx=t.site.x-a.x,dz=t.site.z-a.z;
-  const distance=Math.hypot(dx,dz);
+function wfAssignIndustry(p,kind,main,pending){
+if(kind!=="fish"||p.job!==3)return;
 
-  if(t.phase==="travel"&&distance<=t.reach+.08){
-   t.phase="work";
-   t.path=[];
+ const a=p.agent,tribe=p.tribe;
+ let current=0;
+ for(const [other,t] of industry051C.workers){
+  if(other.tribe===tribe&&t.kind===kind)current++;
+ }
+ if(pending+current>=12)return;
+ if(kind==="stone"&&industry051C.reserves[tribe]<=current)return;
+ if(industry051C.budget<=0)return;
+ const slots=wfPositions(tribe,kind,main);
+ const options=slots.map((site,i)=>({
+  site,key:kind+":"+tribe+":"+i,
+  d:Math.hypot(a.x-site.x,a.z-site.z)
+ })).filter(o=>
+  !industry051C.claims.has(o.key)&&
+  !wfFailed(wfIndustryFailures,p,o.key)&&
+  suitable051C(o.site.x,o.site.z,tribe)
+ ).sort((a,b)=>a.d-b.d);
+
+ let attempts=0;
+ for(const o of options){
+  if(attempts>=2||industry051C.budget<=0)return;
+  const site=o.site;
+  if(agents.some(b=>b!==a&&!b.grabbed046&&!b.sleeping051G3&&
+   Math.hypot(b.x-site.x,b.z-site.z)<.5))continue;
+  const reach=kind==="stone"?.58:.72;
+  attempts++;
+  industry051C.budget--;
+  const path=route051A(a,site,reach);
+  if(!path){
+   wfRemember(wfIndustryFailures,p,o.key);
+   continue;
   }
-
-  if(t.phase==="travel"){
-   p.activity=mine?"前往山中礦洞":"前往水岸";
-
-   if(!t.path.length){
-    finishIndustry051C(p);
-    return;
-   }
-
-   const next=t.path[0];
-   const vx=next.x-a.x,vz=next.z-a.z;
-   const len=Math.hypot(vx,vz);
-
-   if(len<.06){
-    t.path.shift();return;
-   }
-
-   const amount=Math.min(len,1.81*Math.min(dt,.09));
-   const x=a.x+vx/len*amount,z=a.z+vz/len*amount;
-
-   if(!walkable051A(x,z,.24)||
-      Math.abs(terrain(x,z)-terrain(a.x,a.z))>.46){
-    finishIndustry051C(p);return;
-   }
-
-   const occupied=agents.some(b=>{
-    if(b===a||b.grabbed046||b.sleeping051G3)return false;
-    const before=Math.hypot(b.x-a.x,b.z-a.z);
-    const after=Math.hypot(b.x-x,b.z-z);
-    return after<.43&&after<before;
-   });
-
-   if(occupied){
-    t.blocked+=dt;
-    if(t.blocked>2.3){wfRemember(wfIndustryFailures,p,t.key);finishIndustry051C(p);}
-    return;
-   }
-
-   t.blocked=0;
-   a.x=x;a.z=z;
-   a.g.position.set(x,terrain(x,z),z);
-   a.g.rotation.y=Math.atan2(vx,vz);
-
-   if(len<=amount+.06)t.path.shift();
-   return;
-  }
-
-  if(distance>t.reach+.55){
-   finishIndustry051C(p);return;
-  }
-
-  t.work+=dt;
-  t.effect+=dt;
-
-  const goal=mine?
-   {x:t.site.entranceX,z:t.site.entranceZ}:t.site.water;
-
-  a.g.rotation.y=Math.atan2(goal.x-a.x,goal.z-a.z);
-
-  const equip=labor051B.equipment.get(p);
-
-  if(mine){
-   p.activity="正在礦洞採礦";
-
-   const wave=Math.sin(t.work*5.1);
-   a.g.rotation.x=.11+.13*wave;
-
-   if(equip){
-    equip.root.quaternion.copy(a.g.getWorldQuaternion(
-     new THREE.Quaternion()
-    ));
-    equip.tool.rotation.x=.42+wave*.95;
-    equip.tool.rotation.z=-.32+wave*.36;
-   }
-
-   if(t.effect>1.18){
-    t.effect=0;
-
-    if(typeof particles==="function"){
-     p
+  const task={
+   kind,site,key:o.key,path,reach,
+   phase:"travel",elapsed:0,work:0,effect:0,blocked:0

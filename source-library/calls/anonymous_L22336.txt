@@ -1,0 +1,11 @@
+Function: anonymous_L22336
+File ID: anonymous_L22336
+Kind: ArrowFunctionExpression
+Lines: 22336-22336
+Parent: overviewFaith052C
+Bytes: 11
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

@@ -1,7 +1,7 @@
 Function: uiFold052A
 File ID: uiFold052A
 Kind: FunctionDeclaration
-Lines: 19998-20023
+Lines: 20698-20723
 Parent: startDivinity
 Bytes: 632
 Parts: 1

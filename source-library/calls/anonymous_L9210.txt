@@ -1,0 +1,13 @@
+Function: anonymous_L9210
+File ID: anonymous_L9210
+Kind: ArrowFunctionExpression
+Lines: 9210-9216
+Parent: captureWorld050
+Bytes: 166
+Parts: 1
+
+Direct call names:
+numeric050
+vector050
+
+Possible callers by name:

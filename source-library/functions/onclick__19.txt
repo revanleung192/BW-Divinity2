@@ -1,3 +1,4 @@
-e=>{
-    e.stopPropagation();showPopulationTest056BP1();
-  }
+()=>{
+  body.hidden=!body.hidden;
+  toggle.textContent=body.hidden?"＋":"－";
+ }

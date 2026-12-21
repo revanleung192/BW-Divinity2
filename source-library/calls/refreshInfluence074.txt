@@ -1,7 +1,7 @@
 Function: refreshInfluence074
 File ID: refreshInfluence074
 Kind: FunctionDeclaration
-Lines: 23415-23426
+Lines: 24115-24126
 Parent: startDivinity
 Bytes: 278
 Parts: 1

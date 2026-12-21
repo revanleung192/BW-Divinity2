@@ -1,0 +1,12 @@
+Function: anonymous_L34969
+File ID: anonymous_L34969
+Kind: ArrowFunctionExpression
+Lines: 34969-34971
+Parent: quotaPlan056A
+Bytes: 82
+Parts: 1
+
+Direct call names:
+Number
+
+Possible callers by name:

@@ -1,11 +1,11 @@
 DIVINITY SOURCE LIBRARY V1
-Game: Divinity_V1.0.0_DEV_B17.html
-HTML bytes: 900238
-HTML lines: 35463
-SHA256: 6ca0b404983a8556fa4eddc06eb7f639b26c893f6592257e341d4d89373e127c
+Game: Divinity_V1.1.0_DEV_B01.html
+HTML bytes: 916506
+HTML lines: 35948
+SHA256: daf540af6ab62d17203380422a0f1fb7dc87a7a141597b670b8aeb85bba82da0
 JavaScript blocks: 3
-Functions: 2145
-Full source chunks: 226
+Functions: 2186
+Full source chunks: 230
 Index pages: 29
 Syntax: PASS
 Source reconstruction: PASS

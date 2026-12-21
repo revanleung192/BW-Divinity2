@@ -1,7 +1,7 @@
 Function: snapshotExpansion053
 File ID: snapshotExpansion053
 Kind: FunctionDeclaration
-Lines: 24334-24347
+Lines: 25034-25047
 Parent: startDivinity
 Bytes: 252
 Parts: 1

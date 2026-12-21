@@ -1,1 +1,1 @@
-r=>({...r})
+()=>install(Array(7).fill(0))

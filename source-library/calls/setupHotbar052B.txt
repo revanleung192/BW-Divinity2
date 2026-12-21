@@ -1,7 +1,7 @@
 Function: setupHotbar052B
 File ID: setupHotbar052B
 Kind: FunctionDeclaration
-Lines: 21019-21229
+Lines: 21719-21929
 Parent: startDivinity
 Bytes: 5842
 Parts: 2

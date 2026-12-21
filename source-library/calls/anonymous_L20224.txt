@@ -1,0 +1,12 @@
+Function: anonymous_L20224
+File ID: anonymous_L20224
+Kind: ArrowFunctionExpression
+Lines: 20224-20226
+Parent: memories
+Bytes: 74
+Parts: 1
+
+Direct call names:
+.abs
+
+Possible callers by name:

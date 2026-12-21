@@ -1,0 +1,13 @@
+Function: anonymous_L14111
+File ID: anonymous_L14111
+Kind: ArrowFunctionExpression
+Lines: 14111-14119
+Parent: humanHeight051E
+Bytes: 164
+Parts: 1
+
+Direct call names:
+.isFinite
+finiteHeight051E
+
+Possible callers by name:

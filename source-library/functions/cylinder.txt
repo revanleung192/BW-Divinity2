@@ -1,0 +1,3 @@
+function cylinder(parent,x,y,z,top,bottom,height,color,n=10){
+  return make(new THREE.CylinderGeometry(top,bottom,height,n),color,parent,x,y,z);
+ }

@@ -1,151 +1,139 @@
-ind,title,n] of [
-   ["important","⭐重要",r.important.length],
-   ["daily","📖日常",r.daily.length],
-   ["news","👁️見聞",news.length]
-  ]){
-   const button=uiButton052A(title+" "+n,()=>{
-    w.newsMode=kind==="news";
-    w.newsPage=0;
+;
+  if(text!==undefined)el.textContent=String(text);
 
-    if(!w.newsMode){
-     influence052A.memoryType=kind;
-     influence052A.page=0;
-    }
-
-    renderLife051G();
-   });
-
-   button.style.fontSize="11px";
-   button.style.padding="7px 1px";
-
-   if(kind==="news"){
-    button.style.background="#795c35";
-    button.style.borderColor="#d2b476";
-   }
-
-   tabs.appendChild(button);
-  }
-
-  parent.appendChild(tabs);
-
-  uiLine052A(parent,"👁️ 親眼目擊",
-   news.filter(n=>n.hops===0).length+" 項");
-
-  uiLine052A(parent,"💬 聽聞消息",
-   news.filter(n=>n.hops>0).length+" 項");
-
-  const pages=Math.max(1,Math.ceil(news.length/4));
-  w.newsPage=Math.max(0,Math.min(pages-1,w.newsPage));
-
-  if(!news.length){
-   parent.appendChild(uiNode052A("div",
-    "font-size:12px;color:#aec9af;text-align:center;padding:20px 0",
-    "尚未目擊或聽聞相關事件。"
-   ));
-  }
-
-  for(const n of news.slice(w.newsPage*4,w.newsPage*4+4)){
-   const box=uiNode052A("div",
-    "padding:10px;background:#0c231a99;border-left:3px solid "+
-    (n.hops?"#77abc3":"#c8a266")+
-    ";margin:9px 0;border-radius:6px;font-size:12px;line-height:1.7"
-   );
-
-   const hh=String(Math.floor(n.time.minute/60)).padStart(2,"0");
-   const mm=String(n.time.minute%60).padStart(2,"0");
-
-   box.appendChild(uiNode052A("div",
-    "font-weight:bold;color:#ead4a0",
-    n.hops?"💬 聽聞消息":"👁️ 親眼目擊"
-   ));
-
-   box.appendChild(uiNode052A("div",
-    "font-size:11px;color:#9cbca3",
-    (n.time.relative?"情緒紀元 ":"遊戲日序 ")+
-    n.time.day+" · "+hh+":"+mm
-   ));
-
-   box.appendChild(uiNode052A("div",
-    "color:#e6e6d0;overflow-wrap:anywhere;margin:4px 0",
-    n.text
-   ));
-
-   if(n.hops){
-    box.appendChild(uiNode052A("div",
-     "font-size:11px;color:#9dbed1",
-     "消息轉述層級："+n.hops
-    ));
-   }
-
-   const changes=n.changes.map((value,i)=>
-    value?emotion052.labels[i]+(value>0?"+":"")+value:""
-   ).filter(Boolean).join(" · ");
-
-   box.appendChild(uiNode052A("div",
-    "font-size:11px;color:#9bcab5",changes
-   ));
-
-   parent.appendChild(box);
-  }
-
-  const nav=uiNode052A("div",
-   "display:grid;grid-template-columns:38px 1fr 38px;align-items:center;gap:6px;text-align:center;margin-top:12px"
-  );
-
-  const prev=uiButton052A("◀",()=>{
-   w.newsPage=Math.max(0,w.newsPage-1);
-   renderLife051G();
-  });
-
-  const next=uiButton052A("▶",()=>{
-   w.newsPage=Math.min(pages-1,w.newsPage+1);
-   renderLife051G();
-  });
-
-  prev.disabled=w.newsPage===0;
-  next.disabled=w.newsPage>=pages-1;
-  prev.style.opacity=prev.disabled?".35":"1";
-  next.style.opacity=next.disabled?".35":"1";
-
-  nav.append(
-   prev,
-   uiNode052A("span","font-size:12px;color:#ead3a0",
-    (w.newsPage+1)+" / "+pages),
-   next
-  );
-
-  parent.appendChild(nav);
-
-  if(w.error){
-   parent.appendChild(uiNode052A("div",
-    "font-size:11px;color:#efb18e;margin-top:10px",
-    "目擊系統提示："+w.error
-   ));
-  }
+  return el;
  }
 
- function setupHotbar052B(){
-  if(document.getElementById("divinity-hotbar-052b"))return;
+ function uiButton052A(text,fn){
+  const b=uiNode052A("button",
+   "min-width:0;min-height:29px;padding:6px 3px;margin:0;border:1px solid #9ab88c44;background:#294b39;color:#d7e6cf;border-radius:6px;cursor:pointer;font:inherit;font-size:12px;line-height:1.35;white-space:nowrap",
+   text
+  );
 
-  const definitions=[
-   ["N","自然"],["T","森林"],["B","動物"],
-   ["K","神獸"],["P","文明"],["L","村民"],["M","存檔"]
-  ];
+  b.type="button";
 
-  const nodes=Array.from(document.querySelectorAll("div,span,p,small,section"));
+  b.addEventListener("click",e=>{
+   e.preventDefault();
+   e.stopPropagation();
+   fn();
+  });
 
-  const original=nodes.filter(el=>{
-   const s=(el.textContent||"").replace(/\s/g,"");
-   return s.length<65&&
-    /N自然/.test(s)&&/B動物/.test(s)&&
-    /P文明/.test(s)&&/M存檔/.test(s);
-  }).sort((a,b)=>a.textContent.length-b.textContent.length)[0];
+  return b;
+ }
 
-  const bar=document.createElement("div");
-  bar.id="divinity-hotbar-052b";
-  bar.setAttribute("aria-label","遊戲功能快捷欄");
+ function uiSection052A(parent,title){
+  const div=uiNode052A("div",
+   "border-top:1px solid #b7c69833;margin:12px 0 8px;padding-top:9px;color:#edd3a1;font-weight:bold;font-size:13px",
+   title
+  );
+  parent.appendChild(div);
+ }
 
-  bar.style.cssText=
-   "display:flex;align-items:center;justify-content:center;"+
-   "flex-wrap:wrap;gap:3px;padding:5px 7px;"+
-   "background:#142832ed;border:1px solid 
+ function uiLine052A(parent,label,value){
+  const row=uiNode052A("div",
+   "display:flex;justify-content:space-between;align-items:center;gap:8px;margin:7px 0;font-size:12px;line-height:1.5"
+  );
+
+  const a=uiNode052A("span","color:#c6d9c1",label);
+  const b=uiNode052A("span","color:#ead5a3;text-align:right;overflow-wrap:anywhere",value);
+
+  row.append(a,b);
+  parent.appendChild(row);
+ }
+
+ function uiMeter052A(parent,label,n,color){
+  n=Math.max(0,Math.min(100,Number(n)||0));
+
+  const row=uiNode052A("div",
+   "display:grid;grid-template-columns:78px minmax(0,1fr) 43px;align-items:center;gap:7px;margin:10px 0;font-size:12px"
+  );
+
+  const a=uiNode052A("span","color:#d3e0cc",label);
+  const track=uiNode052A("div",
+   "height:7px;background:#071b14;border-radius:9px;overflow:hidden"
+  );
+
+  const fill=uiNode052A("div",
+   "height:100%;border-radius:9px;background:"+color+";width:"+n+"%"
+  );
+
+  const value=uiNode052A("span",
+   "color:#ead5a3;text-align:right",Math.round(n)+"%"
+  );
+
+  track.appendChild(fill);
+  row.append(a,track,value);
+  parent.appendChild(row);
+ }
+
+ function uiFold052A(parent,title,nodes,key){
+  if(!nodes.length)return;
+
+  const d=uiNode052A("details",
+   "margin:10px 0;border:1px solid #a9c39b33;padding:9px;border-radius:8px;background:#0e241b77"
+  );
+
+  const s=uiNode052A("summary",
+   "cursor:pointer;color:#e7d3a0;font-size:12px;font-weight:bold",title
+  );
+
+  d.open=influence052A.openSections.has(key);
+
+  d.appendChild(s);
+
+  for(const node of nodes)d.appendChild(node);
+
+  d.addEventListener("toggle",()=>{
+   if(!d.isConnected)return;
+
+   if(d.open)influence052A.openSections.add(key);
+   else influence052A.openSections.delete(key);
+  });
+
+  parent.appendChild(d);
+ }
+
+ function uiOverview052A(parent,own){
+  const records=own.map(p=>emotion052.records.get(p)).filter(Boolean);
+  if(!records.length)return;
+
+  const mean=fn=>records.reduce((sum,r)=>sum+fn(r),0)/records.length;
+
+  const grid=uiNode052A("div",
+   "display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0"
+  );
+
+  for(const [label,value] of [
+   ["總人口","👥 "+own.length],
+   ["平均健康","❤️ "+Math.round(mean(r=>r.p.agent.health))+"%"],
+   ["平均快樂","😊 "+Math.round(mean(r=>r.values[0]))+"%"],
+   ["平均信任","💙 "+Math.round(mean(r=>r.values[2]))+"%"]
+  ]){
+   const card=uiNode052A("div",
+    "background:#224331;border:1px solid #8bad8044;border-radius:9px;padding:10px 3px;text-align:center"
+   );
+
+   card.append(
+    uiNode052A("div","font-size:17px;color:#eed5a0;font-weight:bold",value),
+    uiNode052A("div","font-size:11px;color:#a9c8ac;margin-top:4px",label)
+   );
+
+   grid.appendChild(card);
+  }
+
+  parent.appendChild(grid);
+
+  const count=fn=>own.filter(fn).length+" 人";
+
+  uiSection052A(parent,"📊 村民近況");
+
+  uiLine052A(parent,"🏠 在家睡眠",count(p=>homeRecord051G3(p)?.inside));
+  uiLine052A(parent,"🍞 嚴重飢餓",count(p=>p.hunger<20));
+  uiLine052A(parent,"😴 感到疲倦",count(p=>p.energy<20));
+  uiLine052A(parent,"👥 正在聊天",
+   count(p=>leisure051G5.records.get(p)?.mode==="chat"));
+  uiLine052A(parent,"😨 感到害怕",
+   records.filter(r=>r.values[1]>=55).length+" 人");
+  uiLine052A(parent,"❤️ 受傷村民",count(p=>p.agent.health<100));
+
+  uiSecti

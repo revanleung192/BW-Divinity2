@@ -1,7 +1,7 @@
 Function: nativeSnapshot100B05
 File ID: nativeSnapshot100B05
 Kind: FunctionDeclaration
-Lines: 9942-9978
+Lines: 10642-10678
 Parent: startDivinity
 Bytes: 1118
 Parts: 1

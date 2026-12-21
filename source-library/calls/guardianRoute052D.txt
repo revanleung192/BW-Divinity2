@@ -1,7 +1,7 @@
 Function: guardianRoute052D
 File ID: guardianRoute052D
 Kind: FunctionDeclaration
-Lines: 22629-22643
+Lines: 23329-23343
 Parent: startDivinity
 Bytes: 341
 Parts: 1

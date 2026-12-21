@@ -1,0 +1,14 @@
+Function: anonymous_L9890
+File ID: anonymous_L9890
+Kind: ArrowFunctionExpression
+Lines: 9890-9894
+Parent: anonymous_L9889
+Bytes: 182
+Parts: 1
+
+Direct call names:
+confirm
+loadWorld050
+status050
+
+Possible callers by name:

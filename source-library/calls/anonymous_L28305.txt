@@ -1,0 +1,12 @@
+Function: anonymous_L28305
+File ID: anonymous_L28305
+Kind: ArrowFunctionExpression
+Lines: 28305-28306
+Parent: permanentFactory058
+Bytes: 57
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

@@ -1,0 +1,11 @@
+Function: anonymous_L25964
+File ID: anonymous_L25964
+Kind: ArrowFunctionExpression
+Lines: 25964-25964
+Parent: click077RC3
+Bytes: 10
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

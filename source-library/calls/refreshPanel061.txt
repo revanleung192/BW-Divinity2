@@ -1,7 +1,7 @@
 Function: refreshPanel061
 File ID: refreshPanel061
 Kind: FunctionDeclaration
-Lines: 28311-28377
+Lines: 29011-29077
 Parent: startDivinity
 Bytes: 2621
 Parts: 1
@@ -18,5 +18,5 @@ point061
 
 Possible callers by name:
 next
-onclick__16
-onclick__17
+onclick__20
+onclick__21

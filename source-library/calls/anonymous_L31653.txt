@@ -1,0 +1,13 @@
+Function: anonymous_L31653
+File ID: anonymous_L31653
+Kind: ArrowFunctionExpression
+Lines: 31653-31656
+Parent: showPopulationTest056BP1
+Bytes: 75
+Parts: 1
+
+Direct call names:
+.remove
+.stopPropagation
+
+Possible callers by name:

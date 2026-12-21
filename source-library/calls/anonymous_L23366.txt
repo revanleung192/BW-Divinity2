@@ -1,0 +1,11 @@
+Function: anonymous_L23366
+File ID: anonymous_L23366
+Kind: ArrowFunctionExpression
+Lines: 23366-23368
+Parent: chooseGuardian052D
+Bytes: 88
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

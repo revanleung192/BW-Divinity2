@@ -1,7 +1,7 @@
 Function: validVector050
 File ID: validVector050
 Kind: FunctionDeclaration
-Lines: 8346-8349
+Lines: 9046-9049
 Parent: startDivinity
 Bytes: 116
 Parts: 1
@@ -11,8 +11,8 @@ Direct call names:
 .isArray
 
 Possible callers by name:
-anonymous_L8626
-anonymous_L8684
-anonymous_L9657
+anonymous_L10357
+anonymous_L9326
+anonymous_L9384
 checkAgent
 validateWorld050

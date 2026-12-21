@@ -1,186 +1,190 @@
-;
-  }
-
-  legacyEvent054H(c.tribe,
-   "🏠 "+c.name+" 已經獨立生活，搬入住宅 "+
-   destination.number+"。"
+(
+   r.family*104729+day,71
   );
 
-  return true;
- }
+  if(chance>.16)return;
 
- function updateLegacy054H(dt){
-  if(!Number.isFinite(dt)||dt<=0||
-     state.paused||(document.hidden&&!living096?.active)||!home051G3.ready||
-     typeof memory050!=="undefined"&&memory050?.open)return;
+  w.pregnancies.push({
+   family:r.family,
+   tribe,
+   mother:mother.id,
+   father:father.id,
+   start:day,
+   due:day+8,
+   home:h.key
+  });
 
-  const g=getGeneration054B();
-
-  if(!g.ready)return;
-
-  const s=getLegacy054H();
-
-  try{
-   checkMilestones054H();
-
-   s.timer+=Math.min(.15,dt);
-
-   if(s.timer<7)return;
-
-   s.timer=0;
-   const hour=hour051();
-
-   if(hour<7||hour>=18)return;
-
-   const children=lifeWorld054E().children;
-
-   for(let tribe=0;tribe<2;tribe++){
-    const candidates=children.filter(c=>
-     c.tribe===tribe&&childAge054E(c)>=18&&
-     !independent054H(c)
-    ).sort((a,b)=>a.bornDay-b.bornDay);
-
-    for(const c of candidates){
-     if(moveIndependent054H(c))break;
-    }
-   }
-  }catch(e){
-   const message=String(e.message||e);
-
-   if(s.error!==message){
-    console.warn("DIVINITY Legacy",e);
-   }
-
-   s.error=message;
-  }
- }
-
- function siblingLabel054H(c,other){
-  if(c.bornDay===other.bornDay){
-   return other.sex==="M"?"同日出生兄弟":"同日出生姊妹";
-  }
-
-  const older=other.bornDay<c.bornDay;
-
-  return other.sex==="M"?
-   older?"兄長":"弟弟":
-   older?"姊姊":"妹妹";
- }
-
- function snapshotLegacy054H(){
-  const s=getLegacy054H();
-
-  return {
-   version:1,
-   independent:Array.from(s.independent.values()).map(r=>({...r})),
-   history:s.history.map(e=>({...e}))
-  };
- }
-
- function validateLegacy054H(data,generations,newLife){
-  if(data===undefined)return true;
-
-  const fail=message=>{
-   throw Error("世代傳承資料無效："+message);
-  };
-
-  if(!data||data.version!==1||!generations||!newLife||
-     !Array.isArray(newLife.children)||
-     !Array.isArray(data.independent)||
-     data.independent.length>128||
-     !Array.isArray(data.history)||
-     data.history.length>180){
-   fail("基本格式");
-  }
-
-  const children=new Map(
-   newLife.children.map(c=>[c.id,c])
+  recordNewLife054E(
+   tribe,
+   "🤰 "+lifeName054B(mother)+" 與 "+
+   lifeName054B(father)+" 的家庭正在迎接新生命。",
+   [mother,father]
   );
-
-  const ids=new Set();
-
-  for(const r of data.independent){
-   const c=children.get(r?.id);
-
-   if(!c||ids.has(r.id)||
-      !Number.isSafeInteger(r.day)||
-      r.day<0||r.day>generations.day||
-      r.day-c.bornDay<54||
-      typeof r.home!=="string"||
-      typeof r.from!=="string"||
-      r.home.length>60||r.from.length>60||
-      !/^-?\d+:-?\d+$/.test(r.home)||
-      !/^-?\d+:-?\d+$/.test(r.from)||
-      r.home===r.from||c.home!==r.home){
-    fail("成年子女住所");
-   }
-
-   ids.add(r.id);
-  }
-
-  for(const e of data.history){
-   if(!e||![0,1].includes(e.tribe)||
-      !Number.isSafeInteger(e.day)||
-      e.day<0||e.day>generations.day||
-      typeof e.message!=="string"||e.message.length>240){
-    fail("人生里程碑");
-   }
-  }
-
-  return true;
  }
 
- function restoreLegacy054H(data){
-  const g=getGeneration054B();
-  const s=getLegacy054H();
-
-  if(data!==undefined){
-   validateLegacy054H(
-    data,snapshotGenerations054B(),snapshotNewLife054E()
-   );
-  }
-
-  s.independent.clear();
-  s.history=[];
-  s.timer=0;
-  s.lastDay=g.day;
-  s.error="";
-  s.open.clear();
-
-  if(!data)return;
-
-  for(const r of data.independent){
-   s.independent.set(r.id,{...r});
-  }
-
-  s.history=data.history.map(e=>({...e}));
- }
-
- function overviewLegacy054H(nodes,line,text){
-  const s=getLegacy054H();
-  const g=getGeneration054B();
-
-  if(!g.ready)return;
-
-  const p=population054H(0);
+ function birth054E(pregnancy,day){
   const w=lifeWorld054E();
 
-  function element(tag,value,style){
-   const e=document.createElement(tag);
-   if(value!==undefined)e.textContent=value;
-   if(style)e.style.cssText=style;
-   return e;
+  const mother=personLife054B(pregnancy.mother);
+  const father=personLife054B(pregnancy.father);
+
+  if(!mother||!father)return false;
+
+  const id=w.next++;
+  const sex=seedLife054B(id,85)<.5?"F":"M";
+
+  const occupations=[
+   "採集者","農夫","伐木工","採礦者","搬運工","建築工","祭司"
+  ];
+
+  const child={
+   id:"child-"+id,
+   serial:id,
+   family:pregnancy.family,
+   tribe:pregnancy.tribe,
+   mother:mother.id,
+   father:father.id,
+   name:childName054E(id,sex),
+   sex,
+   bornDay:day,
+   home:pregnancy.home,
+   aspiration:occupations[
+    Math.floor(seedLife054B(id,91)*occupations.length)
+   ]
+  };
+
+  w.children.push(child);
+  w.lastBirth.set(pregnancy.family,day);
+
+  recordNewLife054E(
+   child.tribe,
+   "👶 "+lifeName054B(mother)+" 與 "+
+   lifeName054B(father)+" 迎來了"+
+   (sex==="F"?"女兒":"兒子")+" "+child.name+"！",
+   [mother,father]
+  );
+
+  return true;
+ }
+
+ function processNewDay054E(day){
+  const w=lifeWorld054E();
+  const g=getGeneration054B();
+
+  for(let i=w.pregnancies.length-1;i>=0;i--){
+   const p=w.pregnancies[i];
+
+   if(day>=p.due&&birth054E(p,day)){
+    w.pregnancies.splice(i,1);
+   }
   }
 
-  function section(label,key){
-   const d=element("details",undefined,
-    "margin:7px 0;padding:8px;border:1px solid #a9bc8944;border-radius:9px");
+  for(const c of w.children){
+   const days=day-c.bornDay;
 
-   d.appendChild(element("summary",label,
-    "cursor:pointer;color:#e7cc96;font-size:12px;line-height:1.65"));
+   if(days<=0||days>54||days%3!==0)continue;
+    const age=days/3;
 
-   d.open=s.open.has(key);
+   if([3,7,13,18].includes(age)){
+    recordNewLife054E(
+     c.tribe,
+     (age===18?"🎓 ":"🎂 ")+c.name+
+     " 已滿 "+age+" 歲，進入"+stage054E(age)+"階段。"
+    );
+   }
+  }
 
-   d.addEventListener("toggle",()=>{
-    if(d.open)s.open.add(key);
-    else
+  for(const r of g.relations.values()){
+   beginPregnancy054E(r,day);
+  }
+ }
+
+ function syncFamilyHomes054E(){
+  const w=lifeWorld054E();
+
+  for(const item of [...w.children,...w.pregnancies]){
+if(item.id&&independent054H(item))continue;
+   const mother=personLife054B(item.mother);
+   const father=personLife054B(item.father);
+
+   if(!mother||!father)continue;
+
+   const target=household054E(mother,father);
+
+   if(!target||target.key===item.home)continue;
+
+   if(availableBed054E(target)>=1){
+    item.home=target.key;
+   }
+  }
+ }
+
+ function materialChild054E(color){
+  const w=lifeWorld054E();
+
+  if(!w.materials.has(color)){
+   w.materials.set(color,new THREE.MeshStandardMaterial({
+    color,roughness:.97,flatShading:true
+   }));
+  }
+
+  return w.materials.get(color);
+ }
+
+ function buildChild054E(c,index){
+  const w=lifeWorld054E();
+
+  if(!w.geometry){
+   w.geometry={
+    box:new THREE.BoxGeometry(1,1,1),
+    head:new THREE.DodecahedronGeometry(1,0)
+   };
+  }
+
+  const root=new THREE.Group();
+  root.name="Family child "+c.id;
+
+  const body=new THREE.Group();
+  root.add(body);
+
+  const skin=[0xdba777,0xc98d61,0xe1b188][
+   Math.floor(seedLife054B(c.serial,99)*3)
+  ];
+
+  const hair=[0x63432b,0x382a21,0x986637,0x47352b][
+   Math.floor(seedLife054B(c.serial,100)*4)
+  ];
+
+  const cloth=c.tribe===0?
+   [0x6598b6,0x82a99b,0x7a93b5,0x6e9eaa][c.serial%4]:
+   [0xbc795a,0xb55c43,0xc2874c,0xb97450][c.serial%4];
+
+  function add(parent,shape,color,x,y,z,sx,sy,sz){
+   const m=new THREE.Mesh(
+    w.geometry[shape],materialChild054E(color)
+   );
+
+   m.position.set(x,y,z);
+   m.scale.set(sx,sy,sz);
+   m.castShadow=true;
+   m.receiveShadow=true;
+   m.raycast=()=>{};
+   m.userData.familyMember054E=true;
+   parent.add(m);
+
+   return m;
+  }
+
+  const limbs=[];
+  const arms=[];
+
+  if(index===0){
+   add(body,"head",0xe8d6b3,0,.20,0,.19,.23,.17);
+   add(body,"head",skin,0,.455,.015,.16,.165,.15);
+   add(body,"head",hair,0,.536,-.025,.149,.10,.145);
+
+   for(const sign of [-1,1]){
+    add(body,"box",0x35291f,sign*.05,.47,.149,.022,.025,.015);
+   }
+  }else{
+   const height=[.55,.79,1.05,1.34,

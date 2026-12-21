@@ -1,0 +1,12 @@
+Function: anonymous_L22988
+File ID: anonymous_L22988
+Kind: ArrowFunctionExpression
+Lines: 22988-22988
+Parent: sacredSlots052D
+Bytes: 31
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

@@ -1,191 +1,161 @@
-bar.style.bottom=original.style.bottom||oldStyle.bottom;
-    }else{
-     bar.style.top=original.style.top||oldStyle.top;
-    }
+ev,
+   uiNode052A("span","font-size:12px;color:#d9c696",
+    (ui.page+1)+" / "+pages),
+   next
+  );
 
-    bar.style.zIndex=oldStyle.zIndex==="auto"?"35":oldStyle.zIndex;
-   }else{
-    bar.style.margin="0 auto 6px";
-    bar.style.position="relative";
-   }
+  parent.appendChild(pager);
+ }
 
-   original.parentNode.insertBefore(bar,original);
-   original.style.setProperty("display","none","important");
-  }else{
-   bar.style.position="fixed";
-   bar.style.left="50%";
-   bar.style.transform="translateX(-50%)";
-   bar.style.bottom="108px";
-   bar.style.zIndex="35";
-   document.body.appendChild(bar);
+ function ensureNav052A(){
+  const ui=influence052A;
 
-   console.warn("Witness: using fallback shortcut bar position.");
+  if(ui.nav?.root.isConnected)return ui.nav;
+
+  const root=uiNode052A("div",
+   "position:sticky;top:0;z-index:5;background:#163226;padding:7px 0 9px;margin-bottom:8px;border-bottom:1px solid #b4c79644"
+  );
+
+  const tabs=uiNode052A("div",
+   "display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px"
+  );
+
+  const buttons=[];
+
+  ["總覽","生活","社交","情緒","記憶"].forEach((label,i)=>{
+   const b=uiButton052A(label,()=>{
+    ui.tab=i;
+    ui.page=0;
+    renderLife051G();
+
+    const scroll=root.parentElement;
+    if(scroll)scroll.scrollTop=0;
+   });
+
+   buttons.push(b);
+   tabs.appendChild(b);
+  });
+
+  const picker=uiNode052A("div",
+   "display:grid;grid-template-columns:31px minmax(0,1fr) 31px;gap:6px;align-items:center;margin-top:8px"
+  );
+
+  function move(direction){
+   const count=selectLife051G.options.length;
+   if(!count)return;
+
+   life051G.selected=(life051G.selected+direction+count)%count;
+   selectLife051G.value=String(life051G.selected);
+
+   ui.page=0;
+   renderLife051G();
   }
 
-  window.addEventListener("keydown",e=>{
-   if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
-   const key=String(e.key||"").toUpperCase();
+  const prev=uiButton052A("◀",()=>move(-1));
+  const next=uiButton052A("▶",()=>move(1));
 
-   if(buttons.has(key))observeKey(key);
-  },true);
+  selectLife051G.style.width="100%";
+  selectLife051G.style.minWidth="0";
+  selectLife051G.style.margin="0";
+  selectLife051G.style.fontSize="12px";
 
-  let last=0;
+  picker.append(prev,selectLife051G,next);
+  root.append(tabs,picker);
 
-  function refresh(now){
-   if(now-last>400){
-    last=now;
-    paint();
-   }
-   requestAnimationFrame(refresh);
+  summaryLife051G.parentNode.insertBefore(root,summaryLife051G);
+
+  for(const event of ["pointerdown","pointerup","click","wheel"]){
+   root.addEventListener(event,e=>e.stopPropagation());
   }
 
-  witness052B.bar=bar;
-  paint();
-  requestAnimationFrame(refresh);
+  ui.nav={root,tabs,picker,buttons};
+  return ui.nav;
  }
 
- try{
-  setupHotbar052B();
- }catch(err){
-  console.warn("Witness hotbar",err);
-  witness052B.error=String(err.message||err);
+ function capturePanel052A(key){
+  influence052A.cuts.push({
+   key,
+   summary:summaryLife051G.childNodes.length,
+   details:detailsLife051G.childNodes.length
+  });
  }
 
+ function renderLife051G(){
+  const ui=influence052A;
 
-// DIVINITY_FAITH_FEAR_052C
+  const parent=summaryLife051G.parentElement;
+  const scroll=parent?.scrollTop||0;
 
- const faith052C={
-  records:new Map(),
-  temple:null,
-  day:emotionTime052().day,
-  last:emotion052.clock,
-  pulse:0,
-  check:0,
-  error:"",
-  manaCap:100
- };
+  ui.cuts=[];
 
- function personalFaith052C(r){
-  const [joy,fear,trust,thanks,anger,sad,safe,faith]=r.values;
+  renderOriginalLife052A();
 
-  const love=clampEmotion052(
-   trust*.52+thanks*.28+safe*.12+joy*.08-anger*.18
-  );
+  const own=lifeEntries051G().filter(e=>
+   e.tribe===0&&e.p?.tribe===0&&
+   life051G.people.some(q=>q.key===e.key)
+  ).map(e=>e.p);
 
-  const dread=clampEmotion052(
-   fear*.78+(100-safe)*.22
-  );
+  if(!own.length)return;
 
-  const will=clampEmotion052(
-   faith*.48+Math.max(love,dread)*.39+
-   safe*.08-anger*.10
-  );
+  const person=own[life051G.selected]||own[0];
+  const r=emotion052.records.get(person);
 
-  const type=faith<25?"🌑 信仰薄弱":
-   dread>=55&&dread>love?"😨 畏懼型":
-   love>=55?"❤️ 愛戴型":
-   faith>=75?"✨ 虔誠型":"🙏 普通信奉";
+  if(!r)return;
 
-  return {love,dread,will,type,faith};
- }
+  const nav=ensureNav052A();
 
- function faithGoal052C(r){
-  const d=personalFaith052C(r);
-  const v=r.values;
+  nav.buttons.forEach((b,i)=>{
+   b.style.background=i===ui.tab?"#80613a":"#294b39";
+   b.style.borderColor=i===ui.tab?"#d1b170":"#9ab88c44";
+   b.style.color=i===ui.tab?"#fff0c8":"#d7e6cf";
+  });
 
-  const experience=Math.min(10,
-   r.important.reduce((sum,m)=>{
-    const age=(emotionTime052().day-m.day)*24+
-     hour051()-m.minute/60;
+  nav.picker.style.display=ui.tab===0?"none":"grid";
 
-    if(age<0||age>72)return sum;
-
-    return sum+(m.kind==="heal"?2.5:
-     m.kind==="thunder"?2:m.kind==="throw"?1:0);
-   },0)
-  );
-
-  return clampEmotion052(
-   18+Math.max(d.love,d.dread)*.65+
-   Math.min(d.love,d.dread)*.08+
-   experience-v[4]*.045
-  );
- }
-
- function recordFaith052C(p){
-  let f=faith052C.records.get(p);
-
-  if(!f||f.tribe!==p.tribe){
-   f={
-    tribe:p.tribe,
-    total:0,
-    templeTotal:0,
-    mana:0,
-    today:0,
-    todayMana:0,
-    next:emotion052.clock+.15+(p.id*17%30)*.025,
-    action:null,
-    last:"尚未祈禱"
-   };
-   faith052C.records.set(p,f);
+  if(ui.lastPerson!==person.id){
+   ui.page=0;
+   ui.lastPerson=person.id;
   }
 
-  return f;
- }
+  const summaryNodes=Array.from(summaryLife051G.childNodes);
+  const detailNodes=Array.from(detailsLife051G.childNodes);
 
- function findTemple052C(){
-  const registered=temple.faithTemples052C||[];
+  function subset(key,kind){
+   const index=ui.cuts.findIndex(c=>c.key===key);
+   if(index<0)return [];
 
-  const candidates=registered.filter(v=>
-   Number.isFinite(v.x)&&Number.isFinite(v.z)&&
-   v.gem?.material
-  );
+   const start=index===0?0:ui.cuts[index-1][kind];
+   const end=ui.cuts[index][kind];
 
-  const sorted=candidates.slice().sort((a,b)=>
-   Math.hypot(a.x+48,a.z-32)-Math.hypot(b.x+48,b.z-32)
-  );
+   return (kind==="summary"?summaryNodes:detailNodes).slice(start,end);
+  }
 
-  faith052C.temple=sorted.find(v=>
-   Math.hypot(v.x+48,v.z-32)<8
-  )||null;
+  summaryLife051G.replaceChildren();
+  detailsLife051G.replaceChildren();
 
-  return faith052C.temple;
- }
+  const body=detailsLife051G;
 
- function distanceTemple052C(p){
-  const t=faith052C.temple;
+  if(ui.tab===0){
+   uiOverview052A(summaryLife051G,own);
+overviewFaith052C(summaryLife051G,own);
+overviewSacred052D(summaryLife051G);
+overviewExpansion053(summaryLife051G);
+  }
 
-  if(!t)return Infinity;
+  if(ui.tab===1){
+   uiSection052A(body,"🏠 個人生活");
 
-  return Math.hypot(p.agent.x-t.x,p.agent.z-t.z);
- }
+   const life=life051G.people.find(q=>
+    q.key===lifeEntries051G().find(e=>e.p===person)?.key
+   );
 
- function eligibleFaith052C(p){
-  const a=p.agent;
+   uiLine052A(body,"目前活動",person.activity||life?.mode||"自由活動");
 
-  if(!a||p.tribe!==0||!a.g?.visible||
-     a.health<=0||a.grabbed046||a.recovering047||
-     a.sleeping051G3||a.reaction052A||
-     a.villagePose051G6)return false;
+   uiMeter052A(body,"❤️ 健康",person.agent.health,"#df8f82");
+   uiMeter052A(body,"⚡ 精力",person.energy,"#a6d18c");
+   uiMeter052A(body,"🍞 飽食度",person.hunger,"#e4bd72");
 
-  if(p.hunger<35||p.energy<30)return false;
+   const home=homeRecord051G3(person);
 
-  const home=homeRecord051G3(p);
-  if(home?.inside||home?.hold)return false;
-
-  const meal=mealRecord051G4(p);
-
-  if(meal?.held||
-     meal&&meal.mode!=="idle"&&meal.mode!=="paused")return false;
-
-  const social=leisure051G5.records.get(p);
-
-  if(social&&social.mode!=="idle")return false;
-
-  if(a.path?.length)return false;
-
-  if(typeof hasTask051G3==="function"&&hasTask051G3(p))return false;
-
-  const h=hour051();
-
-  
+   uiLine052A(body,"固定住所",
+    home?.house?"住宅 "+String(home.house.numbe

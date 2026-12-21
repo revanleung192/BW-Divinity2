@@ -1,162 +1,196 @@
-,report,actions);
-  overlay.appendChild(panel);
-  for(const ev of ["pointerdown","pointerup","pointermove","mousedown",
-    "mouseup","click","dblclick","wheel","contextmenu","keyup"]){
-    overlay.addEventListener(ev,e=>e.stopPropagation());
-  }
-  overlay.addEventListener("keydown",e=>{
-    e.stopPropagation();
-    if(e.key==="Escape")overlay.remove();
-  });
-  overlay.addEventListener("click",e=>{
-    if(e.target===overlay)overlay.remove();
-  });
-  document.body.appendChild(overlay);
-  close.focus();
 }
-
-function populationButton056BP1(root){
-  const btn=document.createElement("button");
-  btn.type="button";
-  btn.textContent="🧪 人口接口測試 · P1";
-  btn.style.cssText=
-    "display:block;width:100%;padding:9px;margin:6px 0;"+
-    "cursor:pointer;background:#244a42;color:#d4e9d8;"+
-    "border:1px solid #638a77;border-radius:7px;font-size:12px";
-  btn.onclick=e=>{
-    e.stopPropagation();showPopulationTest056BP1();
-  };
-  root.appendChild(btn);
-}
-window.addEventListener('keydown',function(e){if(e.code!=='KeyU'||!e.altKey||!e.shiftKey||e.ctrlKey||e.metaKey||e.repeat)return;if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;if(typeof memory050!=='undefined'&&memory050?.open)return;e.preventDefault();showPopulationTest056BP1();});
-
-function progressRelation054B(p,q,r){
-  const g=getGeneration054B();
-  const a=lifeRecord054B(p),b=lifeRecord054B(q);
-
-  if(!a||!b)return;
-
-  const adult=currentAge054B(a)>=18&&currentAge054B(b)>=18;
-  const compatible=adult&&a.sex!==b.sex&&p.tribe===q.tribe&&!kinGuard056BP1(p,q);
-
-  if(r.last!==g.day){
-   r.last=g.day;
-   r.today=0;
   }
 
-  const chatting=/聊天|交談|社交|談話/.test(
-   String(p.activity||"")+" "+String(q.activity||"")
+  samples.push(points[points.length-1]);
+
+  if(samples.length<2)return false;
+
+  const positions=[],indices=[];
+
+  for(let i=0;i<samples.length;i++){
+   const p=samples[i];
+   const prev=samples[Math.max(0,i-1)];
+   const next=samples[Math.min(samples.length-1,i+1)];
+
+   const dx=next.x-prev.x,dz=next.z-prev.z;
+   const length=Math.hypot(dx,dz)||1;
+
+   const half=width*(.46+.07*stableSettlement053D(p.x,p.z));
+
+   for(const sign of [-1,1]){
+    const x=p.x+sign*(-dz/length)*half;
+    const z=p.z+sign*(dx/length)*half;
+    const y=terrain(x,z);
+
+    if(!Number.isFinite(y)||y<.52||y>25)return false;
+
+    positions.push(x,y+.045,z);
+   }
+
+   if(i){
+    const k=i*2;
+    indices.push(k-2,k-1,k,k,k-1,k+1);
+   }
+  }
+
+  const geometry=new THREE.BufferGeometry();
+
+  geometry.setAttribute("position",
+   new THREE.Float32BufferAttribute(positions,3)
   );
 
-  const amount=chatting?2.0:.48;
-  const gain=Math.max(0,Math.min(amount,20-r.today));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
 
-  if(gain>0){
-   const before=r.friendship;
+  const m=new THREE.Mesh(geometry,settlementMaterials053D.soil);
 
-   r.friendship=Math.min(100,r.friendship+gain);
-   r.today+=gain;
-   r.contacts++;
+  m.raycast=()=>{};
+  m.receiveShadow=true;
+  m.userData.road053D=true;
+  m.userData.fixed=true;
 
-   if(before<45&&r.friendship>=45){
-    eventLife054B(
-     p.tribe,
-     "👥 "+lifeName054B(p)+" 與 "+lifeName054B(q)+" 成為朋友。",
-     [p,q]
-    );
-   }
-
-   if(compatible&&
-      (a.partner===null||a.partner===q.id)&&
-      (b.partner===null||b.partner===p.id)){
-    const factor=compatibility054B(p.id,q.id);
-
-    r.ab=Math.min(100,r.ab+gain*factor*
-     (.79+.28*seedLife054B(r.a,r.b+30)));
-
-    r.ba=Math.min(100,r.ba+gain*factor*
-     (.79+.28*seedLife054B(r.b,r.a+30)));
-   }
-  }
-
-  if(!compatible)return;
-
-  if(r.status===0&&
-     a.partner===null&&b.partner===null&&
-     r.friendship>=55&&r.ab>=58&&r.ba>=58&&
-     g.day-r.first>=2){
-   a.partner=q.id;
-   b.partner=p.id;
-   r.status=1;
-   r.since=g.day;
-
-   eventLife054B(
-    p.tribe,
-    "❤️ "+lifeName054B(p)+" 與 "+lifeName054B(q)+" 成為戀人。",
-    [p,q],true
-   );
-
-   spawnHeart054B(p,q);
-   r.heartCooldown=g.effectTimer+25;
-   return;
-  }
-
-  if(r.status===1&&
-     a.partner===q.id&&b.partner===p.id&&
-     g.day-r.since>=3&&
-     r.friendship>=78&&r.ab>=80&&r.ba>=80){
-
-   const family=g.nextFamily++;
-
-   a.family=family;
-   b.family=family;
-
-   r.family=family;
-   r.status=2;
-   r.since=g.day;
-
-   eventLife054B(
-    p.tribe,
-    "💍 "+lifeName054B(p)+" 與 "+lifeName054B(q)+" 結為伴侶。",
-    [p,q],true
-   );
-
-   spawnHeart054B(p,q);
-   r.heartCooldown=g.effectTimer+30;
-   return;
-  }
-
-  if(r.status>0&&g.effectTimer>=r.heartCooldown&&
-     Math.random()<.075){
-   spawnHeart054B(p,q);
-   r.heartCooldown=g.effectTimer+35;
-  }
+  settlement053D.root.add(m);
+  return true;
  }
 
- function socialTick054B(){
-  const groups=[[],[]];
+ function roadJob053D(task){
+  const from=task.from,to=task.to;
 
-  for(const p of civ051.people){
-   if((p.tribe===0||p.tribe===1)&&eligibleSocial054B(p)){
-    groups[p.tribe].push(p);
+  if(!roadSafe053D(from.x,from.z)||
+     !roadSafe053D(to.x,to.z))return null;
+
+  const distance=Math.hypot(to.x-from.x,to.z-from.z);
+
+  if(distance>46||distance<.20)return null;
+
+  const start={
+   i:0,j:0,x:from.x,z:from.z,
+   g:0,f:distance,parent:null
+  };
+
+  return {
+   task,
+   open:[start],
+   best:new Map([["0:0",0]]),
+   closed:new Set(),
+   attempts:0
+  };
+ }
+
+ function advanceRoad053D(job,budget){
+  const target=job.task.to;
+
+  const directions=[
+   [1,0],[-1,0],[0,1],[0,-1],
+   [1,1],[-1,1],[1,-1],[-1,-1]
+  ];
+
+  for(let k=0;k<budget;k++){
+   if(!job.open.length||job.attempts>=650)return -1;
+
+   let best=0;
+
+   for(let i=1;i<job.open.length;i++){
+    if(job.open[i].f<job.open[best].f)best=i;
    }
-  }
 
-  for(const people of groups){
-   for(let i=0;i<people.length;i++){
-    for(let j=i+1;j<people.length;j++){
-     const p=people[i],q=people[j];
+   const current=job.open.splice(best,1)[0];
+   const key=current.i+":"+current.j;
 
-     if(!closeSocial054B(p,q))continue;
+   if(job.closed.has(key))continue;
 
-     const r=getRelation054B(p,q);
-     progressRelation054B(p,q,r);
+   job.closed.add(key);
+   job.attempts++;
+
+   const remaining=Math.hypot(
+    current.x-target.x,current.z-target.z
+   );
+
+   if(remaining<1.15&&roadEdge053D(current,target)){
+    const path=[target];
+
+    for(let p=current;p;p=p.parent){
+     path.push({x:p.x,z:p.z});
     }
+
+    path.reverse();
+
+    const smooth=[path[0]];
+
+    for(let i=0;i<path.length-1;){
+     let next=Math.min(i+5,path.length-1);
+
+     while(next>i+1&&!roadEdge053D(path[i],path[next])){
+      next--;
+     }
+
+     smooth.push(path[next]);
+     i=next;
+    }
+
+    return buildRibbon053D(smooth,.86)?1:-1;
+   }
+
+   for(const [di,dj] of directions){
+    const i=current.i+di,j=current.j+dj;
+
+    if(Math.abs(i)>48||Math.abs(j)>48)continue;
+
+    const nextKey=i+":"+j;
+
+    if(job.closed.has(nextKey))continue;
+
+    const x=job.task.from.x+i*.90;
+    const z=job.task.from.z+j*.90;
+    const next={x,z};
+
+    if(!roadEdge053D(current,next))continue;
+
+    const slope=Math.abs(
+     terrain(x,z)-terrain(current.x,current.z)
+    );
+
+    const g=current.g+Math.hypot(di,dj)*.90+slope*2;
+
+    if(g>65||g>=(job.best.get(nextKey)??Infinity))continue;
+
+    job.best.set(nextKey,g);
+
+    job.open.push({
+     i,j,x,z,g,
+     f:g+Math.hypot(x-target.x,z-target.z),
+     parent:current
+    });
    }
   }
+
+  return 0;
  }
 
- function keepCouple054B(r){
-  const p=r?.p;
+ function queueRoads053D(tribe){
+  const homes=home051G3.houses.filter(h=>h.tribe===tribe);
+  const entrances=[];
 
-  if(!p)return false;
+  for(const h of homes){
+   const start=localSettlement053D(h,0,1.83);
+   const ending=localSettlement053D(h,0,3.20);
+
+   const y0=terrain(start.x,start.z);
+   const y1=terrain(ending.x,ending.z);
+
+   const safeEntrance=Number.isFinite(y0)&&
+    Number.isFinite(y1)&&
+    Math.abs(y0-y1)<.65&&
+    roadSafe053D(ending.x,ending.z);
+
+   if(!safeEntrance)continue;
+
+   buildRibbon053D([start,ending],.78);
+   entrances.push(ending);
+  }
+
+  if(entrances.length<2)return;
+
+  const connected=[entrances[0]];
+  const waiting=

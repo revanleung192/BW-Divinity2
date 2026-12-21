@@ -1,0 +1,12 @@
+Function: anonymous_L9580
+File ID: anonymous_L9580
+Kind: ArrowFunctionExpression
+Lines: 9580-9586
+Parent: applyWorld050
+Bytes: 216
+Parts: 1
+
+Direct call names:
+.querySelector
+
+Possible callers by name:

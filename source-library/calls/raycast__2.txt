@@ -1,8 +1,8 @@
 Function: raycast
 File ID: raycast__2
 Kind: ArrowFunctionExpression
-Lines: 23783-23783
-Parent: anonymous_L23781
+Lines: 24483-24483
+Parent: anonymous_L24481
 Bytes: 6
 Parts: 1
 

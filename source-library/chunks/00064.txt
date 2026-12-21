@@ -1,163 +1,128 @@
-1,0);
- const logGeo051D=new THREE.CylinderGeometry(.5,.5,1,9);
- const grainGeo051D=new THREE.SphereGeometry(1,14,8,0,Math.PI*2,0,Math.PI*.5);
+10;"+
+  "pointer-events:auto;background:#122a24f5;"+
+  "border:1px solid #d6b77880;border-radius:15px;"+
+  "padding:18px;color:#dfebd7;font-size:12px;"+
+  "font-family:Microsoft JhengHei,sans-serif;"+
+  "box-shadow:0 12px 42px #0007;line-height:1.65;";
 
- function block051D(g,x,y,z,w,h,d,color){
-  return mesh051A(g,wallGeo051D,x,y,z,w,h,d,color);
+ panel051.innerHTML=`
+  <div style="font-size:18px;font-weight:bold;color:#eed39c">
+   🏘️ 文明管理
+  </div>
+  <div style="color:#9cbea8;margin:4px 0 12px">
+   CIVILIZATION · V0.5.1
+  </div>
+  <div style="display:flex;gap:7px;margin-bottom:13px">
+   <button id="dawn051">🔵 曙光部族</button>
+   <button id="red051">🔴 赤日部族</button>
+  </div>
+  <div id="stats051"></div>
+  <div id="roles051"></div>
+  <div style="margin:12px 0">
+   <label style="cursor:pointer">
+    <input type="checkbox" id="badges051"> 顯示職業識別標記
+   </label>
+  </div>
+  <div style="font-size:14px;color:#e8ce96;margin:12px 0 8px">
+   👥 村民生活狀態
+  </div>
+  <div id="list051"></div>
+  <div style="color:#8fb49c;font-size:11px;margin-top:12px">
+   第一階段：職業及生活模擬<br>
+   工作導航與資源生產尚未接駁<br>
+   P 關閉文明管理
+  </div>
+ `;
+
+ document.body.appendChild(panel051);
+
+ const get051=id=>document.getElementById(id);
+
+ for(const id of ["dawn051","red051"]){
+  get051(id).style.cssText=
+   "flex:1;display:block;width:auto;cursor:pointer;"+
+   "padding:9px 6px;border-radius:8px;"+
+   "border:1px solid #94b69b66;background:#294d3b;"+
+   "color:#e4edda;font-size:12px;font-family:inherit";
  }
 
- function tube051D(g,x,y,z,w,h,d,color,geo=towerGeo051D){
-  return mesh051A(g,geo,x,y,z,w,h,d,color);
+ function bar051(value,color){
+  return '<div style="background:#081d17;height:6px;'+
+   'border-radius:5px;overflow:hidden;margin:3px 0 8px">'+
+   '<div style="height:100%;background:'+color+
+   ';width:'+Math.max(0,Math.min(100,value))+'%"></div></div>';
  }
 
- function shape051D(g,x,y,z,w,h,d,color,geo=stoneGeo051D){
-  return mesh051A(g,geo,x,y,z,w,h,d,color);
- }
-
- function findStoreSite051D(tribe){
-  const v=villages051[tribe];
-  const candidates=[];
-  const radii=[6.4,5.6,4.8,4.15,3.55];
-
-  for(const r of radii){
-   for(let dist=9;dist<=26;dist+=2){
-    for(let i=0;i<40;i++){
-     const angle=i/40*Math.PI*2;
-     const x=v.x+Math.sin(angle)*dist;
-     const z=v.z+Math.cos(angle)*dist;
-
-     if(!walkable051A(x,z,.45))continue;
-     if(insideFarm(x,z,r+.7))continue;
-
-     if(typeof bridgeNear048==="function"&&
-        bridgeNear048(x,z,r+.7))continue;
-
-     const y=terrain(x,z);
-     if(y<1.35||y>21)continue;
-
-     let high=y,low=y,valid=true;
-
-     for(const f of [.45,.9,1.06]){
-      for(let j=0;j<16;j++){
-       const a=j/16*Math.PI*2;
-       const xx=x+Math.sin(a)*r*f;
-       const zz=z+Math.cos(a)*r*f;
-
-       if(!walkable051A(xx,zz,.22)){
-        valid=false;break;
-       }
-
-       const yy=terrain(xx,zz);
-       high=Math.max(high,yy);
-       low=Math.min(low,yy);
-
-       if(high-low>1.0){
-        valid=false;break;
-       }
-      }
-      if(!valid)break;
-     }
-
-     if(!valid)continue;
-
-     if(typeof obstacles!=="undefined"&&
-        Array.isArray(obstacles)&&obstacles.some(o=>
-         Number.isFinite(o.x)&&Number.isFinite(o.z)&&
-         Math.hypot(o.x-x,o.z-z)<r+(Number(o.r)||.25)
-        ))continue;
-
-     const dx=(v.x-x)/dist,dz=(v.z-z)/dist;
-     const entranceX=x+dx*r*.88;
-     const entranceZ=z+dz*r*.88;
-     const pickupX=x+dx*(r+2.4);
-     const pickupZ=z+dz*(r+2.4);
-
-     if(!walkable051A(entranceX,entranceZ,.4)||
-        !walkable051A(pickupX,pickupZ,.35))continue;
-
-     if(insideFarm(pickupX,pickupZ,.7))continue;
-
-     candidates.push({
-      x,z,r,dx,dz,
-      y:high+.035,
-      entranceX,entranceZ,pickupX,pickupZ,
-      score:r*8-Math.abs(dist-15)*.5-(high-low)*8
-     });
+ function renderPanel051(){
+     civ051.selected=0;
+     renderOwnCivilization051A();
     }
-   }
 
-   if(candidates.length>=3)break;
-  }
+get051("badges051").onchange=e=>{
+  civ051.showBadges=e.target.checked;
+ };
 
-  candidates.sort((a,b)=>b.score-a.score);
-
-  for(const p of candidates.slice(0,12)){
-   const person=civ051.people.find(q=>
-    q.tribe===tribe&&q.job===4
-   )||civ051.people.find(q=>q.tribe===tribe);
-
-   if(!person)return p;
-
-   if(route051A(person.agent,{
-    x:p.entranceX,z:p.entranceZ
-   },1.25))return p;
-  }
-
-  return null;
+ for(const ev of ["pointerdown","pointermove","pointerup",
+  "mousedown","mouseup","click","wheel","contextmenu"]){
+  panel051.addEventListener(ev,e=>e.stopPropagation());
  }
 
- function createGreatStore051D(tribe){
-  const p=findStoreSite051D(tribe);
+ window.addEventListener("keydown",e=>{
+  if(e.code!=="KeyP"||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(memory050.open)return;
+  if(/TEXTAREA|SELECT/.test(e.target?.tagName||""))return;
 
-  if(!p){
-   console.warn("中央倉庫未找到合適位置，部族",tribe);
-   return null;
+  civ051.show=!civ051.show;
+  panel051.style.display=civ051.show?"block":"none";
+
+  if(civ051.show)renderPanel051();
+ });
+
+ // DIVINITY_ADULT_EMPLOYMENT_056B
+function adultState056B(){
+  if(!civ051.adult056B){
+    civ051.adult056B={
+      members:[],timer:0,busy:false,error:"",stopped:false
+    };
   }
+  return civ051.adult056B;
+}
 
-  const g=new THREE.Group();
-  g.name=tribe===0?"曙光中央倉庫":"赤日中央倉庫";
-  g.position.set(p.x,p.y,p.z);
-  g.rotation.y=Math.atan2(p.dx,p.dz);
-
-  const scale=p.r/6;
-  g.scale.setScalar(scale);
-  storageRoot051D.add(g);
-
-  const sand=0xc9b990;
-  const dark=0x9e8a67;
-  const light=0xe0d0a5;
-  const roof=0xb6a17a;
-  const timber=0x795033;
-  const faction=tribe===0?0x397caa:0xb64232;
-
-  tube051D(g,0,-.41,0,12.1,.88,12.1,dark,floorGeo051D);
-  tube051D(g,0,.035,0,11.95,.11,11.95,sand,floorGeo051D);
-  tube051D(g,0,.096,0,11.4,.035,11.4,0xb7a47b,floorGeo051D);
-
-  const sides=24;
-  const length=2*5.84*Math.sin(Math.PI/sides)+.055;
-
-  for(let i=0;i<sides;i++){
-   const angle=(i+.5)/sides*Math.PI*2;
-   if(Math.cos(angle)>.915)continue;
-
-   const x=Math.sin(angle)*5.83;
-   const z=Math.cos(angle)*5.83;
-
-   const wall=block051D(g,x,.72,z,length,1.32,.34,
-    i%2?sand:0xc1ae86);
-   wall.rotation.y=angle;
-
-   const cap=block051D(g,x,1.415,z,length+.03,.12,.41,light);
-   cap.rotation.y=angle;
-
-   const base=block051D(g,x,.23,z,length+.03,.31,.44,dark);
-   base.rotation.y=angle;
-
-   if(i%3===0){
-    const pillar=block051D(g,x,.79,z,.43,1.54,.48,0xd3bf96);
-    pillar.rotation.y=angle;
-   }
+function adultJob056B(tribe){
+  if(tribe!==0)return 7;
+  const q=quotaState056A();
+  if(!q.active)return 7;
+  const counts=quotaCounts056A(quotaPeople056A());
+  let best=7,missing=0;
+  for(let i=0;i<7;i++){
+    const n=q.target[i]-counts[i];
+    if(n>missing){missing=n;best=i;}
   }
+  return best;
+}
 
-  f
+function adultRoster056B(data){
+  const base=humans050.length;
+  const ext=data?.adult056B;
+  if(ext===undefined)return civ051.people.slice(0,base);
+  const bad=()=>{throw Error("新增成年村民身份資料無效。")};
+  if(!ext||ext.version!==1||!Array.isArray(ext.members)||
+    ext.members.length>128||!Array.isArray(data.people)||
+    data.people.length!==base+ext.members.length)bad();
+  const roster=data.people;
+  if(!Array.isArray(data.generations054B?.people)||
+     !Number.isSafeInteger(data.generations054B.day))bad();
+  const ids=new Set();
+  const life=new Map(data.generations054B.people.map(r=>[r.id,r]));
+  const children=data.newLife054E?.children;
+  if(!Array.isArray(children))bad();
+  for(let i=0;i<base;i++){
+    if(!roster[i]||roster[i].id!==i||
+       roster[i].tribe!==tribeOf051(humans050[i]))bad();
+  }
+  ext.members.forEach((m,i)=>{
+    const id=base+i;
+    const p=roster[id],c=m?.origin,l=life.get(id);
+    if(!p||p.id!==id||!m||m.id!==id||
+       !c||typeof c.id!=="string"||
+       !Number.isSafeInteger(c.serial)||c.

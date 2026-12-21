@@ -1,7 +1,7 @@
 Function: updateLogistics051A
 File ID: updateLogistics051A
 Kind: FunctionDeclaration
-Lines: 11372-11411
+Lines: 12072-12111
 Parent: startDivinity
 Bytes: 922
 Parts: 1

@@ -1,0 +1,5 @@
+function dispose(){
+  boxGeo.dispose();
+  roofGeo.dispose();
+  for(const m of materials.values())m.dispose();
+ }

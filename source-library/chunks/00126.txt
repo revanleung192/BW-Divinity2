@@ -1,165 +1,133 @@
-);
+tion bar(parent,n,color){
+   const track=document.createElement("div");
+   track.style.cssText="height:6px;background:#071b14;border-radius:8px;overflow:hidden;margin:3px 0 9px";
 
-   uiFold052A(body,"📖 活動及移動紀錄",
-    subset("base","details"),"base");
+   const fill=document.createElement("div");
+   fill.style.cssText="height:100%;width:"+clampEmotion052(n)+
+    "%;background:"+color+";border-radius:8px";
 
-   uiFold052A(body,"🏘️ 村莊住宅及飲食統計",
-    [...subset("home","summary"),
-     ...subset("meals","summary"),
-     ...subset("village","summary")],"village");
+   track.appendChild(fill);
+   parent.appendChild(track);
   }
 
-  if(ui.tab===2){
-   const social=subset("social","details");
+  function mean(i){
+   return records.reduce((sum,q)=>sum+q.values[i],0)/records.length;
+  }
 
-   if(social.length){
-    for(const el of social)body.appendChild(el);
-   }else{
-    const record=leisure051G5.records.get(person);
+  section(summary,"❤️ 我方村民情緒");
 
-    if(record){
-     uiLine052A(body,"個人性格",leisure051G5.traits[record.trait]);
-     uiMeter052A(body,"社交滿足",record.social,"#9bcf8b");
-     uiLine052A(body,"聊天次數",record.chats);
-    }
+  line(summary,"平均快樂",mean(0).toFixed(1)+"%");
+  line(summary,"平均恐懼",mean(1).toFixed(1)+"%");
+  line(summary,"平均信任",mean(2).toFixed(1)+"%");
+  line(summary,"平均安全感",mean(6).toFixed(1)+"%");
+  line(summary,"平均個人信仰",mean(7).toFixed(1)+"%");
+
+  line(summary,"感到害怕",records.filter(q=>q.values[1]>=55).length+" 人");
+  line(summary,"感到憤怒",records.filter(q=>q.values[4]>=60).length+" 人");
+  line(summary,"受傷村民",records.filter(q=>q.p.agent.health<100).length+" 人");
+
+  section(details,"❤️ 個人精神狀態");
+
+  line(details,"當前心情",moodEmotion052(r));
+  line(details,"對神明的看法",opinionEmotion052(r));
+  line(details,"實際健康",person.agent.health.toFixed(1)+"%");
+
+  bar(details,person.agent.health,"#df8f82");
+
+  r.values.forEach((n,i)=>{
+   line(details,emotion052.icons[i]+" "+emotion052.labels[i],n.toFixed(1)+"%");
+   bar(details,n,emotion052.colors[i]);
+  });
+
+  section(details,"🖐️ 神明互動記錄");
+  line(details,"被神明拋擲",r.counts.throws+" 次");
+  line(details,"接受治療",r.counts.heals+" 次");
+  line(details,"受到神罰",r.counts.thunder+" 次");
+
+  function memories(title,list,limit){
+   section(details,title+" · "+list.length);
+
+   if(!list.length){
+    const tip=document.createElement("div");
+    tip.style.cssText="font-size:12px;color:#a9c4ac";
+    tip.textContent="尚未有相關記憶。";
+    details.appendChild(tip);
+    return;
    }
 
-   uiFold052A(body,"👥 村莊社交統計",
-    subset("social","summary"),"social");
+   for(const m of list.slice(0,limit)){
+    const box=document.createElement("div");
+    box.style.cssText="padding:9px 10px;background:#0c231a88;border-left:2px solid #bca56e88;margin:8px 0;border-radius:5px;font-size:12px;line-height:1.7";
+
+    const time=document.createElement("div");
+    time.style.color="#a9bea4";
+
+    const hh=String(Math.floor(m.minute/60)).padStart(2,"0");
+    const mm=String(m.minute%60).padStart(2,"0");
+
+    time.textContent=(m.relative?"情緒紀元 ":"遊戲日序 ")+m.day+
+     " · "+hh+":"+mm;
+
+    const text=document.createElement("div");
+    text.style.color="#ecdcbb";
+    text.textContent=m.text;
+
+    const effects=document.createElement("div");
+    effects.style.cssText="color:#9bcab5;font-size:11px";
+
+    effects.textContent=m.changes.map((n,i)=>
+     Math.abs(n)>=.1?emotion052.labels[i]+
+      (n>0?"+":"")+n:""
+    ).filter(Boolean).join(" · ");
+
+    box.append(time,text,effects);
+    details.appendChild(box);
+   }
   }
 
-  if(ui.tab===3){uiEmotion052A(body,r);personalPanelFaith052C(body,r);}
-  if(ui.tab===4)uiMemories052A(body,r);
-
-  if(influence052A.error){
-   body.appendChild(uiNode052A("div",
-    "font-size:11px;color:#e9ad82;margin:8px 0",
-    "互動提示："+influence052A.error
-   ));
-  }
+  memories("⭐ 重要記憶",r.important,5);
+  memories("📖 日常記憶",r.daily,6);
 
   if(emotion052.error){
-   body.appendChild(uiNode052A("div",
-    "font-size:11px;color:#e9ad82;margin:8px 0",
-    "情緒提示："+emotion052.error
-   ));
+   const warning=document.createElement("div");
+   warning.style.cssText="font-size:11px;color:#efb18e;line-height:1.7;margin-top:10px";
+   warning.textContent="情緒系統提示："+emotion052.error;
+   details.appendChild(warning);
   }
-
-  if(parent)parent.scrollTop=scroll;
  }
 
+ syncEmotion052();
 
-// DIVINITY_WITNESS_052B
 
- const witness052B={
-  next:1,
-  events:[],
-  records:new Map(),
+// DIVINITY_DIVINE_INFLUENCE_052A
+
+ const influence052A={
+  time:0,
+  hover:null,
+  dwell:0,
+  reacted:false,
+  cooldown:new Map(),
+  icons:new Map(),
+  textures:new Map(),
+  gifts:new WeakMap(),
   error:"",
-  visibleTest:0,
-  blocked:0,
-  bar:null,
-  active:new Map(),
-  newsMode:false,
-  newsPage:0
+  tab:0,
+  memoryType:"important",
+  page:0,
+  selectedId:null,
+  nav:null,
+  openSections:new Set(),
+  cuts:[],
+  lastPerson:null
  };
 
- const witnessDefs052B={
-  heal:{label:"治療",radius:16,delta:[2,0,3,4,0,0,2,1]},
-  thunder:{label:"以雷電傷害",radius:24,delta:[-4,10,-6,0,5,3,-7,1]},
-  throw:{label:"拋擲",radius:19,delta:[-3,8,-5,0,4,2,-5,0]}
- };
+ const iconRoot052A=new THREE.Group();
+ iconRoot052A.name="Villager reactions 052A";
+ scene.add(iconRoot052A);
 
- function witnessRecord052B(p){
-  let r=witness052B.records.get(p);
-  if(!r){
-   r={known:new Map(),news:[]};
-   witness052B.records.set(p,r);
+ function reactionTexture052A(icon){
+  if(influence052A.textures.has(icon)){
+   return influence052A.textures.get(icon);
   }
-  return r;
- }
 
- function witnessName052B(p,viewer){
-  if(!p)return "一名村民";
-  if(viewer&&p.tribe!==viewer.tribe)return "另一部族的村民";
-  return String(p.name||("村民 "+p.id)).slice(0,50);
- }
-
- function bondWitness052B(a,b){
-   if(!a||!b||a.tribe!==b.tribe)return 0;
-   const x=leisure051G5.records.get(a);
-   const y=leisure051G5.records.get(b);
-   if(!x||!y||x.id==null||y.id==null)return 0;
-   const n=score051G5(x.id,y.id);
-   return Number.isFinite(n)?Math.max(0,Math.min(100,n)):0;
-   }
-
- function friendWeight052B(score){
-  return score>=80?1.7:
-   score>=60?1.45:
-   score>=35?1.2:
-   score>=20?1:
-   score>=10?.8:.65;
- }
-
- function awakeWitness052B(p){
-  const a=p?.agent;
-
-  return !!(a&&a.g&&a.g.visible&&
-   a.health>0&&!a.grabbed046&&!a.recovering047&&
-   !a.sleeping051G3&&!homeRecord051G3(p)?.inside);
- }
-
- const witnessRay052B=new THREE.Raycaster();
- const witnessA052B=new THREE.Vector3();
- const witnessB052B=new THREE.Vector3();
- const witnessDir052B=new THREE.Vector3();
-
- function lineWitness052B(a,b){
-  a.agent.g.getWorldPosition(witnessA052B);
-  b.agent.g.getWorldPosition(witnessB052B);
-
-  witnessA052B.y+=1.25;
-  witnessB052B.y+=1.05;
-
-  witnessDir052B.subVectors(witnessB052B,witnessA052B);
-  const distance=witnessDir052B.length();
-
-  if(distance<1.2)return true;
-
-  witnessDir052B.normalize();
-  witnessRay052B.set(witnessA052B,witnessDir052B);
-  witnessRay052B.near=.38;
-  witnessRay052B.far=Math.max(.4,distance-.45);
-
-  const ignore=new Set(civ051.people.map(p=>p.agent.g));
-  ignore.add(iconRoot052A);
-  ignore.add(villageRoot051G6);
-
-  witness052B.visibleTest++;
-
-  const hits=witnessRay052B.intersectObjects(scene.children,true);
-
-  for(const hit of hits){
-   const mesh=hit.object;
-
-   if(!mesh.isMesh||mesh.isSprite||!mesh.visible)continue;
-
-   let root=mesh,skip=false;
-
-   while(root){
-    if(ignore.has(root)||root.visible===false){
-     skip=true;
-     break;
-    }
-    root=root.parent;
-   }
-
-   if(skip)continue;
-
-   const mat=Array.isArray(mesh.material)?
-    mesh.material[hit.face?.materialIndex||0]:mesh.material;
-
-   if(!mat||mat.visible===false||
-      mat.transparent&&mat.opacity<.86||
-      mat.
+  const canvas=document.createElement("can

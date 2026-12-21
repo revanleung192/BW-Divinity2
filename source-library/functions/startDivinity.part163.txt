@@ -1,160 +1,116 @@
-dWood++;
-
-   supply053A.handCandidates.delete(item);
-
-   refreshSupplyVisual053A(site);
-
-   notify("🪵 神之手已向住宅工地提供木材 +1");
-  }
- }
-
- function updateSupply053A(dt){
- try{divinity100B06().tick(dt)}catch(e){if(!divinity100B06.warned){divinity100B06.warned=true;console.warn("DIVINITY B06",e)}}
-try{divinity100B05().tick(dt)}catch(e){if(!divinity100B05.warned){divinity100B05.warned=true;console.warn("DIVINITY B05",e)}}
-
- try{divinity100B04().tick(dt)}catch(err100B04){if(!divinity100B04.uiWarned){divinity100B04.uiWarned=true;console.warn("DIVINITY B04 UI",err100B04)}}
-
-  if(state.paused||(document.hidden&&!living096?.active)||
-     !Number.isFinite(dt)||dt<=0||
-     typeof memory050!=="undefined"&&memory050?.open)return;
-
-  if(!home051G3.ready)return;
-
-  const step=Math.min(.15,dt);
-  supply053A.clock+=step;
-
-  try{
-   trackHandSupply053A();
-
-   for(let tribe=0;tribe<2;tribe++){
-    syncSupplySite053A(tribe);
-   }
-
-   for(const [p,j] of Array.from(supply053A.jobs)){
+6Construction';
+  box.style.cssText='border-top:1px solid #58747d;margin-top:13px;padding-top:12px';
+  const title=document.createElement('strong');
+  title.textContent='木材儲備快捷政策';
+  title.style.cssText='display:block;color:#ebcf93;margin-bottom:7px;font-size:13px';
+  box.append(title);
+  const buttons=document.createElement('div');
+  buttons.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:5px';
+  for(const n of [0,12,24,36,48,60]){
+   const btn=document.createElement('button');
+   btn.type='button';
+   btn.textContent=n===0?'自由使用':n+' 木材';
+   btn.style.cssText='height:auto;width:auto;min-width:0;padding:8px 3px;font-size:12px;background:#294d57;color:#f3ddb2;border:1px solid #56808b;border-radius:6px;cursor:pointer';
+   btn.onclick=e=>{
+    e.stopPropagation();
     try{
-     updateCarrier053A(p,j,step);
-    }catch(e){
-     cancelSupply053A(p,true);
-     supply053A.errors[j.tribe]=String(e.message||e);
-     console.warn("Construction carrier",e);
-    }
-   }
-
-   acceptHandSupply053A(step);
-
-   supply053A.timer+=step;
-
-   if(supply053A.timer>=.85){
-    supply053A.timer=0;
-
-    const tribe=supply053A.turn;
-    supply053A.turn=1-tribe;
-
-    if(!grab046.held&&!force047.flight){
-     assignSupply053A(tribe);
-    }
-   }
+     const core=divinity100B04();
+     const old=core.readB05();
+     core.writeB05({reserve:n,paused:old.paused});
+     core.refreshB05();
+     refresh();
+    }catch(err){console.warn('DIVINITY B06 reserve',err)}
+   };
+   buttons.append(btn);
+  }
+  box.append(buttons);
+  panelInfo=document.createElement('div');
+  panelInfo.style.cssText='white-space:pre-line;line-height:1.65;font-size:12px;color:#a8d8c5;margin-top:10px';
+  box.append(panelInfo);
+  const note=document.createElement('div');
+  note.textContent='B06 · 用餐位置密度分配已載入';
+  note.style.cssText='font-size:11px;color:#8eb8c6;margin:8px 0';
+  box.append(note);
+  parent.append(box);
+  refresh();
+ }
+ function tick(dt){
+  if(!Number.isFinite(dt)||dt<=0)return;
+  lastMount+=dt;
+  if(lastMount<.5)return;
+  lastMount=0;
+  try{
+   if(!panelInfo?.isConnected)mount();
+   if(panelInfo?.offsetParent!==null&&panelInfo)refresh();
   }catch(e){
-   const message=String(e.message||e);
-
-   if(supply053A.errors[0]!==message){
-    console.warn("Construction logistics",e);
+   if(!tick.warned){
+    tick.warned=true;console.warn('DIVINITY B06 UI',e);
    }
-
-   supply053A.errors[0]=message;
   }
  }
-
- function supplyOverview053A(nodes,line,text,plan){
-  const site=supply053A.sites[0];
-  const stock=civ051.stocks[0];
-  const type=expansion053.types.house;
-
-  const wood=site?.wood||0;
-  const stone=site?.stone||0;
-
-  const workers=civ051.people.filter(p=>
-   p.tribe===0&&p.job===4
-  );
-
-  const assigned=Array.from(supply053A.jobs.values())
-   .filter(j=>j.tribe===0);
-
-  const inWood=assigned.filter(j=>
-   j.loaded&&j.kind==="wood").length;
-
-  const inStone=assigned.filter(j=>
-   j.loaded&&j.kind==="stone").length;
-
-  text("📦 工地建築材料");
-
-  if(plan&&plan.stage==="preview"&&!supply053A.early){
-   const start=uiButton052A("🏗️ 提前籌備住宅材料",()=>{
-    if(expansion053.plans[0]!==plan)return;
-
-    supply053A.early=true;
-
-    syncSupplySite053A(0);
-    drawMarker053(0);
-
-    notify("🏗️ 已開啟我方住宅提前籌備");
-    renderLife051G();
-   });
-
-   start.style.width="100%";
-   start.style.margin="9px 0";
-   nodes.push(start);
+ return {choose,tick};
+}
+function divinity100B06(){
+ if(!divinity100B06.instance)divinity100B06.instance=runtimeB06();
+ return divinity100B06.instance;
+}
+function divinity100B05(){
+ if(!divinity100B05.instance){
+ divinity100B05.instance=(function extensionB05(opt,economy,normalize){
+ 'use strict';
+ let buffer=false,manual=false,latch=false;
+ let clock=0,acc=0;
+ let statusNode=null,estimateNode=null,bufferButton=null,housingButton=null;
+ let lastReserve=null;
+ const claims=new Map();
+ function core(){
+  return divinity100B04();
+ }
+ function block(t,wood,reserve,paused){
+  if(t!==0)return false;
+  if(reserve!==lastReserve){
+   latch=false;lastReserve=reserve;
   }
-
-  if(supply053A.early){
-   text("已啟用提前籌備住宅材料","#e9ca86");
-
-   if(plan?.stage==="preview"&&!lockedBuild053B(0)){
-    const stop=uiButton052A("取消提前籌備及退回材料",()=>{
-     if(lockedBuild053B(0))return;
-if(!confirm("取消提前籌備？工地及運送中的材料將退回中央倉庫。"))return;
-
-     supply053A.early=false;
-
-     releaseSite053A(0);
-     drawMarker053(0);
-
-     renderLife051G();
-    });
-
-    stop.style.width="100%";
-    stop.style.margin="8px 0";
-    nodes.push(stop);
-   }
-  }
-
-  text(supply053A.status[0],"#b9dcae");
-
-  line("🪵 已交付木材",wood+" / "+type.wood);
-
-  const meter=uiNode052A("div","");
-
-  uiMeter052A(meter,"📦 材料總進度",
-   wood/type.wood*100,"#d6b16e"
-  );
-
-  nodes.push(meter);
-
-  line("👨 搬運工",workers.length+" 人");
-  line("前往倉庫",assigned.filter(j=>!j.loaded).length+" 人");
-  line("運送中木材",inWood+" 根");
-
-  line("🖐️ 神之手協助",
-   (site?.handWood||0)+" 次");
-
-  line("🏛️ 倉庫木材",Math.floor(stock.wood)+" 根");
-
-  const mw=Math.max(0,type.wood-wood-inWood-Math.floor(stock.wood));
-  const ms=Math.max(0,type.stone-stone-inStone-Math.floor(stock.stone));
-
-  if(mw){
-   text("尚需採集 "+mw+" 木材。","#e4b47e");
-  }else if(wood===type.wood){
-   text("✅ 所需建築材料已全部交付。","#a9db9c");
-  }else{
-   t
+  const decision=economy(t,wood,reserve,paused,buffer,latch);
+  latch=decision.latch;
+  return decision.blocked;
+ }
+ function pauseAuto(t){
+  if(!opt.housing||!manual||t!==0)return false;
+  try{
+   return !expansion053.plans[0]&&!supply053A.sites[0]&&!build053B.projects[0];
+  }catch(e){return false}
+ }
+ function save(){
+  const old=core().readB05();
+  return normalize({
+   version:1,reserve:old.reserve,paused:old.paused,
+   buffer,manual,latch
+  },opt.housing);
+ }
+ function restore(data){
+  const d=normalize(data,opt.housing);
+  buffer=d.buffer;manual=d.manual;latch=d.latch;
+  lastReserve=d.reserve;
+  claims.clear();clock=0;acc=0;
+  core().writeB05(d);
+  refresh();
+ }
+ function button(parent,fn){
+  const b=document.createElement('button');
+  b.type='button';
+  b.style.cssText='display:block;width:100%;height:auto;margin:7px 0;padding:9px 8px;border:1px solid #50737e;border-radius:7px;background:#244550;color:#f2deaf;cursor:pointer;font:13px Microsoft JhengHei,sans-serif;line-height:1.5';
+  b.onclick=e=>{
+   e.stopPropagation();
+   try{fn();refresh()}catch(err){console.warn('DIVINITY B05',err)}
+  };
+  parent.append(b);
+  return b;
+ }
+ function mount(){
+  const panel=document.getElementById('divinityB04Panel');
+  if(!panel||document.getElementById('divinityB05Policies'))return;
+  const box=document.createElement('div');
+  box.id='divinityB05Policies';
+  box.style.cssText='margin-top:15px;border-top:1px solid #57717a;padding-top:13px';
+  const title=document.createElemen

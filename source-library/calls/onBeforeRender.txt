@@ -1,7 +1,7 @@
 Function: onBeforeRender
 File ID: onBeforeRender
 Kind: FunctionExpression
-Lines: 14665-14708
+Lines: 15365-15408
 Parent: startDivinity
 Bytes: 1152
 Parts: 1

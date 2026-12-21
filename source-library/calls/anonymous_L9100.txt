@@ -1,0 +1,13 @@
+Function: anonymous_L9100
+File ID: anonymous_L9100
+Kind: ArrowFunctionExpression
+Lines: 9100-9100
+Parent: packBatch050
+Bytes: 23
+Parts: 1
+
+Direct call names:
+.toFixed
+Number
+
+Possible callers by name:

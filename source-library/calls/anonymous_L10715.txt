@@ -1,0 +1,12 @@
+Function: anonymous_L10715
+File ID: anonymous_L10715
+Kind: ArrowFunctionExpression
+Lines: 10715-10715
+Parent: validateCiv051
+Bytes: 35
+Parts: 1
+
+Direct call names:
+.isInteger
+
+Possible callers by name:

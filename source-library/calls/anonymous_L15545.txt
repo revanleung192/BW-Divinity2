@@ -1,0 +1,11 @@
+Function: anonymous_L15545
+File ID: anonymous_L15545
+Kind: ArrowFunctionExpression
+Lines: 15545-15545
+Parent: renderTimber051G1
+Bytes: 25
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

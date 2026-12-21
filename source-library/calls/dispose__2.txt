@@ -1,0 +1,18 @@
+Function: dispose
+File ID: dispose__2
+Kind: FunctionDeclaration
+Lines: 27428-27432
+Parent: buildHouseStages053B
+Bytes: 112
+Parts: 1
+
+Direct call names:
+.dispose
+.values
+
+Possible callers by name:
+addTemporary
+clearMode
+perform
+shutdown
+tick

@@ -1,0 +1,13 @@
+Function: anonymous_L5975
+File ID: anonymous_L5975
+Kind: ArrowFunctionExpression
+Lines: 5975-5982
+Parent: startDivinity
+Bytes: 126
+Parts: 1
+
+Direct call names:
+.setSize
+.updateProjectionMatrix
+
+Possible callers by name:

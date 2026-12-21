@@ -1,7 +1,7 @@
 Function: createLife051G
 File ID: createLife051G
 Kind: FunctionDeclaration
-Lines: 13797-13811
+Lines: 14497-14511
 Parent: startDivinity
 Bytes: 277
 Parts: 1
@@ -10,5 +10,5 @@ Direct call names:
 position051G
 
 Possible callers by name:
-anonymous_L13815
-anonymous_L13890
+anonymous_L14515
+anonymous_L14590

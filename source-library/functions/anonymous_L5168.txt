@@ -1,0 +1,6 @@
+o=>{
+   if(o.geometry)gs.add(o.geometry);
+   if(o.material){
+    for(const m of Array.isArray(o.material)?o.material:[o.material])ms.add(m);
+   }
+  }

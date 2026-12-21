@@ -1,7 +1,7 @@
 Function: ghost
 File ID: ghost
 Kind: FunctionDeclaration
-Lines: 23765-23787
+Lines: 24465-24487
 Parent: installDivineHousing090
 Bytes: 720
 Parts: 1

@@ -1,0 +1,11 @@
+Function: anonymous_L28403
+File ID: anonymous_L28403
+Kind: ArrowFunctionExpression
+Lines: 28403-28403
+Parent: overviewVillage058
+Bytes: 17
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

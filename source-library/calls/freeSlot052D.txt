@@ -1,7 +1,7 @@
 Function: freeSlot052D
 File ID: freeSlot052D
 Kind: FunctionDeclaration
-Lines: 22298-22308
+Lines: 22998-23008
 Parent: startDivinity
 Bytes: 244
 Parts: 1
@@ -11,4 +11,4 @@ Direct call names:
 .hypot
 
 Possible callers by name:
-anonymous_L22368
+anonymous_L23068

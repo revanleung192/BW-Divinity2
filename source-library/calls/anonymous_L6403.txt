@@ -1,0 +1,12 @@
+Function: anonymous_L6403
+File ID: anonymous_L6403
+Kind: ArrowFunctionExpression
+Lines: 6403-6403
+Parent: endGrab046
+Bytes: 23
+Parts: 1
+
+Direct call names:
+.dispose
+
+Possible callers by name:

@@ -1,3 +1,4 @@
+p)*sign)*move;
    a.legs[i].position.y=1.37-.59*rest;
    a.legs[i].rotation.x=step*(.36+.23*run)-1.32*rest;
    a.knees[i].rotation.x=.47*lift+1.32*rest;
@@ -132,6 +133,4 @@ function chooseTarget(a){
    z:home.z+Math.cos(angle)*range
   };
 
-  const id=nearestCell(p.x,p.z,a.radius);
-
-  if
+  const id=nearestCell(p.x,p.z,a

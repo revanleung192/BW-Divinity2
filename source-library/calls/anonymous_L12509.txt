@@ -1,0 +1,12 @@
+Function: anonymous_L12509
+File ID: anonymous_L12509
+Kind: ArrowFunctionExpression
+Lines: 12509-12511
+Parent: deliverWood051B
+Bytes: 57
+Parts: 1
+
+Direct call names:
+.dispose
+
+Possible callers by name:

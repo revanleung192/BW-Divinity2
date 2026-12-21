@@ -1,4 +1,4 @@
-Text').textContent='無法載入 Three.js，請檢查網絡'">
+ntById('loadingText').textContent='無法載入 Three.js，請檢查網絡'">
 </script>
 
 <script>
@@ -164,4 +164,4 @@ function livingWorld096(){
  }
  bg.start=function(){
   document.addEventListener("visibilitychange",visibility);
-  window.addEventList
+  wind

@@ -1,0 +1,5 @@
+function pointerMove(e){
+  if(!mode)return;
+  if(!isCanvas(e)){pointerKnown=false;point=null;return;}
+  pointerKnown=true;lastX=e.clientX;lastY=e.clientY;
+ }

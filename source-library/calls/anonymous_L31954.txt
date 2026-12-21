@@ -1,0 +1,12 @@
+Function: anonymous_L31954
+File ID: anonymous_L31954
+Kind: ArrowFunctionExpression
+Lines: 31954-31956
+Parent: snapshotGenerations054B
+Bytes: 53
+Parts: 1
+
+Direct call names:
+.map
+
+Possible callers by name:

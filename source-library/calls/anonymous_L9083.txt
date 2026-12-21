@@ -1,0 +1,12 @@
+Function: anonymous_L9083
+File ID: anonymous_L9083
+Kind: ArrowFunctionExpression
+Lines: 9083-9085
+Parent: worldFingerprint050
+Bytes: 63
+Parts: 1
+
+Direct call names:
+.round
+
+Possible callers by name:

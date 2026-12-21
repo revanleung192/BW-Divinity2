@@ -1,0 +1,15 @@
+Function: anonymous_L12138
+File ID: anonymous_L12138
+Kind: ArrowFunctionExpression
+Lines: 12138-12142
+Parent: statsLogistics051A
+Bytes: 186
+Parts: 1
+
+Direct call names:
+.has
+.hypot
+isLooseFood051A
+owner051A
+
+Possible callers by name:

@@ -1,0 +1,14 @@
+(p,i)=>{
+   const r=witnessRecord052B(p);
+   const saved=data?.people?.[i];
+
+   if(!saved)return;
+
+   r.known=new Map(saved.known.map(k=>[k.id,{hops:k.hops}]));
+
+   r.news=saved.news.map(n=>({
+    ...n,
+    time:{...n.time},
+    changes:n.changes.slice()
+   }));
+  }

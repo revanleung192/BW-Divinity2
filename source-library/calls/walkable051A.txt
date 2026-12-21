@@ -1,7 +1,7 @@
 Function: walkable051A
 File ID: walkable051A
 Kind: FunctionDeclaration
-Lines: 10217-10230
+Lines: 10917-10930
 Parent: startDivinity
 Bytes: 413
 Parts: 1

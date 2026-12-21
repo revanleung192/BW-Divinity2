@@ -1,146 +1,138 @@
-ick",event=>{
-    if(event.target===dlg)dlg.remove();
-  });
-  document.body.appendChild(dlg);
-  render();
-  head.querySelector("button").focus();
-  const tick=setInterval(()=>{
-    if(!dlg.isConnected||e!==getEconomy055C()||
-      typeof memory050!=="undefined"&&memory050?.open){
-      clearInterval(tick);
-      if(dlg.isConnected)dlg.remove();
-      return;
+住宅":
+      "住宅建材齊備，需要建築工");
     }
-    render();
-  },700);
+    if(s.planned&&s.porters===0&&
+      ((m.needWood>0&&s.resources.wood>=1)||
+       false)){
+      add(4,82,"住宅工程等待搬運");
+    }
+    if(m.missingWood>0){
+      add(1,65+15*Math.min(1,m.missingWood/12),"住宅木材不足");
+    }else if(s.resources.wood<m.targetWood){
+      add(1,20+30*(1-s.resources.wood/m.targetWood),"補充木材儲備");
+    }
+    
+  }
+  return list.sort((a,b)=>b.score-a.score||a.job-b.job);
 }
 
-function quotaPanel056A(root,info){
-  const q=quotaState056A();
-  const b=document.createElement("button");
-  b.type="button";
-  b.textContent="🏘️ 管理村莊職業人數";
-  b.style.cssText="display:block;width:100%;cursor:pointer;"+
-    "padding:11px;margin:8px 0;border-radius:8px;"+
-    "background:linear-gradient(115deg,#a88650,#e4c48a);"+
-    "border:1px solid #dfbc7f;font-weight:bold;color:#142923;font-size:13px";
-  b.onclick=event=>{
-    event.stopPropagation();
-    quotaOpen056A();
-  };
-  root.appendChild(b);
-    populationButton056BP1(root);
-  if(q.active){
-    const n=quotaPeople056A().length;
-    const total=q.target.reduce((a,b)=>a+b,0);
-    info(root,"👑 玩家指定職業配置"+
-      "\n正式工作人口："+n+" 人"+
-      "\n職業目標："+total+" 人"+
-      "\n預留空缺："+Math.max(0,total-n)+" 人",
-      "#e9cf98");
-  }
+function ensureAdaptive055D(e){
+  if(!e.cooldown055D)e.cooldown055D=new Map();
+  if(!e.started055D)e.started055D=new Map();
 }
 
+function adaptivePanel055D(root,fold,info,s,e){
+  const t=trend055D(0);
+  const rows=scores055D(0,s);
+  const list=Array.from(e.temporary.values()).filter(r=>r.tribe===0);
+  const capacity=limit055D(s.people.length);
+  const signed=value=>value===null?"資料不足":
+    (value>0?"+":"")+value.toFixed(2)+"／日";
 
-function adjustWork055C(tribe){
-    if(tribe===0&&quotaState056A().active)return;
-  const e=getEconomy055C();
-  ensureAdaptive055D(e);
-  const hour=hour051();
-  if(hour<7||hour>=18)return;
-  const now=timeEconomy055C();
-  if(!Number.isFinite(now))return;
+  const trends=fold("📈 經濟趨勢及預測","trend055D");
+  info(trends,
+    "近 3 日糧食平均："+signed(t.food3)+
+    "\n近 7 日糧食平均："+signed(t.food7)+
+    "\n近 3 日木材平均："+signed(t.wood3)+
+    ""
+  );
 
-  for(const [id,until] of e.cooldown055D){
-    if(until<=now||until>now+24)e.cooldown055D.delete(id);
+  const delta=t.food3;
+  let forecast="需要至少 3 日完整結餘。";
+  if(s.resources.food<=0&&s.daily>0){
+    forecast="目前糧食已耗盡。";
+  }else if(delta!==null){
+    forecast=delta<0?
+      "按近期淨消耗估算：約 "+
+      (s.resources.food/-delta).toFixed(1)+" 日後耗盡。":
+      "近期糧食淨變化非負，暫無下降趨勢。";
   }
+  info(trends,forecast,"#e9c68d");
+  info(trends,"估算以每日淨變化為基礎，包含生產及消耗，不保證未來收成。","#93b4b9");
+  root.appendChild(trends);
 
+  const decisions=fold("🧠 文明自主決策","decisions055D");
+  info(decisions,"目前建議政策："+policy055D(s)+
+    "\n管理模式："+(e.enabled[0]?"自主調配":"手動管理")+
+    "\n正式工作名冊："+s.people.length+" 人"+
+    "\n臨時支援："+list.length+" / "+capacity+
+    "\n普通村民："+s.citizens+" 人"
+  );
+
+  for(const row of rows){
+    info(decisions,
+      jobs051[row.job].name+" · 需求 "+row.score+" / 100"+
+      "\n原因："+row.reason,
+      row.score>=90?"#f0aa82":"#d7dba1"
+    );
+  }
+  if(!rows.length)info(decisions,"目前沒有額外支援需求。");
+  if(!e.enabled[0])info(decisions,"目前只提供建議，不會自動新增調配。","#b5c9d6");
+  else if(s.citizens===0&&rows.length)
+    info(decisions,"普通村民不足，暫時未能增加支援人手。","#efae80");
+  root.appendChild(decisions);
+}
+
+function jobDemand055C(tribe){
   const s=economicStats055C(tribe);
-  const limit=limit055D(s.people.length);
-  const crisis=s.status.days<2;
-
-  for(const [id,r] of Array.from(e.temporary)){
-    if(r.tribe!==tribe)continue;
-    const p=civ051.people.find(q=>q.id===id);
-    if(!p||p.tribe!==tribe||p.job!==r.job){
-      e.temporary.delete(id);
-      e.started055D.delete(id);
-    }
-  }
-
-  let active=Array.from(e.temporary.values())
-    .filter(r=>r.tribe===tribe);
-  for(const r of active){
-    const p=civ051.people.find(q=>q.id===r.id);
-    if(!p)continue;
-    const emergency=crisis&&r.job!==0;
-    const started=e.started055D.get(r.id);
-    const recent=Number.isFinite(started)&&
-      now>=started&&now-started<2;
-    if(e.enabled[tribe]&&!emergency&&active.length<=limit&&
-      (shouldKeep055C(r.job,s)||recent))continue;
-    if(!jobAvailable055C(p))continue;
-    if(setJob055C(p,r.original)){
-      e.temporary.delete(r.id);
-      e.started055D.delete(r.id);
-      e.cooldown055D.set(r.id,now+3);
-      e.adjustments[tribe]++;
-      if(tribe===0)notify("👥 "+lifeName054B(p)+" 已回復原有職業。");
-    }
-    return;
-  }
-
-  if(!e.enabled[tribe]||active.length>=limit)return;
-
   const rows=scores055D(tribe,s);
-  const choice=rows.find(row=>{
-    const count=active.filter(a=>a.job===row.job).length;
-    if(row.job===0){
-      const need=crisis?limit:Math.min(2,limit);
-      return count<need;
-    }
-    return count===0;
-  });
-  if(!choice)return;
-
-  const candidates=s.people.filter(p=>
-    p.job===7&&!e.temporary.has(p.id)&&
-    (crisis||!e.cooldown055D.has(p.id))&&
-    jobAvailable055C(p)
-  ).sort((a,b)=>b.energy-a.energy);
-  const p=candidates[0];
-  if(!p)return;
-
-  if(setJob055C(p,choice.job)){
-    e.temporary.set(p.id,{
-      id:p.id,tribe,original:7,job:choice.job,
-      day:getGeneration054B().day
-    });
-    e.started055D.set(p.id,now);
-    e.cooldown055D.delete(p.id);
-    e.adjustments[tribe]++;
-    if(tribe===0){
-      notify("👥 "+lifeName054B(p)+" 支援"+
-        jobs051[choice.job].name+"："+choice.reason+"。");
-    }
-  }
+  return rows.length?rows[0].job:-1;
 }
 
- function initializeEconomy055C(now){
-  const e=getEconomy055C();
+ function shouldKeep055C(job,s){
+  if(job===0)return s.status.days<5;
+  if(job===1)return s.resources.wood<s.materials.targetWood;
+  if(job===2)return false;
 
-  e.lastHour=now;
-  e.lastDay=Math.floor(now/24);
-
-  for(let tribe=0;tribe<2;tribe++){
-   e.baseline[tribe]=resourceEconomy055C(tribe);
+  if(job===4){
+   return s.planned&&
+    (s.materials.needWood>0);
   }
 
-  for(const c of lifeWorld054E().children){
-   childEconomy055C(c,now);
+  if(job===5){
+   const pr=build053B.projects[s.people[0]?.tribe??0];
+   return !!s.site&&!pr?.completed;
   }
 
-  e.initialized=true;
+  return false;
  }
 
- function update
+ // DIVINITY_QUOTAS_056A
+function quotaPeople056A(){
+  return civ051.people.filter(p=>p.tribe===0);
+}
+
+function quotaCounts056A(people){
+  const counts=Array(8).fill(0);
+  for(const p of people){
+    if(Number.isInteger(p.job)&&p.job>=0&&p.job<8)counts[p.job]++;
+  }
+  return counts;
+}
+
+function quotaState056A(){
+  const e=getEconomy055C();
+  if(!e.quota056A){
+    e.quota056A={
+      active:false,
+      target:quotaCounts056A(quotaPeople056A()).slice(0,7),
+      timer:0,
+      changes:0,
+      error:""
+    };
+  }
+  return e.quota056A;
+}
+
+function quotaTargets056A(target,n){
+  const total=target.reduce((a,b)=>a+b,0);
+  return [...target,Math.max(0,n-total)];
+}
+
+function quotaPlan056A(counts,target){
+  const shortages=[];
+  const excess=[];
+  for(let i=0;i<8;i++){
+    const diff=target[i]-counts[i];
+    if(diff>0)shortages.push({job:i,count:diff});
+    if(diff<0)excess.push({job:i,count:-d

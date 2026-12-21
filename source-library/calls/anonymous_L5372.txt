@@ -1,0 +1,14 @@
+Function: anonymous_L5372
+File ID: anonymous_L5372
+Kind: ArrowFunctionExpression
+Lines: 5372-5373
+Parent: checkSite
+Bytes: 108
+Parts: 1
+
+Direct call names:
+.hypot
+.isFinite
+Number
+
+Possible callers by name:

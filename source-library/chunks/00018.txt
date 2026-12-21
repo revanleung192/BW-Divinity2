@@ -1,4 +1,7 @@
-a.progressTime+=dt;
+ssTime=0;
+ }
+
+ a.progressTime+=dt;
 
  if(a.progressTime>1.7){
 
@@ -261,5 +264,4 @@ const domain070={
  current:new Float64Array(256).fill(65),
  target:new Float64Array(256).fill(65),
  previousTime:0,
- lastDraw:-Infinity,
- signature
+ lastDraw:-Infin

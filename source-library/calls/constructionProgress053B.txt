@@ -1,7 +1,7 @@
 Function: constructionProgress053B
 File ID: constructionProgress053B
 Kind: FunctionDeclaration
-Lines: 26771-26778
+Lines: 27471-27478
 Parent: startDivinity
 Bytes: 203
 Parts: 1

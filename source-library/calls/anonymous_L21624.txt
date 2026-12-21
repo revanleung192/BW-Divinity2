@@ -2,8 +2,8 @@ Function: anonymous_L21624
 File ID: anonymous_L21624
 Kind: ArrowFunctionExpression
 Lines: 21624-21624
-Parent: overviewFaith052C
-Bytes: 16
+Parent: uiMemories052A
+Bytes: 13
 Parts: 1
 
 Direct call names:

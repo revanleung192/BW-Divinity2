@@ -1,0 +1,11 @@
+function keyboard(e){
+  if(!mode||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.target?.isContentEditable||
+     /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||""))return;
+  if(e.code==="Escape"){
+   e.preventDefault();e.stopImmediatePropagation();cancel();
+  }else if(e.code==="KeyR"&&preview){
+   angle=(angle+Math.PI/4)%tau;
+   e.preventDefault();e.stopImmediatePropagation();
+  }
+ }

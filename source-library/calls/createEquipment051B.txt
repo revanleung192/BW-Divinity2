@@ -1,7 +1,7 @@
 Function: createEquipment051B
 File ID: createEquipment051B
 Kind: FunctionDeclaration
-Lines: 11828-11907
+Lines: 12528-12607
 Parent: startDivinity
 Bytes: 1940
 Parts: 1

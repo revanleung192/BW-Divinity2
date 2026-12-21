@@ -1,7 +1,7 @@
 Function: onAfterRender
 File ID: onAfterRender
 Kind: FunctionExpression
-Lines: 14710-14715
+Lines: 15410-15415
 Parent: startDivinity
 Bytes: 149
 Parts: 1

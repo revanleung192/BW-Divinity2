@@ -1,188 +1,173 @@
-top:8px";
-   div.textContent="住宅導航提示："+home051G3.error;
-   details.appendChild(div);
-  }
- }
+){
+  const stats=[0,1].map(()=>({
+   total:0,
+   mature:0,
+   young:0,
+   sapling:0,
+   juvenile:0,
+   stumps:0,
+   oldYoung:0,
+   ratio:1,
+   next:Infinity,
+   germination:Infinity
+  }));
 
- registerHomes051G3();
- allocateHomes051G3();
+  const young=new Set(nature048.youngTrees.map(t=>t.obstacle));
 
+  for(const o of obstacles){
+   if(o.type!=="tree")continue;
 
-// DIVINITY_DAILY_MEALS_051G4
+   let tribe;
 
- const meals051G4={
-  records:new Map(),
-  byAgent:new Map(),
-  day:-1,
-  stats:[null,null],
-  clock:0,
-  routeBudget:0,
-  refresh:false,
-  error:"",
-  initialized:false
- };
+   try{tribe=owner051A(o)}catch(e){continue}
 
- const mealRoot051G4=new THREE.Group();
- mealRoot051G4.name="Daily Meals 051G4";
- scene.add(mealRoot051G4);
+   if(tribe!==0&&tribe!==1)continue;
+   const village=villages051[tribe];
+   const warehouse=labor051B.warehouses[tribe];
 
- const mealGeo051G4={
-  bowl:new THREE.CylinderGeometry(.145,.079,.105,8),
-  grain:new THREE.DodecahedronGeometry(.1,0),
-  fish:new THREE.IcosahedronGeometry(.115,0),
-  tail:new THREE.ConeGeometry(.077,.13,4)
- };
+   if(!village||!warehouse)continue;
 
- const mealMat051G4={
-  bowl:new THREE.MeshStandardMaterial({color:0x97673e,flatShading:true}),
-  grain:new THREE.MeshStandardMaterial({color:0xe4c16a,flatShading:true}),
-  fish:new THREE.MeshStandardMaterial({color:0x87b8c1,flatShading:true}),
-  tail:new THREE.MeshStandardMaterial({color:0x5c8e9b,flatShading:true})
- };
+   if(Math.hypot(village.x-o.x,village.z-o.z)>29)continue;
+   if(Math.hypot(warehouse.x-o.x,warehouse.z-o.z)>27)continue;
 
- function mealStats051G4(){
-  return {
-   breakfast:0,lunch:0,dinner:0,emergency:0,
-   grain:0,fish:0,units:0,completed:0
-  };
- }
+   const s=stats[tribe];
+   s.total++;
 
- function mealDay051G4(){
-  return Math.max(0,Math.floor((Number(state.time)||0)/24));
- }
+   const key=treeKey051B(o);
+   const r=forest051G2.records.get(key);
 
- function mealSlot051G4(h){
-  if(h>=6&&h<7)return 0;
-  if(h>=12&&h<13)return 1;
-  if(h>=18&&h<19)return 2;
-  return -1;
- }
+   if(timber051G1.active.has(key)){
+    continue;
+   }
 
- function newMealRecord051G4(p,i){
-  return {
-   p,
-   id:p.id,
-   offset:((i*17+5)%21)/60,
-   mode:"idle",
-   slot:-1,
-   stamp:-1,
-   served:-1,
-   kind:null,
-   held:false,
-   model:null,
-   route:[],
-   target:null,
-   retry:0,
-   blocked:0,
-   attempts:0,
-   clock:0,
-   trip:0,
-   eatTime:0,
-   lastKind:"",
-   lastHour:-1,
-   lastDay:-1,
-   reason:"",
-   reserved:false
-  };
- }
+   if(!r){
+    if(young.has(o)){
+     s.oldYoung++;
+    }else if(!timber051G1.cut.has(key)){
+     s.mature++;
+    }
+    continue;
+   }
 
- function syncMeals051G4(){
-  const old=meals051G4.records;
-  const next=new Map(),byAgent=new Map();
+   if(r.age<1800){
+    s.stumps++;
+    s.germination=Math.min(s.germination,1800-r.age);
+    s.next=Math.min(s.next,1800-r.age+r.duration);
+   }else{
+    if(r.progress<.2)s.sapling++;
+    else if(r.progress<.5)s.young++;
+    else s.juvenile++;
 
-  civ051.people.forEach((p,i)=>{
-   const r=old.get(p)||newMealRecord051G4(p,i);
-   next.set(p,r);
-   byAgent.set(p.agent,r);
-  });
-
-  for(const [p,r] of old){
-   if(!next.has(p)&&r.model?.parent)r.model.parent.remove(r.model);
-  }
-
-  meals051G4.records=next;
-  meals051G4.byAgent=byAgent;
-  meals051G4.initialized=true;
- }
-
- function mealRecord051G4(p){
-  return meals051G4.records.get(p);
- }
-
- function mealBusy051G4(p){
-  const r=mealRecord051G4(p);
-  return !!r&&r.mode!=="idle";
- }
-
- function mealAgentBusy051G4(a){
-  const r=meals051G4.byAgent.get(a);
-  return !!r&&r.mode!=="idle";
- }
-
- function workBusy051G4(p){
-if(p?.agent?.construction053A)return true;
-
-  return logistics051A.workers.has(p)||
-   labor051B.workers.has(p)||
-   industry051C.workers.has(p);
- }
-
- function mealNight051G4(p){
-  if(p.agent.sleeping051G3)return true;
-
-  if(typeof homeRecord051G3==="function"){
-   const r=homeRecord051G3(p);
-   if(r&&typeof currentNight051G3==="function"){
-    return currentNight051G3(r);
+    s.next=Math.min(s.next,Math.max(0,1-r.progress)*r.duration);
    }
   }
 
-  const h=hour051();
-  return h>=21||h<5;
- }
+  for(let tribe=0;tribe<2;tribe++){
+   const s=stats[tribe];
 
- function mealUnavailable051G4(p){
-  const a=p.agent;
+   s.ratio=s.total?s.mature/s.total:1;
 
-  return !a||a.grabbed046||a.recovering047||
-   Number.isFinite(a.health)&&a.health<=0;
- }
-
- function foodModel051G4(kind){
-  const g=new THREE.Group();
-  g.name=kind==="fish"?"村民漁獲餐食":"村民穀物餐食";
-
-  if(kind==="fish"){
-   const fish=new THREE.Mesh(mealGeo051G4.fish,mealMat051G4.fish);
-   fish.scale.set(1.75,.76,.7);
-   g.add(fish);
-
-   const tail=new THREE.Mesh(mealGeo051G4.tail,mealMat051G4.tail);
-   tail.position.x=-.19;
-   tail.rotation.z=-Math.PI/2;
-   g.add(tail);
-  }else{
-   const bowl=new THREE.Mesh(mealGeo051G4.bowl,mealMat051G4.bowl);
-   g.add(bowl);
-
-   for(let i=0;i<3;i++){
-    const grain=new THREE.Mesh(mealGeo051G4.grain,mealMat051G4.grain);
-    grain.position.set((i-1)*.055,.067,i===1?.023:-.014);
-    grain.scale.set(.62,.46,.61);
-    g.add(grain);
+   if(s.total>=4){
+    if(s.ratio<.3)forest051G2.protection[tribe]=true;
+    else if(s.ratio>=.4)forest051G2.protection[tribe]=false;
+   }else{
+    forest051G2.protection[tribe]=false;
    }
   }
 
-  mealRoot051G4.add(g);
-  return g;
+  forest051G2.stats=stats;
  }
 
- function removeMealModel051G4(r){
-  if(r.model?.parent)r.model.parent.remove(r.model);
-  r.model=null;
+ function allowForest051G2(p){
+  const tribe=p?.tribe;
+
+  if(tribe!==0&&tribe!==1)return true;
+  const s=forest051G2.stats[tribe];
+
+  if(!s||s.total<4)return true;
+
+  if(forest051G2.protection[tribe])return false;
+
+  const interval=s.ratio<.4?12:s.ratio<.6?5:0;
+
+  if(interval<=0)return true;
+
+  if(forest051G2.clock<forest051G2.nextSearch[tribe]){
+   return false;
+  }
+
+  forest051G2.nextSearch[tribe]=forest051G2.clock+interval;
+  return true;
  }
 
- function drawMeal051G4(r){
-  if(r?.held){removeMealModel051G4(r);return;} /* warehouse095 */
+ function snapshotForest051G2(){
+  syncForest051G2();
 
-  
+  return {
+   version:1,
+   restored:forest051G2.restored.slice(),
+   protection:forest051G2.protection.slice(),
+   trees:Array.from(forest051G2.records,([key,r])=>({
+    key,
+    age:r.age,
+    progress:r.progress,
+    duration:r.duration
+   }))
+  };
+ }
+
+ function validateForest051G2(data){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.trees)||data.trees.length>20000||
+     !Array.isArray(data.restored)||data.restored.length!==2||
+     !data.restored.every(n=>Number.isSafeInteger(n)&&n>=0&&n<1e9)||
+     !Array.isArray(data.protection)||data.protection.length!==2||
+     !data.protection.every(n=>typeof n==="boolean")){
+   throw Error("森林再生存檔格式無效。");
+  }
+
+  const keys=new Set();
+
+  for(const r of data.trees){
+   if(!r||typeof r.key!=="string"||
+      !/^-?\d+:-?\d+$/.test(r.key)||r.key.length>50||
+      keys.has(r.key)||
+      !Number.isFinite(r.age)||r.age<0||r.age>1800.01||
+      !Number.isFinite(r.progress)||r.progress<0||r.progress>1||
+      !Number.isFinite(r.duration)||r.duration<1800||r.duration>7200||
+      (r.age<1799.99&&r.progress>.00001)){
+    throw Error("樹樁或樹苗生長資料無效。");
+   }
+
+   keys.add(r.key);
+  }
+  return true;
+ }
+
+ function restoreForest051G2(data){
+  validateForest051G2(data);
+
+  for(const r of forest051G2.records.values()){
+   if(r.decoration?.parent)r.decoration.parent.remove(r.decoration);
+  }
+
+  forest051G2.records.clear();
+  forest051G2.restored=data?.restored?.slice()||[0,0];
+  forest051G2.protection=data?.protection?.slice()||[false,false];
+  forest051G2.nextSearch=[0,0];
+  forest051G2.clock=0;
+  forest051G2.scan=0;
+  forest051G2.lastError="";
+
+  const saved=new Map((data?.trees||[]).map(r=>[r.key,r]));
+
+  syncForest051G2();
+
+  for(const [key,r] of forest051G2.records){
+   const old=saved.get(key);
+
+   if(old){
+    r.age=old.age;
+    r

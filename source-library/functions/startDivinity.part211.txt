@@ -1,123 +1,150 @@
-olicy055D(s){
-  const days=s.status.days;
-  return days<1?"🔴 緊急糧食應變":
-    days<2?"🟠 生存優先":
-    days<4?"🟡 糧食補充":"🟢 正常發展";
-}
+ursor:pointer;color:#e7cc96;font-size:12px;line-height:1.65"));
 
-function farmPressure100B09(tribe,s){
-  const result={
-   total:0,ripe:0,developing:0,lowWater:0,
-   nearRipe:0,harvestNow:0,remainingCrops:0,
-   averageHealth:0,
-   days:s.status.days,
-   urgent:s.status.days<2,
-   stable:s.status.days>=4
-  };
-  let healthTotal=0;
-  for(const f of farms){
-   if(!f||!ownFarm051B(f,tribe))continue;
-   const health=Number.isFinite(f.health)?
-    Math.max(0,Math.min(1,f.health)):0;
-   const picked=Math.min(24,Math.max(0,f.picked046?.size||0));
-   const available=24-picked;
-   result.total++;
-   healthTotal+=health;
-   result.remainingCrops+=available;
-   if(f.growth>=1){
-    result.ripe++;
-    result.harvestNow+=Math.round(18*health*available/24);
-   }else{
-    result.developing++;
-    if(f.growth>=.85&&available>0)result.nearRipe++;
-   }
-   if(Number.isFinite(f.water)&&f.water<.3)result.lowWater++;
+   d.open=s.open.has(key);
+
+   d.addEventListener("toggle",()=>{
+    if(d.open)s.open.add(key);
+    else s.open.delete(key);
+   });
+
+   return d;
   }
-  result.averageHealth=result.total?healthTotal/result.total:0;
-  return result;
- }
 
- function ledger100B16(stock,delivered,pending,loaded,cost,active){
- const remaining=active?Math.max(0,cost-delivered-loaded):0;
- const unreserved=active?Math.max(0,remaining-pending):0;
- const free=Math.max(0,stock-pending);
- const total=stock+delivered+loaded;
- const warnings=[];
- if([stock,delivered,pending,loaded,cost].some(
-  n=>!Number.isFinite(n)||n<0))warnings.push("木材數值異常");
- if(active&&delivered+pending+loaded>cost)
-  warnings.push("材料及預約超出住宅需求");
- if(pending+loaded>6)warnings.push("運輸預約超出6木材");
- if(pending>stock)warnings.push("待取貨超出庫存");
- if(!active&&(pending||loaded))warnings.push("沒有工地但仍有運輸");
- return {stock,delivered,pending,loaded,cost,remaining,
-  unreserved,free,total,warnings};
-}
-
- function logistics100B16(tribe,s){
-  const site=supply053A.sites[tribe];
-  let pending=0,loaded=0;
-  let stale=0;
-  for(const job of supply053A.jobs.values()){
-   if(job.tribe!==tribe||job.kind!=="wood")continue;
-   const amount=cargo093(job);
-   if(job.loaded)loaded+=amount;
-   else pending+=amount;
-   if(!site||job.site!==site)stale++;
+  function info(parent,value,color="#c6dbc3"){
+   parent.appendChild(element("div",value,
+    "padding:4px 3px;font-size:11px;line-height:1.8;"+
+    "white-space:pre-line;color:"+color));
   }
-  const result=ledger100B16(
-   civ051.stocks[tribe].wood,
-   site?.wood??0,pending,loaded,
-   expansion053.types.house.wood,!!site
+
+  const root=section("🌳 世代傳承及人口結構","root");
+
+  info(root,"🗓️ "+dateLife054B(g.day),"#e3c78f");
+  info(root,"👥 文明總人口："+p.actual+" 人");
+  info(root,"原有工作人口："+p.people.length+" 人");
+  info(root,"家庭人口："+p.children.length+" 人");
+
+  const bands=[
+   [0,3,"👶 嬰兒"],
+   [3,7,"🧒 幼童"],
+   [7,13,"👦 兒童"],
+   [13,18,"🧑 少年"],
+   [18,45,"👨 成年"],
+   [45,65,"🧔 中年"],
+   [65,80,"👴 老年"],
+   [80,Infinity,"🌳 高齡"]
+  ];
+
+  for(const [min,max,label] of bands){
+   const n=p.ages.filter(a=>a.age>=min&&a.age<max).length;
+   info(root,label+"："+n+" 人");
+  }
+
+  info(root,"平均年齡："+p.average.toFixed(1)+" 歲");
+
+  info(root,"🏠 住宅總容量："+p.capacity+" 人");
+  info(root,"懷孕預留："+p.births.length+" 個床位");
+  info(root,"預計住宅需求："+p.projected+" / "+p.capacity);
+
+  info(root,p.demand.label+" · "+
+   (p.capacity?(p.demand.rate*100).toFixed(1)+"%":"沒有住宅"),
+   "#edd19a"
   );
-  if(stale)result.warnings.push("發現舊工地運輸工作："+stale);
-  if(s.transitWood!==loaded)
-   result.warnings.push("經濟帳本與實際負重不符");
-  return result;
- }
 
- function reportCivilization100B10(tribe){
-  if(tribe!==0&&tribe!==1)return null;
-  const s=economicStats055C(tribe);
-  const site=supply053A.sites[tribe];
-  const project=build053B.projects[tribe];
-  return {
-   version:"B16-RC1",
-   daily:s.daily,
-   childCount:s.children.length,
-   logistics:logistics100B16(tribe,s),
-   tribe,
-   population:s.people.length,
-   foodDays:s.status.days,
-   wood:s.resources.wood,
-   agriculture:farmPressure100B09(tribe,s),
-   housing:{
-    hasSite:!!site,
-    deliveredWood:site?.wood||0,
-    reservedWood:site?reservedSupply053A(tribe,"wood"):0,
-    builders:s.builders,
-    porters:s.porters,
-    locked:lockedBuild053B(tribe),
-    projectMatches:!!site&&project?.site===site,
-    completed:!!project?.completed,
-    supplyStatus:supply053A.status[tribe]
-   },
-   jobPriority:scores055D(tribe,s)
-  };
- }
+  if(p.conflicts.length){
+   info(root,"⚠ "+p.conflicts.length+
+    " 間住宅有超額家庭床位，請留意住宅分配。","#f1aa7b");
+  }
 
-function cropForecast100B17(f){
- const values=[f.growth,f.health,f.water,f.ripe];
- if(!values.every(Number.isFinite))return null;
- let growth=Math.max(0,Math.min(1,f.growth));
- let health=Math.max(0,Math.min(1,f.health));
- let water=Math.max(.15,Math.min(1,f.water));
- let ripe=Math.max(0,f.ripe);
- let mature=growth>=1?0:null;
- const available=Math.max(0,24-Math.min(24,f.picked046?.size||0));
- const now=growth>=1?Math.round(18*health*available/24):0;
- let harvest=null,amount=0;
- for(let tick=1;tick<=1000;tick++){
-  const dt=.5;
-  water=Math.max(.15,water-dt*.0035);
-  health=Math.min(1,healt
+  const families=section("🌳 家庭族譜","families");
+
+  const married=Array.from(g.relations.values()).filter(r=>
+   r.status===2&&personLife054B(r.a)?.tribe===0
+  );
+
+  for(const relation of married){
+   const parents=familyParents054E(relation);
+   if(!parents)continue;
+
+   const list=p.children.filter(c=>c.family===relation.family)
+    .sort((a,b)=>a.bornDay-b.bornDay);
+
+   const group=section(
+    "家庭 "+relation.family+" · "+(list.length+2)+" 人",
+    "family"+relation.family
+   );
+
+   const father=parents.father,mother=parents.mother;
+
+   info(group,
+    "👨 "+lifeName054B(father)+"　"+
+    currentAge054B(lifeRecord054B(father))+" 歲"+
+    "\n❤️"+
+    "\n👩 "+lifeName054B(mother)+"　"+
+    currentAge054B(lifeRecord054B(mother))+" 歲"+
+    "\n結婚："+dateLife054B(relation.since)
+   );
+
+   for(const c of list){
+    const member=section(
+     "└ "+c.name+" · "+childAge054E(c)+" 歲",
+     "family-child-"+c.id
+    );
+
+    const home=p.homes.find(h=>h.key===c.home);
+    const independent=s.independent.get(c.id);
+
+    info(member,
+     "出生："+dateLife054B(c.bornDay)+
+     "\n住所："+(home?"住宅 "+home.number:"待核對")+
+     "\n生活："+(independent?"獨立生活":"與家庭共同生活")+
+     "\n職業興趣："+c.aspiration
+    );
+
+    if(independent){
+     info(member,"獨立日期："+dateLife054B(independent.day),"#e7cb90");
+    }
+
+    const siblings=list.filter(other=>other.id!==c.id);
+
+    for(const other of siblings){
+     info(member,siblingLabel054H(c,other)+"："+other.name);
+    }
+
+    group.appendChild(member);
+   }
+
+   if(!list.length)info(group,"暫時沒有子女。");
+
+   families.appendChild(group);
+  }
+
+  if(!married.length)info(families,"目前尚未建立已婚家庭。");
+
+  root.appendChild(families);
+
+  const homes=section("🏠 家庭住宅使用情況","homes");
+
+  for(const h of p.homes){
+   const load=homeLoad054H(h);
+
+   const d=section(
+    "住宅 "+String(h.number).padStart(2,"0")+
+    " · "+load.total+" / "+h.capacity,
+    "home-"+h.key
+   );
+
+   info(d,
+    "原有居民："+load.adults+
+    "\n家庭人口："+load.children.length+
+    "\n懷孕預留："+load.reserved.length+
+    "\n可用床位："+Math.max(0,load.free)
+   );
+
+   for(const c of load.children){
+    info(d,
+     "└ "+c.name+" · "+childAge054E(c)+" 歲"+
+     (independent054H(c)?" · 獨立生活":"")
+    );
+   }
+
+   if(

@@ -1,4 +1,5 @@
-rm:translateX(-50%);pointer-events:none;"+
+;"+
+   "transform:translateX(-50%);pointer-events:none;"+
    "border:1px solid #65c4ed66;background:#0d2635cf;"+
    "color:#a6e3ff;border-radius:18px;padding:5px 13px;"+
    "font:12px Microsoft JhengHei,sans-serif;"+
@@ -191,4 +192,4 @@ emotionHealing052(a,beforeHealEmotion052);
 
   state.moral+=3;
 
-  notify("❤️ 治療 "+coun
+  notify("❤

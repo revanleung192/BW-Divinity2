@@ -1,7 +1,7 @@
 Function: canPlace046
 File ID: canPlace046
 Kind: FunctionDeclaration
-Lines: 5500-5538
+Lines: 6200-6238
 Parent: startDivinity
 Bytes: 1106
 Parts: 1

@@ -1,0 +1,14 @@
+Function: anonymous_L9622
+File ID: anonymous_L9622
+Kind: ArrowFunctionExpression
+Lines: 9622-9655
+Parent: openDB050
+Bytes: 790
+Parts: 1
+
+Direct call names:
+.open
+Error
+reject
+
+Possible callers by name:

@@ -1,0 +1,11 @@
+Function: anonymous_L18644
+File ID: anonymous_L18644
+Kind: ArrowFunctionExpression
+Lines: 18644-18644
+Parent: chooseLeisure051G5
+Bytes: 10
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

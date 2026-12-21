@@ -1,7 +1,7 @@
 Function: makeSpecial051C
 File ID: makeSpecial051C
 Kind: FunctionDeclaration
-Lines: 12710-12766
+Lines: 13410-13466
 Parent: startDivinity
 Bytes: 1236
 Parts: 1

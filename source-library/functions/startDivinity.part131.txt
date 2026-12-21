@@ -1,185 +1,165 @@
-[i]&&people[i].tribe!==f.tribe||
-      !integer(f.total,1e9)||
-      !integer(f.templeTotal,f.total)||
-      !integer(f.today,3)||f.today>f.total||
-      !valid(f.mana,0,2e9)||
-      !valid(f.todayMana,0,f.mana+.000001)||
-      !valid(f.next,0,clock+20)||
-      typeof f.last!=="string"||f.last.length>80){
-    throw Error("村民信仰資料無效："+(i+1));
+if(kb&&!ka&&kb.hops<3&&a.id!==e.subject){
+     candidates.push({e,from:b,to:a,hops:kb.hops+1});
+    }
    }
-  });
 
-  return true;
- }
+   if(!candidates.length)return;
 
- function restoreFaith052C(data){
-  validateFaith052C(data,emotion052.clock);
+   const friendship=bondWitness052B(a,b);
+   const chance=.45+.35*Math.min(1,friendship/80);
 
-  faith052C.records.clear();
-  faith052C.day=data?.day??emotionTime052().day;
-  faith052C.last=emotion052.clock;
-  faith052C.check=0;
-  faith052C.pulse=0;
-  faith052C.error="";
+   if(Math.random()>chance)return;
 
-  findTemple052C();
-
-  civ051.people.forEach((p,i)=>{
-   p.agent.praying052C=null;
-
-   const f=recordFaith052C(p);
-   const s=data?.people?.[i];
-
-   if(!s)return;
-
-   if(s.tribe!==p.tribe)throw Error("村民信仰身份不符。");
-
-   f.total=s.total;
-   f.templeTotal=s.templeTotal;
-   f.mana=s.mana;
-   f.today=s.today;
-   f.todayMana=s.todayMana;
-   f.next=s.next;
-   f.last=s.last;
-  });
-
-  syncDayFaith052C();
- 
-restoreSacred052D(data?.sacred052D);
-}
-
- findTemple052C();
-
- for(const p of civ051.people)recordFaith052C(p);
-
-
-// DIVINITY_SACRED_GUARDIANS_052D
-
-// DIVINITY_EMBERTAIL_052E
-function buildFlatTail052E(T){
- const tail=new T.Group();
- tail.name="Embertail · flattened knob tail";
- tail.userData.tail052E=true;
-
- const rings=[
-  [0,.245,.150,.000],
-  [.105,.322,.157,-.022],
-  [.225,.485,.164,-.055],
-  [.375,.670,.174,-.093],
-  [.555,.785,.179,-.129],
-  [.740,.840,.180,-.168],
-  [.930,.833,.177,-.198],
-  [1.105,.785,.171,-.226],
-  [1.255,.690,.160,-.250],
-  [1.385,.558,.145,-.271],
-  [1.485,.397,.119,-.285],
-  [1.550,.232,.092,-.296],
-  [1.590,.120,.068,-.301],
-  [1.645,.068,.055,-.298],
-  [1.720,.054,.048,-.285],
-  [1.780,.052,.047,-.267]
- ];
-
- const N=18;
- const positions=[],colors=[],indices=[];
-
- const skin=new T.Color(0xb95c32);
- const dark=new T.Color(0x793e32);
- const light=new T.Color(0xdf8650);
- const edge=new T.Color(0xe9aa79);
- const cream=new T.Color(0xecc5a5);
- const belly=new T.Color(0xe4ad83);
-
- function tint(i,j,s,c){
-  const q=i/(rings.length-1);
-
-  const noise=.5+.5*Math.sin(
-   i*1.72+j*.91+Math.sin(i*.74+j*1.27)
-  );
-
-  const blend=.5+.5*Math.cos(i*1.25+j*.55);
-
-  let color=skin.clone();
-
-  if(s<-.23){
-   color=belly.clone().lerp(cream,Math.min(.8,-s*.62));
-  }else if(Math.abs(c)>.945){
-   color=edge.clone().lerp(cream,.28+noise*.30);
-  }else{
-   color.lerp(light,noise*.30);
-
-   const patch=Math.max(0,
-    Math.sin(i*1.05+j*.67)*.58+
-    Math.cos(i*.72-j*.8)*.34
+   candidates.sort((u,v)=>
+    (u.hops-v.hops)||(v.e.at-u.e.at)
    );
 
-   color.lerp(dark,Math.min(.72,patch*.64+blend*.12));
+   const pick=candidates[0];
 
-   if(q>.72)color.lerp(dark,.24);
-  }
-
-  return color;
- }
-
- for(let i=0;i<rings.length;i++){
-  const [length,width,height,centerY]=rings[i];
-
-  for(let j=0;j<N;j++){
-   const angle=j*Math.PI*2/N;
-   const c=Math.cos(angle),s=Math.sin(angle);
-
-   const rounded=c===0?0:
-    Math.sign(c)*Math.pow(Math.abs(c),.91);
-
-   const flat=s===0?0:
-    Math.sign(s)*Math.pow(Math.abs(s),.79);
-
-   const irregular=1+.014*Math.sin(i*2.12+j*1.6);
-
-   const x=rounded*width*irregular;
-   const y=centerY+flat*height;
-   const z=-length;
-
-   positions.push(x,y,z);
-
-   const color=tint(i,j,s,c);
-   colors.push(color.r,color.g,color.b);
+   receiveWitness052B(
+    pick.to,pick.e,pick.hops,pick.from,1
+   );
+  }catch(err){
+   witness052B.error=String(err.message||err);
+   console.warn("Witness chat",err);
   }
  }
 
- for(let i=0;i<rings.length-1;i++){
-  for(let j=0;j<N;j++){
-   const a=i*N+j;
-   const b=i*N+(j+1)%N;
-   const c=(i+1)*N+j;
-   const d=(i+1)*N+(j+1)%N;
+ function saveWitness052B(){
+  trimWitness052B();
 
-   indices.push(a,c,b,b,c,d);
+  return {
+   version:1,
+   next:witness052B.next,
+   events:witness052B.events.map(e=>({...e})),
+   people:civ051.people.map(p=>{
+    const r=witnessRecord052B(p);
+
+    return {
+     id:p.id,
+     known:Array.from(r.known,([id,data])=>({
+      id,hops:data.hops
+     })),
+     news:r.news.map(n=>({
+      ...n,
+      changes:n.changes.slice(),
+      time:{...n.time}
+     }))
+    };
+   })
+  };
+ }
+
+ function validateWitness052B(data,clock,roster056BP1=civ051.people){
+  if(data===undefined)return;
+
+  const ok=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
+  const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+
+  const fail=()=>{throw Error("目擊事件及傳聞存檔格式無效。")};
+
+  if(!data||data.version!==1||
+     !integer(data.next,1,1e12)||
+     !Array.isArray(data.events)||data.events.length>96||
+     !Array.isArray(data.people)||
+     data.people.length!==roster056BP1.length)fail();
+
+  const ids=new Set();
+  const people=new Set(roster056BP1.map(p=>p.id));
+
+  for(const e of data.events){
+   if(!e||!integer(e.id,1,data.next-1)||ids.has(e.id)||
+      !people.has(e.subject)||
+      !Object.hasOwn(witnessDefs052B,e.kind)||
+      !ok(e.at,0,clock)||!ok(e.scale,0,1))fail();
+
+   ids.add(e.id);
   }
+
+  data.people.forEach((p,i)=>{
+   if(!p||p.id!==roster056BP1[i].id||
+      !Array.isArray(p.known)||p.known.length>96||
+      !Array.isArray(p.news)||p.news.length>20)fail();
+
+   const seen=new Set();
+
+   for(const k of p.known){
+    if(!k||!ids.has(k.id)||seen.has(k.id)||
+       !integer(k.hops,0,3))fail();
+    seen.add(k.id);
+   }
+
+   for(const n of p.news){
+    if(!n||!integer(n.id,1,data.next-1)||
+       !Object.hasOwn(witnessDefs052B,n.kind)||
+       !integer(n.hops,0,3)||
+       typeof n.text!=="string"||n.text.length>160||
+       !n.time||!integer(n.time.day,0,1e9)||
+       !integer(n.time.minute,0,1439)||
+       typeof n.time.relative!=="boolean"||
+       !ok(n.friend,0,100)||
+       !Array.isArray(n.changes)||n.changes.length!==8||
+       !n.changes.every(v=>ok(v,-100,100)))fail();
+   }
+  });
  }
 
- const firstCenter=positions.length/3;
- positions.push(0,rings[0][3],0);
- colors.push(skin.r,skin.g,skin.b);
+ function restoreWitness052B(data){
+  validateWitness052B(data,emotion052.clock);
 
- const lastCenter=positions.length/3;
- const last=rings[rings.length-1];
+  witness052B.next=data?.next??1;
+  witness052B.events=(data?.events||[]).map(e=>({...e}));
+  witness052B.records.clear();
+  witness052B.error="";
+  witness052B.newsMode=false;
+  witness052B.newsPage=0;
 
- positions.push(0,last[3],-last[0]);
- colors.push(dark.r,dark.g,dark.b);
+  civ051.people.forEach((p,i)=>{
+   const r=witnessRecord052B(p);
+   const saved=data?.people?.[i];
 
- for(let j=0;j<N;j++){
-  const k=(j+1)%N;
-  indices.push(firstCenter,j,k);
+   if(!saved)return;
 
-  const a=(rings.length-1)*N;
-  indices.push(lastCenter,a+k,a+j);
+   r.known=new Map(saved.known.map(k=>[k.id,{hops:k.hops}]));
+
+   r.news=saved.news.map(n=>({
+    ...n,
+    time:{...n.time},
+    changes:n.changes.slice()
+   }));
+  });
+
+  trimWitness052B();
  }
 
- const geometry=new T.BufferGeometry();
+ function uiMemories052A(parent,r){
+  const w=witness052B;
 
- geometry.setAttribute("position",
-  new T.Float32BufferAttribute(positions,3));
+  if(w.newsPerson!==r.p.id){
+   w.newsPerson=r.p.id;
+   w.newsPage=0;
+  }
 
- geometry.setAttribute
+  const news=witnessRecord052B(r.p).news;
+
+  if(!w.newsMode){
+   originalMemories052B(parent,r);
+
+   const tabs=parent.firstElementChild;
+
+   if(tabs){
+    tabs.style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
+    tabs.style.gap="4px";
+
+    const existing=Array.from(tabs.children);
+
+    if(existing[0])existing[0].textContent="⭐重要 "+r.important.length;
+    if(existing[1])existing[1].textContent="📖日常 "+r.daily.length;
+
+    const button=uiButton052A("👁️見聞 "+news.length,()=>{
+     w.newsMode=true;
+     w.newsPage=0;
+     renderLife051G();
+    });
+
+    tabs.appendChild(button)

@@ -1,0 +1,12 @@
+Function: anonymous_L10515
+File ID: anonymous_L10515
+Kind: ArrowFunctionExpression
+Lines: 10515-10516
+Parent: adultPromote056B
+Bytes: 61
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

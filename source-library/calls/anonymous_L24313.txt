@@ -1,0 +1,11 @@
+Function: anonymous_L24313
+File ID: anonymous_L24313
+Kind: ArrowFunctionExpression
+Lines: 24313-24313
+Parent: stepScan053
+Bytes: 22
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

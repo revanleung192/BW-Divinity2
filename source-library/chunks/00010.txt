@@ -1,4 +1,6 @@
-acle(x,z,s,"rock");
+U)
+ );
+ addObstacle(x,z,s,"rock");
  return true;
 }
 
@@ -218,4 +220,4 @@ function nearestCell(x,z,r){
 
     const i=indexOf(xx,zz);
 
-    if(clearance[i]<r+.15)continue
+    if(clearance[i]

@@ -1,7 +1,7 @@
 Function: distanceTemple052C
 File ID: distanceTemple052C
 Kind: FunctionDeclaration
-Lines: 21339-21345
+Lines: 22039-22045
 Parent: startDivinity
 Bytes: 139
 Parts: 1

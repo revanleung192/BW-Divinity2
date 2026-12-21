@@ -1,7 +1,7 @@
 Function: clearSession
 File ID: clearSession
 Kind: FunctionDeclaration
-Lines: 23804-23810
+Lines: 24504-24510
 Parent: installDivineHousing090
 Bytes: 200
 Parts: 1
@@ -13,4 +13,4 @@ removeVisual
 say
 
 Possible callers by name:
-tick
+tick__2

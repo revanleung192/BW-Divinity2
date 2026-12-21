@@ -1,168 +1,145 @@
-2,-1,0,0,0,-1,3,0],false,8
-   );
+h*(data.people.length-1)/2){
+   throw Error("村民社交存檔格式無效。");
   }
 
-  r.wasInside=inside;
+  const people=new Map();
 
-  if(food<20&&!r.hungry){
-   eventEmotion052(
-    r,"hungry","🍞 我開始感到非常飢餓",
-    [-3,1,0,0,0,3,-2,0],false,5
-   );
+  data.people.forEach((r,i)=>{
+   if(!r||r.id!==roster056BP1[i].id||
+      ![0,1].includes(r.tribe)||
+      peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
+      !Number.isInteger(r.trait)||r.trait<0||r.trait>=6||
+      !Number.isFinite(r.social)||r.social<0||r.social>100||
+      ![r.chats,r.walks,r.rests].every(n=>
+       Number.isSafeInteger(n)&&n>=0&&n<1e9
+      )||
+      typeof r.last!=="string"||r.last.length>300){
+    throw Error("村民社交資料無效："+(i+1));
+   }
+
+   people.set(r.id,r);
+  });
+
+  const seen=new Set();
+
+  for(const b of data.bonds){
+   if(!b||!Number.isInteger(b.a)||!Number.isInteger(b.b)||
+      b.a>=b.b||!people.has(b.a)||!people.has(b.b)||
+      people.get(b.a).tribe!==people.get(b.b).tribe||
+      !Number.isInteger(b.value)||b.value<1||b.value>100||
+      !Number.isSafeInteger(b.chats)||b.chats<1||b.chats>1e9){
+    throw Error("人際關係資料無效。");
+   }
+
+   const key=bondKey051G5(b.a,b.b);
+
+   if(seen.has(key))throw Error("人際關係紀錄重複。");
+   seen.add(key);
   }
 
-  if(food<20)r.hungry=true;
-  if(food>28)r.hungry=false;
-
-  if(elapsed<=0)return;
-
-  const v=r.values;
-
-  const lonely=Math.max(0,40-social)/40;
-  const hungry=Math.max(0,40-food)/40;
-  const tired=Math.max(0,35-energy)/35;
-  const hurt=Math.max(0,100-health)/100;
-
-  const lonelyFactor=trait===0?1.35:trait===1?.55:1;
-
-  const joyTarget=clampEmotion052(
-   31+food*.20+energy*.16+social*.18+
-   (home?.house?9:-5)+health*.08-
-   lonely*10*lonelyFactor-
-   hungry*18-tired*(trait===4?14:7)-
-   v[1]*.13-v[4]*.10-v[5]*.08
-  );
-
-  const securityTarget=clampEmotion052(
-   33+(home?.house?23:0)+(inside?12:0)+
-   health*.22+food*.08-
-   hungry*13-hurt*12-v[1]*.18
-  );
-
-  const sadTarget=clampEmotion052(
-   3+lonely*38*lonelyFactor+
-   hungry*23+tired*8+hurt*22+
-   (home?.house?0:8)
-  );
-
-  function approach(index,target,rate){
-   v[index]=clampEmotion052(
-    v[index]+(target-v[index])*(1-Math.exp(-rate*elapsed))
-   );
-  }
-
-  approach(0,joyTarget,.105);
-  approach(5,sadTarget,.060);
-  approach(6,securityTarget,.075);
-
-  if(!a.grabbed046&&!a.recovering047){
-   const normalFear=3+hurt*12+hungry*7;
-   approach(1,normalFear,inside?.115:.056);
-   approach(4,0,inside?.042:.025);
-  }
-
-  approach(3,4,.0075);
-
-  const faithTarget=faithGoal052C(r);
-approach(7,faithTarget,.008);
-
-  for(let i=0;i<8;i++)v[i]=clampEmotion052(v[i]);
+  return true;
  }
 
- function updateEmotions052(dt){
-  const now=Number(state.time)||0;
-  const hour=hour051();
+ function restoreLeisure051G5(data){
+  validateLeisure051G5(data);
 
-  if(state.paused||(document.hidden&&!living096?.active)||
-     !Number.isFinite(dt)||dt<=0||
-     typeof memory050!=="undefined"&&memory050?.open){
-   emotion052.previous=now;
-   emotion052.lastHour=hour;
-   return;
+  for(const r of leisure051G5.records.values()){
+   disposeBubble051G5(r);
+   r.p.agent.leisure051G5=false;
   }
 
-  try{
-   if(emotion052.records.size!==civ051.people.length||
-      civ051.people.some(p=>
-       !emotion052.records.has(p)||
-       emotion052.records.get(p).tribe!==p.tribe
-      )){
-    syncEmotion052();
-   }
+  leisure051G5.sessions.clear();
+  leisure051G5.records.clear();
+  leisure051G5.byId.clear();
+  leisure051G5.byAgent.clear();
+  leisure051G5.bonds.clear();
+  leisure051G5.previousTime=Number(state.time)||0;
+  leisure051G5.clock=0;
+  leisure051G5.nextScan=0;
+  leisure051G5.error="";
 
-   let elapsed=now-emotion052.previous;
-   emotion052.previous=now;
+  syncLeisure051G5();
 
-   if(elapsed<0&&elapsed>-24.1)elapsed+=24;
+  if(!data)return;
 
-   if(!Number.isFinite(elapsed)||elapsed<0||elapsed>1){
-    elapsed=0;
-   }
+  for(const p of data.people){
+   const r=leisure051G5.byId.get(p.id);
 
-   if(elapsed>0&&emotion052.lastHour>23&&hour<1){
-    emotion052.day++;
-   }
+   if(!r||r.tribe!==p.tribe)continue;
 
-   emotion052.lastHour=hour;
-   emotion052.clock+=elapsed;
+   r.trait=p.trait;
+   r.social=p.social;
+   r.chats=p.chats;
+   r.walks=p.walks;
+   r.rests=p.rests;
+   r.last=p.last;
+  }
 
-   for(const r of emotion052.records.values()){
-    simulateEmotion052(r,elapsed);
-   }
-  }catch(e){
-   const msg=String(e.message||e);
-
-   if(emotion052.error!==msg){
-    console.warn("Human Emotions",e);
-   }
-
-   emotion052.error=msg;
+  for(const b of data.bonds){
+   leisure051G5.bonds.set(
+    bondKey051G5(b.a,b.b),
+    {a:b.a,b:b.b,value:b.value,chats:b.chats}
+   );
   }
  }
 
- function snapshotEmotions052(){
-  return {
-   version:1,
-   clock:emotion052.clock,
-witness052B:saveWitness052B(),
-faith052C:snapshotFaith052C(),
-   day:emotion052.day,
-   people:civ051.people.map(p=>{
-    const r=emotion052.records.get(p)||initialEmotion052(p);
+ function renderLeisure051G5(){
+  const summary=summaryLife051G;
+  const details=detailsLife051G;
+  const select=selectLife051G;
 
-    return {
-     id:p.id,
-     tribe:p.tribe,
-     health:clampEmotion052(p.agent.health),
-     values:r.values.slice(),
-     daily:r.daily.map(m=>({...m,changes:m.changes.slice()})),
-     important:r.important.map(m=>({...m,changes:m.changes.slice()})),
-     counts:{...r.counts},
-     cooldown:{...r.cooldown}
-    };
-   })
-  };
- }
+  if(!summary||!details||!select)return;
 
- function validateEmotions052(data,peopleData,roster056BP1=civ051.people){
-  if(data===undefined)return true;
+  const own=civ051.people.filter(p=>p.tribe===0);
+  const person=own[Number(select.value)||0];
+  const r=leisure051G5.records.get(person);
 
-  const valid=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
+  if(!r||!person||person.tribe!==0)return;
 
-  if(!data||data.version!==1||
-     !valid(data.clock,0,1e12)||
-     !Number.isSafeInteger(data.day)||data.day<1||data.day>1e9||
-     !Array.isArray(data.people)||
-     data.people.length!==roster056BP1.length){
-   throw Error("情緒及個人記憶存檔格式無效。");
+  const records=own.map(p=>leisure051G5.records.get(p)).filter(Boolean);
+
+  function section(parent,title){
+   const div=document.createElement("div");
+
+   div.style.cssText="border-top:1px solid #a9c39b44;margin:14px 0 9px;padding-top:10px;color:#ecd6a4;font-weight:bold;font-size:14px";
+
+   div.textContent=title;
+   parent.appendChild(div);
   }
 
-  validateWitness052B(data.witness052B,data.clock,roster056BP1);
-validateFaith052C(data.faith052C,data.clock,data.people,roster056BP1);
-function checkMemories(list,limit){
-   if(!Array.isArray(list)||list.length>limit){
-    throw Error("個人記憶容量無效。");
-   }
+  function line(parent,label,value){
+   const row=document.createElement("div");
+   row.style.cssText="display:flex;justify-content:space-between;gap:8px;margin:5px 0";
 
-   for(const m of list){
-    if(!m|
+   const a=document.createElement("span");
+   const b=document.createElement("span");
+
+   a.textContent=label;
+   b.textContent=String(value);
+   b.style.cssText="color:#e8d5a6;text-align:right";
+
+   row.append(a,b);
+   parent.appendChild(row);
+  }
+
+  function bar(parent,n,color){
+   const track=document.createElement("div");
+   track.style.cssText="height:6px;background:#071b14;border-radius:8px;overflow:hidden;margin:6px 0 10px";
+
+   const fill=document.createElement("div");
+   fill.style.cssText="height:100%;width:"+
+    Math.max(0,Math.min(100,n))+"%;background:"+color;
+
+   track.appendChild(fill);
+   parent.appendChild(track);
+  }
+
+  section(summary,"👥 村莊休閒生活");
+
+  line(summary,"正在聊天",records.filter(q=>q.mode==="chat").length+" 人");
+  line(summary,"正在散步",records.filter(q=>q.mode==="walk").length+" 人");
+  line(summary,"正在休息",records.filter(q=>q.mode==="rest"||q.mode==="shade").length+" 人");
+  line(summary,"感到孤單",records.filter(q=>q.social<20).length+" 人");
+
+  const mean=records.length?
+   recor

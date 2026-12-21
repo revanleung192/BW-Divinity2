@@ -1,7 +1,7 @@
 Function: restoreEmotions052
 File ID: restoreEmotions052
 Kind: FunctionDeclaration
-Lines: 19363-19409
+Lines: 20063-20109
 Parent: startDivinity
 Bytes: 1061
 Parts: 1

@@ -1,189 +1,150 @@
+=timber051G1.cut.get(key);
+   if(v&&record)decorateForest051G2(r,v,record);
+  }
 
-  const g=r.model;
-
-  g.visible=a.g.visible&&!a.grabbed046&&!a.recovering047&&
-   !a.sleeping051G3;
-
-  if(!g.visible)return;
-
-  const h=Number.isFinite(p.height)?
-   Math.max(.65,Math.min(2.1,p.height)):1.1;
-
-  const angle=a.g.rotation.y;
-  const sin=Math.sin(angle),cos=Math.cos(angle);
-
-  const bite=r.mode==="eat"?
-   Math.pow(Math.max(0,Math.sin(r.eatTime*4.8)),2):0;
-
-  const reach=.26-.09*bite;
-  const side=.13;
-  const y=terrain(a.x,a.z)+h*(.52+.29*bite);
-
-  g.position.set(
-   a.x+sin*reach+cos*side,
-   y,
-   a.z+cos*reach-sin*side
-  );
-
-  g.rotation.set(.15+.42*bite,angle,.05*Math.sin(r.clock*3));
-
-  const size=Math.max(.7,Math.min(1.15,h));
-  g.scale.setScalar(size);
+  calculateForest051G2();
  }
 
- function mealName051G4(slot){
-  return slot===0?"早餐":slot===1?"午餐":slot===2?"晚餐":"緊急補餐";
+ function durationText051G2(seconds){
+  if(!Number.isFinite(seconds))return "—";
+  const value=Math.max(0,Math.ceil(seconds));
+
+  return String(Math.floor(value/60)).padStart(2,"0")+":"+
+   String(value%60).padStart(2,"0");
  }
 
- function mealStatus051G4(r){
-  if(!r)return "";
+ function renderForest051G2(){
+  const body=document.getElementById("timberBody051G1");
+  if(!body)return;
 
-  switch(r.mode){
-   case "plan":return "尋找中央倉庫路線";
-   case "walk":return "前往中央倉庫取食";
-   case "queue":return "等待領取食物";
-   case "empty":return "中央倉庫糧食不足";
-   case "carry":return r.kind==="fish"?"手持漁獲":"手持穀物餐碗";
-   case "eat":return r.kind==="fish"?"正在吃魚":"正在吃穀物";
-   case "retry":return "重新尋找取食路線";
-   case "paused":return "保留已領取餐食";
-   default:return "";
+  const s=forest051G2.stats[0];
+  if(!s)return;
+
+  const divider=document.createElement("div");
+  divider.style.cssText="border-top:1px solid #a7c69644;margin:15px 0 10px";
+  body.appendChild(divider);
+
+  const title=document.createElement("div");
+  title.textContent="🌱 附近森林生命";
+  title.style.cssText="color:#eed8a6;font-weight:bold;font-size:15px;margin-bottom:8px";
+  body.appendChild(title);
+
+  function line(label,value){
+   const row=document.createElement("div");
+   row.style.cssText="display:flex;justify-content:space-between;gap:8px;margin:5px 0";
+   const a=document.createElement("span");
+   const b=document.createElement("span");
+   a.textContent=label;b.textContent=String(value);
+   b.style.color="#e6d7a7";
+   row.append(a,b);body.appendChild(row);
+  }
+
+  line("🌲 成年樹木",s.mature+" 棵");
+  line("🌳 青年樹木",s.juvenile+" 棵");
+  line("🌿 幼樹",s.young+s.oldYoung+" 棵");
+  line("🌱 新生樹苗",s.sapling+" 棵");
+  line("🪵 腐化樹樁",s.stumps+" 個");
+
+  const ratio=s.total?s.ratio*100:0;
+
+  line("成熟森林比例",s.total?ratio.toFixed(1)+"%":"—");
+
+  const bar=document.createElement("div");
+  bar.style.cssText="height:7px;border-radius:8px;background:#071b13;overflow:hidden;margin:7px 0 10px";
+  const fill=document.createElement("div");
+  fill.style.cssText="height:100%;width:"+ratio+"%;background:"+
+   (ratio<30?"#dc8974":ratio<55?"#ddbe76":"#99ce82");
+
+  bar.appendChild(fill);body.appendChild(bar);
+
+  const mode=forest051G2.protection[0]?"🔴 森林保護期":
+   s.total<4?"⚪ 樣本不足":
+   s.ratio<.4?"🟠 限制砍伐":
+   s.ratio<.6?"🟡 減少砍伐":"🟢 正常伐木";
+
+  line("保護狀態",mode);
+  line("已完成再生",forest051G2.restored[0]+" 棵");
+  line("下一棵發芽",durationText051G2(s.germination));
+  line("下一棵成年",durationText051G2(s.next));
+
+  if(forest051G2.lastError){
+   const warning=document.createElement("div");
+   warning.style.color="#f0af8d";
+   warning.textContent="森林更新提示："+forest051G2.lastError;
+   body.appendChild(warning);
   }
  }
 
- function clearMeal051G4(r){
- if(divinity100B05.instance)divinity100B05.instance.release(r?.p);
+ function updateForest051G2(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0)return;
 
-  removeMealModel051G4(r);
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
 
-  r.mode="idle";
-  r.slot=-1;
-  r.stamp=-1;
-  r.kind=null;
-  r.held=false;
-  r.route=[];
-  r.target=null;
-  r.blocked=0;
-  r.attempts=0;
-  r.clock=0;
-  r.trip=0;
-  r.eatTime=0;
-  r.reserved=false;
+  const step=Math.min(.25,dt);
+  forest051G2.clock+=step;
+  forest051G2.scan+=step;
 
-  const a=r.p.agent;
+  if(forest051G2.scan<.5)return;
 
-  if(!workBusy051G4(r.p)&&!a.grabbed046&&
-     !a.recovering047&&!a.sleeping051G3){
-   a.path=[];
-   a.target=null;
-   a.wait=.18;
-  }
- }
+  const delta=forest051G2.scan;
+  forest051G2.scan=0;
 
- function pauseMeal051G4(r){
- if(divinity100B05.instance)divinity100B05.instance.release(r?.p);
+  try{
+   syncForest051G2();
 
-  r.route=[];
-  r.target=null;
-  r.blocked=0;
-  r.clock=0;
-  r.reserved=false;
+   for(const [key,r] of Array.from(forest051G2.records)){
+    const v=timber051G1.visuals.get(key);
+    const data=timber051G1.cut.get(key);
 
-  if(r.held){
-   r.mode="paused";
-   if(r.model)r.model.visible=false;
-  }else{
-   clearMeal051G4(r);
-   r.retry=2.5;
-  }
- }
+    if(!v||!data||busyTree051G1(v.o))continue;
 
- function requestMeal051G4(r,slot,stamp){
-  const a=r.p.agent;
+    let remaining=delta;
 
-  r.slot=slot;
-  r.stamp=stamp;
-  r.mode="plan";
-  r.clock=0;
-  r.trip=0;
-  r.attempts=0;
-  r.blocked=0;
-  r.reason="";
-  r.route=[];
-  r.target=null;
-  a.path=[];
-  a.target=null;
-  a.wait=0;
-  a.stuck=0;
- }
-
- function opening051G4(r,store){
-  /* DIVINITY B07: native entrance traffic scoring */
-  const candidates=[
-   [0,.35],[-.75,.55],[.75,.55],
-   [-1.25,.95],[1.25,.95],
-   [0,1.2],[-.65,1.45],[.65,1.45]
-  ];
-
-  const a=r.p.agent;
-  const offset=(r.id*3+r.attempts)%candidates.length;
-
-  let best=null;
-  let bestScore=Infinity;
-
-  const reservedPoints=[];
-
-  for(const q of meals051G4.records.values()){
-   if(q!==r&&q.p.tribe===r.p.tribe&&
-      q.reserved&&q.target){
-    reservedPoints.push(q.target);
-   }
-  }
-
-  for(let i=0;i<candidates.length;i++){
-   const pair=candidates[(i+offset)%candidates.length];
-   const side=pair[0],forward=pair[1];
-
-   const x=store.x+store.dx*forward+store.dz*side;
-   const z=store.z+store.dz*forward-store.dx*side;
-
-   if(!Number.isFinite(x)||!Number.isFinite(z))continue;
-   if(!walkable051A(x,z,.28))continue;
-
-   let reserved=false;
-   let score=i*.035;
-
-   for(const point of reservedPoints){
-    const d=Math.hypot(point.x-x,point.z-z);
-
-    if(d<.62){
-     reserved=true;
-     break;
+    if(r.age<1800){
+     const d=Math.min(1800-r.age,remaining);
+     r.age+=d;
+     remaining-=d;
     }
 
-    if(d<1.35)score+=(1.35-d)*3.5;
+    if(r.age>=1800){
+     r.progress=Math.min(1,r.progress+remaining/r.duration);
+    }
+
+    decorateForest051G2(r,v,data);
+
+    if(r.progress>=1){
+     finishForest051G2(key,data,r,v);
+    }
    }
 
-   if(reserved)continue;
+   forest051G2.hud+=delta;
 
-   for(const b of agents){
-    if(!b||b===a||b.grabbed046||b.sleeping051G3)
-     continue;
+   if(forest051G2.hud>=5||!forest051G2.initialized){
+    forest051G2.hud=0;
+    calculateForest051G2();
+    forest051G2.initialized=true;
+   }
 
-    if(!Number.isFinite(b.x)||!Number.isFinite(b.z))
-     continue;
+  }catch(e){
+   forest051G2.lastError=String(e.message||e);
+   console.warn("Living Forest update",e);
+  }
+ }
 
-    const dx=b.x-x,dz=b.z-z;
+ syncForest051G2();
+ calculateForest051G2();
+ forest051G2.initialized=true;
 
-    if(Math.abs(dx)>4||Math.abs(dz)>4)continue;
 
-    const d=Math.hypot(dx,dz);
+// DIVINITY_HOME_SLEEP_051G3
 
-    const radius=b.type==="human"?.49:
-     Math.max(.45,Math.min(2.5,(b.radius||.4)+.2));
-
-    if(d<radius+.08){
-     score+=80+(radius+.08-d)*22;
-    }else if(d<radius+.65){
-     score+=(radius+.65-d)*12;
-    }else if(d<2.
+ const home051G3={
+  houses:[],
+  records:new Map(),
+  peopleByAgent:new Map(),
+  ready:false,
+  timer:0,
+  lightTimer:0,
+  error:"",
+  routeCursor:0

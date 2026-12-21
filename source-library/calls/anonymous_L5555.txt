@@ -1,0 +1,12 @@
+Function: anonymous_L5555
+File ID: anonymous_L5555
+Kind: ArrowFunctionExpression
+Lines: 5555-5559
+Parent: pulse__2
+Bytes: 95
+Parts: 1
+
+Direct call names:
+.setScalar
+
+Possible callers by name:

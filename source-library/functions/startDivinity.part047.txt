@@ -1,151 +1,155 @@
-kAgent050(a){
-  return {
-   x:a.x,z:a.z,
-   rotation:vector050(a.g.rotation)
-  };
+11:walking?6.1:2.2)+model.phase;
+ const wave=Math.sin(phase);
+
+ model.visual.rotation.z=held?wave*.17:0;
+ model.visual.rotation.x=held?Math.cos(phase*.74)*.125:0;
+ model.visual.position.y=0;
+ model.body.position.y=model.baseY;
+
+ if(k==="fish"){
+  model.body.rotation.y=wave*(held?.57:.18);
+  model.body.rotation.z=held?Math.cos(phase)*.43:0;
+  model.tail.rotation.y=Math.sin(phase*1.7)*.59;
+  return;
  }
 
- function batchName050(batch){
-  for(const [name,b] of Object.entries(batches050)){
-   if(b===batch)return name;
+ if(k==="bird"){
+  model.wings.forEach((wing,i)=>{
+   const s=i===0?-1:1;
+   wing.rotation.z=s*(rest?.12:
+    Math.sin(t*(panic?24:14)+model.phase)*.77);
+   wing.rotation.y=rest?s*1.03:0;
+  });
+  model.legs.forEach(leg=>{
+   leg.rotation.x=rest?0:1.06;
+  });
+  model.tail.rotation.x=.12*Math.sin(phase);
+  model.head.rotation.y=.18*Math.sin(phase*.47);
+  return;
+ }
+
+ const hop=k==="rabbit"&&walking?
+  Math.abs(Math.sin(phase))*.32:0;
+
+ model.body.position.y=model.baseY+hop+
+  (walking?.042*Math.abs(wave):.014*wave);
+
+ model.body.rotation.z=held?.088*wave:0;
+ model.body.rotation.x=walking?.023*wave:0;
+
+ if(model.head){
+  model.head.rotation.x=eat?.75+.11*wave:
+   rest?.19:panic?-.16+.08*wave:.04*wave;
+  model.head.rotation.y=held?.31*wave:.15*Math.sin(phase*.39);
+ }
+
+ model.legs.forEach((leg,i)=>{
+  const sign=i===0||i===3?1:-1;
+  if(held||air){
+   leg.rotation.x=Math.sin(phase*1.5+i*1.7)*.85;
+   leg.rotation.z=Math.cos(phase+i)*.23;
+  }else{
+   leg.rotation.x=walking?
+    (k==="rabbit"?Math.cos(phase)*(i%2?.43:-.59):wave*sign*.49):0;
+   leg.rotation.z=0;
+  }
+ });
+
+ model.ears.forEach((ear,i)=>{
+  const s=i===0?-1:1;
+  ear.rotation.x=.085*Math.sin(phase+i)+
+   (panic&&k==="rabbit"?-.36:0);
+  ear.rotation.z=s*(.066*Math.sin(phase*.78+i));
+ });
+
+ if(model.tail){
+  model.tail.rotation.y=Math.sin(phase*.86)*.36;
+  model.tail.rotation.x=.116*Math.cos(phase*.67);
+ }
+}
+
+
+ const defs049=wildlifeDefinitions049();
+ const builder049=createWildlifeBuilder049(THREE);
+ const wild049={
+  animals:[],time:0,seed:492311,
+  hud:0,show:false,think:0
+ };
+
+ function rand049(){
+  wild049.seed=(Math.imul(wild049.seed,1664525)+1013904223)>>>0;
+  return wild049.seed/4294967296;
+ }
+
+ function landOK049(x,z,r=.32){
+  if(Math.abs(x)>HW-3||Math.abs(z)>HH-3)return false;
+  const y=terrain(x,z);
+  if(y<.65||y>13)return false;
+  if(blocked(x,z,r))return false;
+  if(insideFarm(x,z,.15))return false;
+  for(const [dx,dz] of [[r,0],[-r,0],[0,r],[0,-r]]){
+   const yy=terrain(x+dx,z+dz);
+   if(yy<.38||Math.abs(yy-y)>.85)return false;
+  }
+  return true;
+ }
+
+ function fishOK049(x,z){
+  if(Math.abs(x)>HW-2||Math.abs(z)>HH-2)return false;
+  return terrain(x,z)<-.46;
+ }
+
+ function habitat049(kind,x,z,r){
+  if(kind==="fish")return fishOK049(x,z);
+  if(kind==="bird"){
+   return Math.abs(x)<HW-4&&Math.abs(z)<HH-4;
+  }
+  return landOK049(x,z,r);
+ }
+
+ function nearestHabitat049(a,x,z){
+  if(habitat049(a.kind,x,z,a.def.r))return {x,z};
+
+  for(let ring=1;ring<=30;ring++){
+   const radius=ring*.65;
+   for(let i=0;i<18;i++){
+    const angle=i/18*Math.PI*2;
+    const xx=x+Math.sin(angle)*radius;
+    const zz=z+Math.cos(angle)*radius;
+    if(habitat049(a.kind,xx,zz,a.def.r)){
+     return {x:xx,z:zz};
+    }
+   }
   }
   return null;
  }
 
- function packLoose050(item){
-  return {
-   x:item.x,z:item.z,
-   position:vector050(item.g.position),
-   rotation:vector050(item.g.rotation),
-   parts:item.g.children.filter(o=>o.isMesh).map(o=>({
-    geometry:o.geometry===stalkGeometry?"stem":"ear",
-    position:vector050(o.position),
-    rotation:vector050(o.rotation),
-    scale:vector050(o.scale),
-    color:o.material.color.getHex()
-   }))
-  };
- }
-
- function captureWorld050(){
-  invariant050(safeWorld050(),
-   "請等待物件落地、村民起身，並先放下手上的物件。");
-
-  const staticObjects=obstacles.filter(o=>
-   o.type==="tree"||o.type==="rock"
+ function spawn049(kind,index){
+  const def=defs049[kind];
+  const peer=wild049.animals.find(a=>
+   a.kind===kind&&a.cluster===Math.floor(index/5)
   );
 
-  return {
-   format:memory050.format,
-     schema:memory050.schema,
-     civilization051:snapshotCiv051(),
-   version:"0.5.1e1",savedAt:new Date().toISOString(),
-   fingerprint:fingerprint050,
+  let found=null;
+  for(let attempt=0;attempt<(kind==="fish"?480:220);attempt++){
+   let x=(rand049()-.5)*(HW*2-12);
+   let z=(rand049()-.5)*(HH*2-12);
 
-   summary:{
-    humans:humans050.length,
-    animals:wild049.animals.length,
-    trees:staticObjects.filter(o=>o.type==="tree").length,
-    time:state.time,
-    love:state.love,
-    food:state.food
-   },
-
-   state:numeric050(state,numericStateKeys050),
-   hand:!!showHand,
-   enemyFood:foodByFaction.enemy,
-
-   beast:packAgent050(beast),
-   mind:numeric050(mind,mindKeys050),
-   humans:humans050.map(packAgent050),
-
-   farms:farms.map(f=>({
-    x:f.x,z:f.z,
-    growth:f.growth,health:f.health,
-    water:f.water,ripe:f.ripe,
-    picked:Array.from(f.picked046||[])
-   })),
-
-   batches:Object.fromEntries(
-    Object.entries(batches050).map(([k,b])=>[k,packBatch050(b)])
-   ),
-
-   objects:staticObjects.map(o=>({
-    type:o.type,x:o.x,z:o.z,r:o.r
-   })),
-
-   nature:{
-    time:nature048.time,
-    seed:nature048.seed,
-    totalBorn:nature048.totalBorn,
-    forestTimer:nature048.forestTimer,
-    flowers:nature048.flowers.map(f=>({
-     x:f.x,z:f.z,
-     kind:f.kind,
-     position:vector050(f.g.position),
-     rotation:vector050(f.g.rotation)
-    })),
-    youngTrees:nature048.youngTrees.map(t=>({
-     obstacle:staticObjects.indexOf(t.obstacle),
-     x:t.x,z:t.z,ground:t.ground,progress:t.progress,
-     parts:t.parts.map(p=>({
-      batch:batchName050(p.batch),
-      index:p.index,
-      matrix:p.original.toArray()
-     }))
-    }))
-   },
-
-   loose:looseCrops046.filter(
-     f=>!f.flower048&&!f.wood051B&&!f.resource051C
-    ).map(packLoose050),
-
-   wildlife:{
-    time:wild049.time,
-    seed:wild049.seed,
-    animals:wild049.animals.map(a=>({
-     kind:a.kind,
-     mode:a.mode,
-     values:numeric050(a,animalKeys050),
-     position:vector050(a.g.position),
-     rotation:vector050(a.g.rotation)
-    }))
-   },
-
-   ratios:typeof animalRatios049A!=="undefined"?
-    {...animalRatios049A}:null
-  };
- }
-
- function validateWorld050(d){
-     validateCiv051(d?.civilization051);
-  invariant050(d&&typeof d==="object","存檔不是有效物件。");
-  invariant050(d.format===memory050.format,"不是 DIVINITY 世界存檔。");
-  invariant050(d.schema===1,"存檔格式版本不兼容。");
-  invariant050(d.fingerprint===fingerprint050,
-   "世界地形、村莊或人口結構不同，暫時不能直接匯入。");
-
-  invariant050(d.state&&d.mind&&d.nature&&d.wildlife,
-   "缺少世界核心資料。");
-
-  for(const k of numericStateKeys050){
-   invariant050(finite050(d.state[k],-1e6,1e12),
-    "世界數值無效："+k);
+   
+ if(kind==="fish"){
+  const scale072=continentScale070;
+  if(attempt<130){
+   const lake072=attempt<90?index%2:1-index%2;
+   const angle072=rand049()*Math.PI*2;
+   const radius072=Math.sqrt(rand049())*.86;
+   x=((lake072?41:-27)+Math.cos(angle072)*
+      (lake072?11:12)*radius072)*scale072;
+   z=((lake072?-5:13)+Math.sin(angle072)*
+      (lake072?8:9)*radius072)*scale072;
+  }else{
+   if(typeof waterDistance!=="function"||
+      waterDistance(x,z)>0||
+      originalTerrain046(x,z)<.3)continue;
   }
-
-  if("power" in d.state){
-   invariant050(Number.isInteger(d.state.power)&&
-    d.state.power>=0&&d.state.power<=4,"神蹟選擇無效。");
-  }
-
-  invariant050(finite050(d.enemyFood,0,1e12),"敵方糧食資料無效。");
-  invariant050(typeof d.hand==="boolean","神之手設定無效。");
-
-  for(const k of mindKeys050){
-   invariant050(finite050(d.mind[k],-1,1e12),
-    "神獸狀態無效："+k);
-  }
-
-  function checkAgent(a){
-   invariant050(a&&finite050(a.x,-HW,HW)&&finite050(a.z,-HH,HH)&&
-    validVector05
+ }else if(peer&&attempt<50){
+  x=peer.x+(rand049()-.5)*15

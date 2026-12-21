@@ -1,7 +1,3 @@
-()=>{
-    ledgerSample055E(e);
-    return [0,1].map(tribe=>{
-      const r=e.ledger055E?.[tribe];
-      return ledgerValid055E(r)?ledgerCopy055E(r):null;
-    });
-  }
+c=>
+     c.tribe===tribe&&childAge054E(c)>=18&&
+     !independent054H(c)

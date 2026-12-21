@@ -1,7 +1,7 @@
 Function: restoreNewLife054E
 File ID: restoreNewLife054E
 Kind: FunctionDeclaration
-Lines: 32399-32428
+Lines: 33099-33128
 Parent: startDivinity
 Bytes: 638
 Parts: 1

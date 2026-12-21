@@ -1,1 +1,11 @@
-p=>p.tribe===0&&emotion052.records.has(p)
+()=>{
+    w.newsMode=kind==="news";
+    w.newsPage=0;
+
+    if(!w.newsMode){
+     influence052A.memoryType=kind;
+     influence052A.page=0;
+    }
+
+    renderLife051G();
+   }

@@ -1,0 +1,19 @@
+Function: anonymous_L6501
+File ID: anonymous_L6501
+Kind: ArrowFunctionExpression
+Lines: 6501-6527
+Parent: startDivinity
+Bytes: 754
+Parts: 1
+
+Direct call names:
+.preventDefault
+.setPointerCapture
+.stopImmediatePropagation
+notify
+pickAll046
+resourceText051C
+startGrab046
+updatePointer
+
+Possible callers by name:

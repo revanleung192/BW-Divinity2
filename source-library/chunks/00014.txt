@@ -1,4 +1,4 @@
-th.sin(t*2+i)+.23*joy);
+.z=side*(.08*Math.sin(t*2+i)+.23*joy);
      ear.rotation.x=-.12+.15*Math.sin(t*1.1+i)+.16*howl;
     });
     const blink=Math.pow(Math.max(0,Math.cos(t*1.61)),120);
@@ -124,4 +124,4 @@ function uprightModel(THREE,g){
   const eye=ball(head,side*.25,.34,.602,.083,.088,.066,glow);
   eyes.push(eye);
   ball(head,side*.25,.35,.65,.029,.051,.026,black);
-  const brow=ball(head,side*.255,.49,.47,.185,
+  const brow=ball(head,side*.25

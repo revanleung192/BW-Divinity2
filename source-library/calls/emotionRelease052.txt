@@ -1,7 +1,7 @@
 Function: emotionRelease052
 File ID: emotionRelease052
 Kind: FunctionDeclaration
-Lines: 18998-19013
+Lines: 19698-19713
 Parent: startDivinity
 Bytes: 347
 Parts: 1

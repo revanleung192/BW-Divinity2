@@ -1,0 +1,11 @@
+Function: anonymous_L33700
+File ID: anonymous_L33700
+Kind: ArrowFunctionExpression
+Lines: 33700-33700
+Parent: restoreLegacy054H
+Bytes: 11
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

@@ -1,0 +1,14 @@
+Function: anonymous_L16970
+File ID: anonymous_L16970
+Kind: ArrowFunctionExpression
+Lines: 16970-16974
+Parent: syncMeals051G4
+Bytes: 105
+Parts: 1
+
+Direct call names:
+.get
+.set
+newMealRecord051G4
+
+Possible callers by name:

@@ -1,7 +1,7 @@
 Function: isLooseFood051A
 File ID: isLooseFood051A
 Kind: FunctionDeclaration
-Lines: 10995-10998
+Lines: 11695-11698
 Parent: startDivinity
 Bytes: 128
 Parts: 1
@@ -10,8 +10,8 @@ Direct call names:
 .isFinite
 
 Possible callers by name:
-anonymous_L11201
-anonymous_L11438
+anonymous_L11901
+anonymous_L12138
 deliver051A
 manualDelivery051D
 restoreLogistics051A

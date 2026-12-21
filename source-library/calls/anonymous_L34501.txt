@@ -1,0 +1,12 @@
+Function: anonymous_L34501
+File ID: anonymous_L34501
+Kind: ArrowFunctionExpression
+Lines: 34501-34501
+Parent: closeEconomyDay055C
+Bytes: 35
+Parts: 1
+
+Direct call names:
+ledgerNext055E
+
+Possible callers by name:

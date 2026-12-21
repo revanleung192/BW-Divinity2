@@ -1,0 +1,23 @@
+function drawMenu(){
+  tools.replaceChildren();
+  find('[data-w="build"]').classList.toggle("w110-active",tab==="build");
+  find('[data-w="miracle"]').classList.toggle("w110-active",tab==="miracle");
+  find('[data-w="hand"]').classList.toggle("w110-active",!mode);
+  const list=tab==="build"?
+   ["altar","wind","fountain","garden","erase"]:
+   ["rain","grow","life","bloom","bolt"];
+  for(const key of list){
+   const spec=specs[key];
+   const b=document.createElement("button");
+   b.className="w110-tool"+(key===mode?" w110-active":"");
+   b.dataset.key=key;
+   b.title=spec.desc;
+   b.innerHTML="<b>"+spec.icon+"</b><span>"+spec.label+"</span><small></small>";
+   b.addEventListener("click",()=>choose(key));
+   tools.appendChild(b);
+  }
+  tools.style.display=fold?"none":"flex";
+  info.style.display=fold?"none":"block";
+  find('[data-w="fold"]').textContent=fold?"+":"−";
+  updateUI();
+ }

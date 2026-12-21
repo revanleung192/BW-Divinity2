@@ -1,4 +1,4 @@
-{
+ow=0;row<4;row++){
    box(g,0,.04,(row-1.5)*1.01,6,.12,.65,0x845337);
   }
   for(const side of [-1,1]){
@@ -137,4 +137,4 @@
   }else{
    foodByFaction.enemy+=amount;
   }
-  f.growth=.035;f.ripe=0;f.hea
+  f.growth=.0

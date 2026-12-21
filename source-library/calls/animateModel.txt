@@ -1,0 +1,15 @@
+Function: animateModel
+File ID: animateModel
+Kind: FunctionDeclaration
+Lines: 5287-5311
+Parent: createWonderSandbox110
+Bytes: 725
+Parts: 1
+
+Direct call names:
+.forEach
+.sin
+
+Possible callers by name:
+previewAt
+tick

@@ -1,181 +1,138 @@
-3B.status[tribe]="協作施工 · "+n+"人 · "+
-  Math.round(wfBuilderRates[n]*100)+"%";
- if(pr.seconds>=build053B.seconds){
-  pr.completed=true;
-  pr.model.setProgress(100);
-  for(const j of crew)stopBuilder053B(j.p);
-  build053B.status[tribe]="住宅施工完成，正在安全登記";
-  if(tribe===0)notify("🏠 新住宅施工完成，正在進行落成檢查。");
+tyle.cssText="display:flex;gap:5px;flex-wrap:wrap";
+ function button(label,handler){
+  const b=document.createElement("button");
+  b.type="button";
+  b.textContent=label;
+  b.style.cssText="flex:1;padding:7px 5px;min-width:66px;font:inherit;cursor:pointer;color:#d9eedf;background:#285344;border:1px solid #608771;border-radius:6px";
+  b.onclick=handler;
+  buttons.append(b);
+  return b;
+ }
+ const factory=button("定位工場",()=>focusBuilding059("factory"));
+ const ranch=button("定位牧場",()=>focusBuilding059("ranch"));
+ const retry=button("重新搜尋",()=>{
+  spawnInstant059(true,true);
+  refreshPanel059(true);
+ });
+ body.append(buttons);
+ const note=document.createElement("div");
+ note.style.cssText="margin-top:6px;color:#a7bdb6;font-size:10px";
+ note.textContent="開發模式 · 不消耗初始物資";
+ body.append(note);
+ toggle.onclick=()=>{
+  body.hidden=!body.hidden;
+  toggle.textContent=body.hidden?"＋":"－";
+ };
+ root.append(head,body);
+ for(const key of ["pointerdown","pointerup","mousedown","mouseup",
+  "click","dblclick","wheel","touchstart","touchend","contextmenu"]){
+  root.addEventListener(key,e=>e.stopPropagation());
+ }
+ document.body.append(root);
+ instant059.panel={root,body,info,factory,ranch,retry,note};
+}
+
+function refreshPanel059(force=false){
+ if(!instant059.config.panel)return;
+ const now=performance.now();
+ if(!force&&now-instant059.lastPanel<500)return;
+ instant059.lastPanel=now;
+ createPanel059();
+ const ui=instant059.panel;
+ if(!ui)return;
+ const f=industry057.records[0];
+ const r=village058.ranches[0];
+ const state=instant059.status[0];
+ const errors=instant059.errors[0];
+ function location(q){
+  return q?" ("+q.x.toFixed(1)+", "+q.z.toFixed(1)+")":"";
+ }
+ const lines=[
+  "🏭 工場："+(f?"已建立":state.factory)+location(f),
+  "🐄 牧場："+(r?"已建立":state.ranch)+location(r)
+ ];
+ if(r){
+  lines.push("牛 "+r.animals.filter(a=>a.kind==="cow").length+
+   " 隻　羊 "+r.animals.filter(a=>a.kind==="sheep").length+" 隻");
+ }
+ if(!f&&errors.factory)lines.push("工場："+errors.factory);
+ if(!r&&errors.ranch)lines.push("牧場："+errors.ranch);
+ ui.info.textContent=lines.join("\n");
+ const compatible=!!cameraPair059();
+ ui.factory.disabled=!compatible||!f;
+ ui.ranch.disabled=!compatible||!r;
+ ui.factory.style.opacity=ui.factory.disabled?".4":"1";
+ ui.ranch.style.opacity=ui.ranch.disabled?".4":"1";
+ ui.note.textContent=compatible?
+  "開發模式 · 不消耗初始物資":
+  "開發模式 · 鏡頭接口未匹配，可按座標查看";
+}
+
+function bootInstant059(){
+  if(instant059.started)boot061();
+ if(!worldReady059())return;
+ const now=performance.now();
+ if(!instant059.started||now>=instant059.nextAttempt){
+  spawnInstant059();
+ }
+ refreshPanel059();
+}
+
+function scheduleInstant059(){
+ const generation=++instant059.generation;
+ let start=performance.now();
+ function tryStart(){
+  if(generation!==instant059.generation)return;
+  try{
+   if(worldReady059()){
+    bootInstant059();
+    if(instant059.started)return;
+   }
+  }catch(e){console.warn("V059 initialization",e);}
+  if(performance.now()-start<15000)
+   setTimeout(tryStart,180);
+ }
+ requestAnimationFrame(tryStart);
+}
+
+function resetInstant059(){
+  reset061();
+ instant059.generation++;
+ instant059.started=false;
+ instant059.scanning=false;
+ instant059.nextAttempt=0;
+ instant059.lastPanel=0;
+ instant059.attempts=0;
+ instant059.status=[
+  {factory:"等待初始化",ranch:"等待初始化"},
+  {factory:"等待初始化",ranch:"等待初始化"}
+ ];
+ instant059.errors=[
+  {factory:"",ranch:""},
+  {factory:"",ranch:""}
+ ];
+ if(instant059.panel){
+  instant059.panel.root.remove();
+  instant059.panel=null;
  }
 }
 
-function builderPose053B(a,target){
-  const j=a.builder053B;
+scheduleInstant059();
 
-  if(!j||j.phase!=="work"||
-     a.grabbed046||a.recovering047||
-     a.sleeping051G3)return;
+ 
+// DIVINITY_VILLAGE_RESTRUCTURE_061
+const village061={
+ config:{"panel":true,"mode":"尺寸常數已擴張"},
+ cemeteries:[null,null],
+ reservations:new Map(),
+ errors:[new Map(),new Map()],
+ ui:null,
+ epoch:0,
+ pending:false,
+ active:false,
+ attempts:[0,0],
+ geometries:null,
+ materials:new Map()
+};
 
-  const swing=a.buildSwing053B||0;
-
-  target.x0=-.36;
-  target.x1=-.65-swing*1.26;
-  target.z0=.12;
-  target.z1=-.16;
-  target.head=.12+swing*.09;
- }
-
- function updateBuilder053B(p,j,dt){
-  const a=p.agent;
-  const site=supply053A.sites[j.tribe];
-  const pr=build053B.projects[j.tribe];
-
-  if(!pr||pr.site!==j.site||site!==j.site||
-     pr.completed||p.tribe!==j.tribe||
-     site.wood<12||
-     !eligibleBuilder053B(p)){
-   stopBuilder053B(p);
-   return;
-  }
-
-  j.age+=dt;
-
-  if(j.phase==="walk"){
-   if(j.age>travelBudget074(j,a,Math.max(.8,(a.speed||1.5)*.90),55)){
-    stopBuilder053B(p);
-    return;
-   }
-
-   const result=moveLeisure051G5(
-    j,dt,Math.max(.8,(a.speed||1.5)*.90),.62
-   );
-
-   p.activity="前往住宅工地";
-
-   if(result<0){
-    stopBuilder053B(p);
-    return;
-   }
-
-   if(result!==1)return;
-
-   if(Math.hypot(a.x-j.target.x,a.z-j.target.z)>.82){
-    stopBuilder053B(p);
-    return;
-   }
-
-   j.phase="work";
-   j.age=0;
-
-   j.hammer=hammer053B();
-   j.hammer.position.set(.33,1.03,.40);
-   a.g.add(j.hammer);
-
-   a.path=[];
-   a.target=null;
-
-   build053B.status[j.tribe]="正在進行住宅施工";
-   return;
-  }
-
-  const distance=Math.hypot(a.x-site.x,a.z-site.z);
-
-  if(distance<1.7||distance>3.75||
-     Math.hypot(a.x-j.target.x,a.z-j.target.z)>.94){
-   stopBuilder053B(p);
-   return;
-  }
-
-  a.g.rotation.y=Math.atan2(site.x-a.x,site.z-a.z);
-
-  /* Shared project progress */
-
-  const oldCycle=Math.floor(j.swing/(Math.PI*2));
-
-  j.swing+=dt*5.1;
-
-  const swing=.5+.5*Math.sin(j.swing);
-
-  a.buildSwing053B=swing;
-
-  if(j.hammer){
-   j.hammer.rotation.x=.48+1.67*(1-swing);
-   j.hammer.rotation.z=-.13;
-   j.hammer.position.y=.94+swing*.30;
-   j.hammer.position.z=.40+(1-swing)*.17;
-  }
-
-  if(Math.floor(j.swing/(Math.PI*2))!==oldCycle){
-   emitDust053B(j);
-  }
-
-  
- }
-
- function updateBuild053B(dt){
-    try{bootInstant059();}
-    catch(e){console.warn("Instant village initialization",e);}
-  if(state.paused||(document.hidden&&!living096?.active)||
-     !Number.isFinite(dt)||dt<=0||
-     typeof memory050!=="undefined"&&memory050?.open)return;
-
-  if(!home051G3.ready)return;
-
-  const step=Math.min(.15,dt);
-
-  updateDust053B(step);
-  updateVillage058(step);
-
-  for(let i=0;i<2;i++){
-   const pr=build053B.projects[i];
-
-   if(pr&&pr.site!==supply053A.sites[i]){
-    destroyBuild053B(i);
-   }
-  }
-
-  for(const [p,j] of Array.from(build053B.jobs)){
-   try{
-    updateBuilder053B(p,j,step);
-   }catch(e){
-    stopBuilder053B(p);
-    build053B.errors[j.tribe]=String(e.message||e);
-    console.warn("Builder work",e);
-   }
-  }
-
-  for(let wfTribe=0;wfTribe<2;wfTribe++){
-     try{wfAdvanceBuild(wfTribe,step);}
-     catch(e){
-      build053B.errors[wfTribe]=String(e.message||e);
-      console.warn("Shared construction",e);
-     }
-    }
-    build053B.timer+=step;
-
-  if(build053B.timer>=1.10){
-   build053B.timer=0;
-
-   const tribe=build053B.turn;
-   build053B.turn=1-tribe;
-
-   try{
-    assignBuilder053B(tribe);
-   }catch(e){
-    build053B.errors[tribe]=String(e.message||e);
-    console.warn("Builder assignment",e);
-   }
-  }
- }
-
- function overviewBuild053B(nodes,line,text){
-  const site=supply053A.sites[0];
-  const pr=build053B.projects[0];
-
-  const progress=constructionProgress053B(site);
-  const used=constructionUsed053B(site);
-
-  const wfCrew=Array.from(build053B.jobs.values())
-      .filter(j=>j.tribe===0&&j.site===site);
-     const wfActive=wfCrew.filter(j=>j.phase==="work");
-     const wfWalking=wfCrew.filter(j=>j.phas
+con

@@ -1,0 +1,27 @@
+Function: say
+File ID: say__2
+Kind: ArrowFunctionExpression
+Lines: 24374-24377
+Parent: installDivineHousing090
+Bytes: 68
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+anonymous_L24800
+anonymous_L24805
+anonymous_L24812
+cancel
+choose
+clearSession
+createWonderSandbox110
+dispatch
+onclick__5
+perform
+pointerDown
+prepare
+startPlacement
+submit
+tick__2
+updatePreview

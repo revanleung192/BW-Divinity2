@@ -1,107 +1,129 @@
-;z-index:19000;background:transparent;cursor:crosshair;touch-action:none";
-  document.body.appendChild(layer);ui.layer=layer;
-  const button=document.createElement("button");
-  button.textContent=ui.keyboardG?"🏗️ G 建設":"🏗️ 建設";
-  button.style.cssText="position:fixed;right:18px;bottom:235px;z-index:19002;pointer-events:auto;background:#183a39ed;border:1px solid #c4a76f;color:#eed7ab;border-radius:9px;padding:10px 14px;font:13px Microsoft JhengHei,sans-serif";
-  document.body.appendChild(button);
-  function toggle(){
-   const opening=panel.style.display==="none";
-   panel.style.display=opening?"block":"none";
-   if(!opening)closePlacement();
-   drawQueue();
+th.hypot(dx,dz));
+   local++;
   }
-  button.onclick=toggle;
-  panel.querySelector("[data-close]").onclick=toggle;
-  ui.place.onclick=()=>ui.placing?closePlacement():startPlacement();
-  ui.preview=ghost();
-  function updatePreview(){
-   if(!ui.placing||!ui.mouse)return;
-   const p=ground(ui.mouse);
-   if(!p){ui.preview.visible=false;say("找不到地面或遊戲相機。");return}
-   const result=validate(p.x,p.z,ui.turn,null,false);
-   const center=villageCenter053(0);
-   const angle=Math.atan2(center.x-p.x,center.z-p.z)+ui.turn*Math.PI/2;
-   showGhost(ui.preview,p.x,p.z,angle,result.spot?0x83f2a0:0xff6868);
-   say(result.spot?"🟢 地形及神力檢查通過，左鍵確認村民通行。":result.reason);
-  }
-  let raf=0;
-  layer.addEventListener("pointermove",e=>{
-   ui.mouse={clientX:e.clientX,clientY:e.clientY};
-   if(!raf)raf=requestAnimationFrame(()=>{
-    raf=0;
-    try{updatePreview()}catch(e){say(e.message)}
-   });
-  });
-  layer.addEventListener("pointerdown",e=>{
-   e.preventDefault();e.stopPropagation();
-   if(e.button===2){closePlacement();return}
-   if(e.button!==0||!ui.placing)return;
-   try{submit(ground(e),e.shiftKey)}catch(err){say(err.message)}
-  });
-  layer.addEventListener("contextmenu",e=>e.preventDefault());
-  window.addEventListener("keydown",e=>{
-   if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||
-      e.target?.matches?.("input,textarea,select,[contenteditable=true]"))return;
-   if(typeof memory050!=="undefined"&&memory050?.open)return;
-   if(e.code==="KeyG"&&ui.keyboardG){
-    e.preventDefault();e.stopImmediatePropagation();toggle();
-   }else if(ui.placing&&e.code==="KeyR"){
-    e.preventDefault();e.stopImmediatePropagation();
-    ui.turn=(ui.turn+1)%4;
-    try{updatePreview()}catch(err){say(err.message)}
-   }else if(e.code==="Escape"&&panel.style.display!=="none"){
-    e.preventDefault();e.stopImmediatePropagation();
-    if(ui.placing)closePlacement();else toggle();
-   }
-  },true);
-  ui.prepared=true;
-  say(domainCheck090?"🔵 選擇住宅，在神力範圍內規劃建築。":"原生神力邊界未確認，放置已鎖定。");
-  drawQueue();
  }
- return {tick,protect,clearSession,setKeyboard(v){ui.keyboardG=v}};
-};
- const instance090=create090((x,z)=>inside070(x,z));
- instance090.setKeyboard(true);
- getDivineHousing090.instance=instance090;
- }
- return getDivineHousing090.instance;
-}
-function reviewExpansion053(tribe){
- if(tribe===0&&getDivineHousing090().protect(tribe))return;
- if(divinity100B05().pauseAuto(tribe))return;
+ if(!hs.length)nearest=8.5;
+ if(hs.length&&nearest>settlement074.maxLink&&distance>24)
+  return null;
 
-
-if(lockedBuild053B(tribe)){
-expansion053.next[tribe]=expansion053.clock+20;
-expansion053.reasons[tribe]="住宅工程已經開始";
-return;
+ const outside=Math.max(0,distance-edge);
+ const outward=edge>0?Math.max(0,1-Math.abs(outside-6)/8):0;
+ const spacing=Math.abs(nearest-8.5);
+ return 100-slope*42-distance*.12-spacing*2.7+
+  outward*12+Math.min(neighbours,3)*2-
+  Math.max(0,close-2)*4-
+  Math.max(0,local-hs.length*.24)*.65;
 }
 
-  const demand=housingDemand053(tribe);
-  const plan=expansion053.plans[tribe];
-
-  if(demand.level===0){
-   expansion053.plans[tribe]=null;
-   expansion053.scans[tribe]=null;
-   expansion053.reasons[tribe]="住宅供應充裕";
-   expansion053.next[tribe]=expansion053.clock+12;
-   clearMarker053(tribe);
-   return;
+function travelBudget074(j,a,speed,minimum){
+ if(j.timePhase074===j.phase&&Number.isFinite(j.timeLimit074))
+  return j.timeLimit074;
+ let distance=0;
+ let x=a.x,z=a.z;
+ if(Array.isArray(j.path)){
+  for(const p of j.path){
+   if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))continue;
+   distance+=Math.hypot(p.x-x,p.z-z);
+   x=p.x;z=p.z;
   }
+ }
+ if(j.target&&Number.isFinite(j.target.x)&&Number.isFinite(j.target.z)){
+  distance+=Math.hypot(j.target.x-x,j.target.z-z);
+ }
+ j.timePhase074=j.phase;
+ j.timeLimit074=Math.max(minimum,
+  Math.min(480,24+distance/Math.max(.5,speed)*2.15));
+ return j.timeLimit074;
+}
 
-  if(plan){
-   const site=inspectSite053(
-    tribe,plan.x,plan.z,storePoints053()
-   );
+function registeredHomes074(){
+ const result=new Map();
+ try{
+  if(!Array.isArray(housing053C.entries))return null;
+  for(const entry of housing053C.entries){
+   const h=entry?.h;
+   if(!h||h.tribe!==0||h.destroyed||h.removed||
+      h.completed===false||h.underConstruction===true||
+      !Number.isFinite(h.x)||!Number.isFinite(h.z))continue;
+   if(h.g&&h.g.parent===null)continue;
+   const key=Math.round(h.x*100)+":"+Math.round(h.z*100);
+   result.set(key,{x:h.x,z:h.z});
+  }
+ }catch(e){return null;}
+ return result;
+}
 
-   if(!site||!accessibleSite053(tribe,site)){
-    expansion053.plans[tribe]=null;
-    clearMarker053(tribe);
-    expansion053.reasons[tribe]="原有土地受阻，重新勘察";
-    beginScan053(tribe);
-    return;
-   }
+function refreshInfluence074(){
+ try{
+  const entries=registeredHomes074();
+  if(!entries)return;
+  domain070.signature=null;
+  domain070.lastCheck=-Infinity;
+  recalculate071(homeKeys071());
+  domain070.dirty=true;
+ }catch(e){
+  console.warn("Settlement influence 074",e);
+ }
+}
 
-   const stage=demand.level>=2?"planned":"preview";
+function access074(tribe,site){
+ const store=storage051D.sites[tribe];
+ if(!store||!Number.isFinite(store.pickupX)||
+    !Number.isFinite(store.pickupZ))return false;
+ const origin={x:store.pickupX,z:store.pickupZ};
+ if(!walkable051A(origin.x,origin.z,.28))return false;
+ const goal={
+  x:site.x+Math.sin(site.angle)*3.38,
+  z:site.z+Math.cos(site.angle)*3.38
+ };
+ const path=route051A(origin,goal,.85);
+ if(!Array.isArray(path))return false;
+ if(!path.length&&Math.hypot(origin.x-goal.x,origin.z-goal.z)>1.08)
+  return false;
+ let length=0,prev=origin;
+ for(const p of path){
+  if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))return false;
+  length+=Math.hypot(p.x-prev.x,p.z-prev.z);
+  const dx=p.x-prev.x,dz=p.z-prev.z;
+  const t=Math.max(0,Math.min(1,
+   ((site.x-prev.x)*dx+(site.z-prev.z)*dz)/
+   Math.max(.000001,dx*dx+dz*dz)));
+  if(Math.hypot(prev.x+dx*t-site.x,prev.z+dz*t-site.z)<2.65)
+   return false;
+  prev=p;
+ }
+ const straight=Math.hypot(origin.x-goal.x,origin.z-goal.z);
+ return length<=Math.max(65,straight*2.6+24);
+}
 
-   if(stage!==plan.stage){
+function showSettlement074(){
+ let panel=document.getElementById("settlementPanel074");
+ if(!panel){
+  panel=document.createElement("div");
+  panel.id="settlementPanel074";
+  panel.style.cssText="display:none;position:fixed;"+
+   "right:18px;top:88px;max-height:72vh;overflow:auto;"+
+   "pointer-events:auto;width:min(315px,90vw);z-index:205;"+
+   "background:#0c2527f2;border:1px solid #b8a16c99;"+
+   "border-radius:14px;padding:16px;"+
+   "font:13px/1.9 Microsoft JhengHei,sans-serif;"+
+   "color:#c3e6ca;white-space:pre-wrap;"+
+   "box-shadow:0 12px 36px #0007";
+  document.body.appendChild(panel);
+ }
+ panel.style.display=panel.style.display==="none"?"block":"none";
+ if(panel.style.display==="block")renderSettlement074();
+}
+
+function renderSettlement074(){
+ const panel=document.getElementById("settlementPanel074");
+ if(!panel||panel.style.display==="none")return;
+ try{
+  const d=housingDemand053(0);
+  const site=supply053A.sites[0];
+  const plan=expansion053.plans[0];
+  const scan=expansion053.scans[0];
+  const c=villageCenter053(0);
+  const lines=[
+   "DIVINITY · 0.7.4",
+   "曙光文明 ·

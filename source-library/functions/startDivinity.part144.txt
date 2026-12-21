@@ -1,109 +1,173 @@
-(supply);
- ui.place.parentNode.insertBefore(box,ui.place);
- ui.info091={box,pop,houses,beds,usage,future,predicted,material,bar,supply};
-}
-function renderInfo091(){
- if(!ui.panel)return;
- if(!ui.info091)createInfo091();
- const d=ui.info091;
- if(!d)return;
- const h=housingDemand053(0);
- const plan=expansion053.plans[0];
- const site=supply053A.sites[0];
- const active=!!(site||plan?.stage==="planned");
- const waiting=ui.queue.filter(q=>!q.paused).length;
- const planned=(waiting+(active?1:0))*4;
- const future=h.capacity+planned;
- d.pop.textContent=String(h.population);
- d.houses.textContent=h.houses+" 間";
- d.beds.textContent=h.population+" / "+h.capacity;
- d.usage.textContent=h.capacity?(h.rate*100).toFixed(1)+"%":"沒有床位";
- d.usage.style.color=h.rate>=1?"#ffa39a":h.rate>=.75?"#f4cb88":"#afe5ac";
- d.future.textContent="+"+planned+"（未生效）";
- d.predicted.textContent=future?(100*h.population/future).toFixed(1)+"%":"—";
- const need=Number(expansion053.types.house.wood);
- const wood=Number(site?.wood||0);
- d.material.textContent=site?wood+" / "+need:"沒有收料工地";
- d.bar.style.width=site&&need>0?
-  Math.max(0,Math.min(100,wood/need*100))+"%":"0%";
- if(site){
-  d.supply.textContent=wood>=need?
-   "✅ 工地木材已到齊，等待建築工施工":
-   "📦 等待材料，尚欠 "+Math.max(0,need-wood)+" 木材";
- }else if(plan?.stage==="preview"){
-  d.supply.textContent="📍 文明已找到住宅預備用地";
- }else{
-  d.supply.textContent=h.label||"住宅規劃";
- }
-}
-function drawQueue(){
- try{renderInfo091()}catch(e){if(!ui.infoError091){ui.infoError091=true;console.warn('DIVINITY housing information',e)}}
+&&rate>=1){
+   level=3;label="🔴 住宅飽和";
+  }else if(rate>=.75){
+   level=2;label="🟠 住宅緊張";
+  }else if(rate>=.6){
+   level=1;label="🟡 預備擴張";
+  }
 
-  if(!ui.box)return;
-  ui.box.replaceChildren();
-  const site=supply053A.sites[0];
-  const plan=expansion053.plans[0];
-  ui.activeText.textContent=site?
-   ((ui.active&&ui.active.plan===plan)?"神諭住宅":"村民自主建設")+
-   " · 木材 "+site.wood+"/"+expansion053.types.house.wood:
-   "目前沒有收料工地";
-  ui.count.textContent="待建藍圖 "+ui.queue.length+"/8";
-  for(const q of ui.queue){
-   const row=document.createElement("div");
-   row.style.cssText="padding:9px;background:#0a2428;border-radius:8px;margin:7px 0";
-   const title=document.createElement("div");
-   title.textContent="🏠 住宅 #"+q.id+" · "+(q.paused?"已暫停":q.reason);
-   title.style.cssText="font-size:12px;color:#dfd9b9;overflow-wrap:anywhere";
-   row.append(title);
-   const actions=document.createElement("div");
-   actions.style.cssText="display:flex;gap:5px;margin-top:7px";
-   function btn(text,fn){
-    const b=document.createElement("button");
-    b.textContent=text;b.onclick=fn;
-    b.style.cssText="padding:5px 7px;flex:1;font-size:11px";
-    actions.append(b);
-   }
-   btn("優先",()=>{
-    ui.queue.splice(ui.queue.indexOf(q),1);
-    ui.queue.unshift(q);drawQueue();
-   });
-   btn(q.paused?"繼續":"暫停",()=>{
-    q.paused=!q.paused;drawQueue();
-   });
-   btn("取消",()=>{
-    ui.queue.splice(ui.queue.indexOf(q),1);
-    removeVisual(q);drawQueue();
-   });
-   row.append(actions);ui.box.append(row);
-  }
+  return {
+   houses:houses.length,
+   population,
+   capacity,
+   available:Math.max(0,capacity-population),
+   homeless,builders,rate,level,label
+  };
  }
- function protect(tribe){
-  if(tribe!==0||!ui.active)return false;
-  const a=ui.active;
-  if(expansion053.plans[0]!==a.plan){
-   ui.active=null;return false;
+
+ function villageCenter053(tribe){
+  const v=villages051[tribe];
+
+  if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.z)){
+   throw Error("未找到文明中心。");
   }
-  a.plan.stage="planned";
-  expansion053.scans[0]=null;
-  expansion053.next[0]=expansion053.clock+10;
-  expansion053.reasons[0]="玩家指定住宅工程";
-  return true;
+
+  return v;
  }
- function dispatch(){
-  if(!ready())return;
-  if(ui.active){
-   if(expansion053.plans[0]===ui.active.plan)return;
-   ui.active=null;
-  }
-  if(!ui.queue.length)return;
-  const current=expansion053.plans[0];
-  if(lockedBuild053B(0)||supply053A.sites[0]||
-     current?.stage==="planned"||supply053A.early)return;
-  if([...supply053A.jobs.values()].some(j=>j.tribe===0))return;
-  for(const q of ui.queue){
-   if(q.paused)continue;
-   const result=validate(q.x,q.z,q.turn,q,true);
-   if(!result.spot){
-    q.reason=result.reason;continue;
+
+ function storePoints053(){
+  const points=[];
+
+  function add(obj,depth=0){
+   if(!obj||typeof obj!=="object"||depth>2)return;
+
+   if(Number.isFinite(obj.x)&&Number.isFinite(obj.z)){
+    points.push({
+     x:obj.x,
+     z:obj.z,
+     r:Math.max(.8,Math.min(6,
+      Number(obj.buildingRadius)||Number(obj.r)||1.2
+     ))
+    });
    }
-   const oldPlan=expansion053.plans[0]
+
+   if(obj.position&&Number.isFinite(obj.position.x)&&
+      Number.isFinite(obj.position.z)){
+    points.push({
+     x:obj.position.x,z:obj.position.z,r:2.5
+    });
+   }
+
+   for(const key of [
+    "entrance","pickup","drop","front","center",
+    "door","point","target","building","g"
+   ]){
+    if(obj[key]&&obj[key]!==obj)add(obj[key],depth+1);
+   }
+
+   for(const [x,z] of [
+    ["entranceX","entranceZ"],
+    ["pickupX","pickupZ"],
+    ["frontX","frontZ"]
+   ]){
+    if(Number.isFinite(obj[x])&&Number.isFinite(obj[z])){
+     points.push({x:obj[x],z:obj[z],r:1.2});
+    }
+   }
+  }
+
+  if(Array.isArray(logistics051A.depots)){
+   for(const d of logistics051A.depots)add(d);
+  }
+
+  if(typeof storage051D!=="undefined"){
+   for(const key of ["sites","stores","depots","buildings","centers"]){
+    const list=storage051D[key];
+    if(Array.isArray(list))for(const v of list)add(v);
+   }
+  }
+
+  return points;
+ }
+
+ function inspectSite053(tribe,x,z,points,angle090=null){
+  if(!Number.isFinite(x)||!Number.isFinite(z))return null;
+  if(Math.abs(x)>HW-6||Math.abs(z)>HH-6)return null;
+
+  const center=villageCenter053(tribe);
+  const distance=Math.hypot(center.x-x,center.z-z);
+
+  if(distance<settlement074.minRadius||distance>settlement074.maxRadius)return null;
+
+  const rival=villageCenter053(1-tribe);
+
+  if(Math.hypot(x-rival.x,z-rival.z)<distance+8)return null;
+
+  const other=expansion053.plans[1-tribe];
+
+  if(other&&Math.hypot(other.x-x,other.z-z)<7)return null;
+
+  if(blocked(x,z,3.10))return null;
+
+  for(const h of home051G3.houses){
+   if(Math.hypot(h.x-x,h.z-z)<6.6)return null;
+
+   if(Number.isFinite(h.angle)){
+    const ex=h.x+Math.sin(h.angle)*3.5;
+    const ez=h.z+Math.cos(h.angle)*3.5;
+
+    if(Math.hypot(ex-x,ez-z)<3.7)return null;
+   }
+  }
+
+  for(const point of points){
+   if(Math.hypot(point.x-x,point.z-z)<point.r+3.25)return null;
+  }
+
+  const angle=Number.isFinite(angle090)?angle090:Math.atan2(center.x-x,center.z-z);
+  const co=Math.cos(angle),si=Math.sin(angle);
+
+  let min=Infinity,max=-Infinity;
+
+  for(const u of [-2.45,-1.2,0,1.2,2.45]){
+   for(const v of [-2.45,-1.2,0,1.2,2.45]){
+    const xx=x+u*co+v*si;
+    const zz=z-u*si+v*co;
+
+    if(!walkable051A(xx,zz,.38)||
+       insideFarm(xx,zz,.85))return null;
+
+    const y=terrain(xx,zz);
+
+    if(!Number.isFinite(y)||y<.70||y>23)return null;
+
+    min=Math.min(min,y);
+    max=Math.max(max,y);
+
+    if(max-min>.72)return null;
+   }
+  }
+
+  const entrance={
+   x:x+si*3.42,
+   z:z+co*3.42
+  };
+
+  if(!walkable051A(entrance.x,entrance.z,.56)||
+     insideFarm(entrance.x,entrance.z,.45))return null;
+
+  for(const d of [3.0,3.6,4.2,4.8]){
+   for(const side of [-.5,0,.5]){
+    const xx=x+si*d+co*side;
+    const zz=z+co*d-si*side;
+
+    if(!walkable051A(xx,zz,.3)||
+       insideFarm(xx,zz,.4))return null;
+   }
+  }
+
+  const slope=max-min;
+
+  const score=siteScore074(tribe,x,z,distance,slope);
+ if(score===null)return null;
+
+  return {x,z,angle,score,slope,entrance};
+ }
+
+ function accessibleSite053(tribe,site){
+  const center=villageCenter053(tribe);
+  const heading=Math.atan2(
+   site.x-center.x,site.z-center.z
+  );
+
+  for(const offset of [0,.65,-.65,1.25,-1.25

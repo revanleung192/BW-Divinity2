@@ -1,4 +1,4 @@
-eaff}
+trong{color:#b8eaff}
 #beastLove{color:#f0c2d5}
 #beastPath{color:#b0d3da}
 @media(max-width:760px){
@@ -149,7 +149,3 @@ eaff}
  color:#7795a2;
  font-size:12px;
  margin-top:20px;
-}
-</style>
-
-<di

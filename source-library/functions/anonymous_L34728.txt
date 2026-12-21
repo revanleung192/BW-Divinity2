@@ -1,2 +1,0 @@
-()=>install(quotaPreset056A(
-      quotaPeople056A().length,[0,1,2,3,4,5,6]))

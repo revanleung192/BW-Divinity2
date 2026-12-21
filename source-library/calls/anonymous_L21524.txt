@@ -1,0 +1,11 @@
+Function: anonymous_L21524
+File ID: anonymous_L21524
+Kind: ArrowFunctionExpression
+Lines: 21524-21524
+Parent: restoreWitness052B
+Bytes: 11
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

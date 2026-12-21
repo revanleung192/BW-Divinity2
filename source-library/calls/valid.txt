@@ -1,7 +1,7 @@
 Function: valid
 File ID: valid
 Kind: ArrowFunctionExpression
-Lines: 19299-19299
+Lines: 19999-19999
 Parent: validateEmotions052
 Bytes: 47
 Parts: 1
@@ -10,9 +10,9 @@ Direct call names:
 .isFinite
 
 Possible callers by name:
-anonymous_L19324
-anonymous_L19330
-anonymous_L19336
-anonymous_L19352
-anonymous_L21712
+anonymous_L20024
+anonymous_L20030
+anonymous_L20036
+anonymous_L20052
+anonymous_L22412
 validateEmotions052

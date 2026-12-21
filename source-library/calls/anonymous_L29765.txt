@@ -1,0 +1,11 @@
+Function: anonymous_L29765
+File ID: anonymous_L29765
+Kind: ArrowFunctionExpression
+Lines: 29765-29766
+Parent: dynamicHomes053C
+Bytes: 37
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

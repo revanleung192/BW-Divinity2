@@ -1,11 +1,17 @@
 Function: anonymous_L24805
 File ID: anonymous_L24805
 Kind: ArrowFunctionExpression
-Lines: 24805-24805
-Parent: anonymous_L24804
-Bytes: 13
+Lines: 24805-24810
+Parent: prepare
+Bytes: 201
 Parts: 1
 
 Direct call names:
+.preventDefault
+.stopPropagation
+closePlacement
+ground
+say
+submit
 
 Possible callers by name:

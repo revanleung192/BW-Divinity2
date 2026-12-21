@@ -1,167 +1,152 @@
-es.push(beast,beast.mind,beast.mind049,
-    beast.spirit,beast.stats,beast.needs);
-  }
-
-  if(typeof mind!=="undefined"&&mind&&typeof mind==="object"){
-   possibilities.push(mind);
-  }
-
-  if(typeof spirit!=="undefined"&&spirit&&typeof spirit==="object"){
-   possibilities.push(spirit);
-  }
-
-  for(const obj of possibilities){
-   if(!obj||typeof obj!=="object")continue;
-
-   const value=obj[name];
-
-   if(!Number.isFinite(value)||value<0||value>100)continue;
-
-   const maxKey="max"+name.charAt(0).toUpperCase()+name.slice(1);
-   const maximum=Number(obj[maxKey]);
-
-   if(Number.isFinite(maximum)&&maximum>0){
-    return Math.max(0,Math.min(100,value/maximum*100));
+ilures,p,task.key);endLabor051B(p);}
+    return;
    }
 
-   if(value>0&&value<=1)continue;
-   return value;
-  }
+   task.blocked=0;
+   a.x=x;a.z=z;
+   a.g.position.set(x,terrain(x,z),z);
+   a.g.rotation.y=Math.atan2(vx,vz);
 
-  return null;
- }
-
- function rate051E(){
-  const health=metric051E("health");
-  const energy=metric051E("energy");
-  const happiness=metric051E("happiness");
-
-  const score=.70+
-   .1*(health===null?.75:health/100)+
-   .1*(energy===null?.75:energy/100)+
-   .1*(happiness===null?.75:happiness/100);
-
-  return Math.max(.84,Math.min(1.2,score*1.2));
- }
-
- function finiteHeight051E(root){
-  if(!root||!root.isObject3D)return 0;
-
-  root.updateWorldMatrix(true,true);
-
-  const box=new THREE.Box3().setFromObject(root,true);
-  const height=box.max.y-box.min.y;
-
-  return Number.isFinite(height)&&height>.05&&height<200?
-   height:0;
- }
-
- function humanHeight051E(){
-  const heights=civ051.people.map(p=>{
-   if(!p||!p.agent)return 0;
-
-   if(Number.isFinite(p.height)&&p.height>.15&&p.height<8){
-    return p.height;
-   }
-
-   return finiteHeight051E(p.agent.g);
-  }).filter(h=>Number.isFinite(h)&&h>.15&&h<8);
-
-  if(!heights.length)return 0;
-
-  heights.sort((a,b)=>a-b);
-  const middle=Math.floor(heights.length/2);
-
-  return heights.length%2?
-   heights[middle]:(heights[middle-1]+heights[middle])/2;
- }
-
- function initializeGrowth051E(){
-  if(growth051E.ready)return true;
-
-  if(!beast||!beast.g||!beast.g.isObject3D){
-   growth051E.error="無法辨識神獸模型，保留原有體型。";
-   return false;
-  }
-
-  const ref=humanHeight051E();
-  const base=finiteHeight051E(beast.g);
-
-  if(!ref||!base){
-   growth051E.error="未能量度模型高度，保留原有體型。";
-   return false;
-  }
-
-  const scale=beast.g.scale.clone();
-
-  if(![scale.x,scale.y,scale.z].every(v=>
-   Number.isFinite(v)&&v>0
-  )){
-   growth051E.error="神獸模型縮放數據無效。";
-   return false;
-  }
-
-  growth051E.referenceHeight=ref;
-  growth051E.originalHeight=base;
-  growth051E.originalScale=scale;
-  growth051E.ready=true;
-  growth051E.error="";
-  growth051E.previousFrame=performance.now();
-
-  return true;
- }
-
- function applyScale051E(){
-  if(!growth051E.ready)return;
-
-  const stage=growthAt051E(growth051E.development);
-  const desired=growth051E.referenceHeight*stage.ratio;
-  const multiplier=desired/growth051E.originalHeight;
-
-  if(!Number.isFinite(multiplier)||multiplier<.02||multiplier>100){
-   growth051E.error="體型校準超出安全範圍，保留現有體型。";
+   if(len<=amount+.065)task.path.shift();
    return;
   }
 
-  const scale=growth051E.originalScale;
+  if(dist>task.reach+.5){
+   endLabor051B(p);return;
+  }
 
-  beast.g.scale.set(
-   scale.x*multiplier,
-   scale.y*multiplier,
-   scale.z*multiplier
-  );
+  task.work+=dt;
+  task.hit+=dt;
 
-  beast.g.updateMatrixWorld(true);
-  growth051E.lastMultiplier=multiplier;
-  growth051E.lastRatio=stage.ratio;
-  growth051E.shapeWarning=stage.ratio>=4;
+  const harvest=task.kind==="farm";
+
+  p.activity=harvest?"正在收割小麥":"正在採集木材";
+
+  a.g.rotation.y=Math.atan2(dx,dz);
+  a.g.rotation.x=harvest?
+   .19+.14*Math.sin(task.work*5.8):
+   .095*Math.sin(task.work*5.2);
+
+  if(task.hit>(harvest?.72:1.1)){
+   task.hit=0;
+   if(typeof particles==="function"){
+    particles(task.x,terrain(task.x,task.z)+(harvest?.4:1),
+     task.z,harvest?0xe1c866:0xb78e55,harvest?4:7);
+   }
+  }
+
+  if(task.work>=(harvest?3.5:7.5)){
+   completeLabor051B(p,task);
+   endLabor051B(p);
+  }
  }
 
- function formatDuration051E(seconds){
-  seconds=Math.max(0,Math.floor(seconds));
-
-  const h=Math.floor(seconds/3600);
-  const m=Math.floor(seconds%3600/60);
-  const s=seconds%60;
-
-  return String(h).padStart(2,"0")+":"+
-   String(m).padStart(2,"0")+":"+
-   String(s).padStart(2,"0");
- }
-
- function snapshotGrowth051E(){
+ function snapshotLabor051B(){
   return {
    version:1,
-   age:growth051E.age,
-   development:growth051E.development
+   harvested:labor051B.harvested.slice(),
+   collected:labor051B.collected.slice(),
+   delivered:labor051B.delivered.slice(),
+   cooldown:Array.from(labor051B.cooldown.entries())
+    .map(([key,t])=>[key,Math.max(0,t-labor051B.time)])
+    .filter(pair=>pair[1]>0),
+   logs:looseCrops046.filter(o=>o.wood051B).map(o=>({
+    x:o.x,z:o.z,
+    rotation:o.g.rotation.y
+   }))
   };
  }
 
- function validateGrowth051E(data){
+ function validateLabor051B(data){
   if(data===undefined)return true;
 
   if(!data||data.version!==1||
-     !Number.isFinite(data.age)||data.age<0||data.age>1e11||
-     !Number.isFinite(data.development)||
-     data.development<0||data.development>432000.001||
-     data.developmen
+     !Array.isArray(data.logs)||data.logs.length>500||
+     !Array.isArray(data.cooldown)||data.cooldown.length>5000){
+   throw Error("勞動系統存檔格式無效。");
+  }
+
+  for(const k of ["harvested","collected","delivered"]){
+   if(!Array.isArray(data[k])||data[k].length!==2||
+      !data[k].every(n=>Number.isInteger(n)&&n>=0&&n<1e9)){
+    throw Error("生產統計資料無效。");
+   }
+  }
+
+  for(const o of data.logs){
+   if(!o||!Number.isFinite(o.x)||!Number.isFinite(o.z)||
+      Math.abs(o.x)>HW||Math.abs(o.z)>HH||
+      !Number.isFinite(o.rotation)||Math.abs(o.rotation)>1e5){
+    throw Error("木材位置資料無效。");
+   }
+  }
+
+  for(const pair of data.cooldown){
+   if(!Array.isArray(pair)||pair.length!==2||
+      typeof pair[0]!=="string"||
+      !/^wood:-?\d+:-?\d+$/.test(pair[0])||
+      !Number.isFinite(pair[1])||pair[1]<0||pair[1]>181){
+    throw Error("樹木採集冷卻資料無效。");
+   }
+  }
+  return true;
+ }
+
+ function restoreLabor051B(data){
+ wfLaborFailures=new WeakMap();wfLaborCursor=0;
+  validateLabor051B(data);
+
+  labor051B.workers.clear();
+  labor051B.claims.clear();
+  labor051B.cooldown.clear();
+  labor051B.time=0;
+  labor051B.scan=0;
+
+  labor051B.harvested=data?.harvested?.slice()||[0,0];
+  labor051B.collected=data?.collected?.slice()||[0,0];
+  labor051B.delivered=data?.delivered?.slice()||[0,0];
+
+  for(let i=looseCrops046.length-1;i>=0;i--){
+   const o=looseCrops046[i];
+   if(!o.wood051B)continue;
+   if(o.g.parent)o.g.parent.remove(o.g);
+   looseCrops046.splice(i,1);
+  }
+
+  if(data){
+   for(const [key,t] of data.cooldown){
+    labor051B.cooldown.set(key,t);
+   }
+   for(const saved of data.logs){
+    const item=makeLog051B(saved.x,saved.z);
+    item.g.rotation.y=saved.rotation;
+   }
+  }
+
+  for(const p of civ051.people){
+   if(p.job===0||p.job===1){
+    p.agent.g.rotation.x=0;
+    p.agent.g.rotation.z=0;
+   }
+   updateEquipment051B(p);
+  }
+
+  updateWarehouses051B();
+ }
+
+ function laborStats051B(){
+  const farmers=Array.from(labor051B.workers.keys())
+   .filter(p=>p.tribe===0&&p.job===0).length;
+  const cutters=Array.from(labor051B.workers.keys())
+   .filter(p=>p.tribe===0&&p.job===1).length;
+  const logs=looseCrops046.filter(o=>
+   o.wood051B&&owner051A(o)===0&&
+   !logistics051A.claims.has(o)
+  ).length;
+
+  return wfOverview()+'<div style="padding-top:10px;margin-top:10px;'+
+   'border-top:1px solid #a1bd9b44;color:#c8dab3">'+
+   '<div>🏚️ 中央倉庫・木材區：'+
+   (labor051B.warehouses[0]?"已建立":"找不到合適位置")+'</div>'+
+   '<div>👨‍🌾 執行收割任務：'+farmers+'</div>'+
+   '<div>🪓 

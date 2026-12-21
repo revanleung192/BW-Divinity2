@@ -1,0 +1,5 @@
+(age,life)=>{
+   const f=age/life;
+   m.scale.setScalar(.3+r*f);
+   m.material.opacity=1-f;
+  }

@@ -1,4 +1,4 @@
-ry(),
+HREE.BufferGeometry(),
  new THREE.LineBasicMaterial({color:0xffff55})
 );
 
@@ -217,4 +217,3 @@ function load(){
   const d=JSON.parse(raw);
     if(d.spiritMind&&typeof d.spiritMind==="object"){
      const s=d.spiritMind;
-     for(const k

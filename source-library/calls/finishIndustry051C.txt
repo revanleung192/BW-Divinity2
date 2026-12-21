@@ -1,7 +1,7 @@
 Function: finishIndustry051C
 File ID: finishIndustry051C
 Kind: FunctionDeclaration
-Lines: 12871-12885
+Lines: 13571-13585
 Parent: startDivinity
 Bytes: 312
 Parts: 1

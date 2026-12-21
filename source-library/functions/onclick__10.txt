@@ -1,1 +1,3 @@
-()=>ui.placing?closePlacement():startPlacement()
+()=>{
+  if(!memory050.busy)el050("mFile050").click();
+ }

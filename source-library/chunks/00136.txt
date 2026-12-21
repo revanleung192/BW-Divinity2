@@ -1,160 +1,144 @@
-s[name]=m;
-  return m;
- }
+/.test(s);
+  }).sort((a,b)=>a.textContent.length-b.textContent.length)[0];
 
- const shapes={
-  main:new T.IcosahedronGeometry(1,1),
-  small:new T.IcosahedronGeometry(1,0),
-  eye:new T.SphereGeometry(1,16,12)
- };
+  const bar=document.createElement("div");
+  bar.id="divinity-hotbar-052b";
+  bar.setAttribute("aria-label","遊戲功能快捷欄");
 
- function part(parent,name,x,y,z,sx,sy,sz,kind="main"){
-  const m=new T.Mesh(shapes[kind],mat(name));
-  m.position.set(x,y,z);
-  m.scale.set(sx,sy,sz);
-  m.castShadow=true;
-  m.receiveShadow=true;
-  parent.add(m);
-  return m;
- }
+  bar.style.cssText=
+   "display:flex;align-items:center;justify-content:center;"+
+   "flex-wrap:wrap;gap:3px;padding:5px 7px;"+
+   "background:#142832ed;border:1px solid #8da5a044;"+
+   "border-radius:11px;box-sizing:border-box;"+
+   "box-shadow:0 3px 10px #0003;pointer-events:auto;"+
+   "user-select:none;white-space:nowrap;"+
+   "font-family:Microsoft JhengHei,sans-serif;"+
+   "width:max-content;max-width:calc(100vw - 18px);"+
+   "touch-action:manipulation;";
 
- function group(parent,x,y,z){
-  const g=new T.Group();
-  g.position.set(x,y,z);
-  parent.add(g);
-  return g;
- }
+  const buttons=new Map();
+  const tracked=witness052B.active;
 
- part(torso,"skin",0,.08,0,.77,.96,.57);
- part(torso,"light",0,.60,-.03,.77,.58,.53);
- part(torso,"belly",0,.03,.25,.64,.87,.40);
- part(torso,"cream",0,.53,.28,.57,.46,.34);
-
- const neck=part(torso,"light",0,.93,.005,.54,.48,.46);
- const head=group(torso,0,1.34,.07);
-
- part(head,"skin",0,.08,-.07,1.04,.70,.79);
- part(head,"light",0,.04,.16,1.03,.65,.73);
- part(head,"belly",0,-.24,.31,.92,.35,.72);
- part(head,"light",0,-.015,.56,.82,.37,.59);
- part(head,"cream",0,-.245,.65,.78,.19,.48);
-
- const eyes=[],arms=[],legs=[];
-
- for(const side of [-1,1]){
-  part(head,"amber",side*.67,.22,.49,.416,.434,.34);
-  const eye=group(head,side*.69,.22,.565);
-  eyes.push(eye);
-
-  part(eye,"iris",0,0,.045,.351,.38,.325,"eye");
-  part(eye,"black",side*.012,.005,.105,.303,.337,.296,"eye");
-  part(eye,"white",-.074,.136,.366,.069,.078,.037,"eye");
-  part(eye,"white",.093,-.06,.389,.027,.029,.015,"eye");
-
-  part(head,"dark",side*.29,.046,1.068,.063,.042,.064,"small");
-
-  const mouth=part(head,"brown",side*.301,-.185,1.018,.313,.019,.043,"small");
-  mouth.rotation.z=side*.08;
-
-  const arm=group(torso,side*.73,.63,0);
-  arms.push(arm);
-
-  const upper=part(arm,"skin",side*.10,-.32,.02,.225,.418,.225);
-  upper.rotation.z=side*.24;
-
-  const lower=part(arm,"light",side*.16,-.70,.10,.185,.363,.18);
-  lower.rotation.x=-.18;
-
-  part(arm,"belly",side*.175,-.985,.18,.216,.212,.20);
-
-  for(let j=-1;j<=1;j++){
-   const finger=part(arm,"cream",
-    side*(.17+j*.11),-1.12,.232,
-    .066,.158,.074,"small");
-
-   finger.rotation.z=side*j*.25;
+  function visible(el){
+   if(!el||!el.isConnected||!el.getClientRects().length)return false;
+   const style=getComputedStyle(el);
+   return style.visibility!=="hidden"&&style.display!=="none"&&
+    Number(style.opacity)!==0;
   }
 
-  const leg=group(root,side*.39,1.04,0);
-  legs.push(leg);
+  function panels(){
+   const list=new Set();
 
-  part(leg,"skin",0,-.236,-.012,.312,.43,.34);
-  part(leg,"light",side*.03,-.61,.008,.236,.392,.244);
-  part(leg,"belly",side*.025,-.887,.18,.323,.16,.439);
+   for(const el of document.querySelectorAll(
+    "aside,section,dialog,[role=dialog],div[id],div[class]"
+   )){
+    if(el===bar||bar.contains(el)||el.contains(bar))continue;
+    if(!visible(el))continue;
 
-  for(let j=-1;j<=1;j++){
-   part(leg,"cream",
-    side*.03+j*.148,-.929,.478,
-    .109,.092,.221,"small");
+    const rect=el.getBoundingClientRect();
+    if(rect.width<125||rect.height<75)continue;
+
+    if(rect.width>innerWidth*.95&&rect.height>innerHeight*.95)continue;
+    if(el.querySelector("canvas")&&rect.width>innerWidth*.8)continue;
+
+    list.add(el);
+   }
+
+   return list;
   }
 
-  for(let j=0;j<4;j++){
-   part(head,"spot",
-    side*(.20+j*.15),.68-j*.046,-.06,
-    .057,.052,.062,"small");
+  function paint(){
+   for(const [key,b] of buttons){
+    let active=visible(tracked.get(key));
+
+    if(key==="L"){
+     active=visible(summaryLife051G)||visible(detailsLife051G);
+    }
+
+    b.dataset.active=active?"1":"0";
+    b.setAttribute("aria-pressed",String(active));
+    b.style.background=active?"#69522f":"transparent";
+    b.style.color=active?"#fff0c1":"#e6daba";
+    b.style.borderColor=active?"#e0b96b":"transparent";
+   }
   }
 
-  for(let j=0;j<5;j++){
-   const y=.76-j*.26;
-   const x=side*(.57+.06*Math.sin(j));
-   part(torso,"spot",x,y,-.287,.068,.065,.072,"small");
+  function observeKey(key){
+   const before=panels();
+
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const after=panels();
+
+    const added=Array.from(after).filter(el=>!before.has(el));
+
+    added.sort((a,b)=>{
+     const x=a.getBoundingClientRect();
+     const y=b.getBoundingClientRect();
+     return y.width*y.height-x.width*x.height;
+    });
+
+    if(added.length){
+     tracked.set(key,added[0]);
+    }else if(tracked.has(key)&&!visible(tracked.get(key))){
+     tracked.delete(key);
+    }
+
+    paint();
+   }));
   }
- }
 
- for(let j=0;j<12;j++){
-  const x=((j%4)-1.5)*.26;
-  const y=.63-Math.floor(j/4)*.29;
+  for(const [key,label] of definitions){
+   const button=document.createElement("button");
+   button.type="button";
+   button.textContent=key+" "+label;
+   button.title=label+"（"+key+"）";
 
-  part(torso,"spot",x,y,-.495,.063,.056,.062,"small");
- }
+   button.style.cssText=
+    "box-sizing:border-box;display:block;margin:0;"+
+    "min-width:0;width:auto;height:auto;"+
+    "padding:5px clamp(4px,.65vw,9px);"+
+    "border:1px solid transparent;border-radius:6px;"+
+    "background:transparent;color:#e6daba;"+
+    "font:600 clamp(10px,1.1vw,12px) Microsoft JhengHei,sans-serif;"+
+    "line-height:1.35;cursor:pointer;pointer-events:auto;"+
+    "transition:background .12s,color .12s;";
 
- const tail=buildFlatTail052E(T);
-tail.position.set(0,-.34,-.36);
-torso.add(tail);
+   button.addEventListener("mouseenter",()=>{
+    button.style.background="#725a38";
+    button.style.color="#fff1c9";
+   });
 
-let phase=0,time=0;
+   button.addEventListener("mouseleave",paint);
 
- function animate(dt,moving=false,resting=false){
-  dt=Math.min(.15,Math.max(0,dt));
-  time+=dt;
-  phase+=dt*(moving?6.4:1.1);
+   button.addEventListener("click",e=>{
+    e.preventDefault();
+    e.stopPropagation();
 
-  const stride=moving?Math.sin(phase):0;
-  const relax=resting?.22:0;
+    button.blur();
 
-  torso.position.y=1.43+
-   (moving?.055*Math.abs(Math.sin(phase)):.019*Math.sin(time*2.1))-relax*.55;
+    const options={
+     key:key.toLowerCase(),
+     code:"Key"+key,
+     bubbles:true,
+     cancelable:true,
+     composed:true,
+     repeat:false
+    };
 
-  torso.rotation.x=.035+(resting?.12:0);
-  torso.rotation.z=stride*.045;
-  head.rotation.x=.025*Math.sin(time*1.8)+(resting?.17:0);
-  head.rotation.y=moving?.044*Math.sin(phase):.21*Math.sin(time*.95);
-  head.rotation.z=.035*Math.sin(time*1.3);
+    document.body.dispatchEvent(new KeyboardEvent("keydown",options));
+    document.body.dispatchEvent(new KeyboardEvent("keyup",options));
+   });
 
-  legs.forEach((leg,i)=>{
-   const s=i===0?1:-1;
-   leg.rotation.x=s*stride*.42-relax;
-  });
+   buttons.set(key,button);
+   bar.appendChild(button);
+  }
 
-  arms.forEach((arm,i)=>{
-   const s=i===0?1:-1;
-   arm.rotation.x=-s*stride*.39-.14-(resting?.24:0);
-   arm.rotation.z=-s*(.065+.025*Math.sin(time*2));
-  });
+  for(const name of [
+   "pointerdown","pointerup","mousedown","mouseup",
+   "dblclick","contextmenu","touchstart","touchend","wheel"
+  ]){
+   bar.addEventListener(name,e=>e.stopPropagation());
+  }
 
-  const blink=time%4.35;
-  const closing=blink<.16?Math.sin(blink/.16*Math.PI):0;
-
-  eyes.forEach(eye=>{
-   eye.scale.y=Math.max(.075,1-closing*.96-(resting?.24:0));
-  });
-
-  animateFlatTail052E(tail,time,moving,resting);
-
- }
-
- return {root,torso,head,eyes,arms,legs,tail,animate};
-}
-
- const sacred052D={
-  rea
+  if(original){
+   const oldStyle=

@@ -1,0 +1,2 @@
+o=>Number.isFinite(o.x)&&Number.isFinite(o.z)&&
+     Math.hypot(o.x-p.x,o.z-p.z)<spec.r+(Number(o.r)||.4)+.2

@@ -1,0 +1,11 @@
+Function: anonymous_L33125
+File ID: anonymous_L33125
+Kind: ArrowFunctionExpression
+Lines: 33125-33125
+Parent: restoreNewLife054E
+Bytes: 11
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

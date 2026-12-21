@@ -1,12 +1,12 @@
 Function: anonymous_L35079
 File ID: anonymous_L35079
 Kind: ArrowFunctionExpression
-Lines: 35079-35079
-Parent: snapshotEconomy055C
-Bytes: 27
+Lines: 35079-35081
+Parent: quotaPreset056A
+Bytes: 75
 Parts: 1
 
 Direct call names:
-.map
+.floor
 
 Possible callers by name:

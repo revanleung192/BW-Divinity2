@@ -1,0 +1,21 @@
+Function: anonymous_L21801
+File ID: anonymous_L21801__2
+Kind: ArrowFunctionExpression
+Lines: 21801-21819
+Parent: anonymous_L21801
+Bytes: 421
+Parts: 1
+
+Direct call names:
+.delete
+.filter
+.from
+.get
+.has
+.set
+.sort
+paint
+panels
+visible
+
+Possible callers by name:

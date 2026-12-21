@@ -1,7 +1,7 @@
 Function: resetVillage062A
 File ID: resetVillage062A
 Kind: FunctionDeclaration
-Lines: 28616-28632
+Lines: 29316-29332
 Parent: startDivinity
 Bytes: 532
 Parts: 1

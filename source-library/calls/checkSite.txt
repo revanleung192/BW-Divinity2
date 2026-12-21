@@ -1,0 +1,24 @@
+Function: checkSite
+File ID: checkSite
+Kind: FunctionDeclaration
+Lines: 5343-5377
+Parent: createWonderSandbox110
+Bytes: 1449
+Parts: 1
+
+Direct call names:
+.abs
+.cos
+.filter
+.isFinite
+.sin
+.some
+inside
+nearby
+nearest
+terrain
+
+Possible callers by name:
+perform
+previewAt
+updateUI

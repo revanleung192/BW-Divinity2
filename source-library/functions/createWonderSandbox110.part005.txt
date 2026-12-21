@@ -1,0 +1,133 @@
+l.transparent=true;
+  m.material.depthWrite=false;m.material.side=THREE.DoubleSide;
+  addTemporary(g,1.2,(age,life)=>{
+   const f=age/life;
+   m.scale.setScalar(.3+r*f);
+   m.material.opacity=1-f;
+  });
+ }
+ function rainCloud(p){
+  const g=new THREE.Group();
+  g.position.set(p.x,p.y,p.z);
+  const cloud=[];
+  for(let i=0;i<7;i++){
+   const th=i*tau/7;
+   const m=gem(g,Math.cos(th)*1.7,7.7+Math.sin(i*3)*.42,
+    Math.sin(th)*1.2,1.45+i%3*.24,0xa3b8c5);
+   m.scale.set(1.35,.68,1);
+   cloud.push(m);
+  }
+  const values=new Float32Array(110*3);
+  for(let i=0;i<110;i++){
+   const th=Math.random()*tau,r=Math.sqrt(Math.random())*5.7;
+   values[i*3]=Math.cos(th)*r;
+   values[i*3+1]=Math.random()*7;
+   values[i*3+2]=Math.sin(th)*r;
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.BufferAttribute(values,3));
+  const drops=new THREE.Points(geo,new THREE.PointsMaterial({
+   color:0x8cdfff,size:.14,transparent:true,opacity:.9
+  }));
+  drops.frustumCulled=false;g.add(drops);
+  addTemporary(g,5,(age,life,dt)=>{
+   for(let i=1;i<values.length;i+=3){
+    values[i]-=dt*10;
+    if(values[i]<0)values[i]+=7;
+   }
+   geo.attributes.position.needsUpdate=true;
+   const fade=Math.min(1,age*3,(life-age)*2);
+   cloud.forEach(m=>m.scale.set(1.35*fade,.68*fade,fade));
+   drops.material.opacity=.9*fade;
+  });
+ }
+ function lightning(p){
+  const g=new THREE.Group();g.position.set(p.x,p.y,p.z);
+  for(let j=0;j<3;j++){
+   const pts=[new THREE.Vector3(0,.1,0)];
+   for(let i=1;i<=9;i++){
+    pts.push(new THREE.Vector3((Math.random()-.5)*1.7,i*1.6,
+     (Math.random()-.5)*1.7));
+   }
+   const geo=new THREE.BufferGeometry().setFromPoints(pts);
+   const line=new THREE.Line(geo,new THREE.LineBasicMaterial({
+    color:j===0?0xffffff:0xb09aff,transparent:true,opacity:1
+   }));
+   g.add(line);
+  }
+  addTemporary(g,.58,(age,life)=>{
+   g.children.forEach(m=>m.material.opacity=Math.max(0,1-age/life));
+  });
+  pulse(p,0xd0beff,3.5);
+  particles(p.x,p.y+.3,p.z,0xe1d6ff,32);
+ }
+ function farmland(p,r){
+  return farms.filter(f=>f&&ownFarm051B(f,0)&&dist(f,p)<=r);
+ }
+ function perform(p){
+  if(!mode||blocked())return;
+  refreshBoundary();
+  const key=mode,spec=specs[key];
+  const issue=checkSite(p,key);
+  if(issue){say(issue);return;}
+  if(key==="erase"){
+   const old=nearest(p);
+   if(!old)return;
+   structures.splice(structures.indexOf(old),1);
+   dispose(old.g);
+   pulse(p,0xeac583,old.r);
+   say("已移除 "+specs[old.kind].label);
+   return;
+  }
+  if(spec.build||key==="bloom"){
+   const g=model(key);
+   g.position.set(p.x,p.y,p.z);g.rotation.y=angle;
+   root.add(g);
+   structures.push({kind:key,x:p.x,y:p.y,z:p.z,g,r:spec.r,angle});
+   state.mana=Math.max(0,state.mana-spec.cost);
+   cds[key]=spec.cd||0;
+   particles(p.x,p.y+.4,p.z,0xf3cf7a,28);
+   pulse(p,0xf4d77d,spec.r+1);
+   say("✦ "+spec.label+" 已降臨世界");
+   return;
+  }
+  const affected=farmland(p,spec.r);
+  if(["grow","life"].includes(key)&&!affected.length){
+   say("範圍內沒有自己文明的農田");return;
+  }
+  if(key==="rain"){
+   rainCloud(p);
+   for(const f of affected)f.water=Math.min(1,f.water+.52);
+   pulse(p,0x73d8ff,spec.r);
+  }else if(key==="grow"){
+   for(const f of affected){
+    f.growth=Math.min(1,f.growth+.25);
+    refreshFarm(f);
+    particles(f.x,f.y+.4,f.z,0xa2e977,15);
+   }
+   pulse(p,0x93e881,spec.r);
+  }else if(key==="life"){
+   for(const f of affected){
+    f.health=Math.min(1,f.health+.42);
+    refreshFarm(f);
+    particles(f.x,f.y+.4,f.z,0x6ef2b3,15);
+   }
+   pulse(p,0x72f1bc,spec.r);
+  }else if(key==="bolt"){
+   lightning(p);
+  }
+  state.mana=Math.max(0,state.mana-spec.cost);
+  cds[key]=spec.cd||0;
+  say(spec.icon+" "+spec.label+
+   (key==="bolt"?" 已施放":"｜影響 "+affected.length+" 塊農田"));
+ }
+ function previewAt(){
+  if(!mode||!pointerKnown||blocked()){
+   ring.visible=false;
+   if(preview)preview.visible=false;
+   return;
+  }
+  point=getPoint(lastX,lastY);
+  if(!point){
+   ring.visible=false;
+   if(preview)preview.visible=false

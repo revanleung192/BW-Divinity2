@@ -1,165 +1,153 @@
-title.style.cssText=
-   "display:flex;justify-content:space-between;margin-bottom:5px;";
-  const name=document.createElement("span");
-  name.textContent=d.icon+" "+d.name;
-  const value=document.createElement("strong");
-  value.style.color="#efd598";
-  value.textContent=animalRatios049A[key]+"%";
-  title.append(name,value);
+,0,-.165,.139,.056,.242,0x304d61);
+  }else{
+   const deer=kind==="deer";
+   const rabbit=kind==="rabbit";
+   const boar=kind==="boar";
+   const sheep=kind==="sheep";
+   const cow=kind==="cow";
 
-  const slider=document.createElement("input");
-  slider.type="range";
-  slider.min=limits049A[key][0];
-  slider.max=limits049A[key][1];
-  slider.step=1;
-  slider.value=animalRatios049A[key];
-  slider.style.cssText="width:100%;accent-color:#afce89;cursor:pointer;";
+   const legLength=deer?.85:rabbit?.37:boar?.43:cow?.68:.54;
+   const bodyY=legLength+.29;
+   const width=rabbit?.355:cow?.48:.405;
+   const length=rabbit?.53:cow?.86:.71;
+   body.position.y=bodyY;
 
-  slider.addEventListener("input",()=>{
-   if(grab046.held||force047.flight){
-    slider.value=animalRatios049A[key];
-    return;
+   ball(body,0,0,0,width,.4,length,color);
+
+   if(sheep){
+    for(let i=0;i<9;i++){
+     const a=i/9*Math.PI*2;
+     ball(body,Math.cos(a)*.25,.09,Math.sin(a)*.45,
+      .255,.27,.29,i%2?0xe7e3d7:0xf2eee1);
+    }
    }
-   animalRatios049A[key]=Number(slider.value);
-   value.textContent=animalRatios049A[key]+"%";
-   applyWorldScale049A();
-  });
 
-  row.append(title,slider);
-  rows049A.appendChild(row);
- }
+   if(cow){
+    for(const s of [-1,1]){
+     ball(body,s*.379,.06,.18,.139,.25,.29,0x49413a);
+     ball(body,s*.346,.12,-.35,.126,.189,.24,0x49413a);
+    }
+   }
 
- for(const eventName of [
-  "pointerdown","pointermove","pointerup",
-  "mousedown","mouseup","click","wheel","contextmenu"
- ]){
-  scalePanel049A.addEventListener(eventName,e=>e.stopPropagation());
- }
+   if(deer){
+    for(const s of [-1,1]){
+     for(let i=0;i<3;i++){
+      ball(body,s*.365,.07+i*.041,-.29+i*.22,
+       .047,.041,.059,0xead6a9);
+     }
+    }
+    const neck=ball(body,0,.32,.48,.236,.51,.226,color);
+    neck.rotation.x=.34;
+   }
 
- window.addEventListener("keydown",e=>{
-  if(e.code!=="KeyJ"||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
-  if(grab046.held||force047.flight){
-   notify("請先放下手上的物件");
-   return;
-  }
-  scalePanel049A.style.display=
-   scalePanel049A.style.display==="none"?"block":"none";
-  if(scalePanel049A.style.display==="none"){
-   document.activeElement?.blur();
-  }
- });
+   if(boar){
+    for(let i=0;i<5;i++){
+     ball(body,0,.365,-.36+i*.165,.095,.116,.139,0x57382b);
+    }
+   }
 
-// DIVINITY_ANIMAL_SCALE_049A_END
+   const headY=deer?.65:rabbit?.24:boar?.025:.16;
+   const headZ=deer?.65:rabbit?.43:boar?.64:length*.86;
+   head=node(body,0,headY,headZ);
 
-// DIVINITY_LIVING_MEMORY_050
+   const faceColor=sheep?0x6c6258:color;
+   ball(head,0,0,0,rabbit?.314:.275,rabbit?.32:.291,
+    rabbit?.292:.326,faceColor);
 
- const memory050={
-  format:"DIVINITY_WORLD",
-  schema:1,
-  busy:false,
-  timer:0,
-  interval:120,
-  auto:true,
-  open:false,
-  error:false,
-  db:null,
-  previousPause:false,
-  lastSaved:null
- };
+   const muzzle=boar?.343:.256;
+   ball(head,0,-.085,muzzle,
+    boar?.22:.19,.155,boar?.225:.163,
+    boar?0x9b6c5a:rabbit?white:cow?0xe1aa98:
+    sheep?0x7c7165:0xdac09c);
 
- const batches050={trunks,pines,leaves,rocks,grass};
- const humans050=agents.filter(a=>a.type==="human");
+   if(!cow&&!boar){
+    ball(head,0,-.071,muzzle+.135,.07,.056,.047,
+     rabbit?0xd98e93:black);
+   }
 
- const numericStateKeys050=[
-  "time","mana","food","love","faith","belief",
-  "population","wood","stone","gold","day",
-  "power","speed","weatherTimer"
- ].filter(k=>Number.isFinite(state[k]));
+   for(const s of [-1,1]){
+    ball(head,s*.199,.045,.181,.048,.052,.052,black);
+    if(boar||cow){
+     ball(head,s*.073,-.064,muzzle+.145,.031,.027,.026,dark);
+    }
 
- const mindKeys050=[
-  "energy","happiness","loneliness","attention",
-  "lastMorning","lastHowl","lastHowlDay"
- ].filter(k=>Number.isFinite(mind[k]));
+    const ear=node(head,s*.164,.207,-.057);
+    ears.push(ear);
 
- const animalKeys050=[
-  "x","z","homeX","homeZ","heading","timer","panic",
-  "altitude","speed","avoidTimer","cluster"
- ];
+    if(rabbit){
+     const outer=ball(ear,0,.293,0,.113,.37,.088,color);
+     const inner=ball(ear,0,.297,.057,.066,.289,.045,0xe4aaaa);
+     outer.rotation.z=-s*.11;
+     inner.rotation.z=-s*.11;
+    }else{
+     const outside=ball(ear,s*.092,.057,0,.17,.086,.097,faceColor);
+     outside.rotation.z=s*.36;
+    }
 
- const limits050={
-  cow:[30,120],deer:[30,125],boar:[17,90],
-  sheep:[17,85],rabbit:[7,55],bird:[5,40],fish:[4,40]
- };
+    if(deer&&variant%3!==1){
+     const antler=node(head,s*.128,.214,-.06);
+     const branch=shape(antler,cube,s*.076,.235,-.026,
+      .055,.51,.051,0x875a36);
+     branch.rotation.z=-s*.29;
+     for(let j=0;j<2;j++){
+      const tip=shape(antler,cube,
+       s*(.141+j*.046),.245+j*.164,.044,.044,.254,.045,0xa47a4a);
+      tip.rotation.z=-s*.65;
+      tip.rotation.x=.34;
+     }
+    }
 
- function invariant050(ok,message){
-  if(!ok)throw Error(message);
- }
+    if(cow){
+     const horn=shape(head,cone,s*.201,.244,-.014,
+      .088,.226,.083,0xe9d9a9);
+     horn.rotation.z=-s*.63;
+    }
 
- function finite050(n,min=-1e9,max=1e9){
-  return typeof n==="number"&&Number.isFinite(n)&&n>=min&&n<=max;
- }
+    if(boar){
+     const tusk=shape(head,cone,s*.187,-.107,.352,
+      .047,.183,.043,white);
+     tusk.rotation.z=-s*.24;
+    }
+   }
 
- function vector050(v){
-  return [v.x,v.y,v.z].map(n=>Number(n.toFixed(6)));
- }
+   for(const side of [-1,1]){
+    for(const front of [-1,1]){
+     const leg=node(body,side*width*.61,-.177,front*length*.57);
+     legs.push(leg);
+     const h=bodyY-.177;
+     const w=rabbit&&front<0?.139:deer?.076:.104;
+     ball(leg,0,-h*.46,0,w,h*.57,w,
+      sheep?0x696459:deer?0x946544:faceColor);
+     ball(leg,0,-h+.05,.033,w*1.07,.082,w*1.31,
+      rabbit?white:dark);
+    }
+   }
 
- function validVector050(v){
-  return Array.isArray(v)&&v.length===3&&
-   v.every(n=>finite050(n,-100000,100000));
- }
-
- function numeric050(obj,keys){
-  const output={};
-  for(const k of keys){
-   if(Number.isFinite(obj[k]))output[k]=obj[k];
-  }
-  return output;
- }
-
- function applyNumeric050(obj,data,keys){
-  for(const k of keys){
-   if(Number.isFinite(data[k]))obj[k]=data[k];
-  }
- }
-
- function safeWorld050(){
-  return !grab046.held&&!force047.flight&&
-   !force047.recoveries.length&&
-   !agents.some(a=>a.grabbed046||a.recovering047);
- }
-
- function worldFingerprint050(){
-  const samples=[];
-  for(let i=0;i<7;i++){
-   for(let j=0;j<5;j++){
-    const x=(i/6-.5)*HW*1.68;
-    const z=(j/4-.5)*HH*1.68;
-    samples.push(Math.round(terrain(x,z)*100));
+   tail=node(body,0,.096,-length*.88);
+   if(rabbit){
+    ball(tail,0,.025,-.034,.176,.164,.174,white);
+   }else if(cow){
+    ball(tail,0,-.22,-.076,.032,.29,.035,0x766656);
+    ball(tail,0,-.47,-.086,.079,.116,.084,dark);
+   }else{
+    ball(tail,0,.031,-.075,.105,.113,.206,
+     deer?white:faceColor);
    }
   }
-  return JSON.stringify({
-   ecosystem072:"living-ecosystem-1",
-   hw:HW,hh:HH,
-   villages:villages.map(v=>[
-    Math.round(v.x*100),Math.round(v.z*100),v.faction
-   ]),
-   samples,
-   population:humans050.length,
-   farmCount:farms.length
-  });
+
+  return {kind,root,visual,body,head,tail,legs,ears,wings,
+   baseY:body.position.y,phase:variant*1.73};
  }
 
- const fingerprint050=worldFingerprint050();
+ return {create};
+}
 
- function packBatch050(batch){
-  const count=batch.count;
-  return {
-   count,
-   matrix:Array.from(
-    batch.instanceMatrix.array.subarray(0,count*16),
-    n=>Number(n.toFixed(6))
-   )
-  };
- }
-
- function pac
+function animateWild049(model,t,mode,speed=1){
+ const k=model.kind;
+ const held=mode==="held";
+ const air=mode==="air";
+ const panic=held||air||mode==="flee";
+ const walking=mode==="walk"||mode==="flee";
+ const eat=mode==="eat";
+ const rest=mode==="rest";
+ const phase=t*(panic?

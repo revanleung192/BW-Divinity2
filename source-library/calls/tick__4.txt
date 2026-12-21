@@ -1,16 +1,18 @@
 Function: tick
 File ID: tick__4
 Kind: FunctionDeclaration
-Lines: 25943-25950
-Parent: runtime100B04
-Bytes: 241
+Lines: 26421-26440
+Parent: extensionB05
+Bytes: 561
 Parts: 1
 
 Direct call names:
+.delete
 .getElementById
+.includes
 .isFinite
+.warn
 mount
 refresh
-warn
 
 Possible callers by name:

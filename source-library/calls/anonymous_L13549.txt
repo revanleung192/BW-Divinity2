@@ -1,0 +1,12 @@
+Function: anonymous_L13549
+File ID: anonymous_L13549
+Kind: ArrowFunctionExpression
+Lines: 13549-13550
+Parent: assignIndustry051C
+Bytes: 52
+Parts: 1
+
+Direct call names:
+owner051A
+
+Possible callers by name:

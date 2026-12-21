@@ -1,0 +1,12 @@
+Function: anonymous_L31552
+File ID: anonymous_L31552
+Kind: ArrowFunctionExpression
+Lines: 31552-31552
+Parent: anonymous_L31549
+Bytes: 39
+Parts: 1
+
+Direct call names:
+validateMeals051G4
+
+Possible callers by name:

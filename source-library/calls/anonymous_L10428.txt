@@ -1,0 +1,11 @@
+Function: anonymous_L10428
+File ID: anonymous_L10428
+Kind: ArrowFunctionExpression
+Lines: 10428-10429
+Parent: adultCreate056B
+Bytes: 48
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

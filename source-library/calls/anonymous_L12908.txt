@@ -1,0 +1,12 @@
+Function: anonymous_L12908
+File ID: anonymous_L12908
+Kind: ArrowFunctionExpression
+Lines: 12908-12908
+Parent: findWoodWork051B
+Bytes: 37
+Parts: 1
+
+Direct call names:
+wfFailed
+
+Possible callers by name:

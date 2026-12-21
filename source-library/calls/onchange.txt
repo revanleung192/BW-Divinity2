@@ -1,7 +1,7 @@
 Function: onchange
 File ID: onchange
 Kind: ArrowFunctionExpression
-Lines: 9265-9270
+Lines: 9965-9970
 Parent: startDivinity
 Bytes: 171
 Parts: 1

@@ -1,0 +1,11 @@
+Function: anonymous_L20160
+File ID: anonymous_L20160
+Kind: ArrowFunctionExpression
+Lines: 20160-20160
+Parent: mean
+Bytes: 24
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

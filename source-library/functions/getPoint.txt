@@ -1,0 +1,9 @@
+function getPoint(clientX,clientY){
+  const rect=canvas.getBoundingClientRect();
+  if(!rect.width||!rect.height)return null;
+  mouse110.set((clientX-rect.left)/rect.width*2-1,
+   -(clientY-rect.top)/rect.height*2+1);
+  ray110.setFromCamera(mouse110,camera);
+  const hit=ray110.intersectObject(land,false)[0];
+  return hit?hit.point.clone():null;
+ }

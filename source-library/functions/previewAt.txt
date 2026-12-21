@@ -1,0 +1,26 @@
+function previewAt(){
+  if(!mode||!pointerKnown||blocked()){
+   ring.visible=false;
+   if(preview)preview.visible=false;
+   return;
+  }
+  point=getPoint(lastX,lastY);
+  if(!point){
+   ring.visible=false;
+   if(preview)preview.visible=false;
+   return;
+  }
+  const reason=checkSite(point,mode);
+  const spec=specs[mode];
+  ring.visible=true;
+  ring.position.set(point.x,point.y+.19,point.z);
+  ring.scale.setScalar(spec.r);
+  ring.material.color.setHex(reason?0xf06462:
+   spec.build||mode==="bloom"?0x7aee99:0x81dafe);
+  if(preview){
+   preview.visible=true;
+   preview.position.set(point.x,point.y,point.z);
+   preview.rotation.y=angle;
+   animateModel(preview,clock);
+  }
+ }

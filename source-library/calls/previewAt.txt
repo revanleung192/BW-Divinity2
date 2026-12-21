@@ -1,0 +1,19 @@
+Function: previewAt
+File ID: previewAt
+Kind: FunctionDeclaration
+Lines: 5676-5701
+Parent: createWonderSandbox110
+Bytes: 676
+Parts: 1
+
+Direct call names:
+.set
+.setHex
+.setScalar
+animateModel
+blocked
+checkSite
+getPoint
+
+Possible callers by name:
+tick

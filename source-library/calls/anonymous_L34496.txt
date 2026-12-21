@@ -1,0 +1,12 @@
+Function: anonymous_L34496
+File ID: anonymous_L34496
+Kind: ArrowFunctionExpression
+Lines: 34496-34496
+Parent: closeEconomyDay055C
+Bytes: 32
+Parts: 1
+
+Direct call names:
+ledgerClose055E
+
+Possible callers by name:

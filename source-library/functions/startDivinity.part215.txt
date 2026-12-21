@@ -1,139 +1,99 @@
-(1,m.missingWood/12),"住宅木材不足");
-    }else if(s.resources.wood<m.targetWood){
-      add(1,20+30*(1-s.resources.wood/m.targetWood),"補充木材儲備");
+建立今日帳目。");
+  }
+  info(account,
+    "以庫存變化觀測，家庭供餐獨立列帳。"+
+    "\n同一觀測期間互相抵銷的交易可能未計入流入及流出。",
+    "#92b2bd");
+  root.appendChild(account);
+
+  const trends=fold("📊 文明資源趨勢","ledger-trends055E");
+  for(const k of keys){
+    const data=list.slice(-14);
+    const n3=averages(k,3),n7=averages(k,7),n14=averages(k,14);
+    const report=n=>n===null?"資料不足":sign(n)+"／日";
+    info(trends,names[k]+
+      "\n3 日平均："+report(n3)+
+      "\n7 日平均："+report(n7)+
+      "\n14 日平均："+report(n14),"#dce2bb");
+
+    if(data.length){
+      const chart=document.createElement("div");
+      chart.style.cssText="display:flex;gap:3px;align-items:stretch;"+
+        "height:66px;border-radius:7px;padding:4px;"+
+        "background:linear-gradient(to bottom,#091a23 49%,"+
+        "#58737a 49%,#58737a 51%,#091a23 51%);margin:4px 0 8px";
+      const max=Math.max(1,...data.map(d=>Math.abs(d[k])));
+      for(const d of data){
+        const cell=document.createElement("div");
+        cell.style.cssText="position:relative;flex:1;min-width:2px";
+        cell.title=dateLife054B(d.day)+"："+sign(d[k]);
+        const bar=document.createElement("div");
+        bar.style.cssText="position:absolute;width:100%;border-radius:2px;"+
+          "height:"+Math.max(1,Math.abs(d[k])/max*48)+"%;"+
+          (d[k]>=0?"bottom:50%;":"top:50%;")+
+          "background:"+(d[k]>0?"#77bda0":d[k]<0?"#da8d77":"#789497");
+        cell.appendChild(bar);
+        chart.appendChild(cell);
+      }
+      trends.appendChild(chart);
+      info(trends,"綠色：增加　橙色：減少　中央：零","#91b2bd");
     }
-    
+
+    if(n3!==null&&n3<0&&n7!==null&&n7<0){
+      info(trends,"⚠ "+names[k]+" 的短期及中期儲備均在下降。","#efa877");
+    }
   }
-  return list.sort((a,b)=>b.score-a.score||a.job-b.job);
-}
-
-function ensureAdaptive055D(e){
-  if(!e.cooldown055D)e.cooldown055D=new Map();
-  if(!e.started055D)e.started055D=new Map();
-}
-
-function adaptivePanel055D(root,fold,info,s,e){
-  const t=trend055D(0);
-  const rows=scores055D(0,s);
-  const list=Array.from(e.temporary.values()).filter(r=>r.tribe===0);
-  const capacity=limit055D(s.people.length);
-  const signed=value=>value===null?"資料不足":
-    (value>0?"+":"")+value.toFixed(2)+"／日";
-
-  const trends=fold("📈 經濟趨勢及預測","trend055D");
-  info(trends,
-    "近 3 日糧食平均："+signed(t.food3)+
-    "\n近 7 日糧食平均："+signed(t.food7)+
-    "\n近 3 日木材平均："+signed(t.wood3)+
-    ""
-  );
-
-  const delta=t.food3;
-  let forecast="需要至少 3 日完整結餘。";
-  if(s.resources.food<=0&&s.daily>0){
-    forecast="目前糧食已耗盡。";
-  }else if(delta!==null){
-    forecast=delta<0?
-      "按近期淨消耗估算：約 "+
-      (s.resources.food/-delta).toFixed(1)+" 日後耗盡。":
-      "近期糧食淨變化非負，暫無下降趨勢。";
-  }
-  info(trends,forecast,"#e9c68d");
-  info(trends,"估算以每日淨變化為基礎，包含生產及消耗，不保證未來收成。","#93b4b9");
+  if(!list.length)info(trends,"等待下一個午夜建立經濟歷史。");
   root.appendChild(trends);
 
-  const decisions=fold("🧠 文明自主決策","decisions055D");
-  info(decisions,"目前建議政策："+policy055D(s)+
-    "\n管理模式："+(e.enabled[0]?"自主調配":"手動管理")+
-    "\n正式工作名冊："+s.people.length+" 人"+
-    "\n臨時支援："+list.length+" / "+capacity+
-    "\n普通村民："+s.citizens+" 人"
-  );
-
-  for(const row of rows){
-    info(decisions,
-      jobs051[row.job].name+" · 需求 "+row.score+" / 100"+
-      "\n原因："+row.reason,
-      row.score>=90?"#f0aa82":"#d7dba1"
-    );
+  const per=fold("👥 人均資源及生存","ledger-person055E");
+  const population=s.people.length+s.children.length;
+  info(per,"文明總人口："+population+" 人"+
+    "\n工作名冊："+s.people.length+" 人"+
+    "\n家庭人口："+s.children.length+" 人"+
+    "\n每日糧食預算："+fmt(s.daily)+" 份");
+  if(population>0){
+    for(const k of keys){
+      info(per,names[k]+" 人均儲備："+fmt(s.resources[k]/population));
+    }
+    info(per,"人均每日糧食預算："+fmt(s.daily/population)+" 份");
+  }else{
+    info(per,"目前沒有可統計的人口。");
   }
-  if(!rows.length)info(decisions,"目前沒有額外支援需求。");
-  if(!e.enabled[0])info(decisions,"目前只提供建議，不會自動新增調配。","#b5c9d6");
-  else if(s.citizens===0&&rows.length)
-    info(decisions,"普通村民不足，暫時未能增加支援人手。","#efae80");
-  root.appendChild(decisions);
-}
+  meter(per,"家庭供餐進度",e.daily[0].served,
+    s.familyDemand,"#93c081");
+  info(per,"今日未能供餐："+e.daily[0].missed+" 次"+
+    "\n飢餓家庭人口："+s.familyHungry+" 人",
+    e.daily[0].missed||s.familyHungry?"#f0a678":"#acd3ae");
 
-function jobDemand055C(tribe){
-  const s=economicStats055C(tribe);
-  const rows=scores055D(tribe,s);
-  return rows.length?rows[0].job:-1;
-}
-
- function shouldKeep055C(job,s){
-  if(job===0)return s.status.days<5;
-  if(job===1)return s.resources.wood<s.materials.targetWood;
-  if(job===2)return false;
-
-  if(job===4){
-   return s.planned&&
-    (s.materials.needWood>0);
+  const foodAverage=averages("food",7);
+  if(s.status.days<1){
+    info(per,"🚨 糧食不足一日，文明需要緊急補充糧食。","#ff9781");
+  }else if(s.status.days<2){
+    info(per,"⚠ 糧食不足兩日，請留意農業供應。","#f4b17c");
+  }else if(foodAverage!==null&&foodAverage<0){
+    info(per,"⚠ 最近七日糧食平均淨變化為負數。","#e6bc87");
   }
+  root.appendChild(per);
 
-  if(job===5){
-   const pr=build053B.projects[s.people[0]?.tribe??0];
-   return !!s.site&&!pr?.completed;
-  }
+  const building=fold("🏗️ 工程供應進度","ledger-building055E");
+  if(s.planned){
+    const wood=s.site?.wood||0;
+    const stone=s.site?.stone||0;
+    meter(building,"🪵 到場木材",wood,12,"#c59862");
 
-  return false;
- }
-
- // DIVINITY_QUOTAS_056A
-function quotaPeople056A(){
-  return civ051.people.filter(p=>p.tribe===0);
-}
-
-function quotaCounts056A(people){
-  const counts=Array(8).fill(0);
-  for(const p of people){
-    if(Number.isInteger(p.job)&&p.job>=0&&p.job<8)counts[p.job]++;
-  }
-  return counts;
-}
-
-function quotaState056A(){
-  const e=getEconomy055C();
-  if(!e.quota056A){
-    e.quota056A={
-      active:false,
-      target:quotaCounts056A(quotaPeople056A()).slice(0,7),
-      timer:0,
-      changes:0,
-      error:""
-    };
-  }
-  return e.quota056A;
-}
-
-function quotaTargets056A(target,n){
-  const total=target.reduce((a,b)=>a+b,0);
-  return [...target,Math.max(0,n-total)];
-}
-
-function quotaPlan056A(counts,target){
-  const shortages=[];
-  const excess=[];
-  for(let i=0;i<8;i++){
-    const diff=target[i]-counts[i];
-    if(diff>0)shortages.push({job:i,count:diff});
-    if(diff<0)excess.push({job:i,count:-diff});
-  }
-  shortages.sort((a,b)=>b.count-a.count||a.job-b.job);
-  excess.sort((a,b)=>
-    Number(b.job===7)-Number(a.job===7)||
-    b.count-a.count||a.job-b.job);
-  return {shortages,excess};
-}
-
-function quotaClearTemps056A(e){
-  for(const [id,r] of Array.
+    const delivered=Math.min(12,wood);
+    info(building,"材料到場進度："+(delivered/12*100).toFixed(1)+"%"+
+      "\n運輸中木材："+s.transitWood+
+      
+      "\n尚待安排木材："+s.materials.needWood+
+      "");
+    if(s.materials.missingWood){
+      info(building,"倉庫材料不足"+
+        "\n木材缺口："+s.materials.missingWood+
+        "","#ecac7c");
+    }else if(wood>=12){
+      info(building,"✅ 住宅建築材料已到齊。","#a7dcaa");
+    }else{
+      info(building,"現有庫存可供應餘下材料。","#b3d7ad");
+    

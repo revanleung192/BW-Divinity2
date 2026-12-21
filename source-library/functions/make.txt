@@ -1,0 +1,10 @@
+function make(geo,color,parent,x=0,y=0,z=0,glow=false){
+  const material=glow?
+   new THREE.MeshBasicMaterial({color}):
+   new THREE.MeshStandardMaterial({color,flatShading:true,roughness:.84});
+  const m=new THREE.Mesh(geo,material);
+  m.position.set(x,y,z);
+  m.castShadow=!glow;
+  m.receiveShadow=!glow;
+  parent.add(m);return m;
+ }

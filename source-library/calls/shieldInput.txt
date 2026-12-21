@@ -1,0 +1,14 @@
+Function: shieldInput
+File ID: shieldInput
+Kind: FunctionDeclaration
+Lines: 5725-5730
+Parent: createWonderSandbox110
+Bytes: 150
+Parts: 1
+
+Direct call names:
+.preventDefault
+.stopImmediatePropagation
+isCanvas
+
+Possible callers by name:

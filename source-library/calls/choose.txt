@@ -1,20 +1,17 @@
 Function: choose
 File ID: choose
 Kind: FunctionDeclaration
-Lines: 25473-25502
-Parent: runtimeB06
-Bytes: 842
+Lines: 5475-5484
+Parent: createWonderSandbox110
+Bytes: 234
 Parts: 1
 
 Direct call names:
-.delete
-.has
-.isArray
-.isFinite
-.push
-.set
-.warn
-bestB06
-visible
+.add
+clearMode
+drawMenu
+model
+say
 
 Possible callers by name:
+anonymous_L5500

@@ -1,7 +1,7 @@
 Function: cargo093
 File ID: cargo093
 Kind: FunctionDeclaration
-Lines: 24567-24570
+Lines: 25267-25270
 Parent: startDivinity
 Bytes: 112
 Parts: 1
@@ -10,7 +10,7 @@ Direct call names:
 .isInteger
 
 Possible callers by name:
-anonymous_L26001
+anonymous_L26701
 assignBatch093
 cancelSupply053A
 economicStats055C

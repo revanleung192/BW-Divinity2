@@ -1,0 +1,12 @@
+Function: onclick
+File ID: onclick__22
+Kind: ArrowFunctionExpression
+Lines: 29245-29250
+Parent: display062A
+Bytes: 159
+Parts: 1
+
+Direct call names:
+display062A
+
+Possible callers by name:

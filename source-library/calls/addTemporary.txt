@@ -1,0 +1,18 @@
+Function: addTemporary
+File ID: addTemporary
+Kind: FunctionDeclaration
+Lines: 5543-5549
+Parent: createWonderSandbox110
+Bytes: 178
+Parts: 1
+
+Direct call names:
+.add
+.push
+.shift
+dispose
+
+Possible callers by name:
+lightning__2
+pulse__2
+rainCloud

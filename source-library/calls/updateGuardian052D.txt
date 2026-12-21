@@ -1,7 +1,7 @@
 Function: updateGuardian052D
 File ID: updateGuardian052D
 Kind: FunctionDeclaration
-Lines: 22716-22794
+Lines: 23416-23494
 Parent: startDivinity
 Bytes: 1462
 Parts: 1

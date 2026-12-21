@@ -1,7 +1,7 @@
 Function: eligibleFaith052C
 File ID: eligibleFaith052C
 Kind: FunctionDeclaration
-Lines: 21347-21378
+Lines: 22047-22078
 Parent: startDivinity
 Bytes: 770
 Parts: 1

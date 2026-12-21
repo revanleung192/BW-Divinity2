@@ -1,0 +1,14 @@
+Function: anonymous_L12192
+File ID: anonymous_L12192
+Kind: ArrowFunctionExpression
+Lines: 12192-12196
+Parent: renderOwnCivilization051A
+Bytes: 179
+Parts: 1
+
+Direct call names:
+.filter
+.padStart
+.toString
+
+Possible callers by name:

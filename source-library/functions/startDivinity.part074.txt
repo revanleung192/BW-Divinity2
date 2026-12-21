@@ -1,139 +1,117 @@
-在收割小麥":"正在採集木材";
+0))+'</div>'+
+   '<div>🪵 木材：'+stock.wood+'</div>'+
+   '<div style="margin-top:9px">🍖 平均飽食度：'+
+   Math.round(hunger)+'%</div>'+
+   bar051(hunger,hunger<30?"#dd8063":"#a7c579")+
+   '<div>⚡ 平均精力：'+Math.round(energy)+'%</div>'+
+   bar051(energy,energy<30?"#d88b66":"#d5bc6b")+
+   '<div>飢餓：'+people.filter(p=>p.hunger<25).length+
+   ' 人　疲倦：'+people.filter(p=>p.energy<25).length+' 人</div>'+
+   '<div style="border-top:1px solid #87b5ae44;'+
+   'margin-top:11px;padding-top:10px;color:#b8d8cb">'+
+   '<div>🏚️ 中央倉庫・糧食區：'+(log.ready?"已建立":"未找到合適位置")+'</div>'+
+   '<div>🌾 待搬運農作物：'+log.waiting+'</div>'+
+   '<div>📦 正在搬運：'+log.carrying+'</div>'+
+   '<div>🍎 累計交付：'+log.delivered+'</div></div>';
 
-  a.g.rotation.y=Math.atan2(dx,dz);
-  a.g.rotation.x=harvest?
-   .19+.14*Math.sin(task.work*5.8):
-   .095*Math.sin(task.work*5.2);
+  let html='<div style="display:grid;grid-template-columns:1fr 1fr;'+
+   'gap:5px;margin-top:12px;padding-top:10px;'+
+   'border-top:1px solid #96b69a33">';
 
-  if(task.hit>(harvest?.72:1.1)){
-   task.hit=0;
-   if(typeof particles==="function"){
-    particles(task.x,terrain(task.x,task.z)+(harvest?.4:1),
-     task.z,harvest?0xe1c866:0xb78e55,harvest?4:7);
-   }
-  }
+  jobs051.forEach((j,i)=>{
+   html+='<div><span style="color:#'+
+    j.color.toString(16).padStart(6,"0")+'">◆</span> '+
+    j.icon+' '+j.name+' '+people.filter(p=>p.job===i).length+'</div>';
+  });
 
-  if(task.work>=(harvest?3.5:7.5)){
-   completeLabor051B(p,task);
-   endLabor051B(p);
+  get051("roles051").innerHTML=html+"</div>";
+
+  get051("stats051").insertAdjacentHTML(
+     "beforeend",storageStats051D()+laborStats051B()+industryStats051C()
+    );
+    const list=get051("list051");
+  list.textContent="";
+
+  for(const p of people){
+   const card=document.createElement("div");
+   card.style.cssText=
+    "padding:9px 10px;margin-bottom:6px;"+
+    "background:#0b211b;border:1px solid #8fab8b24;"+
+    "border-radius:8px";
+
+   const job=jobs051[p.job];
+   const title=document.createElement("div");
+   title.style.cssText="color:#e8d5a7;font-weight:bold";
+   title.textContent=job.icon+" "+p.name+" · "+job.name;
+
+   const detail=document.createElement("div");
+   detail.style.cssText="color:#b2cfb5;font-size:11px";
+
+   const task=logistics051A.workers.get(p);
+   const activeLabor051B=labor051B.workers.get(p);
+    const activeIndustry051C=industry051C.workers.get(p);
+    const status=task?
+     (task.carry?"搬運":"前往收集")+resourceText051C(task.item):
+     activeIndustry051C?
+      (activeIndustry051C.kind==="stone"?
+       (activeIndustry051C.phase==="work"?"正在礦洞採礦":"前往山中礦洞"):
+       (activeIndustry051C.phase==="work"?"正在釣魚":"前往水岸")):
+     activeLabor051B?
+      (activeLabor051B.kind==="farm"?
+       (activeLabor051B.phase==="work"?"正在收割":"前往農田"):
+       (activeLabor051B.phase==="work"?"正在採集木材":"前往森林")):
+     p.activity;
+
+   detail.textContent=status+" ｜ 🍖 "+
+    Math.round(p.hunger)+"% ｜ ⚡ "+Math.round(p.energy)+"%";
+
+   card.append(title,detail);
+   list.appendChild(card);
   }
  }
 
- function snapshotLabor051B(){
-  return {
-   version:1,
-   harvested:labor051B.harvested.slice(),
-   collected:labor051B.collected.slice(),
-   delivered:labor051B.delivered.slice(),
-   cooldown:Array.from(labor051B.cooldown.entries())
-    .map(([key,t])=>[key,Math.max(0,t-labor051B.time)])
-    .filter(pair=>pair[1]>0),
-   logs:looseCrops046.filter(o=>o.wood051B).map(o=>({
-    x:o.x,z:o.z,
-    rotation:o.g.rotation.y
-   }))
-  };
+ const oldButton051A=get051("dawn051");
+ if(oldButton051A)oldButton051A.parentElement.remove();
+
+ const title051A=panel051.firstElementChild;
+ if(title051A)title051A.textContent="🏘️ 我的文明";
+
+ const footer051A=panel051.lastElementChild;
+ if(footer051A){
+  footer051A.innerHTML=
+   "部族主權 · 資源搬運<br>只顯示所屬部族的文明資料<br>P 關閉文明管理";
  }
 
- function validateLabor051B(data){
-  if(data===undefined)return true;
+ const head051A=panel051.children[1];
+ if(head051A)head051A.textContent="CIVILIZATION · V0.5.1a";
 
-  if(!data||data.version!==1||
-     !Array.isArray(data.logs)||data.logs.length>500||
-     !Array.isArray(data.cooldown)||data.cooldown.length>5000){
-   throw Error("勞動系統存檔格式無效。");
+ const check051A=get051("badges051");
+ if(check051A&&check051A.parentElement){
+  for(const n of check051A.parentElement.childNodes){
+   if(n.nodeType===3)n.nodeValue=" 顯示我方職業識別標記";
   }
-
-  for(const k of ["harvested","collected","delivered"]){
-   if(!Array.isArray(data[k])||data[k].length!==2||
-      !data[k].every(n=>Number.isInteger(n)&&n>=0&&n<1e9)){
-    throw Error("生產統計資料無效。");
-   }
-  }
-
-  for(const o of data.logs){
-   if(!o||!Number.isFinite(o.x)||!Number.isFinite(o.z)||
-      Math.abs(o.x)>HW||Math.abs(o.z)>HH||
-      !Number.isFinite(o.rotation)||Math.abs(o.rotation)>1e5){
-    throw Error("木材位置資料無效。");
-   }
-  }
-
-  for(const pair of data.cooldown){
-   if(!Array.isArray(pair)||pair.length!==2||
-      typeof pair[0]!=="string"||
-      !/^wood:-?\d+:-?\d+$/.test(pair[0])||
-      !Number.isFinite(pair[1])||pair[1]<0||pair[1]>181){
-    throw Error("樹木採集冷卻資料無效。");
-   }
-  }
-  return true;
  }
 
- function restoreLabor051B(data){
- wfLaborFailures=new WeakMap();wfLaborCursor=0;
-  validateLabor051B(data);
+ function restoreLogistics051A(data){
+  logistics051A.workers.clear();
+  logistics051A.claims.clear();
+  logistics051A.scan=0;
+  logistics051A.delivered=[
+   data?.delivered?.[0]??0,
+   data?.delivered?.[1]??0
+  ];
 
-  labor051B.workers.clear();
-  labor051B.claims.clear();
-  labor051B.cooldown.clear();
-  labor051B.time=0;
-  labor051B.scan=0;
-
-  labor051B.harvested=data?.harvested?.slice()||[0,0];
-  labor051B.collected=data?.collected?.slice()||[0,0];
-  labor051B.delivered=data?.delivered?.slice()||[0,0];
-
-  for(let i=looseCrops046.length-1;i>=0;i--){
-   const o=looseCrops046[i];
-   if(!o.wood051B)continue;
-   if(o.g.parent)o.g.parent.remove(o.g);
-   looseCrops046.splice(i,1);
-  }
-
-  if(data){
-   for(const [key,t] of data.cooldown){
-    labor051B.cooldown.set(key,t);
-   }
-   for(const saved of data.logs){
-    const item=makeLog051B(saved.x,saved.z);
-    item.g.rotation.y=saved.rotation;
+  for(const item of looseCrops046){
+   if(!isLooseFood051A(item))continue;
+   const ground=terrain(item.x,item.z);
+   if(item.g.position.y>ground+.25){
+    item.g.position.set(item.x,ground+.025,item.z);
+    item.g.rotation.set(0,0,0);
    }
   }
-
-  for(const p of civ051.people){
-   if(p.job===0||p.job===1){
-    p.agent.g.rotation.x=0;
-    p.agent.g.rotation.z=0;
-   }
-   updateEquipment051B(p);
-  }
-
-  updateWarehouses051B();
  }
 
- function laborStats051B(){
-  const farmers=Array.from(labor051B.workers.keys())
-   .filter(p=>p.tribe===0&&p.job===0).length;
-  const cutters=Array.from(labor051B.workers.keys())
-   .filter(p=>p.tribe===0&&p.job===1).length;
-  const logs=looseCrops046.filter(o=>
-   o.wood051B&&owner051A(o)===0&&
-   !logistics051A.claims.has(o)
-  ).length;
 
-  return wfOverview()+'<div style="padding-top:10px;margin-top:10px;'+
-   'border-top:1px solid #a1bd9b44;color:#c8dab3">'+
-   '<div>🏚️ 中央倉庫・木材區：'+
-   (labor051B.warehouses[0]?"已建立":"找不到合適位置")+'</div>'+
-   '<div>👨‍🌾 執行收割任務：'+farmers+'</div>'+
-   '<div>🪓 執行採木任務：'+cutters+'</div>'+
-   '<div>🌾 累計收割：'+labor051B.harvested[0]+'</div>'+
-   '<div>🪵 累計採木：'+labor051B.collected[0]+'</div>'+
-   '<div>📦 待搬運木材：'+logs+'</div>'+
-   '<div>🪵 已入庫木材：'+labor051B.delivered[0]+'</div>'+
-   '</div>';
- }
+// DIVINITY_HARVEST_LABOR_051B
 
- function updateLabor051B(dt){
-  if(state.paused||!Number.isFinite(dt)||dt<=0)r
+ cons

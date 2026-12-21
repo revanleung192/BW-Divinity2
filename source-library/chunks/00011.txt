@@ -1,4 +1,4 @@
-;
+<r+.15)continue;
 
     const d=(xx-x)**2+(zz-z)**2;
 
@@ -236,5 +236,4 @@ function buildModelSystem(THREE){
   const silver=0xa7bdcf;
   const dark=0x40576f;
   const white=0xe1edf2;
-  const black=0x182735;
- 
+  const bl

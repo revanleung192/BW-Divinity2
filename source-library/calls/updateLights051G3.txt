@@ -1,7 +1,7 @@
 Function: updateLights051G3
 File ID: updateLights051G3
 Kind: FunctionDeclaration
-Lines: 15845-15879
+Lines: 16545-16579
 Parent: startDivinity
 Bytes: 844
 Parts: 1

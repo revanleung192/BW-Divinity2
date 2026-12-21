@@ -1,7 +1,7 @@
 Function: exportWorld050
 File ID: exportWorld050
 Kind: FunctionDeclaration
-Lines: 8977-8997
+Lines: 9677-9697
 Parent: startDivinity
 Bytes: 670
 Parts: 1
@@ -25,5 +25,5 @@ setTimeout
 validateWorld050
 
 Possible callers by name:
-anonymous_L9198
-anonymous_L9275
+anonymous_L9898
+anonymous_L9975

@@ -1,7 +1,7 @@
 Function: scareWild049
 File ID: scareWild049
 Kind: FunctionDeclaration
-Lines: 7774-7786
+Lines: 8474-8486
 Parent: startDivinity
 Bytes: 295
 Parts: 1

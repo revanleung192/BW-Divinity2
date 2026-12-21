@@ -1,0 +1,12 @@
+Function: anonymous_L5500
+File ID: anonymous_L5500
+Kind: ArrowFunctionExpression
+Lines: 5500-5500
+Parent: drawMenu
+Bytes: 15
+Parts: 1
+
+Direct call names:
+choose
+
+Possible callers by name:

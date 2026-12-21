@@ -1,0 +1,15 @@
+Function: anonymous_L7331
+File ID: anonymous_L7331
+Kind: ArrowFunctionExpression
+Lines: 7331-7342
+Parent: startDivinity
+Bytes: 230
+Parts: 1
+
+Direct call names:
+.preventDefault
+.stopImmediatePropagation
+beginThrow047
+strength047
+
+Possible callers by name:

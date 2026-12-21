@@ -1,175 +1,179 @@
-astHour;
-   const clock=String(Math.floor(hour)).padStart(2,"0")+":"+
-    String(Math.floor(hour%1*60)).padStart(2,"0");
-
-   line(details,"上一次用餐","第 "+(r.lastDay+1)+" 日 "+clock);
-   line(details,"食物種類",r.lastKind==="fish"?"漁獲":"穀物");
+px;margin-top:9px";
+   div.textContent=roommates.length?
+    "共同居住："+roommates.join("、"):"目前獨自居住";
+   details.appendChild(div);
   }
 
-  if(r.mode==="eat"){
-   const duration=r.kind==="fish"?5.4:4.2;
-
-   line(details,"進食進度",
-    Math.min(100,Math.floor(r.eatTime/duration*100))+"%");
-  }
-
-  if(r.reason&&r.mode==="idle"&&r.retry>0){
-   line(details,"取食提示",r.reason);
-  }
-
-  if(meals051G4.error){
-   const warning=document.createElement("div");
-   warning.style.cssText="font-size:11px;color:#efae8d;margin-top:8px";
-   warning.textContent="用餐系統提示："+meals051G4.error;
-   details.appendChild(warning);
+  if(home051G3.error){
+   const div=document.createElement("div");
+   div.style.cssText="font-size:11px;color:#efb18e;margin-top:8px";
+   div.textContent="住宅導航提示："+home051G3.error;
+   details.appendChild(div);
   }
  }
 
- meals051G4.stats=[mealStats051G4(),mealStats051G4()];
- meals051G4.day=mealDay051G4();
- syncMeals051G4();
+ registerHomes051G3();
+ allocateHomes051G3();
 
 
-// DIVINITY_VILLAGE_LEISURE_051G5
+// DIVINITY_DAILY_MEALS_051G4
 
- const leisure051G5={
+ const meals051G4={
   records:new Map(),
-  byId:new Map(),
   byAgent:new Map(),
-  bonds:new Map(),
-  sessions:new Set(),
-  traits:["外向","安靜","活躍","友善","悠閒","自然型"],
+  day:-1,
+  stats:[null,null],
   clock:0,
-  nextScan:0,
-  previousTime:Number(state.time)||0,
-  ready:false,
+  routeBudget:0,
+  refresh:false,
   error:"",
-  routeBudget:0
+  initialized:false
  };
 
- const leisureRoot051G5=new THREE.Group();
- leisureRoot051G5.name="Village Leisure 051G5";
- scene.add(leisureRoot051G5);
+ const mealRoot051G4=new THREE.Group();
+ mealRoot051G4.name="Daily Meals 051G4";
+ scene.add(mealRoot051G4);
 
- const bubbleTextures051G5=[];
+ const mealGeo051G4={
+  bowl:new THREE.CylinderGeometry(.145,.079,.105,8),
+  grain:new THREE.DodecahedronGeometry(.1,0),
+  fish:new THREE.IcosahedronGeometry(.115,0),
+  tail:new THREE.ConeGeometry(.077,.13,4)
+ };
 
- function bubbleTexture051G5(frame){
-  if(bubbleTextures051G5[frame])return bubbleTextures051G5[frame];
+ const mealMat051G4={
+  bowl:new THREE.MeshStandardMaterial({color:0x97673e,flatShading:true}),
+  grain:new THREE.MeshStandardMaterial({color:0xe4c16a,flatShading:true}),
+  fish:new THREE.MeshStandardMaterial({color:0x87b8c1,flatShading:true}),
+  tail:new THREE.MeshStandardMaterial({color:0x5c8e9b,flatShading:true})
+ };
 
-  const el=document.createElement("canvas");
-  el.width=160;el.height=105;
-  const context=el.getContext("2d");
-  context.fillStyle="#fff9e9";
-  context.beginPath();
-  if(context.roundRect){
-   context.roundRect(8,8,144,69,25);
-  }else{
-   context.rect(8,8,144,69);
-  }
-  context.fill();
-  context.beginPath();
-  context.moveTo(60,70);
-  context.lineTo(77,97);
-  context.lineTo(91,68);
-  context.closePath();context.fill();
-
-  for(let i=0;i<3;i++){
-   context.fillStyle=i===frame?"#47764d":"#91a595";
-   context.beginPath();
-   context.arc(47+i*33,43,i===frame?9:6,0,Math.PI*2);
-   context.fill();
-  }
-
-  const texture=new THREE.CanvasTexture(el);
-
-  if(THREE.SRGBColorSpace)texture.colorSpace=THREE.SRGBColorSpace;
-  texture.needsUpdate=true;
-  bubbleTextures051G5[frame]=texture;
-
-  return texture;
+ function mealStats051G4(){
+  return {
+   breakfast:0,lunch:0,dinner:0,emergency:0,
+   grain:0,fish:0,units:0,completed:0
+  };
  }
 
- function makeBubble051G5(){
-  const material=new THREE.SpriteMaterial({
-   map:bubbleTexture051G5(0),
-   transparent:true,
-   opacity:.9,
-   depthWrite:false,
-   depthTest:true
-  });
-  const sprite=new THREE.Sprite(material);
-  sprite.scale.set(.95,.62,1);
-  leisureRoot051G5.add(sprite);
-  return sprite;
+ function mealDay051G4(){
+  return Math.max(0,Math.floor((Number(state.time)||0)/24));
  }
 
- function disposeBubble051G5(r){
-  const b=r.bubble;
-  if(!b)return;
-
-  if(b.parent)b.parent.remove(b);
-  b.material.dispose();
-  r.bubble=null;
+ function mealSlot051G4(h){
+  if(h>=6&&h<7)return 0;
+  if(h>=12&&h<13)return 1;
+  if(h>=18&&h<19)return 2;
+  return -1;
  }
 
- function showBubble051G5(r,visible,t){
-  if(!visible){
-   if(r.bubble)r.bubble.visible=false;
-   return;
-  }
-
-  const a=r.p.agent;
-  if(!r.bubble)r.bubble=makeBubble051G5();
-
-  const b=r.bubble;
-  const height=Number.isFinite(r.p.height)?r.p.height:1.2;
-
-  b.position.set(
-   a.x,
-   terrain(a.x,a.z)+height+.73+.035*Math.sin(t*4),
-   a.z
-  );
-
-  const far=typeof camera!=="undefined"&&camera?.position?
-   camera.position.distanceTo(b.position)>74:false;
-
-  b.visible=!far&&a.g.visible&&!a.grabbed046&&!a.recovering047;
-
-  const texture=bubbleTexture051G5(Math.floor(t*3)%3);
-
-  if(b.material.map!==texture){
-   b.material.map=texture;
-   b.material.needsUpdate=true;
-  }
- }
-
- function bondKey051G5(a,b){
-  return a<b?a+":"+b:b+":"+a;
- }
-
- function score051G5(a,b){
-  return leisure051G5.bonds.get(bondKey051G5(a,b))?.value||0;
- }
-
- function relation051G5(n){
-  return n>=85?"親密好友":
-   n>=60?"好朋友":
-   n>=35?"朋友":
-   n>=15?"相識":
-   n>0?"見過面":"陌生人";
- }
-
- function socialText051G5(n){
-  return n>=80?"社交充足":
-   n>=60?"滿足":
-   n>=40?"普通":
-   n>=20?"希望有人陪伴":"孤單";
- }
-
- function newLeisure051G5(p,i){
+ function newMealRecord051G4(p,i){
   return {
    p,
    id:p.id,
-   tribe:p.tribe,
-   trait:(i*5+Math.floor(i/3)+2)%6,
-   social:5
+   offset:((i*17+5)%21)/60,
+   mode:"idle",
+   slot:-1,
+   stamp:-1,
+   served:-1,
+   kind:null,
+   held:false,
+   model:null,
+   route:[],
+   target:null,
+   retry:0,
+   blocked:0,
+   attempts:0,
+   clock:0,
+   trip:0,
+   eatTime:0,
+   lastKind:"",
+   lastHour:-1,
+   lastDay:-1,
+   reason:"",
+   reserved:false
+  };
+ }
+
+ function syncMeals051G4(){
+  const old=meals051G4.records;
+  const next=new Map(),byAgent=new Map();
+
+  civ051.people.forEach((p,i)=>{
+   const r=old.get(p)||newMealRecord051G4(p,i);
+   next.set(p,r);
+   byAgent.set(p.agent,r);
+  });
+
+  for(const [p,r] of old){
+   if(!next.has(p)&&r.model?.parent)r.model.parent.remove(r.model);
+  }
+
+  meals051G4.records=next;
+  meals051G4.byAgent=byAgent;
+  meals051G4.initialized=true;
+ }
+
+ function mealRecord051G4(p){
+  return meals051G4.records.get(p);
+ }
+
+ function mealBusy051G4(p){
+  const r=mealRecord051G4(p);
+  return !!r&&r.mode!=="idle";
+ }
+
+ function mealAgentBusy051G4(a){
+  const r=meals051G4.byAgent.get(a);
+  return !!r&&r.mode!=="idle";
+ }
+
+ function workBusy051G4(p){
+if(p?.agent?.construction053A)return true;
+
+  return logistics051A.workers.has(p)||
+   labor051B.workers.has(p)||
+   industry051C.workers.has(p);
+ }
+
+ function mealNight051G4(p){
+  if(p.agent.sleeping051G3)return true;
+
+  if(typeof homeRecord051G3==="function"){
+   const r=homeRecord051G3(p);
+   if(r&&typeof currentNight051G3==="function"){
+    return currentNight051G3(r);
+   }
+  }
+
+  const h=hour051();
+  return h>=21||h<5;
+ }
+
+ function mealUnavailable051G4(p){
+  const a=p.agent;
+
+  return !a||a.grabbed046||a.recovering047||
+   Number.isFinite(a.health)&&a.health<=0;
+ }
+
+ function foodModel051G4(kind){
+  const g=new THREE.Group();
+  g.name=kind==="fish"?"村民漁獲餐食":"村民穀物餐食";
+
+  if(kind==="fish"){
+   const fish=new THREE.Mesh(mealGeo051G4.fish,mealMat051G4.fish);
+   fish.scale.set(1.75,.76,.7);
+   g.add(fish);
+
+   const tail=new THREE.Mesh(mealGeo051G4.tail,mealMat051G4.tail);
+   tail.position.x=-.19;
+   tail.rotation.z=-Math.PI/2;
+   g.add(tail);
+  }else{
+   const bowl=new THREE.Mesh(mealGeo051G4.bowl,mealMat051G4.bowl);
+   g.add(bowl);
+
+   for(let i=0;i<3;i++){
+    const grain=new THREE.Mesh(mealGeo051G4.grain,mealMat051G4.grain);
+    grain.position.set((i-1)*.055,.067,i===1?.023:-.014);
+    grain.scale.set(.62,.

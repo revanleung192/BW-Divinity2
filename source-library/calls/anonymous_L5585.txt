@@ -1,0 +1,13 @@
+Function: anonymous_L5585
+File ID: anonymous_L5585
+Kind: ArrowFunctionExpression
+Lines: 5585-5594
+Parent: rainCloud
+Bytes: 303
+Parts: 1
+
+Direct call names:
+.forEach
+.min
+
+Possible callers by name:

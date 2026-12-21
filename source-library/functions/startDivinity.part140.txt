@@ -1,126 +1,195 @@
-e-2)*4-
-  Math.max(0,local-hs.length*.24)*.65;
-}
+g*.96-(resting?.24:0));
+  });
 
-function travelBudget074(j,a,speed,minimum){
- if(j.timePhase074===j.phase&&Number.isFinite(j.timeLimit074))
-  return j.timeLimit074;
- let distance=0;
- let x=a.x,z=a.z;
- if(Array.isArray(j.path)){
-  for(const p of j.path){
-   if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))continue;
-   distance+=Math.hypot(p.x-x,p.z-z);
-   x=p.x;z=p.z;
-  }
+  animateFlatTail052E(tail,time,moving,resting);
+
  }
- if(j.target&&Number.isFinite(j.target.x)&&Number.isFinite(j.target.z)){
-  distance+=Math.hypot(j.target.x-x,j.target.z-z);
- }
- j.timePhase074=j.phase;
- j.timeLimit074=Math.max(minimum,
-  Math.min(480,24+distance/Math.max(.5,speed)*2.15));
- return j.timeLimit074;
+
+ return {root,torso,head,eyes,arms,legs,tail,animate};
 }
 
-function registeredHomes074(){
- const result=new Map();
- try{
-  if(!Array.isArray(housing053C.entries))return null;
-  for(const entry of housing053C.entries){
-   const h=entry?.h;
-   if(!h||h.tribe!==0||h.destroyed||h.removed||
-      h.completed===false||h.underConstruction===true||
-      !Number.isFinite(h.x)||!Number.isFinite(h.z))continue;
-   if(h.g&&h.g.parent===null)continue;
-   const key=Math.round(h.x*100)+":"+Math.round(h.z*100);
-   result.set(key,{x:h.x,z:h.z});
-  }
- }catch(e){return null;}
- return result;
-}
-
-function refreshInfluence074(){
- try{
-  const entries=registeredHomes074();
-  if(!entries)return;
-  domain070.signature=null;
-  domain070.lastCheck=-Infinity;
-  recalculate071(homeKeys071());
-  domain070.dirty=true;
- }catch(e){
-  console.warn("Settlement influence 074",e);
- }
-}
-
-function access074(tribe,site){
- const store=storage051D.sites[tribe];
- if(!store||!Number.isFinite(store.pickupX)||
-    !Number.isFinite(store.pickupZ))return false;
- const origin={x:store.pickupX,z:store.pickupZ};
- if(!walkable051A(origin.x,origin.z,.28))return false;
- const goal={
-  x:site.x+Math.sin(site.angle)*3.38,
-  z:site.z+Math.cos(site.angle)*3.38
+ const sacred052D={
+  ready:false,
+  error:"",
+  slotOwners:new Map(),
+  visits:new Map(),
+  guardian:null,
+  temple:null,
+  rate:.2,
+  clock:0,
+  routeWait:0
  };
- const path=route051A(origin,goal,.85);
- if(!Array.isArray(path))return false;
- if(!path.length&&Math.hypot(origin.x-goal.x,origin.z-goal.z)>1.08)
+
+ function manaRate052D(){
+  let faith=0;
+
+  for(const p of civ051.people){
+   if(p.tribe!==0||p.agent.health<=0)continue;
+   const r=emotion052.records.get(p);
+   if(!r||!Number.isFinite(r.values[7]))continue;
+   faith+=Math.max(0,Math.min(100,r.values[7]));
+  }
+
+  return Math.min(1.5,.20+faith*.0008);
+ }
+
+ function sacredSlots052D(){
+  const t=faith052C.temple;
+  if(!t)return [];
+
+  const result=[];
+
+  for(let i=0;i<8;i++){
+   const angle=i*Math.PI/4;
+
+   for(const radius of [4.7,5.4,6.1]){
+    const x=t.x+Math.sin(angle)*radius;
+    const z=t.z+Math.cos(angle)*radius;
+
+    if(!walkable051A(x,z,.48))continue;
+    if(insideFarm(x,z,.42))continue;
+
+    if(result.some(q=>Math.hypot(q.x-x,q.z-z)<1.75))continue;
+
+    result.push({index:i,x,z});
+    break;
+   }
+  }
+
+  return result;
+ }
+
+ function freeSlot052D(p,s){
+  if(sacred052D.slotOwners.has(s.index))return false;
+
+  for(const a of agents){
+   if(a===p.agent||a.grabbed046||a.sleeping051G3)continue;
+
+   if(Math.hypot(a.x-s.x,a.z-s.z)<1.05)return false;
+  }
+
+  return true;
+ }
+
+ function releaseVisit052D(r){
+  const visit=sacred052D.visits.get(r);
+  if(!visit)return;
+
+  sacred052D.visits.delete(r);
+
+  if(sacred052D.slotOwners.get(visit.slot.index)===r){
+   sacred052D.slotOwners.delete(visit.slot.index);
+  }
+
+  const p=r.p,a=p.agent;
+  const f=faith052C.records.get(p);
+
+  if(f?.action&&f.action.sacred052D){
+   cancelFaith052C(p,f);
+   f.last="神殿朝拜中止";
+   f.next=Math.max(f.next,emotion052.clock+.35);
+  }
+
+  if(!a.grabbed046&&!a.recovering047&&
+     !a.sleeping051G3&&!hasTask051G3(p)){
+   a.g.rotation.x=visit.tilt;
+  }
+ }
+
+ function tryVisit052D(r){
+  if(!sacred052D.ready||!faith052C.temple||
+     r.mode!=="idle"||r.p.tribe!==0)return false;
+
+  const p=r.p,a=p.agent;
+  const emotion=emotion052.records.get(p);
+  const f=recordFaith052C(p);
+
+  if(!emotion||f.action||f.today>=3||
+     emotion052.clock<f.next||
+     p.hunger<40||p.energy<35||
+     a.grabbed046||a.recovering047||
+     a.sleeping051G3||a.reaction052A||
+     a.villagePose051G6||
+     hasTask051G3(p)||mealBusy051G4(p))return false;
+
+  if(sacred052D.visits.size>=3)return false;
+
+  const hour=hour051();
+
+  if(hour<6.4||hour>=20.15)return false;
+
+  const d=personalFaith052C(emotion);
+
+  if(d.faith<25||d.will<25)return false;
+
+  const chance=p.job===6&&hour>=19?
+   .86:Math.min(.62,.08+d.will*.0045);
+
+  if(Math.random()>chance)return false;
+
+  if(leisure051G5.routeBudget<=0)return false;
+
+  const candidates=sacredSlots052D().filter(s=>freeSlot052D(p,s));
+
+  candidates.sort((u,v)=>
+   Math.hypot(a.x-u.x,a.z-u.z)-
+   Math.hypot(a.x-v.x,a.z-v.z)
+  );
+
+  for(const slot of candidates.slice(0,2)){
+   if(leisure051G5.routeBudget<=0)break;
+
+   leisure051G5.routeBudget--;
+
+   const path=route051A(a,slot,.65);
+
+   if(!path)continue;
+
+   const tilt=a.g.rotation.x;
+
+   startLeisure051G5(r,"templeWalk052D");
+
+   r.target=slot;
+   r.path=path;
+
+   sacred052D.slotOwners.set(slot.index,r);
+
+   sacred052D.visits.set(r,{
+    slot,
+    tilt,
+    duration:0,
+    phase:"walk"
+   });
+
+   f.last="前往神殿朝拜";
+   p.activity="前往神殿朝拜";
+
+   return true;
+  }
+
   return false;
- let length=0,prev=origin;
- for(const p of path){
-  if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))return false;
-  length+=Math.hypot(p.x-prev.x,p.z-prev.z);
-  const dx=p.x-prev.x,dz=p.z-prev.z;
-  const t=Math.max(0,Math.min(1,
-   ((site.x-prev.x)*dx+(site.z-prev.z)*dz)/
-   Math.max(.000001,dx*dx+dz*dz)));
-  if(Math.hypot(prev.x+dx*t-site.x,prev.z+dz*t-site.z)<2.65)
-   return false;
-  prev=p;
  }
- const straight=Math.hypot(origin.x-goal.x,origin.z-goal.z);
- return length<=Math.max(65,straight*2.6+24);
-}
 
-function showSettlement074(){
- let panel=document.getElementById("settlementPanel074");
- if(!panel){
-  panel=document.createElement("div");
-  panel.id="settlementPanel074";
-  panel.style.cssText="display:none;position:fixed;"+
-   "right:18px;top:88px;max-height:72vh;overflow:auto;"+
-   "pointer-events:auto;width:min(315px,90vw);z-index:205;"+
-   "background:#0c2527f2;border:1px solid #b8a16c99;"+
-   "border-radius:14px;padding:16px;"+
-   "font:13px/1.9 Microsoft JhengHei,sans-serif;"+
-   "color:#c3e6ca;white-space:pre-wrap;"+
-   "box-shadow:0 12px 36px #0007";
-  document.body.appendChild(panel);
- }
- panel.style.display=panel.style.display==="none"?"block":"none";
- if(panel.style.display==="block")renderSettlement074();
-}
+ function updateVisit052D(r,dt){
+  const visit=sacred052D.visits.get(r);
 
-function renderSettlement074(){
- const panel=document.getElementById("settlementPanel074");
- if(!panel||panel.style.display==="none")return;
- try{
-  const d=housingDemand053(0);
-  const site=supply053A.sites[0];
-  const plan=expansion053.plans[0];
-  const scan=expansion053.scans[0];
-  const c=villageCenter053(0);
-  const lines=[
-   "DIVINITY · 0.7.4",
-   "曙光文明 · 住宅發展",
-   "────────────────",
-   "住宅："+d.houses+" 間",
-   "人口需求："+d.population,
-   "總床位："+d.capacity,
-   "空置床位："+d.available,
-   "住宅使用率："+(d.rate*100).toFixed(1)+"%",
-   d.label,
-   "────────────────",
-   "規劃半徑："+scanRadius074(0).toFixed(1),
-   "規劃
+  if(!visit){
+   releaseLeisure051G5(r,2);
+   return;
+  }
+
+  const p=r.p,a=p.agent,f=recordFaith052C(p);
+  const emotion=emotion052.records.get(p);
+
+  const abort=()=>{
+   releaseLeisure051G5(r,3.5);
+  };
+
+  if(!emotion||!faith052C.temple||
+     !leisureAvailable051G5(r)||
+     p.tribe!==0||a.health<=0||
+     p.energy<25||p.hunger<30||
+     a.grabbed046||a.recovering047||
+     a.sleeping051G3||hasTask051G3(p)||
+     mealBusy051G4(p)||hour051()>=20.35||
+     !walkable051A(visit

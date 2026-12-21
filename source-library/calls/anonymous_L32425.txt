@@ -2,8 +2,8 @@ Function: anonymous_L32425
 File ID: anonymous_L32425
 Kind: ArrowFunctionExpression
 Lines: 32425-32425
-Parent: restoreNewLife054E
-Bytes: 11
+Parent: beginPregnancy054E
+Bytes: 22
 Parts: 1
 
 Direct call names:

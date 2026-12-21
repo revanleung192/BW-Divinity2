@@ -1,7 +1,7 @@
 Function: createRival052D
 File ID: createRival052D
 Kind: FunctionDeclaration
-Lines: 22589-22627
+Lines: 23289-23327
 Parent: startDivinity
 Bytes: 704
 Parts: 1

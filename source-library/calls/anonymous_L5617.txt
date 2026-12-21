@@ -1,0 +1,13 @@
+Function: anonymous_L5617
+File ID: anonymous_L5617
+Kind: ArrowFunctionExpression
+Lines: 5617-5617
+Parent: farmland
+Bytes: 36
+Parts: 1
+
+Direct call names:
+dist
+ownFarm051B
+
+Possible callers by name:

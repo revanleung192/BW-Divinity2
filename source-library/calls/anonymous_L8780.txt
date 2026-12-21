@@ -1,0 +1,11 @@
+Function: anonymous_L8780
+File ID: anonymous_L8780
+Kind: ArrowFunctionExpression
+Lines: 8780-8780
+Parent: updateWildPanel049
+Bytes: 18
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

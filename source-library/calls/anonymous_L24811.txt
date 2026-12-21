@@ -1,0 +1,12 @@
+Function: anonymous_L24811
+File ID: anonymous_L24811
+Kind: ArrowFunctionExpression
+Lines: 24811-24811
+Parent: prepare
+Bytes: 21
+Parts: 1
+
+Direct call names:
+.preventDefault
+
+Possible callers by name:

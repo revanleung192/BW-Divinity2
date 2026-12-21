@@ -1,7 +1,7 @@
 Function: cemetery061
 File ID: cemetery061
 Kind: FunctionDeclaration
-Lines: 28224-28309
+Lines: 28924-29009
 Parent: startDivinity
 Bytes: 2484
 Parts: 1
@@ -19,4 +19,4 @@ plot061
 Possible callers by name:
 grave062A
 next
-onclick__16
+onclick__20

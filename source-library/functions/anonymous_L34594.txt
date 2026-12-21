@@ -1,3 +1,0 @@
-(id,i)=>{
-    values[id]=Math.floor(n/ids.length)+(i<n%ids.length?1:0);
-  }

@@ -1,7 +1,7 @@
 Function: rock051C
 File ID: rock051C
 Kind: FunctionDeclaration
-Lines: 12589-12591
+Lines: 13289-13291
 Parent: startDivinity
 Bytes: 105
 Parts: 1

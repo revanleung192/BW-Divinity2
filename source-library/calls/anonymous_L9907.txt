@@ -1,0 +1,19 @@
+Function: anonymous_L9907
+File ID: anonymous_L9907
+Kind: ArrowFunctionExpression
+Lines: 9907-9915
+Parent: anonymous_L9906
+Bytes: 339
+Parts: 1
+
+Direct call names:
+.now
+.slice
+captureWorld050
+confirm
+dbAction050
+refreshSlots050
+status050
+validateWorld050
+
+Possible callers by name:

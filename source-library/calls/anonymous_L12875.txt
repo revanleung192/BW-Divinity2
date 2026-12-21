@@ -1,0 +1,12 @@
+Function: anonymous_L12875
+File ID: anonymous_L12875
+Kind: ArrowFunctionExpression
+Lines: 12875-12876
+Parent: findWoodWork051B
+Bytes: 50
+Parts: 1
+
+Direct call names:
+owner051A
+
+Possible callers by name:

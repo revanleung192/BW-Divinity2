@@ -1,0 +1,12 @@
+Function: anonymous_L19032
+File ID: anonymous_L19032
+Kind: ArrowFunctionExpression
+Lines: 19032-19032
+Parent: renderLeisure051G5
+Bytes: 37
+Parts: 1
+
+Direct call names:
+score051G5
+
+Possible callers by name:

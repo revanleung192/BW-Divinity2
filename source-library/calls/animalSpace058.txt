@@ -1,7 +1,7 @@
 Function: animalSpace058
 File ID: animalSpace058
 Kind: FunctionDeclaration
-Lines: 27484-27499
+Lines: 28184-28199
 Parent: startDivinity
 Bytes: 549
 Parts: 1

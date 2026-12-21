@@ -1,146 +1,159 @@
-0x596c67,0x74817b][i%3],
-    x,h*.34,z,
-    .85+random048()*1.2,h*.88,.9+random048()*.9
-   );
-   rock.rotation.y=random048()*Math.PI;
-   rock.rotation.z=(random048()-.5)*.3;
+nterdown",e=>{
+  if(e.button!==0||state.paused||state.power!==0)return;
+  updatePointer(e);
+  const item=pickAll046(e);
+  if(!item)return;
+  if(item.type==="beast")return;
+  if(item.type==="building"){
+   e.stopImmediatePropagation();
+   notify("🏛️ 建築及固定設施不能拿取");
+   return;
   }
 
-  object048(g,geometry048.gem,0x647872,
-   0,fallHeight*.43,-1.13,2.13,fallHeight*.63,1.58);
+  e.preventDefault();
+  e.stopImmediatePropagation();
 
-  box048(g,0,fallHeight-.15,-.65,2.95,.27,1.88,0x659797);
+  if(item.type==="looseCrop"){
+   grab046.held={...item,proxy:item.loose.g};
+   grab046.pointerId=e.pointerId;
+   canvas.setPointerCapture(e.pointerId);
+   notify(item.loose.resource051C?
+     "已拿起"+resourceText051C(item.loose):
+     item.loose.wood051B?"🪵 已拿起木材":
+     item.loose.flower048?"🌷 已拿起野花":"🌾 已拿起農作物");
+   return;
+  }
+  startGrab046(item,e);
+ },true);
 
-  const streams=[];
-  for(let i=0;i<11;i++){
-   const x=(i-5)*.228;
-   const height=fallHeight+random048()*.12;
-   const strip=object048(g,geometry048.cube,
-    i%3===0?waterfallLight048:waterfallMat048,
-    x,height*.5,.29+random048()*.1,
-    .241,height,.19+random048()*.13);
-   strip.rotation.x=-.042;
+ canvas.addEventListener("pointerup",e=>{
+  if(grab046.held&&e.pointerId===grab046.pointerId){
+   endGrab046(false,e);
+  }
+ },true);
 
-   const line=object048(g,geometry048.cube,
-    waterfallLight048,x,height*.72,.51,.065,.57,.035);
+ canvas.addEventListener("pointercancel",()=>{
+  if(grab046.held)endGrab046(true);
+ },true);
 
-   streams.push({line,offset:random048(),height});
+ canvas.addEventListener("lostpointercapture",()=>{
+  if(grab046.held)endGrab046(true);
+ });
+
+ window.addEventListener("blur",()=>{
+  if(grab046.held)endGrab046(true);
+ });
+
+ window.addEventListener("keydown",e=>{
+  if(!grab046.held)return;
+  if(e.code==="Escape"){
+   e.preventDefault();
+   e.stopImmediatePropagation();
+   endGrab046(true);
+  }else if(e.code==="Space"||/^Digit[1-5]$/.test(e.code)){
+   endGrab046(true);
+  }
+ },true);
+
+ document.getElementById("tools").addEventListener(
+  "pointerdown",()=>{
+   if(grab046.held)endGrab046(true);
+  },true
+ );
+
+ function updateGrab046(dt){
+  const h=grab046.held;
+
+  if(h){
+   if(state.paused||state.power!==0){
+    endGrab046(true);return;
+   }
+
+   prepareRay046();
+   const p=hitGround046();
+
+   if(p){
+    const lift=h.type==="tree"?2.8:
+     h.type==="rock"?2.1:h.type==="human"?2.3:1.7;
+    const scale=clamp(distance*.028,.72,2.1);
+    const y=Math.max(0,p.y)+lift*scale;
+    pos046.set(p.x,y,p.z);
+    h.proxy.position.lerp(pos046,1-Math.exp(-24*dt));
+
+    if(showHand){
+     godHand.root.visible=true;
+     godHand.root.position.set(
+      h.proxy.position.x,
+      h.proxy.position.y+
+      (h.type==="tree"?2.7:h.type==="human"?1.3:.75),
+      h.proxy.position.z
+     );
+     godHand.fingers.forEach(f=>{
+      f.base.rotation.x=.72;
+      f.tip.rotation.x=.9;
+     });
+     godHand.thumb.rotation.x=.54;
+    }
+
+    const ok=canPlace046(h,p);
+    cursor.visible=true;
+    cursor.position.set(p.x,Math.max(p.y,.1)+.17,p.z);
+    cursor.material.color.setHex(ok?0x77ff9d:0xff6655);
+    grabInfo046.textContent=ok?
+     "🖐️ "+h.label+" · 放開左鍵放下":
+     "⛔ 此處不能放置";
+    grabInfo046.style.display="block";
+   }
+  }else{
+   cursor.material.color.setHex(0xffda80);
+
+   if(!hasPointer||state.paused||state.power!==0||rotating){
+    grabInfo046.style.display="none";
+    return;
+   }
+
+   grab046.lastPick-=dt;
+   if(grab046.lastPick<=0){
+    grab046.lastPick=.16;
+    grab046.hover=pickAll046();
+   }
+
+   const hover=grab046.hover;
+   if(hover){
+    grabInfo046.style.display="block";
+    grabInfo046.textContent=hover.type==="beast"?
+     "🐺 撫摸月影狼":
+     hover.type==="building"?
+     "🏛️ "+hover.label+" · 不可拿取":
+     "🖐️ "+hover.label+" · 按住左鍵";
+   }else{
+    grabInfo046.style.display="none";
+   }
   }
 
-  const foam=[];
-  for(let i=0;i<20;i++){
-   const o=object048(g,geometry048.gem,foamMat048,
-    (random048()-.5)*3,.13,.5+random048(),
-    .22+random048()*.28,.1+random048()*.11,.3);
-   foam.push(o);
-  }
-
-  const splash=[];
-  for(let i=0;i<25;i++){
-   const o=object048(g,geometry048.drop,foamMat048,
-    0,0,0,.041,.055,.041);
-   splash.push({
-    o,offset:random048(),x:(random048()-.5)*2.5,
-    dx:(random048()-.5)*.8,
-    dz:.4+random048()*.9,
-    height:.2+random048()*.67
-   });
-  }
-
-  const rings=[];
-  for(let i=0;i<3;i++){
-   const mat=new THREE.MeshBasicMaterial({
-    color:0xc0edf0,transparent:true,opacity:.5,
-    side:THREE.DoubleSide,depthWrite:false
-   });
-   const o=new THREE.Mesh(geometry048.ring,mat);
-   o.rotation.x=-Math.PI/2;
-   o.position.set(0,.09,.97);
-   g.add(o);rings.push(o);
-  }
-
-  nature048.waterfalls.push({g,streams,foam,splash,rings});
-  return true;
+  grabInfo046.style.left=
+   clamp((pointer.x+1)*innerWidth/2+17,4,Math.max(4,innerWidth-200))+"px";
+  grabInfo046.style.top=
+   clamp((1-pointer.y)*innerHeight/2+18,4,Math.max(4,innerHeight-48))+"px";
  }
 
- if(makeFall048(-27*continentScale070,13*continentScale070,
-    12*continentScale070,9*continentScale070))eco072.falls++;
- if(makeFall048(41*continentScale070,-5*continentScale070,
-    11*continentScale070,8*continentScale070))eco072.falls++;
-
- const flowerColors048=[
-  0xf0ca5b,0xe2696c,0xb08ae0,0xf3ede1,0x87d8eb
- ];
-
- function makeFlower048(x,z,kind){
-  const y=terrain(x,z);
-  const g=new THREE.Group();
-  g.position.set(x,y+.025,z);
-  scene.add(g);
-  const h=.26+random048()*.25;
-
-  object048(g,geometry048.stem,0x5f923e,
-   0,h*.5,0,1,h,1);
-
-  const green=object048(g,geometry048.gem,0x6caa4d,
-   .048,h*.44,0,.092,.028,.044);
-  green.rotation.z=.58;
-
-  object048(g,geometry048.gem,flowerColors048[kind],
-   0,h,0,.128,.078,.125);
-
-  object048(g,geometry048.gem,
-   kind===0?0xae6f2a:0xf4cd5d,
-   0,h+.055,0,.055,.042,.055);
-
-  const info={
-   g,x,z,label:"野花",flower048:true,kind,
-   phase:random048()*Math.PI*2
-  };
-  looseCrops046.push(info);
-  nature048.flowers.push(info);
- }
-
- for(let cluster=0;cluster<130&&nature048.flowers.length<220;cluster++){
-  const cx=(random048()-.5)*(HW*2-18);
-  const cz=(random048()-.5)*(HH*2-18);
-  const height=terrain(cx,cz);
-
-  if(height<1.15||height>8.8)continue;
-  if(insideFarm(cx,cz,2)||bridgeNear048(cx,cz,2))continue;
-
-  const water=waterDistance(cx,cz);
-  const kind=water<7?4:
-   nearby(cx,cz,6).some(o=>o.type==="tree")?
-   2:Math.floor(random048()*4);
-
-  const n=3+Math.floor(random048()*5);
-
-  for(let i=0;i<n&&nature048.flowers.length<220;i++){
-   const x=cx+(random048()-.5)*4.8;
-   const z=cz+(random048()-.5)*4.8;
-   const y=terrain(x,z);
-   if(y<.95||y>9)continue;
-   if(blocked(x,z,.18)||insideFarm(x,z,.45))continue;
-   if(bridgeNear048(x,z,.35))continue;
-   if(Math.abs(terrain(x+.24,z)-y)>.24)continue;
-   makeFlower048(x,z,kind);
+ function updateIrrigation046(step){
+  for(const f of farms){
+   const d=waterDistance(f.x,f.z);
+   if(d<18){
+    f.water=Math.min(1,f.water+
+     step*.0075*clamp((18-d)/15,0,1));
+   }
   }
  }
 
- function createNatureParticles048(count,color,size){
-  const data=new Float32Array(count*3);
-  const geometry=new THREE.BufferGeometry();
-  geometry.setAttribute("position",
-   new THREE.BufferAttribute(data,3));
-  const mat=new THREE.PointsMaterial({
-   color,size,transparent:true,opacity:.8,
-   depthWrite:false,sizeAttenuation:true
-  });
-  const cloud=new THREE.Points(geometry,mat);
-  cloud.frustumCulled=false;
-  natureRoot048.add(cloud);
-  return {data,geometry,mat,cloud};
- }
+ const oldGrowth046=refreshFarm;
 
- const leafCloud048
+ function hideTakenCrops046(f){
+  if(!f.picked046)return;
+  for(const index of f.picked046){
+   f.stems.setMatrixAt(index,zero046);
+   f.ears.setMatrixAt(index,zero046);
+  }
+  f.stems.instanceMatrix.needsUpdate=true;
+  f.ears.instance

@@ -1,0 +1,5 @@
+function clearMode(){
+  mode=null;point=null;pointerKnown=false;
+  ring.visible=false;
+  if(preview){dispose(preview);preview=null;}
+ }

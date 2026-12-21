@@ -1,0 +1,11 @@
+Function: anonymous_L13805
+File ID: anonymous_L13805
+Kind: ArrowFunctionExpression
+Lines: 13805-13805
+Parent: snapshotIndustry051C
+Bytes: 26
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

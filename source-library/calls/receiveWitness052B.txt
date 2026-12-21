@@ -1,7 +1,7 @@
 Function: receiveWitness052B
 File ID: receiveWitness052B
 Kind: FunctionDeclaration
-Lines: 20578-20637
+Lines: 21278-21337
 Parent: startDivinity
 Bytes: 1413
 Parts: 1

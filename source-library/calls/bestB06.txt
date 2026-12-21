@@ -1,7 +1,7 @@
 Function: bestB06
 File ID: bestB06
 Kind: FunctionDeclaration
-Lines: 25452-25463
+Lines: 26152-26163
 Parent: startDivinity
 Bytes: 355
 Parts: 1
@@ -11,4 +11,4 @@ Direct call names:
 scoreB06
 
 Possible callers by name:
-choose
+choose__2

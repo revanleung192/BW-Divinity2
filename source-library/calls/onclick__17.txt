@@ -1,12 +1,15 @@
 Function: onclick
 File ID: onclick__17
 Kind: ArrowFunctionExpression
-Lines: 28335-28339
-Parent: refreshPanel061
-Bytes: 157
+Lines: 26327-26330
+Parent: button
+Bytes: 99
 Parts: 1
 
 Direct call names:
-refreshPanel061
+.stopPropagation
+.warn
+fn
+refresh
 
 Possible callers by name:

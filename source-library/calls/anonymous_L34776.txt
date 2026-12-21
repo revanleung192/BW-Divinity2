@@ -1,0 +1,19 @@
+Function: anonymous_L34776
+File ID: anonymous_L34776
+Kind: ArrowFunctionExpression
+Lines: 34776-34800
+Parent: monitor100B15
+Bytes: 1038
+Parts: 1
+
+Direct call names:
+.addEventListener
+.appendChild
+.createElement
+.preventDefault
+.test
+clean
+setInterval
+update
+
+Possible callers by name:

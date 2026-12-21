@@ -1,7 +1,7 @@
 Function: wildlifeDefinitions049
 File ID: wildlifeDefinitions049
 Kind: FunctionDeclaration
-Lines: 7228-7252
+Lines: 7928-7952
 Parent: startDivinity
 Bytes: 1111
 Parts: 1

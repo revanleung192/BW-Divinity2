@@ -1,220 +1,188 @@
-ld)return 1;
+tuck=0;
+  r.hold=false;
+ }
 
-  if(!r.route.length)return -1;
-
-  const n=r.route[0];
-  const dx=n.x-a.x,dz=n.z-a.z;
-  const d=Math.hypot(dx,dz);
-
-  if(d<.07){
-   r.route.shift();
-   return 0;
+ function allocateHomes051G3(saved=null){
+  for(const old of home051G3.records.values()){
+   showHome051G3(old);
   }
 
-  const amount=Math.min(d,(r.held?1.48:1.86)*Math.min(dt,.09));
-  const x=a.x+dx/d*amount;
-  const z=a.z+dz/d*amount;
+  home051G3.records.clear();
+  home051G3.peopleByAgent.clear();
 
-  if(!walkable051A(x,z,.24)||
-     Math.abs(terrain(x,z)-terrain(a.x,a.z))>.45){
-   return -1;
+  for(const h of home051G3.houses){
+   h.residents=[];
+   h.inside=0;
   }
 
-  const occupied=agents.some(b=>{
-   if(a===b||b.grabbed046||b.sleeping051G3)return false;
+  const savedMap=new Map((saved?.people||[]).map(r=>[r.key,r]));
+  const homes=new Map(home051G3.houses.map(h=>[h.key,h]));
+  const records=[];
 
-   const before=Math.hypot(a.x-b.x,a.z-b.z);
-   const after=Math.hypot(x-b.x,z-b.z);
-   const radius=b.type==="human"?.49:
-    Math.max(.45,Math.min(2.5,(b.radius||.4)+.2));
+  civ051.people.forEach((p,i)=>{
+   const r=createRecord051G3(p,i);
+   records.push(r);
+   home051G3.records.set(p,r);
+   home051G3.peopleByAgent.set(p.agent,r);
 
-   return after<radius&&after<before;
+   if(p.agent.sleeping051G3){
+    p.agent.sleeping051G3=false;
+    p.agent.g.visible=true;
+   }
   });
 
-  if(occupied){
-   r.blocked+=dt;
-   return r.blocked>2.8?-1:0;
+  for(const r of records){
+   const old=savedMap.get(r.key);
+   const h=old?.home?homes.get(old.home):null;
+
+   if(h&&h.tribe===r.p.tribe&&h.residents.length<h.capacity){
+    r.house=h;
+    h.residents.push(r);
+   }
   }
 
-  r.blocked=0;
-  a.x=x;
-  a.z=z;
-  a.g.position.set(x,terrain(x,z),z);
-  a.g.rotation.y=Math.atan2(dx,dz);
+  for(const r of records){
+   if(r.house)continue;
 
-  if(d<=amount+.07)r.route.shift();
+   const a=r.p.agent;
 
-  return 0;
+   const candidates=home051G3.houses.filter(h=>
+    h.tribe===r.p.tribe&&h.residents.length<h.capacity
+   );
+
+   candidates.sort((u,v)=>
+    u.residents.length-v.residents.length||
+    Math.hypot(a.x-u.x,a.z-u.z)-Math.hypot(a.x-v.x,a.z-v.z)
+   );
+
+   if(candidates.length){
+    r.house=candidates[0];
+    r.house.residents.push(r);
+   }
+  }
+
+  for(const r of records){
+   const old=savedMap.get(r.key);
+   const a=r.p.agent;
+
+   if(old?.inside&&r.house&&old.home===r.house.key&&
+      currentNight051G3(r)&&!unavailable051G3(a)&&
+      !hasTask051G3(r.p)&&
+      Math.hypot(a.x-r.house.x,a.z-r.house.z)<5.5){
+    r.wasVisible=true;
+    hideHome051G3(r);
+    r.wasVisible=true;
+   }else if(!unavailable051G3(a)){
+    a.g.visible=true;
+   }
+  }
+
+  home051G3.ready=true;
+  updateLights051G3(true);
  }
 
- function retryMeal051G4(r){
-  r.reserved=false;
-  r.target=null;
-  r.route=[];
-  r.blocked=0;
-  r.attempts++;
+ function entrance051G3(r,attempt){
+  const h=r.house;
+  const a=r.p.agent;
 
-  if(r.held){
-   r.mode="eat";
-   r.clock=0;
-   return;
-  }
+  if(!h)return null;
 
-  if(r.attempts>=5){
-   clearMeal051G4(r);
-   r.retry=5;
-   r.reason="暫時找不到取食路線";
-   return;
-  }
+  const slot=Math.max(0,h.residents.indexOf(r));
+  const sides=[-.7,.7,-1.2,1.2];
+  const side=sides[(slot+attempt)%4];
 
-  r.mode="retry";
-  r.clock=0;
+  const forward=3.05+Math.floor(attempt%6/2)*.35;
+  const sin=Math.sin(h.angle),cos=Math.cos(h.angle);
+
+  const x=h.x+sin*forward+cos*side;
+  const z=h.z+cos*forward-sin*side;
+
+  const id=nearestCell(x,z,a.radius||.42);
+
+  if(id<0)return null;
+
+  const tx=cellX(id),tz=cellZ(id);
+
+  if(!Number.isFinite(tx)||!Number.isFinite(tz))return null;
+
+  const localForward=(tx-h.x)*sin+(tz-h.z)*cos;
+
+  if(localForward<1.8||
+     Math.hypot(tx-h.x,tz-h.z)>5.1||
+     Math.hypot(tx-x,tz-z)>2.4)return null;
+
+  if(typeof walkable051A==="function"&&
+     !walkable051A(tx,tz,.24))return null;
+
+  return {x:tx,z:tz};
  }
 
- function updateOneMeal051G4(r,dt,h,day){
-  /* Warehouse095: preserve normal trip and original issueMeal. */
-  const meal095=r;
-  const heldBefore095=!!meal095?.held;
-  try {
- 
-  const p=r.p,a=p.agent;
+ function planHome051G3(r){
+  if(!r.house)return false;
 
-  if(mealUnavailable051G4(p)||mealNight051G4(p)){
-   if(r.mode!=="idle"&&r.mode!=="paused"){
-    pauseMeal051G4(r);
-   }
+  const a=r.p.agent;
+  const point=entrance051G3(r,r.failures);
 
-   if(r.model)r.model.visible=false;
-   return;
+  if(!point)return false;
+
+  const distance=Math.hypot(a.x-point.x,a.z-point.z);
+
+  if(distance<.52){
+   r.target=point;
+   r.mode="entry";
+   r.timer=0;
+   a.path=[];
+   a.target=null;
+   return true;
   }
 
-  if(r.mode==="paused"){
-   if(r.held&&!workBusy051G4(p)){
-    r.mode="eat";
-    r.clock=0;
-    drawMeal051G4(r);
-   }
-   return;
+  const route=findPath(a,point);
+
+  if(!Array.isArray(route)||!route.length)return false;
+
+  a.path=route;
+  a.target=point;
+  a.wait=0;
+  a.retry=0;
+  a.stuck=0;
+  a.progressAnchor=null;
+  a.progressTime=0;
+
+  r.mode="return";
+  r.target=point;
+  r.lastX=a.x;
+  r.lastZ=a.z;
+  r.stuck=0;
+  r.timer=0;
+
+  return true;
+ }
+
+ function retryHome051G3(r){
+  clearRoute051G3(r);
+
+  r.failures++;
+  r.mode=r.failures>=8?"outdoor":"retry";
+  r.retry=r.mode==="outdoor"?15:1.2+r.failures*.6;
+  r.hold=true;
+  r.timer=0;
+ }
+
+ function statusHome051G3(r){
+  if(!r)return "";
+
+  if(r.inside)return "💤 在住宅內睡眠";
+
+  switch(r.mode){
+   case "return":return "🏠 正在步行回家";
+   case "entry":return "🚪 正在進入住宅";
+   case "waiting":return "等待返回住宅";
+   case "retry":return "重新尋找回家路線";
+   case "outdoor":return r.house?"戶外休息・等待通路":"無固定住所・戶外休息";
+   default:return "";
   }
+ }
 
-  if(workBusy051G4(p)){
-   if(r.mode!=="idle")pauseMeal051G4(r);
-   return;
-  }
-
-  r.retry=Math.max(0,r.retry-dt);
-
-  const slot=mealSlot051G4(h);
-
-  if(slot<0&&!r.held)p.lastMeal=-1;
-
-  if(r.mode==="idle"){
-   if(r.retry>0)return;
-
-   const emergency=p.hunger<20&&h>=5&&h<21;
-   const regular=slot>=0&&p.hunger<82&&
-    h>=[6,12,18][slot]+r.offset;
-
-   if(!regular&&!emergency)return;
-
-   if(!storage051D.sites[p.tribe]){
-    r.reason="尚未建立中央倉庫";
-    r.retry=5;
-    return;
-   }
-
-   const actualSlot=slot>=0?slot:-1;
-   const stamp=actualSlot>=0?day*3+actualSlot:-2;
-
-   if(actualSlot>=0&&
-      (r.served===stamp||p.lastMeal===actualSlot))return;
-
-   if(chooseMeal051G4(p)===null){
-    r.reason="中央倉庫糧食不足";
-    r.retry=3;
-    p.activity=r.reason;
-    return;
-   }
-
-   requestMeal051G4(r,actualSlot,stamp);
-  }
-
-  r.clock+=dt;
-  r.trip+=dt;
-
-  if(!r.held&&r.trip>65){
-   clearMeal051G4(r);
-   r.retry=5;
-   r.reason="取食行程逾時";
-   return;
-  }
-
-  const store=storage051D.sites[p.tribe];
-
-  if(!store&&!r.held){
-   clearMeal051G4(r);
-   r.retry=5;
-   return;
-  }
-
-  if(r.mode==="retry"){
-   if(r.clock>=1.2+r.attempts*.4){
-    r.mode="plan";
-    r.clock=0;
-   }
-  }
-
-  if(r.mode==="plan"&&meals051G4.routeBudget>0){
-   const target=opening051G4(r,store);
-
-   if(!target){
-    if(r.clock>3)retryMeal051G4(r);
-    return;
-   }
-
-   meals051G4.routeBudget--;
-
-   let path=route051A(a,target,.66);
-
-   if(!path&&Math.hypot(a.x-target.x,a.z-target.z)>48){
-    const far=findPath(a,target);
-    if(Array.isArray(far)&&far.length)path=far;
-   }
-
-   if(!Array.isArray(path)){
-    retryMeal051G4(r);
-    return;
-   }
-
-   r.target=target;
-   r.route=path;
-   r.reserved=true;
-   r.mode="walk";
-   r.clock=0;
-  }
-
-  if(r.mode==="walk"){
-   const result=moveMeal051G4(r,dt);
-
-   if(result===1){
-    if(Math.hypot(a.x-store.x,a.z-store.z)>2.28){
-     retryMeal051G4(r);
-     return;
-    }
-
-    r.mode="queue";
-    r.clock=0;
-
-    a.g.rotation.y=Math.atan2(
-     store.cx-a.x,store.cz-a.z
-    );
-   }else if(result<0){
-    retryMeal051G4(r);
-    return;
-   }
-  }else if(r.mode==="queue"&&r.clock>.65){
-   if(!issueMeal051G4(r,store)){
-    r.mode="empty";
-    r.clock=0;
-   }
-  }else if(r.mode===
+ function updateLights051G3(immediate=false){
+ const hour=hour051();
+ const night=hour>=18.5|

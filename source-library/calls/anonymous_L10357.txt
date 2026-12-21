@@ -1,0 +1,20 @@
+Function: anonymous_L10357
+File ID: anonymous_L10357
+Kind: ArrowFunctionExpression
+Lines: 10357-10391
+Parent: adultRoster056B
+Bytes: 1438
+Parts: 1
+
+Direct call names:
+.add
+.get
+.has
+.includes
+.isSafeInteger
+.some
+bad
+finite050
+validVector050
+
+Possible callers by name:

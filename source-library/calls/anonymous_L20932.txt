@@ -1,0 +1,14 @@
+Function: anonymous_L20932
+File ID: anonymous_L20932
+Kind: ArrowFunctionExpression
+Lines: 20932-20944
+Parent: ensureNav052A
+Bytes: 227
+Parts: 1
+
+Direct call names:
+.appendChild
+.push
+uiButton052A
+
+Possible callers by name:

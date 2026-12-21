@@ -1,0 +1,11 @@
+Function: anonymous_L16005
+File ID: anonymous_L16005
+Kind: ArrowFunctionExpression
+Lines: 16005-16005
+Parent: restoreForest051G2
+Bytes: 12
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

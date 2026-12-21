@@ -1,0 +1,12 @@
+Function: anonymous_L23700
+File ID: anonymous_L23700
+Kind: ArrowFunctionExpression
+Lines: 23700-23701
+Parent: housingDemand053
+Bytes: 33
+Parts: 1
+
+Direct call names:
+homeRecord051G3
+
+Possible callers by name:

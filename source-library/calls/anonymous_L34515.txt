@@ -1,0 +1,11 @@
+Function: anonymous_L34515
+File ID: anonymous_L34515
+Kind: ArrowFunctionExpression
+Lines: 34515-34515
+Parent: economicStats055C
+Bytes: 18
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

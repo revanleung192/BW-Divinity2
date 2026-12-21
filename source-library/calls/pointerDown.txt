@@ -1,0 +1,20 @@
+Function: pointerDown
+File ID: pointerDown
+Kind: FunctionDeclaration
+Lines: 5711-5724
+Parent: createWonderSandbox110
+Bytes: 421
+Parts: 1
+
+Direct call names:
+.error
+.preventDefault
+.stopImmediatePropagation
+blocked
+cancel
+getPoint
+isCanvas
+perform
+say
+
+Possible callers by name:

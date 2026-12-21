@@ -1,142 +1,183 @@
-error!==message){
-    console.warn("Faith and Fear",e);
+false){
+     skip=true;
+     break;
+    }
+    root=root.parent;
    }
 
-   faith052C.error=message;
+   if(skip)continue;
+
+   const mat=Array.isArray(mesh.material)?
+    mesh.material[hit.face?.materialIndex||0]:mesh.material;
+
+   if(!mat||mat.visible===false||
+      mat.transparent&&mat.opacity<.86||
+      mat.depthWrite===false)continue;
+
+   const geo=mesh.geometry;
+
+   if(geo){
+    if(!geo.boundingBox)geo.computeBoundingBox();
+
+    if(geo.boundingBox){
+     const box=geo.boundingBox.clone().applyMatrix4(mesh.matrixWorld);
+     const size=box.getSize(new THREE.Vector3());
+
+     if(size.y<.65||Math.max(size.x,size.z)<.22)continue;
+    }
+   }
+
+   witness052B.blocked++;
+   return false;
+  }
+
+  return true;
+ }
+
+ function trimWitness052B(){
+  const now=emotion052.clock;
+
+  witness052B.events=witness052B.events.filter(e=>
+   now>=e.at&&now-e.at<=72
+  ).slice(-96);
+
+  const live=new Set(witness052B.events.map(e=>e.id));
+
+  for(const r of witness052B.records.values()){
+   for(const id of r.known.keys()){
+    if(!live.has(id))r.known.delete(id);
+   }
   }
  }
 
- function poseFaith052C(a,target){
-  const action=a.praying052C;
+ function receiveWitness052B(p,e,hops,from,distanceFactor=1){
+  const r=witnessRecord052B(p);
+  const emotion=emotion052.records.get(p);
 
-  if(!action||a.grabbed046||a.recovering047||
-     a.sleeping051G3||a.villagePose051G6||
-     a.reaction052A)return;
+  if(!emotion||r.known.has(e.id)||p.id===e.subject)return false;
 
-  const t=action.elapsed;
-  const rate=Math.min(1,t*4,Math.max(0,action.duration-t)*4);
+  const subject=civ051.people.find(x=>x.id===e.subject);
+  const definition=witnessDefs052B[e.kind];
 
-  target.x0=target.x0*(1-rate)-1.12*rate;
-  target.x1=target.x1*(1-rate)-1.12*rate;
-  target.z0=target.z0*(1-rate)+.29*rate;
-  target.z1=target.z1*(1-rate)-.29*rate;
-  target.head=target.head*(1-rate)+
-   (.22+.035*Math.sin(t*3))*rate;
- }
+  if(!subject||!definition)return false;
 
- function overviewFaith052C(parent,own){
-  const people=own.filter(p=>p.tribe===0&&emotion052.records.has(p));
+  const friend=bondWitness052B(p,subject);
+  const relation=friendWeight052B(friend);
 
-  if(!people.length)return;
+  const social=from?
+   .75+.25*Math.min(1,bondWitness052B(p,from)/60):1;
 
-  const all=people.map(p=>({
-   p,
-   d:personalFaith052C(emotion052.records.get(p)),
-   f:recordFaith052C(p)
-  }));
+  const weight=Math.min(1.7,
+   relation*e.scale*Math.pow(.55,hops)*distanceFactor*social
+  );
 
-  const sum=fn=>all.reduce((n,x)=>n+fn(x),0);
-  const mean=fn=>sum(fn)/all.length;
+  const changes=[];
 
-  uiSection052A(parent,"🙏 文明信仰");
-
-  uiMeter052A(parent,"✨ 信仰",mean(x=>x.d.faith),"#e4c780");
-  uiLine052A(parent,"❤️ 平均愛戴",mean(x=>x.d.love).toFixed(1)+"%");
-  uiLine052A(parent,"😨 平均畏懼",mean(x=>x.d.dread).toFixed(1)+"%");
-
-  uiLine052A(parent,"🙏 正在祈禱",
-   all.filter(x=>x.f.action).length+" 人");
-
-  uiLine052A(parent,"🏛️ 神殿附近祈禱",
-   all.filter(x=>x.f.action?.temple).length+" 人");
-
-  uiLine052A(parent,"今日完成祈禱",sum(x=>x.f.today)+" 次");
-  uiLine052A(parent,"今日實收神力","+"+sum(x=>x.f.todayMana).toFixed(2));
-
-  const details=[];
-
-  function add(label,value){
-   const el=uiNode052A("div","");
-   uiLine052A(el,label,value);
-   details.push(el);
+  for(let i=0;i<8;i++){
+   const before=emotion.values[i];
+   const after=clampEmotion052(before+definition.delta[i]*weight);
+   emotion.values[i]=after;
+   changes.push(Math.round((after-before)*10)/10);
   }
 
-  add("累積完成祈禱",sum(x=>x.f.total)+" 次");
-  add("神殿附近祈禱",sum(x=>x.f.templeTotal)+" 次");
-  add("累積實收神力","+"+sum(x=>x.f.mana).toFixed(2));
+  const name=witnessName052B(subject,p);
+  const description="神明"+definition.label+"了"+name+"。";
 
-  add("愛戴型",all.filter(x=>x.d.type.includes("愛戴")).length+" 人");
-  add("畏懼型",all.filter(x=>x.d.type.includes("畏懼")).length+" 人");
-  add("信仰薄弱",all.filter(x=>x.d.faith<25).length+" 人");
+  const text=hops===0?
+   "我親眼看到"+description:
+   witnessName052B(from,p)+"告訴我，"+description;
 
-  add("我方神殿",faith052C.temple?"已連接":"未能識別");
-  add("神力上限",faith052C.manaCap);
-
-  uiFold052A(parent,"✨ 詳細信仰統計",details,"faith052C");
-
-  if(faith052C.error){
-   parent.appendChild(uiNode052A("div",
-    "color:#edb288;font-size:11px;margin-top:8px",
-    "信仰系統提示："+faith052C.error
-   ));
-  }
- }
-
- function personalPanelFaith052C(parent,r){
-  if(!r||r.p.tribe!==0)return;
-
-  const d=personalFaith052C(r);
-  const f=recordFaith052C(r.p);
-
-  uiSection052A(parent,"🙏 個人信仰");
-  uiLine052A(parent,"信仰傾向",d.type);
-
-  uiMeter052A(parent,"❤️ 愛戴",d.love,"#dc938c");
-  uiMeter052A(parent,"😨 畏懼",d.dread,"#b99ad1");
-  uiMeter052A(parent,"🙏 祈禱意願",d.will,"#dfc27f");
-
-  uiLine052A(parent,"今日祈禱",f.today+" 次");
-  uiLine052A(parent,"累積祈禱",f.total+" 次");
-  uiLine052A(parent,"累積神力","+"+f.mana.toFixed(2));
-  uiLine052A(parent,"最近狀態",f.last);
- }
-
- function snapshotFaith052C(){
-  syncDayFaith052C();
-
-  return {
-   version:1,
-   day:faith052C.day,
-sacred052D:snapshotSacred052D(),
-   people:civ051.people.map(p=>{
-    const f=recordFaith052C(p);
-
-    return {
-     id:p.id,
-     tribe:p.tribe,
-     total:f.total,
-     templeTotal:f.templeTotal,
-     mana:f.mana,
-     today:f.today,
-     todayMana:f.todayMana,
-     next:f.next,
-     last:f.action?"祈禱未完成":f.last
-    };
-   })
+  const news={
+   id:e.id,
+   kind:e.kind,
+   hops,
+   text:text.slice(0,160),
+   time:emotionTime052(),
+   changes,
+   friend
   };
- }
 
- function validateFaith052C(data,clock,people,roster056BP1=civ051.people){
-  if(data===undefined)return true;
+  r.known.set(e.id,{hops});
+  r.news.unshift(news);
 
-  const valid=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
-  const integer=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+  if(r.news.length>20)r.news.length=20;
 
-  if(!data||data.version!==1||!integer(data.day,1e9)||
-     !Array.isArray(data.people)||
-     data.people.length!==roster056BP1.length){
-   throw Error("信仰及祈禱存檔格式無效。");
+  if(p.tribe===0&&hops===0){
+   try{
+    showIcon052A(p,e.kind==="heal"?"🙏":"😨",1.6);
+   }catch(err){}
   }
 
-  validateSacred052D(data.sacred052D);
-data.people.fo
+  return true;
+ }
+
+ function publishWitness052B(record,kind,delta){
+  if(!record||!Object.hasOwn(witnessDefs052B,kind))return;
+
+  const subject=record.p;
+  if(!subject?.agent?.g)return;
+
+  try{
+   trimWitness052B();
+
+   const def=witnessDefs052B[kind];
+
+   const scale=kind==="heal"?
+    Math.min(1,Math.abs(delta[3]||0)/24):
+    kind==="thunder"?
+    Math.min(1,Math.abs(delta[1]||0)/32):
+    Math.min(1,Math.max(.2,Math.abs(delta[1]||0)/33));
+
+   if(scale<=0)return;
+
+   const e={
+    id:witness052B.next++,
+    kind,
+    subject:subject.id,
+    at:emotion052.clock,
+    scale
+   };
+
+   witness052B.events.push(e);
+   trimWitness052B();
+
+   witnessRecord052B(subject).known.set(e.id,{hops:0});
+
+   const pos=new THREE.Vector3();
+   const other=new THREE.Vector3();
+
+   subject.agent.g.getWorldPosition(pos);
+
+   for(const p of civ051.people){
+    if(p===subject||!awakeWitness052B(p))continue;
+
+    p.agent.g.getWorldPosition(other);
+    const distance=pos.distanceTo(other);
+
+    if(distance>def.radius)continue;
+
+    if(!lineWitness052B(p,subject))continue;
+
+    const attenuation=1-.38*distance/def.radius;
+
+    receiveWitness052B(p,e,0,null,attenuation);
+   }
+  }catch(err){
+   witness052B.error=String(err.message||err);
+   console.warn("Witness event",err);
+  }
+ }
+
+ function chatWitness052B(a,b){
+  try{
+   if(!a||!b||a===b||a.tribe!==b.tribe)return;
+
+   trimWitness052B();
+
+   const x=witnessRecord052B(a);
+   const y=witnessRecord052B(b);
+
+   const candidates=[];
+
+   for(const e of witness052B.events){
+    const ka=x.known.get(e.id),kb=y.known.get(e.id)

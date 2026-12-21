@@ -1,175 +1,168 @@
-leisure051G5)return;
+a.z;
+   const len=Math.hypot(dx,dz);
 
-if(mealBusy051G4(p))return;
+   if(len<.055){
+    t.path.shift();
+   }else{
+    const amount=Math.min(len,(t.carry?1.54:1.95)*Math.min(dt,.09));
+    const nx=a.x+dx/len*amount,nz=a.z+dz/len*amount;
 
-if(lockHome051G3(p))return;
+    if(!walkable051A(nx,nz,.24)||
+       Math.abs(terrain(nx,nz)-terrain(a.x,a.z))>.45){
+     disableWorker051A(p,true);
+     return;
+    }
 
-  const a=p.agent;
-  if(p.job!==0&&p.job!==1)return;
-  if(a.grabbed046||a.recovering047)return;
-  if(Number.isFinite(a.health)&&a.health<=0)return;
-  if(p.energy<22||p.hunger<20)return;
-  if(labor051B.workers.has(p)||logistics051A.workers.has(p))return;
+    let collision=false;
 
-  const h=hour051();
-  if(!((h>=7&&h<12)||(h>=13&&h<17)))return;
+    for(const other of agents){
+     if(other===a||other.grabbed046||other.sleeping051G3)continue;
 
-  const loose=looseCrops046.filter(o=>
-   !o.flower048&&!o.wood051B&&!o.resource051C&&owner051A(o)===p.tribe
+     const before=Math.hypot(other.x-a.x,other.z-a.z);
+     const after=Math.hypot(other.x-nx,other.z-nz);
+
+     if(after<.43&&after<before){
+      collision=true;
+      break;
+     }
+    }
+
+    if(collision){
+     t.waiting+=dt;
+     if(t.waiting>1.8)disableWorker051A(p,true);
+     return;
+    }
+
+    t.waiting=0;
+    a.x=nx;a.z=nz;
+    a.g.position.set(nx,terrain(nx,nz),nz);
+    const angle=Math.atan2(dx,dz);
+    a.g.rotation.y=angle;
+    t.step+=amount;
+
+    if(len<=amount+.055)t.path.shift();
+   }
+  }else if(distance>reach){
+   disableWorker051A(p,true);
+   return;
+  }
+
+  if(t.carry){
+   item.x=a.x;
+   item.z=a.z;
+   const y=terrain(a.x,a.z);
+
+   item.g.position.set(
+    a.x+Math.sin(a.g.rotation.y)*.24,
+    y+Math.max(.28,p.height*.52),
+    a.z+Math.cos(a.g.rotation.y)*.24
+   );
+   item.g.rotation.set(
+    .12*Math.sin(t.step*4),a.g.rotation.y,Math.PI*.34
+   );
+  }
+
+  p.activity=(t.carry?"搬運":"前往收集")+resourceText051C(item);
+ }
+
+ function updateLogistics051A(dt){
+  if(state.paused||!logistics051A.enabled||
+     !Number.isFinite(dt)||dt<=0)return;
+
+  logistics051A.time+=dt;
+
+  for(const depot of logistics051A.depots){
+   if(depot){
+    depot.flag.rotation.y=.085*Math.sin(
+     logistics051A.time*2.2+depot.tribe
+    );
+   }
+  }
+
+  for(const [p,task] of Array.from(logistics051A.workers.entries())){
+   updateWorker051A(p,task,dt);
+  }
+
+  logistics051A.scan+=dt;
+
+  if(logistics051A.scan>=.7){
+   logistics051A.scan=0;
+   scanResources051B();
+
+   if(!grab046.held&&!force047.flight){
+    logistics051A.routeBudget=2;
+
+    const candidates=civ051.people.filter(p=>
+     p.job===4&&!logistics051A.workers.has(p)
+    );
+
+    if(candidates.length){
+     const offset=Math.floor(logistics051A.time/.7)%candidates.length;
+     for(let i=0;i<candidates.length;i++){
+      assignWorker051A(candidates[(i+offset)%candidates.length]);
+     }
+    }
+   }
+  }
+ }
+
+ function hasJob051A(a){
+if(a?.construction053A)return true;
+
+if(a&&a!==beast){
+     for(const person051C of industry051C.workers.keys()){
+      if(person051C.agent===a)return true;
+     }
+    }
+
+if(a&&a!==beast){
+     for(const person051B of labor051B.workers.keys()){
+      if(person051B.agent===a)return true;
+     }
+    }
+
+  if(!a||a===beast)return false;
+  for(const p of logistics051A.workers.keys()){
+   if(p.agent===a)return true;
+  }
+  return false;
+ }
+
+ function statsLogistics051A(){
+  const depot=logistics051A.depots[0];
+
+  const waiting=looseCrops046.filter(item=>
+   isLooseFood051A(item)&&!item.wood051B&&!item.resource051C&&
+   !logistics051A.claims.has(item)&&
+   owner051A(item)===0&&depot&&
+   Math.hypot(item.x-depot.x,item.z-depot.z)<30
   ).length;
 
-  if(p.job===0&&(loose>=24||!logistics051A.depots[p.tribe]))return;
+  const carrying=Array.from(logistics051A.workers.entries())
+   .filter(([p,t])=>p.tribe===0&&t.carry).length;
 
-  const options=p.job===0?findFarmWork051B(p):findWoodWork051B(p);
-
-  for(const task of options.slice(0,2)){
-   if(labor051B.budget<=0)return;
-   labor051B.budget--;
-
-   const reach=task.kind==="wood"?
-    Math.max(1.18,(task.object.r||.45)+.73):1.25;
-
-   const path=route051A(a,task,reach);
-   if(!path){wfRemember(wfLaborFailures,p,task.key);continue;}
-
-   task.reach=reach;
-   task.path=path;
-   task.phase="travel";
-   task.work=0;
-   task.elapsed=0;
-   task.hit=0;
-   task.blocked=0;
-   task.baseRotation=a.g.rotation.clone();
-
-   labor051B.claims.add(task.key);
-   labor051B.workers.set(p,task);
-
-   a.path=[];
-   a.target=null;
-   a.wait=0;
-   return;
-  }
+  return {
+   waiting,carrying,
+   delivered:logistics051A.delivered[0],
+   ready:!!depot
+  };
  }
 
- function validLabor051B(task){
-  if(task.kind==="farm"){
-   return task.farm.growth>=.999&&task.farm.health>0&&
-    !task.farm.picked046?.has(task.index);
-  }
+ function renderOwnCivilization051A(){
+  const people=civ051.people.filter(p=>p.tribe===0);
+  const stock=civ051.stocks[0];
+  const avg=k=>people.length?
+   people.reduce((sum,p)=>sum+p[k],0)/people.length:0;
 
-  const o=task.object;
-  return obstacles.includes(o)&&
-   Math.hypot(o.x-task.x,o.z-task.z)<.08&&
-   grab046.held?.obstacle!==o&&
-   force047.flight?.h?.obstacle!==o&&
-   !nature048.youngTrees.some(t=>t.obstacle===o);
- }
+  const hunger=avg("hunger"),energy=avg("energy");
+  const h=hour051();
+  const clock=String(Math.floor(h)).padStart(2,"0")+":"+
+   String(Math.floor((h%1)*60)).padStart(2,"0");
 
- function completeLabor051B(p,task){
-  if(!validLabor051B(task))return;
-  const drop=openDrop051B(p.agent);
-  if(!drop)return;
+  const log=statsLogistics051A();
 
-  if(task.kind==="farm"){
-   const f=task.farm;
-   if(!f.picked046)f.picked046=new Set();
-
-   if(f.picked046.has(task.index))return;
-   f.picked046.add(task.index);
-   refreshFarm(f);
-   makeWheat051B(drop.x,drop.z);
-   labor051B.harvested[p.tribe]++;
-  }else{
-   harvestTimber051G1(p,task,drop);
-   labor051B.collected[p.tribe]++;
-
-   labor051B.cooldown.set(task.key,labor051B.time+180);
-  }
-
-  p.energy=Math.max(0,p.energy-(task.kind==="wood"?3.2:1.6));
-  p.hunger=Math.max(0,p.hunger-.5);
- }
-
- function updateLaborWorker051B(p,task,dt){
-  const a=p.agent;
-
-  if(a.grabbed046||a.recovering047||
-     Number.isFinite(a.health)&&a.health<=0||
-     !validLabor051B(task)){
-   endLabor051B(p);
-   return;
-  }
-
-  task.elapsed+=dt;
-  if(task.elapsed>65){
-   endLabor051B(p);
-   return;
-  }
-
-  const dx=task.x-a.x,dz=task.z-a.z;
-  const dist=Math.hypot(dx,dz);
-
-  if(task.phase==="travel"&&dist<=task.reach+.08){
-   task.phase="work";
-   task.path=[];
-   a.g.rotation.y=Math.atan2(dx,dz);
-  }
-
-  if(task.phase==="travel"){
-   p.activity=task.kind==="farm"?"前往成熟農田":"前往成年樹木";
-
-   if(!task.path.length){
-    endLabor051B(p);
-    return;
-   }
-
-   const next=task.path[0];
-   const vx=next.x-a.x,vz=next.z-a.z;
-   const len=Math.hypot(vx,vz);
-
-   if(len<.065){
-    task.path.shift();
-    return;
-   }
-
-   const amount=Math.min(len,1.8*Math.min(dt,.09));
-   const x=a.x+vx/len*amount,z=a.z+vz/len*amount;
-
-   if(!walkable051A(x,z,.24)||
-      Math.abs(terrain(x,z)-terrain(a.x,a.z))>.45){
-    endLabor051B(p);
-    return;
-   }
-
-   const occupied=agents.some(b=>{
-    if(b===a||b.grabbed046||b.sleeping051G3)return false;
-    const before=Math.hypot(b.x-a.x,b.z-a.z);
-    const after=Math.hypot(b.x-x,b.z-z);
-    return after<.43&&after<before;
-   });
-
-   if(occupied){
-    task.blocked+=dt;
-    if(task.blocked>2.2){wfRemember(wfLaborFailures,p,task.key);endLabor051B(p);}
-    return;
-   }
-
-   task.blocked=0;
-   a.x=x;a.z=z;
-   a.g.position.set(x,terrain(x,z),z);
-   a.g.rotation.y=Math.atan2(vx,vz);
-
-   if(len<=amount+.065)task.path.shift();
-   return;
-  }
-
-  if(dist>task.reach+.5){
-   endLabor051B(p);return;
-  }
-
-  task.work+=dt;
-  task.hit+=dt;
-
-  const harvest=task.kind==="farm";
-
-  p.activity=harvest?"正
+  get051("stats051").innerHTML=
+   '<div style="font-size:15px;color:#a9d6f2;margin-bottom:8px">'+
+   '🔵 曙光部族 · '+clock+'</div>'+
+   '<div>👥 人口：'+people.length+'</div>'+
+   '<div>🍎 糧食：'+Math.floor(food051(

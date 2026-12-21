@@ -1,154 +1,95 @@
-生供應模式':'儲備達標 · 允許原生派工';
-   refs.status.style.background=blocked?'#584329':'#1b463b';
-   refs.status.style.color=blocked?'#f0d08b':'#a7edbd';
-  }catch(e){warn(e)}
- }
- function tick(dt){
-  try{
-   if(!panel&&!document.getElementById('divinityB04Control'))mount();
-   if(!open||document.hidden)return;
-   if(Number.isFinite(dt)&&dt>0)elapsed+=dt;
-   if(elapsed>=.3){elapsed=0;refresh()}
-  }catch(e){warn(e)}
- }
- window.addEventListener('keydown',e=>{
-  if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||
-     e.target?.isContentEditable||
-     /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;
-  if(e.code==='F2'){
-   e.preventDefault();
-   try{toggle()}catch(error){warn(error)}
+ackground:#10292bf7;border:1px solid #bd9d69;'+
+  'border-radius:14px;padding:15px;z-index:810;'+
+  'box-shadow:0 15px 40px #0008;color:#d9e6dc;'+
+  'font:13px/1.75 Microsoft JhengHei,sans-serif;pointer-events:auto}'+
+  '#wf077Panel button,#wf077Open{cursor:pointer;padding:7px 10px;'+
+  'border:1px solid #789b76;background:#284a41;color:#e6e5cc;'+
+  'border-radius:7px;font:13px Microsoft JhengHei,sans-serif}'+
+  '#wf077Panel button:disabled{opacity:.3;cursor:not-allowed}'+
+  '#wf077Panel button:hover:not(:disabled),#wf077Open:hover{filter:brightness(1.2)}'+
+  '#wf077Panel .wf077card{background:#0a2025;padding:10px;'+
+  'margin:9px 0;border:1px solid #718d7144;border-radius:9px}'+
+  '#wf077Panel .wf077row{display:flex;gap:6px;margin:8px 0}'+
+  '#wf077Panel .wf077row button{flex:1}'+
+  '#wf077Panel .wf077job{display:grid;grid-template-columns:1fr 38px 32px 38px 32px;'+
+  'align-items:center;gap:4px;border-bottom:1px solid #8aa47c33;padding:7px 0;text-align:center}'+
+  '#wf077Panel .wf077job span:first-child{text-align:left}'+
+  '#wf077Panel .wf077job button{padding:6px 0}'+
+  '#wf077Panel strong{color:#e9cd95}'+
+  '#wf077Panel .wf077active{border-color:#deb96a;background:#4a613d}'+
+  '#wf077Panel .wf077gold{background:#ddbf84;color:#17332f;font-weight:bold}'+
+  '#wf077Open{position:fixed;top:76px;right:18px;z-index:809;'+
+  'pointer-events:auto;background:#173c38ed;color:#f0d49b;'+
+  'border-color:#b49358;padding:9px 14px}';
+ document.head.appendChild(style);
+ const button=document.createElement("button");
+ button.id="wf077Open";
+ button.textContent="👥 職業調配";
+ const panel=document.createElement("div");
+ panel.id="wf077Panel";
+ panel.style.display="none";
+ panel.innerHTML=
+  '<div style="display:flex;justify-content:space-between;align-items:center">'+
+  '<strong style="font-size:17px">🏛️ 我的文明 · 職業調配</strong>'+
+  '<button data-op="close">×</button></div>'+
+  '<div style="font-size:10px;color:#99b9ae;letter-spacing:2px">DIVINITY 0.7.7 RC3</div>'+
+  '<div id="wf077Body"></div>';
+ document.body.append(button,panel);
+ w.panel=panel;
+ panel.addEventListener("click",click077RC3,true);
+ w.body=panel.querySelector("#wf077Body");
+ const toggle=()=>{
+  panel.style.display=panel.style.display==="none"?"block":"none";
+  button.style.display=panel.style.display==="none"?"block":"none";
+  if(panel.style.display==="block"){
+   if(!w.ready)load077RC2();
+   draw077RC2();
   }
- });
- return {block,tick,reset,readB05(){return {reserve,paused}},writeB05(d){reserve=d.reserve;paused=d.paused;if(open)refresh()},refreshB05(){if(open)refresh()}};
-})(function policy100B04(tribe,wood,reserve,paused){
- if(tribe!==0)return false;
- if(paused)return true;
- if(reserve===0)return false;
- if(!Number.isFinite(wood)||wood<0)return true;
- return wood<reserve+6;
-});
+ };
+ button.onclick=e=>{e.stopPropagation();toggle();};
+ for(const element of [button,panel]){
+  for(const event of ["wheel","pointerdown","pointerup","mousedown","mouseup","dblclick"])
+   element.addEventListener(event,e=>e.stopPropagation());
  }
- return divinity100B04.instance;
+ panel.addEventListener("click",e=>{
+  e.stopPropagation();
+  const b=e.target.closest("button");
+  if(!b||b.disabled)return;
+  const op=b.dataset.op;
+  if(op==="close"){toggle();return;}
+  const all=people077RC2().filter(adult077RC2);
+  if(!w.draft)w.draft=w.targets.slice();
+  if(b.dataset.i!==undefined){
+   const i=Number(b.dataset.i),d=Number(b.dataset.d);
+   if(!Number.isInteger(i)||i<0||i>=6)return;
+   if(w.draft[i]+d<0)return;
+   if(d>0&&w.draft.reduce((a,b)=>a+b,0)>=all.length)return;
+   w.draft[i]+=d;
+   w.message="目標已修改，請按確認調配";
+  }else if(op==="auto"){
+   w.manual=false;
+   w.message="已停止手動補充調配，沿用原有自動就業";
+  }else if(op==="manual"){
+   w.message="請使用＋及－設定目標，按確認調配後生效";
+  }else if(op==="reset"){
+   w.draft=count077RC2(all);
+   w.message="已將待確認目標重設為目前成年村民職業";
+  }else if(op==="apply"){
+   if(!all.length||w.draft.reduce((a,b)=>a+b,0)>all.length)return;
+   w.targets=w.draft.slice();
+   w.manual=true;
+   w.next=0;
+   w.message="目標已保存，等待安全工作轉換時段";
+   persist077RC2();
+  }
+  draw077RC2();
+ });
+ window.addEventListener("keydown",e=>{
+  if(e.code!=="F10"||e.repeat)return;
+  e.preventDefault();
+  toggle();
+ });
 }
 
-function assignSupply053A(tribe){
- if(tribe===0){
-  try{if(divinity100B04().block(tribe))return;}catch(err100B04){if(!divinity100B04.warned){divinity100B04.warned=true;console.warn("DIVINITY B04 policy",err100B04)}}
- }
-
-  const site=supply053A.sites[tribe];
-  const store=storage051D.sites[tribe];
-
-  if(!site||!activeSupply053A(tribe))return;
-  /* DIVINITY B08: full sites do not need new deliveries */
-  if(site.wood>=expansion053.types.house.wood)return;
-
-  if(!store||!Number.isFinite(store.pickupX)||
-     !Number.isFinite(store.pickupZ)){
-   supply053A.status[tribe]="找不到中央倉庫取貨位置";
-   return;
-  }
-
-  const workers=civ051.people.filter(p=>
-   p.tribe===tribe&&p.job===4
-  );
-
-  const active=Array.from(supply053A.jobs.values())
-   .filter(j=>j.tribe===tribe).length;
-
-  if(active>=Math.min(2,workers.length))return;
-
-  const stock=civ051.stocks[tribe];
-
-  const choices=["wood"].filter(kind=>{
-   if(!wantsSupply053A(tribe,kind))return false;
-
-   let pending=0;
-
-   for(const j of supply053A.jobs.values()){
-    if(j.tribe===tribe&&j.kind===kind&&!j.loaded)pending+=cargo093(j);
-   }
-
-   return stock[kind]>=1+pending;
-  });
-
-  choices.sort((a,b)=>
-   (site[a]+reservedSupply053A(tribe,a))/
-    expansion053.types.house[a]-
-   (site[b]+reservedSupply053A(tribe,b))/
-    expansion053.types.house[b]
-  );
-
-  if(!choices.length){
-   if(site.wood<12){
-    supply053A.status[tribe]="等待倉庫材料或現有運輸";
-   }
-   return;
-  }
-
-  const list=workers.filter(p=>
-   !supply053A.jobs.has(p)&&suitableCarrier053A(p)
-  );
-
-  list.sort((a,b)=>
-   Math.hypot(a.agent.x-store.pickupX,a.agent.z-store.pickupZ)-
-   Math.hypot(b.agent.x-store.pickupX,b.agent.z-store.pickupZ)
-  );
-
-  const goal={x:store.pickupX,z:store.pickupZ};
-
-  if(!walkable051A(goal.x,goal.z,.28))return;
-
-  for(const p of list.slice(0,2)){
-   const a=p.agent;
-   const path=route051A(a,goal,.85);
-
-   if(!path)continue;
-
-   const quantity093=assignBatch093(tribe,choices[0],site);
-   if(quantity093<1)return;
-   const j={tribe,kind:choices[0],amount093:quantity093,
-    p,site,
-    phase:"pickup",
-    target:goal,
-    path,
-    loaded:false,
-    model:null,
-    blocked:0,
-    age:0
-   };
-
-   supply053A.jobs.set(p,j);
-
-   a.construction053A=true;
-   a.constructionCarry053A=false;
-   a.path=[];
-   a.target=null;
-   a.wait=0;
-
-   p.activity="前往中央倉庫領取建築材料";
-   return;
-  }
- }
-
- function updateCarrier053A(p,j,dt){
-  const a=p.agent;
-  const site=supply053A.sites[j.tribe];
-
-  if(site!==j.site||p.tribe!==j.tribe||
-     !activeSupply053A(j.tribe)||
-     !suitableCarrier053A(p)||
-     !wantsSupply053A(j.tribe,j.kind,p)){
-   cancelSupply053A(p,true);
-   return;
-  }
-
-  j.age+=dt;
-
-  if(j.age>travelBudget074(j,a,Math.max(.75,(Number(a.speed)||1.5)*(j.loaded?1.30:1.50)),65)){
-   cancelSupply053A(p,true);
-   return;
-  }
-
-  const speed=Math.max(.75,
+let lastError077RC2="";
+se

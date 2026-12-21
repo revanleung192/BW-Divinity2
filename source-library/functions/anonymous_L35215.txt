@@ -1,1 +1,2 @@
-r=>[r.id,{...r}]
+()=>install(quotaPreset056A(
+      quotaPeople056A().length,[1,2,3]))

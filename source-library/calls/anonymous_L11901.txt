@@ -1,0 +1,18 @@
+Function: anonymous_L11901
+File ID: anonymous_L11901
+Kind: ArrowFunctionExpression
+Lines: 11901-11911
+Parent: assignWorker051A
+Bytes: 403
+Parts: 1
+
+Direct call names:
+.has
+.hypot
+handBusyItem051A
+isLooseFood051A
+owner051A
+resourceDepot051B
+unavailable051D
+
+Possible callers by name:

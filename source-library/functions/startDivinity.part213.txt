@@ -1,101 +1,159 @@
- lines.push("最快新成熟 "+seconds(a.mature));
-    lines.push("最快自動收成 "+seconds(a.harvest));
-    lines.push("每日糧食需求 "+s.daily);
-    const days=Number(s.status.days);
-    lines.push("資源儲備 "+(Number.isFinite(days)?days.toFixed(2)+" 日":"—"));
-    if(a.invalid)lines.push("⚠ 有 "+a.invalid+" 塊農田資料異常");
-    if(a.total&&a.low*2>=a.total)lines.push("⚠ 至少一半農田水分偏低");
-    if(Number.isFinite(days)&&days<2)lines.push("⚠ 糧食儲備不足兩日");
-    lines.push("");
+{
+  const e=getEconomy055C();
+  const stamp=day*3+slot;
+
+  if(r.lastStamp>=stamp)return;
+
+  r.lastStamp=stamp;
+
+  const daily=e.daily[c.tribe];
+  const portions=mealSlots055C(
+   Math.max(0,Math.floor((day-c.bornDay)/30))
+  ).length;
+
+  if(takeFamilyFood055C(c.tribe)){
+   r.hunger=Math.min(100,r.hunger+30/portions);
+   r.lastMeal=time;
+   r.served++;
+   daily.served++;
+  }else{
+   r.missed++;
+   daily.missed++;
+  }
+ }
+
+ function processFood055C(from,to){
+  if(to<=from)return;
+
+  const w=lifeWorld054E();
+  const e=getEconomy055C();
+
+  const children=w.children.slice().sort((a,b)=>{
+   const u=childEconomy055C(a,from);
+   const v=childEconomy055C(b,from);
+
+   return u.hunger-v.hunger||a.serial-b.serial;
+  });
+
+  const day=Math.floor(from/24);
+  const hours=[7,12,18];
+
+  for(const c of children){
+   const r=childEconomy055C(c,to);
+   const start=Math.max(from,r.lastTime,c.bornDay*24);
+
+   if(start>=to)continue;
+
+   if(r.day!==day){
+    r.day=day;
+    r.served=0;
+    r.missed=0;
    }
-   lines.push("預測只計下一次自動收成。");
-   lines.push("不計後續灌溉、人工收割及其他干預。");
-   body.textContent=lines.join("\n");
-  }catch(err){
-   body.textContent="農業資料暫時未能讀取\n"+String(err.message||err);
+
+   const age=Math.max(0,Math.floor((day-c.bornDay)/30));
+   const slots=mealSlots055C(age);
+
+   let cursor=start;
+
+   for(const slot of slots){
+    const t=day*24+hours[slot];
+
+    if(t<=start||t>to)continue;
+
+    r.hunger=Math.max(0,r.hunger-(t-cursor)*1.25);
+    consumeMeal055C(c,r,day,slot,t);
+    cursor=t;
+   }
+
+   r.hunger=Math.max(0,r.hunger-(to-cursor)*1.25);
+   r.lastTime=to;
   }
  }
- function saveSnapshot(){
-  try{
-   const data=makeFarmSnapshot100B17();
-   const raw=JSON.stringify(data,null,2);
-   if(!validateFarmSnapshot100B17(JSON.parse(raw)))
-    throw Error("農田資料往返驗證失敗");
-   const uri=URL.createObjectURL(new Blob([raw],{type:"application/json"}));
-   const link=document.createElement("a");
-   link.href=uri;
-   link.download="Divinity_Farms_B17_"+Date.now()+".json";
-   document.body.appendChild(link);
-   link.click();
-   link.remove();
-   setTimeout(()=>URL.revokeObjectURL(uri),30000);
-   message.textContent="已要求下載 "+data.farms.length+" 塊農田資料";
-  }catch(err){
-   message.textContent="快照失敗："+String(err.message||err);
-  }
- }
- document.addEventListener("keydown",event=>{
-  if(event.code!=="F9"||event.repeat||event.ctrlKey||
-     event.altKey||event.metaKey)return;
-  if(event.target?.isContentEditable||
-     /^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName||""))return;
-  event.preventDefault();
-  if(panel){close();return;}
-  if(!document.body)return;
-  panel=document.createElement("div");
-  panel.id="divinity-agriculture-b17";
-  panel.style.cssText=
-   "position:fixed;left:14px;top:14px;z-index:100001;"+
-   "width:min(355px,calc(100vw - 28px));max-height:91vh;"+
-   "overflow:auto;box-sizing:border-box;background:rgba(12,34,27,.96);"+
-   "border:1px solid #91ac6c;border-radius:13px;padding:16px;"+
-   "color:#e8e5bd;box-shadow:0 12px 35px #0007;"+
-   "font:13px/1.6 system-ui,sans-serif;user-select:text;";
-  body=document.createElement("div");
-  body.style.whiteSpace="pre-wrap";
-  const save=document.createElement("button");
-  save.textContent="下載農田資料快照";
-  save.style.cssText="width:100%;padding:10px;margin-top:12px;color:#163226;"+
-   "background:#9acb8b;border:0;border-radius:7px;cursor:pointer;";
-  save.onclick=saveSnapshot;
-  message=document.createElement("div");
-  message.style.cssText="font-size:11px;color:#b8cdb2;margin-top:8px;";
-  message.textContent="獨立資料快照，並非世界存檔。";
-  const dismiss=document.createElement("button");
-  dismiss.textContent="關閉監察面板";
-  dismiss.style.cssText="width:100%;padding:9px;margin-top:9px;"+
-   "background:#2c4f40;color:#e1eacb;border:0;border-radius:7px;cursor:pointer;";
-  dismiss.onclick=close;
-  panel.append(body,save,message,dismiss);
-  for(const name of ["mousedown","mouseup","pointerdown","pointerup","wheel","click"]){
-   panel.addEventListener(name,e=>e.stopPropagation());
-  }
-  document.body.appendChild(panel);
-  update();
-  timer=setInterval(update,2500);
- });
+
+ // DIVINITY_LEDGER_055E
+function ledgerEmpty055E(day,base,partial){
+  return {
+    day,
+    partial:!!partial,
+    start:{food:base.food,wood:base.wood,stone:base.stone},
+    previous:{food:base.food,wood:base.wood,stone:base.stone},
+    incoming:{food:0,wood:0,stone:0},
+    outgoing:{food:0,wood:0,stone:0},
+    served:0,
+    samples:0
+  };
 }
 
-monitorAgriculture100B17();
-
-function monitor100B15(){
-  let panel=null;
-  let timer=null;
-  function clean(){
-   if(timer!==null)clearInterval(timer);
-   timer=null;
-   if(panel)panel.remove();
-   panel=null;
+function ledgerValid055E(r){
+  if(!r||typeof r!=="object"||
+    !Number.isSafeInteger(r.day)||r.day<0||
+    typeof r.partial!=="boolean"||
+    !Number.isSafeInteger(r.samples)||r.samples<0||
+    !Number.isSafeInteger(r.served)||r.served<0||
+    r.served>10000)return false;
+  for(const name of ["start","previous","incoming","outgoing"]){
+    if(!r[name]||typeof r[name]!=="object")return false;
+    for(const key of ["food","wood","stone"]){
+      const n=r[name][key];
+      if(!Number.isFinite(n)||n<0||n>1e14)return false;
+    }
   }
-  function update(){
-   if(!panel||document.hidden)return;
-   try{
-    const lines=["DIVINITY  B17 RC1　文明監察","F8 關閉　｜　唯讀經濟資料",""];
-    for(const tribe of [0,1]){
-     const r=reportCivilization100B10(tribe);
-     const f=r.agriculture;
-     const h=r.housing;
-     const ledger=r.logistics;
-     const pending=ledger.pending;
-     const loaded=ledger.loaded;
-     co
+  for(const key of ["food","wood","stone"]){
+    const actual=r.previous[key]-r.start[key];
+    const expected=r.incoming[key]-r.outgoing[key]-
+      (key==="food"?r.served:0);
+    if(Math.abs(expected-actual)>.0001*Math.max(1,Math.abs(actual)))
+      return false;
+  }
+  return true;
+}
+
+function ledgerCopy055E(r){
+  return {
+    day:r.day,partial:r.partial,
+    start:{...r.start},previous:{...r.previous},
+    incoming:{...r.incoming},outgoing:{...r.outgoing},
+    served:r.served,samples:r.samples
+  };
+}
+
+function ledgerObserve055E(e,tribe,day){
+  if(!e||!e.initialized||!Number.isSafeInteger(day))return null;
+  const base=e.baseline[tribe];
+  if(!base)return null;
+  const resources=resourceEconomy055C(tribe);
+  if(!["food","wood","stone"].every(k=>
+    Number.isFinite(resources[k])&&resources[k]>=0))return null;
+  if(!e.ledger055E)e.ledger055E=[null,null];
+  let r=e.ledger055E[tribe];
+  if(!r||r.day!==day){
+    r=ledgerEmpty055E(day,base,true);
+    e.ledger055E[tribe]=r;
+  }
+  const served=e.daily[tribe].served;
+  if(!Number.isSafeInteger(served)||served<r.served){
+    r=ledgerEmpty055E(day,base,true);
+    e.ledger055E[tribe]=r;
+  }
+  const meals=Math.max(0,served-r.served);
+  for(const key of ["food","wood","stone"]){
+    const change=resources[key]-r.previous[key]+
+      (key==="food"?meals:0);
+    if(change>0)r.incoming[key]+=change;
+    if(change<0)r.outgoing[key]-=change;
+    r.previous[key]=resources[key];
+  }
+  r.served=served;
+  r.samples++;
+  return r;
+}
+
+function ledgerSample055E(e){
+  if(!e||!e.initialized||!Number.isFinite(e.lastHour))return;
+  const day=Math.floor(e.lastHour/24);
+  for(let tribe=0;tribe<2;tribe++){
+    ledgerObserve055E(e,tribe,day);
+  }
+}
+
+function ledgerClose055E(e,

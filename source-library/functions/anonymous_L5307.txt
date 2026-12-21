@@ -1,0 +1,4 @@
+(m,i)=>{
+   const th=time*.6+i*1.57;
+   m.position.set(Math.cos(th)*1.56,1.03+Math.sin(time*1.7+i)*.38,Math.sin(th)*1.56);
+  }

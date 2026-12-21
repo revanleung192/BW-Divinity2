@@ -1,1 +1,3 @@
-e=>{e.stopPropagation();toggle();}
+()=>{
+  toggleGrowth051E(false);
+ }

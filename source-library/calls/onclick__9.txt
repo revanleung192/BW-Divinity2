@@ -1,12 +1,12 @@
 Function: onclick
 File ID: onclick__9
 Kind: ArrowFunctionExpression
-Lines: 14887-14889
+Lines: 9974-9980
 Parent: startDivinity
-Bytes: 36
+Bytes: 177
 Parts: 1
 
 Direct call names:
-toggleTimber051G1
+task050
 
 Possible callers by name:
