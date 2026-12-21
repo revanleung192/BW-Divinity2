@@ -1,0 +1,555 @@
+name: DIVINITY Source Library
+
+on:
+  workflow_dispatch:
+    inputs:
+      game:
+        description: "指定遊戲HTML檔名，留空自動選擇最新B版本"
+        required: false
+        default: ""
+        type: string
+  push:
+    branches:
+      - main
+    paths:
+      - "Divinity_*.html"
+      - ".github/workflows/divinity-source.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: divinity-source-library
+  cancel-in-progress: true
+
+jobs:
+  extract:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout DIVINITY
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pinned Acorn
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/divinity-parser"
+          cd "$RUNNER_TEMP/divinity-parser"
+          npm install --ignore-scripts --no-audit --no-fund acorn@8.14.1
+
+      - name: Extract complete game source
+        shell: bash
+        env:
+          SELECTED_GAME: ${{ inputs.game || '' }}
+        run: |
+          cat > "$RUNNER_TEMP/divinity-parser/extract.cjs" <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const crypto = require('node:crypto');
+          const acorn = require('acorn');
+
+          const ROOT = process.env.GITHUB_WORKSPACE;
+          const OUT = path.join(ROOT, 'source-library');
+          const LIMIT = 4000;
+          const selected = (process.env.SELECTED_GAME || '').trim();
+
+          const filePattern =
+            /^Divinity_V(\d+)\.(\d+)\.(\d+)_DEV_B(\d+)\.html$/i;
+
+          const games = fs.readdirSync(ROOT)
+            .filter(name => filePattern.test(name))
+            .filter(name => fs.lstatSync(path.join(ROOT,name)).isFile())
+            .map(name => ({
+              name,
+              v: name.match(filePattern).slice(1).map(Number)
+            }));
+
+          games.sort((a,b)=>{
+            for(let i=0;i<4;i++){
+              if(a.v[i]!==b.v[i]) return b.v[i]-a.v[i];
+            }
+            return a.name.localeCompare(b.name);
+          });
+
+          const game = selected
+            ? games.find(g=>g.name===selected)
+            : games[0];
+
+          if(!game) throw Error('找不到合適的DIVINITY DEV_Bxx HTML。');
+
+          const sourcePath = path.join(ROOT,game.name);
+          const raw = fs.readFileSync(sourcePath);
+
+          if(raw.length > 16*1024*1024)
+            throw Error('HTML exceeds 16 MB safety limit.');
+
+          const html = new TextDecoder('utf-8',{
+            fatal:true,
+            ignoreBOM:true
+          }).decode(raw);
+
+          if(!/<\/html\s*>/i.test(html))
+            throw Error('HTML結尾不完整。');
+
+          const sha = crypto.createHash('sha256').update(raw).digest('hex');
+
+          function splitBytes(text,limit=LIMIT){
+            const parts=[];
+            let buffer='',size=0;
+            for(const char of text){
+              const n=Buffer.byteLength(char,'utf8');
+              if(size+n>limit && buffer){
+                parts.push(buffer);
+                buffer='';
+                size=0;
+              }
+              buffer+=char;
+              size+=n;
+            }
+            if(buffer||!parts.length)parts.push(buffer);
+            return parts;
+          }
+
+          const parseBlocks=[];
+          const regex=/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
+          let match;
+
+          while((match=regex.exec(html))){
+            const attrs=match[1];
+            if(/\bsrc\s*=/i.test(attrs))continue;
+
+            const type=attrs.match(
+              /\btype\s*=\s*["']([^"']+)["']/i
+            )?.[1]?.toLowerCase();
+
+            if(type&&![
+              'module',
+              'application/javascript',
+              'text/javascript'
+            ].includes(type))continue;
+
+            const code=match[2];
+            if(!code.trim())continue;
+
+            const offset=match.index+match[0].indexOf('>')+1;
+            const lineOffset=html.slice(0,offset).split('\n').length-1;
+
+            try{
+              const ast=acorn.parse(code,{
+                ecmaVersion:'latest',
+                sourceType:type==='module'?'module':'script',
+                locations:true
+              });
+              parseBlocks.push({code,offset,lineOffset,ast});
+            }catch(error){
+              throw Error(
+                'HTML Line '+(lineOffset+(error.loc?.line||0))+
+                ': '+error.message
+              );
+            }
+          }
+
+          if(!parseBlocks.length)
+            throw Error('No JavaScript blocks found.');
+
+          const records=[];
+          const counts=new Map();
+
+          function safeName(name){
+            return name
+              .replace(/[^a-zA-Z0-9_$.-]/g,'_')
+              .slice(0,100)||'anonymous';
+          }
+
+          function getName(node,parent,line){
+            if(node.id?.name)return node.id.name;
+
+            if(parent?.type==='VariableDeclarator'&&parent.id?.name)
+              return parent.id.name;
+
+            if(parent?.type==='Property'){
+              return String(
+                parent.key?.name??parent.key?.value??'property'
+              );
+            }
+
+            if(parent?.type==='MethodDefinition')
+              return String(parent.key?.name??'method');
+
+            if(parent?.type==='AssignmentExpression'){
+              if(parent.left?.type==='Identifier')
+                return parent.left.name;
+
+              if(parent.left?.type==='MemberExpression'&&
+                 parent.left.property?.name)
+                return parent.left.property.name;
+            }
+
+            return 'anonymous_L'+line;
+          }
+
+          const functionKinds=new Set([
+            'FunctionDeclaration',
+            'FunctionExpression',
+            'ArrowFunctionExpression'
+          ]);
+
+          for(const block of parseBlocks){
+            const walk=[{
+              node:block.ast,
+              parent:null,
+              owner:null
+            }];
+
+            while(walk.length){
+              const item=walk.pop();
+              const node=item.node;
+              let owner=item.owner;
+
+              if(!node||typeof node.type!=='string')continue;
+
+              if(functionKinds.has(node.type)){
+                const line=block.lineOffset+node.loc.start.line;
+                const name=getName(node,item.parent,line);
+                const base=safeName(name);
+                const key=base.toLowerCase();
+                const index=(counts.get(key)||0)+1;
+
+                counts.set(key,index);
+
+                const id=index===1?base:base+'__'+index;
+
+                const record={
+                  id,name,
+                  type:node.type,
+                  line,
+                  endLine:block.lineOffset+node.loc.end.line,
+                  start:block.offset+node.start,
+                  end:block.offset+node.end,
+                  parent:owner?.id||'GLOBAL',
+                  body:block.code.slice(node.start,node.end),
+                  calls:new Set()
+                };
+
+                records.push(record);
+                owner=record;
+              }
+
+              if(node.type==='CallExpression'&&owner){
+                const c=node.callee;
+
+                if(c?.type==='Identifier')
+                  owner.calls.add(c.name);
+
+                if(c?.type==='MemberExpression'&&
+                   !c.computed&&c.property?.name)
+                  owner.calls.add('.'+c.property.name);
+              }
+
+              const children=[];
+
+              for(const [k,v] of Object.entries(node)){
+                if(['loc','start','end'].includes(k))continue;
+
+                if(Array.isArray(v)){
+                  for(const child of v){
+                    if(child&&typeof child.type==='string')
+                      children.push(child);
+                  }
+                }else if(v&&typeof v.type==='string'){
+                  children.push(v);
+                }
+              }
+
+              for(let i=children.length-1;i>=0;i--){
+                walk.push({
+                  node:children[i],
+                  parent:node,
+                  owner
+                });
+              }
+            }
+          }
+
+          if(records.length<100)
+            throw Error('函式數量異常，停止更新資料庫。');
+
+          const marker=path.join(OUT,'.generated-divinity');
+
+          if(fs.existsSync(OUT)){
+            if(fs.lstatSync(OUT).isSymbolicLink())
+              throw Error('Refuse symbolic link output.');
+
+            if(!fs.existsSync(marker)||
+               fs.readFileSync(marker,'utf8')!=='DIVINITY_SOURCE_V1\n')
+              throw Error('source-library已存在但不是自動生成資料夾。');
+
+            fs.rmSync(OUT,{recursive:true,force:true});
+          }
+
+          fs.mkdirSync(OUT,{recursive:true});
+
+          let files=0;
+          const written=new Set();
+
+          function write(rel,text){
+            const target=path.resolve(OUT,rel);
+
+            if(!target.startsWith(OUT+path.sep))
+              throw Error('Invalid output path.');
+
+            const key=target.toLowerCase();
+            if(written.has(key))
+              throw Error('Duplicate library filename: '+rel);
+            written.add(key);
+
+            fs.mkdirSync(path.dirname(target),{recursive:true});
+            fs.writeFileSync(target,text,'utf8');
+            files++;
+          }
+
+          write('.generated-divinity','DIVINITY_SOURCE_V1\n');
+
+          function writeParts(folder,id,text){
+            const parts=splitBytes(text);
+
+            if(parts.length===1){
+              write(folder+'/'+id+'.txt',parts[0]);
+            }else{
+              const label=[
+                'DIVINITY MULTIPART SOURCE',
+                'Name: '+id,
+                'Parts: '+parts.length,
+                'First: '+id+'.part001.txt',
+                'Last: '+id+'.part'+
+                  String(parts.length).padStart(3,'0')+'.txt',
+                'Concatenate parts without inserting extra characters.'
+              ].join('\n');
+
+              write(folder+'/'+id+'.txt',label);
+
+              parts.forEach((part,index)=>{
+                write(
+                  folder+'/'+id+'.part'+
+                  String(index+1).padStart(3,'0')+'.txt',
+                  part
+                );
+              });
+            }
+            return parts.length;
+          }
+
+          const indexes=[];
+          const callers=new Map();
+
+          for(const record of records){
+            for(const call of record.calls){
+              if(call.startsWith('.'))continue;
+              if(!callers.has(call))callers.set(call,new Set());
+              callers.get(call).add(record.id);
+            }
+          }
+
+          records.sort((a,b)=>a.start-b.start);
+
+          for(const record of records){
+            const parts=writeParts(
+              'functions',record.id,record.body
+            );
+
+            const meta=[
+              'Function: '+record.name,
+              'File ID: '+record.id,
+              'Kind: '+record.type,
+              'Lines: '+record.line+'-'+record.endLine,
+              'Parent: '+record.parent,
+              'Bytes: '+Buffer.byteLength(record.body),
+              'Parts: '+parts,
+              '',
+              'Direct call names:',
+              ...Array.from(record.calls).sort(),
+              '',
+              'Possible callers by name:',
+              ...Array.from(callers.get(record.name)||[]).sort()
+            ].join('\n');
+
+            writeParts('calls',record.id,meta);
+
+            indexes.push([
+              record.id,
+              'L'+record.line+'-'+record.endLine,
+              'P'+parts,
+              record.parent
+            ].join(' | '));
+          }
+
+          const chunks=splitBytes(html);
+
+          chunks.forEach((chunk,i)=>{
+            write(
+              'chunks/'+String(i+1).padStart(5,'0')+'.txt',
+              chunk
+            );
+          });
+
+          if(Buffer.compare(
+            Buffer.from(chunks.join(''),'utf8'),raw
+          )!==0)
+            throw Error('完整原始碼重組核對失敗。');
+
+          function writeIndex(lines){
+            let n=1,current='';
+
+            function flush(){
+              if(!current)return;
+              write(
+                'INDEX_'+String(n++).padStart(3,'0')+'.txt',
+                current
+              );
+              current='';
+            }
+
+            for(const line of lines){
+              if(Buffer.byteLength(current+line+'\n')>LIMIT)
+                flush();
+              current+=line+'\n';
+            }
+
+            flush();
+            return n-1;
+          }
+
+          const pages=writeIndex(indexes);
+
+          const targets=[
+            'opening051G4',
+            'requestMeal051G4',
+            'diningPoint051G4',
+            'issueMeal051G4',
+            'finishMeal051G4',
+            'moveMeal051G4',
+            'retryMeal051G4',
+            'clearMeal051G4',
+            'updateMeals051G4',
+            'planLeisure051G5',
+            'moveLeisure051G5',
+            'releaseLeisure051G5',
+            'reviewExpansion053',
+            'makeSite053A',
+            'syncSupplySite053A',
+            'releaseSite053A',
+            'assignSupply053A',
+            'updateSupply053A',
+            'updateBuild053B',
+            'getDivineHousing090',
+            'farmSuitable',
+            'createFarm',
+            'updateFarms',
+            'ownFarm051B',
+            'trend055D',
+            'policy055D',
+            'scores055D',
+            'ledgerObserve055E',
+            'ledgerClose055E',
+            'makeFactory057',
+            'updateIndustry057',
+            'permanentFactory058',
+            'setupFactory059',
+            'factory062A',
+            'snapshotCiv051',
+            'restoreCiv051',
+            'validateCiv051',
+            'validateWorld050',
+            'divinity100B04',
+            'divinity100B05',
+            'divinity100B06'
+          ];
+
+          const priority=targets.map(name=>{
+            const matches=records.filter(r=>r.name===name);
+            if(!matches.length)return name+' : NOT FOUND';
+
+            return matches.map(r=>
+              r.id+' : L'+r.line+'-'+r.endLine+
+              ' / '+Buffer.byteLength(r.body)+' bytes'
+            ).join('\n');
+          });
+
+          writeParts('priority','SYSTEMS',priority.join('\n'));
+
+          const version=[
+            'DIVINITY SOURCE LIBRARY V1',
+            'Game: '+game.name,
+            'HTML bytes: '+raw.length,
+            'HTML lines: '+html.split('\n').length,
+            'SHA256: '+sha,
+            'JavaScript blocks: '+parseBlocks.length,
+            'Functions: '+records.length,
+            'Full source chunks: '+chunks.length,
+            'Index pages: '+pages,
+            'Syntax: PASS',
+            'Source reconstruction: PASS',
+            'Runtime game verification: NOT RUN'
+          ].join('\n')+'\n';
+
+          write('VERSION.txt',version);
+
+          write('SUMMARY.txt',[
+            version,
+            'FUNCTION SOURCE:',
+            'functions/FUNCTION_NAME.txt',
+            '',
+            'CALL INFORMATION:',
+            'calls/FUNCTION_NAME.txt',
+            '',
+            'PRIORITY FUNCTIONS:',
+            'priority/SYSTEMS.txt',
+            '',
+            'COMPLETE HTML:',
+            'chunks/00001.txt ...',
+            '',
+            'FUNCTION INDEX:',
+            'INDEX_001.txt ...',
+            '',
+            'Maximum normal part size: 4000 UTF-8 bytes.',
+            'Multi-part functions have a numbered manifest.',
+            'Call names are static hints, not proof of runtime flow.',
+            'Generated library only. Do not edit manually.'
+          ].join('\n'));
+
+          console.log(version);
+          console.log('Generated files:',files);
+          console.log('DIVINITY SOURCE EXTRACTION COMPLETE');
+          NODE
+
+          node "$RUNNER_TEMP/divinity-parser/extract.cjs"
+
+      - name: Publish source library to main
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A -f -- source-library
+
+          if git diff --cached --quiet; then
+            echo "Source library is already current."
+            exit 0
+          fi
+
+          git commit -m "Update DIVINITY source library"
+
+          gh auth setup-git
+
+          git push origin HEAD:main
