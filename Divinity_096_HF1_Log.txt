@@ -1,0 +1,72 @@
+DIVINITY 0.9.6 HF1 · LIVING WORLD
+✓ 完整遊戲：835.39 KB
+✓ 原始碼總行數：34190
+✓ 共找到 2 個animate函式。
+✓ 符合世界主循環特徵：1 個。
+✓ 世界主循環位於 L4947
+✓ 其他同名animate不納入修改。
+✓ 23處AI背景限制受控接駁。
+△ 1處獨立或未確認限制保留。
+✓ 背景控制器採用提前宣告、延後啟動。
+✓ HF1輸出後重新辨認世界主循環成功。
+✓ 另外1個animate逐字保持不變。
+────────────────────────
+✓ 完整JavaScript靜態語法檢查通過。
+✓ 52個指定原有函式逐字保持不變。
+✓ 15項主要AI更新呼叫數量保持不變。
+✓ 前景影格及背景模擬分離。
+✓ 隱藏分頁時跳過主畫面渲染。
+✓ 背景模擬步長50ms，待補算上限30秒。
+✓ Worker及後備計時器已寫入。
+✓ 同名animate辨認及輸出核對完成。
+候選遊戲大小：840.33 KB
+△ 尚未實機驗證完整遊戲啟動及背景模擬。
+△ 瀏覽器凍結或節流仍可能造成模擬時間損失。
+
+
+animate #1 · L4947 · 7/7
+  ✓ 影格排程
+  ✓ 世界時間
+  ✓ 文明AI
+  ✓ 農田AI
+  ✓ 建築施工
+  ✓ 村民生活
+  ✓ 世界渲染
+→ 符合世界主循環
+
+animate #2 · L21927 · 0/7
+  · 影格排程
+  · 世界時間
+  · 文明AI
+  · 農田AI
+  · 建築施工
+  · 村民生活
+  · 世界渲染
+→ 保留其他同名動畫
+
+✓ L9710 adultUpdate056B
+✓ L13509 updateGrowth051E
+✓ L13907 updateLife051G
+✓ L15204 updateForest051G2
+✓ L15703 updateHome051G3
+✓ L16746 updateMeals051G4
+✓ L17757 updateLeisure051G5
+✓ L18382 updateVillage051G6
+✓ L18947 updateEmotions052
+✓ L19492 updateInfluence052A
+✓ L21192 updateFaith052C
+✓ L22519 updateSacred052D
+✓ L23757 tick
+✓ L23922 updateExpansion053
+✓ L25426 updateSupply053A
+✓ L27998 updateBuild053B
+✓ L28667 updateHousing053C
+✓ L29357 updateSettlement053D
+✓ L30343 updateGenerations054B
+✓ L31349 updateNewLife054E
+✓ L31996 updateLegacy054H
+✓ L33248 quotaUpdate056A
+✓ L33703 updateEconomy055C
+
+保留其他或獨立排程的背景限制：
+L25087 匿名函式

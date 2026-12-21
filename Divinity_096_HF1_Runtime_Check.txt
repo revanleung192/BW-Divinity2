@@ -1,0 +1,731 @@
+DIVINITY 096 HF1 · ANIMATE CANDIDATES
+
+animate #1 · L4947 · 7/7
+  ✓ 影格排程
+  ✓ 世界時間
+  ✓ 文明AI
+  ✓ 農田AI
+  ✓ 建築施工
+  ✓ 村民生活
+  ✓ 世界渲染
+→ 符合世界主循環
+
+animate #2 · L21927 · 0/7
+  · 影格排程
+  · 世界時間
+  · 文明AI
+  · 農田AI
+  · 建築施工
+  · 村民生活
+  · 世界渲染
+→ 保留其他同名動畫
+
+// L4947
+function animate(now){
+
+ requestAnimationFrame(animate);
+
+ const dt=Math.min(
+  .05,(now-previous)/1000
+ );
+
+ previous=now;
+
+ frame++;
+ fpsFrames++;
+
+ if(now-fpsStart>=1000){
+
+  fps=Math.round(
+   fpsFrames*1000/(now-fpsStart)
+  );
+
+  fpsFrames=0;
+  fpsStart=now;
+ }
+
+ const speed=dt*
+ Math.max(7,distance*.55)*
+ (keys.ShiftLeft||keys.ShiftRight?2.8:1);
+
+ const forward=(keys.KeyW?1:0)-(keys.KeyS?1:0);
+
+ const side=(keys.KeyD?1:0)-(keys.KeyA?1:0);
+
+ focus.x+=(
+  -Math.sin(yaw)*forward+
+  Math.cos(yaw)*side
+ )*speed;
+
+ focus.z+=(
+  -Math.cos(yaw)*forward-
+  Math.sin(yaw)*side
+ )*speed;
+
+ focus.x=clamp(focus.x,-HW,HW);
+ focus.z=clamp(focus.z,-HH,HH);
+
+ moveCamera();
+
+ if(hasPointer&&frame%4===0){
+
+  mousePoint=getGround();
+ }
+
+ if(mousePoint&&hasPointer){
+
+  cursor.visible=mousePoint.y>.1;
+
+  cursor.position.copy(mousePoint);
+  cursor.position.y+=.13;
+
+  cursor.scale.setScalar(
+   state.power===0?1:3.2
+  );
+
+ }else{
+
+  cursor.visible=false;
+ }
+
+ if(!state.paused){
+
+  elapsed+=dt;
+
+  state.time+=dt*.055;
+
+  state.mana=Math.min(100,state.mana+dt*manaRate052D());
+
+  pathBudget=2;
+
+  for(const a of agents){
+     if(a===beast){
+      updateSpirit(dt);
+     }else{
+      updateAgent(a,dt);
+      if(a.animation)a.animation.update(dt);
+     }
+    }
+    
+updateFarms(dt);
+  updateEnvironment(dt);
+
+  updateParticles(dt);
+
+  saveTimer+=dt;
+
+  if(saveTimer>30){
+
+   saveTimer=0;
+   save();
+  }
+ }
+
+ leash.visible=false;
+mapTimer+=dt;
+ hudTimer+=dt;
+
+ if(mapTimer>.14){
+
+  mapTimer=0;
+  drawMap();
+
+  if(state.showBounds)updateDebugPath();
+ }
+
+ if(hudTimer>.3){
+
+  hudTimer=0;
+  updateHUD();
+ }
+
+ updateHand(dt);
+    updateGrab046(dt);
+    updatePhysics047(dt);
+    updateNature048(dt);
+    updateWildlife049(dt);
+    updateCivilization051(dt);
+    updateLogistics051A(dt);
+    updateLabor051B(dt);
+    updateIndustry051C(dt);
+    updateStore051D(dt);
+    updateGrowth051E(dt);
+updateTimber051G1(dt);
+updateForest051G2(dt);
+updateHome051G3(dt);
+updateMeals051G4(dt);
+updateLeisure051G5(dt);
+updateVillage051G6(dt);
+updateEmotions052(dt);
+updateInfluence052A(dt);
+updateFaith052C(dt);
+updateSacred052D(dt);
+updateExpansion053(dt);
+updateSupply053A(dt);
+updateBuild053B(dt);
+updateGenerations054B(dt);
+updateNewLife054E(dt);
+updateLegacy054H(dt);
+updateEconomy055C(dt);
+updateHousing053C(dt);
+updateSettlement053D(dt);
+updateLife051G(dt);
+updateMemory050(dt);
+    renderer.render(scene,camera);
+}
+
+// L21927
+function animate(dt,moving=false,resting=false){
+  dt=Math.min(.15,Math.max(0,dt));
+  time+=dt;
+  phase+=dt*(moving?6.4:1.1);
+
+  const stride=moving?Math.sin(phase):0;
+  const relax=resting?.22:0;
+
+  torso.position.y=1.43+
+   (moving?.055*Math.abs(Math.sin(phase)):.019*Math.sin(time*2.1))-relax*.55;
+
+  torso.rotation.x=.035+(resting?.12:0);
+  torso.rotation.z=stride*.045;
+  head.rotation.x=.025*Math.sin(time*1.8)+(resting?.17:0);
+  head.rotation.y=moving?.044*Math.sin(phase):.21*Math.sin(time*.95);
+  head.rotation.z=.035*Math.sin(time*1.3);
+
+  legs.forEach((leg,i)=>{
+   const s=i===0?1:-1;
+   leg.rotation.x=s*stride*.42-relax;
+  });
+
+  arms.forEach((arm,i)=>{
+   const s=i===0?1:-1;
+   arm.rotation.x=-s*stride*.39-.14-(resting?.24:0);
+   arm.rotation.z=-s*(.065+.025*Math.sin(time*2));
+  });
+
+  const blink=time%4.35;
+  const closing=blink<.16?Math.sin(blink/.16*Math.PI):0;
+
+  eyes.forEach(eye=>{
+   eye.scale.y=Math.max(.075,1-closing*.96-(resting?.24:0));
+  });
+
+  animateFlatTail052E(tail,time,moving,resting);
+
+ }
+
+===== GROWTH =====
+function updateGrowth051E(dt){
+  const now=performance.now();
+  const realElapsed=(now-growth051E.previousFrame)/1000;
+
+  growth051E.previousFrame=now;
+
+  if(state.paused||document.hidden||
+     !Number.isFinite(dt)||dt<=0||
+     !Number.isFinite(realElapsed)||
+     realElapsed<=0||realElapsed>1.5)return;
+
+  if(typeof memory050!=="undefined"&&memory050.open)return;
+
+  const elapsed=Math.min(.5,realElapsed);
+
+  growth051E.rate=rate051E();
+  growth051E.age+=elapsed;
+
+  growth051E.development=Math.min(
+   432000,
+   growth051E.development+elapsed*growth051E.rate
+  );
+
+  growth051E.scaleTimer+=elapsed;
+  growth051E.uiTimer+=elapsed;
+
+  if(growth051E.scaleTimer>=.5){
+   growth051E.scaleTimer=0;
+
+   if(growth051E.ready)applyScale051E();
+
+   const data=growthAt051E(growth051E.development);
+
+   if(data.index>growth051E.lastStage){
+    growth051E.lastStage=data.index;
+
+    if(typeof notify==="function"){
+     notify("🐺 月影狼已成長至「"+data.stage.name+"」！");
+    }
+   }
+  }
+
+  if(growth051E.panelOpen&&growth051E.uiTimer>=.5){
+   growth051E.uiTimer=0;
+   renderGrowth051E();
+  }
+ }
+
+===== LIFE =====
+function updateLife051G(dt){
+  const now=performance.now();
+  const elapsed=(now-life051G.last)/1000;
+  life051G.last=now;
+
+  if(state.paused||document.hidden||!Number.isFinite(dt)||
+     dt<=0||elapsed<=0||elapsed>1.5)return;
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const real=Math.min(.5,elapsed);
+  life051G.elapsed+=real;
+  life051G.sample+=real;
+  life051G.renderTimer+=real;
+
+  if(life051G.sample>=.5){
+   const step=life051G.sample;
+   life051G.sample=0;
+   const entries=lifeEntries051G();
+
+   if(entries.length!==life051G.people.length||
+      entries.some((e,i)=>life051G.people[i]?.key!==e.key)){
+    syncLife051G();
+   }
+
+   entries.forEach((entry,i)=>{
+    const r=life051G.people[i];
+    const pos=position051G(entry.p);
+    if(!r||!pos)return;
+     const residence051G3=homeRecord051G3(entry.p);
+     if(Number.isFinite(entry.p.energy)){
+      r.energy=Math.max(0,Math.min(100,entry.p.energy));
+     }
+     if(residence051G3?.inside){
+      r.pos=pos;
+      r.moving=false;
+      r.idle+=step;
+      r.resting+=step;
+      noteLife051G(r,"住宅內睡眠");
+      return;
+     }
+    const leisureLife051G5=leisure051G5.records.get(entry.p);
+     if(leisureLife051G5&&leisureLife051G5.mode!=="idle"){
+      const oldPosLeisure051G5=r.pos;
+      r.pos=pos;
+      const travelledLeisure051G5=oldPosLeisure051G5?
+       Math.hypot(pos.x-oldPosLeisure051G5.x,
+        pos.z-oldPosLeisure051G5.z):0;
+
+      r.moving=travelledLeisure051G5>.025;
+
+      if(r.moving&&travelledLeisure051G5<12){
+       r.distance+=travelledLeisure051G5;
+       r.active+=step;
+      }
+
+      if(leisureLife051G5.mode==="rest"||
+         leisureLife051G5.mode==="shade")r.resting+=step;
+
+      r.energy=entry.p.energy;
+
+      const leisureLabel051G5=statusLeisure051G5(leisureLife051G5);
+      if(leisureLabel051G5)noteLife051G(r,leisureLabel051G5);
+      return;
+     }
+     const previous=r.pos;
+    r.pos=pos;
+    if(!previous)return;
+
+    const activeMeal051G4=mealRecord051G4(entry.p);
+     if(activeMeal051G4&&activeMeal051G4.mode!=="idle"&&
+        activeMeal051G4.mode!=="paused"){
+      const movingMeal051G4=Math.hypot(
+       pos.x-previous.x,pos.z-previous.z
+      );
+      r.moving=movingMeal051G4>.025;
+      if(r.moving&&movingMeal051G4<12){
+       r.distance+=movingMeal051G4;
+       r.active+=step;
+      }
+      r.energy=entry.p.energy;
+      const labelMeal051G4=mealStatus051G4(activeMeal051G4);
+      if(labelMeal051G4)noteLife051G(r,labelMeal051G4);
+      return;
+     }
+     const distance=Math.hypot(pos.x-previous.x,pos.z-previous.z);
+    if(!Number.isFinite(distance)||distance>12)return;
+
+    r.moving=distance>.025;
+
+    if(r.moving){
+     r.distance+=distance;
+     r.active+=step;
+     r.idle=0;
+     r.energy=Number.isFinite(entry.p.energy)?entry.p.energy:r.energy;
+     noteLife051G(r,r.energy<25?"疲倦地移動":"正在移動");
+    }else{
+     r.idle+=step;
+     if(r.idle>=8){
+      r.resting+=step;
+      r.energy=Number.isFinite(entry.p.energy)?entry.p.energy:r.energy;
+      noteLife051G(r,"停留中・精力恢復");
+     }else{
+      noteLife051G(r,"短暫停留");
+     }
+    }
+   });
+  }
+
+  if(life051G.visible&&life051G.renderTimer>=.75){
+   life051G.renderTimer=0;
+   renderLife051G();
+  }
+ }
+
+===== BACKGROUND GUARDS =====
+✓ L9710 adultUpdate056B
+✓ L13509 updateGrowth051E
+✓ L13907 updateLife051G
+✓ L15204 updateForest051G2
+✓ L15703 updateHome051G3
+✓ L16746 updateMeals051G4
+✓ L17757 updateLeisure051G5
+✓ L18382 updateVillage051G6
+✓ L18947 updateEmotions052
+✓ L19492 updateInfluence052A
+✓ L21192 updateFaith052C
+✓ L22519 updateSacred052D
+✓ L23757 tick
+✓ L23922 updateExpansion053
+✓ L25426 updateSupply053A
+✓ L27998 updateBuild053B
+✓ L28667 updateHousing053C
+✓ L29357 updateSettlement053D
+✓ L30343 updateGenerations054B
+✓ L31349 updateNewLife054E
+✓ L31996 updateLegacy054H
+✓ L33248 quotaUpdate056A
+✓ L33703 updateEconomy055C
+
+保留其他或獨立排程的背景限制：
+L25087 匿名函式
+
+===== HF1 CANDIDATE ANIMATE =====
+function animate(now,backgroundDt096=0){
+ const background096=backgroundDt096>0;
+
+ if(!background096){
+  requestAnimationFrame(animate);
+  if(document.hidden){previous=now;return;}
+ }else if(!living096?.active||state.paused||(typeof memory050!=="undefined"&&memory050?.open))return;
+
+ const dt=background096?backgroundDt096:Math.max(0,Math.min(.05,(now-previous)/1000));
+
+ if(!background096)previous=now;
+ frame++;
+ if(!background096){
+ fpsFrames++;
+
+ if(now-fpsStart>=1000){
+
+  fps=Math.round(
+   fpsFrames*1000/(now-fpsStart)
+  );
+
+  fpsFrames=0;
+  fpsStart=now;
+ }
+
+ const speed=dt*
+ Math.max(7,distance*.55)*
+ (keys.ShiftLeft||keys.ShiftRight?2.8:1);
+
+ const forward=(keys.KeyW?1:0)-(keys.KeyS?1:0);
+
+ const side=(keys.KeyD?1:0)-(keys.KeyA?1:0);
+
+ focus.x+=(
+  -Math.sin(yaw)*forward+
+  Math.cos(yaw)*side
+ )*speed;
+
+ focus.z+=(
+  -Math.cos(yaw)*forward-
+  Math.sin(yaw)*side
+ )*speed;
+
+ focus.x=clamp(focus.x,-HW,HW);
+ focus.z=clamp(focus.z,-HH,HH);
+
+ moveCamera();
+
+ if(hasPointer&&frame%4===0){
+
+  mousePoint=getGround();
+ }
+
+ if(mousePoint&&hasPointer){
+
+  cursor.visible=mousePoint.y>.1;
+
+  cursor.position.copy(mousePoint);
+  cursor.position.y+=.13;
+
+  cursor.scale.setScalar(
+   state.power===0?1:3.2
+  );
+
+ }else{
+
+  cursor.visible=false;
+ }
+
+ }
+ if(!state.paused){
+
+  elapsed+=dt;
+
+  state.time+=dt*.055;
+
+  state.mana=Math.min(100,state.mana+dt*manaRate052D());
+
+  pathBudget=2;
+
+  for(const a of agents){
+     if(a===beast){
+      updateSpirit(dt);
+     }else{
+      updateAgent(a,dt);
+      if(a.animation)a.animation.update(dt);
+     }
+    }
+    
+updateFarms(dt);
+  updateEnvironment(dt);
+
+  updateParticles(dt);
+
+  saveTimer+=dt;
+
+  if(saveTimer>30){
+
+   saveTimer=0;
+   save();
+  }
+ }
+
+ if(!background096){
+ leash.visible=false;
+mapTimer+=dt;
+ hudTimer+=dt;
+
+ if(mapTimer>.14){
+
+  mapTimer=0;
+  drawMap();
+
+  if(state.showBounds)updateDebugPath();
+ }
+
+ if(hudTimer>.3){
+
+  hudTimer=0;
+  updateHUD();
+ }
+
+ updateHand(dt);
+ }
+    updateGrab046(dt);
+    updatePhysics047(dt);
+    updateNature048(dt);
+    updateWildlife049(dt);
+    updateCivilization051(dt);
+    updateLogistics051A(dt);
+    updateLabor051B(dt);
+    updateIndustry051C(dt);
+    updateStore051D(dt);
+    updateGrowth051E(dt);
+updateTimber051G1(dt);
+updateForest051G2(dt);
+updateHome051G3(dt);
+updateMeals051G4(dt);
+updateLeisure051G5(dt);
+updateVillage051G6(dt);
+updateEmotions052(dt);
+updateInfluence052A(dt);
+updateFaith052C(dt);
+updateSacred052D(dt);
+updateExpansion053(dt);
+updateSupply053A(dt);
+updateBuild053B(dt);
+updateGenerations054B(dt);
+updateNewLife054E(dt);
+updateLegacy054H(dt);
+updateEconomy055C(dt);
+updateHousing053C(dt);
+updateSettlement053D(dt);
+updateLife051G(dt);
+updateMemory050(dt);
+    if(!background096)renderer.render(scene,camera);
+}
+
+===== HF1 RUNTIME =====
+function livingWorld096(){
+ const bg={
+  running:false,active:false,initialized:false,
+  timer:null,worker:null,url:null,
+  last:0,debt:0,steps:0,simulated:0,
+  dropped:0,failed:false,hiddenAt:0,startGame:0
+ };
+ function paused(){
+  return !!state.paused||
+   (typeof memory050!=="undefined"&&!!memory050?.open);
+ }
+ function resetClocks(now){
+  previous=now;
+  if(typeof growth051E!=="undefined"&&growth051E)
+   growth051E.previousFrame=now;
+  if(typeof life051G!=="undefined"&&life051G)
+   life051G.last=now;
+ }
+ function stopTimer(){
+  if(bg.worker){
+   bg.worker.onmessage=null;
+   bg.worker.onerror=null;
+   bg.worker.terminate();
+   bg.worker=null;
+  }
+  if(bg.url){
+   URL.revokeObjectURL(bg.url);
+   bg.url=null;
+  }
+  if(bg.timer!==null){
+   clearInterval(bg.timer);
+   bg.timer=null;
+  }
+ }
+ function simulate(limit,budget){
+  if(bg.running||bg.failed||paused())return;
+  bg.running=true;
+  const start=performance.now();
+  try{
+   let count=0;
+   while(bg.debt>=.05-1e-8&&count<limit){
+    if(paused()){
+     bg.debt=0;
+     break;
+    }
+    bg.debt=Math.max(0,bg.debt-.05);
+    bg.active=true;
+    try{
+     animate(performance.now(),.05);
+    }finally{
+     bg.active=false;
+    }
+    bg.steps++;
+    bg.simulated+=.05;
+    count++;
+    if(performance.now()-start>=budget)break;
+   }
+  }catch(e){
+   bg.failed=true;
+   bg.debt=0;
+   stopTimer();
+   console.error("DIVINITY 096 HF1 background simulation",e);
+  }finally{
+   bg.active=false;
+   bg.running=false;
+  }
+ }
+ function account(now){
+  const dt=Math.max(0,(now-bg.last)/1000);
+  bg.last=now;
+  if(paused()||!Number.isFinite(dt)){
+   bg.debt=0;
+   return;
+  }
+  const next=bg.debt+dt;
+  if(next>30)bg.dropped+=next-30;
+  bg.debt=Math.min(30,next);
+ }
+ function pulse(){
+  if(!document.hidden||!bg.initialized||bg.failed)return;
+  account(performance.now());
+  simulate(40,24);
+ }
+ function fallback(){
+  stopTimer();
+  if(document.hidden&&!bg.failed)
+   bg.timer=setInterval(pulse,250);
+ }
+ function startTimer(){
+  stopTimer();
+  try{
+   if(typeof Worker==="undefined")throw Error("Worker unavailable");
+   const code="let pending=false;onmessage=()=>{pending=false};setInterval(()=>{if(!pending){pending=true;postMessage(1)}},200);";
+   bg.url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
+   const worker=new Worker(bg.url);
+   bg.worker=worker;
+   worker.onmessage=()=>{
+    if(bg.worker!==worker)return;
+    try{pulse()}finally{
+     if(bg.worker===worker)worker.postMessage(1);
+    }
+   };
+   worker.onerror=e=>{
+    if(bg.worker!==worker)return;
+    console.warn("DIVINITY 096 HF1 Worker fallback",e.message);
+    fallback();
+   };
+  }catch(e){
+   console.warn("DIVINITY 096 HF1 timer fallback",e);
+   fallback();
+  }
+ }
+ function visibility(){
+  const now=performance.now();
+  if(document.hidden){
+   if(bg.initialized)return;
+   bg.initialized=true;
+   bg.failed=false;
+   bg.debt=0;
+   bg.last=now;
+   bg.hiddenAt=now;
+   bg.startGame=Number(state.time)||0;
+   bg.steps=0;
+   bg.simulated=0;
+   bg.dropped=0;
+   resetClocks(now);
+   startTimer();
+  }else{
+   if(bg.initialized){
+    stopTimer();
+    account(now);
+    simulate(40,25);
+    bg.dropped+=bg.debt;
+    bg.debt=0;
+    bg.initialized=false;
+    console.info("DIVINITY 096 HF1 · background report",{
+     realSeconds:((now-bg.hiddenAt)/1000).toFixed(2),
+     simulatedSeconds:bg.simulated.toFixed(2),
+     gameHours:((Number(state.time)||0)-bg.startGame).toFixed(3),
+     steps:bg.steps,
+     droppedSeconds:bg.dropped.toFixed(2),
+     failed:bg.failed
+    });
+   }
+   resetClocks(performance.now());
+   fpsFrames=0;
+   fpsStart=performance.now();
+  }
+ }
+ function suspend(){
+  stopTimer();
+  bg.initialized=false;
+  bg.debt=0;
+  bg.active=false;
+ }
+ bg.start=function(){
+  document.addEventListener("visibilitychange",visibility);
+  window.addEventListener("pagehide",suspend);
+  window.addEventListener("pageshow",visibility);
+  visibility();
+ };
+ return bg;
+}
