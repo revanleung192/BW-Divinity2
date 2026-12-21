@@ -1,4 +1,3 @@
-.github/workflows/divinity-cloud.yml
 name: DIVINITY Cloud Development
 
 on:
