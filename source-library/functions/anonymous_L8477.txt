@@ -1,0 +1,3 @@
+o=>({
+    type:o.type,x:o.x,z:o.z,r:o.r
+   })

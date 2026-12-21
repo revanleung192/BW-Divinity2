@@ -1,0 +1,20 @@
+Function: updateVillage051G6
+File ID: updateVillage051G6
+Kind: FunctionDeclaration
+Lines: 18590-18621
+Parent: startDivinity
+Bytes: 747
+Parts: 1
+
+Direct call names:
+.isFinite
+.min
+.some
+.warn
+String
+syncHomes051G6A
+updateResidential051G6A
+villagePose051G6
+
+Possible callers by name:
+animate

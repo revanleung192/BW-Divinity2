@@ -1,0 +1,14 @@
+Function: anonymous_L15681
+File ID: anonymous_L15681
+Kind: ArrowFunctionExpression
+Lines: 15681-15691
+Parent: allocateHomes051G3
+Bytes: 238
+Parts: 1
+
+Direct call names:
+.push
+.set
+createRecord051G3
+
+Possible callers by name:

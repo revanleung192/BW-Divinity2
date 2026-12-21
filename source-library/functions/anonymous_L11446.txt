@@ -1,0 +1,1 @@
+([p,t])=>p.tribe===0&&t.carry

@@ -1,0 +1,166 @@
+r="document.getElementById('loadingText').textContent='無法載入 Three.js，請檢查網絡'">
+</script>
+
+<script>
+"use strict";
+
+async function startDivinity(){
+/* DIVINITY 096 HF1 · Living World */
+var living096=null;
+function livingWorld096(){
+ const bg={
+  running:false,active:false,initialized:false,
+  timer:null,worker:null,url:null,
+  last:0,debt:0,steps:0,simulated:0,
+  dropped:0,failed:false,hiddenAt:0,startGame:0
+ };
+ function paused(){
+  return !!state.paused||
+   (typeof memory050!=="undefined"&&!!memory050?.open);
+ }
+ function resetClocks(now){
+  previous=now;
+  if(typeof growth051E!=="undefined"&&growth051E)
+   growth051E.previousFrame=now;
+  if(typeof life051G!=="undefined"&&life051G)
+   life051G.last=now;
+ }
+ function stopTimer(){
+  if(bg.worker){
+   bg.worker.onmessage=null;
+   bg.worker.onerror=null;
+   bg.worker.terminate();
+   bg.worker=null;
+  }
+  if(bg.url){
+   URL.revokeObjectURL(bg.url);
+   bg.url=null;
+  }
+  if(bg.timer!==null){
+   clearInterval(bg.timer);
+   bg.timer=null;
+  }
+ }
+ function simulate(limit,budget){
+  if(bg.running||bg.failed||paused())return;
+  bg.running=true;
+  const start=performance.now();
+  try{
+   let count=0;
+   while(bg.debt>=.05-1e-8&&count<limit){
+    if(paused()){
+     bg.debt=0;
+     break;
+    }
+    bg.debt=Math.max(0,bg.debt-.05);
+    bg.active=true;
+    try{
+     animate(performance.now(),.05);
+    }finally{
+     bg.active=false;
+    }
+    bg.steps++;
+    bg.simulated+=.05;
+    count++;
+    if(performance.now()-start>=budget)break;
+   }
+  }catch(e){
+   bg.failed=true;
+   bg.debt=0;
+   stopTimer();
+   console.error("DIVINITY 096 HF1 background simulation",e);
+  }finally{
+   bg.active=false;
+   bg.running=false;
+  }
+ }
+ function account(now){
+  const dt=Math.max(0,(now-bg.last)/1000);
+  bg.last=now;
+  if(paused()||!Number.isFinite(dt)){
+   bg.debt=0;
+   return;
+  }
+  const next=bg.debt+dt;
+  if(next>30)bg.dropped+=next-30;
+  bg.debt=Math.min(30,next);
+ }
+ function pulse(){
+  if(!document.hidden||!bg.initialized||bg.failed)return;
+  account(performance.now());
+  simulate(40,24);
+ }
+ function fallback(){
+  stopTimer();
+  if(document.hidden&&!bg.failed)
+   bg.timer=setInterval(pulse,250);
+ }
+ function startTimer(){
+  stopTimer();
+  try{
+   if(typeof Worker==="undefined")throw Error("Worker unavailable");
+   const code="let pending=false;onmessage=()=>{pending=false};setInterval(()=>{if(!pending){pending=true;postMessage(1)}},200);";
+   bg.url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
+   const worker=new Worker(bg.url);
+   bg.worker=worker;
+   worker.onmessage=()=>{
+    if(bg.worker!==worker)return;
+    try{pulse()}finally{
+     if(bg.worker===worker)worker.postMessage(1);
+    }
+   };
+   worker.onerror=e=>{
+    if(bg.worker!==worker)return;
+    console.warn("DIVINITY 096 HF1 Worker fallback",e.message);
+    fallback();
+   };
+  }catch(e){
+   console.warn("DIVINITY 096 HF1 timer fallback",e);
+   fallback();
+  }
+ }
+ function visibility(){
+  const now=performance.now();
+  if(document.hidden){
+   if(bg.initialized)return;
+   bg.initialized=true;
+   bg.failed=false;
+   bg.debt=0;
+   bg.last=now;
+   bg.hiddenAt=now;
+   bg.startGame=Number(state.time)||0;
+   bg.steps=0;
+   bg.simulated=0;
+   bg.dropped=0;
+   resetClocks(now);
+   startTimer();
+  }else{
+   if(bg.initialized){
+    stopTimer();
+    account(now);
+    simulate(40,25);
+    bg.dropped+=bg.debt;
+    bg.debt=0;
+    bg.initialized=false;
+    console.info("DIVINITY 096 HF1 · background report",{
+     realSeconds:((now-bg.hiddenAt)/1000).toFixed(2),
+     simulatedSeconds:bg.simulated.toFixed(2),
+     gameHours:((Number(state.time)||0)-bg.startGame).toFixed(3),
+     steps:bg.steps,
+     droppedSeconds:bg.dropped.toFixed(2),
+     failed:bg.failed
+    });
+   }
+   resetClocks(performance.now());
+   fpsFrames=0;
+   fpsStart=performance.now();
+  }
+ }
+ function suspend(){
+  stopTimer();
+  bg.initialized=false;
+  bg.debt=0;
+  bg.active=false;
+ }
+ bg.start=function(){
+  document.addEventListener("visibilitychange"

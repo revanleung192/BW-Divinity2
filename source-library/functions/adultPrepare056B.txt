@@ -1,0 +1,17 @@
+function adultPrepare056B(data){
+  const s=adultState056B();
+  const members=data?.adult056B?.members||[];
+  while(s.members.length)
+    adultRemove056B(s.members.at(-1));
+  for(const m of members){
+    const p=adultCreate056B(m.origin,m.agent,data.people[m.id].job);
+    if(p.id!==m.id)throw Error("新增人口恢復順序不一致。");
+  }
+  syncLife051G();
+  syncMeals051G4();
+  syncLeisure051G5();
+  syncEmotion052();
+  s.timer=0;
+  s.error="";
+  s.stopped=false;
+}

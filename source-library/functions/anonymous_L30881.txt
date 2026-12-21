@@ -1,0 +1,1 @@
+function(e){if(e.code!=='KeyU'||!e.altKey||!e.shiftKey||e.ctrlKey||e.metaKey||e.repeat)return;if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;if(typeof memory050!=='undefined'&&memory050?.open)return;e.preventDefault();showPopulationTest056BP1();}

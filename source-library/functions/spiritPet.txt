@@ -1,0 +1,5 @@
+function spiritPet(){
+  mind.attention=0;
+  mind.happiness=Math.min(100,mind.happiness+9);
+  mind.loneliness=Math.max(0,mind.loneliness-18);
+ }

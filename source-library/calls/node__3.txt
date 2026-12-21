@@ -1,0 +1,21 @@
+Function: node
+File ID: node__3
+Kind: FunctionDeclaration
+Lines: 7270-7275
+Parent: createWildlifeBuilder049
+Bytes: 126
+Parts: 1
+
+Direct call names:
+.add
+.set
+
+Possible callers by name:
+button__2
+create
+divider
+human
+line__10
+mount__3
+uprightModel
+wolf

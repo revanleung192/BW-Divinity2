@@ -1,0 +1,9 @@
+function part(parent,geometry,x,y,z,w,h,d,color){
+  const m=new THREE.Mesh(geometry,material(color));
+  m.position.set(x,y,z);
+  m.scale.set(w,h,d);
+  m.castShadow=true;
+  m.receiveShadow=true;
+  parent.add(m);
+  return m;
+ }

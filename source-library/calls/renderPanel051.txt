@@ -1,0 +1,16 @@
+Function: renderPanel051
+File ID: renderPanel051
+Kind: FunctionDeclaration
+Lines: 9590-9593
+Parent: startDivinity
+Bytes: 90
+Parts: 1
+
+Direct call names:
+renderOwnCivilization051A
+
+Possible callers by name:
+anonymous_L9604
+nativeRestore100B05
+updateCivilization051
+withdrawStore051D

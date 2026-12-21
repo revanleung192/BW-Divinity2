@@ -1,0 +1,4 @@
+function divinity100B06(){
+ if(!divinity100B06.instance)divinity100B06.instance=runtimeB06();
+ return divinity100B06.instance;
+}

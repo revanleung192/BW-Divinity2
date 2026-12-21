@@ -1,0 +1,28 @@
+function finishForest051G2(key,data,r,v){
+  if(!v||!v.o||busyTree051G1(v.o))return;
+
+  if(!obstacles.includes(v.o)||treeKey051B(v.o)!==key)return;
+
+  if(v.stump?.parent)v.stump.parent.remove(v.stump);
+
+  timber051G1.visuals.delete(key);
+  timber051G1.cut.delete(key);
+  forest051G2.records.delete(key);
+  timber051G1.index=null;
+
+  const woodKey="wood:"+key;
+
+  if(labor051B.cooldown instanceof Map){
+   labor051B.cooldown.set(woodKey,labor051B.time+30);
+  }
+
+  if(data.tribe===0||data.tribe===1){
+   forest051G2.restored[data.tribe]++;
+  }
+
+  if(typeof particles==="function"){
+   try{
+    particles(data.x,terrain(data.x,data.z)+.45,data.z,0x89c55e,5);
+   }catch(e){}
+  }
+ }

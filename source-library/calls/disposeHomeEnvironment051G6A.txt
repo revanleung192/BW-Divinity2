@@ -1,0 +1,14 @@
+Function: disposeHomeEnvironment051G6A
+File ID: disposeHomeEnvironment051G6A
+Kind: FunctionDeclaration
+Lines: 18431-18441
+Parent: startDivinity
+Bytes: 265
+Parts: 1
+
+Direct call names:
+.dispose
+.remove
+
+Possible callers by name:
+syncHomes051G6A

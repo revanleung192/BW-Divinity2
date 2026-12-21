@@ -1,0 +1,22 @@
+Function: writeVisual051G1
+File ID: writeVisual051G1
+Kind: FunctionDeclaration
+Lines: 14627-14650
+Parent: startDivinity
+Bytes: 575
+Parts: 1
+
+Direct call names:
+.add
+.clone
+.copy
+.getMatrixAt
+.hypot
+.multiplyMatrices
+.push
+.setMatrixAt
+.setPosition
+
+Possible callers by name:
+displayForest051G2
+onBeforeRender

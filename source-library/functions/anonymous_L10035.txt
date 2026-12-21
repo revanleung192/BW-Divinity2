@@ -1,0 +1,9 @@
+(p,i)=>{
+   if(!p||p.id!==i||![0,1].includes(p.tribe)||
+      !Number.isInteger(p.job)||p.job<0||p.job>=jobs051.length||
+      !Number.isFinite(p.hunger)||p.hunger<0||p.hunger>100||
+      !Number.isFinite(p.energy)||p.energy<0||p.energy>100||
+      ![-1,0,1,2].includes(p.lastMeal)){
+    throw Error("村民生活資料無效："+(i+1));
+   }
+  }

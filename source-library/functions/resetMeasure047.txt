@@ -1,0 +1,7 @@
+function resetMeasure047(){
+  force047.last=null;
+  force047.vx=0;
+  force047.vz=0;
+  force047.lastMove=0;
+  force047.power=0;
+ }

@@ -1,0 +1,11 @@
+function normalizeB05(data,housing){
+ const valid=data&&typeof data==='object'&&!Array.isArray(data)&&data.version===1;
+ return {
+  version:1,
+  reserve:valid&&[0,12,24,36,48,60].includes(data.reserve)?data.reserve:0,
+  paused:!!(valid&&data.paused===true),
+  buffer:!!(valid&&data.buffer===true),
+  manual:!!(valid&&housing&&data.manual===true),
+  latch:!!(valid&&data.buffer===true&&data.latch===true)
+ };
+}

@@ -1,0 +1,11 @@
+Function: sync
+File ID: sync
+Kind: FunctionExpression
+Lines: 2335-2339
+Parent: buildModelSystem
+Bytes: 72
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

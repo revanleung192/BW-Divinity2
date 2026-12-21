@@ -1,0 +1,30 @@
+Function: updateFaith052C
+File ID: updateFaith052C
+Kind: FunctionDeclaration
+Lines: 21400-21508
+Parent: startDivinity
+Bytes: 2311
+Parts: 1
+
+Direct call names:
+.exp
+.get
+.hypot
+.isFinite
+.max
+.min
+.random
+.warn
+String
+beginFaith052C
+cancelFaith052C
+completeFaith052C
+distanceTemple052C
+eligibleFaith052C
+findTemple052C
+personalFaith052C
+recordFaith052C
+syncDayFaith052C
+
+Possible callers by name:
+animate

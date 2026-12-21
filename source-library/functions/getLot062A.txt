@@ -1,0 +1,8 @@
+function getLot062A(tribe,kind){
+ const p=initialLots062A.find(
+  v=>v.tribe===tribe&&v.kind===kind);
+ if(!p)return null;
+ const result={...p,y:terrain(p.x,p.z)};
+ village061.reservations.set(tribe+":"+kind,result);
+ return result;
+}

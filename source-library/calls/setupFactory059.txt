@@ -1,0 +1,19 @@
+Function: setupFactory059
+File ID: setupFactory059
+Kind: FunctionDeclaration
+Lines: 27669-27721
+Parent: startDivinity
+Bytes: 1486
+Parts: 1
+
+Direct call names:
+.some
+.warn
+String
+centerVillage059
+factoryPosition057
+makeFactory057
+
+Possible callers by name:
+spawnInstant059
+updateVillage058

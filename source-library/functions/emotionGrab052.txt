@@ -1,0 +1,14 @@
+function emotionGrab052(h){
+  if(!h||h.type!=="human")return;
+  const r=emotion052.byAgent.get(h.agent);
+
+  if(!r||r.held)return;
+  r.held=true;
+
+  h.emotionThrow052=false;
+
+  eventEmotion052(
+   r,"grab","🖐️ 突然被神之手拿起",
+   [0,3,0,0,0,0,-2,0]
+  );
+ }

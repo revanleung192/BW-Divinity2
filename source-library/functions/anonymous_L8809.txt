@@ -1,0 +1,9 @@
+(f,i)=>{
+   const s=d.farms[i];
+   f.growth=s.growth;
+   f.health=s.health;
+   f.water=s.water;
+   f.ripe=s.ripe;
+   f.picked046=new Set(s.picked);
+   refreshFarm(f);
+  }

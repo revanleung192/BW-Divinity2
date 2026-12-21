@@ -1,0 +1,12 @@
+Function: anonymous_L30773
+File ID: anonymous_L30773
+Kind: ArrowFunctionExpression
+Lines: 30773-30775
+Parent: populationTest056BP1
+Bytes: 63
+Parts: 1
+
+Direct call names:
+reject
+
+Possible callers by name:

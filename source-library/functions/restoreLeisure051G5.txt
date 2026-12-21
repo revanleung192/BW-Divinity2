@@ -1,0 +1,42 @@
+function restoreLeisure051G5(data){
+  validateLeisure051G5(data);
+
+  for(const r of leisure051G5.records.values()){
+   disposeBubble051G5(r);
+   r.p.agent.leisure051G5=false;
+  }
+
+  leisure051G5.sessions.clear();
+  leisure051G5.records.clear();
+  leisure051G5.byId.clear();
+  leisure051G5.byAgent.clear();
+  leisure051G5.bonds.clear();
+  leisure051G5.previousTime=Number(state.time)||0;
+  leisure051G5.clock=0;
+  leisure051G5.nextScan=0;
+  leisure051G5.error="";
+
+  syncLeisure051G5();
+
+  if(!data)return;
+
+  for(const p of data.people){
+   const r=leisure051G5.byId.get(p.id);
+
+   if(!r||r.tribe!==p.tribe)continue;
+
+   r.trait=p.trait;
+   r.social=p.social;
+   r.chats=p.chats;
+   r.walks=p.walks;
+   r.rests=p.rests;
+   r.last=p.last;
+  }
+
+  for(const b of data.bonds){
+   leisure051G5.bonds.set(
+    bondKey051G5(b.a,b.b),
+    {a:b.a,b:b.b,value:b.value,chats:b.chats}
+   );
+  }
+ }

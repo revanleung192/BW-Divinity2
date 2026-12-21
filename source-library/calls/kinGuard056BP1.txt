@@ -1,0 +1,14 @@
+Function: kinGuard056BP1
+File ID: kinGuard056BP1
+Kind: FunctionDeclaration
+Lines: 30631-30636
+Parent: startDivinity
+Bytes: 134
+Parts: 1
+
+Direct call names:
+getGeneration054B
+related056BP1
+
+Possible callers by name:
+progressRelation054B

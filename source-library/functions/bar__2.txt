@@ -1,0 +1,11 @@
+function bar(parent,n,color){
+   const track=document.createElement("div");
+   track.style.cssText="height:6px;background:#071b14;border-radius:8px;overflow:hidden;margin:3px 0 9px";
+
+   const fill=document.createElement("div");
+   fill.style.cssText="height:100%;width:"+clampEmotion052(n)+
+    "%;background:"+color+";border-radius:8px";
+
+   track.appendChild(fill);
+   parent.appendChild(track);
+  }

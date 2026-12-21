@@ -1,0 +1,25 @@
+function restoreLegacy054H(data){
+  const g=getGeneration054B();
+  const s=getLegacy054H();
+
+  if(data!==undefined){
+   validateLegacy054H(
+    data,snapshotGenerations054B(),snapshotNewLife054E()
+   );
+  }
+
+  s.independent.clear();
+  s.history=[];
+  s.timer=0;
+  s.lastDay=g.day;
+  s.error="";
+  s.open.clear();
+
+  if(!data)return;
+
+  for(const r of data.independent){
+   s.independent.set(r.id,{...r});
+  }
+
+  s.history=data.history.map(e=>({...e}));
+ }

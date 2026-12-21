@@ -1,0 +1,163 @@
+     !Number.isFinite(dt)||dt<=0)return;
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+
+  if(!meals051G4.initialized||
+     meals051G4.records.size!==civ051.people.length||
+     civ051.people.some(p=>!meals051G4.records.has(p))){
+   syncMeals051G4();
+  }
+
+  const day=mealDay051G4();
+  const h=hour051();
+  const step=Math.min(.2,dt);
+
+  if(meals051G4.day!==day){
+   meals051G4.day=day;
+   meals051G4.stats=[mealStats051G4(),mealStats051G4()];
+  }
+
+  meals051G4.clock+=step;
+  meals051G4.routeBudget=2;
+
+  for(const r of meals051G4.records.values()){
+   try{
+    updateOneMeal051G4(r,step,h,day);
+   }catch(e){
+    meals051G4.error=String(e.message||e);
+
+    if(r.held){
+     r.mode="eat";
+     r.route=[];
+     r.target=null;
+     r.clock=0;
+    }else{
+     clearMeal051G4(r);
+     r.retry=5;
+    }
+
+    console.warn("Daily Meals",e);
+   }
+  }
+
+  if(meals051G4.refresh){
+   meals051G4.refresh=false;
+   refreshStore051D();
+  }
+ }
+
+ function snapshotMeals051G4(){
+  return {
+   version:1,
+   day:meals051G4.day,
+   stats:meals051G4.stats.map(s=>({...s})),
+   people:civ051.people.map(p=>{
+    const r=mealRecord051G4(p);
+
+    return {
+     id:p.id,
+     tribe:p.tribe,
+     served:r?.served??-1,
+     kind:r?.held?r.kind:null,
+     slot:r?.held?r.slot:-1,
+     stamp:r?.held?r.stamp:-1,
+     eatTime:r?.held?Math.max(0,Math.min(5.4,r.eatTime)):0,
+     lastKind:r?.lastKind||"",
+     lastHour:r?.lastHour??-1,
+     lastDay:r?.lastDay??-1
+    };
+   })
+  };
+ }
+
+ function validateMeals051G4(data,peopleData,roster056BP1=civ051.people){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Number.isSafeInteger(data.day)||data.day< -1||
+     !Array.isArray(data.stats)||data.stats.length!==2||
+     !Array.isArray(data.people)||
+     data.people.length!==roster056BP1.length){
+   throw Error("村民用餐存檔格式無效。");
+  }
+
+  for(const s of data.stats){
+   if(!s||!Object.keys(mealStats051G4()).every(k=>
+    Number.isSafeInteger(s[k])&&s[k]>=0&&s[k]<1e9
+   )){
+    throw Error("村民用餐統計無效。");
+   }
+
+   if(s.units!==s.grain+2*s.fish||
+      s.grain+s.fish!==s.breakfast+s.lunch+s.dinner+s.emergency){
+    throw Error("用餐資源統計不一致。");
+   }
+  }
+
+  data.people.forEach((r,i)=>{
+   if(!r||r.id!==roster056BP1[i].id||
+      ![0,1].includes(r.tribe)||
+      peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
+      !Number.isSafeInteger(r.served)||r.served< -2||
+      ![null,"grain","fish"].includes(r.kind)||
+      ![-1,0,1,2].includes(r.slot)||
+      !Number.isSafeInteger(r.stamp)||r.stamp< -2||
+      !Number.isFinite(r.eatTime)||r.eatTime<0||r.eatTime>5.4||
+      !["","grain","fish"].includes(r.lastKind)||
+      !Number.isFinite(r.lastHour)||r.lastHour< -1||r.lastHour>=24||
+      !Number.isSafeInteger(r.lastDay)||r.lastDay< -1||
+      r.kind===null&&(r.eatTime!==0||r.slot!==-1||r.stamp!==-1)||
+      r.kind!==null&&r.stamp!==r.served){
+    throw Error("村民用餐資料無效："+(i+1));
+   }
+  });
+
+  return true;
+ }
+
+ function restoreMeals051G4(data){
+  validateMeals051G4(data);
+
+  for(const r of meals051G4.records.values()){
+   removeMealModel051G4(r);
+  }
+
+  meals051G4.records.clear();
+  meals051G4.byAgent.clear();
+  meals051G4.error="";
+  meals051G4.refresh=false;
+
+  syncMeals051G4();
+
+  meals051G4.day=data?.day??mealDay051G4();
+  meals051G4.stats=data?
+   data.stats.map(s=>({...s})):
+   [mealStats051G4(),mealStats051G4()];
+
+  if(!data)return;
+
+  data.people.forEach((saved,i)=>{
+   const p=civ051.people[i];
+   const r=mealRecord051G4(p);
+
+   r.served=saved.served;
+   r.lastKind=saved.lastKind;
+   r.lastHour=saved.lastHour;
+   r.lastDay=saved.lastDay;
+
+   if(saved.kind){
+    r.kind=saved.kind;
+    r.held=true;
+    r.slot=saved.slot;
+    r.stamp=saved.stamp;
+    r.eatTime=saved.eatTime;
+    r.mode=mealNight051G4(p)?"paused":"eat";
+
+    if(r.mode==="eat"&&!mealUnavailable051G4(p)){
+     drawMeal051G4(r);
+    }
+   }
+  });
+ }
+
+ function renderMeals051G4(){
+  const summary=document.getElementById("lif

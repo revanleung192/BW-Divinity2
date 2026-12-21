@@ -1,0 +1,44 @@
+function restoreGenerations054B(data){
+  validateGenerations054B(data,civ051.people);
+
+  const g=getGeneration054B();
+
+  clearHearts054B();
+
+  g.people.clear();
+  g.relations.clear();
+  g.history=[];
+  g.day=0;
+  g.nextFamily=1;
+  g.previous=null;
+  g.timer=0;
+  g.housingTimer=0;
+  g.effectTimer=0;
+  g.error="";
+  g.ready=false;
+  g.open.clear();
+
+  if(data===undefined){
+   initializeLife054B();
+   return;
+  }
+
+  g.day=data.day;
+  g.nextFamily=data.nextFamily;
+  g.previous=Number(hour051());
+
+  for(const life of data.people){
+   g.people.set(String(life.id),{
+    ...life,events:life.events.map(e=>({...e}))
+   });
+  }
+
+  for(const r of data.relations){
+   g.relations.set(pairKey054B(r.a,r.b),{
+    ...r,heartCooldown:8
+   });
+  }
+
+  g.history=data.history.map(e=>({...e}));
+  g.ready=true;
+ }

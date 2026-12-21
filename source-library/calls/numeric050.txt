@@ -1,0 +1,14 @@
+Function: numeric050
+File ID: numeric050
+Kind: FunctionDeclaration
+Lines: 8351-8357
+Parent: startDivinity
+Bytes: 145
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:
+anonymous_L8510
+captureWorld050

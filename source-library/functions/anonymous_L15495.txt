@@ -1,0 +1,22 @@
+o=>{
+    if(!o.isMesh||!o.material||
+       Array.isArray(o.material)||!o.material.color)return;
+
+    const q=o.position;
+
+    if(Math.abs(Math.abs(q.x)-.85)<.03&&
+       Math.abs(q.y-1.09)<.03&&
+       Math.abs(q.z-1.15)<.03){
+     const material=o.material.clone();
+     o.material=material;
+
+     windows.push({
+      mesh:o,
+      material,
+      original:material.color.clone(),
+      emissive:material.emissive?.clone()||null,
+      intensity:Number.isFinite(material.emissiveIntensity)?
+       material.emissiveIntensity:1
+     });
+    }
+   }

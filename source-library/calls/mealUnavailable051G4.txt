@@ -1,0 +1,15 @@
+Function: mealUnavailable051G4
+File ID: mealUnavailable051G4
+Kind: FunctionDeclaration
+Lines: 16321-16326
+Parent: startDivinity
+Bytes: 144
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:
+anonymous_L17093
+issueMeal051G4
+updateOneMeal051G4

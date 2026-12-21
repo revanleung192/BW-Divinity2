@@ -1,0 +1,2 @@
+s=>s&&
+     Math.hypot(a.x-s.x,a.z-s.z)<2.6

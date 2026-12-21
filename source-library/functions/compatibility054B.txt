@@ -1,0 +1,5 @@
+function compatibility054B(a,b){
+  return .65+.70*seedLife054B(
+   Math.min(a,b)*97+Math.max(a,b),19
+  );
+ }

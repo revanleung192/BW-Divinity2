@@ -1,0 +1,16 @@
+Function: makeStump051G1
+File ID: makeStump051G1
+Kind: FunctionDeclaration
+Lines: 14338-14356
+Parent: startDivinity
+Bytes: 453
+Parts: 1
+
+Direct call names:
+.add
+.set
+.setScalar
+terrain
+
+Possible callers by name:
+bindVisual051G1

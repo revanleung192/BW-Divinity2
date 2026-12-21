@@ -1,0 +1,22 @@
+function updateHearts054B(dt){
+  const g=getGeneration054B();
+
+  for(let i=g.hearts.length-1;i>=0;i--){
+   const e=g.hearts[i];
+
+   e.age+=dt;
+
+   const f=Math.min(1,e.age/2.25);
+
+   e.sprite.position.y=e.y+f*1.15;
+   e.sprite.position.x=e.x+Math.sin(f*4)*.12;
+   e.sprite.material.opacity=.95*(1-f);
+   e.sprite.scale.setScalar(.40+.14*f);
+
+   if(f>=1){
+    scene.remove(e.sprite);
+    e.sprite.material.dispose();
+    g.hearts.splice(i,1);
+   }
+  }
+ }

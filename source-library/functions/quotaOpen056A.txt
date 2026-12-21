@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: quotaOpen056A
+Parts: 3
+First: quotaOpen056A.part001.txt
+Last: quotaOpen056A.part003.txt
+Concatenate parts without inserting extra characters.

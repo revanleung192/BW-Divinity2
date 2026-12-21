@@ -1,0 +1,4 @@
+f=>({
+    x:f.x,z:f.z,growth:f.growth,
+    water:f.water,health:f.health,ripe:f.ripe
+   })

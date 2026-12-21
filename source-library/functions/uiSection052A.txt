@@ -1,0 +1,7 @@
+function uiSection052A(parent,title){
+  const div=uiNode052A("div",
+   "border-top:1px solid #b7c69833;margin:12px 0 8px;padding-top:9px;color:#edd3a1;font-weight:bold;font-size:13px",
+   title
+  );
+  parent.appendChild(div);
+ }

@@ -1,0 +1,8 @@
+function disposeBubble051G5(r){
+  const b=r.bubble;
+  if(!b)return;
+
+  if(b.parent)b.parent.remove(b);
+  b.material.dispose();
+  r.bubble=null;
+ }

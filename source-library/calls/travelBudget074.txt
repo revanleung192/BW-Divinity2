@@ -1,0 +1,18 @@
+Function: travelBudget074
+File ID: travelBudget074
+Kind: FunctionDeclaration
+Lines: 23308-23327
+Parent: startDivinity
+Bytes: 613
+Parts: 1
+
+Direct call names:
+.hypot
+.isArray
+.isFinite
+.max
+.min
+
+Possible callers by name:
+updateBuilder053B
+updateCarrier053A

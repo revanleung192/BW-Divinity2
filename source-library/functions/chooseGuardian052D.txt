@@ -1,0 +1,70 @@
+function chooseGuardian052D(g){
+  const t=sacred052D.temple;
+
+  g.path=[];
+  g.blocked=0;
+  g.target=null;
+
+  if(g.energy<23||Math.random()<.14){
+   g.action="rest";
+   g.remaining=6+Math.random()*8;
+   return;
+  }
+
+  const pick=Math.random();
+
+  if(pick<.18){
+   g.action="observe";
+   g.remaining=2+Math.random()*5;
+   return;
+  }
+
+  const villagers=civ051.people.filter(p=>
+   p.tribe===1&&p.agent?.g?.visible&&
+   !p.agent.grabbed046&&!p.agent.sleeping051G3
+  );
+
+  let center=t;
+  let radius=6+Math.random()*8;
+  let mode="patrol";
+
+  if(Math.hypot(g.x-t.x,g.z-t.z)>23||pick<.35){
+   radius=5+Math.random()*3;
+   mode="return";
+  }else if(pick<.63&&villagers.length){
+   const p=villagers[Math.floor(Math.random()*villagers.length)];
+
+   if(Math.hypot(p.agent.x-t.x,p.agent.z-t.z)<20){
+    center=p.agent;
+    radius=2.5+Math.random()*1.5;
+    mode="observeVillagers";
+   }
+  }else if(pick>.79){
+   radius=13+Math.random()*8;
+   mode="explore";
+  }
+
+  for(let i=0;i<3;i++){
+   const angle=Math.random()*Math.PI*2;
+
+   const target={
+    x:center.x+Math.sin(angle)*radius,
+    z:center.z+Math.cos(angle)*radius
+   };
+
+   if(Math.hypot(target.x-t.x,target.z-t.z)>25)continue;
+
+   const path=guardianRoute052D(g,target);
+
+   if(!path||!path.length)continue;
+
+   g.action=mode;
+   g.path=path;
+   g.target=target;
+   g.remaining=22;
+   return;
+  }
+
+  g.action="observe";
+  g.remaining=2+Math.random()*3;
+ }

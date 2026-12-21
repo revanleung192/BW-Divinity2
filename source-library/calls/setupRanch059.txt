@@ -1,0 +1,17 @@
+Function: setupRanch059
+File ID: setupRanch059
+Kind: FunctionDeclaration
+Lines: 27723-27750
+Parent: startDivinity
+Bytes: 699
+Parts: 1
+
+Direct call names:
+.warn
+String
+createRanch058
+ranchSite058
+
+Possible callers by name:
+spawnInstant059
+updateVillage058

@@ -1,0 +1,17 @@
+(r,i)=>{
+   if(!r||r.id!==roster056BP1[i].id||
+      ![0,1].includes(r.tribe)||
+      peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
+      !Number.isSafeInteger(r.served)||r.served< -2||
+      ![null,"grain","fish"].includes(r.kind)||
+      ![-1,0,1,2].includes(r.slot)||
+      !Number.isSafeInteger(r.stamp)||r.stamp< -2||
+      !Number.isFinite(r.eatTime)||r.eatTime<0||r.eatTime>5.4||
+      !["","grain","fish"].includes(r.lastKind)||
+      !Number.isFinite(r.lastHour)||r.lastHour< -1||r.lastHour>=24||
+      !Number.isSafeInteger(r.lastDay)||r.lastDay< -1||
+      r.kind===null&&(r.eatTime!==0||r.slot!==-1||r.stamp!==-1)||
+      r.kind!==null&&r.stamp!==r.served){
+    throw Error("村民用餐資料無效："+(i+1));
+   }
+  }

@@ -1,0 +1,2 @@
+(_,i)=>
+   sorted[Math.floor(i*sorted.length/48)]

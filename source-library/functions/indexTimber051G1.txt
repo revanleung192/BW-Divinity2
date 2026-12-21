@@ -1,0 +1,22 @@
+function indexTimber051G1(){
+  const index=new Map();
+  const matrix=new THREE.Matrix4();
+
+  for(const batch of [trunks,pines,leaves]){
+   if(!batch||!batch.isInstancedMesh||
+      typeof batch.getMatrixAt!=="function")return null;
+
+   for(let i=0;i<batch.count;i++){
+    batch.getMatrixAt(i,matrix);
+    const e=matrix.elements;
+    if(!Number.isFinite(e[12])||!Number.isFinite(e[14]))continue;
+    const key=Math.round(e[12]*100)+":"+Math.round(e[14]*100);
+    let parts=index.get(key);
+    if(!parts){parts=[];index.set(key,parts)}
+    parts.push({batch,index:i});
+   }
+  }
+
+  timber051G1.index=index;
+  return index;
+ }

@@ -1,0 +1,12 @@
+Function: snapshotGrowth051E
+File ID: snapshotGrowth051E
+Kind: FunctionDeclaration
+Lines: 13503-13509
+Parent: startDivinity
+Bytes: 124
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+nativeSnapshot100B05

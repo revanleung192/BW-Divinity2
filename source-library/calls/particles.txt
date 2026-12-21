@@ -1,0 +1,31 @@
+Function: particles
+File ID: particles
+Kind: FunctionDeclaration
+Lines: 3204-3243
+Parent: startDivinity
+Bytes: 648
+Parts: 1
+
+Direct call names:
+.add
+.push
+.setAttribute
+rnd
+
+Possible callers by name:
+anonymous_L3728
+cast
+chooseSpiritAction
+collectFarm
+deliver051A
+deliverSpecial051C
+deliverWood051B
+effects051G1
+finishForest051G2
+finishMeal051G4
+obstacleHit047
+settle047
+settleWild049
+stepFlight047
+updateIndustryWorker051C
+updateLaborWorker051B

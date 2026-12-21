@@ -1,0 +1,22 @@
+Function: temple
+File ID: temple
+Kind: FunctionDeclaration
+Lines: 1341-1390
+Parent: startDivinity
+Bytes: 784
+Parts: 1
+
+Direct call names:
+.cos
+.includes
+.push
+.set
+.sin
+addObstacle
+cyl
+group
+mesh
+terrain
+
+Possible callers by name:
+startDivinity

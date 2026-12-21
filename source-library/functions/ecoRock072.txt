@@ -1,0 +1,17 @@
+function ecoRock072(x,z,local=false){
+ if(rocks.count>=rockTarget072)return false;
+ if(!ecoBounds072(x,z)||nearVillage(x,z,35))return false;
+ const y=terrain(x,z);
+ if(!Number.isFinite(y)||y<.65||y>42)return false;
+ if(!local){
+  const chance=y>13?.95:y>7?.76:y>4?.42:.15;
+  if(random()>chance)return false;
+ }
+ const s=rnd(.48,1.65);
+ if(blocked(x,z,s+.18))return false;
+ placeInstance(
+  rocks,x,y+s*.4,z,s,s*.87,s,rnd(0,TAU)
+ );
+ addObstacle(x,z,s,"rock");
+ return true;
+}

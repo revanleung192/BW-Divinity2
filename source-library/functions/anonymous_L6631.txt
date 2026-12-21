@@ -1,0 +1,12 @@
+e=>{
+  if(!grab046.held||state.paused||
+     e.pointerId!==grab046.pointerId)return;
+
+  if(strength047()>=.2){
+   const h=grab046.held;
+   if(beginThrow047(h)){
+    e.preventDefault();
+    e.stopImmediatePropagation();
+   }
+  }
+ }

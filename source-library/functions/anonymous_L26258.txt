@@ -1,0 +1,2 @@
+j=>
+   j.loaded&&j.kind==="wood"

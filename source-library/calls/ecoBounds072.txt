@@ -1,0 +1,14 @@
+Function: ecoBounds072
+File ID: ecoBounds072
+Kind: FunctionDeclaration
+Lines: 1616-1618
+Parent: startDivinity
+Bytes: 73
+Parts: 1
+
+Direct call names:
+.abs
+
+Possible callers by name:
+ecoRock072
+ecoTree072

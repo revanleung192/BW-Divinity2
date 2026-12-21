@@ -1,0 +1,25 @@
+Function: renderEmotions052
+File ID: renderEmotions052
+Kind: FunctionDeclaration
+Lines: 19342-19474
+Parent: startDivinity
+Bytes: 4413
+Parts: 2
+
+Direct call names:
+.appendChild
+.createElement
+.filter
+.forEach
+.get
+.map
+.toFixed
+bar
+line
+mean
+memories
+moodEmotion052
+opinionEmotion052
+section
+
+Possible callers by name:

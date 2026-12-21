@@ -1,0 +1,12 @@
+function clearSettlement053D(){
+  for(const m of settlement053D.root.children.slice()){
+   settlement053D.root.remove(m);
+
+   if(m.userData.road053D)m.geometry.dispose();
+  }
+
+  settlement053D.queue.length=0;
+  settlement053D.active=null;
+  settlement053D.counts=[0,0];
+  settlement053D.skipped=[0,0];
+ }

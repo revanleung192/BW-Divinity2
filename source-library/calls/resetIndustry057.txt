@@ -1,0 +1,13 @@
+Function: resetIndustry057
+File ID: resetIndustry057
+Kind: FunctionDeclaration
+Lines: 27030-27036
+Parent: startDivinity
+Bytes: 174
+Parts: 1
+
+Direct call names:
+disposeFactory057
+
+Possible callers by name:
+clearBuild053B

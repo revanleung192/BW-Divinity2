@@ -1,0 +1,17 @@
+Function: roster078D3
+File ID: roster078D3
+Kind: FunctionDeclaration
+Lines: 24810-24828
+Parent: startDivinity
+Bytes: 466
+Parts: 1
+
+Direct call names:
+.filter
+.isArray
+people077RC2
+quotaPeople056A
+
+Possible callers by name:
+capacity077RC3
+eligibility077RC3

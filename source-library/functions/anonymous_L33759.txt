@@ -1,0 +1,2 @@
+c=>
+    (e.children.get(c.id)?.hunger??85)<40

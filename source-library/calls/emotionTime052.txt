@@ -1,0 +1,23 @@
+Function: emotionTime052
+File ID: emotionTime052
+Kind: FunctionDeclaration
+Lines: 18762-18782
+Parent: startDivinity
+Bytes: 383
+Parts: 1
+
+Direct call names:
+.floor
+.isSafeInteger
+.max
+.min
+hour051
+mealDay051G4
+
+Possible callers by name:
+anonymous_L21212
+eventEmotion052
+receiveWitness052B
+restoreFaith052C
+startDivinity
+syncDayFaith052C

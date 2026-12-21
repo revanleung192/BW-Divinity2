@@ -1,0 +1,15 @@
+function builderPose053B(a,target){
+  const j=a.builder053B;
+
+  if(!j||j.phase!=="work"||
+     a.grabbed046||a.recovering047||
+     a.sleeping051G3)return;
+
+  const swing=a.buildSwing053B||0;
+
+  target.x0=-.36;
+  target.x1=-.65-swing*1.26;
+  target.z0=.12;
+  target.z1=-.16;
+  target.head=.12+swing*.09;
+ }

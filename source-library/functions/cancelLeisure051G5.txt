@@ -1,0 +1,7 @@
+function cancelLeisure051G5(r){
+  if(r?.session){
+   stopSession051G5(r.session,false);
+  }else if(r&&r.mode!=="idle"){
+   releaseLeisure051G5(r,2);
+  }
+ }

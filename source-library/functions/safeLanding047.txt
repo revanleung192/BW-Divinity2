@@ -1,0 +1,19 @@
+function safeLanding047(h,x,z){
+  const point={x,z};
+
+  if(canPlace046(h,point))return point;
+
+  for(let ring=1;ring<=16;ring++){
+   const radius=ring*.6;
+   const samples=10+ring;
+   for(let i=0;i<samples;i++){
+    const angle=i/samples*Math.PI*2;
+    const q={
+     x:x+Math.cos(angle)*radius,
+     z:z+Math.sin(angle)*radius
+    };
+    if(canPlace046(h,q))return q;
+   }
+  }
+  return null;
+ }

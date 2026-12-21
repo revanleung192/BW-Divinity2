@@ -1,0 +1,17 @@
+function endLabor051B(p){
+  const task=labor051B.workers.get(p);
+  if(!task)return;
+
+  labor051B.claims.delete(task.key);
+  labor051B.workers.delete(p);
+
+  const a=p.agent;
+  a.path=[];
+  a.target=null;
+  a.wait=.22;
+
+  if(task.baseRotation){
+   a.g.rotation.x=task.baseRotation.x;
+   a.g.rotation.z=task.baseRotation.z;
+  }
+ }

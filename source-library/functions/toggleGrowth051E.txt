@@ -1,0 +1,5 @@
+function toggleGrowth051E(show){
+  growth051E.panelOpen=show;
+  panel051E.style.display=show?"block":"none";
+  if(show)renderGrowth051E();
+ }

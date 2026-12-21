@@ -1,0 +1,6 @@
+function localSettlement053D(h,u,v){
+  return {
+   x:h.x+u*Math.cos(h.angle)+v*Math.sin(h.angle),
+   z:h.z-u*Math.sin(h.angle)+v*Math.cos(h.angle)
+  };
+ }

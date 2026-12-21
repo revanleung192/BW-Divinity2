@@ -1,0 +1,202 @@
+ f=faith052C.records.get(p);
+
+  if(f?.action&&f.action.sacred052D){
+   cancelFaith052C(p,f);
+   f.last="神殿朝拜中止";
+   f.next=Math.max(f.next,emotion052.clock+.35);
+  }
+
+  if(!a.grabbed046&&!a.recovering047&&
+     !a.sleeping051G3&&!hasTask051G3(p)){
+   a.g.rotation.x=visit.tilt;
+  }
+ }
+
+ function tryVisit052D(r){
+  if(!sacred052D.ready||!faith052C.temple||
+     r.mode!=="idle"||r.p.tribe!==0)return false;
+
+  const p=r.p,a=p.agent;
+  const emotion=emotion052.records.get(p);
+  const f=recordFaith052C(p);
+
+  if(!emotion||f.action||f.today>=3||
+     emotion052.clock<f.next||
+     p.hunger<40||p.energy<35||
+     a.grabbed046||a.recovering047||
+     a.sleeping051G3||a.reaction052A||
+     a.villagePose051G6||
+     hasTask051G3(p)||mealBusy051G4(p))return false;
+
+  if(sacred052D.visits.size>=3)return false;
+
+  const hour=hour051();
+
+  if(hour<6.4||hour>=20.15)return false;
+
+  const d=personalFaith052C(emotion);
+
+  if(d.faith<25||d.will<25)return false;
+
+  const chance=p.job===6&&hour>=19?
+   .86:Math.min(.62,.08+d.will*.0045);
+
+  if(Math.random()>chance)return false;
+
+  if(leisure051G5.routeBudget<=0)return false;
+
+  const candidates=sacredSlots052D().filter(s=>freeSlot052D(p,s));
+
+  candidates.sort((u,v)=>
+   Math.hypot(a.x-u.x,a.z-u.z)-
+   Math.hypot(a.x-v.x,a.z-v.z)
+  );
+
+  for(const slot of candidates.slice(0,2)){
+   if(leisure051G5.routeBudget<=0)break;
+
+   leisure051G5.routeBudget--;
+
+   const path=route051A(a,slot,.65);
+
+   if(!path)continue;
+
+   const tilt=a.g.rotation.x;
+
+   startLeisure051G5(r,"templeWalk052D");
+
+   r.target=slot;
+   r.path=path;
+
+   sacred052D.slotOwners.set(slot.index,r);
+
+   sacred052D.visits.set(r,{
+    slot,
+    tilt,
+    duration:0,
+    phase:"walk"
+   });
+
+   f.last="前往神殿朝拜";
+   p.activity="前往神殿朝拜";
+
+   return true;
+  }
+
+  return false;
+ }
+
+ function updateVisit052D(r,dt){
+  const visit=sacred052D.visits.get(r);
+
+  if(!visit){
+   releaseLeisure051G5(r,2);
+   return;
+  }
+
+  const p=r.p,a=p.agent,f=recordFaith052C(p);
+  const emotion=emotion052.records.get(p);
+
+  const abort=()=>{
+   releaseLeisure051G5(r,3.5);
+  };
+
+  if(!emotion||!faith052C.temple||
+     !leisureAvailable051G5(r)||
+     p.tribe!==0||a.health<=0||
+     p.energy<25||p.hunger<30||
+     a.grabbed046||a.recovering047||
+     a.sleeping051G3||hasTask051G3(p)||
+     mealBusy051G4(p)||hour051()>=20.35||
+     !walkable051A(visit.slot.x,visit.slot.z,.32)){
+   abort();
+   return;
+  }
+
+  visit.duration+=dt;
+  r.clock+=dt;
+
+  if(visit.duration>28){
+   abort();
+   return;
+  }
+
+  if(visit.phase==="walk"){
+   if(visit.duration>23){
+    abort();
+    return;
+   }
+
+   const result=moveLeisure051G5(
+    r,dt,Math.max(.85,a.speed*.78),.65
+   );
+
+   if(result<0){
+    abort();
+    return;
+   }
+
+   p.activity="前往神殿朝拜";
+
+   if(result!==1)return;
+
+   if(Math.hypot(a.x-visit.slot.x,a.z-visit.slot.z)>1.12){
+    abort();
+    return;
+   }
+
+   if(f.action||f.today>=3||emotion052.clock<f.next){
+    abort();
+    return;
+   }
+
+   const t=faith052C.temple;
+
+   a.g.rotation.y=Math.atan2(t.x-a.x,t.z-a.z);
+
+   visit.phase="worship";
+   r.mode="templePray052D";
+   r.path=[];
+   r.clock=0;
+
+   beginFaith052C(p,f,personalFaith052C(emotion),true);
+
+   f.action.sacred052D=true;
+   f.action.duration=3.15;
+
+   p.activity="在神殿前朝拜";
+
+   return;
+  }
+
+  if(visit.phase==="worship"){
+   if(!f.action?.sacred052D||
+      Math.hypot(a.x-visit.slot.x,a.z-visit.slot.z)>1.15){
+    abort();
+    return;
+   }
+
+   const t=faith052C.temple;
+
+   a.g.rotation.y=Math.atan2(t.x-a.x,t.z-a.z);
+
+   const action=f.action;
+
+   action.elapsed=Math.min(action.duration,action.elapsed+dt);
+
+   const q=action.elapsed/action.duration;
+   const bow=Math.sin(q*Math.PI);
+
+   a.g.rotation.x=visit.tilt+.27*bow;
+   p.activity="在神殿前朝拜";
+
+   if(action.elapsed>=action.duration){
+    completeFaith052C(p,f,emotion);
+    f.last="🏛️ 完成神殿朝拜";
+    r.last="完成神殿朝拜";
+    releaseLeisure051G5(r,7+Math.random()*5);
+   }
+  }
+ }
+
+ funct

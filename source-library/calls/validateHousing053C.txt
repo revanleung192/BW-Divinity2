@@ -1,0 +1,30 @@
+Function: validateHousing053C
+File ID: validateHousing053C
+Kind: FunctionDeclaration
+Lines: 29500-29565
+Parent: startDivinity
+Bytes: 1708
+Parts: 1
+
+Direct call names:
+.abs
+.filter
+.get
+.has
+.includes
+.isArray
+.isFinite
+.map
+.push
+.set
+.slice
+.some
+.split
+Error
+String
+homeKey051G3
+terrain
+
+Possible callers by name:
+restoreHousing053C
+validateCiv051

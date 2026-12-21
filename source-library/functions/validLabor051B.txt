@@ -1,0 +1,13 @@
+function validLabor051B(task){
+  if(task.kind==="farm"){
+   return task.farm.growth>=.999&&task.farm.health>0&&
+    !task.farm.picked046?.has(task.index);
+  }
+
+  const o=task.object;
+  return obstacles.includes(o)&&
+   Math.hypot(o.x-task.x,o.z-task.z)<.08&&
+   grab046.held?.obstacle!==o&&
+   force047.flight?.h?.obstacle!==o&&
+   !nature048.youngTrees.some(t=>t.obstacle===o);
+ }

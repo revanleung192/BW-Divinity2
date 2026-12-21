@@ -1,0 +1,19 @@
+Function: mealDay051G4
+File ID: mealDay051G4
+Kind: FunctionDeclaration
+Lines: 16227-16229
+Parent: startDivinity
+Bytes: 88
+Parts: 1
+
+Direct call names:
+.floor
+.max
+Number
+
+Possible callers by name:
+emotionTime052
+finishMeal051G4
+restoreMeals051G4
+startDivinity
+updateMeals051G4

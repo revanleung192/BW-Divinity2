@@ -1,0 +1,9 @@
+function snapshotTimber051G1(){
+  return {
+   version:1,
+   produced:timber051G1.produced,
+   cut:Array.from(timber051G1.cut.values()).map(v=>({
+    x:v.x,z:v.z,s:v.s,tribe:v.tribe
+   }))
+  };
+ }

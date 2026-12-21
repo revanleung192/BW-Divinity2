@@ -1,0 +1,25 @@
+Function: updateBuilder053B
+File ID: updateBuilder053B
+Kind: FunctionDeclaration
+Lines: 28674-28759
+Parent: startDivinity
+Bytes: 1647
+Parts: 1
+
+Direct call names:
+.add
+.atan2
+.floor
+.hypot
+.max
+.set
+.sin
+eligibleBuilder053B
+emitDust053B
+hammer053B
+moveLeisure051G5
+stopBuilder053B
+travelBudget074
+
+Possible callers by name:
+updateBuild053B

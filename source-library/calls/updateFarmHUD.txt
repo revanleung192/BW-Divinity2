@@ -1,0 +1,16 @@
+Function: updateFarmHUD
+File ID: updateFarmHUD
+Kind: FunctionDeclaration
+Lines: 4229-4247
+Parent: startDivinity
+Bytes: 760
+Parts: 1
+
+Direct call names:
+.filter
+.floor
+.getElementById
+farmAtPointer
+
+Possible callers by name:
+updateHUD

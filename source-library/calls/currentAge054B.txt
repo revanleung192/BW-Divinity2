@@ -1,0 +1,20 @@
+Function: currentAge054B
+File ID: currentAge054B
+Kind: FunctionDeclaration
+Lines: 30322-30324
+Parent: startDivinity
+Bytes: 84
+Parts: 1
+
+Direct call names:
+ageAtDay079
+getGeneration054B
+
+Possible callers by name:
+anonymous_L31379
+beginPregnancy054E
+checkMilestones054H
+overviewGenerations054B
+overviewLegacy054H
+population054H
+progressRelation054B

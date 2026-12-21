@@ -1,0 +1,196 @@
+d);
+
+   if(mat.emissive){
+    const emissive=lit?
+     new THREE.Color(0xffa13b):
+     !night&&w.emissive?w.emissive:new THREE.Color(0x000000);
+
+    mat.emissive.lerp(emissive,blend);
+
+    if(Number.isFinite(mat.emissiveIntensity)){
+     const target=lit?1.35:night?.015:w.intensity;
+     mat.emissiveIntensity+=(target-mat.emissiveIntensity)*blend;
+    }
+   }
+  }
+ }
+}
+
+ function simulateHome051G3(p,before,elapsed){
+  const r=homeRecord051G3(p);
+  if(!r||!Number.isFinite(before)||
+     !Number.isFinite(elapsed)||elapsed<=0||elapsed>1)return;
+
+  if(r.inside||r.mode==="outdoor"){
+   const rate=r.inside?10:4;
+   const baseline=Math.min(100,before+rate*elapsed);
+   p.energy=Math.min(100,Math.max(
+    Number.isFinite(p.energy)?p.energy:0,baseline
+   ));
+  }
+ }
+
+ function updateHome051G3(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0)return;
+
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+
+  if(!home051G3.ready||
+     home051G3.records.size!==civ051.people.length||
+     civ051.people.some(p=>!home051G3.records.has(p))){
+   allocateHomes051G3();
+  }
+
+  const step=Math.min(.2,dt);
+  const hour=hour051();
+
+  let budget=1;
+  const records=Array.from(home051G3.records.values());
+  const count=records.length;
+
+  for(let j=0;j<count;j++){
+   const r=records[(j+home051G3.routeCursor)%count];
+   const p=r.p,a=p.agent;
+
+   if(unavailable051G3(a)){
+    if(r.mode!=="day"||r.inside)resetPerson051G3(r);
+    continue;
+   }
+
+   if(!currentNight051G3(r,hour)){
+    if(r.mode!=="day"||r.inside){
+     resetPerson051G3(r);
+     p.activity="起床及離開住宅";
+    }
+    continue;
+   }
+
+   if(hasTask051G3(p)||mealBusy051G4(p)&&mealRecord051G4(p)?.mode!=="paused"){
+    if(r.mode!=="day"||r.inside)resetPerson051G3(r);
+    continue;
+   }
+
+   if(r.inside){
+    a.g.visible=false;
+    p.badge.visible=false;
+    a.sleeping051G3=true;
+    p.activity="在住宅內睡眠";
+    continue;
+   }
+
+   if(!r.house){
+    if(r.mode!=="outdoor"){
+     a.path=[];
+     a.target=null;
+     r.mode="outdoor";
+     r.hold=true;
+    }
+    p.activity=statusHome051G3(r);
+    continue;
+   }
+
+   if(r.mode==="day"){
+    if(!a.g.visible)continue;
+
+    a.path=[];
+    a.target=null;
+    a.wait=0;
+
+    r.mode="waiting";
+    r.hold=true;
+    r.failures=0;
+    r.retry=0;
+   }
+
+   if(r.mode==="outdoor"||r.mode==="retry"){
+    r.retry=Math.max(0,r.retry-step);
+
+    if(r.retry<=0){
+     if(r.mode==="outdoor")r.failures=0;
+     r.mode="waiting";
+    }
+   }
+
+   if(r.mode==="waiting"&&budget>0){
+    budget--;
+    home051G3.routeCursor=(j+home051G3.routeCursor+1)%count;
+
+    try{
+     if(!planHome051G3(r))retryHome051G3(r);
+    }catch(e){
+     home051G3.error=String(e.message||e);
+     retryHome051G3(r);
+    }
+   }
+
+   if(r.mode==="return"){
+    const d=r.target?
+     Math.hypot(a.x-r.target.x,a.z-r.target.z):Infinity;
+
+    if(d<=.57){
+     a.path=[];
+     a.target=null;
+     r.mode="entry";
+     r.timer=0;
+
+     a.g.rotation.y=Math.atan2(
+      r.house.x-a.x,r.house.z-a.z
+     );
+    }else{
+     const moved=Math.hypot(a.x-r.lastX,a.z-r.lastZ);
+
+     if(moved>.12){
+      r.lastX=a.x;
+      r.lastZ=a.z;
+      r.stuck=0;
+     }else{
+      r.stuck+=step;
+     }
+
+     if(r.stuck>4.5||!a.path?.length){
+      retryHome051G3(r);
+     }
+    }
+   }
+
+   if(r.mode==="entry"){
+    r.timer+=step;
+
+    if(r.timer>=.7){
+     const h=r.house;
+     const d=Math.hypot(a.x-h.x,a.z-h.z);
+
+     if(d<5.3)hideHome051G3(r);
+     else retryHome051G3(r);
+    }
+   }
+
+   const status=statusHome051G3(r);
+   if(status)p.activity=status;
+  }
+
+  home051G3.lightTimer+=step;
+
+  if(home051G3.lightTimer>=.18){
+   home051G3.lightTimer=0;
+   updateLights051G3();
+  }
+ }
+
+ function snapshotHome051G3(){
+  return {
+   version:1,
+   people:civ051.people.map((p,i)=>{
+    const r=homeRecord051G3(p);
+    return {
+     key:personKey051G3(p,i),
+     home:r?.house?.key||null,
+     inside:!!r?.inside
+    };
+   })
+  };
+ }
+
+ function validateHome051G3(data){
+  if(data===undefined)retur

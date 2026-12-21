@@ -1,0 +1,12 @@
+Function: anonymous_L14492
+File ID: anonymous_L14492
+Kind: ArrowFunctionExpression
+Lines: 14492-14492
+Parent: finishTimber051G1
+Bytes: 39
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

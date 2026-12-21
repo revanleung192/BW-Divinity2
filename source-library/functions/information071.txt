@@ -1,0 +1,26 @@
+function information071(){
+ const d=domain070;
+ if(!d.options.hud||!document.body)return;
+ if(!d.ui||!d.ui.isConnected){
+  const ui=document.createElement("div");
+  ui.id="divinityDomain070";
+  ui.style.cssText="position:fixed;left:50%;top:65px;"+
+   "transform:translateX(-50%);pointer-events:none;"+
+   "border:1px solid #65c4ed66;background:#0d2635cf;"+
+   "color:#a6e3ff;border-radius:18px;padding:5px 13px;"+
+   "font:12px Microsoft JhengHei,sans-serif;"+
+   "z-index:15;white-space:nowrap";
+  document.body.append(ui);d.ui=ui;
+ }
+ let minimum=Infinity,maximum=0,area=0;
+ for(const r of d.current){
+  minimum=Math.min(minimum,r);
+  maximum=Math.max(maximum,r);
+  area+=r*r;
+ }
+ d.radius=Math.sqrt(area/d.sectors);
+ const text="神力領域 "+minimum.toFixed(0)+"–"+
+  maximum.toFixed(0)+"　·　新增住宅 "+d.added+
+  "　·　面積 "+Math.round(area/d.sectors/4225*100)+"%";
+ if(d.ui.textContent!==text)d.ui.textContent=text;
+}

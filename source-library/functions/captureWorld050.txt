@@ -1,0 +1,89 @@
+function captureWorld050(){
+  invariant050(safeWorld050(),
+   "請等待物件落地、村民起身，並先放下手上的物件。");
+
+  const staticObjects=obstacles.filter(o=>
+   o.type==="tree"||o.type==="rock"
+  );
+
+  return {
+   format:memory050.format,
+     schema:memory050.schema,
+     civilization051:snapshotCiv051(),
+   version:"0.5.1e1",savedAt:new Date().toISOString(),
+   fingerprint:fingerprint050,
+
+   summary:{
+    humans:humans050.length,
+    animals:wild049.animals.length,
+    trees:staticObjects.filter(o=>o.type==="tree").length,
+    time:state.time,
+    love:state.love,
+    food:state.food
+   },
+
+   state:numeric050(state,numericStateKeys050),
+   hand:!!showHand,
+   enemyFood:foodByFaction.enemy,
+
+   beast:packAgent050(beast),
+   mind:numeric050(mind,mindKeys050),
+   humans:humans050.map(packAgent050),
+
+   farms:farms.map(f=>({
+    x:f.x,z:f.z,
+    growth:f.growth,health:f.health,
+    water:f.water,ripe:f.ripe,
+    picked:Array.from(f.picked046||[])
+   })),
+
+   batches:Object.fromEntries(
+    Object.entries(batches050).map(([k,b])=>[k,packBatch050(b)])
+   ),
+
+   objects:staticObjects.map(o=>({
+    type:o.type,x:o.x,z:o.z,r:o.r
+   })),
+
+   nature:{
+    time:nature048.time,
+    seed:nature048.seed,
+    totalBorn:nature048.totalBorn,
+    forestTimer:nature048.forestTimer,
+    flowers:nature048.flowers.map(f=>({
+     x:f.x,z:f.z,
+     kind:f.kind,
+     position:vector050(f.g.position),
+     rotation:vector050(f.g.rotation)
+    })),
+    youngTrees:nature048.youngTrees.map(t=>({
+     obstacle:staticObjects.indexOf(t.obstacle),
+     x:t.x,z:t.z,ground:t.ground,progress:t.progress,
+     parts:t.parts.map(p=>({
+      batch:batchName050(p.batch),
+      index:p.index,
+      matrix:p.original.toArray()
+     }))
+    }))
+   },
+
+   loose:looseCrops046.filter(
+     f=>!f.flower048&&!f.wood051B&&!f.resource051C
+    ).map(packLoose050),
+
+   wildlife:{
+    time:wild049.time,
+    seed:wild049.seed,
+    animals:wild049.animals.map(a=>({
+     kind:a.kind,
+     mode:a.mode,
+     values:numeric050(a,animalKeys050),
+     position:vector050(a.g.position),
+     rotation:vector050(a.g.rotation)
+    }))
+   },
+
+   ratios:typeof animalRatios049A!=="undefined"?
+    {...animalRatios049A}:null
+  };
+ }

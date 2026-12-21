@@ -1,0 +1,2 @@
+a=>a&&!a.grabbed046&&
+      Math.hypot(a.x-x,a.z-z)<r+.5

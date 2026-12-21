@@ -1,0 +1,21 @@
+Function: node
+File ID: node__4
+Kind: FunctionDeclaration
+Lines: 25700-25706
+Parent: runtime100B04
+Bytes: 191
+Parts: 1
+
+Direct call names:
+.append
+.createElement
+
+Possible callers by name:
+button__2
+create
+divider
+human
+line__10
+mount__3
+uprightModel
+wolf

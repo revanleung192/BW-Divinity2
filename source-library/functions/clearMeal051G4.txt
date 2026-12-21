@@ -1,0 +1,28 @@
+function clearMeal051G4(r){
+ if(divinity100B05.instance)divinity100B05.instance.release(r?.p);
+
+  removeMealModel051G4(r);
+
+  r.mode="idle";
+  r.slot=-1;
+  r.stamp=-1;
+  r.kind=null;
+  r.held=false;
+  r.route=[];
+  r.target=null;
+  r.blocked=0;
+  r.attempts=0;
+  r.clock=0;
+  r.trip=0;
+  r.eatTime=0;
+  r.reserved=false;
+
+  const a=r.p.agent;
+
+  if(!workBusy051G4(r.p)&&!a.grabbed046&&
+     !a.recovering047&&!a.sleeping051G3){
+   a.path=[];
+   a.target=null;
+   a.wait=.18;
+  }
+ }

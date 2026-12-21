@@ -1,0 +1,8 @@
+function getGround(){
+
+ ray.setFromCamera(pointer,camera);
+
+ const hit=ray.intersectObject(land,false)[0];
+
+ return hit?hit.point:null;
+}

@@ -1,0 +1,21 @@
+Function: chooseLeisure051G5
+File ID: chooseLeisure051G5
+Kind: FunctionDeclaration
+Lines: 17851-17896
+Parent: startDivinity
+Bytes: 904
+Parts: 1
+
+Direct call names:
+.random
+.reduce
+.slice
+leisureAvailable051G5
+startChat051G5
+startRest051G5
+startShade051G5
+startWalk051G5
+tryVisit052D
+
+Possible callers by name:
+updateLeisure051G5

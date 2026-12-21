@@ -1,0 +1,18 @@
+Function: ensureNav052A
+File ID: ensureNav052A
+Kind: FunctionDeclaration
+Lines: 20148-20211
+Parent: startDivinity
+Bytes: 1643
+Parts: 1
+
+Direct call names:
+.addEventListener
+.append
+.forEach
+.insertBefore
+uiButton052A
+uiNode052A
+
+Possible callers by name:
+renderLife051G

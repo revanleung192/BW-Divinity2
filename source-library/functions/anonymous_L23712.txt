@@ -1,0 +1,4 @@
+o=>{
+   o.userData.fixed=true;
+   if(o.isMesh)o.raycast=()=>{};
+  }

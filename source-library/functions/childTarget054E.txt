@@ -1,0 +1,29 @@
+function childTarget054E(h,m,c){
+  const radius=[3.4,5,7,9,10][m.index];
+  const a=m.root.position;
+
+  for(let i=0;i<8;i++){
+   const angle=h.angle+(Math.random()-.5)*2.70;
+   const distance=2.95+Math.random()*(radius-2.95);
+   const p=childPoint054E(h,angle,distance);
+
+   if(Math.hypot(a.x-p.x,a.z-p.z)<.40)continue;
+   if(!safeSegment054E(a,p))continue;
+
+   let occupied=false;
+
+   for(const other of lifeWorld054E().models.values()){
+    if(other===m||!other.root.visible)continue;
+    const q=other.root.position;
+
+    if(Math.hypot(q.x-p.x,q.z-p.z)<.55){
+     occupied=true;
+     break;
+    }
+   }
+
+   if(!occupied)return p;
+  }
+
+  return null;
+ }

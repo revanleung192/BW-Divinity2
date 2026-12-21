@@ -1,0 +1,6 @@
+(a,b)=>{
+   const u=childEconomy055C(a,from);
+   const v=childEconomy055C(b,from);
+
+   return u.hunger-v.hunger||a.serial-b.serial;
+  }

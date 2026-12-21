@@ -1,0 +1,24 @@
+function torch051C(parent,x,z){
+  cube051A(parent,x,1.38,z,.09,.83,.09,0x66442d);
+  cube051A(parent,x,1.79,z,.18,.13,.18,0x4c4b44);
+
+  const fire=new THREE.Mesh(
+   flameGeo051C,
+   new THREE.MeshBasicMaterial({color:0xffaa3c})
+  );
+  fire.position.set(x,2.02,z);
+  fire.scale.set(.145,.31,.145);
+  parent.add(fire);
+
+  const inner=new THREE.Mesh(
+   flameGeo051C,
+   new THREE.MeshBasicMaterial({color:0xffeb99})
+  );
+  inner.position.set(x,1.97,z+.055);
+  inner.scale.set(.086,.185,.086);
+  parent.add(inner);
+
+  industry051C.flames.push({
+   fire,inner,phase:industry051C.flames.length*2.9
+  });
+ }

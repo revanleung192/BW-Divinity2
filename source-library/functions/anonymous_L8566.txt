@@ -1,0 +1,12 @@
+(s,i)=>{
+   const f=farms[i];
+   invariant050(finite050(s.x,-HW,HW)&&finite050(s.z,-HH,HH)&&
+    Math.hypot(f.x-s.x,f.z-s.z)<.25,"農田位置不一致。");
+   for(const k of ["growth","health","water"]){
+    invariant050(finite050(s[k],0,1),"農田數值無效。");
+   }
+   invariant050(finite050(s.ripe,0,1000000),"成熟時間無效。");
+   invariant050(Array.isArray(s.picked)&&s.picked.length<=24&&
+    s.picked.every(n=>Number.isInteger(n)&&n>=0&&n<24),
+    "農作物索引無效。");
+  }

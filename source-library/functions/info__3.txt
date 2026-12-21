@@ -1,0 +1,5 @@
+function info(parent,value,color="#c6dbc3"){
+   parent.appendChild(element("div",value,
+    "padding:4px 3px;font-size:11px;line-height:1.8;"+
+    "white-space:pre-line;color:"+color));
+  }

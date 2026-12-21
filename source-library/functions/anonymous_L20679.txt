@@ -1,0 +1,15 @@
+p=>{
+    const r=witnessRecord052B(p);
+
+    return {
+     id:p.id,
+     known:Array.from(r.known,([id,data])=>({
+      id,hops:data.hops
+     })),
+     news:r.news.map(n=>({
+      ...n,
+      changes:n.changes.slice(),
+      time:{...n.time}
+     }))
+    };
+   }

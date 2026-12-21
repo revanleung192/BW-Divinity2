@@ -1,0 +1,2 @@
+b=>
+   ownIds.has(b.a)&&ownIds.has(b.b)&&b.value>=35

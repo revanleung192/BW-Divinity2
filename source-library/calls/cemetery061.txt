@@ -1,0 +1,22 @@
+Function: cemetery061
+File ID: cemetery061
+Kind: FunctionDeclaration
+Lines: 28128-28213
+Parent: startDivinity
+Bytes: 2484
+Parts: 1
+
+Direct call names:
+.add
+.delete
+.push
+.set
+.warn
+String
+box
+plot061
+
+Possible callers by name:
+grave062A
+next
+onclick__16

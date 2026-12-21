@@ -1,0 +1,17 @@
+Function: selectPower
+File ID: selectPower
+Kind: FunctionDeclaration
+Lines: 3172-3183
+Parent: startDivinity
+Bytes: 278
+Parts: 1
+
+Direct call names:
+$
+.forEach
+.querySelectorAll
+
+Possible callers by name:
+anonymous_L4851
+onclick
+startDivinity

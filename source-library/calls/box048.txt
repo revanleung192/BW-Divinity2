@@ -1,0 +1,13 @@
+Function: box048
+File ID: box048
+Kind: FunctionDeclaration
+Lines: 6698-6700
+Parent: startDivinity
+Bytes: 108
+Parts: 1
+
+Direct call names:
+object048
+
+Possible callers by name:
+makeFall048

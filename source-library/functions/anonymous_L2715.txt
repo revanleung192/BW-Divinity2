@@ -1,0 +1,1 @@
+o=>dist(o,p)<o.radius+(initial081?1.25:.55)

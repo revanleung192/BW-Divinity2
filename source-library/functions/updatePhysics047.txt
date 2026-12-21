@@ -1,0 +1,54 @@
+function updatePhysics047(dt){
+  if(state.paused)return;
+  force047.clock+=dt;
+
+  const h=grab046.held;
+  if(h){
+   prepareHeld047(h);
+   const power=strength047();
+   force047.power=power;
+   displayPower047(h,power);
+
+   if(force047.rig){
+    const rig=force047.rig;
+    rig.root.position.copy(h.proxy.position);
+    rig.root.rotation.y=h.agent.g.rotation.y;
+    animateReaction047(rig,"held",force047.clock,power);
+   }
+  }else if(force047.active){
+   clearHeld047();
+  }
+
+  const f=force047.flight;
+  if(f){
+   const steps=Math.max(1,Math.ceil(dt/(1/90)));
+   const step=dt/steps;
+   for(let i=0;i<steps;i++){
+    if(!stepFlight047(f,step))break;
+   }
+  }
+
+  for(let i=force047.recoveries.length-1;i>=0;i--){
+   const r=force047.recoveries[i];
+   r.time+=dt;
+
+   const t=clamp((r.time/r.duration-.44)/.56,0,1);
+   const smooth=t*t*(3-2*t);
+   const fall=1-smooth;
+
+   r.rig.root.position.set(
+    r.a.x,terrain(r.a.x,r.a.z),r.a.z
+   );
+
+   animateReaction047(r.rig,"fallen",force047.clock,0,fall);
+
+   if(r.time>=r.duration){
+    r.rig.destroy();
+    r.a.g.visible=true;
+    r.a.recovering047=false;
+    r.a.wait=.35;
+    r.a.animation?.sync();
+    force047.recoveries.splice(i,1);
+   }
+  }
+ }

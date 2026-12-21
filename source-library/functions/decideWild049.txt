@@ -1,0 +1,54 @@
+function decideWild049(a){
+  const r=rand049();
+  const night=state.time%24>=19||state.time%24<5;
+
+  if(a.panic>0){
+   a.mode="flee";a.timer=.45;return;
+  }
+
+  if(a.kind==="fish"){
+   a.mode="walk";
+   a.timer=1.4+rand049()*3.3;
+  }else if(a.kind==="bird"){
+   a.mode=r<(night?.68:.19)&&landOK049(a.x,a.z,.15)?
+    "rest":"walk";
+   a.timer=2.5+rand049()*6;
+   a.altitude=3.4+rand049()*5;
+  }else{
+   a.mode=night&&r<.49?"rest":
+    r<.31?"eat":r<.45?"rest":"walk";
+   a.timer=2.4+rand049()*5;
+  }
+
+  let vx=Math.sin(a.heading)+(rand049()-.5)*1.6;
+  let vz=Math.cos(a.heading)+(rand049()-.5)*1.6;
+
+  const homeDistance=Math.hypot(a.homeX-a.x,a.homeZ-a.z);
+  const range=a.kind==="bird"?35:a.kind==="fish"?12:20;
+  if(homeDistance>range){
+   vx=(a.homeX-a.x)/homeDistance;
+   vz=(a.homeZ-a.z)/homeDistance;
+  }
+
+  if(["deer","sheep","cow","fish"].includes(a.kind)){
+   let sx=0,sz=0,n=0;
+   for(const b of wild049.animals){
+    if(a===b||a.kind!==b.kind||b.held||b.air)continue;
+    const dx=b.x-a.x,dz=b.z-a.z;
+    const d=Math.hypot(dx,dz);
+    if(d<11){
+     sx+=b.x;sz+=b.z;n++;
+     if(d>0&&d<a.def.r*2.6){
+      vx-=dx/d*.9;
+      vz-=dz/d*.9;
+     }
+    }
+   }
+   if(n){
+    vx+=(sx/n-a.x)*.14;
+    vz+=(sz/n-a.z)*.14;
+   }
+  }
+
+  if(Math.hypot(vx,vz)>.01)a.heading=Math.atan2(vx,vz);
+ }

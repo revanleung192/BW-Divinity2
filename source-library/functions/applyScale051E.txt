@@ -1,0 +1,25 @@
+function applyScale051E(){
+  if(!growth051E.ready)return;
+
+  const stage=growthAt051E(growth051E.development);
+  const desired=growth051E.referenceHeight*stage.ratio;
+  const multiplier=desired/growth051E.originalHeight;
+
+  if(!Number.isFinite(multiplier)||multiplier<.02||multiplier>100){
+   growth051E.error="體型校準超出安全範圍，保留現有體型。";
+   return;
+  }
+
+  const scale=growth051E.originalScale;
+
+  beast.g.scale.set(
+   scale.x*multiplier,
+   scale.y*multiplier,
+   scale.z*multiplier
+  );
+
+  beast.g.updateMatrixWorld(true);
+  growth051E.lastMultiplier=multiplier;
+  growth051E.lastRatio=stage.ratio;
+  growth051E.shapeWarning=stage.ratio>=4;
+ }

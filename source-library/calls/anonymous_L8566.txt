@@ -1,0 +1,16 @@
+Function: anonymous_L8566
+File ID: anonymous_L8566
+Kind: ArrowFunctionExpression
+Lines: 8566-8577
+Parent: validateWorld050
+Bytes: 499
+Parts: 1
+
+Direct call names:
+.every
+.hypot
+.isArray
+finite050
+invariant050
+
+Possible callers by name:

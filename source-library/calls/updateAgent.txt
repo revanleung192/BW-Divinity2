@@ -1,0 +1,34 @@
+Function: updateAgent
+File ID: updateAgent
+Kind: FunctionDeclaration
+Lines: 2848-3094
+Parent: startDivinity
+Bytes: 3259
+Parts: 1
+
+Direct call names:
+.atan2
+.call
+.cos
+.get
+.hypot
+.isFinite
+.max
+.min
+.set
+.shift
+.sin
+canStand
+chooseTarget
+dist
+findPath
+mealAgentBusy051G4
+notify
+random
+rnd
+terrain
+wantsHome051G3
+
+Possible callers by name:
+animate
+updateSpirit

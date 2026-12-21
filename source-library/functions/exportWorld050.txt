@@ -1,0 +1,21 @@
+function exportWorld050(d){
+  validateWorld050(d);
+
+  const text=JSON.stringify(d);
+  const blob=new Blob([text],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  const now=new Date();
+  const stamp=now.getFullYear()+
+   String(now.getMonth()+1).padStart(2,"0")+
+   String(now.getDate()).padStart(2,"0")+"_"+ 
+   String(now.getHours()).padStart(2,"0")+
+   String(now.getMinutes()).padStart(2,"0")+
+   String(now.getSeconds()).padStart(2,"0");
+
+  a.href=url;
+  a.download="DIVINITY_World_"+stamp+".json";
+  document.body.appendChild(a);
+  a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }

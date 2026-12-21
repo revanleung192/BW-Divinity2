@@ -1,0 +1,12 @@
+function meter(parent,label,value,total,color){
+    const track=document.createElement("div");
+    track.style.cssText="background:#06151c;border-radius:5px;"+
+      "height:7px;overflow:hidden;margin:4px 3px 10px";
+    const fill=document.createElement("div");
+    const ratio=total>0?Math.min(1,Math.max(0,value/total)):0;
+    fill.style.cssText="height:100%;border-radius:5px;background:"+color+
+      ";width:"+(ratio*100).toFixed(1)+"%";
+    track.appendChild(fill);
+    info(parent,label+"："+fmt(value)+" / "+fmt(total));
+    parent.appendChild(track);
+  }

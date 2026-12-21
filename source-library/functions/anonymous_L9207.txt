@@ -1,0 +1,9 @@
+async()=>{
+      if(data&&!confirm("確定覆蓋這個存檔？"))return;
+      const snapshot=captureWorld050();
+      validateWorld050(snapshot);
+      await dbAction050("put",key,snapshot);
+      memory050.lastSaved=Date.now();
+      await refreshSlots050();
+      status050("✓ 世界已保存至存檔 0"+key.slice(-1)+"。");
+     }

@@ -1,0 +1,5 @@
+function restoreHome051G3(data){
+  validateHome051G3(data);
+  home051G3.error="";
+  allocateHomes051G3(data);
+ }

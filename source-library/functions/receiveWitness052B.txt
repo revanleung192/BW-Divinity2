@@ -1,0 +1,60 @@
+function receiveWitness052B(p,e,hops,from,distanceFactor=1){
+  const r=witnessRecord052B(p);
+  const emotion=emotion052.records.get(p);
+
+  if(!emotion||r.known.has(e.id)||p.id===e.subject)return false;
+
+  const subject=civ051.people.find(x=>x.id===e.subject);
+  const definition=witnessDefs052B[e.kind];
+
+  if(!subject||!definition)return false;
+
+  const friend=bondWitness052B(p,subject);
+  const relation=friendWeight052B(friend);
+
+  const social=from?
+   .75+.25*Math.min(1,bondWitness052B(p,from)/60):1;
+
+  const weight=Math.min(1.7,
+   relation*e.scale*Math.pow(.55,hops)*distanceFactor*social
+  );
+
+  const changes=[];
+
+  for(let i=0;i<8;i++){
+   const before=emotion.values[i];
+   const after=clampEmotion052(before+definition.delta[i]*weight);
+   emotion.values[i]=after;
+   changes.push(Math.round((after-before)*10)/10);
+  }
+
+  const name=witnessName052B(subject,p);
+  const description="神明"+definition.label+"了"+name+"。";
+
+  const text=hops===0?
+   "我親眼看到"+description:
+   witnessName052B(from,p)+"告訴我，"+description;
+
+  const news={
+   id:e.id,
+   kind:e.kind,
+   hops,
+   text:text.slice(0,160),
+   time:emotionTime052(),
+   changes,
+   friend
+  };
+
+  r.known.set(e.id,{hops});
+  r.news.unshift(news);
+
+  if(r.news.length>20)r.news.length=20;
+
+  if(p.tribe===0&&hops===0){
+   try{
+    showIcon052A(p,e.kind==="heal"?"🙏":"😨",1.6);
+   }catch(err){}
+  }
+
+  return true;
+ }

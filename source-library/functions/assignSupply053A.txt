@@ -1,0 +1,97 @@
+function assignSupply053A(tribe){
+ if(tribe===0){
+  try{if(divinity100B04().block(tribe))return;}catch(err100B04){if(!divinity100B04.warned){divinity100B04.warned=true;console.warn("DIVINITY B04 policy",err100B04)}}
+ }
+
+  const site=supply053A.sites[tribe];
+  const store=storage051D.sites[tribe];
+
+  if(!site||!activeSupply053A(tribe))return;
+
+  if(!store||!Number.isFinite(store.pickupX)||
+     !Number.isFinite(store.pickupZ)){
+   supply053A.status[tribe]="找不到中央倉庫取貨位置";
+   return;
+  }
+
+  const workers=civ051.people.filter(p=>
+   p.tribe===tribe&&p.job===4
+  );
+
+  const active=Array.from(supply053A.jobs.values())
+   .filter(j=>j.tribe===tribe).length;
+
+  if(active>=Math.min(2,workers.length))return;
+
+  const stock=civ051.stocks[tribe];
+
+  const choices=["wood"].filter(kind=>{
+   if(!wantsSupply053A(tribe,kind))return false;
+
+   let pending=0;
+
+   for(const j of supply053A.jobs.values()){
+    if(j.tribe===tribe&&j.kind===kind&&!j.loaded)pending+=cargo093(j);
+   }
+
+   return stock[kind]>=1+pending;
+  });
+
+  choices.sort((a,b)=>
+   (site[a]+reservedSupply053A(tribe,a))/
+    expansion053.types.house[a]-
+   (site[b]+reservedSupply053A(tribe,b))/
+    expansion053.types.house[b]
+  );
+
+  if(!choices.length){
+   if(site.wood<12){
+    supply053A.status[tribe]="等待倉庫材料或現有運輸";
+   }
+   return;
+  }
+
+  const list=workers.filter(p=>
+   !supply053A.jobs.has(p)&&suitableCarrier053A(p)
+  );
+
+  list.sort((a,b)=>
+   Math.hypot(a.agent.x-store.pickupX,a.agent.z-store.pickupZ)-
+   Math.hypot(b.agent.x-store.pickupX,b.agent.z-store.pickupZ)
+  );
+
+  const goal={x:store.pickupX,z:store.pickupZ};
+
+  if(!walkable051A(goal.x,goal.z,.28))return;
+
+  for(const p of list.slice(0,2)){
+   const a=p.agent;
+   const path=route051A(a,goal,.85);
+
+   if(!path)continue;
+
+   const quantity093=assignBatch093(tribe,choices[0],site);
+   if(quantity093<1)return;
+   const j={tribe,kind:choices[0],amount093:quantity093,
+    p,site,
+    phase:"pickup",
+    target:goal,
+    path,
+    loaded:false,
+    model:null,
+    blocked:0,
+    age:0
+   };
+
+   supply053A.jobs.set(p,j);
+
+   a.construction053A=true;
+   a.constructionCarry053A=false;
+   a.path=[];
+   a.target=null;
+   a.wait=0;
+
+   p.activity="前往中央倉庫領取建築材料";
+   return;
+  }
+ }

@@ -1,0 +1,23 @@
+Function: rnd
+File ID: rnd
+Kind: FunctionDeclaration
+Lines: 706-708
+Parent: startDivinity
+Bytes: 46
+Parts: 1
+
+Direct call names:
+random
+
+Possible callers by name:
+cast
+chooseTarget
+createVillager
+ecoPoint072
+ecoRock072
+lightning
+makeAgent
+particles
+plantTree
+startDivinity
+updateAgent

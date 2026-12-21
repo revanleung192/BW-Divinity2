@@ -1,0 +1,12 @@
+function ledgerSafe055E(e,fn){
+  try{
+    return fn();
+  }catch(err){
+    const message=String(err?.message||err);
+    if(e.ledgerError055E!==message){
+      console.warn("DIVINITY Ledger",err);
+    }
+    e.ledgerError055E=message;
+    return null;
+  }
+}

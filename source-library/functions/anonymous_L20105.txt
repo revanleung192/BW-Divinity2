@@ -1,0 +1,3 @@
+(n,i)=>
+    Math.abs(n)>=.1?emotion052.labels[i]+
+     (n>0?"+":"")+n:""

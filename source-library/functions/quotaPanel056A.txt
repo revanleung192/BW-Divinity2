@@ -1,0 +1,25 @@
+function quotaPanel056A(root,info){
+  const q=quotaState056A();
+  const b=document.createElement("button");
+  b.type="button";
+  b.textContent="🏘️ 管理村莊職業人數";
+  b.style.cssText="display:block;width:100%;cursor:pointer;"+
+    "padding:11px;margin:8px 0;border-radius:8px;"+
+    "background:linear-gradient(115deg,#a88650,#e4c48a);"+
+    "border:1px solid #dfbc7f;font-weight:bold;color:#142923;font-size:13px";
+  b.onclick=event=>{
+    event.stopPropagation();
+    quotaOpen056A();
+  };
+  root.appendChild(b);
+    populationButton056BP1(root);
+  if(q.active){
+    const n=quotaPeople056A().length;
+    const total=q.target.reduce((a,b)=>a+b,0);
+    info(root,"👑 玩家指定職業配置"+
+      "\n正式工作人口："+n+" 人"+
+      "\n職業目標："+total+" 人"+
+      "\n預留空缺："+Math.max(0,total-n)+" 人",
+      "#e9cf98");
+  }
+}

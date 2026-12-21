@@ -1,0 +1,16 @@
+Function: quotaPreset056A
+File ID: quotaPreset056A
+Kind: FunctionDeclaration
+Lines: 34089-34095
+Parent: startDivinity
+Bytes: 176
+Parts: 1
+
+Direct call names:
+.fill
+.forEach
+Array
+
+Possible callers by name:
+anonymous_L34225
+anonymous_L34227

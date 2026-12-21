@@ -1,0 +1,20 @@
+Function: tick
+File ID: tick
+Kind: FunctionDeclaration
+Lines: 23949-23977
+Parent: installDivineHousing090
+Bytes: 702
+Parts: 1
+
+Direct call names:
+.error
+.now
+String
+clearSession
+closePlacement
+dispatch
+drawQueue
+prepare
+say
+
+Possible callers by name:

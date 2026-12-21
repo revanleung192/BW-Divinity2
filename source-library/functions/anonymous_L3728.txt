@@ -1,0 +1,52 @@
+e=>{
+
+ updatePointer(e);
+
+ oldX=e.clientX;
+ oldY=e.clientY;
+
+ canvas.setPointerCapture(e.pointerId);
+
+ if(e.button===2){
+
+  rotating=true;
+  return;
+ }
+
+ if(e.button!==0||state.paused)return;
+
+ ray.setFromCamera(pointer,camera);
+
+ if(state.power===0){
+
+  const hit=ray.intersectObject(beast.g,true);
+
+  if(hit.length){
+
+   // Creature is never assigned to a held object.
+   // Pet interaction only.
+
+   state.love=clamp(state.love+3,0,100);
+   beast.animation.playHappy();
+ spiritPet();
+     petMotion=1.15;
+
+   particles(
+    beast.x,
+    beast.g.position.y+2.7,
+    beast.z,
+    0xff9cb8,28
+   );
+
+   notify("🐺 月影狼感受到你嘅關愛！");
+
+   return;
+  }
+
+  // Spirit chooses its own destinations.
+
+  return;
+ }
+
+ cast(getGround());
+}

@@ -1,0 +1,19 @@
+Function: cargo093
+File ID: cargo093
+Kind: FunctionDeclaration
+Lines: 24498-24501
+Parent: startDivinity
+Bytes: 112
+Parts: 1
+
+Direct call names:
+.isInteger
+
+Possible callers by name:
+anonymous_L25905
+assignBatch093
+cancelSupply053A
+reservedSupply053A
+snapshotSupply053A
+transit
+updateCarrier053A

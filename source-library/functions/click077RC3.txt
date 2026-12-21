@@ -1,0 +1,48 @@
+function click077RC3(e){
+ const w=workforce077RC2;
+ const b=e.target.closest("button");
+ if(!b||b.disabled)return;
+ const op=b.dataset.op;
+ if(op==="close")return;
+ e.preventDefault();
+ e.stopImmediatePropagation();
+ controls077RC3();
+ const d=capacity077RC3();
+ if(op==="auto"){
+  w.manual=false;
+  w.editing=false;
+  w.targets=d.counts.slice();
+  w.draft=d.counts.slice();
+  persist077RC2();
+ w.message="已切換及保存自動就業模式。";
+ }else if(op==="manual"){
+  if(!w.editing){
+   w.draft=w.manual?w.targets.slice():d.counts.slice();
+  }
+  w.editing=true;
+  w.message="手動模式：先減少一項職業，再增加另一項職業。";
+ }else if(op==="reset"){
+  w.draft=d.counts.slice();
+  w.message="已按目前職業人數重設。";
+ }else if(op==="apply"){
+  const total=w.draft.reduce((a,b)=>a+b,0);
+  if(total>d.capacity)return;
+  w.targets=w.draft.slice();
+  w.manual=true;
+  w.editing=true;
+  w.next=0;
+  persist077RC2();
+  w.message=d.eligible.length?
+   "已確認目標，等待合資格村民完成目前活動。":
+   "已確認目標，但未找到合資格成人，未執行轉職。";
+ }else if(b.dataset.i!==undefined&&w.editing){
+  const i=Number(b.dataset.i),delta=Number(b.dataset.d);
+  if(!Number.isInteger(i)||i<0||i>5||![-1,1].includes(delta))return;
+  const total=w.draft.reduce((a,b)=>a+b,0);
+  if(w.draft[i]+delta<0)return;
+  if(delta>0&&total>=d.capacity)return;
+  w.draft[i]+=delta;
+  w.message="目標已修改，請按確認調配。";
+ }
+ draw077RC2();
+}

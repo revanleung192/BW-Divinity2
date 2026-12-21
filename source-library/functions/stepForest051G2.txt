@@ -1,0 +1,10 @@
+function stepForest051G2(record){
+  if(record.age<300)return 0;
+  if(record.age<720)return 1;
+  if(record.age<1200)return 2;
+  if(record.age<1800)return 3;
+  if(record.progress<.2)return 4;
+  if(record.progress<.5)return 5;
+  if(record.progress<1)return 6;
+  return 7;
+ }

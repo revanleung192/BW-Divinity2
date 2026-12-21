@@ -1,0 +1,25 @@
+Function: wfPositions
+File ID: wfPositions
+Kind: FunctionDeclaration
+Lines: 11974-12028
+Parent: startDivinity
+Bytes: 1776
+Parts: 1
+
+Direct call names:
+.abs
+.every
+.get
+.hypot
+.isFinite
+.push
+.set
+.some
+accept
+owner051A
+searchShore051C
+terrain
+walkable051A
+
+Possible callers by name:
+wfAssignIndustry

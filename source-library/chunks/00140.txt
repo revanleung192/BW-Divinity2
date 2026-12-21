@@ -1,0 +1,174 @@
+e("可用地形位置",sacredSlots052D().length+" / 8");
+  line("已預約位置",sacred052D.slotOwners.size+" / 8");
+  line("前往神殿",visits.filter(v=>v.phase==="walk").length+" 人");
+  line("正在朝拜",visits.filter(v=>v.phase==="worship").length+" 人");
+
+  line("基礎神力","0.20 / 秒");
+
+  line("信徒持續神力",
+   "+"+Math.max(0,manaRate052D()-.2).toFixed(2)+" / 秒");
+
+  line("持續合計","+"+manaRate052D().toFixed(2)+" / 秒");
+
+  uiFold052A(parent,"🏛️ 神殿及神力來源",nodes,"sacred052D");
+
+  if(sacred052D.error){
+   parent.appendChild(uiNode052A("div",
+    "font-size:11px;color:#edb18c;margin-top:8px",
+    "守護者系統提示："+sacred052D.error
+   ));
+  }
+ }
+
+ sacred052D.ready=true;
+ sacred052D.rate=manaRate052D();
+
+ try{
+  createRival052D();
+ }catch(e){
+  sacred052D.error=String(e.message||e);
+  console.warn("Second guardian",e);
+ }
+
+
+// DIVINITY_EXPANSION_053
+
+ const expansion053={
+  version:1,
+  showPreview:true,
+  timer:0,
+  turn:0,
+  types:{
+   house:{
+    name:"普通住宅",
+    capacity:4,
+    wood:12,
+    stone:0,
+    radius:2.28
+   }
+  },
+  plans:[null,null],
+  scans:[null,null],
+  next:[0,0],
+  reasons:["等待評估住宅需求","等待評估住宅需求"],
+  marker:[null,null],
+  clock:0,
+  errors:["",""]
+ };
+
+ const planningRoot053=new THREE.Group();
+ planningRoot053.name="Civilization planning 053";
+ planningRoot053.userData.planning053=true;
+ scene.add(planningRoot053);
+
+ const planningGeometry053=new THREE.BoxGeometry(1,1,1);
+ const planningMaterials053=new Map();
+
+ function planningMaterial053(color,opacity=1){
+  const key=color+":"+opacity;
+
+  if(!planningMaterials053.has(key)){
+   planningMaterials053.set(key,new THREE.MeshStandardMaterial({
+    color,
+    opacity,
+    transparent:opacity<1,
+    depthWrite:opacity>=1,
+    roughness:.94,
+    flatShading:true
+   }));
+  }
+
+  return planningMaterials053.get(key);
+ }
+
+ function housingDemand053(tribe){
+  const people=civ051.people.filter(p=>p.tribe===tribe);
+
+  const houses=home051G3.houses.filter(h=>h.tribe===tribe);
+  const capacity=houses.length*4;
+  const population=people.length+familyExtra054H(tribe);
+
+  const homeless=people.filter(p=>
+   !homeRecord051G3(p)?.house
+  ).length;
+
+  const builders=people.filter(p=>
+   jobs051[p.job]?.id==="builder"
+  ).length;
+
+  const rate=capacity?population/capacity:
+   population?1:0;
+
+  let level=0,label="🟢 住宅充裕";
+
+  if(population>capacity||homeless>0){
+   level=4;label="🚨 需要安置村民";
+  }else if(population>0&&rate>=1){
+   level=3;label="🔴 住宅飽和";
+  }else if(rate>=.75){
+   level=2;label="🟠 住宅緊張";
+  }else if(rate>=.6){
+   level=1;label="🟡 預備擴張";
+  }
+
+  return {
+   houses:houses.length,
+   population,
+   capacity,
+   available:Math.max(0,capacity-population),
+   homeless,builders,rate,level,label
+  };
+ }
+
+ function villageCenter053(tribe){
+  const v=villages051[tribe];
+
+  if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.z)){
+   throw Error("未找到文明中心。");
+  }
+
+  return v;
+ }
+
+ function storePoints053(){
+  const points=[];
+
+  function add(obj,depth=0){
+   if(!obj||typeof obj!=="object"||depth>2)return;
+
+   if(Number.isFinite(obj.x)&&Number.isFinite(obj.z)){
+    points.push({
+     x:obj.x,
+     z:obj.z,
+     r:Math.max(.8,Math.min(6,
+      Number(obj.buildingRadius)||Number(obj.r)||1.2
+     ))
+    });
+   }
+
+   if(obj.position&&Number.isFinite(obj.position.x)&&
+      Number.isFinite(obj.position.z)){
+    points.push({
+     x:obj.position.x,z:obj.position.z,r:2.5
+    });
+   }
+
+   for(const key of [
+    "entrance","pickup","drop","front","center",
+    "door","point","target","building","g"
+   ]){
+    if(obj[key]&&obj[key]!==obj)add(obj[key],depth+1);
+   }
+
+   for(const [x,z] of [
+    ["entranceX","entranceZ"],
+    ["pickupX","pickupZ"],
+    ["frontX","frontZ"]
+   ]){
+    if(Number.isFinite(obj[x])&&Number.isFinite(obj[z])){
+     points.push({x:obj[x],z:obj[z],r:1.2});
+    }
+   }
+  }
+
+  if(Array.isArray(logistics051A.de

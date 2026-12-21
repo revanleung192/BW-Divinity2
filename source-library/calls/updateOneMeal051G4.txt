@@ -1,0 +1,34 @@
+Function: updateOneMeal051G4
+File ID: updateOneMeal051G4
+Kind: FunctionDeclaration
+Lines: 16757-16952
+Parent: startDivinity
+Bytes: 3727
+Parts: 1
+
+Direct call names:
+.atan2
+.get
+.hypot
+.isArray
+.max
+chooseMeal051G4
+clearMeal051G4
+drawMeal051G4
+findPath
+finishMeal051G4
+issueMeal051G4
+mealNight051G4
+mealSlot051G4
+mealStatus051G4
+mealUnavailable051G4
+moveMeal051G4
+opening051G4
+pauseMeal051G4
+requestMeal051G4
+retryMeal051G4
+route051A
+workBusy051G4
+
+Possible callers by name:
+updateMeals051G4

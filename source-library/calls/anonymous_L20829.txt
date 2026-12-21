@@ -1,0 +1,12 @@
+Function: anonymous_L20829
+File ID: anonymous_L20829
+Kind: ArrowFunctionExpression
+Lines: 20829-20839
+Parent: uiMemories052A
+Bytes: 172
+Parts: 1
+
+Direct call names:
+renderLife051G
+
+Possible callers by name:

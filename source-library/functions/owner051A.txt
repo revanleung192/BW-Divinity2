@@ -1,0 +1,9 @@
+function owner051A(item){
+  const d0=Math.hypot(
+   item.x-villages051[0].x,item.z-villages051[0].z
+  );
+  const d1=Math.hypot(
+   item.x-villages051[1].x,item.z-villages051[1].z
+  );
+  return d0<=d1?0:1;
+ }

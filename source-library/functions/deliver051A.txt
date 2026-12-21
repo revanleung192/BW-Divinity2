@@ -1,0 +1,28 @@
+function deliver051A(item,tribe){
+if(item?.resource051C)return deliverSpecial051C(item,tribe);
+
+if(item?.wood051B)return deliverWood051B(item,tribe);
+
+  const index=looseCrops046.indexOf(item);
+  if(index<0||!isLooseFood051A(item)||handBusyItem051A(item))return false;
+
+  looseCrops046.splice(index,1);
+  logistics051A.claims.delete(item);
+
+  if(item.g.parent)item.g.parent.remove(item.g);
+
+  if(tribe===0){
+   state.food=Math.max(0,Number(state.food)||0)+1;
+  }else{
+   foodByFaction.enemy=Math.max(0,Number(foodByFaction.enemy)||0)+1;
+  }
+
+  logistics051A.delivered[tribe]++;
+
+  const depot=logistics051A.depots[tribe];
+
+  if(depot&&typeof particles==="function"){
+   particles(depot.x,depot.y+.34,depot.z,0xe2c86a,6);
+  }
+  return true;
+ }

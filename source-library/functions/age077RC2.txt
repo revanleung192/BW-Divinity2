@@ -1,0 +1,10 @@
+function age077RC2(p){
+ const values=[
+  p.age,p.ageYears,p.years,
+  p.life?.age,p.person?.age,p.agent?.age
+ ];
+ for(const v of values){
+  if(typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=130)return v;
+ }
+ return null;
+}

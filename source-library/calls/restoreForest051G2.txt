@@ -1,0 +1,22 @@
+Function: restoreForest051G2
+File ID: restoreForest051G2
+Kind: FunctionDeclaration
+Lines: 15290-15324
+Parent: startDivinity
+Bytes: 864
+Parts: 1
+
+Direct call names:
+.clear
+.get
+.map
+.remove
+.slice
+.values
+calculateForest051G2
+decorateForest051G2
+syncForest051G2
+validateForest051G2
+
+Possible callers by name:
+nativeRestore100B05

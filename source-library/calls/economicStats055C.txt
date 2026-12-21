@@ -1,0 +1,24 @@
+Function: economicStats055C
+File ID: economicStats055C
+Kind: FunctionDeclaration
+Lines: 33715-33763
+Parent: startDivinity
+Bytes: 1298
+Parts: 1
+
+Direct call names:
+.filter
+.reduce
+.values
+budget055C
+count
+foodLevel055C
+getEconomy055C
+lifeWorld054E
+resourceEconomy055C
+
+Possible callers by name:
+adjustWork055C
+jobDemand055C
+overviewEconomy055C
+updateEconomy055C

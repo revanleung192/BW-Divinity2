@@ -1,0 +1,18 @@
+Function: createWarehouse051B
+File ID: createWarehouse051B
+Kind: FunctionDeclaration
+Lines: 11729-11784
+Parent: startDivinity
+Bytes: 1265
+Parts: 1
+
+Direct call names:
+.add
+.floor
+.push
+.set
+cube051A
+mesh051A
+warehouseSite051B
+
+Possible callers by name:

@@ -1,0 +1,11 @@
+Function: raycast
+File ID: raycast__4
+Kind: ArrowFunctionExpression
+Lines: 26523-26523
+Parent: piece
+Bytes: 6
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

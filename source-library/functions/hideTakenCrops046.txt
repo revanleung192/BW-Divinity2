@@ -1,0 +1,9 @@
+function hideTakenCrops046(f){
+  if(!f.picked046)return;
+  for(const index of f.picked046){
+   f.stems.setMatrixAt(index,zero046);
+   f.ears.setMatrixAt(index,zero046);
+  }
+  f.stems.instanceMatrix.needsUpdate=true;
+  f.ears.instanceMatrix.needsUpdate=true;
+ }

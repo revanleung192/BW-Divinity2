@@ -1,0 +1,20 @@
+Function: add
+File ID: add__4
+Kind: FunctionDeclaration
+Lines: 23702-23705
+Parent: ghost
+Bytes: 107
+Parts: 1
+
+Direct call names:
+.add
+
+Possible callers by name:
+add__2
+beginScan053
+buildChild054E
+ghost
+materialModel053A
+overviewFaith052C
+scores055D
+storePoints053

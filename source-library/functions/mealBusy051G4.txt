@@ -1,0 +1,4 @@
+function mealBusy051G4(p){
+  const r=mealRecord051G4(p);
+  return !!r&&r.mode!=="idle";
+ }

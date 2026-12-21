@@ -1,0 +1,14 @@
+Function: subset
+File ID: subset
+Kind: FunctionDeclaration
+Lines: 20261-20269
+Parent: renderLife051G
+Bytes: 265
+Parts: 1
+
+Direct call names:
+.findIndex
+.slice
+
+Possible callers by name:
+renderLife051G

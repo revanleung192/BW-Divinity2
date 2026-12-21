@@ -1,0 +1,14 @@
+Function: roadJob053D
+File ID: roadJob053D
+Kind: FunctionDeclaration
+Lines: 29932-29954
+Parent: startDivinity
+Bytes: 435
+Parts: 1
+
+Direct call names:
+.hypot
+roadSafe053D
+
+Possible callers by name:
+updateSettlement053D

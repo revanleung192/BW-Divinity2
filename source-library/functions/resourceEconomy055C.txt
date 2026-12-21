@@ -1,0 +1,9 @@
+function resourceEconomy055C(tribe){
+  const stock=civ051.stocks[tribe];
+
+  return {
+   food:Math.max(0,Number(food051(tribe))||0),
+   wood:Math.max(0,Number(stock.wood)||0),
+   stone:0
+  };
+ }

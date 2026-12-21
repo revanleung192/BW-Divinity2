@@ -1,0 +1,15 @@
+Function: persist077RC2
+File ID: persist077RC2
+Kind: FunctionDeclaration
+Lines: 24757-24766
+Parent: startDivinity
+Bytes: 234
+Parts: 1
+
+Direct call names:
+.setItem
+.stringify
+
+Possible callers by name:
+anonymous_L25255
+click077RC3

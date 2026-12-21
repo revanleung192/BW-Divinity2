@@ -1,0 +1,22 @@
+Function: add
+File ID: add__6
+Kind: FunctionDeclaration
+Lines: 31818-31832
+Parent: buildChild054E
+Bytes: 322
+Parts: 1
+
+Direct call names:
+.add
+.set
+materialChild054E
+
+Possible callers by name:
+add__2
+beginScan053
+buildChild054E
+ghost
+materialModel053A
+overviewFaith052C
+scores055D
+storePoints053

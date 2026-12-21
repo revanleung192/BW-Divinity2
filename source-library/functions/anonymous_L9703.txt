@@ -1,0 +1,5 @@
+p=>({
+      id:p.id,
+      origin:{...p.origin056B},
+      agent:packAgent050(p.agent)
+    })

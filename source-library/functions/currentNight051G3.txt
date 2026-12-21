@@ -1,0 +1,3 @@
+function currentNight051G3(r,h=hour051()){
+  return h>=r.bedtime||h<r.wake;
+ }

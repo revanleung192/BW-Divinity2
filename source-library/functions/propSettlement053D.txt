@@ -1,0 +1,25 @@
+function propSettlement053D(h,geometry,material,u,v,
+  height,sx=1,sy=1,sz=1){
+  const point=localSettlement053D(h,u,v);
+  const y=terrain(point.x,point.z);
+
+  if(!Number.isFinite(y))return null;
+
+  const m=new THREE.Mesh(
+   settlementGeometry053D[geometry],
+   settlementMaterials053D[material]
+  );
+
+  m.position.set(point.x,y+height,point.z);
+  m.rotation.y=h.angle;
+  m.scale.set(sx,sy,sz);
+
+  m.raycast=()=>{};
+  m.userData.fixed=true;
+  m.userData.settlement053D=true;
+  m.castShadow=geometry!=="box";
+  m.receiveShadow=true;
+
+  settlement053D.root.add(m);
+  return m;
+ }

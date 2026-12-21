@@ -1,0 +1,17 @@
+function updateDust053B(dt){
+  for(let i=dust053B.length-1;i>=0;i--){
+   const q=dust053B[i];
+
+   q.age+=dt;
+   q.m.position.x+=q.dx*dt;
+   q.m.position.z+=q.dz*dt;
+   q.m.position.y+=q.up*dt;
+
+   q.m.scale.setScalar(Math.max(.01,1-q.age/.55));
+
+   if(q.age>=.55){
+    buildRoot053B.remove(q.m);
+    dust053B.splice(i,1);
+   }
+  }
+ }

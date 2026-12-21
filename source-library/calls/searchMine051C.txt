@@ -1,0 +1,11 @@
+Function: searchMine051C
+File ID: searchMine051C
+Kind: FunctionDeclaration
+Lines: 12613-12615
+Parent: startDivinity
+Bytes: 46
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

@@ -1,0 +1,27 @@
+function newMealRecord051G4(p,i){
+  return {
+   p,
+   id:p.id,
+   offset:((i*17+5)%21)/60,
+   mode:"idle",
+   slot:-1,
+   stamp:-1,
+   served:-1,
+   kind:null,
+   held:false,
+   model:null,
+   route:[],
+   target:null,
+   retry:0,
+   blocked:0,
+   attempts:0,
+   clock:0,
+   trip:0,
+   eatTime:0,
+   lastKind:"",
+   lastHour:-1,
+   lastDay:-1,
+   reason:"",
+   reserved:false
+  };
+ }

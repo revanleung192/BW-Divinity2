@@ -1,0 +1,2 @@
+a=>
+   a.kind===kind&&a.cluster===Math.floor(index/5)

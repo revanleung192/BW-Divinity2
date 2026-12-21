@@ -1,0 +1,24 @@
+Function: updateGrab046
+File ID: updateGrab046
+Kind: FunctionDeclaration
+Lines: 5864-5938
+Parent: startDivinity
+Bytes: 1971
+Parts: 1
+
+Direct call names:
+.exp
+.forEach
+.lerp
+.max
+.set
+.setHex
+canPlace046
+clamp
+endGrab046
+hitGround046
+pickAll046
+prepareRay046
+
+Possible callers by name:
+animate

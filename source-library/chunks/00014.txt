@@ -1,0 +1,128 @@
+1;
+     ear.rotation.z=side*(.08*Math.sin(t*2+i)+.23*joy);
+     ear.rotation.x=-.12+.15*Math.sin(t*1.1+i)+.16*howl;
+    });
+    const blink=Math.pow(Math.max(0,Math.cos(t*1.61)),120);
+    a.eyes.forEach(e=>e.scale.y=.082*(1-.9*blink));
+    a.tail.rotation.y=Math.sin(t*(3.1+joy*7))*(.3+.53*joy+.14*move);
+    a.tail.rotation.x=-.56+.27*move+.47*joy+.35*seated;
+    a.tailParts.forEach((part,i)=>{
+     part.rotation.x=.09+.045*Math.sin(t*2.5-i*.6);
+     part.rotation.y=Math.sin(t*3.1-i*.5)*.065;
+    });
+    a.legs.forEach((leg,i)=>{
+     const front=i<2;
+     const sign=(i===0||i===3)?1:-1;
+     const swing=Math.sin(p)*sign*gait;
+     const lift=Math.max(0,Math.cos(p)*sign)*gait;
+     leg.rotation.x=swing*(.38+.27*run)
+      +(front?-.08:.92)*seated+(front?-.36:.12)*stretch;
+     leg.position.y=1.15-(front?.02:.46)*seated;
+     leg.position.z=(front?.74:-.81)+(front?.12:.23)*seated;
+     a.knees[i].rotation.x=-lift*.37+(front?0:-1.12)*seated;
+     a.paws[i].rotation.x=-leg.rotation.x-a.knees[i].rotation.x;
+    });
+   }else{
+    const swing=Math.sin(p)*move;
+    a.visual.position.y=Math.abs(Math.sin(p))*.035*move;
+    a.body.scale.y=1+breath*.016;
+    a.body.rotation.z=Math.sin(p)*move*.034;
+    a.head.rotation.y=Math.sin(t*.83)*.37*(1-move);
+    a.head.rotation.x=breath*.038;
+    a.legs.forEach((leg,i)=>{
+     leg.rotation.x=swing*(i===0?1:-1)*(.36+run*.19);
+    });
+    a.arms.forEach((arm,i)=>{
+     arm.rotation.x=swing*(i===0?-1:1)*(.37+run*.22);
+    });
+    humanAnimation051G6(a,dt);
+   }
+  }
+ }
+ return {wolf,human,CharacterAnimation};
+}
+const modelSystem=buildModelSystem(THREE);
+
+// AWAKENING_REVISED_045
+function uprightModel(THREE,g){
+ const geo=new THREE.DodecahedronGeometry(1,0);
+ const cone=new THREE.ConeGeometry(1,1,7);
+ const oct=new THREE.OctahedronGeometry(1);
+ const mats=new Map();
+ const fur=0x788fa8,light=0xb4c9da,dark=0x405571;
+ const white=0xe0eef5,black=0x172636;
+
+ function mat(c){
+  if(c&&c.isMaterial)return c;
+  if(!mats.has(c)){
+   mats.set(c,new THREE.MeshStandardMaterial({
+    color:c,flatShading:true,roughness:.86
+   }));
+  }
+  return mats.get(c);
+ }
+
+ function node(p,x=0,y=0,z=0){
+  const q=new THREE.Group();
+  q.position.set(x,y,z);
+  p.add(q);return q;
+ }
+
+ function shape(p,geometry,x,y,z,w,h,d,c){
+  const o=new THREE.Mesh(geometry,mat(c));
+  o.position.set(x,y,z);
+  o.scale.set(w,h,d);
+  o.castShadow=true;
+  o.receiveShadow=true;
+  p.add(o);return o;
+ }
+
+ function ball(p,x,y,z,w,h,d,c){
+  return shape(p,geo,x,y,z,w,h,d,c);
+ }
+
+ const glow=new THREE.MeshStandardMaterial({
+  color:0x9defff,emissive:0x218ecf,
+  emissiveIntensity:1.6,flatShading:true
+ });
+
+ const visual=node(g);
+ const body=node(visual,0,1.35,0);
+
+ ball(body,0,.58,0,.66,.91,.47,fur);
+ ball(body,0,.97,0,.82,.64,.54,fur);
+ ball(body,0,.76,.3,.59,.78,.34,white);
+ ball(body,0,.27,.17,.46,.49,.36,light);
+ ball(body,0,.03,0,.57,.4,.43,dark);
+ ball(body,0,1.36,0,.55,.48,.46,light);
+
+ for(const side of [-1,1]){
+  ball(body,side*.65,1.06,0,.38,.39,.41,fur);
+  const tuft=shape(body,cone,side*.41,1,.31,.27,.83,.25,light);
+  tuft.rotation.z=Math.PI+side*.28;
+  const mane=shape(body,cone,side*.61,1.27,-.13,.28,.72,.27,dark);
+  mane.rotation.z=-side*.79;
+ }
+
+ const chestGem=shape(body,oct,0,1.04,.635,.145,.21,.089,glow);
+ const head=node(body,0,1.55,.08);
+
+ ball(head,0,.29,.04,.62,.62,.63,fur);
+ ball(head,0,.49,-.09,.55,.47,.53,dark);
+ ball(head,0,.12,.19,.58,.39,.46,light);
+
+ const ears=[],eyes=[];
+ for(const side of [-1,1]){
+  const ear=node(head,side*.376,.65,-.09);
+  ears.push(ear);
+  const outer=shape(ear,cone,0,.29,0,.269,.79,.23,dark);
+  outer.rotation.z=-side*.17;
+  const inner=shape(ear,cone,0,.26,.11,.155,.53,.13,0xb78f96);
+  inner.rotation.z=-side*.17;
+  const cheek=shape(head,cone,side*.48,.068,.085,.25,.62,.25,white);
+  cheek.rotation.z=Math.PI-side*.5;
+  ball(head,side*.25,.34,.54,.15,.12,.1,black);
+  const eye=ball(head,side*.25,.34,.602,.083,.088,.066,glow);
+  eyes.push(eye);
+  ball(head,side*.25,.35,.65,.029,.051,.026,black);
+  const bro

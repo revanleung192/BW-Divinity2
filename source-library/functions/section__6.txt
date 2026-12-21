@@ -1,0 +1,16 @@
+function section(label,id){
+   const d=element("details",undefined,
+    "margin:7px 0;padding:8px;border:1px solid #a9bc8944;border-radius:9px");
+
+   d.appendChild(element("summary",label,
+    "cursor:pointer;color:#e7cc96;font-size:12px;line-height:1.6"));
+
+   d.open=g.open.has(id);
+
+   d.addEventListener("toggle",()=>{
+    if(d.open)g.open.add(id);
+    else g.open.delete(id);
+   });
+
+   return d;
+  }

@@ -1,0 +1,19 @@
+Function: inside070
+File ID: inside070
+Kind: FunctionDeclaration
+Lines: 3315-3319
+Parent: startDivinity
+Bytes: 190
+Parts: 1
+
+Direct call names:
+.atan2
+.hypot
+.isFinite
+center070
+radiusAt071
+
+Possible callers by name:
+anonymous_L24064
+cast
+startGrab046

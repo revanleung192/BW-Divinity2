@@ -1,0 +1,6 @@
+()=>{
+   if(!d.isConnected)return;
+
+   if(d.open)influence052A.openSections.add(key);
+   else influence052A.openSections.delete(key);
+  }

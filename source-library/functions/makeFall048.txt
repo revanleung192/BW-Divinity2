@@ -1,0 +1,101 @@
+function makeFall048(cx,cz,rx,rz){
+  
+let best=null;
+for(let i=0;i<64;i++){
+ const a=i/64*Math.PI*2;
+ const dx=Math.cos(a),dz=Math.sin(a);
+ for(let j=0;j<24;j++){
+  const factor=.52+j*.031;
+  const x=cx+dx*rx*factor;
+  const z=cz+dz*rz*factor;
+  if(Math.abs(x)>HW-6||Math.abs(z)>HH-6)continue;
+  const y=terrain(x,z);
+  if(!Number.isFinite(y)||y>-.25)continue;
+  if(bridgeNear048(x,z,4))continue;
+  const bx=x+dx*3.7,bz=z+dz*3.7;
+  const landY=terrain(bx,bz);
+  if(!Number.isFinite(landY)||landY<.2)continue;
+  const score=landY-y-Math.abs(y+.8)*.3;
+  if(!best||score>best.score)best={x,z,a,score};
+ }
+}
+if(!best)return false;
+
+
+  const g=new THREE.Group();
+  g.position.set(best.x,0,best.z);
+  g.rotation.y=Math.atan2(-Math.cos(best.a),-Math.sin(best.a));
+  natureRoot048.add(g);
+  g.name="天然岩石泉源";
+
+  const fallHeight=3.7+random048()*1.1;
+
+  for(let i=0;i<17;i++){
+   const x=(random048()-.5)*5.6;
+   const z=-1-random048()*2.1;
+   const h=1.2+random048()*2.7;
+   const rock=object048(g,geometry048.gem,
+    [0x687876,0x596c67,0x74817b][i%3],
+    x,h*.34,z,
+    .85+random048()*1.2,h*.88,.9+random048()*.9
+   );
+   rock.rotation.y=random048()*Math.PI;
+   rock.rotation.z=(random048()-.5)*.3;
+  }
+
+  object048(g,geometry048.gem,0x647872,
+   0,fallHeight*.43,-1.13,2.13,fallHeight*.63,1.58);
+
+  box048(g,0,fallHeight-.15,-.65,2.95,.27,1.88,0x659797);
+
+  const streams=[];
+  for(let i=0;i<11;i++){
+   const x=(i-5)*.228;
+   const height=fallHeight+random048()*.12;
+   const strip=object048(g,geometry048.cube,
+    i%3===0?waterfallLight048:waterfallMat048,
+    x,height*.5,.29+random048()*.1,
+    .241,height,.19+random048()*.13);
+   strip.rotation.x=-.042;
+
+   const line=object048(g,geometry048.cube,
+    waterfallLight048,x,height*.72,.51,.065,.57,.035);
+
+   streams.push({line,offset:random048(),height});
+  }
+
+  const foam=[];
+  for(let i=0;i<20;i++){
+   const o=object048(g,geometry048.gem,foamMat048,
+    (random048()-.5)*3,.13,.5+random048(),
+    .22+random048()*.28,.1+random048()*.11,.3);
+   foam.push(o);
+  }
+
+  const splash=[];
+  for(let i=0;i<25;i++){
+   const o=object048(g,geometry048.drop,foamMat048,
+    0,0,0,.041,.055,.041);
+   splash.push({
+    o,offset:random048(),x:(random048()-.5)*2.5,
+    dx:(random048()-.5)*.8,
+    dz:.4+random048()*.9,
+    height:.2+random048()*.67
+   });
+  }
+
+  const rings=[];
+  for(let i=0;i<3;i++){
+   const mat=new THREE.MeshBasicMaterial({
+    color:0xc0edf0,transparent:true,opacity:.5,
+    side:THREE.DoubleSide,depthWrite:false
+   });
+   const o=new THREE.Mesh(geometry048.ring,mat);
+   o.rotation.x=-Math.PI/2;
+   o.position.set(0,.09,.97);
+   g.add(o);rings.push(o);
+  }
+
+  nature048.waterfalls.push({g,streams,foam,splash,rings});
+  return true;
+ }

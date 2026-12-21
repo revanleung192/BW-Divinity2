@@ -1,0 +1,13 @@
+Function: newForest051G2
+File ID: newForest051G2
+Kind: FunctionDeclaration
+Lines: 14957-14967
+Parent: startDivinity
+Bytes: 181
+Parts: 1
+
+Direct call names:
+durationForest051G2
+
+Possible callers by name:
+syncForest051G2

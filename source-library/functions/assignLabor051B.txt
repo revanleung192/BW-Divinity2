@@ -1,0 +1,53 @@
+function assignLabor051B(p){
+if(p?.agent?.leisure051G5)return;
+
+if(mealBusy051G4(p))return;
+
+if(lockHome051G3(p))return;
+
+  const a=p.agent;
+  if(p.job!==0&&p.job!==1)return;
+  if(a.grabbed046||a.recovering047)return;
+  if(Number.isFinite(a.health)&&a.health<=0)return;
+  if(p.energy<22||p.hunger<20)return;
+  if(labor051B.workers.has(p)||logistics051A.workers.has(p))return;
+
+  const h=hour051();
+  if(!((h>=7&&h<12)||(h>=13&&h<17)))return;
+
+  const loose=looseCrops046.filter(o=>
+   !o.flower048&&!o.wood051B&&!o.resource051C&&owner051A(o)===p.tribe
+  ).length;
+
+  if(p.job===0&&(loose>=24||!logistics051A.depots[p.tribe]))return;
+
+  const options=p.job===0?findFarmWork051B(p):findWoodWork051B(p);
+
+  for(const task of options.slice(0,2)){
+   if(labor051B.budget<=0)return;
+   labor051B.budget--;
+
+   const reach=task.kind==="wood"?
+    Math.max(1.18,(task.object.r||.45)+.73):1.25;
+
+   const path=route051A(a,task,reach);
+   if(!path){wfRemember(wfLaborFailures,p,task.key);continue;}
+
+   task.reach=reach;
+   task.path=path;
+   task.phase="travel";
+   task.work=0;
+   task.elapsed=0;
+   task.hit=0;
+   task.blocked=0;
+   task.baseRotation=a.g.rotation.clone();
+
+   labor051B.claims.add(task.key);
+   labor051B.workers.set(p,task);
+
+   a.path=[];
+   a.target=null;
+   a.wait=0;
+   return;
+  }
+ }

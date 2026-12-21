@@ -1,0 +1,35 @@
+function createInfo091(){
+ if(!ui.panel||ui.info091)return;
+ const box=document.createElement("div");
+ box.style.cssText="margin:10px 0;padding:11px;background:linear-gradient(135deg,#254b40,#102b30);border:1px solid #8eac7855;border-radius:10px;color:#dce9db";
+ function row(label){
+  const r=document.createElement("div");
+  r.style.cssText="display:flex;justify-content:space-between;gap:6px;font-size:12px;margin:5px 0";
+  const a=document.createElement("span");
+  const b=document.createElement("strong");
+  a.textContent=label;b.style.color="#f0d59f";b.textContent="—";
+  r.append(a,b);box.append(r);return b;
+ }
+ const pop=row("👥 文明人口");
+ const houses=row("🏠 正式住宅");
+ const beds=row("🛏️ 人口／床位");
+ const usage=row("📊 住宅使用率");
+ const future=row("📋 待建床位");
+ const predicted=row("預計住宅使用率");
+ const border=document.createElement("div");
+ border.style.cssText="height:1px;background:#adc49933;margin:9px 0";
+ box.append(border);
+ const domain=row("🔵 神力限制");
+ domain.textContent="神力範圍";
+ const material=row("🪵 工地木材");
+ const track=document.createElement("div");
+ track.style.cssText="height:7px;border-radius:7px;overflow:hidden;background:#071c21;margin:7px 0";
+ const bar=document.createElement("div");
+ bar.style.cssText="height:100%;width:0;background:linear-gradient(90deg,#b58d55,#ecd394);transition:width .3s";
+ track.append(bar);box.append(track);
+ const supply=document.createElement("div");
+ supply.style.cssText="font-size:11px;color:#b0d9b2;margin-top:6px;overflow-wrap:anywhere";
+ box.append(supply);
+ ui.place.parentNode.insertBefore(box,ui.place);
+ ui.info091={box,pop,houses,beds,usage,future,predicted,material,bar,supply};
+}

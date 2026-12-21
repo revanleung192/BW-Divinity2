@@ -1,0 +1,15 @@
+Function: safeLanding047
+File ID: safeLanding047
+Kind: FunctionDeclaration
+Lines: 6374-6392
+Parent: startDivinity
+Bytes: 395
+Parts: 1
+
+Direct call names:
+.cos
+.sin
+canPlace046
+
+Possible callers by name:
+settle047

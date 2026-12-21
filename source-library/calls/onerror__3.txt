@@ -1,0 +1,13 @@
+Function: onerror
+File ID: onerror__3
+Kind: ArrowFunctionExpression
+Lines: 8969-8969
+Parent: anonymous_L8960
+Bytes: 52
+Parts: 1
+
+Direct call names:
+Error
+reject
+
+Possible callers by name:

@@ -1,0 +1,15 @@
+Function: cancelLeisure051G5
+File ID: cancelLeisure051G5
+Kind: FunctionDeclaration
+Lines: 17540-17546
+Parent: startDivinity
+Bytes: 155
+Parts: 1
+
+Direct call names:
+releaseLeisure051G5
+stopSession051G5
+
+Possible callers by name:
+startGrab046
+updateLeisure051G5

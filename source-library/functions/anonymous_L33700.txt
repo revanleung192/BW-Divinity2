@@ -1,0 +1,1 @@
+()=>ledgerClose055E(e,tribe,day)

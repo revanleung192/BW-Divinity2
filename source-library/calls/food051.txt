@@ -1,0 +1,23 @@
+Function: food051
+File ID: food051
+Kind: FunctionDeclaration
+Lines: 9443-9446
+Parent: startDivinity
+Bytes: 104
+Parts: 1
+
+Direct call names:
+Number
+
+Possible callers by name:
+chooseMeal051G4
+eat051
+issueMeal051G4
+normalizeFish051D
+refreshStore051D
+renderMeals051G4
+renderOwnCivilization051A
+resourceEconomy055C
+storageStats051D
+takeFamilyFood055C
+withdrawStore051D

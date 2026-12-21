@@ -1,0 +1,12 @@
+Function: anonymous_L32711
+File ID: anonymous_L32711
+Kind: ArrowFunctionExpression
+Lines: 32711-32713
+Parent: moveIndependent054H
+Bytes: 71
+Parts: 1
+
+Direct call names:
+freeBed054H
+
+Possible callers by name:

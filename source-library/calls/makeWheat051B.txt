@@ -1,0 +1,17 @@
+Function: makeWheat051B
+File ID: makeWheat051B
+Kind: FunctionDeclaration
+Lines: 11648-11677
+Parent: startDivinity
+Bytes: 659
+Parts: 1
+
+Direct call names:
+.add
+.push
+.set
+terrain
+
+Possible callers by name:
+completeLabor051B
+withdrawStore051D

@@ -1,0 +1,17 @@
+Function: syncHomes051G6A
+File ID: syncHomes051G6A
+Kind: FunctionDeclaration
+Lines: 18443-18464
+Parent: startDivinity
+Bytes: 399
+Parts: 1
+
+Direct call names:
+.forEach
+.map
+.values
+disposeHomeEnvironment051G6A
+
+Possible callers by name:
+resetVillage051G6
+updateVillage051G6

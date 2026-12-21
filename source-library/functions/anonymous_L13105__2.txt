@@ -1,0 +1,5 @@
+o=>({
+    kind:o.resource051C,
+    x:o.x,z:o.z,
+    rotation:o.g.rotation.y
+   })

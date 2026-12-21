@@ -1,0 +1,11 @@
+function notify(s){
+
+ $("msg").textContent=s;
+ $("msg").style.opacity=1;
+
+ clearTimeout(msgTimer);
+
+ msgTimer=setTimeout(()=>{
+  $("msg").style.opacity=0;
+ },2700);
+}

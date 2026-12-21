@@ -1,0 +1,8 @@
+p=>({
+    key:p.key,
+    energy:p.energy,
+    distance:p.distance,
+    active:p.active,
+    resting:p.resting,
+    history:p.history.map(h=>({at:h.at,text:h.text}))
+   })

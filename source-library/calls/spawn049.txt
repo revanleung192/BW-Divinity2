@@ -1,0 +1,30 @@
+Function: spawn049
+File ID: spawn049
+Kind: FunctionDeclaration
+Lines: 7616-7703
+Parent: startDivinity
+Bytes: 2382
+Parts: 1
+
+Direct call names:
+.add
+.cos
+.create
+.find
+.floor
+.max
+.push
+.set
+.sin
+.some
+.sqrt
+habitat049
+nearVillage
+nearby
+originalTerrain046
+rand049
+terrain
+waterDistance
+
+Possible callers by name:
+startDivinity

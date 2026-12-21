@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: prepare
+Parts: 2
+First: prepare.part001.txt
+Last: prepare.part002.txt
+Concatenate parts without inserting extra characters.

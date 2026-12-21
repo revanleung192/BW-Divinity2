@@ -1,0 +1,59 @@
+function settlementOverview053D(nodes,line,text){
+  const homes=home051G3.houses.filter(h=>h.tribe===0);
+  const added=homes.filter(h=>h.dynamic053C);
+
+  text("🏘️ 村莊發展","#e6ce98");
+
+  line("初始住宅",(homes.length-added.length)+" 座");
+  line("自主興建住宅",added.length+" 座");
+  line("空置住宅",homes.filter(h=>!h.residents.length).length+" 座");
+  line("住宅連接道路",settlement053D.counts[0]+" 條");
+
+  const pending=settlement053D.queue.filter(t=>t.tribe===0).length+
+   (settlement053D.active?.task.tribe===0?1:0);
+
+  if(pending)line("正在規劃道路",pending+" 條");
+
+  if(settlement053D.skipped[0]){
+   line("未能安全連接",settlement053D.skipped[0]+" 條");
+  }
+
+  if(settlement053D.errors[0]){
+   text("村莊環境提示："+settlement053D.errors[0],"#e7a881");
+  }
+
+  const details=document.createElement("details");
+  details.style.cssText=
+   "margin:8px 0;padding:9px;border:1px solid #a9bc8944;border-radius:9px";
+
+  const summary=document.createElement("summary");
+  summary.style.cssText="cursor:pointer;color:#e4c88c;font-size:12px";
+  summary.textContent="📜 文明建築歷史（"+added.length+"）";
+
+  details.appendChild(summary);
+
+  for(const h of added.slice().reverse()){
+   const record=document.createElement("div");
+
+   record.style.cssText=
+    "margin-top:8px;padding:8px;border-top:1px solid #acc6a733;color:#c5d9bd;font-size:11px;line-height:1.9;white-space:pre-line";
+
+   record.textContent=
+    "🏠 住宅 "+String(h.number).padStart(2,"0")+
+    "\n落成時間："+settlementTime053D(h.completedHour053D)+
+    "\n建築材料：12 木材"+
+    "\n新增床位："+h.capacity+
+    "　現有居民："+h.residents.length;
+
+   details.appendChild(record);
+  }
+
+  if(!added.length){
+   const empty=document.createElement("div");
+   empty.textContent="暫時沒有自主興建的住宅。";
+   empty.style.cssText="font-size:11px;color:#b9c9b3;padding:8px";
+   details.appendChild(empty);
+  }
+
+  nodes.push(details);
+ }

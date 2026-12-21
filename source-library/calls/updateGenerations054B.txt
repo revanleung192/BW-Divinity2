@@ -1,0 +1,22 @@
+Function: updateGenerations054B
+File ID: updateGenerations054B
+Kind: FunctionDeclaration
+Lines: 31107-31145
+Parent: startDivinity
+Bytes: 730
+Parts: 1
+
+Direct call names:
+.isFinite
+.min
+.warn
+String
+advanceCalendar054B
+getGeneration054B
+householdTick054B
+initializeLife054B
+socialTick054B
+updateHearts054B
+
+Possible callers by name:
+animate

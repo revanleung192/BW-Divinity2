@@ -1,0 +1,4 @@
+o=>{
+    const gap=kind==="cemetery"?3:2;
+    return Math.hypot(o.x-x,o.z-z)<o.r+r+gap;
+   }

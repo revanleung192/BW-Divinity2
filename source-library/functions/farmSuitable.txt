@@ -1,0 +1,17 @@
+function farmSuitable(x,z){
+  if(Math.abs(x)>HW-5||Math.abs(z)>HH-5)return false;
+  const h=terrain(x,z);
+  if(h<2||h>8)return false;
+  for(const dx of [-3.2,0,3.2]){
+   for(const dz of [-2.4,0,2.4]){
+    if(Math.abs(terrain(x+dx,z+dz)-h)>.25)return false;
+   }
+  }
+  if(nearby(x,z,8).some(o=>{
+   const dx=Math.max(0,Math.abs(o.x-x)-3.25);
+   const dz=Math.max(0,Math.abs(o.z-z)-2.4);
+   return Math.hypot(dx,dz)<o.r+.35;
+  }))return false;
+  if(farms.some(f=>Math.abs(f.x-x)<7.2&&Math.abs(f.z-z)<5.8))return false;
+  return true;
+ }

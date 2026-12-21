@@ -1,0 +1,9 @@
+function settlementTime053D(value){
+  if(!Number.isFinite(value))return "舊世界，時間未記錄";
+
+  const n=((value%24)+24)%24;
+  const minute=Math.floor(n*60);
+
+  return String(Math.floor(minute/60)).padStart(2,"0")+
+   ":"+String(minute%60).padStart(2,"0");
+ }

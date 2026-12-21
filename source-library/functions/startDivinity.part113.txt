@@ -1,0 +1,163 @@
+ole.warn("Reaction icon",e)}
+publishWitness052B(r,kind,delta);
+  return true;
+ }
+
+ function moodEmotion052(r){
+  const p=r.p,a=p.agent;
+  const [joy,fear,trust,thanks,anger,sad,safe]=r.values;
+
+  if(a.health<=0)return "失去活動能力";
+  if(a.grabbed046)return "😨 突然受驚";
+  if(a.recovering047)return "😵 跌倒恢復";
+  if(homeRecord051G3(p)?.inside)return "💤 熟睡";
+  if(fear>=80)return "😱 驚恐";
+  if(anger>=72)return "😡 憤怒";
+  if(fear>=55)return "😨 害怕";
+  if(p.hunger<20)return "🍞 飢餓";
+  if(p.energy<15)return "😴 疲倦";
+  if(sad>=58)return "😢 難過";
+  if(safe<30)return "😟 不安";
+
+  const social=leisure051G5.records.get(p)?.social??60;
+
+  if(social<20)return "😔 孤單";
+  if(thanks>=65&&trust>=50)return "🙏 感激";
+  if(joy>=85&&safe>=60)return "😄 非常開心";
+  if(joy>=70)return "😊 開心";
+  if(joy>=55)return "🙂 滿足";
+
+  return "😐 平靜";
+ }
+
+ function opinionEmotion052(r){
+  const [joy,fear,trust,thanks,anger,sad,safe,faith]=r.values;
+
+  if(fear>=70&&trust<35)return "😨 畏懼神明";
+  if(anger>=65&&trust<40)return "😡 不滿神明";
+  if(trust>=80&&thanks>=45)return "❤️ 愛戴神明";
+  if(trust>=65&&fear<45)return "💙 信任神明";
+  if(faith>=75&&fear>=45)return "✨ 敬畏神明";
+  if(thanks>=50)return "🙏 感激神明";
+  if(trust<25)return "❔ 不信任神明";
+  if(fear>=40)return "😟 保持戒心";
+
+  return "😐 保持中立";
+ }
+
+ function emotionMeal052(p,fish,before){
+  const r=emotion052.records.get(p);
+  if(!r)return;
+
+  const emergency=before<20;
+
+  eventEmotion052(
+   r,"meal",
+   (fish?"🐟 吃完一條魚":"🍞 吃完一份穀物")+
+    (emergency?"，終於不再捱餓":""),
+   [(fish?5:3)+(emergency?4:0),0,0,0,0,emergency?-4:-1,0,0],
+   false,.25
+  );
+
+  r.hungry=p.hunger<20;
+ }
+
+ function emotionChat052(a,b,score){
+  for(const [x,y] of [[a,b],[b,a]]){
+   const r=emotion052.records.get(x.p);
+   if(!r||x.p.tribe!==y.p.tribe)continue;
+
+   const friend=score>=35;
+   const close=score>=60;
+
+   const gain=(close?7:friend?5:3)+
+    (x.trait===0?2:0)+(x.trait===3&&friend?2:0);
+
+   eventEmotion052(
+    r,"chat",
+    "👥 與"+(friend?"朋友":"村民")+
+     String(y.p.name||y.p.id).slice(0,50)+"聊天",
+    [gain,-.5,0,0,0,close?-5:-3,1,0],
+    false,.35
+   );
+  }
+ }
+
+ function emotionRest052(r,kind){
+  const e=emotion052.records.get(r.p);
+  if(!e)return;
+
+  if(kind==="walk"){
+   eventEmotion052(e,"walk","🚶 在村莊附近散步",
+    [r.trait===2?3:1,0,0,0,0,-.5,0,0],false,.5);
+  }
+
+  if(kind==="shade"){
+   eventEmotion052(e,"shade","🌳 在樹下乘涼",
+    [r.trait===5?5:2,-1,0,0,0,-1,1,0],false,.5);
+  }
+ }
+
+ function emotionGrab052(h){
+  if(!h||h.type!=="human")return;
+  const r=emotion052.byAgent.get(h.agent);
+
+  if(!r||r.held)return;
+  r.held=true;
+
+  h.emotionThrow052=false;
+
+  eventEmotion052(
+   r,"grab","🖐️ 突然被神之手拿起",
+   [0,3,0,0,0,0,-2,0]
+  );
+ }
+
+ function emotionRelease052(h,valid,cancel){
+  if(!h||h.type!=="human")return;
+
+  const r=emotion052.byAgent.get(h.agent);
+  if(!r||!r.held)return;
+
+  if(h.emotionThrow052)return;
+
+  r.held=false;
+
+  eventEmotion052(
+   r,"release",
+   valid&&!cancel?"🖐️ 神明將我安全放下":"🖐️ 回到原來的位置",
+   [0,-2,0,0,0,0,2,0]
+  );
+ }
+
+ function emotionLaunch052(f){
+  if(!f||f.h.type!=="human")return;
+
+  f.h.emotionThrow052=true;
+  f.emotionImpact052=0;
+  f.emotionFall052=0;
+  f.emotionHit052="";
+  f.emotionSettled052=false;
+ }
+
+ function emotionCollision052(f,o,dot){
+  if(f.h.type!=="human")return;
+
+  const speed=Math.abs(Number(dot)||0);
+
+  if(speed>(f.emotionImpact052||0)){
+   f.emotionImpact052=speed;
+
+   f.emotionHit052=o.type==="tree"?"樹木":
+    o.type==="rock"?"岩石":
+    o.type==="house"?"住宅":
+    o.type==="temple"?"神殿":"障礙物";
+  }
+ }
+
+ function emotionFall052(f,vy){
+  if(f.h.type!=="human")return;
+  f.emotionFall052=Math.max(f.emotionFall052||0,Math.abs(vy));
+ }
+
+ function emotionSettle052(

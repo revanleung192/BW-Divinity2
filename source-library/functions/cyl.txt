@@ -1,0 +1,7 @@
+function cyl(p,x,y,z,a,b,h,c,n=8){
+
+ return mesh(
+  new THREE.CylinderGeometry(a,b,h,n),
+  c,p,x,y,z
+ );
+}

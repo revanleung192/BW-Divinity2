@@ -1,0 +1,14 @@
+Function: hideHome051G3
+File ID: hideHome051G3
+Kind: FunctionDeclaration
+Lines: 15597-15618
+Parent: startDivinity
+Bytes: 407
+Parts: 1
+
+Direct call names:
+.get
+
+Possible callers by name:
+allocateHomes051G3
+updateHome051G3

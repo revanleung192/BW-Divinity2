@@ -1,0 +1,19 @@
+Function: quotaRestore056A
+File ID: quotaRestore056A
+Kind: FunctionDeclaration
+Lines: 34071-34087
+Parent: startDivinity
+Bytes: 420
+Parts: 1
+
+Direct call names:
+.getElementById
+.remove
+.slice
+getEconomy055C
+quotaClearTemps056A
+quotaState056A
+quotaValidate056A
+
+Possible callers by name:
+restoreEconomy055C

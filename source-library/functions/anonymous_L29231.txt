@@ -1,0 +1,2 @@
+h=>
+   h!==dest&&h.residents.length>=dest.residents.length+2

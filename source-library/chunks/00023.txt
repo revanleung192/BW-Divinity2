@@ -1,0 +1,157 @@
+
+  }
+  f.growth=.035;f.ripe=0;f.health=1;
+  refreshFarm(f);
+  if(manual){
+   particles(f.x,f.y+.9,f.z,0xf0d571,35);
+   notify("🌾 收割完成！糧食 +"+amount);
+  }
+  return true;
+ }
+
+ function updateFarms(dt){
+  farmTimer+=dt;
+  if(farmTimer<.5)return;
+  const step=farmTimer;farmTimer=0;
+    updateIrrigation046(step);
+  for(const f of farms){
+   f.water=Math.max(.15,f.water-step*.0035);
+   f.health=Math.min(1,f.health+step*.001);
+   if(f.growth<1){
+    f.growth=Math.min(1,f.growth+
+     step*(.0045+.0055*f.water)*(.4+.6*f.health));
+   }else{
+    f.ripe+=step;
+    if(f.ripe>=25)collectFarm(f);
+   }
+   refreshFarm(f);
+  }
+ }
+
+ function farmMiracle(p,n){
+  for(const f of farms){
+   if(dist(f,p)>8)continue;
+   if(n===1){
+    f.water=1;
+    f.growth=Math.min(1,f.growth+.16);
+   }else if(n===2){
+    f.growth=Math.min(1,f.growth+.36);
+   }else if(n===3){
+    f.health=1;
+   }else if(n===4){
+    f.health=Math.max(.15,f.health-.55);
+    f.growth=Math.max(.02,f.growth-.32);
+    f.ripe=0;
+   }
+   refreshFarm(f);
+  }
+ }
+
+ function farmAtPointer(p){
+  if(!p)return null;
+  return farms.find(f=>
+   Math.abs(p.x-f.x)<3.3&&
+   Math.abs(p.z-f.z)<2.5)||null;
+ }
+
+ function manualHarvest(){
+  if(state.paused)return;
+  const f=farmAtPointer(hasPointer?getGround():null);
+  if(!f){notify("🌾 請將滑鼠指向農田");return}
+  if(f.v.faction!=="player"){
+   notify("這不是你的農田");return;
+  }
+  if(!collectFarm(f,true)){
+   notify("🌱 作物生長中："+Math.floor(f.growth*100)+"%");
+  }
+ }
+
+ function createGodHand(){
+  const root=group();
+  root.visible=false;
+  const wrist=new THREE.Group();
+  root.add(wrist);
+  const skin=new THREE.MeshStandardMaterial({
+   color:0xffe2ad,roughness:.62,flatShading:true,
+   emissive:0x5a3614,emissiveIntensity:.22
+  });
+  const gold=new THREE.MeshStandardMaterial({
+   color:0xeac16e,metalness:.32,roughness:.4
+  });
+  const magic=new THREE.MeshBasicMaterial({
+   color:0xffda80
+  });
+  function ell(parent,x,y,z,w,h,d,m){
+   const o=mesh(new THREE.DodecahedronGeometry(1,0),
+     m,parent,x,y,z);
+   o.scale.set(w,h,d);
+   o.castShadow=false;
+   o.receiveShadow=false;
+   return o;
+  }
+  function joint(parent,x,y,z){
+   const p=new THREE.Group();
+   p.position.set(x,y,z);parent.add(p);return p;
+  }
+  ell(wrist,0,.8,0,.52,.62,.23,skin);
+  ell(wrist,0,1.22,0,.38,.35,.2,skin);
+  const bracelet=mesh(
+   new THREE.CylinderGeometry(.42,.46,.16,12),
+   gold,wrist,0,1.35,0
+  );
+  bracelet.scale.z=.64;
+  const crystal=mesh(
+   new THREE.OctahedronGeometry(.16),
+   magic,wrist,0,.86,.24
+  );
+  crystal.scale.y=1.36;
+  const fingers=[];
+  const lengths=[.67,.73,.64,.51];
+  for(let i=0;i<4;i++){
+   const x=(i-1.5)*.218;
+   const base=joint(wrist,x,.48,0);
+   const h=lengths[i];
+   ell(base,0,-h*.25,0,.118,h*.33,.115,skin);
+   const tip=joint(base,0,-h*.5,0);
+   ell(tip,0,-h*.25,0,.103,h*.32,.105,skin);
+   fingers.push({base,tip});
+  }
+  const thumb=joint(wrist,-.41,.89,0);
+  ell(thumb,0,-.18,0,.155,.3,.15,skin);
+  const thumbTip=joint(thumb,0,-.39,0);
+  ell(thumbTip,0,-.12,0,.123,.205,.12,skin);
+  const ring=mesh(
+   new THREE.TorusGeometry(.48,.019,6,40),
+   magic,wrist,0,1.46,0
+  );
+  ring.rotation.x=Math.PI/2;
+  const auraGeo=new THREE.BufferGeometry();
+  const pts=[];
+  for(let i=0;i<22;i++){
+   const a=i*TAU/22;
+   pts.push(Math.cos(a)*.39,1.4+(i%7)*.095,Math.sin(a)*.27);
+  }
+  auraGeo.setAttribute("position",
+    new THREE.Float32BufferAttribute(pts,3));
+  const aura=new THREE.Points(auraGeo,
+   new THREE.PointsMaterial({
+    color:0xffdc86,size:.055,transparent:true,opacity:.72,
+    depthWrite:false
+   }));
+  wrist.add(aura);
+  root.traverse(o=>{
+   if(o.isMesh){o.castShadow=false;o.receiveShadow=false}
+  });
+  return {root,wrist,skin,magic,crystal,fingers,
+    thumb,thumbTip,ring,aura};
+ }
+
+ const godHand=createGodHand();
+ let showHand=true;
+ let handPress=0;
+ let petMotion=0;
+ const handTarget=new THREE.Vector3();
+
+ function updateHand(dt){
+ const h=godHand;
+ const visible=showHand&&hasPointer&&mousePoint&&

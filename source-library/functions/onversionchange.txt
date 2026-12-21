@@ -1,0 +1,4 @@
+()=>{
+     db.close();
+     memory050.db=null;
+    }

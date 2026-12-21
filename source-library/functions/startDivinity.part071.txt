@@ -1,0 +1,141 @@
+}
+
+ 
+// DIVINITY_INTEGRATED_WORKFORCE_056C
+let wfLaborFailures=new WeakMap();
+let wfIndustryFailures=new WeakMap();
+let wfIndustrySites=new WeakMap();
+let wfLaborCursor=0;
+const wfBuilderRates=[0,1,1.8,2.4,2.8,3];
+
+function wfFailed(map,p,key){
+ const m=map.get(p);
+ if(!m)return false;
+ const t=m.get(key);
+ if(t===undefined)return false;
+ if(t<=labor051B.time){
+  m.delete(key);return false;
+ }
+ return true;
+}
+
+function wfRemember(map,p,key){
+ let m=map.get(p);
+ if(!m){
+  m=new Map();map.set(p,m);
+ }
+ for(const [k,t] of m){
+  if(t<=labor051B.time)m.delete(k);
+ }
+ m.set(key,labor051B.time+6);
+ if(m.size>32)m.delete(m.keys().next().value);
+}
+
+function wfPositions(tribe,kind,main){
+ const cached=wfIndustrySites.get(main);
+ if(cached&&cached.tribe===tribe&&cached.kind===kind)
+  return cached.slots;
+ const slots=[];
+ function accept(site,gap){
+  if(!site||!Number.isFinite(site.x)||!Number.isFinite(site.z))return;
+  if(Math.abs(site.x)>HW-4||Math.abs(site.z)>HH-4)return;
+  if(!suitable051C(site.x,site.z,tribe))return;
+  if(slots.some(o=>Math.hypot(o.x-site.x,o.z-site.z)<gap))return;
+  slots.push(site);
+ }
+
+ if(kind==="fish"){
+  if(main.water)accept(main,3);
+  const shore=searchShore051C(tribe,true)||[];
+  for(const s of shore){
+   if(slots.length>=12)break;
+   if(!s.water||terrain(s.water.x,s.water.z)>=-.48)continue;
+   accept(s,3);
+  }
+ }else{
+  const ex=main.entranceX,ez=main.entranceZ;
+  const dx=main.dx,dz=main.dz;
+  const size=Math.hypot(dx,dz);
+  if([ex,ez,dx,dz,size].every(Number.isFinite)&&size>.8){
+   const fx=-dx/size,fz=-dz/size;
+   const sx=-dz/size,sz=dx/size;
+   const points=[
+    [-2.9,1.75],[2.9,1.75],
+    [-2.9,3.5],[2.9,3.5],
+    [-1.25,4.35],[1.25,4.35],
+    [-4.65,2.25],[4.65,2.25],
+    [-4.65,4.05],[4.65,4.05],
+    [-2.9,5.25],[2.9,5.25],
+    [-1.25,6.05],[1.25,6.05]
+   ];
+   for(const [side,front] of points){
+    if(slots.length>=10)break;
+    const x=ex+fx*front+sx*side;
+    const z=ez+fz*front+sz*side;
+    const y=terrain(x,z);
+    if(!Number.isFinite(y)||Math.abs(y-terrain(ex,ez))>1.8)continue;
+    if(!walkable051A(x,z,.42))continue;
+    if([[.3,0],[-.3,0],[0,.3],[0,-.3]].some(([u,v])=>
+     Math.abs(terrain(x+u,z+v)-y)>.38))continue;
+    accept({x,z,y,dx,dz,entranceX:ex,entranceZ:ez},1.6);
+   }
+  }
+  if(!slots.length&&walkable051A(main.x,main.z,.32)&&
+     owner051A(main)===tribe)slots.push(main);
+ }
+ wfIndustrySites.set(main,{tribe,kind,slots});
+ return slots;
+}
+
+function wfAssignIndustry(p,kind,main,pending){
+if(kind!=="fish"||p.job!==3)return;
+
+ const a=p.agent,tribe=p.tribe;
+ let current=0;
+ for(const [other,t] of industry051C.workers){
+  if(other.tribe===tribe&&t.kind===kind)current++;
+ }
+ if(pending+current>=12)return;
+ if(kind==="stone"&&industry051C.reserves[tribe]<=current)return;
+ if(industry051C.budget<=0)return;
+ const slots=wfPositions(tribe,kind,main);
+ const options=slots.map((site,i)=>({
+  site,key:kind+":"+tribe+":"+i,
+  d:Math.hypot(a.x-site.x,a.z-site.z)
+ })).filter(o=>
+  !industry051C.claims.has(o.key)&&
+  !wfFailed(wfIndustryFailures,p,o.key)&&
+  suitable051C(o.site.x,o.site.z,tribe)
+ ).sort((a,b)=>a.d-b.d);
+
+ let attempts=0;
+ for(const o of options){
+  if(attempts>=2||industry051C.budget<=0)return;
+  const site=o.site;
+  if(agents.some(b=>b!==a&&!b.grabbed046&&!b.sleeping051G3&&
+   Math.hypot(b.x-site.x,b.z-site.z)<.5))continue;
+  const reach=kind==="stone"?.58:.72;
+  attempts++;
+  industry051C.budget--;
+  const path=route051A(a,site,reach);
+  if(!path){
+   wfRemember(wfIndustryFailures,p,o.key);
+   continue;
+  }
+  const task={
+   kind,site,key:o.key,path,reach,
+   phase:"travel",elapsed:0,work:0,effect:0,blocked:0,
+   rotation:a.g.rotation.clone(),line:null,float:null,
+   wfMain:main,wfTribe:tribe
+  };
+  industry051C.workers.set(p,task);
+  industry051C.claims.add(o.key);
+  a.path=[];a.target=null;a.wait=0;
+  return;
+ }
+}
+
+function wfOverview(){
+ const counts=Array.from({length:4},()=>({total:0,work:0,travel:0}));
+ for(const p of civ051.people){
+  if(p.tribe!==0||!Number.isInteger(p.job

@@ -1,0 +1,11 @@
+Function: anonymous_L9969
+File ID: anonymous_L9969
+Kind: ArrowFunctionExpression
+Lines: 9969-9976
+Parent: nativeSnapshot100B05
+Bytes: 124
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

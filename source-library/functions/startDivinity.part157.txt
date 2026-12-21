@@ -1,0 +1,103 @@
+  latch=decision.latch;
+  return decision.blocked;
+ }
+ function pauseAuto(t){
+  if(!opt.housing||!manual||t!==0)return false;
+  try{
+   return !expansion053.plans[0]&&!supply053A.sites[0]&&!build053B.projects[0];
+  }catch(e){return false}
+ }
+ function save(){
+  const old=core().readB05();
+  return normalize({
+   version:1,reserve:old.reserve,paused:old.paused,
+   buffer,manual,latch
+  },opt.housing);
+ }
+ function restore(data){
+  const d=normalize(data,opt.housing);
+  buffer=d.buffer;manual=d.manual;latch=d.latch;
+  lastReserve=d.reserve;
+  claims.clear();clock=0;acc=0;
+  core().writeB05(d);
+  refresh();
+ }
+ function button(parent,fn){
+  const b=document.createElement('button');
+  b.type='button';
+  b.style.cssText='display:block;width:100%;height:auto;margin:7px 0;padding:9px 8px;border:1px solid #50737e;border-radius:7px;background:#244550;color:#f2deaf;cursor:pointer;font:13px Microsoft JhengHei,sans-serif;line-height:1.5';
+  b.onclick=e=>{
+   e.stopPropagation();
+   try{fn();refresh()}catch(err){console.warn('DIVINITY B05',err)}
+  };
+  parent.append(b);
+  return b;
+ }
+ function mount(){
+  const panel=document.getElementById('divinityB04Panel');
+  if(!panel||document.getElementById('divinityB05Policies'))return;
+  const box=document.createElement('div');
+  box.id='divinityB05Policies';
+  box.style.cssText='margin-top:15px;border-top:1px solid #57717a;padding-top:13px';
+  const title=document.createElement('strong');
+  title.textContent='文明發展政策';
+  title.style.cssText='font-size:14px;color:#f0d190';
+  box.append(title);
+  bufferButton=button(box,()=>{
+   buffer=!buffer;latch=false;
+   core().refreshB05();
+  });
+  if(opt.housing){
+   housingButton=button(box,()=>{
+    manual=!manual;
+    core().refreshB05();
+   });
+  }
+  statusNode=document.createElement('div');
+  statusNode.style.cssText='font-size:12px;color:#a8d9c5;margin:9px 0;line-height:1.7';
+  estimateNode=document.createElement('div');
+  estimateNode.style.cssText='font-size:12px;color:#d9c79b;margin:8px 0;white-space:pre-line';
+  box.append(statusNode,estimateNode);
+  const note=document.createElement('div');
+  note.textContent='B05 · 政策隨文明存檔保存，交通預約不寫入世界存檔。';
+  note.style.cssText='font-size:11px;color:#8aafbe;padding-top:7px';
+  box.append(note);
+  for(const child of [...panel.children]){
+   if(child.children.length===0&&
+      (child.textContent.includes('政策於重新讀檔後重設')||
+       child.textContent.includes('V1.0.0 DEV B04 · Candidate')))
+    child.style.display='none';
+  }
+  panel.append(box);
+  refresh();
+ }
+ function refresh(){
+  if(!statusNode)return;
+  const p=core().readB05();
+  const wood=civ051.stocks?.[0]?.wood;
+  const cost=expansion053.types?.house?.wood;
+  const capacity=expansion053.types?.house?.capacity;
+  const available=Number.isFinite(wood)?Math.max(0,wood-p.reserve):null;
+  const possible=available!==null&&Number.isFinite(cost)&&cost>0?
+   Math.floor(available/cost):null;
+  bufferButton.textContent='自動供應緩衝：'+(buffer?'開啟':'關閉');
+  bufferButton.style.background=buffer?'#285944':'#244550';
+  if(housingButton){
+   housingButton.textContent='住宅模式：'+(manual?'神明規劃':'自主發展');
+   housingButton.style.background=manual?'#765b32':'#244550';
+  }
+  const state=economy(0,wood,p.reserve,p.paused,buffer,latch);
+  statusNode.textContent=p.paused?'建材供應已手動暫停':
+   state.blocked&&p.reserve>0?
+   '供應等待：木材達到 '+(p.reserve+(buffer&&state.latch?12:6))+' 後恢復':
+   '建材供應政策：允許原生派工';
+  estimateNode.textContent=
+   '可支配木材：'+(available??'—')+
+   '\n住宅材料上限估算：'+(possible??'—')+' 間'+
+   '\n相應床位上限估算：'+
+   (possible!==null&&Number.isFinite(capacity)?possible*capacity:'—')+
+   '\n（未扣除在途及已排隊工程的材料承諾）';
+ }
+ function release(p){if(p)claims.delete(p)}
+ function occupied(p,x,z){
+  if(!opt.traffic||!p?.agent||!Number.

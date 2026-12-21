@@ -1,0 +1,16 @@
+Function: rate051E
+File ID: rate051E
+Kind: FunctionDeclaration
+Lines: 13385-13396
+Parent: startDivinity
+Bytes: 329
+Parts: 1
+
+Direct call names:
+.max
+.min
+metric051E
+
+Possible callers by name:
+restoreGrowth051E
+updateGrowth051E

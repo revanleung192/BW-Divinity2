@@ -1,0 +1,24 @@
+Function: section
+File ID: section__6
+Kind: FunctionDeclaration
+Lines: 31352-31367
+Parent: overviewGenerations054B
+Bytes: 405
+Parts: 1
+
+Direct call names:
+.addEventListener
+.appendChild
+.has
+element
+
+Possible callers by name:
+memories
+overviewGenerations054B
+overviewLegacy054H
+overviewNewLife054E
+renderEmotions052
+renderHome051G3
+renderLeisure051G5
+renderMeals051G4
+renderVillage051G6

@@ -1,0 +1,139 @@
+
+  return true;
+}
+
+function ledgerCopy055E(r){
+  return {
+    day:r.day,partial:r.partial,
+    start:{...r.start},previous:{...r.previous},
+    incoming:{...r.incoming},outgoing:{...r.outgoing},
+    served:r.served,samples:r.samples
+  };
+}
+
+function ledgerObserve055E(e,tribe,day){
+  if(!e||!e.initialized||!Number.isSafeInteger(day))return null;
+  const base=e.baseline[tribe];
+  if(!base)return null;
+  const resources=resourceEconomy055C(tribe);
+  if(!["food","wood","stone"].every(k=>
+    Number.isFinite(resources[k])&&resources[k]>=0))return null;
+  if(!e.ledger055E)e.ledger055E=[null,null];
+  let r=e.ledger055E[tribe];
+  if(!r||r.day!==day){
+    r=ledgerEmpty055E(day,base,true);
+    e.ledger055E[tribe]=r;
+  }
+  const served=e.daily[tribe].served;
+  if(!Number.isSafeInteger(served)||served<r.served){
+    r=ledgerEmpty055E(day,base,true);
+    e.ledger055E[tribe]=r;
+  }
+  const meals=Math.max(0,served-r.served);
+  for(const key of ["food","wood","stone"]){
+    const change=resources[key]-r.previous[key]+
+      (key==="food"?meals:0);
+    if(change>0)r.incoming[key]+=change;
+    if(change<0)r.outgoing[key]-=change;
+    r.previous[key]=resources[key];
+  }
+  r.served=served;
+  r.samples++;
+  return r;
+}
+
+function ledgerSample055E(e){
+  if(!e||!e.initialized||!Number.isFinite(e.lastHour))return;
+  const day=Math.floor(e.lastHour/24);
+  for(let tribe=0;tribe<2;tribe++){
+    ledgerObserve055E(e,tribe,day);
+  }
+}
+
+function ledgerClose055E(e,tribe,day){
+  const r=ledgerObserve055E(e,tribe,day);
+  if(!r||!ledgerValid055E(r))return;
+  const list=e.history[tribe];
+  const item=list[list.length-1];
+  if(!item||item.day!==day)return;
+  if(item.served!==r.served)return;
+  for(const k of ["food","wood","stone"]){
+    if(Math.abs(item[k]-(r.previous[k]-r.start[k]))>.001)
+      return;
+  }
+  item.ledger055E=ledgerCopy055E(r);
+}
+
+function ledgerNext055E(e,tribe,day,end){
+  if(!e.ledger055E)e.ledger055E=[null,null];
+  e.ledger055E[tribe]=ledgerEmpty055E(day+1,end,false);
+}
+
+function ledgerSafe055E(e,fn){
+  try{
+    return fn();
+  }catch(err){
+    const message=String(err?.message||err);
+    if(e.ledgerError055E!==message){
+      console.warn("DIVINITY Ledger",err);
+    }
+    e.ledgerError055E=message;
+    return null;
+  }
+}
+
+function ledgerRestore055E(e,data){
+  e.ledger055E=[null,null];
+  for(let tribe=0;tribe<2;tribe++){
+    const list=e.history[tribe];
+    for(const entry of list){
+      const r=entry.ledger055E;
+      if(!r)continue;
+      if(!ledgerValid055E(r)||r.day!==entry.day||
+        r.served!==entry.served||
+        ["food","wood","stone"].some(k=>
+          Math.abs(entry[k]-(r.previous[k]-r.start[k]))>.001)){
+        delete entry.ledger055E;
+      }else{
+        entry.ledger055E=ledgerCopy055E(r);
+      }
+    }
+    const saved=data?.ledger055E?.[tribe];
+    if(ledgerValid055E(saved)&&
+      saved.day===Math.floor(e.lastHour/24)&&
+      saved.served===e.daily[tribe].served&&
+      ["food","wood","stone"].every(k=>
+        Math.abs(saved.start[k]-e.baseline[tribe][k])<.001)){
+      e.ledger055E[tribe]=ledgerCopy055E(saved);
+    }
+  }
+}
+
+function ledgerSnapshot055E(e){
+  return ledgerSafe055E(e,()=>{
+    ledgerSample055E(e);
+    return [0,1].map(tribe=>{
+      const r=e.ledger055E?.[tribe];
+      return ledgerValid055E(r)?ledgerCopy055E(r):null;
+    });
+  })||[null,null];
+}
+
+function ledgerPanel055E(root,fold,info,s,e){
+  const names={
+    food:"🌾 糧食",wood:"🪵 木材",stone:"🪨 石材"
+  };
+  const keys=["food","wood"];
+  const fmt=n=>Number.isFinite(n)?
+    String(Number(n.toFixed(2))):"—";
+  const sign=n=>(n>0?"+":"")+fmt(n);
+  const list=e.history[0];
+  const today=e.ledger055E?.[0];
+
+  function meter(parent,label,value,total,color){
+    const track=document.createElement("div");
+    track.style.cssText="background:#06151c;border-radius:5px;"+
+      "height:7px;overflow:hidden;margin:4px 3px 10px";
+    const fill=document.createElement("div");
+    const ratio=total>0?Math.min(1,Math.max(0,value/total)):0;
+    fill.style.

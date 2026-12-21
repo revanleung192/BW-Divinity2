@@ -1,0 +1,20 @@
+Function: plantTree
+File ID: plantTree
+Kind: FunctionDeclaration
+Lines: 1552-1583
+Parent: startDivinity
+Bytes: 441
+Parts: 1
+
+Direct call names:
+addObstacle
+blocked
+placeInstance
+random
+rnd
+terrain
+
+Possible callers by name:
+attemptSeed048
+cast
+ecoTree072

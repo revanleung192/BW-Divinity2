@@ -1,0 +1,42 @@
+function drawMap(){
+    if(!domain070.firstMap){
+     domain070.firstMap=true;
+     const home070=center070();
+     if(Math.hypot(focus.x-home070.x,focus.z-home070.z)>100&&
+        Math.hypot(focus.x+62,focus.z-36)<90){
+      focus.x=home070.x;
+      focus.z=home070.z;
+     }
+    }
+    updateDomain070();
+  
+
+ ctx.drawImage(mapBackground,0,0);
+ drawInfluenceMap071();
+ for(const f of farms){
+  ctx.fillStyle=f.growth>=1?"#ffda68":"#c5ab55";
+  ctx.fillRect(f.x+HW-2.5,f.z+HH-1.7,5,3.4);
+ }
+
+ for(let i=0;i<villages.length;i++){
+
+  const v=villages[i];
+
+  marker(
+   v.x,v.z,5,
+   v.faction==="player"?"#50caff":
+   v.faction==="enemy"?"#ef624b":"#ffedcb"
+  );
+ }
+
+ marker(beast.x,beast.z,4,"#ffe643");
+
+ ctx.strokeStyle="#ffffff";
+ ctx.lineWidth=1.5;
+
+ ctx.strokeRect(
+  focus.x+HW-distance*.35,
+  focus.z+HH-distance*.25,
+  distance*.7,distance*.5
+ );
+}

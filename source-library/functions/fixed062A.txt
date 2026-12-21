@@ -1,0 +1,8 @@
+function fixed062A(root){
+ root.userData.fixed=true;
+ root.userData.initialBuilding062A=true;
+ root.traverse(o=>{
+  if(o.isMesh)o.userData.fixed=true;
+ });
+ root.updateMatrixWorld(true);
+}

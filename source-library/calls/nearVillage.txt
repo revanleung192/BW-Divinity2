@@ -1,0 +1,16 @@
+Function: nearVillage
+File ID: nearVillage
+Kind: FunctionDeclaration
+Lines: 1298-1303
+Parent: startDivinity
+Bytes: 92
+Parts: 1
+
+Direct call names:
+.some
+
+Possible callers by name:
+ecoRock072
+ecoTree072
+spawn049
+startDivinity

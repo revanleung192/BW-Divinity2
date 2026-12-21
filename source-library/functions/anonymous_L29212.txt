@@ -1,0 +1,4 @@
+(u,v)=>
+    u.residents.length-v.residents.length||
+    Math.hypot(a.x-u.x,a.z-u.z)-
+    Math.hypot(a.x-v.x,a.z-v.z)

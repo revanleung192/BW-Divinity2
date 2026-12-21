@@ -1,0 +1,19 @@
+Function: group
+File ID: group
+Kind: FunctionDeclaration
+Lines: 823-828
+Parent: startDivinity
+Bytes: 74
+Parts: 1
+
+Direct call names:
+.add
+
+Possible callers by name:
+buildGecko052D
+createFarm
+createGodHand
+createVillager
+createWolf
+house
+temple

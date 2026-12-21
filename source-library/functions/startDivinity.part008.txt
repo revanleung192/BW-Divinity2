@@ -1,0 +1,231 @@
+ if(best!==-1)return best;
+ }
+
+ return -1;
+}
+
+function findPath(a,target){
+
+ pathSearches++;
+
+// V0.4.1 Dynamic obstacle avoidance
+
+const dynamicCells=new Set();
+
+if(a.recovering){
+
+ for(const other of agents){
+
+  if(other===a||other.grabbed046||other.sleeping051G3)continue;
+
+  if(dist(a,other)>12)continue;
+
+  const safeRadius=
+   a.radius+other.radius+.22;
+
+  const size=Math.ceil(safeRadius);
+
+  for(let dz=-size;dz<=size;dz++){
+
+   for(let dx=-size;dx<=size;dx++){
+
+    const x=Math.round(other.x)+dx;
+    const z=Math.round(other.z)+dz;
+
+    if(Math.hypot(
+     x-other.x,z-other.z
+    )<safeRadius){
+
+     dynamicCells.add(indexOf(x,z));
+    }
+   }
+  }
+ }
+}
+
+
+ const r=a.radius;
+ const start=nearestCell(a.x,a.z,r);
+ const end=nearestCell(target.x,target.z,r);
+
+ if(start===-1||end===-1)return [];
+
+ if(start===end)return [];
+
+ const stamp=++searchId;
+ const heap=new Heap();
+
+ const ex=cellX(end),ez=cellZ(end);
+
+ costGrid[start]=0;
+ visited[start]=stamp;
+ parentGrid[start]=-1;
+
+ heap.push(start,0);
+
+ let loops=0;
+
+ const directions=[
+  [1,0],[-1,0],[0,1],[0,-1],
+  [1,1],[-1,1],[1,-1],[-1,-1]
+ ];
+
+ while(heap.length&&loops++<25000){
+
+  const current=heap.pop();
+
+  if(closed[current]===stamp)continue;
+
+  closed[current]=stamp;
+
+  if(current===end){
+
+   const path=[];
+
+   let p=end;
+
+   while(p!==start&&p!==-1){
+
+    path.push({
+     x:cellX(p),
+     z:cellZ(p)
+    });
+
+    p=parentGrid[p];
+   }
+
+   path.reverse();
+
+   return path;
+  }
+
+  const x=cellX(current);
+  const z=cellZ(current);
+
+  for(const [dx,dz] of directions){
+
+   const nx=x+dx,nz=z+dz;
+
+   if(Math.abs(nx)>=HW||Math.abs(nz)>=HH)
+    continue;
+
+   const id=indexOf(nx,nz);
+
+if(dynamicCells.has(id)&&
+ id!==end&&id!==start)continue;
+
+
+   if(closed[id]===stamp||
+   clearance[id]<r+.15)continue;
+
+   const diagonal=dx!==0&&dz!==0;
+
+   if(diagonal){
+
+    if(clearance[indexOf(x+dx,z)]<r+.15||
+       clearance[indexOf(x,z+dz)]<r+.15)
+     continue;
+   }
+
+   const slope=Math.abs(
+    heightGrid[id]-heightGrid[current]
+   );
+
+   if(slope>(diagonal?1.15:.82))continue;
+
+   const cost=costGrid[current]+
+    (diagonal?1.4142:1)+slope*1.8;
+
+   if(visited[id]!==stamp||cost<costGrid[id]){
+
+    visited[id]=stamp;
+    parentGrid[id]=current;
+    costGrid[id]=cost;
+
+    const heuristic=Math.hypot(ex-nx,ez-nz);
+
+    heap.push(id,cost+heuristic);
+   }
+  }
+ }
+
+ return [];
+}
+
+// ==========================================
+// CREATURE AND VILLAGERS
+// ==========================================
+
+await loadStage(6,87);
+const agents=[];
+
+function makeAgent(g,x,z,radius,speed,type,home){
+
+ const id=nearestCell(x,z,radius);
+
+ if(id<0)return null;
+
+ x=cellX(id);
+ z=cellZ(id);
+
+ const a={
+  g,x,z,radius,speed,type,home,
+  path:[],target:null,
+  wait:rnd(0,5),
+  stuck:0,phase:rnd(0,TAU),
+  health:100,
+  legs:[]
+ };
+
+ g.position.set(x,terrain(x,z),z);
+
+ agents.push(a);
+
+ return a;
+}
+
+
+// MOONVEIL_ENGINE V0.4.9a
+function buildModelSystem(THREE){
+ const palette=new Map();
+ function mat(c){
+  if(c&&c.isMaterial)return c;
+  if(!palette.has(c)){
+   palette.set(c,new THREE.MeshStandardMaterial({
+    color:c,flatShading:true,roughness:.85
+   }));
+  }
+  return palette.get(c);
+ }
+ const sphere=new THREE.DodecahedronGeometry(1,0);
+ const cube=new THREE.BoxGeometry(1,1,1);
+ const cone=new THREE.ConeGeometry(1,1,6);
+ const oct=new THREE.OctahedronGeometry(1);
+ const cylinder=new THREE.CylinderGeometry(.85,1,1,7);
+ function node(p,x=0,y=0,z=0){
+  const o=new THREE.Group();
+  o.position.set(x,y,z);
+  p.add(o);
+  return o;
+ }
+ function shape(p,geo,x,y,z,w,h,d,c){
+  const o=new THREE.Mesh(geo,mat(c));
+  o.position.set(x,y,z);
+  o.scale.set(w,h,d);
+  o.castShadow=true;
+  o.receiveShadow=true;
+  p.add(o);
+  return o;
+ }
+ function el(p,x,y,z,w,h,d,c){
+  return shape(p,sphere,x,y,z,w,h,d,c);
+ }
+ function wolf(g){
+  const fur=0x748ba3;
+  const silver=0xa7bdcf;
+  const dark=0x40576f;
+  const white=0xe1edf2;
+  const black=0x182735;
+  const blue=new THREE.MeshStandardMaterial({
+   color:0x91ecff,emissive:0x208fc9,
+   emissiveInten

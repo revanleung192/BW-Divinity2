@@ -1,0 +1,8 @@
+function bondWitness052B(a,b){
+   if(!a||!b||a.tribe!==b.tribe)return 0;
+   const x=leisure051G5.records.get(a);
+   const y=leisure051G5.records.get(b);
+   if(!x||!y||x.id==null||y.id==null)return 0;
+   const n=score051G5(x.id,y.id);
+   return Number.isFinite(n)?Math.max(0,Math.min(100,n)):0;
+   }

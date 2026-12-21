@@ -1,0 +1,19 @@
+Function: anonymous_L4851
+File ID: anonymous_L4851
+Kind: ArrowFunctionExpression
+Lines: 4851-4942
+Parent: startDivinity
+Bytes: 1225
+Parts: 1
+
+Direct call names:
+$
+.includes
+.preventDefault
+Number
+manualHarvest
+notify
+selectPower
+visit
+
+Possible callers by name:

@@ -1,0 +1,7 @@
+function numeric050(obj,keys){
+  const output={};
+  for(const k of keys){
+   if(Number.isFinite(obj[k]))output[k]=obj[k];
+  }
+  return output;
+ }

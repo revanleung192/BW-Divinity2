@@ -1,0 +1,3 @@
+function inside(u,v){
+  return safeDomain(x+u*c+v*s,z-u*s+v*c);
+ }

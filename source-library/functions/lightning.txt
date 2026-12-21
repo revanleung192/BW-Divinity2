@@ -1,0 +1,36 @@
+function lightning(p){
+
+ const pts=[];
+
+ for(let i=0;i<=15;i++){
+
+  pts.push(new THREE.Vector3(
+   p.x+(i===15?0:rnd(-.7,.7)),
+   p.y+25-i*25/15,
+   p.z+(i===15?0:rnd(-.7,.7))
+  ));
+ }
+
+ const line=new THREE.Line(
+  new THREE.BufferGeometry().setFromPoints(pts),
+  new THREE.LineBasicMaterial({color:0xe6fbff})
+ );
+
+ scene.add(line);
+
+ const light=new THREE.PointLight(
+  0x95cbff,180,18
+ );
+
+ light.position.set(p.x,p.y+4,p.z);
+
+ scene.add(light);
+
+ setTimeout(()=>{
+
+  scene.remove(line,light);
+  line.geometry.dispose();
+  line.material.dispose();
+
+ },260);
+}

@@ -1,0 +1,13 @@
+Function: avg
+File ID: avg
+Kind: ArrowFunctionExpression
+Lines: 11458-11459
+Parent: renderOwnCivilization051A
+Bytes: 71
+Parts: 1
+
+Direct call names:
+.reduce
+
+Possible callers by name:
+renderOwnCivilization051A

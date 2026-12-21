@@ -1,0 +1,35 @@
+Function: updateIndustryWorker051C
+File ID: updateIndustryWorker051C
+Kind: FunctionDeclaration
+Lines: 12930-13095
+Parent: startDivinity
+Bytes: 3643
+Parts: 1
+
+Direct call names:
+.abs
+.atan2
+.copy
+.get
+.getWorldQuaternion
+.hypot
+.isFinite
+.max
+.min
+.set
+.shift
+.sin
+.some
+.updateMatrixWorld
+finishIndustry051C
+fishingVisual051C
+makeSpecial051C
+openDrop051B
+owner051A
+particles
+terrain
+walkable051A
+wfRemember
+
+Possible callers by name:
+updateIndustry051C

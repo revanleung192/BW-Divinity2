@@ -1,0 +1,53 @@
+function display062A(){
+ if(!document.body)return;
+ if(!village062A.panel){
+  const root=document.createElement("div");
+  root.id="divinityInitialVillage062A";
+  root.style.cssText="position:fixed;right:12px;top:145px;"+
+   "z-index:9450;background:#102932ee;"+
+   "border:1px solid #b99e64;border-radius:11px;"+
+   "color:#e5eddd;padding:9px;width:228px;"+
+   "max-height:42vh;overflow:auto;pointer-events:auto;"+
+   "font:12px/1.7 Microsoft JhengHei,sans-serif";
+  const head=document.createElement("button");
+  head.style.cssText="width:100%;padding:7px;color:#ecd29a";
+  head.textContent="🏘️ 初始村莊 · V0.6.2a ＋";
+  const info=document.createElement("div");
+  info.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0";
+  info.hidden=true;
+  head.onclick=()=>{
+   info.hidden=!info.hidden;
+   head.textContent="🏘️ 初始村莊 · V0.6.2a "+
+    (info.hidden?"＋":"－");
+   if(!info.hidden)display062A();
+  };
+  root.append(head,info);
+  for(const t of ["pointerdown","pointerup","mousedown",
+    "mouseup","click","wheel"])
+   root.addEventListener(t,e=>e.stopPropagation());
+  document.body.append(root);
+  village062A.panel={root,info};
+ }
+ const lines=["曙光文明 · 初始建築",""];
+ const list=[
+  ["建築廠","factory",village062A.factories[0]],
+  ["牧場","ranch",village058.ranches[0]],
+  ["墳場","cemetery",village061.cemeteries[0]]
+ ];
+ for(const [label,kind,r] of list){
+  if(r&&attached062A(r.root)){
+   lines.push("✓ "+label+" 已加入場景");
+   if(Number.isFinite(r.x)&&Number.isFinite(r.z))
+    lines.push("   "+r.x.toFixed(1)+", "+r.z.toFixed(1));
+   if(kind==="ranch"&&Array.isArray(r.animals)){
+    const cows=r.animals.filter(a=>a.kind==="cow").length;
+    const sheep=r.animals.filter(a=>a.kind==="sheep").length;
+    lines.push("   牛 "+cows+"　羊 "+sheep);
+   }
+  }else{
+   lines.push("✗ "+label+"："+(
+    village062A.errors[0].get(kind)||"未建立"));
+  }
+ }
+ village062A.panel.info.textContent=lines.join("\n");
+}

@@ -1,0 +1,19 @@
+Function: ledgerValid055E
+File ID: ledgerValid055E
+Kind: FunctionDeclaration
+Lines: 33354-33376
+Parent: startDivinity
+Bytes: 823
+Parts: 1
+
+Direct call names:
+.abs
+.isFinite
+.isSafeInteger
+.max
+
+Possible callers by name:
+anonymous_L33488
+ledgerClose055E
+ledgerPanel055E
+ledgerRestore055E

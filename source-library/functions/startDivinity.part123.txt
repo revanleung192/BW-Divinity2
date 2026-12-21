@@ -1,0 +1,165 @@
+wsPage:0
+ };
+
+ const witnessDefs052B={
+  heal:{label:"治療",radius:16,delta:[2,0,3,4,0,0,2,1]},
+  thunder:{label:"以雷電傷害",radius:24,delta:[-4,10,-6,0,5,3,-7,1]},
+  throw:{label:"拋擲",radius:19,delta:[-3,8,-5,0,4,2,-5,0]}
+ };
+
+ function witnessRecord052B(p){
+  let r=witness052B.records.get(p);
+  if(!r){
+   r={known:new Map(),news:[]};
+   witness052B.records.set(p,r);
+  }
+  return r;
+ }
+
+ function witnessName052B(p,viewer){
+  if(!p)return "一名村民";
+  if(viewer&&p.tribe!==viewer.tribe)return "另一部族的村民";
+  return String(p.name||("村民 "+p.id)).slice(0,50);
+ }
+
+ function bondWitness052B(a,b){
+   if(!a||!b||a.tribe!==b.tribe)return 0;
+   const x=leisure051G5.records.get(a);
+   const y=leisure051G5.records.get(b);
+   if(!x||!y||x.id==null||y.id==null)return 0;
+   const n=score051G5(x.id,y.id);
+   return Number.isFinite(n)?Math.max(0,Math.min(100,n)):0;
+   }
+
+ function friendWeight052B(score){
+  return score>=80?1.7:
+   score>=60?1.45:
+   score>=35?1.2:
+   score>=20?1:
+   score>=10?.8:.65;
+ }
+
+ function awakeWitness052B(p){
+  const a=p?.agent;
+
+  return !!(a&&a.g&&a.g.visible&&
+   a.health>0&&!a.grabbed046&&!a.recovering047&&
+   !a.sleeping051G3&&!homeRecord051G3(p)?.inside);
+ }
+
+ const witnessRay052B=new THREE.Raycaster();
+ const witnessA052B=new THREE.Vector3();
+ const witnessB052B=new THREE.Vector3();
+ const witnessDir052B=new THREE.Vector3();
+
+ function lineWitness052B(a,b){
+  a.agent.g.getWorldPosition(witnessA052B);
+  b.agent.g.getWorldPosition(witnessB052B);
+
+  witnessA052B.y+=1.25;
+  witnessB052B.y+=1.05;
+
+  witnessDir052B.subVectors(witnessB052B,witnessA052B);
+  const distance=witnessDir052B.length();
+
+  if(distance<1.2)return true;
+
+  witnessDir052B.normalize();
+  witnessRay052B.set(witnessA052B,witnessDir052B);
+  witnessRay052B.near=.38;
+  witnessRay052B.far=Math.max(.4,distance-.45);
+
+  const ignore=new Set(civ051.people.map(p=>p.agent.g));
+  ignore.add(iconRoot052A);
+  ignore.add(villageRoot051G6);
+
+  witness052B.visibleTest++;
+
+  const hits=witnessRay052B.intersectObjects(scene.children,true);
+
+  for(const hit of hits){
+   const mesh=hit.object;
+
+   if(!mesh.isMesh||mesh.isSprite||!mesh.visible)continue;
+
+   let root=mesh,skip=false;
+
+   while(root){
+    if(ignore.has(root)||root.visible===false){
+     skip=true;
+     break;
+    }
+    root=root.parent;
+   }
+
+   if(skip)continue;
+
+   const mat=Array.isArray(mesh.material)?
+    mesh.material[hit.face?.materialIndex||0]:mesh.material;
+
+   if(!mat||mat.visible===false||
+      mat.transparent&&mat.opacity<.86||
+      mat.depthWrite===false)continue;
+
+   const geo=mesh.geometry;
+
+   if(geo){
+    if(!geo.boundingBox)geo.computeBoundingBox();
+
+    if(geo.boundingBox){
+     const box=geo.boundingBox.clone().applyMatrix4(mesh.matrixWorld);
+     const size=box.getSize(new THREE.Vector3());
+
+     if(size.y<.65||Math.max(size.x,size.z)<.22)continue;
+    }
+   }
+
+   witness052B.blocked++;
+   return false;
+  }
+
+  return true;
+ }
+
+ function trimWitness052B(){
+  const now=emotion052.clock;
+
+  witness052B.events=witness052B.events.filter(e=>
+   now>=e.at&&now-e.at<=72
+  ).slice(-96);
+
+  const live=new Set(witness052B.events.map(e=>e.id));
+
+  for(const r of witness052B.records.values()){
+   for(const id of r.known.keys()){
+    if(!live.has(id))r.known.delete(id);
+   }
+  }
+ }
+
+ function receiveWitness052B(p,e,hops,from,distanceFactor=1){
+  const r=witnessRecord052B(p);
+  const emotion=emotion052.records.get(p);
+
+  if(!emotion||r.known.has(e.id)||p.id===e.subject)return false;
+
+  const subject=civ051.people.find(x=>x.id===e.subject);
+  const definition=witnessDefs052B[e.kind];
+
+  if(!subject||!definition)return false;
+
+  const friend=bondWitness052B(p,subject);
+  const relation=friendWeight052B(friend);
+
+  const social=from?
+   .75+.25*Math.min(1,bondWitness052B(p,from)/60):1;
+
+  const weight=Math.min(1.7,
+   relation*e.scale*Math.pow(.55,hops)*distanceFactor*social
+  );
+
+  const changes=[];
+
+  for(let i=0;i<8;i++){
+   const before=emotion.values[i];
+   cons

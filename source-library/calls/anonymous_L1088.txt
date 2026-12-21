@@ -1,0 +1,11 @@
+Function: anonymous_L1088
+File ID: anonymous_L1088
+Kind: ArrowFunctionExpression
+Lines: 1088-1088
+Parent: prepareLots062A
+Bytes: 22
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

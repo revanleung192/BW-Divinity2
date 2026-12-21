@@ -1,0 +1,16 @@
+Function: findRivalTemple052D
+File ID: findRivalTemple052D
+Kind: FunctionDeclaration
+Lines: 22466-22485
+Parent: startDivinity
+Bytes: 532
+Parts: 1
+
+Direct call names:
+.filter
+.find
+.isFinite
+
+Possible callers by name:
+createRival052D
+restoreSacred052D

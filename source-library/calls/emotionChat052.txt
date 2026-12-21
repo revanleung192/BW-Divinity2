@@ -1,0 +1,16 @@
+Function: emotionChat052
+File ID: emotionChat052
+Kind: FunctionDeclaration
+Lines: 18878-18897
+Parent: startDivinity
+Bytes: 489
+Parts: 1
+
+Direct call names:
+.get
+.slice
+String
+eventEmotion052
+
+Possible callers by name:
+stopSession051G5

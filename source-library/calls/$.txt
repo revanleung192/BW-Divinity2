@@ -1,0 +1,20 @@
+Function: $
+File ID: $
+Kind: ArrowFunctionExpression
+Lines: 690-690
+Parent: startDivinity
+Bytes: 31
+Parts: 1
+
+Direct call names:
+.getElementById
+
+Possible callers by name:
+anonymous_L3185
+anonymous_L4851
+anonymous_L839
+notify
+onclick__4
+selectPower
+startDivinity
+updateHUD

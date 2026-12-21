@@ -1,0 +1,12 @@
+Function: installSceneHook062A
+File ID: installSceneHook062A
+Kind: FunctionDeclaration
+Lines: 28538-28556
+Parent: startDivinity
+Bytes: 550
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+startDivinity

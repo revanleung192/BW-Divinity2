@@ -1,0 +1,6 @@
+f=>({
+    x:f.x,z:f.z,
+    growth:f.growth,health:f.health,
+    water:f.water,ripe:f.ripe,
+    picked:Array.from(f.picked046||[])
+   })

@@ -1,0 +1,243 @@
+);
+     }
+     for(const k of ["attention","lastMorning","lastHowl"]){
+      if(Number.isFinite(s[k]))mind[k]=s[k];
+     }
+    }
+  if(Array.isArray(d.farmData)){
+   for(const f of farms){
+    const item=d.farmData.find(k=>k&&
+     Number.isFinite(k.x)&&Number.isFinite(k.z)&&
+     Math.hypot(k.x-f.x,k.z-f.z)<.2);
+    if(!item)continue;
+    for(const k of ["growth","water","health","ripe"]){
+     if(Number.isFinite(item[k])){
+      f[k]=clamp(item[k],0,k==="ripe"?25:1);
+     }
+    }
+    refreshFarm(f);
+   }
+  }
+  if(Number.isFinite(d.enemyFood)){
+   foodByFaction.enemy=Math.max(0,d.enemyFood);
+  }
+  if(typeof d.showHand==="boolean")showHand=d.showHand;
+
+  for(const k of ["mana","love","moral","time","food"]){
+
+   if(Number.isFinite(d[k]))state[k]=d[k];
+  }
+
+  if(Number.isFinite(d.beastX)&&
+  Number.isFinite(d.beastZ)){
+
+   const p=nearestCell(
+    d.beastX,d.beastZ,beast.radius
+   );
+
+   if(p>=0){
+
+    const x=cellX(p),z=cellZ(p);
+
+    if(!agents.some(a=>
+     a!==beast&&Math.hypot(a.x-x,a.z-z)<
+     a.radius+beast.radius
+    )){
+
+     beast.x=x;
+     beast.z=z;
+
+     beast.g.position.set(x,terrain(x,z),z);
+    }
+   }
+  }
+
+  if(
+   Number.isFinite(d.focusX)&&
+   Number.isFinite(d.focusZ)
+  ){
+
+   focus.x=clamp(d.focusX,-HW,HW);
+   focus.z=clamp(d.focusZ,-HH,HH);
+  }
+
+  if(Number.isFinite(d.distance)){
+
+   distance=clamp(d.distance,7,390);
+  }
+
+  if(Number.isFinite(d.yaw)){
+
+   yaw=d.yaw;
+  }
+
+  if(Number.isFinite(d.pitch)){
+
+   pitch=clamp(d.pitch,.18,1.5);
+  }
+
+  state.mana=clamp(state.mana,0,100);
+
+  state.love=clamp(state.love,0,100);
+
+  state.moral=clamp(state.moral,-100,100);
+
+  state.food=Math.max(0,state.food);
+
+  state.time=Math.max(0,state.time);
+
+ }catch(e){
+
+  console.warn("存檔載入失敗",e);
+ }
+}
+
+$("save").onclick=()=>save(true);
+
+$("reset").onclick=()=>{
+
+ if(!confirm("確定重新開始？"))return;
+
+ try{
+  localStorage.removeItem(SAVEKEY);
+ }catch(e){}
+
+ location.reload();
+};
+
+// ==========================================
+// QUALITY OPTIONS
+// ==========================================
+
+$("quality").onclick=()=>{
+
+ state.quality=(state.quality+1)%3;
+
+ const q=state.quality;
+
+ renderer.setPixelRatio(
+  Math.min(devicePixelRatio,[.75,1,1.25][q])
+ );
+
+ renderer.shadowMap.enabled=q>0;
+
+ grass.visible=q>0;
+
+ grass.castShadow=false;
+
+ trunks.castShadow=q===2;
+ leaves.castShadow=q===2;
+ pines.castShadow=q===2;
+
+ scene.traverse(o=>{
+
+  if(o.material&&!Array.isArray(o.material))
+   o.material.needsUpdate=true;
+ });
+
+ $("quality").textContent=
+ "畫質："+["低","中","高"][q];
+
+ notify("畫質已切換為："+["低","中","高"][q]);
+};
+
+// ==========================================
+// KEYBOARD
+// ==========================================
+
+let villageIndex=0;
+
+window.addEventListener("keydown",e=>{
+
+ keys[e.code]=true;
+
+ if(["Tab","Space","F3","F4"].includes(e.code))
+  e.preventDefault();
+
+ if(e.repeat)return;
+
+ if(e.key>="1"&&e.key<="5")
+  selectPower(Number(e.key)-1);
+
+ switch(e.code){
+
+  
+
+  
+
+  
+
+  case "KeyV":
+   showHand=!showHand;
+   godHand.root.visible=false;
+   notify(showHand?"🖐️ 神之手已顯示":"神之手已隱藏");
+   break;
+
+  case "KeyE":
+   manualHarvest();
+   break;
+
+  
+
+  
+
+  case "KeyC":
+   visit(beast.x,beast.z,20);
+   break;
+
+  case "Home":
+   visit(-48,32,47);
+   break;
+
+  case "Tab":
+
+   villageIndex=(villageIndex+1)%villages.length;
+
+   const v=villages[villageIndex];
+
+   visit(v.x,v.z,40);
+
+   notify("🏘️ "+v.name);
+
+   break;
+
+  case "KeyH":
+
+   state.influence=!state.influence;
+
+   border.visible=state.influence;
+
+   break;
+
+  case "Space":
+
+   state.paused=!state.paused;
+
+   $("pause").style.display=
+    state.paused?"block":"none";
+
+   break;
+
+  case "F3":
+
+   state.showFPS=!state.showFPS;
+
+   $("debug").style.display=
+    state.showFPS?"block":"none";
+
+   break;
+
+  case "F4":
+
+   state.showBounds=!state.showBounds;
+
+   debugGroup.visible=state.showBounds;
+
+   notify(state.showBounds?
+    "碰撞顯示已開啟":"碰撞顯示已關閉");
+
+   break;
+ }
+});
+
+window.addEven

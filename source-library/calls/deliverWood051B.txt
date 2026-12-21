@@ -1,0 +1,20 @@
+Function: deliverWood051B
+File ID: deliverWood051B
+Kind: FunctionDeclaration
+Lines: 11798-11822
+Parent: startDivinity
+Bytes: 641
+Parts: 1
+
+Direct call names:
+.delete
+.indexOf
+.remove
+.splice
+.traverse
+handBusyItem051A
+particles
+updateWarehouses051B
+
+Possible callers by name:
+deliver051A

@@ -1,0 +1,20 @@
+Function: restoreEmotions052
+File ID: restoreEmotions052
+Kind: FunctionDeclaration
+Lines: 19294-19340
+Parent: startDivinity
+Bytes: 1061
+Parts: 1
+
+Direct call names:
+.clear
+.forEach
+Number
+hour051
+restoreFaith052C
+restoreWitness052B
+syncEmotion052
+validateEmotions052
+
+Possible callers by name:
+nativeRestore100B05

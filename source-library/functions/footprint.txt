@@ -1,0 +1,25 @@
+function footprint(x,z,angle){
+ if(!Number.isFinite(x)||!Number.isFinite(z)||
+    !Number.isFinite(angle))return false;
+ const c=Math.cos(angle),s=Math.sin(angle);
+ function inside(u,v){
+  return safeDomain(x+u*c+v*s,z-u*s+v*c);
+ }
+ if(!inside(0,0))return false;
+ for(let i=0;i<=12;i++){
+  const q=-2.45+4.9*i/12;
+  if(!inside(-2.45,q)||!inside(2.45,q)||
+     !inside(q,-2.45)||!inside(q,2.45))return false;
+ }
+ for(const u of [-1.8,-1.2,-.6,0,.6,1.2,1.8]){
+  for(const v of [-1.8,-1.2,-.6,0,.6,1.2,1.8]){
+   if(!inside(u,v))return false;
+  }
+ }
+ for(const d of [2.7,3,3.42,3.6,4.2,4.8]){
+  for(const side of [-.6,0,.6]){
+   if(!inside(side,d))return false;
+  }
+ }
+ return true;
+}

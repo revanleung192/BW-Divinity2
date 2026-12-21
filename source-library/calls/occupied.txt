@@ -1,0 +1,13 @@
+Function: occupied
+File ID: occupied
+Kind: FunctionDeclaration
+Lines: 25606-25622
+Parent: extensionB05
+Bytes: 549
+Parts: 1
+
+Direct call names:
+.hypot
+.isFinite
+
+Possible callers by name:

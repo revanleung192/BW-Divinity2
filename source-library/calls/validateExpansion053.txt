@@ -1,0 +1,17 @@
+Function: validateExpansion053
+File ID: validateExpansion053
+Kind: FunctionDeclaration
+Lines: 24280-24312
+Parent: startDivinity
+Bytes: 842
+Parts: 1
+
+Direct call names:
+.forEach
+.hypot
+.isArray
+fail
+
+Possible callers by name:
+restoreExpansion053
+validateCiv051

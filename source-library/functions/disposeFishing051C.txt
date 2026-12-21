@@ -1,0 +1,12 @@
+function disposeFishing051C(t){
+  if(t.line){
+   industryRoot051C.remove(t.line);
+   t.line.geometry.dispose();
+   t.line.material.dispose();
+   t.line=null;
+  }
+  if(t.float){
+   industryRoot051C.remove(t.float);
+   t.float=null;
+  }
+ }

@@ -1,0 +1,18 @@
+Function: consumeMeal055C
+File ID: consumeMeal055C
+Kind: FunctionDeclaration
+Lines: 33268-33290
+Parent: startDivinity
+Bytes: 464
+Parts: 1
+
+Direct call names:
+.floor
+.max
+.min
+getEconomy055C
+mealSlots055C
+takeFamilyFood055C
+
+Possible callers by name:
+processFood055C

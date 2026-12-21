@@ -1,0 +1,18 @@
+Function: checkMemories
+File ID: checkMemories
+Kind: FunctionDeclaration
+Lines: 19242-19259
+Parent: validateEmotions052
+Bytes: 698
+Parts: 1
+
+Direct call names:
+.every
+.includes
+.isArray
+.isInteger
+.isSafeInteger
+Error
+
+Possible callers by name:
+anonymous_L19261

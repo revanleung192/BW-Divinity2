@@ -1,0 +1,23 @@
+Function: createRanch058
+File ID: createRanch058
+Kind: FunctionDeclaration
+Lines: 27206-27381
+Parent: startDivinity
+Bytes: 5084
+Parts: 2
+
+Direct call names:
+.add
+.cos
+.floor
+.max
+.set
+.sin
+animal
+box
+fence
+ground
+
+Possible callers by name:
+ranch062A
+setupRanch059

@@ -1,0 +1,18 @@
+function placeInstance(
+ batch,x,y,z,sx,sy,sz,angle=0
+){
+
+ temporary.position.set(x,y,z);
+
+ temporary.scale.set(sx,sy,sz);
+
+ temporary.rotation.set(0,angle,0);
+
+ temporary.updateMatrix();
+
+ batch.setMatrixAt(
+  batch.count++,temporary.matrix
+ );
+
+ batch.instanceMatrix.needsUpdate=true;
+}

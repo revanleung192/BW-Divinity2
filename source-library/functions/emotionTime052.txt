@@ -1,0 +1,21 @@
+function emotionTime052(){
+  const h=((hour051()%24)+24)%24;
+  let day=emotion052.day;
+  let relative=true;
+
+  if(typeof mealDay051G4==="function"){
+   try{
+    const n=mealDay051G4();
+    if(Number.isSafeInteger(n)&&n>=0&&n<1e9){
+     day=n;
+     relative=false;
+    }
+   }catch(e){}
+  }
+
+  return {
+   day,
+   relative,
+   minute:Math.max(0,Math.min(1439,Math.floor(h*60)))
+  };
+ }

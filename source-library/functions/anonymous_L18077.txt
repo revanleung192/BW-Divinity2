@@ -1,0 +1,3 @@
+b=>({
+    a:b.a,b:b.b,value:b.value,chats:b.chats
+   })

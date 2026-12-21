@@ -1,0 +1,4 @@
+()=>{
+    if(d.open)g.open.add(id);
+    else g.open.delete(id);
+   }

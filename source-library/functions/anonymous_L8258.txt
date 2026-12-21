@@ -1,0 +1,9 @@
+()=>{
+   if(grab046.held||force047.flight){
+    slider.value=animalRatios049A[key];
+    return;
+   }
+   animalRatios049A[key]=Number(slider.value);
+   value.textContent=animalRatios049A[key]+"%";
+   applyWorldScale049A();
+  }

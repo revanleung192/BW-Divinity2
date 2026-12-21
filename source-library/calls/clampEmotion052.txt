@@ -1,0 +1,22 @@
+Function: clampEmotion052
+File ID: clampEmotion052
+Kind: FunctionDeclaration
+Lines: 18717-18719
+Parent: startDivinity
+Bytes: 90
+Parts: 1
+
+Direct call names:
+.isFinite
+.max
+.min
+
+Possible callers by name:
+anonymous_L19210
+approach
+bar__2
+eventEmotion052
+faithGoal052C
+personalFaith052C
+receiveWitness052B
+simulateEmotion052

@@ -1,0 +1,9 @@
+function block(t,wood,reserve,paused){
+  if(t!==0)return false;
+  if(reserve!==lastReserve){
+   latch=false;lastReserve=reserve;
+  }
+  const decision=economy(t,wood,reserve,paused,buffer,latch);
+  latch=decision.latch;
+  return decision.blocked;
+ }

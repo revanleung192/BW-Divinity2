@@ -1,0 +1,8 @@
+function material048(color){
+  if(!naturalMaterials048.has(color)){
+   naturalMaterials048.set(color,new THREE.MeshStandardMaterial({
+    color,roughness:.88,flatShading:true
+   }));
+  }
+  return naturalMaterials048.get(color);
+ }

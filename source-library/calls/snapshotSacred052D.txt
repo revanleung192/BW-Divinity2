@@ -1,0 +1,12 @@
+Function: snapshotSacred052D
+File ID: snapshotSacred052D
+Kind: FunctionDeclaration
+Lines: 22755-22768
+Parent: startDivinity
+Bytes: 209
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+snapshotFaith052C

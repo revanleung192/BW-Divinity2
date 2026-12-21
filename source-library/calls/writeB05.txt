@@ -1,0 +1,12 @@
+Function: writeB05
+File ID: writeB05
+Kind: FunctionExpression
+Lines: 25866-25866
+Parent: runtime100B04
+Bytes: 56
+Parts: 1
+
+Direct call names:
+refresh
+
+Possible callers by name:

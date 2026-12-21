@@ -1,0 +1,182 @@
+艾文","諾亞","伊恩","洛克","凱恩","雷恩","亞倫","米洛","奧斯","卡爾","羅恩"];
+
+  const index=Math.floor(seedLife054B(id,64)*names.length);
+
+  let value=names[index];
+
+  const w=lifeWorld054E();
+
+  if(w.children.some(c=>c.name===value)){
+   value+="·"+id;
+  }
+
+  return value;
+ }
+
+ function beginPregnancy054E(r,day){
+  const w=lifeWorld054E();
+
+  if(r.status!==2||!Number.isInteger(r.family))return;
+  if(day-r.since<3)return;
+
+  if(w.children.length+w.pregnancies.length>=128)return;
+  if(w.pregnancies.some(p=>p.family===r.family))return;
+  if(w.children.filter(c=>c.family===r.family).length+adultState056B().members.filter(p=>p.origin056B.family===r.family).length>=2)return;
+
+  const previous=w.lastBirth.get(r.family);
+
+  if(previous!==undefined&&day-previous<15)return;
+
+  const parents=familyParents054E(r);
+  if(!parents)return;
+
+  const {mother,father,tribe}=parents;
+
+  const m=lifeRecord054B(mother);
+  const f=lifeRecord054B(father);
+
+  const age=currentAge054B(m);
+
+  if(age<18||age>44||currentAge054B(f)<18||
+     r.friendship<75)return;
+
+  if(mother.hunger<40||father.hunger<40||
+     mother.energy<30||father.energy<30)return;
+
+  if(mother.agent?.health<=0||father.agent?.health<=0)return;
+
+  const h=household054E(mother,father);
+
+  if(!h||availableBed054E(h)<1)return;
+
+  const chance=seedLife054B(
+   r.family*104729+day,71
+  );
+
+  if(chance>.16)return;
+
+  w.pregnancies.push({
+   family:r.family,
+   tribe,
+   mother:mother.id,
+   father:father.id,
+   start:day,
+   due:day+8,
+   home:h.key
+  });
+
+  recordNewLife054E(
+   tribe,
+   "🤰 "+lifeName054B(mother)+" 與 "+
+   lifeName054B(father)+" 的家庭正在迎接新生命。",
+   [mother,father]
+  );
+ }
+
+ function birth054E(pregnancy,day){
+  const w=lifeWorld054E();
+
+  const mother=personLife054B(pregnancy.mother);
+  const father=personLife054B(pregnancy.father);
+
+  if(!mother||!father)return false;
+
+  const id=w.next++;
+  const sex=seedLife054B(id,85)<.5?"F":"M";
+
+  const occupations=[
+   "採集者","農夫","伐木工","採礦者","搬運工","建築工","祭司"
+  ];
+
+  const child={
+   id:"child-"+id,
+   serial:id,
+   family:pregnancy.family,
+   tribe:pregnancy.tribe,
+   mother:mother.id,
+   father:father.id,
+   name:childName054E(id,sex),
+   sex,
+   bornDay:day,
+   home:pregnancy.home,
+   aspiration:occupations[
+    Math.floor(seedLife054B(id,91)*occupations.length)
+   ]
+  };
+
+  w.children.push(child);
+  w.lastBirth.set(pregnancy.family,day);
+
+  recordNewLife054E(
+   child.tribe,
+   "👶 "+lifeName054B(mother)+" 與 "+
+   lifeName054B(father)+" 迎來了"+
+   (sex==="F"?"女兒":"兒子")+" "+child.name+"！",
+   [mother,father]
+  );
+
+  return true;
+ }
+
+ function processNewDay054E(day){
+  const w=lifeWorld054E();
+  const g=getGeneration054B();
+
+  for(let i=w.pregnancies.length-1;i>=0;i--){
+   const p=w.pregnancies[i];
+
+   if(day>=p.due&&birth054E(p,day)){
+    w.pregnancies.splice(i,1);
+   }
+  }
+
+  for(const c of w.children){
+   const days=day-c.bornDay;
+
+   if(days<=0||days>54||days%3!==0)continue;
+    const age=days/3;
+
+   if([3,7,13,18].includes(age)){
+    recordNewLife054E(
+     c.tribe,
+     (age===18?"🎓 ":"🎂 ")+c.name+
+     " 已滿 "+age+" 歲，進入"+stage054E(age)+"階段。"
+    );
+   }
+  }
+
+  for(const r of g.relations.values()){
+   beginPregnancy054E(r,day);
+  }
+ }
+
+ function syncFamilyHomes054E(){
+  const w=lifeWorld054E();
+
+  for(const item of [...w.children,...w.pregnancies]){
+if(item.id&&independent054H(item))continue;
+   const mother=personLife054B(item.mother);
+   const father=personLife054B(item.father);
+
+   if(!mother||!father)continue;
+
+   const target=household054E(mother,father);
+
+   if(!target||target.key===item.home)continue;
+
+   if(availableBed054E(target)>=1){
+    item.home=target.key;
+   }
+  }
+ }
+
+ function materialChild054E(color){
+  const w=lifeWorld054E();
+
+  if(!w.materials.has(color)){
+   w.materials.set(color,new THREE.MeshStandardMaterial({
+    color,roughness:.97,flatShading:true
+   }));
+  }
+
+  return w.mat

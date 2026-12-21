@@ -1,0 +1,11 @@
+Function: anonymous_L8424
+File ID: anonymous_L8424
+Kind: ArrowFunctionExpression
+Lines: 8424-8424
+Parent: packLoose050
+Bytes: 11
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

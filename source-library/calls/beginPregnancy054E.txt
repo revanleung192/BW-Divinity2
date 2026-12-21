@@ -1,0 +1,27 @@
+Function: beginPregnancy054E
+File ID: beginPregnancy054E
+Kind: FunctionDeclaration
+Lines: 31621-31679
+Parent: startDivinity
+Bytes: 1398
+Parts: 1
+
+Direct call names:
+.filter
+.get
+.isInteger
+.push
+.some
+adultState056B
+availableBed054E
+currentAge054B
+familyParents054E
+household054E
+lifeName054B
+lifeRecord054B
+lifeWorld054E
+recordNewLife054E
+seedLife054B
+
+Possible callers by name:
+processNewDay054E

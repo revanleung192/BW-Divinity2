@@ -1,0 +1,14 @@
+Function: ell
+File ID: ell
+Kind: FunctionDeclaration
+Lines: 4081-4088
+Parent: createGodHand
+Bytes: 199
+Parts: 1
+
+Direct call names:
+.set
+mesh
+
+Possible callers by name:
+createGodHand

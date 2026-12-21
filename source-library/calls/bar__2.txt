@@ -1,0 +1,17 @@
+Function: bar
+File ID: bar__2
+Kind: FunctionDeclaration
+Lines: 19378-19388
+Parent: renderEmotions052
+Bytes: 402
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+clampEmotion052
+
+Possible callers by name:
+anonymous_L19414
+renderEmotions052
+renderLeisure051G5

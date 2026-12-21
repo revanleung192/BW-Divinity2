@@ -1,0 +1,26 @@
+function emitDust053B(j){
+  if(dust053B.length>=28)return;
+
+  const a=j.p.agent;
+  const angle=a.g.rotation.y;
+
+  for(let i=0;i<3;i++){
+   if(dust053B.length>=28)break;
+
+   const m=new THREE.Mesh(dustGeo053B,dustMat053B);
+   const x=a.x+Math.sin(angle)*.70+(Math.random()-.5)*.34;
+   const z=a.z+Math.cos(angle)*.70+(Math.random()-.5)*.34;
+
+   m.position.set(x,terrain(x,z)+.18,z);
+   m.raycast=()=>{};
+
+   buildRoot053B.add(m);
+
+   dust053B.push({
+    m,age:0,
+    dx:(Math.random()-.5)*.45,
+    dz:(Math.random()-.5)*.45,
+    up:.40+Math.random()*.39
+   });
+  }
+ }

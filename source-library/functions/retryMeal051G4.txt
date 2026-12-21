@@ -1,0 +1,23 @@
+function retryMeal051G4(r){
+  r.reserved=false;
+  r.target=null;
+  r.route=[];
+  r.blocked=0;
+  r.attempts++;
+
+  if(r.held){
+   r.mode="eat";
+   r.clock=0;
+   return;
+  }
+
+  if(r.attempts>=5){
+   clearMeal051G4(r);
+   r.retry=5;
+   r.reason="暫時找不到取食路線";
+   return;
+  }
+
+  r.mode="retry";
+  r.clock=0;
+ }

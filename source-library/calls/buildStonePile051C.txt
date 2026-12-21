@@ -1,0 +1,12 @@
+Function: buildStonePile051C
+File ID: buildStonePile051C
+Kind: FunctionDeclaration
+Lines: 12702-12704
+Parent: startDivinity
+Bytes: 45
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+startDivinity

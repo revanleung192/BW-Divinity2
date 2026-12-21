@@ -1,0 +1,12 @@
+function syncDayFaith052C(){
+  const day=emotionTime052().day;
+
+  if(day===faith052C.day)return;
+
+  faith052C.day=day;
+
+  for(const f of faith052C.records.values()){
+   f.today=0;
+   f.todayMana=0;
+  }
+ }

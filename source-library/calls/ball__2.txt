@@ -1,0 +1,15 @@
+Function: ball
+File ID: ball__2
+Kind: FunctionDeclaration
+Lines: 2460-2462
+Parent: uprightModel
+Bytes: 71
+Parts: 1
+
+Direct call names:
+shape
+
+Possible callers by name:
+create
+makeReactionRig047
+uprightModel

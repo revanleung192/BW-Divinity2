@@ -1,0 +1,4 @@
+e=>{
+    e.stopPropagation();
+    if(e.key==="Escape")overlay.remove();
+  }

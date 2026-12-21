@@ -1,0 +1,22 @@
+Function: rebuildGrabIndex046
+File ID: rebuildGrabIndex046
+Kind: FunctionDeclaration
+Lines: 5326-5352
+Parent: startDivinity
+Bytes: 604
+Parts: 1
+
+Direct call names:
+.clear
+.computeBoundingSphere
+.get
+.set
+instancePos046
+key046
+
+Possible callers by name:
+applyWorld050
+attemptSeed048
+endGrab046
+grabTreeIndexUpdate046
+startDivinity

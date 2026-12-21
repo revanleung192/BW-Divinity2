@@ -1,0 +1,21 @@
+Function: updateEnvironment
+File ID: updateEnvironment
+Kind: FunctionDeclaration
+Lines: 5038-5084
+Parent: startDivinity
+Bytes: 837
+Parts: 1
+
+Direct call names:
+.computeVertexNormals
+.copy
+.cos
+.getX
+.getZ
+.lerp
+.setY
+.sin
+clamp
+
+Possible callers by name:
+animate

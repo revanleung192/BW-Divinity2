@@ -1,0 +1,18 @@
+Function: ageAtDay079
+File ID: ageAtDay079
+Kind: FunctionDeclaration
+Lines: 30312-30319
+Parent: startDivinity
+Bytes: 354
+Parts: 1
+
+Direct call names:
+.floor
+.isSafeInteger
+.max
+.min
+ageFromBirth079
+
+Possible callers by name:
+advanceCalendar054B
+currentAge054B

@@ -1,0 +1,11 @@
+Function: anonymous_L2623
+File ID: anonymous_L2623
+Kind: ArrowFunctionExpression
+Lines: 2623-2625
+Parent: update__2
+Bytes: 53
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

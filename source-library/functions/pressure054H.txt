@@ -1,0 +1,9 @@
+function pressure054H(population,beds){
+ const rate=beds?population/beds:population?Infinity:0;
+ return {
+  rate,
+  label:rate>=1?"🔴 住宅飽和":
+   rate>=.8?"🟠 需要住宅":
+   rate>=.6?"🟡 預備擴張":"🟢 住宅充裕"
+ };
+}

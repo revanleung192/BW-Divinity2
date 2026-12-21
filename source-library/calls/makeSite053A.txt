@@ -1,0 +1,13 @@
+Function: makeSite053A
+File ID: makeSite053A
+Kind: FunctionDeclaration
+Lines: 24429-24439
+Parent: startDivinity
+Bytes: 182
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+restoreSupply053A
+syncSupplySite053A

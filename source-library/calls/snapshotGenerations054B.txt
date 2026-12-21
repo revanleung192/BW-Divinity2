@@ -1,0 +1,20 @@
+Function: snapshotGenerations054B
+File ID: snapshotGenerations054B
+Kind: FunctionDeclaration
+Lines: 31147-31167
+Parent: startDivinity
+Bytes: 458
+Parts: 1
+
+Direct call names:
+.from
+.map
+.values
+getGeneration054B
+initializeLife054B
+
+Possible callers by name:
+nativeSnapshot100B05
+restoreEconomy055C
+restoreLegacy054H
+restoreNewLife054E

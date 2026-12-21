@@ -1,0 +1,29 @@
+function validateForest051G2(data){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.trees)||data.trees.length>20000||
+     !Array.isArray(data.restored)||data.restored.length!==2||
+     !data.restored.every(n=>Number.isSafeInteger(n)&&n>=0&&n<1e9)||
+     !Array.isArray(data.protection)||data.protection.length!==2||
+     !data.protection.every(n=>typeof n==="boolean")){
+   throw Error("森林再生存檔格式無效。");
+  }
+
+  const keys=new Set();
+
+  for(const r of data.trees){
+   if(!r||typeof r.key!=="string"||
+      !/^-?\d+:-?\d+$/.test(r.key)||r.key.length>50||
+      keys.has(r.key)||
+      !Number.isFinite(r.age)||r.age<0||r.age>1800.01||
+      !Number.isFinite(r.progress)||r.progress<0||r.progress>1||
+      !Number.isFinite(r.duration)||r.duration<1800||r.duration>7200||
+      (r.age<1799.99&&r.progress>.00001)){
+    throw Error("樹樁或樹苗生長資料無效。");
+   }
+
+   keys.add(r.key);
+  }
+  return true;
+ }

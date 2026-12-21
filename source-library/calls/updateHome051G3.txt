@@ -1,0 +1,34 @@
+Function: updateHome051G3
+File ID: updateHome051G3
+Kind: FunctionDeclaration
+Lines: 15895-16041
+Parent: startDivinity
+Bytes: 2925
+Parts: 1
+
+Direct call names:
+.atan2
+.from
+.hypot
+.isFinite
+.max
+.min
+.some
+.values
+String
+allocateHomes051G3
+currentNight051G3
+hasTask051G3
+hideHome051G3
+hour051
+mealBusy051G4
+mealRecord051G4
+planHome051G3
+resetPerson051G3
+retryHome051G3
+statusHome051G3
+unavailable051G3
+updateLights051G3
+
+Possible callers by name:
+animate

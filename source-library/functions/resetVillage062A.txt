@@ -1,0 +1,17 @@
+function resetVillage062A(){
+ for(const r of village062A.factories){
+  if(!r)continue;
+  if(r.root&&r.root.parent)r.root.parent.remove(r.root);
+  for(const g of r.geometries||[])g.dispose();
+  if(r.materials)
+   for(const m of r.materials.values())m.dispose();
+ }
+ village062A.factories=[null,null];
+ village062A.attempts=0;
+ village062A.complete=false;
+ village062A.busy=false;
+ village062A.nextCheck=0;
+ for(const m of village062A.errors)m.clear();
+ if(village062A.panel)village062A.panel.root.remove();
+ village062A.panel=null;
+}

@@ -1,0 +1,20 @@
+function roadEdge053D(a,b){
+  const d=Math.hypot(a.x-b.x,a.z-b.z);
+  const n=Math.max(1,Math.ceil(d/.36));
+  let previous=terrain(a.x,a.z);
+
+  for(let i=1;i<=n;i++){
+   const f=i/n;
+   const x=a.x+(b.x-a.x)*f;
+   const z=a.z+(b.z-a.z)*f;
+
+   if(!roadSafe053D(x,z))return false;
+
+   const y=terrain(x,z);
+
+   if(Math.abs(y-previous)>.22)return false;
+   previous=y;
+  }
+
+  return true;
+ }

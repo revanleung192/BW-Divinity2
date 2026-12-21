@@ -1,0 +1,5 @@
+function ready(){
+  return home051G3.ready&&
+    home051G3.records.size===civ051.people.length&&
+    !(typeof memory050!=="undefined"&&memory050?.open);
+ }

@@ -1,0 +1,18 @@
+Function: validateParents
+File ID: validateParents
+Kind: FunctionDeclaration
+Lines: 32225-32246
+Parent: validateNewLife054E
+Bytes: 640
+Parts: 1
+
+Direct call names:
+.get
+.has
+.includes
+.set
+.test
+fail
+
+Possible callers by name:
+validateNewLife054E

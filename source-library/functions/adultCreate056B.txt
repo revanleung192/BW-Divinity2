@@ -1,0 +1,46 @@
+function adultCreate056B(c,position,job){
+  const s=adultState056B();
+  const id=civ051.people.length;
+  if(id!==humans050.length+s.members.length)
+    throw Error("正式名冊與新世代名冊不同步。");
+  const v=villages051[c.tribe];
+  if(!v)throw Error("找不到所屬村莊。");
+  const before=agents.length;
+  let a=null,badge=null;
+  try{
+    a=createVillager(v);
+    if(!a||agents.length!==before+1||agents[before]!==a||
+       a.type!=="human"||!a.g)
+      throw Error("未能建立唯一正式村民模型。");
+    if(tribeOf051(a)!==c.tribe)
+      throw Error("新模型所屬村莊不符。");
+    restoreAgent050(a,position);
+    const template=civ051.people.find(p=>
+      p.tribe===c.tribe&&p.badge&&p.agent?.g
+    );
+    if(!template)throw Error("找不到職業標記模板。");
+    badge=template.badge.clone();
+    badge.material=badgeMaterials051[job];
+    badge.visible=false;
+    if(!template.badge.parent)throw Error("職業標記尚未初始化。");
+    template.badge.parent.add(badge);
+    const p={
+      agent:a,id,tribe:c.tribe,job,
+      name:c.name,hunger:80,energy:90,
+      activity:"成年生活",lastMeal:-1,
+      badge,height:template.height,
+      origin056B:{...c}
+    };
+    a.health=100;
+    civ051.people.push(p);
+    s.members.push(p);
+    return p;
+  }catch(e){
+    if(badge?.parent)badge.parent.remove(badge);
+    while(agents.length>before){
+      const x=agents.pop();
+      if(x?.g?.parent)x.g.parent.remove(x.g);
+    }
+    throw e;
+  }
+}

@@ -1,0 +1,5 @@
+(p,i)=>{
+   const r=old.get(p)||newMealRecord051G4(p,i);
+   next.set(p,r);
+   byAgent.set(p.agent,r);
+  }

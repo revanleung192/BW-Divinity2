@@ -1,0 +1,6 @@
+function toggle(){
+   const opening=panel.style.display==="none";
+   panel.style.display=opening?"block":"none";
+   if(!opening)closePlacement();
+   drawQueue();
+  }

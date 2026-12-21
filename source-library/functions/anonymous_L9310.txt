@@ -1,0 +1,17 @@
+e=>{
+  if(e.code==="KeyM"&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+   e.preventDefault();
+   e.stopImmediatePropagation();
+   if(memory050.open)closeMemory050();
+   else openMemory050();
+   return;
+  }
+
+  if(memory050.open){
+   if(e.code==="Escape"){
+    e.preventDefault();
+    closeMemory050();
+   }
+   e.stopImmediatePropagation();
+  }
+ }

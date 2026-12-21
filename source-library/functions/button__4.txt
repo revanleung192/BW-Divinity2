@@ -1,0 +1,9 @@
+function button(name,fn){
+    const b=document.createElement("button");
+    b.type="button";b.textContent=name;b.onclick=fn;
+    b.style.cssText=
+      "cursor:pointer;flex:1;padding:10px;border-radius:7px;"+
+      "background:#285045;border:1px solid #668e7b;color:#e0efe1;font-size:13px";
+    actions.appendChild(b);
+    return b;
+  }

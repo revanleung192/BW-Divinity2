@@ -1,0 +1,15 @@
+Function: clearSettlement053D
+File ID: clearSettlement053D
+Kind: FunctionDeclaration
+Lines: 30097-30108
+Parent: startDivinity
+Bytes: 304
+Parts: 1
+
+Direct call names:
+.dispose
+.remove
+.slice
+
+Possible callers by name:
+refreshSettlement053D

@@ -1,0 +1,17 @@
+Function: divinity100B05
+File ID: divinity100B05
+Kind: FunctionDeclaration
+Lines: 25487-25669
+Parent: startDivinity
+Bytes: 6787
+Parts: 2
+
+Direct call names:
+
+Possible callers by name:
+block__2
+diningPoint051G4
+restoreCiv051
+reviewExpansion053
+snapshotCiv051
+updateSupply053A

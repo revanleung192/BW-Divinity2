@@ -1,0 +1,3 @@
+([id,data])=>({
+      id,hops:data.hops
+     })

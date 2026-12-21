@@ -1,0 +1,13 @@
+Function: actionButton050
+File ID: actionButton050
+Kind: FunctionDeclaration
+Lines: 9118-9123
+Parent: startDivinity
+Bytes: 163
+Parts: 1
+
+Direct call names:
+.createElement
+
+Possible callers by name:
+refreshSlots050

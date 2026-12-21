@@ -1,0 +1,22 @@
+Function: restoreSupply053A
+File ID: restoreSupply053A
+Kind: FunctionDeclaration
+Lines: 26407-26459
+Parent: startDivinity
+Bytes: 1103
+Parts: 1
+
+Direct call names:
+.clear
+.from
+.keys
+cancelSupply053A
+drawMarker053
+makeSite053A
+refreshStore051D
+removeSupplyVisual053A
+syncSupplySite053A
+validateSupply053A
+
+Possible callers by name:
+nativeRestore100B05

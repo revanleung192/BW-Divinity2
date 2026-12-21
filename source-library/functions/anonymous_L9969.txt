@@ -1,0 +1,8 @@
+p=>({
+    id:p.id,
+    tribe:p.tribe,
+    job:p.job,
+    hunger:p.hunger,
+    energy:p.energy,
+    lastMeal:p.lastMeal
+   })

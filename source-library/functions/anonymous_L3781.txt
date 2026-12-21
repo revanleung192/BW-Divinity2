@@ -1,0 +1,17 @@
+e=>{
+
+ updatePointer(e);
+
+ if(rotating){
+
+  yaw-=(e.clientX-oldX)*.007;
+
+  pitch=clamp(
+   pitch+(e.clientY-oldY)*.006,
+   .18,1.5
+  );
+ }
+
+ oldX=e.clientX;
+ oldY=e.clientY;
+}

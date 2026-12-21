@@ -1,0 +1,16 @@
+function scheduleInstant059(){
+ const generation=++instant059.generation;
+ let start=performance.now();
+ function tryStart(){
+  if(generation!==instant059.generation)return;
+  try{
+   if(worldReady059()){
+    bootInstant059();
+    if(instant059.started)return;
+   }
+  }catch(e){console.warn("V059 initialization",e);}
+  if(performance.now()-start<15000)
+   setTimeout(tryStart,180);
+ }
+ requestAnimationFrame(tryStart);
+}

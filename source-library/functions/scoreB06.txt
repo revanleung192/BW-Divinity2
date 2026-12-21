@@ -1,0 +1,20 @@
+function scoreB06(person,x,z,crowd,book,clock,rank){
+ let hard=0,soft=0,own=false;
+ for(const [p,c] of book){
+  if(!c||c.until<=clock)continue;
+  const dx=c.x-x,dz=c.z-z,d=dx*dx+dz*dz;
+  if(p===person){
+   if(d<.04)own=true;
+   continue;
+  }
+  if(d<.81)hard+=2;
+  else if(d<4)soft+=(4-d)*.65;
+ }
+ for(const a of crowd){
+  if(a.p===person)continue;
+  const dx=a.x-x,dz=a.z-z,d=dx*dx+dz*dz;
+  if(d<.5625)hard+=1;
+  else if(d<4.84)soft+=(4.84-d)*.38;
+ }
+ return {hard,soft:soft+(own?-.85:0)+rank*.015};
+}

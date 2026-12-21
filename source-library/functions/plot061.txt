@@ -1,0 +1,77 @@
+function plot061(tribe,kind){
+    if(kind==="cemetery"||kind==="ranch")
+     return getLot062A(tribe,kind);
+  
+ const spec=specs061[kind];
+ const origin=point061(centerVillage059(tribe));
+ if(!origin||!spec)return null;
+ const key=tribe+":"+kind;
+ const obstacles=obstacles061(key);
+ const r=spec.radius;
+ const angle=spec.angle+tribe*Math.PI;
+ let best=null,bestScore=Infinity;
+ const offsets=[];
+ for(let ring=1;ring<=3;ring++){
+  const count=ring*8;
+  for(let j=0;j<count;j++){
+   const a=j*Math.PI*2/count;
+   offsets.push([Math.cos(a)*r*ring/3,
+    Math.sin(a)*r*ring/3]);
+  }
+ }
+ for(let distance=spec.min;distance<=spec.max;distance+=2.5){
+  for(let i=0;i<36;i++){
+   const n=i%2===0?i/2:-(i+1)/2;
+   const a=angle+n*Math.PI/18;
+   const x=origin.x+Math.sin(a)*distance;
+   const z=origin.z+Math.cos(a)*distance;
+   if(Math.abs(x)>HW-r-3||Math.abs(z)>HH-r-3)continue;
+   if(obstacles.some(o=>{
+    const gap=kind==="cemetery"?3:2;
+    return Math.hypot(o.x-x,o.z-z)<o.r+r+gap;
+   }))continue;
+   if(owner051A({x,z})!==tribe)continue;
+   if(!walkable051A(x,z,.5))continue;
+   if(insideFarm(x,z,r+.6))continue;
+   if(typeof bridgeNear048==="function"&&bridgeNear048(x,z,r+1.5))
+    continue;
+   const y=terrain(x,z);
+   if(!Number.isFinite(y)||y<.65)continue;
+   let valid=true,slope=0;
+   for(const offset of offsets){
+    const px=x+offset[0],pz=z+offset[1];
+    const py=terrain(px,pz);
+    if(!Number.isFinite(py)||Math.abs(py-y)>.48||
+     !walkable051A(px,pz,.25)||
+     owner051A({x:px,z:pz})!==tribe||
+     insideFarm(px,pz,.5)){
+     valid=false;break;
+    }
+    slope=Math.max(slope,Math.abs(py-y));
+   }
+   if(!valid)continue;
+   if(typeof agents!=="undefined"&&Array.isArray(agents)&&
+     agents.some(a=>a&&!a.grabbed046&&
+      Math.hypot(a.x-x,a.z-z)<r+.5))continue;
+   if(typeof looseCrops046!=="undefined"&&Array.isArray(looseCrops046)&&
+     looseCrops046.some(o=>o&&!o.flower048&&
+      Math.hypot(o.x-x,o.z-z)<r+.35))continue;
+   const score=distance+slope*12+Math.abs(n)*.48;
+   if(score<bestScore){
+    bestScore=score;
+    best={x,z,y,r,tribe,kind,
+     yaw:Math.atan2(origin.x-x,origin.z-z)};
+   }
+  }
+  if(best&&distance>Math.hypot(best.x-origin.x,best.z-origin.z)+3)
+   break;
+ }
+ if(best){
+  village061.reservations.set(key,best);
+  village061.errors[tribe].delete(kind);
+ }else{
+  village061.reservations.delete(key);
+  village061.errors[tribe].set(kind,"未找到合適地皮");
+ }
+ return best;
+}

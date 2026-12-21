@@ -1,0 +1,9 @@
+function emotionLaunch052(f){
+  if(!f||f.h.type!=="human")return;
+
+  f.h.emotionThrow052=true;
+  f.emotionImpact052=0;
+  f.emotionFall052=0;
+  f.emotionHit052="";
+  f.emotionSettled052=false;
+ }

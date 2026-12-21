@@ -1,0 +1,14 @@
+function quotaPlan056A(counts,target){
+  const shortages=[];
+  const excess=[];
+  for(let i=0;i<8;i++){
+    const diff=target[i]-counts[i];
+    if(diff>0)shortages.push({job:i,count:diff});
+    if(diff<0)excess.push({job:i,count:-diff});
+  }
+  shortages.sort((a,b)=>b.count-a.count||a.job-b.job);
+  excess.sort((a,b)=>
+    Number(b.job===7)-Number(a.job===7)||
+    b.count-a.count||a.job-b.job);
+  return {shortages,excess};
+}

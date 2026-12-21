@@ -1,0 +1,10 @@
+function refreshSettlement053D(){
+  clearSettlement053D();
+
+  for(const h of home051G3.houses){
+   decorateSettlement053D(h);
+  }
+
+  queueRoads053D(0);
+  queueRoads053D(1);
+ }

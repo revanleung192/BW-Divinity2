@@ -1,0 +1,16 @@
+Function: animateWild049
+File ID: animateWild049
+Kind: FunctionDeclaration
+Lines: 7482-7558
+Parent: startDivinity
+Bytes: 2064
+Parts: 1
+
+Direct call names:
+.abs
+.cos
+.forEach
+.sin
+
+Possible callers by name:
+updateWildAgent049

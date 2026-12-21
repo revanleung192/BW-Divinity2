@@ -1,0 +1,30 @@
+Function: findPath
+File ID: findPath
+Kind: FunctionDeclaration
+Lines: 1915-2061
+Parent: startDivinity
+Bytes: 2300
+Parts: 1
+
+Direct call names:
+.abs
+.add
+.ceil
+.has
+.hypot
+.pop
+.push
+.reverse
+.round
+cellX
+cellZ
+dist
+indexOf
+nearestCell
+
+Possible callers by name:
+chooseTarget
+planHome051G3
+setSpiritAction
+updateAgent
+updateOneMeal051G4

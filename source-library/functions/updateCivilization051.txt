@@ -1,0 +1,47 @@
+function updateCivilization051(dt){
+  if(state.paused||!Number.isFinite(dt)||dt<=0)return;
+
+  const now=Number(state.time)||0;
+  let elapsed=now-civ051.previousTime;
+  if(elapsed<0&&elapsed>-24.1)elapsed+=24;
+  civ051.previousTime=now;
+
+  if(!Number.isFinite(elapsed)||elapsed<0||elapsed>1){
+   elapsed=0;
+  }
+
+  const h=hour051();
+
+  for(const p of civ051.people){
+   const energyBeforeHome051G3=p.energy;
+     simulatePerson051(p,elapsed,h);
+     simulateHome051G3(p,energyBeforeHome051G3,elapsed);
+     const recordHome051G3=homeRecord051G3(p);
+     const labelHome051G3=statusHome051G3(recordHome051G3);
+     if(labelHome051G3)p.activity=labelHome051G3;
+
+   const a=p.agent;
+     if(a.leisure051G5){
+      const activeLeisure051G5=leisure051G5.records.get(p);
+      const leisureText051G5=statusLeisure051G5(activeLeisure051G5);
+      if(leisureText051G5)p.activity=leisureText051G5;
+     }
+   p.badge.visible=p.tribe===0&&civ051.showBadges&&a.g.visible&&
+    !a.grabbed046&&!a.recovering047;
+
+   if(p.badge.visible){
+    const position=new THREE.Vector3();
+    a.g.getWorldPosition(position);
+    p.badge.position.set(
+     position.x,position.y+p.height+.23,position.z
+    );
+    p.badge.rotation.y+=dt*1.4;
+   }
+  }
+
+  civ051.hudTimer+=dt;
+  if(civ051.show&&civ051.hudTimer>.75){
+   civ051.hudTimer=0;
+   renderPanel051();
+  }
+ }

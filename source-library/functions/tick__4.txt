@@ -1,0 +1,8 @@
+function tick(dt){
+  try{
+   if(!panel&&!document.getElementById('divinityB04Control'))mount();
+   if(!open||document.hidden)return;
+   if(Number.isFinite(dt)&&dt>0)elapsed+=dt;
+   if(elapsed>=.3){elapsed=0;refresh()}
+  }catch(e){warn(e)}
+ }

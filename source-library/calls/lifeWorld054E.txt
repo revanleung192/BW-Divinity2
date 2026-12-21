@@ -1,0 +1,42 @@
+Function: lifeWorld054E
+File ID: lifeWorld054E
+Kind: FunctionDeclaration
+Lines: 31518-31543
+Parent: startDivinity
+Bytes: 436
+Parts: 1
+
+Direct call names:
+.add
+
+Possible callers by name:
+adultInfo056B
+adultPromote056B
+adultUpdate056B
+beginPregnancy054E
+birth054E
+buildChild054E
+checkMilestones054H
+childBeds054E
+childName054E
+childTarget054E
+economicStats055C
+familyPanel079
+homeLoad054H
+initializeEconomy055C
+materialChild054E
+moveIndependent054H
+overviewLegacy054H
+overviewNewLife054E
+population054H
+processFood055C
+processNewDay054E
+recordNewLife054E
+restoreNewLife054E
+snapshotEconomy055C
+snapshotNewLife054E
+syncFamilyHomes054E
+updateChild054E
+updateEconomy055C
+updateLegacy054H
+updateNewLife054E

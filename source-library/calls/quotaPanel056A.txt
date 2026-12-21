@@ -1,0 +1,20 @@
+Function: quotaPanel056A
+File ID: quotaPanel056A
+Kind: FunctionDeclaration
+Lines: 34339-34363
+Parent: startDivinity
+Bytes: 870
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+.max
+.reduce
+info
+populationButton056BP1
+quotaPeople056A
+quotaState056A
+
+Possible callers by name:
+overviewEconomy055C

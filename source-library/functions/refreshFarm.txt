@@ -1,0 +1,31 @@
+function refreshFarm(f){
+  const k=clamp(f.growth,0,1);
+  const health=clamp(f.health,0,1);
+  const stemColor=new THREE.Color(
+   k<.35?0x74ad3f:k<.72?0x78a13b:
+   k<1?0xa8ad42:0xd4aa47
+  );
+  const earColor=new THREE.Color(k<.75?0x91bd46:
+    k<1?0xdac353:0xf4d37b);
+  stemColor.lerp(new THREE.Color(0x725034),1-health);
+  earColor.lerp(new THREE.Color(0x8b613f),1-health);
+  f.stems.material.color.copy(stemColor);
+  f.ears.material.color.copy(earColor);
+  f.cells.forEach((p,i)=>{
+   const h=(.045+k*.87)*p.h*(.5+health*.5);
+   farmDummy.rotation.set(0,0,0);
+   farmDummy.position.set(p.x,.12+h*.5,p.z);
+   farmDummy.scale.set(1,h,1);
+   farmDummy.updateMatrix();
+   f.stems.setMatrixAt(i,farmDummy.matrix);
+   const s=Math.max(.001,(k-.35)/.65);
+   farmDummy.position.set(p.x,.12+h,p.z);
+   farmDummy.scale.set(s*.82,s*1.86,s*.82);
+   farmDummy.rotation.z=Math.sin(i)*.19;
+   farmDummy.updateMatrix();
+   f.ears.setMatrixAt(i,farmDummy.matrix);
+  });
+  f.stems.instanceMatrix.needsUpdate=true;
+  f.ears.instanceMatrix.needsUpdate=true;
+    if(f.picked046&&f.picked046.size)hideTakenCrops046(f);
+ }

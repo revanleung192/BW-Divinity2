@@ -1,0 +1,14 @@
+function normalizeResources075(){
+ if(!Array.isArray(civ051.people))return;
+ for(const p of civ051.people){
+  if(p.job!==2)continue;
+  p.job=7;
+  if(typeof p.activity==="string"&&
+     /礦洞|採礦|採石|礦場/.test(p.activity)){
+   p.activity="等待安排工作";
+  }
+ }
+ for(const s of civ051.stocks){
+  if(s)s.stone=0;
+ }
+}

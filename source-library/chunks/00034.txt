@@ -1,0 +1,136 @@
+ck:0,
+  power:0
+ };
+
+ const specs047={
+  human:{speed:21,lift:10.5,bounce:0,spin:4.8,r:.38},
+  rock:{speed:17,lift:8.6,bounce:.32,spin:3.5,r:.65},
+  tree:{speed:13,lift:7.4,bounce:.1,spin:1.7,r:.82},
+  grass:{speed:27,lift:12.5,bounce:.18,spin:7,r:.14},
+  crop:{speed:26,lift:12,bounce:.16,spin:6,r:.14},
+  looseCrop:{speed:26,lift:12,bounce:.16,spin:6,r:.14}
+ };
+
+ const gravity047=19.6;
+
+ const powerPanel047=document.createElement("div");
+ powerPanel047.style.cssText=
+  "display:none;position:absolute;left:50%;bottom:202px;"+
+  "transform:translateX(-50%);width:226px;z-index:12;"+
+  "background:#101d2bed;color:#efd6a0;pointer-events:none;"+
+  "border:1px solid #d7b77988;border-radius:12px;"+
+  "padding:12px 15px;box-shadow:0 5px 18px #0005;font-size:12px";
+
+ powerPanel047.innerHTML=
+  '<div id="p047name"></div>'+
+  '<div style="display:flex;justify-content:space-between;margin:9px 0 7px">'+
+  '<span>拋擲力度</span><b id="p047num">0%</b></div>'+
+  '<div style="height:7px;background:#07121d;border-radius:8px;overflow:hidden">'+
+  '<div id="p047bar" style="height:100%;width:0%;background:#76dca0"></div></div>'+
+  '<div id="p047help" style="margin-top:8px;color:#adc8dd"></div>';
+
+ document.getElementById("ui").appendChild(powerPanel047);
+
+ const guide047=new THREE.Group();
+ scene.add(guide047);
+
+ const guideGeometry047=new THREE.SphereGeometry(.095,6,4);
+ const guideMaterial047=new THREE.MeshBasicMaterial({
+  color:0xffd477,transparent:true,opacity:.8,depthWrite:false
+ });
+
+ const dots047=[];
+ for(let i=0;i<23;i++){
+  const dot=new THREE.Mesh(guideGeometry047,guideMaterial047);
+  guide047.add(dot);dots047.push(dot);
+ }
+ guide047.visible=false;
+
+ function resetMeasure047(){
+  force047.last=null;
+  force047.vx=0;
+  force047.vz=0;
+  force047.lastMove=0;
+  force047.power=0;
+ }
+
+ function measure047(e){
+  if(!grab046.held||state.paused||force047.flight)return;
+  const now=performance.now();
+  const x=e.clientX,z=e.clientY;
+
+  if(force047.last){
+   const dt=(now-force047.last.time)/1000;
+   if(dt>.003&&dt<.15){
+    const dx=x-force047.last.x;
+    const dz=z-force047.last.z;
+    if(Math.hypot(dx,dz)>.18){
+     const pixelsPerSecond=Math.hypot(dx,dz)/dt;
+     const norm=Math.max(1,Math.hypot(dx,dz));
+
+     const right=new THREE.Vector3()
+      .setFromMatrixColumn(camera.matrixWorld,0);
+     const forward=new THREE.Vector3();
+     camera.getWorldDirection(forward);
+     forward.y=0;
+     if(forward.lengthSq()<.00001){
+      forward.set(-Math.sin(yaw),0,-Math.cos(yaw));
+     }
+     forward.normalize();
+     right.y=0;right.normalize();
+
+     const direction=right.multiplyScalar(dx/norm)
+      .addScaledVector(forward,-dz/norm).normalize();
+
+     const factor=1-Math.exp(-35*dt);
+     const normalized=clamp(
+      (pixelsPerSecond/Math.max(innerHeight,540)-.14)/1.45,0,1
+     );
+
+     force047.vx+=(direction.x*normalized-force047.vx)*factor;
+     force047.vz+=(direction.z*normalized-force047.vz)*factor;
+     force047.lastMove=now;
+    }
+   }
+  }
+  force047.last={x,z,time:now};
+ }
+
+ function strength047(){
+  const age=(performance.now()-force047.lastMove)/1000;
+  const decay=age<.065?1:Math.exp(-(age-.065)*17);
+  return clamp(Math.hypot(force047.vx,force047.vz)*decay,0,1);
+ }
+
+ function launchVector047(h){
+  const p=strength047();
+  const s=h.type==="wildlife049"?
+     h.animal.def.physics:(specs047[h.type]||specs047.rock);
+  const d=Math.max(.00001,Math.hypot(force047.vx,force047.vz));
+  const magnitude=s.speed*(.18+p*.82);
+  return new THREE.Vector3(
+   force047.vx/d*magnitude,
+   s.lift*(.29+p*.71),
+   force047.vz/d*magnitude
+  );
+ }
+
+ function makeReactionRig047(a){
+  const root=new THREE.Group();
+  scene.add(root);
+
+  const shapeGeo=new THREE.DodecahedronGeometry(1,0);
+  const mats=[];
+  function material(color){
+   const m=new THREE.MeshStandardMaterial({
+    color,roughness:.85,flatShading:true
+   });
+   mats.push(m);
+   return m;
+  }
+
+  let fabric=a.home===villages[0]?0x467fac:0xb84c3d;
+  let best=0;
+
+  a.g.traverse(o=>{
+   if(!o.is

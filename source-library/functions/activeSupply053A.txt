@@ -1,0 +1,6 @@
+function activeSupply053A(tribe){
+  const p=expansion053.plans[tribe];
+
+  return !!(p&&(p.stage==="planned"||
+   tribe===0&&supply053A.early));
+ }

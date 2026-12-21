@@ -1,0 +1,17 @@
+Function: propSettlement053D
+File ID: propSettlement053D
+Kind: FunctionDeclaration
+Lines: 29764-29788
+Parent: startDivinity
+Bytes: 578
+Parts: 1
+
+Direct call names:
+.add
+.isFinite
+.set
+localSettlement053D
+terrain
+
+Possible callers by name:
+decorateSettlement053D

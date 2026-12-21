@@ -1,0 +1,12 @@
+async()=>{
+   invariant050(file.size<=50*1024*1024,
+    "存檔超過 50 MB 限制。");
+
+   const text=await file.text();
+   const d=JSON.parse(text);
+   validateWorld050(d);
+
+   if(!confirm("確認匯入世界？目前未保存的進度將會被取代。"))return;
+   loadWorld050(d);
+   status050("✓ JSON 世界匯入成功。請選擇手動存檔位置保存。");
+  }

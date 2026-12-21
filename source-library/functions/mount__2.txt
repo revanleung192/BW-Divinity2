@@ -1,0 +1,38 @@
+function mount(){
+  const panel=document.getElementById('divinityB04Panel');
+  if(!panel||document.getElementById('divinityB05Policies'))return;
+  const box=document.createElement('div');
+  box.id='divinityB05Policies';
+  box.style.cssText='margin-top:15px;border-top:1px solid #57717a;padding-top:13px';
+  const title=document.createElement('strong');
+  title.textContent='文明發展政策';
+  title.style.cssText='font-size:14px;color:#f0d190';
+  box.append(title);
+  bufferButton=button(box,()=>{
+   buffer=!buffer;latch=false;
+   core().refreshB05();
+  });
+  if(opt.housing){
+   housingButton=button(box,()=>{
+    manual=!manual;
+    core().refreshB05();
+   });
+  }
+  statusNode=document.createElement('div');
+  statusNode.style.cssText='font-size:12px;color:#a8d9c5;margin:9px 0;line-height:1.7';
+  estimateNode=document.createElement('div');
+  estimateNode.style.cssText='font-size:12px;color:#d9c79b;margin:8px 0;white-space:pre-line';
+  box.append(statusNode,estimateNode);
+  const note=document.createElement('div');
+  note.textContent='B05 · 政策隨文明存檔保存，交通預約不寫入世界存檔。';
+  note.style.cssText='font-size:11px;color:#8aafbe;padding-top:7px';
+  box.append(note);
+  for(const child of [...panel.children]){
+   if(child.children.length===0&&
+      (child.textContent.includes('政策於重新讀檔後重設')||
+       child.textContent.includes('V1.0.0 DEV B04 · Candidate')))
+    child.style.display='none';
+  }
+  panel.append(box);
+  refresh();
+ }

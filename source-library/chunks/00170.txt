@@ -1,0 +1,152 @@
+,.5,1.03,-.09,.24,.16,.22,0x6f7a7a);
+
+ const hammer=new THREE.Group();
+ hammer.position.set(.15,1.04,.14);
+ root.add(hammer);
+ box(hammer,0,.29,0,.06,.62,.06,0x7b4f2c);
+ box(hammer,0,.59,0,.32,.16,.14,0x687578);
+ box(hammer,.14,.59,0,.08,.17,.15,0x87918f);
+ hammer.rotation.z=-1.25;
+
+ box(root,-1.39,2.73,-.7,.065,1.45,.065,timber);
+ box(root,-1.06,3.22,-.7,.63,.37,.035,
+  tribe===0?0x397caa:0xb64232);
+
+ const logs=[],stones=[];
+ for(let i=0;i<12;i++){
+  const g=new THREE.Group();
+  const row=Math.floor(i/4),col=i%4;
+  g.position.set(-1.17+col*.33,.24+row*.29,1.27);
+  root.add(g);
+  const log=part(g,timberGeometry,0,0,0,.135,.68,.135,
+   i%2?0x8e5b31:0x97653b);
+  log.rotation.x=Math.PI/2;
+  for(const side of [-1,1]){
+   const cut=part(g,timberGeometry,0,0,side*.345,
+    .128,.018,.128,0xc99c64);
+   cut.rotation.x=Math.PI/2;
+  }
+  logs.push(g);
+ }
+ for(let i=0;i<6;i++){
+  const stone=part(root,rockGeometry,
+   .45+(i%3)*.44,.24+Math.floor(i/3)*.34,1.26,
+   .26,.22,.28,
+   [0x87918b,0x737f7b,0x98a199][i%3]);
+  stone.rotation.y=i*1.17;
+  stone.rotation.z=.13*Math.sin(i);
+  stones.push(stone);
+ }
+
+ scene.add(root);
+ return {
+  root,site,tribe,x:position.x,z:position.z,
+  logs,stones,hammer,geometries,materials,
+  wood:-1,stone:-1,working:false
+ };
+}
+
+function disposeFactory057(tribe){
+ const r=industry057.records[tribe];
+ if(!r)return;
+ industry057.records[tribe]=null;
+ if(r.root.parent)r.root.parent.remove(r.root);
+ for(const geo of r.geometries)geo.dispose();
+ for(const mat of r.materials.values())mat.dispose();
+ r.materials.clear();
+ r.geometries.clear();
+}
+
+function resetIndustry057(){
+ for(let i=0;i<2;i++)disposeFactory057(i);
+ industry057.timer=0;
+ industry057.time=0;
+ industry057.failures=[0,0];
+ industry057.errors=["",""];
+}
+
+function refreshFactory057(r){
+ const site=r.site;
+ const project=build053B.projects[r.tribe];
+ const used=project&&project.site===site?
+  constructionUsed053B(site):{wood:0,stone:0};
+
+ const wood=Math.min(12,Math.max(0,
+  Math.floor((Number(site.wood)||0)-(Number(used.wood)||0))));
+ const stone=0;
+
+ if(wood!==r.wood){
+  r.wood=wood;
+  r.logs.forEach((g,i)=>g.visible=i<wood);
+ }
+ if(stone!==r.stone){
+  r.stone=stone;
+  r.stones.forEach((g,i)=>g.visible=i<stone);
+ }
+ r.working=false;
+ for(const j of build053B.jobs.values()){
+  if(j.tribe===r.tribe&&j.site===site&&j.phase==="work"){
+   r.working=true;break;
+  }
+ }
+}
+
+function updateIndustry057(dt){
+ if(!Number.isFinite(dt)||dt<=0)return;
+ industry057.time+=dt;
+ industry057.timer+=dt;
+
+ for(const r of industry057.records){
+  if(!r)continue;
+  if(r.working){
+   r.hammer.rotation.z=-.83+.74*Math.sin(industry057.time*5.1);
+   r.hammer.rotation.x=.12*Math.cos(industry057.time*5.1);
+  }else{
+   r.hammer.rotation.z=-1.25;
+   r.hammer.rotation.x=0;
+  }
+ }
+ if(industry057.timer<.55)return;
+ industry057.timer=0;
+
+ for(let tribe=0;tribe<2;tribe++){
+  try{
+   const site=supply053A.sites[tribe];
+   const project=build053B.projects[tribe];
+   const active=site&&activeSupply053A(tribe)&&
+    !(project&&project.site===site&&project.completed);
+   let r=industry057.records[tribe];
+
+   if(r&&(!active||r.site!==site)){
+    disposeFactory057(tribe);
+    r=null;
+    industry057.failures[tribe]=0;
+   }
+   if(!active)continue;
+   if(!r){
+    if(industry057.failures[tribe]>industry057.time)continue;
+    const position=factoryPosition057(site,tribe);
+    if(!position){
+     industry057.failures[tribe]=industry057.time+12;
+     continue;
+    }
+    r=makeFactory057(site,tribe,position);
+    industry057.records[tribe]=r;
+   }
+   refreshFactory057(r);
+   industry057.errors[tribe]="";
+  }catch(e){
+   disposeFactory057(tribe);
+   industry057.failures[tribe]=industry057.time+12;
+   const message=String(e.message||e);
+   if(industry057.errors[tribe]!==message)
+    console.warn("Construction industry 057",e);
+   industry057.errors[tribe]=message;
+  }
+ }
+}
+
+function overviewIndustry057(nodes,line,text){
+ const tribe=0,site=supply053A.sites[tribe];
+ const r=industry057.records[tribe];
+ cons

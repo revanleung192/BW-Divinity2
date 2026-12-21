@@ -1,0 +1,17 @@
+function pauseMeal051G4(r){
+ if(divinity100B05.instance)divinity100B05.instance.release(r?.p);
+
+  r.route=[];
+  r.target=null;
+  r.blocked=0;
+  r.clock=0;
+  r.reserved=false;
+
+  if(r.held){
+   r.mode="paused";
+   if(r.model)r.model.visible=false;
+  }else{
+   clearMeal051G4(r);
+   r.retry=2.5;
+  }
+ }

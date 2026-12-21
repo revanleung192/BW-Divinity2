@@ -1,0 +1,17 @@
+Function: createDepot051A
+File ID: createDepot051A
+Kind: FunctionDeclaration
+Lines: 10257-10309
+Parent: startDivinity
+Bytes: 1483
+Parts: 1
+
+Direct call names:
+.add
+.floor
+.set
+cube051A
+depotSite051A
+mesh051A
+
+Possible callers by name:

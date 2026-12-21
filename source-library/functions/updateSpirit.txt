@@ -1,0 +1,36 @@
+function updateSpirit(dt){
+  mind.remaining-=dt;
+  mind.attention+=dt;
+
+  const resting=mind.action==="rest";
+  const moving=beast.path.length>0&&!resting;
+
+  mind.energy=clamp(mind.energy+
+    dt*(resting?3.9:moving?-.43:-.115),0,100);
+
+  mind.loneliness=clamp(mind.loneliness+
+    dt*(mind.attention>35?.073:.009),0,100);
+
+  if(agents.some(a=>a.type==="human"&&dist(a,beast)<4)){
+   mind.loneliness=Math.max(0,mind.loneliness-dt*.31);
+   mind.happiness=Math.min(100,mind.happiness+dt*.12);
+  }
+
+  mind.happiness=clamp(mind.happiness-
+   dt*(mind.loneliness>65?.13:.012),0,100);
+
+  if(mind.remaining<=0)chooseSpiritAction();
+
+  if(mind.action==="explore"){
+   updateAgent(beast,dt);
+  }else if(mind.action==="travel"){
+   if(beast.path.length){
+    updateAgent(beast,dt);
+   }else{
+    const label=mind.label;
+    setSpiritAction("observe",label,3+Math.random()*5);
+   }
+  }
+
+  beast.animation.update(dt);
+ }

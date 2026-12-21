@@ -1,0 +1,39 @@
+function canPlace046(h,p){
+if(h&&h.type==="wildlife049"){
+     if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))return false;
+     return habitat049(h.animal.kind,p.x,p.z,h.animal.def.r);
+    }
+
+  if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))return false;
+  if(Math.abs(p.x)>=HW-2||Math.abs(p.z)>=HH-2)return false;
+  const y=terrain(p.x,p.z);
+  if(y<.62||y>31)return false;
+
+  if(h.type==="crop"){
+   return !blocked(p.x,p.z,.14);
+  }
+
+  const radius=h.type==="human"?h.agent.radius:
+   h.obstacle?h.obstacle.r:.16;
+
+  if(blocked(p.x,p.z,radius+.06))return false;
+
+  for(const a of agents){
+   if(a.grabbed046)continue;
+   if(Math.hypot(a.x-p.x,a.z-p.z)<a.radius+radius+.12)return false;
+  }
+
+  if((h.type==="rock"||h.type==="tree")&&
+     (insideFarm(p.x,p.z,radius)||
+      bridgeNear048(p.x,p.z,radius)))return false;
+
+  for(const [dx,dz] of [[radius,0],[-radius,0],[0,radius],[0,-radius]]){
+   const otherY=terrain(p.x+dx,p.z+dz);
+   if(otherY<.43||Math.abs(otherY-y)>1.1)return false;
+  }
+
+  if(h.type==="human"&&
+     clearance[indexOf(p.x,p.z)]<radius+.15)return false;
+
+  return true;
+ }

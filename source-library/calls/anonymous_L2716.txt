@@ -1,0 +1,12 @@
+Function: anonymous_L2716
+File ID: anonymous_L2716
+Kind: ArrowFunctionExpression
+Lines: 2716-2716
+Parent: createVillager
+Bytes: 38
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

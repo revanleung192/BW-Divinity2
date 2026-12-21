@@ -1,0 +1,7 @@
+function closePlacement(){
+  ui.placing=false;
+  ui.mouse=null;
+  if(ui.preview)ui.preview.visible=false;
+  if(ui.layer)ui.layer.style.display="none";
+  if(ui.place)ui.place.textContent="🏠 放置住宅";
+ }

@@ -1,0 +1,22 @@
+Function: mesh051A
+File ID: mesh051A
+Kind: FunctionDeclaration
+Lines: 10203-10211
+Parent: startDivinity
+Bytes: 223
+Parts: 1
+
+Direct call names:
+.add
+.set
+material051A
+
+Possible callers by name:
+block051D
+createDepot051A
+createEquipment051B
+createWarehouse051B
+cube051A
+rock051C
+shape051D
+tube051D

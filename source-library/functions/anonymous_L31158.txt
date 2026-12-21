@@ -1,0 +1,3 @@
+p=>({
+    ...p,events:p.events.map(e=>({...e}))
+   })

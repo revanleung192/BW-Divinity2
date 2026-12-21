@@ -1,0 +1,21 @@
+Function: integer
+File ID: integer__3
+Kind: ArrowFunctionExpression
+Lines: 26370-26370
+Parent: validateSupply053A
+Bytes: 46
+Parts: 1
+
+Direct call names:
+.isSafeInteger
+
+Possible callers by name:
+anonymous_L20723
+anonymous_L21643
+validateEconomy055C
+validateEvent
+validateFaith052C
+validateGenerations054B
+validateNewLife054E
+validateSupply053A
+validateWitness052B

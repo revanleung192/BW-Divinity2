@@ -1,0 +1,13 @@
+Function: score
+File ID: score
+Kind: ArrowFunctionExpression
+Lines: 31175-31175
+Parent: validateGenerations054B
+Bytes: 35
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:
+validateGenerations054B

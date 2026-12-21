@@ -1,0 +1,32 @@
+Function: quotaOpen056A
+File ID: quotaOpen056A
+Kind: FunctionDeclaration
+Lines: 34097-34337
+Parent: startDivinity
+Bytes: 9537
+Parts: 3
+
+Direct call names:
+.addEventListener
+.append
+.appendChild
+.focus
+.getElementById
+.push
+.querySelector
+.remove
+.slice
+String
+adultInfo056B
+btn
+el
+getEconomy055C
+quotaCounts056A
+quotaPeople056A
+quotaState056A
+render
+setInterval
+
+Possible callers by name:
+onclick__20
+onclick__21

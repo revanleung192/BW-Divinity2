@@ -1,0 +1,42 @@
+Function: endGrab046
+File ID: endGrab046
+Kind: FunctionDeclaration
+Lines: 5650-5744
+Parent: startDivinity
+Bytes: 2293
+Parts: 1
+
+Direct call names:
+.clone
+.delete
+.forEach
+.hasPointerCapture
+.push
+.releasePointerCapture
+.remove
+.set
+.setMatrixAt
+.sync
+canPlace046
+emotionRelease052
+finishWild049
+hitGround046
+invalidate046
+markGift052A
+navigation046
+notify
+prepareRay046
+rebuildGrabIndex046
+restoreObstacle046
+terrain
+updatePointer
+
+Possible callers by name:
+anonymous_L5829
+anonymous_L5835
+anonymous_L5839
+anonymous_L5843
+anonymous_L5847
+anonymous_L5859
+settle047
+updateGrab046

@@ -1,0 +1,23 @@
+Function: apply077RC2
+File ID: apply077RC2
+Kind: FunctionDeclaration
+Lines: 24889-24939
+Parent: startDivinity
+Bytes: 1518
+Parts: 1
+
+Direct call names:
+.every
+.filter
+.find
+.includes
+.map
+.reduce
+.sort
+busy077RC2
+capacity077RC3
+eligibility077RC3
+hour051
+
+Possible callers by name:
+anonymous_L25296

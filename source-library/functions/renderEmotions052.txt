@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: renderEmotions052
+Parts: 2
+First: renderEmotions052.part001.txt
+Last: renderEmotions052.part002.txt
+Concatenate parts without inserting extra characters.

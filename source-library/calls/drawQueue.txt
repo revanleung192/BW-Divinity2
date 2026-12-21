@@ -1,0 +1,26 @@
+Function: drawQueue
+File ID: drawQueue
+Kind: FunctionDeclaration
+Lines: 23842-23882
+Parent: installDivineHousing090
+Bytes: 1572
+Parts: 1
+
+Direct call names:
+.append
+.createElement
+.replaceChildren
+.warn
+btn
+renderInfo091
+
+Possible callers by name:
+anonymous_L23869
+anonymous_L23873
+anonymous_L23876
+clearSession
+dispatch
+prepare
+submit
+tick
+toggle

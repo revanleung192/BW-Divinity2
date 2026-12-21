@@ -1,0 +1,1 @@
+f=>dist(f,beast)<25

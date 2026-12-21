@@ -1,0 +1,12 @@
+Function: anonymous_L32987
+File ID: anonymous_L32987
+Kind: ArrowFunctionExpression
+Lines: 32987-32988
+Parent: overviewLegacy054H
+Bytes: 51
+Parts: 1
+
+Direct call names:
+personLife054B
+
+Possible callers by name:

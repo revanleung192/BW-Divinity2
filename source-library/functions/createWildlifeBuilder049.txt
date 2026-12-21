@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: createWildlifeBuilder049
+Parts: 2
+First: createWildlifeBuilder049.part001.txt
+Last: createWildlifeBuilder049.part002.txt
+Concatenate parts without inserting extra characters.

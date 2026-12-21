@@ -1,0 +1,14 @@
+Function: saveWitness052B
+File ID: saveWitness052B
+Kind: FunctionDeclaration
+Lines: 20672-20695
+Parent: startDivinity
+Bytes: 447
+Parts: 1
+
+Direct call names:
+.map
+trimWitness052B
+
+Possible callers by name:
+snapshotEmotions052

@@ -1,0 +1,160 @@
+phase:"walk",age:0,blocked:0,swing:0,hammer:null};
+   build053B.jobs.set(p,job);
+   crew.push(job);added++;
+   a.construction053A=true;
+   a.builder053B=job;
+   a.path=[];a.target=null;a.wait=0;
+   p.activity="前往住宅工地";
+   break;
+  }
+ }
+ if(!crew.length)build053B.status[tribe]="等待可行走的施工位置";
+ else if(!crew.some(j=>j.phase==="work"))
+  build053B.status[tribe]="建築工正前往工地";
+}
+
+function wfAdvanceBuild(tribe,step){
+ const site=supply053A.sites[tribe],pr=build053B.projects[tribe];
+ if(!site||!pr||pr.site!==site||pr.completed||
+    site.wood<12)return;
+ const crew=Array.from(build053B.jobs.values())
+  .filter(j=>j.tribe===tribe&&j.site===site);
+ const active=crew.filter(j=>{
+  const a=j.p?.agent;
+  if(j.phase!=="work"||!a||a.grabbed046||
+     a.recovering047||a.health<=0)return false;
+  const d=Math.hypot(a.x-site.x,a.z-site.z);
+  return d>=1.7&&d<=3.75&&
+   Math.hypot(a.x-j.target.x,a.z-j.target.z)<=.94;
+ });
+ const n=Math.min(5,active.length);
+ if(!n)return;
+ const previous=constructionUsed053B(site);
+ pr.seconds=Math.min(build053B.seconds,pr.seconds+((step*wfBuilderRates[n])*4/*rapid092*/));
+ const progress=constructionProgress053B(site);
+ const used=constructionUsed053B(site);
+ pr.model.setProgress(progress);
+ if(previous.wood!==used.wood||previous.stone!==used.stone){
+  site.visualKey="";
+  refreshSupplyVisual053A(site);
+ }
+ for(const j of active)
+  j.p.activity="住宅施工："+buildingStage053B(progress);
+ build053B.status[tribe]="協作施工 · "+n+"人 · "+
+  Math.round(wfBuilderRates[n]*100)+"%";
+ if(pr.seconds>=build053B.seconds){
+  pr.completed=true;
+  pr.model.setProgress(100);
+  for(const j of crew)stopBuilder053B(j.p);
+  build053B.status[tribe]="住宅施工完成，正在安全登記";
+  if(tribe===0)notify("🏠 新住宅施工完成，正在進行落成檢查。");
+ }
+}
+
+function builderPose053B(a,target){
+  const j=a.builder053B;
+
+  if(!j||j.phase!=="work"||
+     a.grabbed046||a.recovering047||
+     a.sleeping051G3)return;
+
+  const swing=a.buildSwing053B||0;
+
+  target.x0=-.36;
+  target.x1=-.65-swing*1.26;
+  target.z0=.12;
+  target.z1=-.16;
+  target.head=.12+swing*.09;
+ }
+
+ function updateBuilder053B(p,j,dt){
+  const a=p.agent;
+  const site=supply053A.sites[j.tribe];
+  const pr=build053B.projects[j.tribe];
+
+  if(!pr||pr.site!==j.site||site!==j.site||
+     pr.completed||p.tribe!==j.tribe||
+     site.wood<12||
+     !eligibleBuilder053B(p)){
+   stopBuilder053B(p);
+   return;
+  }
+
+  j.age+=dt;
+
+  if(j.phase==="walk"){
+   if(j.age>travelBudget074(j,a,Math.max(.8,(a.speed||1.5)*.90),55)){
+    stopBuilder053B(p);
+    return;
+   }
+
+   const result=moveLeisure051G5(
+    j,dt,Math.max(.8,(a.speed||1.5)*.90),.62
+   );
+
+   p.activity="前往住宅工地";
+
+   if(result<0){
+    stopBuilder053B(p);
+    return;
+   }
+
+   if(result!==1)return;
+
+   if(Math.hypot(a.x-j.target.x,a.z-j.target.z)>.82){
+    stopBuilder053B(p);
+    return;
+   }
+
+   j.phase="work";
+   j.age=0;
+
+   j.hammer=hammer053B();
+   j.hammer.position.set(.33,1.03,.40);
+   a.g.add(j.hammer);
+
+   a.path=[];
+   a.target=null;
+
+   build053B.status[j.tribe]="正在進行住宅施工";
+   return;
+  }
+
+  const distance=Math.hypot(a.x-site.x,a.z-site.z);
+
+  if(distance<1.7||distance>3.75||
+     Math.hypot(a.x-j.target.x,a.z-j.target.z)>.94){
+   stopBuilder053B(p);
+   return;
+  }
+
+  a.g.rotation.y=Math.atan2(site.x-a.x,site.z-a.z);
+
+  /* Shared project progress */
+
+  const oldCycle=Math.floor(j.swing/(Math.PI*2));
+
+  j.swing+=dt*5.1;
+
+  const swing=.5+.5*Math.sin(j.swing);
+
+  a.buildSwing053B=swing;
+
+  if(j.hammer){
+   j.hammer.rotation.x=.48+1.67*(1-swing);
+   j.hammer.rotation.z=-.13;
+   j.hammer.position.y=.94+swing*.30;
+   j.hammer.position.z=.40+(1-swing)*.17;
+  }
+
+  if(Math.floor(j.swing/(Math.PI*2))!==oldCycle){
+   emitDust053B(j);
+  }
+
+  
+ }
+
+ function updateBuild053B(dt){
+    try{bootInstant059();}
+    catch(e){console.warn("Instant village initialization",e);}
+  if(state.paused||(document.hidden&&!living096?.active)||

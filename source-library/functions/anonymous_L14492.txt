@@ -1,0 +1,1 @@
+item=>Math.hypot(item.x-x,item.z-z)<.45

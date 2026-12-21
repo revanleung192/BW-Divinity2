@@ -1,0 +1,16 @@
+Function: restore
+File ID: restore
+Kind: FunctionDeclaration
+Lines: 25521-25528
+Parent: extensionB05
+Bytes: 206
+Parts: 1
+
+Direct call names:
+.clear
+.writeB05
+core
+normalize
+refresh
+
+Possible callers by name:

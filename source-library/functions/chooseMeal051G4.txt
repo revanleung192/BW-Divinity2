@@ -1,0 +1,12 @@
+function chooseMeal051G4(p){
+  const food=Math.max(0,Math.floor(food051(p.tribe)));
+  const fish=normalizeFish051D(p.tribe);
+  const grain=Math.max(0,food-fish*2);
+
+  if(food<1)return null;
+  if(fish>=1&&food>=2&&(p.hunger<=45||grain<1))return "fish";
+  if(grain>=1)return "grain";
+  if(fish>=1&&food>=2)return "fish";
+
+  return null;
+ }

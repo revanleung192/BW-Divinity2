@@ -1,0 +1,31 @@
+Function: insideFarm
+File ID: insideFarm
+Kind: FunctionDeclaration
+Lines: 3983-3987
+Parent: startDivinity
+Bytes: 126
+Parts: 1
+
+Direct call names:
+.some
+
+Possible callers by name:
+attemptSeed048
+canPlace046
+cast
+depotSite051A
+diningPoint051G4
+findStoreSite051D
+finishTimber051G1
+guardianClear052D
+inspectSite053
+landOK049
+pickupPosition051D
+planar058
+plot061
+sacredSlots052D
+startDivinity
+startShade051G5
+startWalk051G5
+suitable051C
+warehouseSite051B

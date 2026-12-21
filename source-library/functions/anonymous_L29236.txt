@@ -1,0 +1,3 @@
+r=>
+    residentAvailable053C(r)&&
+    !housing053C.transferred.has(r)&&!keepCouple054B(r)

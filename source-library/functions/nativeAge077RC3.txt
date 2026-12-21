@@ -1,0 +1,18 @@
+function nativeAge077RC3(p){
+ const original=age077RC2(p);
+ if(original!==null)return original;
+ const secondary=[
+  p.life054B?.age,
+  p.life054B?.years,
+  p.age054B,
+  p.agent?.age054B,
+  p.agent?.life054B?.age,
+  p.profile?.age,
+  p.demographics?.age
+ ];
+ for(const value of secondary){
+  if(typeof value==="number"&&Number.isFinite(value)&&
+     value>=0&&value<=130)return value;
+ }
+ return null;
+}

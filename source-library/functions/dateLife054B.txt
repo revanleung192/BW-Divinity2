@@ -1,0 +1,3 @@
+function dateLife054B(day){
+  return "第 "+(Math.floor(day/30)+1)+" 年 第 "+(day%30+1)+" 日";
+ }

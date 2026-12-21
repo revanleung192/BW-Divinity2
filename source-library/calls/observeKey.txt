@@ -1,0 +1,14 @@
+Function: observeKey
+File ID: observeKey
+Kind: FunctionDeclaration
+Lines: 21029-21051
+Parent: setupHotbar052B
+Bytes: 532
+Parts: 1
+
+Direct call names:
+panels
+requestAnimationFrame
+
+Possible callers by name:
+anonymous_L21140

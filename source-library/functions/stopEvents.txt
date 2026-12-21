@@ -1,0 +1,8 @@
+function stopEvents(e){
+  for(const n of ['pointerdown','pointerup','pointermove','mousedown','mouseup','click','dblclick','touchstart','touchend','wheel','contextmenu']){
+   e.addEventListener(n,ev=>{
+    ev.stopPropagation();
+    if(n==='contextmenu')ev.preventDefault();
+   });
+  }
+ }

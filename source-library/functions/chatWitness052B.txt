@@ -1,0 +1,44 @@
+function chatWitness052B(a,b){
+  try{
+   if(!a||!b||a===b||a.tribe!==b.tribe)return;
+
+   trimWitness052B();
+
+   const x=witnessRecord052B(a);
+   const y=witnessRecord052B(b);
+
+   const candidates=[];
+
+   for(const e of witness052B.events){
+    const ka=x.known.get(e.id),kb=y.known.get(e.id);
+
+    if(ka&&!kb&&ka.hops<3&&b.id!==e.subject){
+     candidates.push({e,from:a,to:b,hops:ka.hops+1});
+    }
+
+    if(kb&&!ka&&kb.hops<3&&a.id!==e.subject){
+     candidates.push({e,from:b,to:a,hops:kb.hops+1});
+    }
+   }
+
+   if(!candidates.length)return;
+
+   const friendship=bondWitness052B(a,b);
+   const chance=.45+.35*Math.min(1,friendship/80);
+
+   if(Math.random()>chance)return;
+
+   candidates.sort((u,v)=>
+    (u.hops-v.hops)||(v.e.at-u.e.at)
+   );
+
+   const pick=candidates[0];
+
+   receiveWitness052B(
+    pick.to,pick.e,pick.hops,pick.from,1
+   );
+  }catch(err){
+   witness052B.error=String(err.message||err);
+   console.warn("Witness chat",err);
+  }
+ }

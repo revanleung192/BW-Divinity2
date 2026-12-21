@@ -1,0 +1,12 @@
+e=>{
+  if(e.code!=="KeyJ"||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(grab046.held||force047.flight){
+   notify("請先放下手上的物件");
+   return;
+  }
+  scalePanel049A.style.display=
+   scalePanel049A.style.display==="none"?"block":"none";
+  if(scalePanel049A.style.display==="none"){
+   document.activeElement?.blur();
+  }
+ }

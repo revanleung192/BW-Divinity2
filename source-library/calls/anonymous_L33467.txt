@@ -1,0 +1,12 @@
+Function: anonymous_L33467
+File ID: anonymous_L33467
+Kind: ArrowFunctionExpression
+Lines: 33467-33468
+Parent: ledgerRestore055E
+Bytes: 64
+Parts: 1
+
+Direct call names:
+.abs
+
+Possible callers by name:

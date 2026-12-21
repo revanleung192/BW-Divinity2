@@ -1,0 +1,16 @@
+function uiButton052A(text,fn){
+  const b=uiNode052A("button",
+   "min-width:0;min-height:29px;padding:6px 3px;margin:0;border:1px solid #9ab88c44;background:#294b39;color:#d7e6cf;border-radius:6px;cursor:pointer;font:inherit;font-size:12px;line-height:1.35;white-space:nowrap",
+   text
+  );
+
+  b.type="button";
+
+  b.addEventListener("click",e=>{
+   e.preventDefault();
+   e.stopPropagation();
+   fn();
+  });
+
+  return b;
+ }

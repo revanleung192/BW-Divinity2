@@ -1,0 +1,22 @@
+function validateParents(c){
+   const r=families.get(c.family);
+
+   if(!r||!roster.has(c.mother)||!roster.has(c.father)||
+      c.mother===c.father||
+      ![r.a,r.b].includes(c.mother)||
+      ![r.a,r.b].includes(c.father)||
+      lives.get(c.mother)?.sex!=="F"||
+      lives.get(c.father)?.sex!=="M"||
+      roster.get(c.mother).tribe!==c.tribe||
+      roster.get(c.father).tribe!==c.tribe||
+      typeof c.home!=="string"||
+      c.home.length>60||
+      !/^-?\d+:-?\d+$/.test(c.home)){
+    fail("父母及住宅關係");
+   }
+
+   const n=(counts.get(c.family)||0)+1;
+   if(n>2)fail("家庭子女上限");
+
+   counts.set(c.family,n);
+  }

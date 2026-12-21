@@ -1,0 +1,153 @@
+.y=wave*(held?.57:.18);
+  model.body.rotation.z=held?Math.cos(phase)*.43:0;
+  model.tail.rotation.y=Math.sin(phase*1.7)*.59;
+  return;
+ }
+
+ if(k==="bird"){
+  model.wings.forEach((wing,i)=>{
+   const s=i===0?-1:1;
+   wing.rotation.z=s*(rest?.12:
+    Math.sin(t*(panic?24:14)+model.phase)*.77);
+   wing.rotation.y=rest?s*1.03:0;
+  });
+  model.legs.forEach(leg=>{
+   leg.rotation.x=rest?0:1.06;
+  });
+  model.tail.rotation.x=.12*Math.sin(phase);
+  model.head.rotation.y=.18*Math.sin(phase*.47);
+  return;
+ }
+
+ const hop=k==="rabbit"&&walking?
+  Math.abs(Math.sin(phase))*.32:0;
+
+ model.body.position.y=model.baseY+hop+
+  (walking?.042*Math.abs(wave):.014*wave);
+
+ model.body.rotation.z=held?.088*wave:0;
+ model.body.rotation.x=walking?.023*wave:0;
+
+ if(model.head){
+  model.head.rotation.x=eat?.75+.11*wave:
+   rest?.19:panic?-.16+.08*wave:.04*wave;
+  model.head.rotation.y=held?.31*wave:.15*Math.sin(phase*.39);
+ }
+
+ model.legs.forEach((leg,i)=>{
+  const sign=i===0||i===3?1:-1;
+  if(held||air){
+   leg.rotation.x=Math.sin(phase*1.5+i*1.7)*.85;
+   leg.rotation.z=Math.cos(phase+i)*.23;
+  }else{
+   leg.rotation.x=walking?
+    (k==="rabbit"?Math.cos(phase)*(i%2?.43:-.59):wave*sign*.49):0;
+   leg.rotation.z=0;
+  }
+ });
+
+ model.ears.forEach((ear,i)=>{
+  const s=i===0?-1:1;
+  ear.rotation.x=.085*Math.sin(phase+i)+
+   (panic&&k==="rabbit"?-.36:0);
+  ear.rotation.z=s*(.066*Math.sin(phase*.78+i));
+ });
+
+ if(model.tail){
+  model.tail.rotation.y=Math.sin(phase*.86)*.36;
+  model.tail.rotation.x=.116*Math.cos(phase*.67);
+ }
+}
+
+
+ const defs049=wildlifeDefinitions049();
+ const builder049=createWildlifeBuilder049(THREE);
+ const wild049={
+  animals:[],time:0,seed:492311,
+  hud:0,show:false,think:0
+ };
+
+ function rand049(){
+  wild049.seed=(Math.imul(wild049.seed,1664525)+1013904223)>>>0;
+  return wild049.seed/4294967296;
+ }
+
+ function landOK049(x,z,r=.32){
+  if(Math.abs(x)>HW-3||Math.abs(z)>HH-3)return false;
+  const y=terrain(x,z);
+  if(y<.65||y>13)return false;
+  if(blocked(x,z,r))return false;
+  if(insideFarm(x,z,.15))return false;
+  for(const [dx,dz] of [[r,0],[-r,0],[0,r],[0,-r]]){
+   const yy=terrain(x+dx,z+dz);
+   if(yy<.38||Math.abs(yy-y)>.85)return false;
+  }
+  return true;
+ }
+
+ function fishOK049(x,z){
+  if(Math.abs(x)>HW-2||Math.abs(z)>HH-2)return false;
+  return terrain(x,z)<-.46;
+ }
+
+ function habitat049(kind,x,z,r){
+  if(kind==="fish")return fishOK049(x,z);
+  if(kind==="bird"){
+   return Math.abs(x)<HW-4&&Math.abs(z)<HH-4;
+  }
+  return landOK049(x,z,r);
+ }
+
+ function nearestHabitat049(a,x,z){
+  if(habitat049(a.kind,x,z,a.def.r))return {x,z};
+
+  for(let ring=1;ring<=30;ring++){
+   const radius=ring*.65;
+   for(let i=0;i<18;i++){
+    const angle=i/18*Math.PI*2;
+    const xx=x+Math.sin(angle)*radius;
+    const zz=z+Math.cos(angle)*radius;
+    if(habitat049(a.kind,xx,zz,a.def.r)){
+     return {x:xx,z:zz};
+    }
+   }
+  }
+  return null;
+ }
+
+ function spawn049(kind,index){
+  const def=defs049[kind];
+  const peer=wild049.animals.find(a=>
+   a.kind===kind&&a.cluster===Math.floor(index/5)
+  );
+
+  let found=null;
+  for(let attempt=0;attempt<(kind==="fish"?480:220);attempt++){
+   let x=(rand049()-.5)*(HW*2-12);
+   let z=(rand049()-.5)*(HH*2-12);
+
+   
+ if(kind==="fish"){
+  const scale072=continentScale070;
+  if(attempt<130){
+   const lake072=attempt<90?index%2:1-index%2;
+   const angle072=rand049()*Math.PI*2;
+   const radius072=Math.sqrt(rand049())*.86;
+   x=((lake072?41:-27)+Math.cos(angle072)*
+      (lake072?11:12)*radius072)*scale072;
+   z=((lake072?-5:13)+Math.sin(angle072)*
+      (lake072?8:9)*radius072)*scale072;
+  }else{
+   if(typeof waterDistance!=="function"||
+      waterDistance(x,z)>0||
+      originalTerrain046(x,z)<.3)continue;
+  }
+ }else if(peer&&attempt<50){
+  x=peer.x+(rand049()-.5)*15;
+  z=peer.z+(rand049()-.5)*15;
+ }else if((kind==="cow"||kind==="sheep")&&attempt<100){
+  const v=villages[Math.floor(rand049()*villages.length)];
+  const angle=rand049()*Math.PI*2;
+  const radius=40+rand049()*45;
+  x=v.x+Math.cos(angle)*radius;
+  z=v.z+Math.sin(ang

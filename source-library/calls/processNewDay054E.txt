@@ -1,0 +1,21 @@
+Function: processNewDay054E
+File ID: processNewDay054E
+Kind: FunctionDeclaration
+Lines: 31726-31756
+Parent: startDivinity
+Bytes: 641
+Parts: 1
+
+Direct call names:
+.includes
+.splice
+.values
+beginPregnancy054E
+birth054E
+getGeneration054B
+lifeWorld054E
+recordNewLife054E
+stage054E
+
+Possible callers by name:
+updateNewLife054E

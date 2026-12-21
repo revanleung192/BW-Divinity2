@@ -1,0 +1,17 @@
+Function: scanDelivery051A
+File ID: scanDelivery051A
+Kind: FunctionDeclaration
+Lines: 11049-11074
+Parent: startDivinity
+Bytes: 652
+Parts: 1
+
+Direct call names:
+.has
+.hypot
+deliver051A
+handBusyItem051A
+isLooseFood051A
+notify
+
+Possible callers by name:

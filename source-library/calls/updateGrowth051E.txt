@@ -1,0 +1,20 @@
+Function: updateGrowth051E
+File ID: updateGrowth051E
+Kind: FunctionDeclaration
+Lines: 13696-13742
+Parent: startDivinity
+Bytes: 1145
+Parts: 1
+
+Direct call names:
+.isFinite
+.min
+.now
+applyScale051E
+growthAt051E
+notify
+rate051E
+renderGrowth051E
+
+Possible callers by name:
+animate

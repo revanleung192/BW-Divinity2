@@ -1,0 +1,17 @@
+function quotaRestore056A(data){
+  const e=getEconomy055C();
+  quotaValidate056A(data);
+  e.quota056A=undefined;
+  const q=quotaState056A();
+  if(data!==undefined){
+    q.active=data.active;
+    q.target=data.target.slice();
+    q.changes=data.changes;
+    if(q.active){
+      e.enabled[0]=false;
+      quotaClearTemps056A(e);
+    }
+  }
+  const dlg=document.getElementById("workforcePanel056A");
+  if(dlg)dlg.remove();
+}

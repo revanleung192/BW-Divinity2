@@ -1,0 +1,23 @@
+Function: chooseSpiritAction
+File ID: chooseSpiritAction
+Kind: FunctionDeclaration
+Lines: 4305-4382
+Parent: startDivinity
+Bytes: 2056
+Parts: 1
+
+Direct call names:
+.atan2
+.cos
+.filter
+.floor
+.random
+.sin
+dist
+nearby
+notify
+particles
+setSpiritAction
+
+Possible callers by name:
+updateSpirit

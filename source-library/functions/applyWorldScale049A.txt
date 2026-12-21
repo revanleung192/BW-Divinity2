@@ -1,0 +1,19 @@
+function applyWorldScale049A(){
+  for(const a of wild049.animals){
+   calibrateAnimal049A(a);
+  }
+
+  for(const key of Object.keys(defs049)){
+   const d=defs049[key];
+   const members=wild049.animals.filter(a=>a.kind===key);
+   const factors=members.map(a=>a.scaleFactor049A).sort((a,b)=>a-b);
+
+   const factor=factors.length?
+    factors[Math.floor(factors.length/2)]:1;
+
+   d.scale=originalScale049A[key]*factor;
+   d.r=Math.max(.065,originalRadius049A[key]*factor);
+   d.physics.r=Math.max(.055,originalPhysics049A[key]*factor);
+   d.speed=originalSpeed049A[key]*(speedFactor049A[key]||1);
+  }
+ }

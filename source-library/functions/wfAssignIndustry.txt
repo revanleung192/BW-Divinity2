@@ -1,0 +1,47 @@
+function wfAssignIndustry(p,kind,main,pending){
+if(kind!=="fish"||p.job!==3)return;
+
+ const a=p.agent,tribe=p.tribe;
+ let current=0;
+ for(const [other,t] of industry051C.workers){
+  if(other.tribe===tribe&&t.kind===kind)current++;
+ }
+ if(pending+current>=12)return;
+ if(kind==="stone"&&industry051C.reserves[tribe]<=current)return;
+ if(industry051C.budget<=0)return;
+ const slots=wfPositions(tribe,kind,main);
+ const options=slots.map((site,i)=>({
+  site,key:kind+":"+tribe+":"+i,
+  d:Math.hypot(a.x-site.x,a.z-site.z)
+ })).filter(o=>
+  !industry051C.claims.has(o.key)&&
+  !wfFailed(wfIndustryFailures,p,o.key)&&
+  suitable051C(o.site.x,o.site.z,tribe)
+ ).sort((a,b)=>a.d-b.d);
+
+ let attempts=0;
+ for(const o of options){
+  if(attempts>=2||industry051C.budget<=0)return;
+  const site=o.site;
+  if(agents.some(b=>b!==a&&!b.grabbed046&&!b.sleeping051G3&&
+   Math.hypot(b.x-site.x,b.z-site.z)<.5))continue;
+  const reach=kind==="stone"?.58:.72;
+  attempts++;
+  industry051C.budget--;
+  const path=route051A(a,site,reach);
+  if(!path){
+   wfRemember(wfIndustryFailures,p,o.key);
+   continue;
+  }
+  const task={
+   kind,site,key:o.key,path,reach,
+   phase:"travel",elapsed:0,work:0,effect:0,blocked:0,
+   rotation:a.g.rotation.clone(),line:null,float:null,
+   wfMain:main,wfTribe:tribe
+  };
+  industry051C.workers.set(p,task);
+  industry051C.claims.add(o.key);
+  a.path=[];a.target=null;a.wait=0;
+  return;
+ }
+}

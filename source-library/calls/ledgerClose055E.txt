@@ -1,0 +1,16 @@
+Function: ledgerClose055E
+File ID: ledgerClose055E
+Kind: FunctionDeclaration
+Lines: 33426-33438
+Parent: startDivinity
+Bytes: 411
+Parts: 1
+
+Direct call names:
+.abs
+ledgerCopy055E
+ledgerObserve055E
+ledgerValid055E
+
+Possible callers by name:
+anonymous_L33700

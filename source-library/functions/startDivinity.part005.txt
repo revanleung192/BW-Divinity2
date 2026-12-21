@@ -1,0 +1,198 @@
+ }
+
+ return false;
+}
+
+function nearVillage(x,z,r=15){
+
+ return villages.some(v=>
+  Math.hypot(x-v.x,z-v.z)<r
+ );
+}
+
+// ==========================================
+// BUILDINGS
+// ==========================================
+
+function house(x,z,angle,color){
+
+ const g=group();
+
+ box(g,0,.89,0,2.55,1.78,2.25,0xe7cda4);
+
+ box(g,0,.18,0,2.7,.36,2.4,0x82756a);
+
+ const roof=mesh(
+  new THREE.ConeGeometry(2.26,1.7,4),
+  color,g,0,2.55,0
+ );
+
+ roof.rotation.y=Math.PI/4;
+
+ box(g,0,.78,1.15,.65,1.43,.13,0x69432c);
+
+ box(g,-.85,1.09,1.15,.44,.5,.08,0xffcc71);
+ box(g,.85,1.09,1.15,.44,.5,.08,0xffcc71);
+
+ box(g,.78,2.67,-.45,.4,1.12,.4,0x77665a);
+
+ g.position.set(x,terrain(x,z),z);
+
+ g.rotation.y=angle;
+
+ addObstacle(x,z,2.28,"house",g);
+
+if(!house.registered051G3)house.registered051G3=[];
+    house.registered051G3.push({x,z,angle,color,g});
+}
+
+function temple(v){
+
+ const g=group();
+
+ for(let i=0;i<3;i++){
+
+  cyl(
+   g,0,.17+i*.34,0,
+   3-i*.3,3.1-i*.3,.35,
+   0xb7af99,8
+  );
+ }
+
+ for(let i=0;i<6;i++){
+
+  const a=i*TAU/6;
+
+  cyl(
+   g,Math.sin(a)*1.9,2.6,
+   Math.cos(a)*1.9,
+   .28,.35,3.25,
+   0xe3d9c2
+  );
+ }
+
+ cyl(g,0,4.28,0,2.6,2.65,.38,0xb9a171);
+
+ mesh(
+  new THREE.ConeGeometry(2.9,1.8,8),
+  v.color,g,0,5.3,0
+ );
+
+ const gem=mesh(
+  new THREE.OctahedronGeometry(.64),
+  new THREE.MeshStandardMaterial({
+   color:0xb5f5ff,
+   emissive:v.color,
+   emissiveIntensity:1.8
+  }),
+  g,0,7,0
+ );
+
+ v.gem=gem;
+if(!temple.faithTemples052C)temple.faithTemples052C=[];
+if(!temple.faithTemples052C.includes(v))temple.faithTemples052C.push(v);
+
+ g.position.set(v.x,terrain(v.x,v.z),v.z);
+
+ addObstacle(v.x,v.z,3.18,"temple",g);
+}
+
+const villageLayout=[
+  {
+    "x": -13,
+    "z": -8
+  },
+  {
+    "x": 1,
+    "z": -17
+  },
+  {
+    "x": 14,
+    "z": -5
+  },
+  {
+    "x": 12,
+    "z": 11
+  },
+  {
+    "x": -13,
+    "z": 12
+  },
+  {
+    "x": -22,
+    "z": 3
+  },
+  {
+    "x": -3,
+    "z": 22
+  }
+];
+
+for(const v of villages){
+
+ temple(v);
+
+ 
+{
+  const planned081=[];
+  const houseSafe081=(x,z)=>{
+    if(Math.abs(x)>HW-5||Math.abs(z)>HH-5)return false;
+    const h=terrain(x,z);
+    if(!Number.isFinite(h)||h<1.2||h>12)return false;
+    if(waterDistance(x,z)<3.5)return false;
+    if(initialLots062A.some(q=>Math.hypot(q.x-x,q.z-z)<q.r+3.6))return false;
+    if(planned081.some(q=>Math.hypot(q.x-x,q.z-z)<7))return false;
+    if(blocked(x,z,3.1))return false;
+    for(const dx of [-2,0,2]){
+      for(const dz of [-2,0,2]){
+        const y=terrain(x+dx,z+dz);
+        if(!Number.isFinite(y)||Math.abs(y-h)>.38)return false;
+      }
+    }
+    const a=Math.atan2(v.x-x,v.z-z);
+    const ex=x+Math.sin(a)*3.5,ez=z+Math.cos(a)*3.5;
+    if(blocked(ex,ez,.75))return false;
+    if(initialLots062A.some(q=>Math.hypot(q.x-ex,q.z-ez)<q.r+1.4))return false;
+    return true;
+  };
+  for(const offset of villageLayout){
+    let point081=null;
+    const wanted081={x:v.x+offset.x,z:v.z+offset.z};
+    if(houseSafe081(wanted081.x,wanted081.z))point081=wanted081;
+    if(!point081){
+      for(const radius081 of [17,20,23,26,29]){
+        for(let k081=0;k081<48;k081++){
+          const a081=k081*Math.PI/24;
+          const x=v.x+Math.cos(a081)*radius081;
+          const z=v.z+Math.sin(a081)*radius081;
+          if(houseSafe081(x,z)){
+            point081={x,z};break;
+          }
+        }
+        if(point081)break;
+      }
+    }
+    if(!point081)throw Error("V081：找不到安全的初始住宅位置。");
+    const {x,z}=point081;
+    const angle=Math.atan2(v.x-x,v.z-z);
+    const before081=house.registered051G3?.length||0;
+    house(x,z,angle,v.color);
+    if(house.registered051G3?.length!==before081+1)
+      throw Error("V081：原生住宅登記失敗。");
+    planned081.push(point081);
+  }
+  if(planned081.length!==7)throw Error("V081：住宅生成數量不足。");
+}
+}
+
+// ==========================================
+// INSTANCED FORESTS AND ROCKS
+// ==========================================
+
+await loadStage(3,45);
+const TREE_MAX=3500;
+const ROCK_MAX=550;
+
+function batch(geo,c,count){
+
+ const obj=

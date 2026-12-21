@@ -1,0 +1,51 @@
+function completeFaith052C(p,f,r){
+  const action=f.action;
+  if(!action)return;
+
+  const near=action.temple;
+  const d=personalFaith052C(r);
+
+  const raw=near?
+   .45+.0095*d.faith:
+   .15+.0045*d.faith;
+
+  const factor=d.dread>d.love?
+   Math.max(.70,1-r.values[4]*.003):1;
+
+  const requested=raw*factor;
+  const before=Number(state.mana);
+
+  let gained=0;
+
+  if(Number.isFinite(before)&&before>=0&&before<faith052C.manaCap){
+   const after=Math.min(faith052C.manaCap,before+requested);
+   state.mana=after;
+   gained=after-before;
+  }
+
+  f.total++;
+  f.today++;
+  f.mana+=gained;
+  f.todayMana+=gained;
+
+  if(near)f.templeTotal++;
+
+  f.last=near?"🏛️ 完成神殿附近祈禱":"🙏 完成個人祈禱";
+
+  const text=f.last+"・"+
+   (gained>.0001?"貢獻神力 +"+gained.toFixed(2):"神力已滿");
+
+  eventEmotion052(
+   r,"prayer",text,
+   [near?.6:.3,-.2,0,0,0,-.15,.25,near?.22:.10],
+   false
+  );
+
+  f.next=emotion052.clock+6+(p.id%5)*.45;
+
+  if(near)faith052C.pulse=1;
+
+  cancelFaith052C(p,f);
+
+  try{showIcon052A(p,"✨",1.5)}catch(e){}
+ }

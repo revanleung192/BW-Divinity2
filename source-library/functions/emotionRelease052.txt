@@ -1,0 +1,16 @@
+function emotionRelease052(h,valid,cancel){
+  if(!h||h.type!=="human")return;
+
+  const r=emotion052.byAgent.get(h.agent);
+  if(!r||!r.held)return;
+
+  if(h.emotionThrow052)return;
+
+  r.held=false;
+
+  eventEmotion052(
+   r,"release",
+   valid&&!cancel?"🖐️ 神明將我安全放下":"🖐️ 回到原來的位置",
+   [0,-2,0,0,0,0,2,0]
+  );
+ }

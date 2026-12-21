@@ -1,0 +1,16 @@
+function planningMaterial053(color,opacity=1){
+  const key=color+":"+opacity;
+
+  if(!planningMaterials053.has(key)){
+   planningMaterials053.set(key,new THREE.MeshStandardMaterial({
+    color,
+    opacity,
+    transparent:opacity<1,
+    depthWrite:opacity>=1,
+    roughness:.94,
+    flatShading:true
+   }));
+  }
+
+  return planningMaterials053.get(key);
+ }

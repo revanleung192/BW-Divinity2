@@ -1,0 +1,35 @@
+()=>{
+ try{
+  if(document.hidden)return;
+  if(!Array.isArray(civ051.people)||!civ051.people.length)return;
+  const w=workforce077RC2;
+  if(!w.ready&&!load077RC2())return;
+  init077RC2();
+  const now=supply053A.clock;
+  if(!Number.isFinite(now))return;
+  if(now<w.lastClock){
+   w.manual=false;
+   w.next=0;
+   w.changed=0;
+   w.draft=null;
+   w.message="世界時間已重置，請重新確認手動配額";
+  }
+  const advanced=now>w.lastClock;
+  w.lastClock=now;
+  if(advanced&&w.manual&&now>=w.next){
+   w.next=now+8;
+   apply077RC2();
+  }
+  if(w.panel?.style.display==="block")draw077RC2();
+ }catch(e){
+  const msg=String(e.message||e);
+  if(msg!==lastError077RC2){
+   console.warn("DIVINITY 077 RC2",msg);
+   lastError077RC2=msg;
+  }
+  workforce077RC2.message="職業調配暫停："+msg;
+  workforce077RC2.manual=false;
+  if(workforce077RC2.body)
+   workforce077RC2.body.textContent="診斷："+msg;
+ }
+}

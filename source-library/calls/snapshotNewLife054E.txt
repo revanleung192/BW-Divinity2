@@ -1,0 +1,18 @@
+Function: snapshotNewLife054E
+File ID: snapshotNewLife054E
+Kind: FunctionDeclaration
+Lines: 32178-32189
+Parent: startDivinity
+Bytes: 282
+Parts: 1
+
+Direct call names:
+.entries
+.from
+.map
+lifeWorld054E
+
+Possible callers by name:
+nativeSnapshot100B05
+restoreEconomy055C
+restoreLegacy054H

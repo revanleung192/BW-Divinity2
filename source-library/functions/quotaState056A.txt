@@ -1,0 +1,13 @@
+function quotaState056A(){
+  const e=getEconomy055C();
+  if(!e.quota056A){
+    e.quota056A={
+      active:false,
+      target:quotaCounts056A(quotaPeople056A()).slice(0,7),
+      timer:0,
+      changes:0,
+      error:""
+    };
+  }
+  return e.quota056A;
+}

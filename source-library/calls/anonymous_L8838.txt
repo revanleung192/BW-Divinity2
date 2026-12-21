@@ -1,0 +1,12 @@
+Function: anonymous_L8838
+File ID: anonymous_L8838
+Kind: ArrowFunctionExpression
+Lines: 8838-8842
+Parent: applyWorld050
+Bytes: 118
+Parts: 1
+
+Direct call names:
+.fromArray
+
+Possible callers by name:

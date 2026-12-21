@@ -1,0 +1,17 @@
+Function: socialTick054B
+File ID: socialTick054B
+Kind: FunctionDeclaration
+Lines: 30986-31007
+Parent: startDivinity
+Bytes: 454
+Parts: 1
+
+Direct call names:
+.push
+closeSocial054B
+eligibleSocial054B
+getRelation054B
+progressRelation054B
+
+Possible callers by name:
+updateGenerations054B

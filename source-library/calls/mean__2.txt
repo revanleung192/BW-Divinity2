@@ -1,0 +1,15 @@
+Function: mean
+File ID: mean__2
+Kind: ArrowFunctionExpression
+Lines: 19960-19960
+Parent: uiOverview052A
+Bytes: 55
+Parts: 1
+
+Direct call names:
+.reduce
+
+Possible callers by name:
+overviewFaith052C
+renderEmotions052
+uiOverview052A

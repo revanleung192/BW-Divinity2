@@ -1,0 +1,11 @@
+function place(kind,u,v,h,rotation=0){
+   const x=site.x+u*co+v*si;
+   const z=site.z-u*si+v*co;
+   const y=terrain(x,z);
+
+   const item=materialModel053A(kind);
+
+   item.position.set(x,y+h,z);
+   item.rotation.y=site.angle+rotation;
+   root.add(item);
+  }

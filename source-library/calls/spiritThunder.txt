@@ -1,0 +1,15 @@
+Function: spiritThunder
+File ID: spiritThunder
+Kind: FunctionDeclaration
+Lines: 4298-4303
+Parent: startDivinity
+Bytes: 151
+Parts: 1
+
+Direct call names:
+.max
+dist
+setSpiritAction
+
+Possible callers by name:
+cast

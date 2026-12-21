@@ -1,0 +1,21 @@
+Function: add
+File ID: add__7
+Kind: ArrowFunctionExpression
+Lines: 33827-33829
+Parent: scores055D
+Bytes: 89
+Parts: 1
+
+Direct call names:
+.push
+.round
+
+Possible callers by name:
+add__2
+beginScan053
+buildChild054E
+ghost
+materialModel053A
+overviewFaith052C
+scores055D
+storePoints053

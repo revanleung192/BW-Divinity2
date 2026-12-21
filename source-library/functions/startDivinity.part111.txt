@@ -1,0 +1,178 @@
+))disposeHomeEnvironment051G6A(e);
+
+  village051G6.homes=list;
+ }
+
+ function countResidents051G6A(h){
+  let count=0;
+
+  for(const r of h.residents){
+   if(r.inside&&r.house===h)count++;
+  }
+
+  h.inside=count;
+  return count;
+ }
+
+ function updatePuffs051G6A(e,t){
+  const origin=e.origin;
+  const far=camera.position.distanceToSquared(origin)>110*110;
+
+  for(const item of e.smoke){
+   const m=item.m;
+
+   if(e.intensity<.015||far){
+    m.visible=false;
+    continue;
+   }
+
+   const f=(t*.176+item.phase)%1;
+   const wind=.49+.17*Math.sin(t*.23+e.phase);
+   const size=.085+.465*f;
+
+   m.visible=true;
+
+   m.position.set(
+    origin.x+wind*f*f+.105*Math.sin(f*5.7+item.seed)*f,
+    origin.y+.07+f*3.2,
+    origin.z+.18*Math.cos(t*.31+item.seed)*f+.22*f*f
+   );
+
+   m.scale.set(size*1.15,size*.88,size);
+
+   m.rotation.x=f*1.15+item.seed;
+   m.rotation.y=t*.175+item.seed;
+
+   m.material.opacity=
+    .53*e.intensity*
+    Math.min(1,f*10)*
+    Math.pow(1-f,.82);
+  }
+ }
+
+ function updateResidential051G6A(e,dt,immediate){
+if(e?.h?.dynamic053C)e.h.nativeResidential053D=true;
+
+  const count=countResidents051G6A(e.h);
+  e.count=count;
+
+  const occupied=count>0;
+
+  const lightTarget=occupied?1:0;
+  const smokeTarget=occupied?Math.min(1,.76+count*.06):0;
+
+  const lightBlend=immediate?1:1-Math.exp(-dt*4.4);
+  const smokeBlend=immediate?1:1-Math.exp(-dt*1.4);
+
+  e.light+=(lightTarget-e.light)*lightBlend;
+  e.intensity+=(smokeTarget-e.intensity)*smokeBlend;
+
+  if(e.light<.002)e.light=0;
+  if(e.intensity<.002)e.intensity=0;
+
+  const t=village051G6.clock;
+  const flicker=.975+.025*Math.sin(t*2.7+e.phase);
+
+  e.windowMat.opacity=e.light*flicker;
+  e.doorMat.opacity=e.light*.83;
+  e.floorMat.opacity=e.light*.68*flicker;
+
+  for(const pane of e.panes)pane.visible=e.light>.008;
+
+  e.door.visible=e.light>.008;
+  e.floor.visible=e.light>.008;
+
+  updatePuffs051G6A(e,t);
+ }
+
+ function villagePose051G6(p,t){
+  const a=p.agent;
+  if(!a||a.type!=="human")return;
+
+  a.villagePose051G6=null;
+
+  if(!a.g.visible||a.grabbed046||a.recovering047||
+     a.sleeping051G3||
+     Number.isFinite(a.health)&&a.health<=0)return;
+
+  const meal=mealRecord051G4(p);
+
+  if(meal?.mode==="eat"&&meal.held){
+   a.villagePose051G6={
+    mode:"eat",
+    t:Number.isFinite(meal.eatTime)?meal.eatTime:t
+   };
+   return;
+  }
+
+  if(meal?.held){
+   a.villagePose051G6={mode:"carry",t};
+   return;
+  }
+
+  const r=leisure051G5.records.get(p);
+  if(!r)return;
+
+  if(r.mode==="chat"&&r.session){
+   const s=r.session;
+   const turn=Math.floor(s.clock/1.65)%2;
+
+   a.villagePose051G6={
+    mode:"chat",
+    t:s.clock,
+    speak:s.a===r?turn===0:turn===1
+   };
+  }else if(r.mode==="shade"||r.mode==="rest"){
+   a.villagePose051G6={mode:"rest",t:r.clock};
+  }
+ }
+
+ function updateVillage051G6(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0)return;
+
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const step=Math.min(.2,dt);
+  village051G6.clock+=step;
+
+  try{
+   if(village051G6.homes.length!==home051G3.houses.length||
+      village051G6.homes.some((e,i)=>e.h!==home051G3.houses[i])){
+    syncHomes051G6A();
+   }
+
+   for(const e of village051G6.homes){
+    updateResidential051G6A(e,step,false);
+   }
+
+   for(const p of civ051.people){
+    villagePose051G6(p,village051G6.clock);
+   }
+  }catch(e){
+   const msg=String(e.message||e);
+
+   if(village051G6.error!==msg){
+    console.warn("Lights of Home",e);
+   }
+
+   village051G6.error=msg;
+  }
+ }
+
+ function renderVillage051G6(){
+  const summary=summaryLife051G;
+  if(!summary)return;
+
+  function section(title){
+   const el=document.createElement("div");
+   el.style.cssText="border-top:1px solid #a9c39b44;margin:14px 0 9px;padding-top:10px;color:#ecd6a4;font-weight:bold;font-size:14px";
+   el.textContent=title;
+   summary.appendChild(el);
+  }
+
+  function line(label,value){
+   const row=document.createElement("div");
+   row.style.cssText="display:flex;justify-content:space-between;gap:8px;margin:5px 0";
+
+   const a

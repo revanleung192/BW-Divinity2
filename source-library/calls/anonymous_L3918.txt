@@ -1,0 +1,16 @@
+Function: anonymous_L3918
+File ID: anonymous_L3918
+Kind: ArrowFunctionExpression
+Lines: 3918-3931
+Parent: refreshFarm
+Bytes: 477
+Parts: 1
+
+Direct call names:
+.max
+.set
+.setMatrixAt
+.sin
+.updateMatrix
+
+Possible callers by name:

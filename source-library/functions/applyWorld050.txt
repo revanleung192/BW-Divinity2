@@ -1,0 +1,137 @@
+function applyWorld050(d){
+     validateWorld050(d);
+
+  applyNumeric050(state,d.state,numericStateKeys050);
+  showHand=d.hand;
+  godHand.root.visible=false;
+  foodByFaction.enemy=d.enemyFood;
+
+  for(const [key,b] of Object.entries(batches050)){
+   const saved=d.batches[key];
+   b.count=saved.count;
+   b.instanceMatrix.array.set(saved.matrix,0);
+   b.instanceMatrix.needsUpdate=true;
+   b.computeBoundingSphere();
+  }
+
+  const currentObjects=obstacles.filter(o=>
+   o.type==="tree"||o.type==="rock"
+  );
+
+  const pool={
+   tree:currentObjects.filter(o=>o.type==="tree"),
+   rock:currentObjects.filter(o=>o.type==="rock")
+  };
+
+  for(const o of currentObjects)removeObstacle046(o);
+
+  const restored=[];
+  for(const saved of d.objects){
+   const o=pool[saved.type].shift()||
+    {type:saved.type,x:saved.x,z:saved.z,r:saved.r};
+   o.type=saved.type;
+   o.r=saved.r;
+   restoreObstacle046(o,saved.x,saved.z);
+   restored.push(o);
+  }
+
+  rebuildGrabIndex046();
+  navigation046();
+
+  restoreAgent050(beast,d.beast);
+  applyNumeric050(mind,d.mind,mindKeys050);
+  mind.action="observe";
+  mind.label="觀察周圍環境";
+  mind.remaining=2;
+
+   adultPrepare056B(d.civilization051);
+humans050.forEach((a,i)=>restoreAgent050(a,d.humans[i]));
+
+  farms.forEach((f,i)=>{
+   const s=d.farms[i];
+   f.growth=s.growth;
+   f.health=s.health;
+   f.water=s.water;
+   f.ripe=s.ripe;
+   f.picked046=new Set(s.picked);
+   refreshFarm(f);
+  });
+
+  nature048.time=d.nature.time;
+  nature048.seed=d.nature.seed>>>0;
+  nature048.totalBorn=d.nature.totalBorn;
+  nature048.forestTimer=d.nature.forestTimer;
+  nature048.growthTimer=0;
+
+  nature048.flowers.forEach((f,i)=>{
+   const s=d.nature.flowers[i];
+   f.x=s.x;f.z=s.z;
+   f.g.position.set(...s.position);
+   f.g.rotation.set(...s.rotation);
+  });
+
+  nature048.youngTrees.length=0;
+  for(const s of d.nature.youngTrees){
+   nature048.youngTrees.push({
+    x:s.x,z:s.z,
+    ground:s.ground,progress:s.progress,
+    obstacle:restored[s.obstacle],
+    parts:s.parts.map(p=>({
+     batch:batches050[p.batch],
+     index:p.index,
+     original:new THREE.Matrix4().fromArray(p.matrix)
+    }))
+   });
+  }
+
+  if(typeof leafSeeds048!=="undefined"){
+   const trees=restored.filter(o=>o.type==="tree");
+   leafSeeds048.forEach((seed,i)=>{
+    seed.tree=trees.length?trees[i%trees.length]:null;
+   });
+  }
+
+  restoreLoose050(d.loose);
+
+  wild049.time=d.wildlife.time;
+  wild049.seed=d.wildlife.seed>>>0;
+
+  wild049.animals.forEach((a,i)=>{
+   const s=d.wildlife.animals[i];
+   applyNumeric050(a,s.values,animalKeys050);
+   a.mode=s.mode;
+   a.held=false;
+   a.air=false;
+   a.g.position.set(...s.position);
+   a.g.rotation.set(...s.rotation);
+   a.g.visible=true;
+  });
+
+  if(d.ratios&&typeof animalRatios049A!=="undefined"&&
+     typeof applyWorldScale049A==="function"){
+   for(const key of Object.keys(limits050)){
+    animalRatios049A[key]=d.ratios[key];
+   }
+   applyWorldScale049A();
+
+   const panel=document.getElementById("scalePanel049A");
+   if(panel){
+    const list=panel.querySelectorAll('input[type="range"]');
+    const keys=["cow","deer","boar","sheep","rabbit","bird","fish"];
+    list.forEach((input,i)=>{
+     const k=keys[i];
+     if(!k)return;
+     input.value=animalRatios049A[k];
+     const label=input.parentElement.querySelector("strong");
+     if(label)label.textContent=animalRatios049A[k]+"%";
+    });
+   }
+  }
+
+  grab046.hover=null;
+  grabInfo046.style.display="none";
+  restoreCiv051(d.civilization051);
+    memory050.timer=0;
+  if(typeof updateHUD==="function")updateHUD();
+  if(typeof drawMap==="function")drawMap();
+ }

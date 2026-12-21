@@ -1,0 +1,12 @@
+Function: anonymous_L10899
+File ID: anonymous_L10899
+Kind: ArrowFunctionExpression
+Lines: 10899-10900
+Parent: validateStore051D
+Bytes: 49
+Parts: 1
+
+Direct call names:
+.isInteger
+
+Possible callers by name:

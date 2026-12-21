@@ -1,0 +1,18 @@
+Function: makeFlower048
+File ID: makeFlower048
+Kind: FunctionDeclaration
+Lines: 6859-6886
+Parent: startDivinity
+Bytes: 669
+Parts: 1
+
+Direct call names:
+.add
+.push
+.set
+object048
+random048
+terrain
+
+Possible callers by name:
+startDivinity

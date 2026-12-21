@@ -1,0 +1,39 @@
+Function: homeRecord051G3
+File ID: homeRecord051G3
+Kind: FunctionDeclaration
+Lines: 15533-15535
+Parent: startDivinity
+Bytes: 66
+Parts: 1
+
+Direct call names:
+.get
+
+Possible callers by name:
+anonymous_L14119
+anonymous_L16046
+anonymous_L16117
+anonymous_L19308
+anonymous_L19990
+anonymous_L22931
+anonymous_L31389
+awakeWitness052B
+eligibleBuilder053B
+eligibleFaith052C
+household054E
+initialEmotion052
+jobAvailable055C
+joinHousehold054B
+keepCouple054B
+leisureAvailable051G5
+lockHome051G3
+mealNight051G4
+moodEmotion052
+overviewGenerations054B
+reactionAllowed052A
+renderHome051G3
+renderLife051G
+simulateEmotion052
+simulateHome051G3
+suitableCarrier053A
+updateCivilization051

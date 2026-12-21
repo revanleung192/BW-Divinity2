@@ -1,0 +1,12 @@
+Function: anonymous_L27852
+File ID: anonymous_L27852
+Kind: ArrowFunctionExpression
+Lines: 27852-27852
+Parent: createPanel059
+Bytes: 29
+Parts: 1
+
+Direct call names:
+focusBuilding059
+
+Possible callers by name:

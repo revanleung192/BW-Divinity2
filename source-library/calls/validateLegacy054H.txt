@@ -1,0 +1,22 @@
+Function: validateLegacy054H
+File ID: validateLegacy054H
+Kind: FunctionDeclaration
+Lines: 32828-32879
+Parent: startDivinity
+Bytes: 1280
+Parts: 1
+
+Direct call names:
+.add
+.get
+.has
+.includes
+.isArray
+.isSafeInteger
+.map
+.test
+fail
+
+Possible callers by name:
+restoreLegacy054H
+validateCiv051

@@ -1,0 +1,189 @@
+}
+ }
+
+ registerHomes051G3();
+ allocateHomes051G3();
+
+
+// DIVINITY_DAILY_MEALS_051G4
+
+ const meals051G4={
+  records:new Map(),
+  byAgent:new Map(),
+  day:-1,
+  stats:[null,null],
+  clock:0,
+  routeBudget:0,
+  refresh:false,
+  error:"",
+  initialized:false
+ };
+
+ const mealRoot051G4=new THREE.Group();
+ mealRoot051G4.name="Daily Meals 051G4";
+ scene.add(mealRoot051G4);
+
+ const mealGeo051G4={
+  bowl:new THREE.CylinderGeometry(.145,.079,.105,8),
+  grain:new THREE.DodecahedronGeometry(.1,0),
+  fish:new THREE.IcosahedronGeometry(.115,0),
+  tail:new THREE.ConeGeometry(.077,.13,4)
+ };
+
+ const mealMat051G4={
+  bowl:new THREE.MeshStandardMaterial({color:0x97673e,flatShading:true}),
+  grain:new THREE.MeshStandardMaterial({color:0xe4c16a,flatShading:true}),
+  fish:new THREE.MeshStandardMaterial({color:0x87b8c1,flatShading:true}),
+  tail:new THREE.MeshStandardMaterial({color:0x5c8e9b,flatShading:true})
+ };
+
+ function mealStats051G4(){
+  return {
+   breakfast:0,lunch:0,dinner:0,emergency:0,
+   grain:0,fish:0,units:0,completed:0
+  };
+ }
+
+ function mealDay051G4(){
+  return Math.max(0,Math.floor((Number(state.time)||0)/24));
+ }
+
+ function mealSlot051G4(h){
+  if(h>=6&&h<7)return 0;
+  if(h>=12&&h<13)return 1;
+  if(h>=18&&h<19)return 2;
+  return -1;
+ }
+
+ function newMealRecord051G4(p,i){
+  return {
+   p,
+   id:p.id,
+   offset:((i*17+5)%21)/60,
+   mode:"idle",
+   slot:-1,
+   stamp:-1,
+   served:-1,
+   kind:null,
+   held:false,
+   model:null,
+   route:[],
+   target:null,
+   retry:0,
+   blocked:0,
+   attempts:0,
+   clock:0,
+   trip:0,
+   eatTime:0,
+   lastKind:"",
+   lastHour:-1,
+   lastDay:-1,
+   reason:"",
+   reserved:false
+  };
+ }
+
+ function syncMeals051G4(){
+  const old=meals051G4.records;
+  const next=new Map(),byAgent=new Map();
+
+  civ051.people.forEach((p,i)=>{
+   const r=old.get(p)||newMealRecord051G4(p,i);
+   next.set(p,r);
+   byAgent.set(p.agent,r);
+  });
+
+  for(const [p,r] of old){
+   if(!next.has(p)&&r.model?.parent)r.model.parent.remove(r.model);
+  }
+
+  meals051G4.records=next;
+  meals051G4.byAgent=byAgent;
+  meals051G4.initialized=true;
+ }
+
+ function mealRecord051G4(p){
+  return meals051G4.records.get(p);
+ }
+
+ function mealBusy051G4(p){
+  const r=mealRecord051G4(p);
+  return !!r&&r.mode!=="idle";
+ }
+
+ function mealAgentBusy051G4(a){
+  const r=meals051G4.byAgent.get(a);
+  return !!r&&r.mode!=="idle";
+ }
+
+ function workBusy051G4(p){
+if(p?.agent?.construction053A)return true;
+
+  return logistics051A.workers.has(p)||
+   labor051B.workers.has(p)||
+   industry051C.workers.has(p);
+ }
+
+ function mealNight051G4(p){
+  if(p.agent.sleeping051G3)return true;
+
+  if(typeof homeRecord051G3==="function"){
+   const r=homeRecord051G3(p);
+   if(r&&typeof currentNight051G3==="function"){
+    return currentNight051G3(r);
+   }
+  }
+
+  const h=hour051();
+  return h>=21||h<5;
+ }
+
+ function mealUnavailable051G4(p){
+  const a=p.agent;
+
+  return !a||a.grabbed046||a.recovering047||
+   Number.isFinite(a.health)&&a.health<=0;
+ }
+
+ function foodModel051G4(kind){
+  const g=new THREE.Group();
+  g.name=kind==="fish"?"村民漁獲餐食":"村民穀物餐食";
+
+  if(kind==="fish"){
+   const fish=new THREE.Mesh(mealGeo051G4.fish,mealMat051G4.fish);
+   fish.scale.set(1.75,.76,.7);
+   g.add(fish);
+
+   const tail=new THREE.Mesh(mealGeo051G4.tail,mealMat051G4.tail);
+   tail.position.x=-.19;
+   tail.rotation.z=-Math.PI/2;
+   g.add(tail);
+  }else{
+   const bowl=new THREE.Mesh(mealGeo051G4.bowl,mealMat051G4.bowl);
+   g.add(bowl);
+
+   for(let i=0;i<3;i++){
+    const grain=new THREE.Mesh(mealGeo051G4.grain,mealMat051G4.grain);
+    grain.position.set((i-1)*.055,.067,i===1?.023:-.014);
+    grain.scale.set(.62,.46,.61);
+    g.add(grain);
+   }
+  }
+
+  mealRoot051G4.add(g);
+  return g;
+ }
+
+ function removeMealModel051G4(r){
+  if(r.model?.parent)r.model.parent.remove(r.model);
+  r.model=null;
+ }
+
+ function drawMeal051G4(r){
+  if(r?.held){removeMealModel051G4(r);return;} /* warehouse095 */
+
+  if(!r.held||!r.kind)return;
+
+  const p=r.p,a=p.agent;
+
+  if(!r.model)r.model=foodModel051G4(r.kind);

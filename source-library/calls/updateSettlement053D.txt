@@ -1,0 +1,22 @@
+Function: updateSettlement053D
+File ID: updateSettlement053D
+Kind: FunctionDeclaration
+Lines: 30121-30176
+Parent: startDivinity
+Bytes: 1360
+Parts: 1
+
+Direct call names:
+.isFinite
+.join
+.map
+.min
+.shift
+.warn
+String
+advanceRoad053D
+refreshSettlement053D
+roadJob053D
+
+Possible callers by name:
+animate

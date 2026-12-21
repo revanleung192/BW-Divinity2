@@ -1,0 +1,15 @@
+function eligibility078D3(p,data){
+ if(!p||p.tribe!==0||p.dead===true||p.alive===false||
+    p.child===true||p.isChild===true||p.infant===true||
+    p.isBaby===true||p.job===2)return false;
+ if(data.native!==null&&!data.native.has(p))return false;
+ const age=nativeAge077RC3(p);
+ if(typeof age==="number"&&Number.isFinite(age)){
+  if(age<18)return false;
+  return true;
+ }
+ if(data.native!==null&&data.native.has(p)){
+  return false ? true : null;
+ }
+ return null;
+}

@@ -1,0 +1,35 @@
+function entrance051G3(r,attempt){
+  const h=r.house;
+  const a=r.p.agent;
+
+  if(!h)return null;
+
+  const slot=Math.max(0,h.residents.indexOf(r));
+  const sides=[-.7,.7,-1.2,1.2];
+  const side=sides[(slot+attempt)%4];
+
+  const forward=3.05+Math.floor(attempt%6/2)*.35;
+  const sin=Math.sin(h.angle),cos=Math.cos(h.angle);
+
+  const x=h.x+sin*forward+cos*side;
+  const z=h.z+cos*forward-sin*side;
+
+  const id=nearestCell(x,z,a.radius||.42);
+
+  if(id<0)return null;
+
+  const tx=cellX(id),tz=cellZ(id);
+
+  if(!Number.isFinite(tx)||!Number.isFinite(tz))return null;
+
+  const localForward=(tx-h.x)*sin+(tz-h.z)*cos;
+
+  if(localForward<1.8||
+     Math.hypot(tx-h.x,tz-h.z)>5.1||
+     Math.hypot(tx-x,tz-z)>2.4)return null;
+
+  if(typeof walkable051A==="function"&&
+     !walkable051A(tx,tz,.24))return null;
+
+  return {x:tx,z:tz};
+ }

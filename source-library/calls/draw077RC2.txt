@@ -1,0 +1,36 @@
+Function: draw077RC2
+File ID: draw077RC2
+Kind: FunctionDeclaration
+Lines: 25036-25141
+Parent: startDivinity
+Bytes: 4758
+Parts: 2
+
+Direct call names:
+.concat
+.filter
+.find
+.from
+.insertAdjacentHTML
+.isArray
+.join
+.map
+.max
+.querySelector
+.querySelectorAll
+.reduce
+.remove
+.slice
+.toFixed
+capacity077RC3
+constructionProgress053B
+controls077RC3
+housingDemand053
+housingPanel078D4
+resource077RC2
+
+Possible callers by name:
+anonymous_L25255
+anonymous_L25296
+click077RC3
+toggle__2

@@ -1,0 +1,4 @@
+function average(key,n){
+    if(list.length<n)return null;
+    return list.slice(-n).reduce((sum,d)=>sum+d[key],0)/n;
+  }

@@ -1,0 +1,10 @@
+e=>{
+  if(!grab046.held)return;
+  if(e.code==="Escape"){
+   e.preventDefault();
+   e.stopImmediatePropagation();
+   endGrab046(true);
+  }else if(e.code==="Space"||/^Digit[1-5]$/.test(e.code)){
+   endGrab046(true);
+  }
+ }

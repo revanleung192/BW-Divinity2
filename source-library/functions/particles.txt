@@ -1,0 +1,40 @@
+function particles(x,y,z,color,count,rain=false){
+
+ const geo=new THREE.BufferGeometry();
+ const values=[];
+ const velocity=[];
+
+ for(let i=0;i<count;i++){
+
+  values.push(
+   x+rnd(-1,1)*(rain?4:.75),
+   y+(rain?rnd(1,10):rnd(0,1)),
+   z+rnd(-1,1)*(rain?4:.75)
+  );
+
+  velocity.push(
+   rain?0:rnd(-2,2),
+   rain?-9:rnd(1,4),
+   rain?0:rnd(-2,2)
+  );
+ }
+
+ geo.setAttribute(
+  "position",
+  new THREE.Float32BufferAttribute(values,3)
+ );
+
+ const obj=new THREE.Points(
+  geo,
+  new THREE.PointsMaterial({
+   color,size:rain ? .14 : .23,
+   transparent:true,opacity:1
+  })
+ );
+
+ scene.add(obj);
+
+ effects.push({
+  obj,velocity,life:rain?1.5:1.2
+ });
+}

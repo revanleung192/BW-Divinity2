@@ -1,0 +1,4 @@
+function unavailable051G3(a){
+  return !a||a.grabbed046||a.recovering047||
+   Number.isFinite(a.health)&&a.health<=0;
+ }

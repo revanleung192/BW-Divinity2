@@ -1,0 +1,44 @@
+Function: nativeRestore100B05
+File ID: nativeRestore100B05
+Kind: FunctionDeclaration
+Lines: 10048-10113
+Parent: startDivinity
+Bytes: 1899
+Parts: 1
+
+Direct call names:
+.forEach
+.map
+.reset
+.warn
+Number
+clearBuild053B
+hour051
+normalizeResources075
+renderPanel051
+resetInfluence052A
+resetVillage051G6
+restoreBuild053B
+restoreEconomy055C
+restoreEmotions052
+restoreExpansion053
+restoreForest051G2
+restoreGenerations054B
+restoreGrowth051E
+restoreHome051G3
+restoreHousing053C
+restoreIndustry051C
+restoreLabor051B
+restoreLegacy054H
+restoreLeisure051G5
+restoreLife051G
+restoreLogistics051A
+restoreMeals051G4
+restoreNewLife054E
+restoreStore051D
+restoreSupply053A
+restoreTimber051G1
+schedule051
+validateCiv051
+
+Possible callers by name:

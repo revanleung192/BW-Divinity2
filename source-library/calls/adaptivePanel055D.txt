@@ -1,0 +1,24 @@
+Function: adaptivePanel055D
+File ID: adaptivePanel055D
+Kind: FunctionDeclaration
+Lines: 33864-33914
+Parent: startDivinity
+Bytes: 1972
+Parts: 1
+
+Direct call names:
+.appendChild
+.filter
+.from
+.toFixed
+.values
+fold
+info
+limit055D
+policy055D
+scores055D
+signed
+trend055D
+
+Possible callers by name:
+overviewEconomy055C

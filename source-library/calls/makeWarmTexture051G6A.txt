@@ -1,0 +1,17 @@
+Function: makeWarmTexture051G6A
+File ID: makeWarmTexture051G6A
+Kind: FunctionDeclaration
+Lines: 18312-18328
+Parent: startDivinity
+Bytes: 626
+Parts: 1
+
+Direct call names:
+.addColorStop
+.createElement
+.createRadialGradient
+.fillRect
+.getContext
+
+Possible callers by name:
+startDivinity

@@ -1,0 +1,3 @@
+function lifeName054B(p){
+  return String(p.name||p.agent?.name||("村民 "+(Number(p.id)+1)));
+ }

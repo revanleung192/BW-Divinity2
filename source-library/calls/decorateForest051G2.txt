@@ -1,0 +1,23 @@
+Function: decorateForest051G2
+File ID: decorateForest051G2
+Kind: FunctionDeclaration
+Lines: 14980-15063
+Parent: startDivinity
+Bytes: 1807
+Parts: 1
+
+Direct call names:
+.add
+.cos
+.max
+.min
+.remove
+.set
+.setScalar
+.sin
+busyTree051G1
+stepForest051G2
+
+Possible callers by name:
+restoreForest051G2
+updateForest051G2

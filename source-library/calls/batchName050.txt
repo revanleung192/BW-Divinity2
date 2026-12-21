@@ -1,0 +1,13 @@
+Function: batchName050
+File ID: batchName050
+Kind: FunctionDeclaration
+Lines: 8412-8417
+Parent: startDivinity
+Bytes: 133
+Parts: 1
+
+Direct call names:
+.entries
+
+Possible callers by name:
+anonymous_L8495

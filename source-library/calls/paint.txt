@@ -1,0 +1,18 @@
+Function: paint
+File ID: paint
+Kind: FunctionDeclaration
+Lines: 21013-21027
+Parent: setupHotbar052B
+Bytes: 438
+Parts: 1
+
+Direct call names:
+.get
+.setAttribute
+String
+visible
+
+Possible callers by name:
+anonymous_L21032__2
+refresh
+setupHotbar052B

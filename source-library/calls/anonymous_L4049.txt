@@ -1,0 +1,12 @@
+Function: anonymous_L4049
+File ID: anonymous_L4049
+Kind: ArrowFunctionExpression
+Lines: 4049-4051
+Parent: farmAtPointer
+Bytes: 55
+Parts: 1
+
+Direct call names:
+.abs
+
+Possible callers by name:

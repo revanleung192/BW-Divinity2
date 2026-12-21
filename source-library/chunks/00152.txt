@@ -1,0 +1,179 @@
+nding=0;
+ for(const j of supply053A.jobs.values()){
+  if(j.tribe===tribe&&j.kind===kind&&!j.loaded)
+   pending+=cargo093(j);
+ }
+ const stock=Math.floor(Number(civ051.stocks[tribe][kind])||0);
+ const missing=expansion053.types.house[kind]-site[kind]-
+  reservedSupply053A(tribe,kind);
+ return Math.max(0,Math.min(3,stock-pending,Math.floor(missing)));
+}
+function refundBatch093(j,amount){
+ if(!Number.isInteger(amount)||amount<=0)return;
+ civ051.stocks[j.tribe][j.kind]+=amount;
+}
+function validTransit093HF2(t){
+ return !!t&&typeof t==="object"&&!Array.isArray(t)&&
+  Number.isSafeInteger(t.wood)&&t.wood>=0&&t.wood<=6&&
+  Number.isSafeInteger(t.stone)&&t.stone>=0&&t.stone<=2&&
+  t.wood+t.stone<=6;
+}
+function cancelSupply053A(p,refund=true){
+  const j=supply053A.jobs.get(p);
+  if(!j)return;
+
+  supply053A.jobs.delete(p);
+
+  if(j.loaded&&refund){
+   refundBatch093(j,cargo093(j));
+   j.loaded=false;
+  }
+
+  if(j.model?.parent)j.model.parent.remove(j.model);
+
+  const a=p.agent;
+
+  if(a){
+   a.construction053A=false;
+   a.constructionCarry053A=false;
+
+   if(!a.grabbed046&&!a.recovering047&&
+      !a.sleeping051G3){
+    a.wait=.12;
+   }
+  }
+
+  if(refund)refreshStore051D();
+ }
+
+ function releaseSite053A(tribe){
+if(lockedBuild053B(tribe))return;
+destroyBuild053B(tribe);
+
+  const site=supply053A.sites[tribe];
+
+  for(const [p,j] of Array.from(supply053A.jobs)){
+   if(j.tribe===tribe)cancelSupply053A(p,true);
+  }
+
+  if(site){
+   const stock=civ051.stocks[tribe];
+
+   stock.wood+=site.wood;
+   
+
+   removeSupplyVisual053A(site);
+   supply053A.sites[tribe]=null;
+
+   refreshStore051D();
+  }
+ }
+
+ function syncSupplySite053A(tribe){
+  const plan=expansion053.plans[tribe];
+
+  let site=supply053A.sites[tribe];
+
+  if(site&&(!plan||
+     Math.hypot(site.x-plan.x,site.z-plan.z)>.01)){
+   releaseSite053A(tribe);
+   site=null;
+  }
+
+  if(!plan){
+   if(tribe===0)supply053A.early=false;
+   supply053A.status[tribe]="等待合適住宅用地";
+   return;
+  }
+
+  if(!activeSupply053A(tribe)){
+   if(site)releaseSite053A(tribe);
+   supply053A.status[tribe]="預備土地，等待住宅需求";
+   return;
+  }
+
+  if(!site){
+   site=makeSite053A(tribe,plan);
+   supply053A.sites[tribe]=site;
+   drawMarker053(tribe);
+  }
+
+  site.angle=plan.angle;
+
+  refreshSupplyVisual053A(site);
+
+  const type=expansion053.types.house;
+
+  supply053A.status[tribe]=
+   site.wood>=type.wood?
+   "✅ 建築材料全部到齊":
+   "正在籌備建築材料";
+ }
+
+ function reservedSupply053A(tribe,kind,except=null){
+  let count=0;
+
+  for(const [p,j] of supply053A.jobs){
+   if(p!==except&&j.tribe===tribe&&j.kind===kind)count+=cargo093(j);
+  }
+
+  return count;
+ }
+
+ function wantsSupply053A(tribe,kind,except=null){
+if(kind!=="wood")return false;
+
+  const s=supply053A.sites[tribe];
+
+  return !!(s&&
+   s[kind]+reservedSupply053A(tribe,kind,except)<
+    expansion053.types.house[kind]);
+ }
+
+ function suitableCarrier053A(p){
+if(p?.agent?.builder053B)return false;
+
+  const a=p.agent;
+  const h=hour051();
+
+  if(!a||p.job!==4||p.tribe<0||p.tribe>1||
+     !a.g?.visible||a.grabbed046||
+     a.recovering047||a.sleeping051G3||
+     a.health<=0||p.energy<20||p.hunger<27||
+     a.leisure051G5||a.praying052C||
+     a.reaction052A)return false;
+
+  if(!((h>=7&&h<11.8)||(h>=13&&h<16.8)))return false;
+
+  if(logistics051A.workers.has(p)||
+     labor051B.workers.has(p)||
+     industry051C.workers.has(p))return false;
+
+  if(mealBusy051G4(p)||mealNight051G4(p))return false;
+
+  const home=homeRecord051G3(p);
+
+  if(home&&(home.inside||home.hold||home.mode!=="day"))return false;
+
+  const leisure=leisure051G5.records.get(p);
+
+  if(leisure&&leisure.mode!=="idle")return false;
+
+  return true;
+ }
+
+ 
+// DIVINITY_WORKFORCE_077_RC2
+const workforce077RC2={
+ manual:false,
+ ids:[0,1,3,4,5,6],
+ labels:["🌾 農夫","🪓 伐木工","🎣 漁夫","📦 搬運工","🔨 建築工","🙏 信徒"],
+ targets:[0,0,0,0,0,0],
+ draft:null,
+ lastClock:-1,
+ next:0,
+ panel:null,
+ body:null,
+ ready:false,
+ changed:0,
+ message:"沿用原有自動就

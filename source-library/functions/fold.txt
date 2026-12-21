@@ -1,0 +1,16 @@
+function fold(label,key){
+   const d=el("details",undefined,
+    "margin:7px 0;padding:8px;border:1px solid #a9bc8944;border-radius:9px");
+
+   d.appendChild(el("summary",label,
+    "cursor:pointer;color:#e7cc96;font-size:12px;line-height:1.65"));
+
+   d.open=e.open.has(key);
+
+   d.addEventListener("toggle",()=>{
+    if(d.open)e.open.add(key);
+    else e.open.delete(key);
+   });
+
+   return d;
+  }

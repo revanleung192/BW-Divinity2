@@ -1,0 +1,24 @@
+function releaseVisit052D(r){
+  const visit=sacred052D.visits.get(r);
+  if(!visit)return;
+
+  sacred052D.visits.delete(r);
+
+  if(sacred052D.slotOwners.get(visit.slot.index)===r){
+   sacred052D.slotOwners.delete(visit.slot.index);
+  }
+
+  const p=r.p,a=p.agent;
+  const f=faith052C.records.get(p);
+
+  if(f?.action&&f.action.sacred052D){
+   cancelFaith052C(p,f);
+   f.last="神殿朝拜中止";
+   f.next=Math.max(f.next,emotion052.clock+.35);
+  }
+
+  if(!a.grabbed046&&!a.recovering047&&
+     !a.sleeping051G3&&!hasTask051G3(p)){
+   a.g.rotation.x=visit.tilt;
+  }
+ }

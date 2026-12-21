@@ -1,0 +1,9 @@
+function snapshotLegacy054H(){
+  const s=getLegacy054H();
+
+  return {
+   version:1,
+   independent:Array.from(s.independent.values()).map(r=>({...r})),
+   history:s.history.map(e=>({...e}))
+  };
+ }

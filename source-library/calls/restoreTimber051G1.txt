@@ -1,0 +1,26 @@
+Function: restoreTimber051G1
+File ID: restoreTimber051G1
+Kind: FunctionDeclaration
+Lines: 14756-14795
+Parent: startDivinity
+Bytes: 837
+Parts: 1
+
+Direct call names:
+.clear
+.filter
+.from
+.get
+.map
+.remove
+.set
+.values
+bindVisual051G1
+releaseTimber051G1
+treeKey051B
+treeParts051G1
+undoTreeDisplay051G1
+validateTimber051G1
+
+Possible callers by name:
+nativeRestore100B05

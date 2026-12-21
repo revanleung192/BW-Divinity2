@@ -1,0 +1,17 @@
+le=true]"))return;
+   if(typeof memory050!=="undefined"&&memory050?.open)return;
+   if(e.code==="KeyG"&&ui.keyboardG){
+    e.preventDefault();e.stopImmediatePropagation();toggle();
+   }else if(ui.placing&&e.code==="KeyR"){
+    e.preventDefault();e.stopImmediatePropagation();
+    ui.turn=(ui.turn+1)%4;
+    try{updatePreview()}catch(err){say(err.message)}
+   }else if(e.code==="Escape"&&panel.style.display!=="none"){
+    e.preventDefault();e.stopImmediatePropagation();
+    if(ui.placing)closePlacement();else toggle();
+   }
+  },true);
+  ui.prepared=true;
+  say(domainCheck090?"🔵 選擇住宅，在神力範圍內規劃建築。":"原生神力邊界未確認，放置已鎖定。");
+  drawQueue();
+ }

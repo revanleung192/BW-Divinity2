@@ -1,0 +1,15 @@
+Function: takeFamilyFood055C
+File ID: takeFamilyFood055C
+Kind: FunctionDeclaration
+Lines: 33252-33266
+Parent: startDivinity
+Bytes: 266
+Parts: 1
+
+Direct call names:
+.isFinite
+Number
+food051
+
+Possible callers by name:
+consumeMeal055C

@@ -1,0 +1,5 @@
+function add(label,value){
+   const el=uiNode052A("div","");
+   uiLine052A(el,label,value);
+   details.push(el);
+  }

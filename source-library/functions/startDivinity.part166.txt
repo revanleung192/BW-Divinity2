@@ -1,0 +1,168 @@
+urn pr;
+ }
+
+ function stopBuilder053B(p){
+  const j=build053B.jobs.get(p);
+  if(!j)return;
+
+  build053B.jobs.delete(p);
+
+  if(j.hammer?.parent){
+   j.hammer.parent.remove(j.hammer);
+  }
+
+  const a=p.agent;
+
+  if(a&&a.builder053B===j){
+   a.builder053B=null;
+   a.construction053A=false;
+   a.buildSwing053B=0;
+
+   if(!a.grabbed046&&!a.recovering047&&
+      !a.sleeping051G3){
+    a.wait=.15;
+   }
+
+   if(typeof p.activity==="string"&&
+      /住宅工地|住宅施工|正在建造/.test(p.activity)){
+    p.activity="施工暫停";
+   }
+  }
+ }
+
+ function eligibleBuilder053B(p){
+  const a=p?.agent;
+
+  if(!isBuilder053B(p)||!a||!a.g?.visible||
+     a.health<=0||a.grabbed046||a.recovering047||
+     a.sleeping051G3||a.praying052C||
+     a.reaction052A||p.energy<23||p.hunger<30)return false;
+
+  const hour=hour051();
+
+  if(!((hour>=7&&hour<12)||
+       (hour>=13&&hour<19)))return false;
+
+  if(supply053A.jobs.has(p)||
+     logistics051A.workers.has(p)||
+     labor051B.workers.has(p)||
+     industry051C.workers.has(p))return false;
+
+  if(mealBusy051G4(p)||mealNight051G4(p))return false;
+
+  const h=homeRecord051G3(p);
+
+  if(h&&(h.inside||h.hold||h.mode!=="day"))return false;
+
+  const l=leisure051G5.records.get(p);
+
+  if(l&&l.mode!=="idle")return false;
+
+  return true;
+ }
+
+ 
+
+// DIVINITY_CONSTRUCTION_INDUSTRY_057
+const industry057={
+ records:[null,null],
+ timer:0,
+ time:0,
+ failures:[0,0],
+ errors:["",""]
+};
+
+function factoryPosition057(site,tribe){
+    try{
+     return plot061(tribe,"factory");
+    }catch(e){
+     console.warn("DIVINITY 061 factory",e);
+     village061.errors[tribe].set("factory",String(e.message||e));
+     return null;
+    }
+   }
+
+   function makeFactory057(site,tribe,position){
+ const root=new THREE.Group();
+ root.name="V057 臨時建築工場";
+ root.position.set(position.x,position.y+.035,position.z);
+ root.rotation.y=position.yaw;
+ const geometries=new Set(),materials=new Map();
+ const boxGeometry=new THREE.BoxGeometry(1,1,1);
+ const rockGeometry=new THREE.DodecahedronGeometry(1,0);
+ const timberGeometry=new THREE.CylinderGeometry(1,1,1,7);
+ geometries.add(boxGeometry);
+ geometries.add(rockGeometry);
+ geometries.add(timberGeometry);
+
+ function material(color){
+  if(!materials.has(color)){
+   materials.set(color,new THREE.MeshStandardMaterial({
+    color,roughness:.92,flatShading:true
+   }));
+  }
+  return materials.get(color);
+ }
+
+ function part(parent,geometry,x,y,z,w,h,d,color){
+  const m=new THREE.Mesh(geometry,material(color));
+  m.position.set(x,y,z);
+  m.scale.set(w,h,d);
+  m.castShadow=true;
+  m.receiveShadow=true;
+  parent.add(m);
+  return m;
+ }
+ function box(parent,x,y,z,w,h,d,color){
+  return part(parent,boxGeometry,x,y,z,w,h,d,color);
+ }
+
+ const timber=0x815630,light=0xb3804a,dark=0x59402b;
+ box(root,0,.035,0,3.5,.09,2.18,0x9b774d);
+ for(let i=0;i<8;i++){
+  box(root,-1.54+i*.44,.095,0,.42,.045,2.12,
+   i%2?0x9d794e:0xab8658);
+ }
+
+ for(const x of [-1.52,1.52]){
+  for(const z of [-.88,.88]){
+   box(root,x,1.07,z,.15,2.12,.15,timber);
+   box(root,x,.19,z,.22,.3,.22,0x6a736e);
+   const brace=box(root,x*.91,1.83,z,.12,.55,.13,light);
+   brace.rotation.z=x<0?-.72:.72;
+  }
+ }
+
+ for(const z of [-.88,.88]){
+  box(root,0,2.09,z,3.42,.17,.17,dark);
+ }
+ for(const x of [-1.52,1.52]){
+  box(root,x,2.09,0,.15,.15,2.13,timber);
+ }
+
+ for(const side of [-1,1]){
+  const roof=box(root,0,2.39,side*.63,3.94,.15,1.48,
+   side<0?0x8c5336:0xa86940);
+  roof.rotation.x=side*.39;
+  for(let i=0;i<7;i++){
+   const line=box(root,-1.68+i*.56,2.47,side*.63,
+     .045,.045,1.48,0x745037);
+   line.rotation.x=side*.39;
+  }
+ }
+ box(root,0,2.71,0,4.02,.14,.16,0x674329);
+
+ for(const x of [-.69,.69]){
+  for(const z of [-.22,.22]){
+   box(root,x,.48,z,.12,.78,.12,dark);
+  }
+ }
+ box(root,0,.88,0,1.72,.15,.74,light);
+ box(root,0,.36,0,1.46,.08,.42,timber);
+ box(root,-.32,1.005,.01,.92,.11,.23,0xc9975e);
+ box(root,.5,1.03,-.09,.24,.16,.22,0x6f7a7a);
+
+ const hammer=new THREE.Group();
+ hammer.position.set(.15,1.04,.14);
+ root.add(hammer);
+ box(hammer,0,.2

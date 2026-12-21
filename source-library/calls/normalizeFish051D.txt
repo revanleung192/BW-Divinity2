@@ -1,0 +1,24 @@
+Function: normalizeFish051D
+File ID: normalizeFish051D
+Kind: FunctionDeclaration
+Lines: 10653-10660
+Parent: startDivinity
+Bytes: 242
+Parts: 1
+
+Direct call names:
+.floor
+.max
+.min
+food051
+
+Possible callers by name:
+chooseMeal051G4
+deliverSpecial051C
+issueMeal051G4
+refreshStore051D
+renderMeals051G4
+restoreStore051D
+snapshotStore051D
+storageStats051D
+withdrawStore051D

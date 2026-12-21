@@ -1,0 +1,22 @@
+function updateWildPanel049(){
+  let html='<strong style="font-size:15px;color:#eed6a0">🦌 野生世界</strong>';
+
+  for(const kind of Object.keys(defs049)){
+   const def=defs049[kind];
+   const count=wild049.animals.filter(a=>a.kind===kind).length;
+   html+='<div style="display:flex;justify-content:space-between"><span>'+
+    def.icon+" "+def.name+'</span><b>'+count+'</b></div>';
+  }
+
+  html+='<hr style="border-color:#9ab79a33">';
+  html+='<div>動物總數：'+wild049.animals.length+'</div>';
+  html+='<div>正在逃跑：'+
+   wild049.animals.filter(a=>a.mode==="flee").length+'</div>';
+  html+='<div>正在休息：'+
+   wild049.animals.filter(a=>a.mode==="rest").length+'</div>';
+  html+='<div>正在覓食：'+
+   wild049.animals.filter(a=>a.mode==="eat").length+'</div>';
+  html+='<div style="color:#8db8a2;margin-top:6px">B 關閉野生世界資訊</div>';
+
+  wildPanel049.innerHTML=html;
+ }

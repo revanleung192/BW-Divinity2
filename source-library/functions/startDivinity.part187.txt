@@ -1,0 +1,180 @@
+i,dj] of directions){
+    const i=current.i+di,j=current.j+dj;
+
+    if(Math.abs(i)>48||Math.abs(j)>48)continue;
+
+    const nextKey=i+":"+j;
+
+    if(job.closed.has(nextKey))continue;
+
+    const x=job.task.from.x+i*.90;
+    const z=job.task.from.z+j*.90;
+    const next={x,z};
+
+    if(!roadEdge053D(current,next))continue;
+
+    const slope=Math.abs(
+     terrain(x,z)-terrain(current.x,current.z)
+    );
+
+    const g=current.g+Math.hypot(di,dj)*.90+slope*2;
+
+    if(g>65||g>=(job.best.get(nextKey)??Infinity))continue;
+
+    job.best.set(nextKey,g);
+
+    job.open.push({
+     i,j,x,z,g,
+     f:g+Math.hypot(x-target.x,z-target.z),
+     parent:current
+    });
+   }
+  }
+
+  return 0;
+ }
+
+ function queueRoads053D(tribe){
+  const homes=home051G3.houses.filter(h=>h.tribe===tribe);
+  const entrances=[];
+
+  for(const h of homes){
+   const start=localSettlement053D(h,0,1.83);
+   const ending=localSettlement053D(h,0,3.20);
+
+   const y0=terrain(start.x,start.z);
+   const y1=terrain(ending.x,ending.z);
+
+   const safeEntrance=Number.isFinite(y0)&&
+    Number.isFinite(y1)&&
+    Math.abs(y0-y1)<.65&&
+    roadSafe053D(ending.x,ending.z);
+
+   if(!safeEntrance)continue;
+
+   buildRibbon053D([start,ending],.78);
+   entrances.push(ending);
+  }
+
+  if(entrances.length<2)return;
+
+  const connected=[entrances[0]];
+  const waiting=entrances.slice(1);
+
+  while(waiting.length){
+   let choice=null;
+
+   for(const a of connected){
+    for(let i=0;i<waiting.length;i++){
+     const b=waiting[i];
+     const distance=Math.hypot(a.x-b.x,a.z-b.z);
+
+     if(!choice||distance<choice.distance){
+      choice={from:a,to:b,index:i,distance};
+     }
+    }
+   }
+
+   if(!choice)break;
+
+   connected.push(waiting.splice(choice.index,1)[0]);
+
+   settlement053D.queue.push({
+    tribe,from:choice.from,to:choice.to
+   });
+  }
+ }
+
+ function clearSettlement053D(){
+  for(const m of settlement053D.root.children.slice()){
+   settlement053D.root.remove(m);
+
+   if(m.userData.road053D)m.geometry.dispose();
+  }
+
+  settlement053D.queue.length=0;
+  settlement053D.active=null;
+  settlement053D.counts=[0,0];
+  settlement053D.skipped=[0,0];
+ }
+
+ function refreshSettlement053D(){
+  clearSettlement053D();
+
+  for(const h of home051G3.houses){
+   decorateSettlement053D(h);
+  }
+
+  queueRoads053D(0);
+  queueRoads053D(1);
+ }
+
+ function updateSettlement053D(dt){
+  if(!home051G3.ready||settlement053D.disabled||
+     state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  try{
+   settlement053D.timer+=Math.min(.15,dt);
+
+   if(settlement053D.force||settlement053D.timer>=1.8){
+    settlement053D.timer=0;
+
+    const signature=home051G3.houses.map(h=>
+     h.tribe+":"+h.key+":"+h.angle
+    ).join("|");
+
+    if(settlement053D.force||
+       signature!==settlement053D.signature){
+     settlement053D.signature=signature;
+     settlement053D.force=false;
+     refreshSettlement053D();
+    }
+   }
+
+   if(!settlement053D.active&&settlement053D.queue.length){
+    const task=settlement053D.queue.shift();
+
+    settlement053D.active=roadJob053D(task);
+
+    if(!settlement053D.active){
+     settlement053D.skipped[task.tribe]++;
+     return;
+    }
+   }
+
+   const job=settlement053D.active;
+
+   if(job){
+    const result=advanceRoad053D(job,8);
+
+    if(result!==0){
+     const tribe=job.task.tribe;
+
+     if(result===1)settlement053D.counts[tribe]++;
+     else settlement053D.skipped[tribe]++;
+
+     settlement053D.active=null;
+    }
+   }
+
+  }catch(e){
+   settlement053D.disabled=true;
+   settlement053D.errors[0]=String(e.message||e);
+   console.warn("DIVINITY settlement presentation",e);
+  }
+ }
+
+ function settlementTime053D(value){
+  if(!Number.isFinite(value))return "舊世界，時間未記錄";
+
+  const n=((value%24)+24)%24;
+  const minute=Math.floor(n*60);
+
+  return String(Math.floor(minute/60)).padStart(2,"0")+
+   ":"+String(minute%60).padStart(2,"0");
+ }
+
+ function settlementOverview053D(nodes,line,text){
+  const homes=home051G3.houses.fi

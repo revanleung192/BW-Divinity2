@@ -1,0 +1,146 @@
+mClose050">返回遊戲</button>
+   </div>
+   <div class="mstatus" id="mStatus050">正在讀取存檔資料……</div>
+   <div class="mfoot">
+    M 或 Esc 關閉 · 開啟面板時世界暫停<br>
+    瀏覽器存檔可能受本機檔案路徑及私密模式影響。
+    建議定期匯出 JSON，尤其是更新遊戲之前。
+   </div>
+  </section>
+ `;
+
+ document.body.appendChild(overlay050);
+
+ const el050=id=>document.getElementById(id);
+
+ function status050(text,error=false){
+  const el=el050("mStatus050");
+  el.textContent=text;
+  el.style.color=error?"#ffb5a8":"#b5d9d1";
+ }
+
+ function actionButton050(text,style,func){
+  const b=document.createElement("button");
+  b.textContent=text;b.className=style||"";
+  b.onclick=func;
+  return b;
+ }
+
+ function summary050(d){
+  const time=Number(d.summary?.time)||0;
+  const day=Math.floor(time/24)+1;
+  const hour=Math.floor(time%24);
+  const minute=Math.floor((time-Math.floor(time))*60);
+
+  return "第 "+day+" 天 · "+
+   String(hour).padStart(2,"0")+":"+
+   String(minute).padStart(2,"0")+
+   " ｜ 村民 "+(d.summary?.humans??0)+
+   " ｜ 動物 "+(d.summary?.animals??0)+
+   " ｜ 糧食 "+Math.round(d.summary?.food??0)+
+   " ｜ 親密度 "+Math.round(d.summary?.love??0)+"%";
+ }
+
+ async function task050(fn){
+  if(memory050.busy)return;
+  memory050.busy=true;
+  try{
+   await fn();
+  }catch(e){
+   status050("✗ "+e.message,true);
+  }finally{
+   memory050.busy=false;
+  }
+ }
+
+ async function refreshSlots050(){
+  const host=el050("mSlots050");
+  host.textContent="";
+  let failed=false;
+
+  for(const key of ["slot1","slot2","slot3","auto"]){
+   const card=document.createElement("div");
+   card.className="mslot";
+
+   const title=document.createElement("div");
+   title.className="mname";
+   title.textContent=key==="auto"?
+    "🔄 自動存檔":"💾 存檔 0"+key.slice(-1);
+
+   const detail=document.createElement("div");
+   detail.className="mdetail";
+   const actions=document.createElement("div");
+   actions.className="mactions";
+
+   let data=null,available=true;
+   try{
+    data=await dbAction050("get",key);
+   }catch(e){
+    failed=true;available=false;
+    detail.textContent="瀏覽器儲存不可用，請使用 JSON 匯出。";
+   }
+
+   if(available){
+    if(data){
+     detail.textContent=summary050(data)+" ｜ "+
+      new Date(data.savedAt).toLocaleString("zh-HK");
+    }else{
+     detail.textContent="空白存檔";
+    }
+   }
+
+   if(data){
+    actions.appendChild(actionButton050("讀取","green",()=>{
+     task050(async()=>{
+      if(!confirm("讀取此世界？目前未保存的進度將會被取代。"))return;
+      loadWorld050(data);
+      status050("✓ 世界已成功讀取。");
+     });
+    }));
+
+    actions.appendChild(actionButton050("匯出","",()=>{
+     task050(async()=>{
+      exportWorld050(data);
+      status050("✓ 已要求瀏覽器下載 JSON 世界存檔。");
+     });
+    }));
+   }
+
+   if(key!=="auto"&&available){
+    actions.appendChild(actionButton050(data?"覆蓋":"保存","gold",()=>{
+     task050(async()=>{
+      if(data&&!confirm("確定覆蓋這個存檔？"))return;
+      const snapshot=captureWorld050();
+      validateWorld050(snapshot);
+      await dbAction050("put",key,snapshot);
+      memory050.lastSaved=Date.now();
+      await refreshSlots050();
+      status050("✓ 世界已保存至存檔 0"+key.slice(-1)+"。");
+     });
+    }));
+   }
+
+   if(data){
+    actions.appendChild(actionButton050("刪除","danger",()=>{
+     task050(async()=>{
+      if(!confirm("確定永久刪除此存檔？"))return;
+      await dbAction050("delete",key);
+      await refreshSlots050();
+      status050("已刪除指定存檔。");
+     });
+    }));
+   }
+
+   card.append(title,detail,actions);
+   host.appendChild(card);
+  }
+
+  if(failed){
+   status050("瀏覽器儲存受限制，仍可使用 JSON 匯出及匯入。",true);
+  }else{
+   status050("世界記憶已就緒。請選擇存檔位置。");
+  }
+ }
+
+ function openMemory050(){
+  if(memory050.open||memory050.busy)r

@@ -1,0 +1,16 @@
+Function: boot061
+File ID: boot061
+Kind: FunctionDeclaration
+Lines: 28283-28306
+Parent: startDivinity
+Bytes: 538
+Parts: 1
+
+Direct call names:
+requestAnimationFrame
+startVillage062A
+worldReady059
+
+Possible callers by name:
+bootInstant059
+spawnInstant059

@@ -1,0 +1,20 @@
+Function: renderInfo091
+File ID: renderInfo091
+Kind: FunctionDeclaration
+Lines: 23808-23841
+Parent: installDivineHousing090
+Bytes: 1373
+Parts: 1
+
+Direct call names:
+.filter
+.max
+.min
+.toFixed
+Number
+String
+createInfo091
+housingDemand053
+
+Possible callers by name:
+drawQueue

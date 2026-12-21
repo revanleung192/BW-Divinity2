@@ -1,0 +1,11 @@
+function planLeisure051G5(r,target,reach){
+  if(leisure051G5.routeBudget<=0)return null;
+  leisure051G5.routeBudget--;
+
+  const a=r.p.agent;
+
+  if(Math.hypot(a.x-target.x,a.z-target.z)<=reach)return [];
+
+  const path=route051A(a,target,reach);
+  return Array.isArray(path)?path:null;
+ }

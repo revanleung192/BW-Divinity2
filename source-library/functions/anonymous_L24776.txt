@@ -1,0 +1,2 @@
+n=>
+      Number.isSafeInteger(n)&&n>=0&&n<=100000

@@ -1,0 +1,29 @@
+function accessibleSite053(tribe,site){
+  const center=villageCenter053(tribe);
+  const heading=Math.atan2(
+   site.x-center.x,site.z-center.z
+  );
+
+  for(const offset of [0,.65,-.65,1.25,-1.25]){
+   const a=heading+offset;
+
+   const start={
+    x:center.x+Math.sin(a)*5.1,
+    z:center.z+Math.cos(a)*5.1
+   };
+
+   if(!walkable051A(start.x,start.z,.38))continue;
+
+   const path=route051A(start,site.entrance,.70);
+
+   if(!Array.isArray(path)||path.length>260)continue;
+
+   if(path.some(q=>Math.hypot(
+    q.x-site.x,q.z-site.z
+   )<2.75))continue;
+
+   return access074(tribe,site);
+  }
+
+  return false;
+ }

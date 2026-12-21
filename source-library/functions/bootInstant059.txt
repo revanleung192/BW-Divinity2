@@ -1,0 +1,9 @@
+function bootInstant059(){
+  if(instant059.started)boot061();
+ if(!worldReady059())return;
+ const now=performance.now();
+ if(!instant059.started||now>=instant059.nextAttempt){
+  spawnInstant059();
+ }
+ refreshPanel059();
+}

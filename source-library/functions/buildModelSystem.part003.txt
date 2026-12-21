@@ -1,0 +1,64 @@
+his.seated+=(sitTarget-this.seated)*(1-Math.exp(-7*dt));
+   const seated=this.seated;
+   if(this.wolf){
+    const howl=this.howl>0?
+     Math.min(1,(3.3-this.howl)*2.5,this.howl*2.5):0;
+    const stretch=this.idle>5&&!this.sit?
+     Math.max(0,Math.sin((this.idle-5)*1.2))*.7*(1-howl):0;
+    const gait=move*(1-seated);
+    a.visual.position.y=jump+Math.abs(Math.sin(p))*.078*gait;
+    a.body.position.y=1.18+breath*.025-.27*seated-.13*stretch;
+    a.body.rotation.x=-.33*seated+.27*stretch-.07*howl;
+    a.body.rotation.z=Math.sin(p)*.036*gait;
+    a.body.scale.y=1+breath*.018;
+    a.head.rotation.y=Math.sin(t*.71)*.34*(1-move)*(1-howl);
+    a.head.rotation.x=-.92*howl+breath*.033+
+     Math.sin(p*2)*.038*gait+.13*joy+.18*seated;
+    a.head.rotation.z=Math.sin(t*1.3)*.04+.18*joy;
+    a.jaw.rotation.x=.39*howl+.15*joy+.045*run;
+    a.gem.rotation.y=t*.6;
+    a.blue.emissiveIntensity=1.15+.25*Math.sin(t*2.8)+howl*2.4+joy;
+    a.ears.forEach((ear,i)=>{
+     const side=i===0?-1:1;
+     ear.rotation.z=side*(.08*Math.sin(t*2+i)+.23*joy);
+     ear.rotation.x=-.12+.15*Math.sin(t*1.1+i)+.16*howl;
+    });
+    const blink=Math.pow(Math.max(0,Math.cos(t*1.61)),120);
+    a.eyes.forEach(e=>e.scale.y=.082*(1-.9*blink));
+    a.tail.rotation.y=Math.sin(t*(3.1+joy*7))*(.3+.53*joy+.14*move);
+    a.tail.rotation.x=-.56+.27*move+.47*joy+.35*seated;
+    a.tailParts.forEach((part,i)=>{
+     part.rotation.x=.09+.045*Math.sin(t*2.5-i*.6);
+     part.rotation.y=Math.sin(t*3.1-i*.5)*.065;
+    });
+    a.legs.forEach((leg,i)=>{
+     const front=i<2;
+     const sign=(i===0||i===3)?1:-1;
+     const swing=Math.sin(p)*sign*gait;
+     const lift=Math.max(0,Math.cos(p)*sign)*gait;
+     leg.rotation.x=swing*(.38+.27*run)
+      +(front?-.08:.92)*seated+(front?-.36:.12)*stretch;
+     leg.position.y=1.15-(front?.02:.46)*seated;
+     leg.position.z=(front?.74:-.81)+(front?.12:.23)*seated;
+     a.knees[i].rotation.x=-lift*.37+(front?0:-1.12)*seated;
+     a.paws[i].rotation.x=-leg.rotation.x-a.knees[i].rotation.x;
+    });
+   }else{
+    const swing=Math.sin(p)*move;
+    a.visual.position.y=Math.abs(Math.sin(p))*.035*move;
+    a.body.scale.y=1+breath*.016;
+    a.body.rotation.z=Math.sin(p)*move*.034;
+    a.head.rotation.y=Math.sin(t*.83)*.37*(1-move);
+    a.head.rotation.x=breath*.038;
+    a.legs.forEach((leg,i)=>{
+     leg.rotation.x=swing*(i===0?1:-1)*(.36+run*.19);
+    });
+    a.arms.forEach((arm,i)=>{
+     arm.rotation.x=swing*(i===0?-1:1)*(.37+run*.22);
+    });
+    humanAnimation051G6(a,dt);
+   }
+  }
+ }
+ return {wolf,human,CharacterAnimation};
+}

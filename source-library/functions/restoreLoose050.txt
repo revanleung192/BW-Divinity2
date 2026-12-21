@@ -1,0 +1,34 @@
+function restoreLoose050(data){
+  for(let i=looseCrops046.length-1;i>=0;i--){
+   const item=looseCrops046[i];
+   if(item.flower048)continue;
+   scene.remove(item.g);
+   item.g.traverse(o=>{
+    if(o.isMesh&&o.material)o.material.dispose();
+   });
+   looseCrops046.splice(i,1);
+  }
+
+  for(const item of data){
+   const g=new THREE.Group();
+   g.position.set(...item.position);
+   g.rotation.set(...item.rotation);
+
+   for(const p of item.parts){
+    const geometry=p.geometry==="stem"?stalkGeometry:headGeometry;
+    const material=new THREE.MeshStandardMaterial({
+     color:p.color,flatShading:true
+    });
+    const mesh=new THREE.Mesh(geometry,material);
+    mesh.position.set(...p.position);
+    mesh.rotation.set(...p.rotation);
+    mesh.scale.set(...p.scale);
+    g.add(mesh);
+   }
+
+   scene.add(g);
+   looseCrops046.push({
+    g,x:item.x,z:item.z,label:"農作物"
+   });
+  }
+ }

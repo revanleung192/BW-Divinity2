@@ -1,0 +1,14 @@
+Function: emotionCollision052
+File ID: emotionCollision052
+Kind: FunctionDeclaration
+Lines: 18956-18969
+Parent: startDivinity
+Bytes: 336
+Parts: 1
+
+Direct call names:
+.abs
+Number
+
+Possible callers by name:
+obstacleHit047

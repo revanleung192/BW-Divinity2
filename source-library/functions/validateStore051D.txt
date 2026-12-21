@@ -1,0 +1,11 @@
+function validateStore051D(data){
+  if(data===undefined)return true;
+  if(!data||data.version!==1||
+     !Array.isArray(data.fish)||data.fish.length!==2||
+     !data.fish.every(n=>
+      Number.isInteger(n)&&n>=0&&n<=100000000
+     )){
+   throw Error("中央倉庫存檔資料無效。");
+  }
+  return true;
+ }

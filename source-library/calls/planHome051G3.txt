@@ -1,0 +1,16 @@
+Function: planHome051G3
+File ID: planHome051G3
+Kind: FunctionDeclaration
+Lines: 15779-15818
+Parent: startDivinity
+Bytes: 648
+Parts: 1
+
+Direct call names:
+.hypot
+.isArray
+entrance051G3
+findPath
+
+Possible callers by name:
+updateHome051G3

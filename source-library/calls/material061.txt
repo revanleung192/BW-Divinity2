@@ -1,0 +1,15 @@
+Function: material061
+File ID: material061
+Kind: FunctionDeclaration
+Lines: 28118-28126
+Parent: startDivinity
+Bytes: 232
+Parts: 1
+
+Direct call names:
+.get
+.has
+.set
+
+Possible callers by name:
+box__5

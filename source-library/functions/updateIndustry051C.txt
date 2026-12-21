@@ -1,0 +1,40 @@
+function updateIndustry051C(dt){
+  if(state.paused||!Number.isFinite(dt)||dt<=0)return;
+
+  normalizeResources075();
+ industry051C.time+=dt;
+
+  for(const f of industry051C.flames){
+   const t=industry051C.time;
+   const k=Math.sin(t*11+f.phase);
+   f.fire.scale.y=.29+.06*k;
+   f.fire.position.x+=0;
+   f.fire.rotation.z=.16*Math.sin(t*6.7+f.phase);
+   f.inner.scale.y=.17+.035*Math.cos(t*13+f.phase);
+  }
+
+  for(const [p,t] of Array.from(industry051C.workers.entries())){
+   updateIndustryWorker051C(p,t,dt);
+  }
+
+  industry051C.scan+=dt;
+
+  if(industry051C.scan>=1.5){
+   industry051C.scan=0;
+   industry051C.budget=2;
+
+   refreshStone051C();
+
+   if(!grab046.held&&!force047.flight){
+    const workers=civ051.people.filter(p=>p.job===3);
+
+    if(workers.length){
+     const offset=Math.floor(industry051C.time/1.5)%workers.length;
+
+     for(let i=0;i<workers.length&&industry051C.budget>0;i++){
+      assignIndustry051C(workers[(i+offset)%workers.length]);
+     }
+    }
+   }
+  }
+ }

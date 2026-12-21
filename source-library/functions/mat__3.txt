@@ -1,0 +1,8 @@
+function mat(color){
+  if(!materials.has(color)){
+   materials.set(color,new T.MeshStandardMaterial({
+    color,flatShading:true,roughness:.88
+   }));
+  }
+  return materials.get(color);
+ }

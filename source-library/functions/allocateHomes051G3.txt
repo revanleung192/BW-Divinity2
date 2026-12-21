@@ -1,0 +1,78 @@
+function allocateHomes051G3(saved=null){
+  for(const old of home051G3.records.values()){
+   showHome051G3(old);
+  }
+
+  home051G3.records.clear();
+  home051G3.peopleByAgent.clear();
+
+  for(const h of home051G3.houses){
+   h.residents=[];
+   h.inside=0;
+  }
+
+  const savedMap=new Map((saved?.people||[]).map(r=>[r.key,r]));
+  const homes=new Map(home051G3.houses.map(h=>[h.key,h]));
+  const records=[];
+
+  civ051.people.forEach((p,i)=>{
+   const r=createRecord051G3(p,i);
+   records.push(r);
+   home051G3.records.set(p,r);
+   home051G3.peopleByAgent.set(p.agent,r);
+
+   if(p.agent.sleeping051G3){
+    p.agent.sleeping051G3=false;
+    p.agent.g.visible=true;
+   }
+  });
+
+  for(const r of records){
+   const old=savedMap.get(r.key);
+   const h=old?.home?homes.get(old.home):null;
+
+   if(h&&h.tribe===r.p.tribe&&h.residents.length<h.capacity){
+    r.house=h;
+    h.residents.push(r);
+   }
+  }
+
+  for(const r of records){
+   if(r.house)continue;
+
+   const a=r.p.agent;
+
+   const candidates=home051G3.houses.filter(h=>
+    h.tribe===r.p.tribe&&h.residents.length<h.capacity
+   );
+
+   candidates.sort((u,v)=>
+    u.residents.length-v.residents.length||
+    Math.hypot(a.x-u.x,a.z-u.z)-Math.hypot(a.x-v.x,a.z-v.z)
+   );
+
+   if(candidates.length){
+    r.house=candidates[0];
+    r.house.residents.push(r);
+   }
+  }
+
+  for(const r of records){
+   const old=savedMap.get(r.key);
+   const a=r.p.agent;
+
+   if(old?.inside&&r.house&&old.home===r.house.key&&
+      currentNight051G3(r)&&!unavailable051G3(a)&&
+      !hasTask051G3(r.p)&&
+      Math.hypot(a.x-r.house.x,a.z-r.house.z)<5.5){
+    r.wasVisible=true;
+    hideHome051G3(r);
+    r.wasVisible=true;
+   }else if(!unavailable051G3(a)){
+    a.g.visible=true;
+   }
+  }
+
+  home051G3.ready=true;
+  updateLights051G3(true);
+ }

@@ -1,0 +1,21 @@
+function childEconomy055C(c,now){
+  const e=getEconomy055C();
+  let r=e.children.get(c.id);
+
+  if(!r){
+   r={
+    id:c.id,
+    hunger:85,
+    lastTime:now,
+    lastMeal:null,
+    lastStamp:-1,
+    day:Math.floor(now/24),
+    served:0,
+    missed:0
+   };
+
+   e.children.set(c.id,r);
+  }
+
+  return r;
+ }

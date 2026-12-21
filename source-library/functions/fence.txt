@@ -1,0 +1,24 @@
+function fence(x1,z1,x2,z2,n,gate){
+  const points=[];
+  for(let i=0;i<=n;i++){
+   const x=x1+(x2-x1)*i/n;
+   const z=z1+(z2-z1)*i/n;
+   const y=ground(x,z);
+   points.push({x,y,z});
+   box(root,x,y+.53,z,.13,1.12,.13,0x795334);
+   box(root,x,y+1.09,z,.15,.07,.15,0xa57b4b);
+  }
+  for(let i=0;i<n;i++){
+   if(gate&&i===Math.floor(n/2))continue;
+   const a=points[i],b=points[i+1];
+   const dx=b.x-a.x,dz=b.z-a.z,dy=b.y-a.y;
+   for(const h of [.38,.80]){
+    const rail=box(root,(a.x+b.x)/2,(a.y+b.y)/2+h,
+     (a.z+b.z)/2,.095,.105,Math.hypot(dx,dy,dz)+.04,
+     h>.5?0xb18452:0x966b40);
+    rail.rotation.order="YXZ";
+    rail.rotation.y=Math.atan2(dx,dz);
+    rail.rotation.x=-Math.atan2(dy,Math.hypot(dx,dz));
+   }
+  }
+ }

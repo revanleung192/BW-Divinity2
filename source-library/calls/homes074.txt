@@ -1,0 +1,15 @@
+Function: homes074
+File ID: homes074
+Kind: FunctionDeclaration
+Lines: 23258-23262
+Parent: startDivinity
+Bytes: 159
+Parts: 1
+
+Direct call names:
+.filter
+
+Possible callers by name:
+beginScan053
+scanRadius074
+siteScore074

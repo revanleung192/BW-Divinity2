@@ -1,0 +1,5 @@
+e=>{
+  if(e.code!=="F9"||e.repeat)return;
+  e.preventDefault();
+  showSettlement074();
+ }

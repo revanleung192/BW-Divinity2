@@ -1,0 +1,15 @@
+Function: onBeforeRender
+File ID: onBeforeRender__2
+Kind: FunctionExpression
+Lines: 28541-28554
+Parent: installSceneHook062A
+Bytes: 379
+Parts: 1
+
+Direct call names:
+.apply
+.now
+.warn
+startVillage062A
+
+Possible callers by name:

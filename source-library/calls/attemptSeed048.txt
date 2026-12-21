@@ -1,0 +1,37 @@
+Function: attemptSeed048
+File ID: attemptSeed048
+Kind: FunctionDeclaration
+Lines: 7006-7081
+Parent: startDivinity
+Bytes: 2087
+Parts: 1
+
+Direct call names:
+.abs
+.cos
+.filter
+.find
+.floor
+.get
+.push
+.setMatrixAt
+.sin
+.slice
+.some
+blocked
+bridgeNear048
+getInstance046
+insideFarm
+instancePos046
+invalidate046
+key046
+navigation046
+nearby
+plantTree
+random048
+rebuildGrabIndex046
+terrain
+treeGrowthMatrix048
+
+Possible callers by name:
+updateNature048

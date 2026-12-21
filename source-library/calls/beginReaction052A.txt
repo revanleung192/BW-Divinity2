@@ -1,0 +1,18 @@
+Function: beginReaction052A
+File ID: beginReaction052A
+Kind: FunctionDeclaration
+Lines: 19599-19645
+Parent: startDivinity
+Bytes: 1040
+Parts: 1
+
+Direct call names:
+.get
+.includes
+.set
+opinionEmotion052
+reactionAllowed052A
+showIcon052A
+
+Possible callers by name:
+updateInfluence052A

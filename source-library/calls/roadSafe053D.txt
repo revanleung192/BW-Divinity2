@@ -1,0 +1,18 @@
+Function: roadSafe053D
+File ID: roadSafe053D
+Kind: FunctionDeclaration
+Lines: 29824-29833
+Parent: startDivinity
+Bytes: 239
+Parts: 1
+
+Direct call names:
+.abs
+.isFinite
+blocked
+terrain
+
+Possible callers by name:
+queueRoads053D
+roadEdge053D
+roadJob053D

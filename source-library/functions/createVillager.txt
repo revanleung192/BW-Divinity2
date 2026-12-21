@@ -1,0 +1,25 @@
+function createVillager(v,initial081=false){
+ let point=null;
+ for(let attempt=0;attempt<80;attempt++){
+  const angle=rnd(0,TAU),r=initial081?rnd(6,22):rnd(4,13);
+  const x=v.x+Math.cos(angle)*r;
+  const z=v.z+Math.sin(angle)*r;
+  const id=nearestCell(x,z,.42);
+  if(id<0)continue;
+  const p={x:cellX(id),z:cellZ(id)};
+  if(agents.some(o=>dist(o,p)<o.radius+(initial081?1.25:.55)))continue;
+   if(initial081&&initialLots062A.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<q.r+1.5))continue;
+  point=p;
+  break;
+ }
+ if(!point)return;
+ const g=group();
+ const parts=modelSystem.human(g,v.color,agents.length);
+ const a=makeAgent(
+  g,point.x,point.z,.42,rnd(1,1.65),"human",v
+ );
+ if(!a){scene.remove(g);return}
+ Object.assign(a,parts);
+ a.animation=new modelSystem.CharacterAnimation(a);
+ return a;
+}

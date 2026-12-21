@@ -1,0 +1,13 @@
+Function: anonymous_L10741
+File ID: anonymous_L10741
+Kind: ArrowFunctionExpression
+Lines: 10741-10742
+Parent: pickupPosition051D
+Bytes: 58
+Parts: 1
+
+Direct call names:
+.hypot
+.isFinite
+
+Possible callers by name:

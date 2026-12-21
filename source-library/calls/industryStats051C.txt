@@ -1,0 +1,13 @@
+Function: industryStats051C
+File ID: industryStats051C
+Kind: FunctionDeclaration
+Lines: 13191-13204
+Parent: startDivinity
+Bytes: 658
+Parts: 1
+
+Direct call names:
+.filter
+
+Possible callers by name:
+renderOwnCivilization051A

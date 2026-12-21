@@ -1,0 +1,12 @@
+Function: anonymous_L28247
+File ID: anonymous_L28247
+Kind: ArrowFunctionExpression
+Lines: 28247-28247
+Parent: refreshPanel061
+Bytes: 22
+Parts: 1
+
+Direct call names:
+.stopPropagation
+
+Possible callers by name:

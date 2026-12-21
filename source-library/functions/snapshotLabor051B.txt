@@ -1,0 +1,15 @@
+function snapshotLabor051B(){
+  return {
+   version:1,
+   harvested:labor051B.harvested.slice(),
+   collected:labor051B.collected.slice(),
+   delivered:labor051B.delivered.slice(),
+   cooldown:Array.from(labor051B.cooldown.entries())
+    .map(([key,t])=>[key,Math.max(0,t-labor051B.time)])
+    .filter(pair=>pair[1]>0),
+   logs:looseCrops046.filter(o=>o.wood051B).map(o=>({
+    x:o.x,z:o.z,
+    rotation:o.g.rotation.y
+   }))
+  };
+ }

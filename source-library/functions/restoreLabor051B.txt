@@ -1,0 +1,41 @@
+function restoreLabor051B(data){
+ wfLaborFailures=new WeakMap();wfLaborCursor=0;
+  validateLabor051B(data);
+
+  labor051B.workers.clear();
+  labor051B.claims.clear();
+  labor051B.cooldown.clear();
+  labor051B.time=0;
+  labor051B.scan=0;
+
+  labor051B.harvested=data?.harvested?.slice()||[0,0];
+  labor051B.collected=data?.collected?.slice()||[0,0];
+  labor051B.delivered=data?.delivered?.slice()||[0,0];
+
+  for(let i=looseCrops046.length-1;i>=0;i--){
+   const o=looseCrops046[i];
+   if(!o.wood051B)continue;
+   if(o.g.parent)o.g.parent.remove(o.g);
+   looseCrops046.splice(i,1);
+  }
+
+  if(data){
+   for(const [key,t] of data.cooldown){
+    labor051B.cooldown.set(key,t);
+   }
+   for(const saved of data.logs){
+    const item=makeLog051B(saved.x,saved.z);
+    item.g.rotation.y=saved.rotation;
+   }
+  }
+
+  for(const p of civ051.people){
+   if(p.job===0||p.job===1){
+    p.agent.g.rotation.x=0;
+    p.agent.g.rotation.z=0;
+   }
+   updateEquipment051B(p);
+  }
+
+  updateWarehouses051B();
+ }

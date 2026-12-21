@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: draw077RC2
+Parts: 2
+First: draw077RC2.part001.txt
+Last: draw077RC2.part002.txt
+Concatenate parts without inserting extra characters.

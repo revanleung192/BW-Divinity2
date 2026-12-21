@@ -1,0 +1,19 @@
+Function: removeEntry053C
+File ID: removeEntry053C
+Kind: FunctionDeclaration
+Lines: 28974-29008
+Parent: startDivinity
+Bytes: 738
+Parts: 1
+
+Direct call names:
+.dispose
+.indexOf
+.remove
+.splice
+removeObstacle046
+
+Possible callers by name:
+createPermanent053C
+finishHouse053C
+restoreHousing053C

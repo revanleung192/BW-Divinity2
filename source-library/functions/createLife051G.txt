@@ -1,0 +1,15 @@
+function createLife051G(entry){
+  const position=position051G(entry.p);
+  return {
+   key:entry.key,
+   energy:94,
+   distance:0,
+   active:0,
+   resting:0,
+   idle:0,
+   mode:position?"自由活動":"等待位置資料",
+   history:[],
+   pos:position,
+   moving:false
+  };
+ }

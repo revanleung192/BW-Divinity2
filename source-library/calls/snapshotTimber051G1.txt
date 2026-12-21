@@ -1,0 +1,15 @@
+Function: snapshotTimber051G1
+File ID: snapshotTimber051G1
+Kind: FunctionDeclaration
+Lines: 14717-14725
+Parent: startDivinity
+Bytes: 195
+Parts: 1
+
+Direct call names:
+.from
+.map
+.values
+
+Possible callers by name:
+nativeSnapshot100B05

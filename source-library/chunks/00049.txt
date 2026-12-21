@@ -1,0 +1,161 @@
+  const row=document.createElement("div");
+  row.style.cssText="margin-bottom:12px;";
+
+  const title=document.createElement("div");
+  title.style.cssText=
+   "display:flex;justify-content:space-between;margin-bottom:5px;";
+  const name=document.createElement("span");
+  name.textContent=d.icon+" "+d.name;
+  const value=document.createElement("strong");
+  value.style.color="#efd598";
+  value.textContent=animalRatios049A[key]+"%";
+  title.append(name,value);
+
+  const slider=document.createElement("input");
+  slider.type="range";
+  slider.min=limits049A[key][0];
+  slider.max=limits049A[key][1];
+  slider.step=1;
+  slider.value=animalRatios049A[key];
+  slider.style.cssText="width:100%;accent-color:#afce89;cursor:pointer;";
+
+  slider.addEventListener("input",()=>{
+   if(grab046.held||force047.flight){
+    slider.value=animalRatios049A[key];
+    return;
+   }
+   animalRatios049A[key]=Number(slider.value);
+   value.textContent=animalRatios049A[key]+"%";
+   applyWorldScale049A();
+  });
+
+  row.append(title,slider);
+  rows049A.appendChild(row);
+ }
+
+ for(const eventName of [
+  "pointerdown","pointermove","pointerup",
+  "mousedown","mouseup","click","wheel","contextmenu"
+ ]){
+  scalePanel049A.addEventListener(eventName,e=>e.stopPropagation());
+ }
+
+ window.addEventListener("keydown",e=>{
+  if(e.code!=="KeyJ"||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(grab046.held||force047.flight){
+   notify("請先放下手上的物件");
+   return;
+  }
+  scalePanel049A.style.display=
+   scalePanel049A.style.display==="none"?"block":"none";
+  if(scalePanel049A.style.display==="none"){
+   document.activeElement?.blur();
+  }
+ });
+
+// DIVINITY_ANIMAL_SCALE_049A_END
+
+// DIVINITY_LIVING_MEMORY_050
+
+ const memory050={
+  format:"DIVINITY_WORLD",
+  schema:1,
+  busy:false,
+  timer:0,
+  interval:120,
+  auto:true,
+  open:false,
+  error:false,
+  db:null,
+  previousPause:false,
+  lastSaved:null
+ };
+
+ const batches050={trunks,pines,leaves,rocks,grass};
+ const humans050=agents.filter(a=>a.type==="human");
+
+ const numericStateKeys050=[
+  "time","mana","food","love","faith","belief",
+  "population","wood","stone","gold","day",
+  "power","speed","weatherTimer"
+ ].filter(k=>Number.isFinite(state[k]));
+
+ const mindKeys050=[
+  "energy","happiness","loneliness","attention",
+  "lastMorning","lastHowl","lastHowlDay"
+ ].filter(k=>Number.isFinite(mind[k]));
+
+ const animalKeys050=[
+  "x","z","homeX","homeZ","heading","timer","panic",
+  "altitude","speed","avoidTimer","cluster"
+ ];
+
+ const limits050={
+  cow:[30,120],deer:[30,125],boar:[17,90],
+  sheep:[17,85],rabbit:[7,55],bird:[5,40],fish:[4,40]
+ };
+
+ function invariant050(ok,message){
+  if(!ok)throw Error(message);
+ }
+
+ function finite050(n,min=-1e9,max=1e9){
+  return typeof n==="number"&&Number.isFinite(n)&&n>=min&&n<=max;
+ }
+
+ function vector050(v){
+  return [v.x,v.y,v.z].map(n=>Number(n.toFixed(6)));
+ }
+
+ function validVector050(v){
+  return Array.isArray(v)&&v.length===3&&
+   v.every(n=>finite050(n,-100000,100000));
+ }
+
+ function numeric050(obj,keys){
+  const output={};
+  for(const k of keys){
+   if(Number.isFinite(obj[k]))output[k]=obj[k];
+  }
+  return output;
+ }
+
+ function applyNumeric050(obj,data,keys){
+  for(const k of keys){
+   if(Number.isFinite(data[k]))obj[k]=data[k];
+  }
+ }
+
+ function safeWorld050(){
+  return !grab046.held&&!force047.flight&&
+   !force047.recoveries.length&&
+   !agents.some(a=>a.grabbed046||a.recovering047);
+ }
+
+ function worldFingerprint050(){
+  const samples=[];
+  for(let i=0;i<7;i++){
+   for(let j=0;j<5;j++){
+    const x=(i/6-.5)*HW*1.68;
+    const z=(j/4-.5)*HH*1.68;
+    samples.push(Math.round(terrain(x,z)*100));
+   }
+  }
+  return JSON.stringify({
+   ecosystem072:"living-ecosystem-1",
+   hw:HW,hh:HH,
+   villages:villages.map(v=>[
+    Math.round(v.x*100),Math.round(v.z*100),v.faction
+   ]),
+   samples,
+   population:humans050.length,
+   farmCount:farms.length
+  });
+ }
+
+ const fingerprint050=worldFingerprint050();
+
+ function packBatch050(batch){
+  const count=batch.count;
+  return {
+   cou

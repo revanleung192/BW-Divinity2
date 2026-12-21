@@ -1,0 +1,20 @@
+Function: finishMeal051G4
+File ID: finishMeal051G4
+Kind: FunctionDeclaration
+Lines: 16644-16673
+Parent: startDivinity
+Bytes: 684
+Parts: 1
+
+Direct call names:
+.min
+.release
+clearMeal051G4
+emotionMeal052
+hour051
+mealDay051G4
+particles
+terrain
+
+Possible callers by name:
+updateOneMeal051G4

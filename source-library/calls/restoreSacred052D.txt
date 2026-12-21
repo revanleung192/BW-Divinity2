@@ -1,0 +1,24 @@
+Function: restoreSacred052D
+File ID: restoreSacred052D
+Kind: FunctionDeclaration
+Lines: 22791-22828
+Parent: startDivinity
+Bytes: 890
+Parts: 1
+
+Direct call names:
+.hypot
+.set
+.warn
+Error
+String
+createRival052D
+findRivalTemple052D
+guardianClear052D
+guardianSpawn052D
+resetVisits052D
+terrain
+validateSacred052D
+
+Possible callers by name:
+restoreFaith052C

@@ -1,0 +1,129 @@
+    home:r?.house?.key||null,
+     inside:!!r?.inside
+    };
+   })
+  };
+ }
+
+ function validateHome051G3(data){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.people)||data.people.length>10000){
+   throw Error("住宅存檔格式無效。");
+  }
+
+  const keys=new Set();
+  const occupancy=new Map();
+
+  for(const r of data.people){
+   if(!r||typeof r.key!=="string"||
+      r.key.length>120||keys.has(r.key)||
+      typeof r.inside!=="boolean"||
+      r.home!==null&&(
+       typeof r.home!=="string"||
+       r.home.length>60||
+       !/^-?\d+:-?\d+$/.test(r.home)
+      )){
+    throw Error("村民住宅分配資料無效。");
+   }
+
+   if(r.inside&&!r.home){
+    throw Error("睡眠村民缺少住宅紀錄。");
+   }
+
+   keys.add(r.key);
+
+   if(r.home){
+    const n=(occupancy.get(r.home)||0)+1;
+    if(n>4)throw Error("住宅入住人數超出容量。");
+    occupancy.set(r.home,n);
+   }
+  }
+
+  return true;
+ }
+
+ function restoreHome051G3(data){
+  validateHome051G3(data);
+  home051G3.error="";
+  allocateHomes051G3(data);
+ }
+
+ function renderHome051G3(){
+  const details=document.getElementById("lifeDetails051G");
+  const summary=document.getElementById("lifeSummary051G");
+  const select=document.getElementById("lifeSelect051G");
+
+  if(!details||!summary||!select)return;
+
+  const people=civ051.people.filter(p=>p.tribe===0);
+  const p=people[Number(select.value)||0];
+  if(!p)return;
+
+  const r=homeRecord051G3(p);
+  if(!r)return;
+
+  const houses=home051G3.houses.filter(h=>h.tribe===0);
+  const records=people.map(p=>homeRecord051G3(p)).filter(Boolean);
+
+  function section(parent,title){
+   const element=document.createElement("div");
+   element.style.cssText="border-top:1px solid #aac69844;margin:14px 0 9px;padding-top:10px;color:#ecd6a3;font-weight:bold;font-size:14px";
+   element.textContent=title;
+   parent.appendChild(element);
+  }
+
+  function line(parent,label,value){
+   const row=document.createElement("div");
+   row.style.cssText="display:flex;justify-content:space-between;gap:9px;margin:5px 0";
+   const a=document.createElement("span");
+   const b=document.createElement("span");
+   a.textContent=label;
+   b.textContent=String(value);
+   b.style.cssText="color:#e7d5a6;text-align:right";
+   row.append(a,b);
+   parent.appendChild(row);
+  }
+
+  section(summary,"🏘️ 我方住宅");
+
+  line(summary,"世界時間",homeHour051G3(hour051()));
+  line(summary,"住宅數量",houses.length+" 座");
+  line(summary,"住宅總容量",houses.length*4+" 人");
+  line(summary,"已分配住所",records.filter(r=>r.house).length+" 人");
+  line(summary,"正在回家",records.filter(r=>r.mode==="return"||r.mode==="entry").length+" 人");
+  line(summary,"住宅內睡眠",records.filter(r=>r.inside).length+" 人");
+  line(summary,"無固定住所",records.filter(r=>!r.house).length+" 人");
+
+  section(details,"🏠 個人住所");
+
+  line(details,"住所",r.house?
+   "住宅 "+String(r.house.number).padStart(2,"0"):"未分配");
+
+  if(r.house){
+   line(details,"居住人數",r.house.residents.length+" / 4");
+   line(details,"目前在家",r.house.residents.filter(q=>q.inside).length+" 人");
+  }
+
+  line(details,"目前生活",statusHome051G3(r)||p.activity||"自由活動");
+  line(details,"回家時間",homeHour051G3(r.bedtime));
+  line(details,"起床時間",homeHour051G3(r.wake));
+  line(details,"工作精力",Math.round(p.energy)+"%");
+  line(details,"飽食度",Math.round(p.hunger)+"%");
+
+  if(r.house){
+   const roommates=r.house.residents
+    .filter(q=>q!==r&&q.p.tribe===0)
+    .map(q=>q.p.name||"村民");
+
+   const div=document.createElement("div");
+   div.style.cssText="font-size:11px;line-height:1.8;color:#b5d0b7;background:#234332;padding:9px;border-radius:8px;margin-top:9px";
+   div.textContent=roommates.length?
+    "共同居住："+roommates.join("、"):"目前獨自居住";
+   details.appendChild(div);
+  }
+
+  if(home051G3.error){
+   const div=document.createElement("div");
+   div.style.cssText=

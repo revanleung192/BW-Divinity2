@@ -1,0 +1,7 @@
+function accept(site,gap){
+  if(!site||!Number.isFinite(site.x)||!Number.isFinite(site.z))return;
+  if(Math.abs(site.x)>HW-4||Math.abs(site.z)>HH-4)return;
+  if(!suitable051C(site.x,site.z,tribe))return;
+  if(slots.some(o=>Math.hypot(o.x-site.x,o.z-site.z)<gap))return;
+  slots.push(site);
+ }

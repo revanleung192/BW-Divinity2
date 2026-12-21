@@ -1,0 +1,18 @@
+function personalPanelFaith052C(parent,r){
+  if(!r||r.p.tribe!==0)return;
+
+  const d=personalFaith052C(r);
+  const f=recordFaith052C(r.p);
+
+  uiSection052A(parent,"🙏 個人信仰");
+  uiLine052A(parent,"信仰傾向",d.type);
+
+  uiMeter052A(parent,"❤️ 愛戴",d.love,"#dc938c");
+  uiMeter052A(parent,"😨 畏懼",d.dread,"#b99ad1");
+  uiMeter052A(parent,"🙏 祈禱意願",d.will,"#dfc27f");
+
+  uiLine052A(parent,"今日祈禱",f.today+" 次");
+  uiLine052A(parent,"累積祈禱",f.total+" 次");
+  uiLine052A(parent,"累積神力","+"+f.mana.toFixed(2));
+  uiLine052A(parent,"最近狀態",f.last);
+ }

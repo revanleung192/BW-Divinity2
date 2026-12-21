@@ -1,0 +1,27 @@
+Function: updatePhysics047
+File ID: updatePhysics047
+Kind: FunctionDeclaration
+Lines: 6555-6608
+Parent: startDivinity
+Bytes: 1197
+Parts: 1
+
+Direct call names:
+.ceil
+.copy
+.destroy
+.max
+.set
+.splice
+.sync
+animateReaction047
+clamp
+clearHeld047
+displayPower047
+prepareHeld047
+stepFlight047
+strength047
+terrain
+
+Possible callers by name:
+animate

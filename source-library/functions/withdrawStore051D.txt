@@ -1,0 +1,77 @@
+function withdrawStore051D(kind){
+if(arguments.length&&Array.from(arguments).includes("stone"))return false;
+
+  const store=storage051D.sites[0];
+
+  if(!store){
+   notify("尚未建立中央倉庫。");return;
+  }
+
+  if(grab046.held||force047.flight){
+   notify("請先完成神之手目前的操作。");return;
+  }
+
+  const stock=civ051.stocks[0];
+  const food=food051(0);
+  const fish=normalizeFish051D(0);
+
+  if((kind==="grain"&&Math.floor(food)-fish*2<1)||
+     (kind==="wood"&&stock.wood<1)||
+     (kind==="stone"&&stock.stone<1)||
+     (kind==="fish"&&(fish<1||food<2))){
+   notify("中央倉庫沒有足夠的指定資源。");
+   return;
+  }
+
+  const pos=pickupPosition051D(store);
+
+  if(!pos){
+   notify("倉庫出口暫時沒有足夠空間。");
+   return;
+  }
+
+  const previous=looseCrops046.length;
+  let item=null;
+
+  try{
+   if(kind==="grain"){
+    makeWheat051B(pos.x,pos.z);
+    item=looseCrops046[looseCrops046.length-1];
+   }else if(kind==="wood"){
+    item=makeLog051B(pos.x,pos.z);
+   }else if(kind==="stone"||kind==="fish"){
+    item=makeSpecial051C(kind,pos.x,pos.z);
+   }else return;
+
+   if(!item||!item.g||looseCrops046.length!==previous+1||
+      !looseCrops046.includes(item)){
+    throw Error("物件建立失敗");
+   }
+
+   storage051D.withdrawn.set(item,storage051D.time+45);
+
+   if(kind==="grain")state.food=food-1;
+   if(kind==="wood")stock.wood-=1;
+   if(kind==="stone")stock.stone-=1;
+
+   if(kind==="fish"){
+    state.food=food-2;
+    storage051D.fish[0]-=1;
+   }
+
+  }catch(e){
+   while(looseCrops046.length>previous){
+    const o=looseCrops046.pop();
+    if(o?.g?.parent)o.g.parent.remove(o.g);
+   }
+   notify("資源提取失敗，沒有扣除庫存。");
+   console.error(e);
+   return;
+  }
+
+  refreshStore051D();
+  notify("📦 已取出"+resourceText051C(item)+
+   "，物件放在中央倉庫入口外。");
+
+  if(civ051.show)renderPanel051();
+ }

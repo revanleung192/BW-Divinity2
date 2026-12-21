@@ -1,0 +1,21 @@
+Function: applyWorldScale049A
+File ID: applyWorldScale049A
+Kind: FunctionDeclaration
+Lines: 8185-8203
+Parent: startDivinity
+Bytes: 598
+Parts: 1
+
+Direct call names:
+.filter
+.floor
+.keys
+.map
+.max
+.sort
+calibrateAnimal049A
+
+Possible callers by name:
+anonymous_L8258
+applyWorld050
+startDivinity

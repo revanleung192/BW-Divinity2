@@ -1,0 +1,3 @@
+k=>
+    Number.isSafeInteger(r.counts[k])&&
+    r.counts[k]>=0&&r.counts[k]<1e9

@@ -1,0 +1,14 @@
+Function: packBatch050
+File ID: packBatch050
+Kind: FunctionDeclaration
+Lines: 8394-8403
+Parent: startDivinity
+Bytes: 193
+Parts: 1
+
+Direct call names:
+.from
+.subarray
+
+Possible callers by name:
+anonymous_L8474

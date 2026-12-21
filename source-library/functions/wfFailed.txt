@@ -1,0 +1,10 @@
+function wfFailed(map,p,key){
+ const m=map.get(p);
+ if(!m)return false;
+ const t=m.get(key);
+ if(t===undefined)return false;
+ if(t<=labor051B.time){
+  m.delete(key);return false;
+ }
+ return true;
+}

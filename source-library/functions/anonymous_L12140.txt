@@ -1,0 +1,21 @@
+(f,index)=>{
+   if(!ownFarm051B(f,p.tribe))return;
+   if(!Number.isFinite(f.growth)||f.growth<.999)return;
+   if(f.health<=0)return;
+   if(!Array.isArray(f.cells))return;
+
+   for(let i=0;i<f.cells.length;i++){
+    if(f.picked046?.has(i))continue;
+
+    const cell=f.cells[i];
+    if(!cell||!Number.isFinite(cell.x)||!Number.isFinite(cell.z))continue;
+
+    const x=f.x+cell.x;
+    const z=f.z+cell.z;
+    const key="farm:"+index+":"+i;
+    const distance=Math.hypot(a.x-x,a.z-z);
+
+    if(distance>35||labor051B.claims.has(key))continue;
+    options.push({kind:"farm",farm:f,index:i,x,z,key,distance});
+   }
+  }

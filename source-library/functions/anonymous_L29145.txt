@@ -1,0 +1,2 @@
+o=>
+     o.type==="house"&&(!entry.raw||o.object===entry.raw.g)

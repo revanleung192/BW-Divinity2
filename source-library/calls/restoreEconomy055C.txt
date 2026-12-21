@@ -1,0 +1,24 @@
+Function: restoreEconomy055C
+File ID: restoreEconomy055C
+Kind: FunctionDeclaration
+Lines: 34687-34721
+Parent: startDivinity
+Bytes: 861
+Parts: 1
+
+Direct call names:
+.floor
+.map
+.slice
+getEconomy055C
+getGeneration054B
+initializeEconomy055C
+ledgerSafe055E
+quotaRestore056A
+snapshotGenerations054B
+snapshotNewLife054E
+timeEconomy055C
+validateEconomy055C
+
+Possible callers by name:
+nativeRestore100B05

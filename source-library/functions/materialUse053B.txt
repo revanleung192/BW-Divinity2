@@ -1,0 +1,21 @@
+function materialUse053B(progress){
+ const p=Math.max(0,Math.min(100,progress));
+
+ const stone=0;
+
+ let wood=0;
+
+ if(p>=30){
+  wood=Math.min(6,Math.floor((p-30)/25*6+1e-7));
+ }
+
+ if(p>=55){
+  wood=6+Math.min(3,Math.floor((p-55)/25*3+1e-7));
+ }
+
+ if(p>=80){
+  wood=9+Math.min(3,Math.floor((p-80)/20*3+1e-7));
+ }
+
+ return {wood,stone};
+}

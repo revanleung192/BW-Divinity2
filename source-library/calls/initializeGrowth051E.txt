@@ -1,0 +1,18 @@
+Function: initializeGrowth051E
+File ID: initializeGrowth051E
+Kind: FunctionDeclaration
+Lines: 13430-13463
+Parent: startDivinity
+Bytes: 799
+Parts: 1
+
+Direct call names:
+.clone
+.every
+.now
+finiteHeight051E
+humanHeight051E
+
+Possible callers by name:
+restoreGrowth051E
+startDivinity

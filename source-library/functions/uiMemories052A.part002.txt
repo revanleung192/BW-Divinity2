@@ -1,0 +1,6 @@
+hild(uiNode052A("div",
+    "font-size:11px;color:#efb18e;margin-top:10px",
+    "目擊系統提示："+w.error
+   ));
+  }
+ }

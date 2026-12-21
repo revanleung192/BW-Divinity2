@@ -1,0 +1,4 @@
+r=>
+         r.status===2&&r.family===c.family&&
+         [r.a,r.b].includes(c.mother)&&
+         [r.a,r.b].includes(c.father)

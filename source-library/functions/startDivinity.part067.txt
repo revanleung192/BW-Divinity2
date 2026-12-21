@@ -1,0 +1,164 @@
+,nz)-terrain(a.x,a.z))>.45){
+     disableWorker051A(p,true);
+     return;
+    }
+
+    let collision=false;
+
+    for(const other of agents){
+     if(other===a||other.grabbed046||other.sleeping051G3)continue;
+
+     const before=Math.hypot(other.x-a.x,other.z-a.z);
+     const after=Math.hypot(other.x-nx,other.z-nz);
+
+     if(after<.43&&after<before){
+      collision=true;
+      break;
+     }
+    }
+
+    if(collision){
+     t.waiting+=dt;
+     if(t.waiting>1.8)disableWorker051A(p,true);
+     return;
+    }
+
+    t.waiting=0;
+    a.x=nx;a.z=nz;
+    a.g.position.set(nx,terrain(nx,nz),nz);
+    const angle=Math.atan2(dx,dz);
+    a.g.rotation.y=angle;
+    t.step+=amount;
+
+    if(len<=amount+.055)t.path.shift();
+   }
+  }else if(distance>reach){
+   disableWorker051A(p,true);
+   return;
+  }
+
+  if(t.carry){
+   item.x=a.x;
+   item.z=a.z;
+   const y=terrain(a.x,a.z);
+
+   item.g.position.set(
+    a.x+Math.sin(a.g.rotation.y)*.24,
+    y+Math.max(.28,p.height*.52),
+    a.z+Math.cos(a.g.rotation.y)*.24
+   );
+   item.g.rotation.set(
+    .12*Math.sin(t.step*4),a.g.rotation.y,Math.PI*.34
+   );
+  }
+
+  p.activity=(t.carry?"搬運":"前往收集")+resourceText051C(item);
+ }
+
+ function updateLogistics051A(dt){
+  if(state.paused||!logistics051A.enabled||
+     !Number.isFinite(dt)||dt<=0)return;
+
+  logistics051A.time+=dt;
+
+  for(const depot of logistics051A.depots){
+   if(depot){
+    depot.flag.rotation.y=.085*Math.sin(
+     logistics051A.time*2.2+depot.tribe
+    );
+   }
+  }
+
+  for(const [p,task] of Array.from(logistics051A.workers.entries())){
+   updateWorker051A(p,task,dt);
+  }
+
+  logistics051A.scan+=dt;
+
+  if(logistics051A.scan>=.7){
+   logistics051A.scan=0;
+   scanResources051B();
+
+   if(!grab046.held&&!force047.flight){
+    logistics051A.routeBudget=2;
+
+    const candidates=civ051.people.filter(p=>
+     p.job===4&&!logistics051A.workers.has(p)
+    );
+
+    if(candidates.length){
+     const offset=Math.floor(logistics051A.time/.7)%candidates.length;
+     for(let i=0;i<candidates.length;i++){
+      assignWorker051A(candidates[(i+offset)%candidates.length]);
+     }
+    }
+   }
+  }
+ }
+
+ function hasJob051A(a){
+if(a?.construction053A)return true;
+
+if(a&&a!==beast){
+     for(const person051C of industry051C.workers.keys()){
+      if(person051C.agent===a)return true;
+     }
+    }
+
+if(a&&a!==beast){
+     for(const person051B of labor051B.workers.keys()){
+      if(person051B.agent===a)return true;
+     }
+    }
+
+  if(!a||a===beast)return false;
+  for(const p of logistics051A.workers.keys()){
+   if(p.agent===a)return true;
+  }
+  return false;
+ }
+
+ function statsLogistics051A(){
+  const depot=logistics051A.depots[0];
+
+  const waiting=looseCrops046.filter(item=>
+   isLooseFood051A(item)&&!item.wood051B&&!item.resource051C&&
+   !logistics051A.claims.has(item)&&
+   owner051A(item)===0&&depot&&
+   Math.hypot(item.x-depot.x,item.z-depot.z)<30
+  ).length;
+
+  const carrying=Array.from(logistics051A.workers.entries())
+   .filter(([p,t])=>p.tribe===0&&t.carry).length;
+
+  return {
+   waiting,carrying,
+   delivered:logistics051A.delivered[0],
+   ready:!!depot
+  };
+ }
+
+ function renderOwnCivilization051A(){
+  const people=civ051.people.filter(p=>p.tribe===0);
+  const stock=civ051.stocks[0];
+  const avg=k=>people.length?
+   people.reduce((sum,p)=>sum+p[k],0)/people.length:0;
+
+  const hunger=avg("hunger"),energy=avg("energy");
+  const h=hour051();
+  const clock=String(Math.floor(h)).padStart(2,"0")+":"+
+   String(Math.floor((h%1)*60)).padStart(2,"0");
+
+  const log=statsLogistics051A();
+
+  get051("stats051").innerHTML=
+   '<div style="font-size:15px;color:#a9d6f2;margin-bottom:8px">'+
+   '🔵 曙光部族 · '+clock+'</div>'+
+   '<div>👥 人口：'+people.length+'</div>'+
+   '<div>🍎 糧食：'+Math.floor(food051(0))+'</div>'+
+   '<div>🪵 木材：'+stock.wood+'</div>'+
+   '<div style="margin-top:9px">🍖 平均飽食度：'+
+   Math.round(hunger)+'%</div>'+
+   bar051(hunger,hunger<30?"#dd8063":"#a7c579")+
+   '<div>⚡ 平均精力：'+Math.round(energy)+'%</div>'+
+   bar05

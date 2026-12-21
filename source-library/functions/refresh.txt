@@ -1,0 +1,7 @@
+function refresh(now){
+   if(now-last>400){
+    last=now;
+    paint();
+   }
+   requestAnimationFrame(refresh);
+  }

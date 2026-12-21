@@ -1,0 +1,2 @@
+entry=>
+   old.get(entry.key)||createLife051G(entry)

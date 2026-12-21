@@ -1,0 +1,35 @@
+function updateLights051G3(immediate=false){
+ const hour=hour051();
+ const night=hour>=18.5||hour<6.3;
+ const blend=immediate?1:.35;
+
+ for(const h of home051G3.houses){
+  h.inside=h.residents.filter(r=>r.inside&&r.house===h).length;
+
+  const lit=h.inside>0;
+
+  for(const w of h.windows){
+   const mat=w.material;
+   if(!mat||!mat.color)continue;
+
+   const color=lit?
+    new THREE.Color(0xffcf72):
+    night?new THREE.Color(0x302e2a):w.original;
+
+   mat.color.lerp(color,blend);
+
+   if(mat.emissive){
+    const emissive=lit?
+     new THREE.Color(0xffa13b):
+     !night&&w.emissive?w.emissive:new THREE.Color(0x000000);
+
+    mat.emissive.lerp(emissive,blend);
+
+    if(Number.isFinite(mat.emissiveIntensity)){
+     const target=lit?1.35:night?.015:w.intensity;
+     mat.emissiveIntensity+=(target-mat.emissiveIntensity)*blend;
+    }
+   }
+  }
+ }
+}

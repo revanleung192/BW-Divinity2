@@ -1,0 +1,12 @@
+Function: anonymous_L24029
+File ID: anonymous_L24029
+Kind: ArrowFunctionExpression
+Lines: 24029-24035
+Parent: prepare
+Bytes: 169
+Parts: 1
+
+Direct call names:
+requestAnimationFrame
+
+Possible callers by name:

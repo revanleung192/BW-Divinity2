@@ -1,0 +1,4 @@
+function has(m){
+  if(!m||typeof m.has!=="function")return false;
+  return keys.some(k=>k!=null&&m.has(k));
+ }

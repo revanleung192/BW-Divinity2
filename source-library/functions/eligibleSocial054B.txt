@@ -1,0 +1,11 @@
+function eligibleSocial054B(p){
+  const a=p.agent;
+
+  return !!(a&&a.g?.visible&&
+   !a.grabbed046&&!a.recovering047&&
+   !a.sleeping051G3&&!a.construction053A&&
+   !a.praying052C&&!a.reaction052A&&
+   Number.isFinite(a.x)&&Number.isFinite(a.z)&&
+   p.hunger>20&&p.energy>15&&
+   !(Number.isFinite(a.health)&&a.health<=0));
+ }

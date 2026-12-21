@@ -1,0 +1,13 @@
+Function: snapshotExpansion053
+File ID: snapshotExpansion053
+Kind: FunctionDeclaration
+Lines: 24265-24278
+Parent: startDivinity
+Bytes: 252
+Parts: 1
+
+Direct call names:
+.map
+
+Possible callers by name:
+nativeSnapshot100B05

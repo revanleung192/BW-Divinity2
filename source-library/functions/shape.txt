@@ -1,0 +1,9 @@
+function shape(p,geo,x,y,z,w,h,d,c){
+  const o=new THREE.Mesh(geo,mat(c));
+  o.position.set(x,y,z);
+  o.scale.set(w,h,d);
+  o.castShadow=true;
+  o.receiveShadow=true;
+  p.add(o);
+  return o;
+ }

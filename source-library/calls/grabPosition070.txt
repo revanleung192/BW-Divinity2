@@ -1,0 +1,14 @@
+Function: grabPosition070
+File ID: grabPosition070
+Kind: FunctionDeclaration
+Lines: 3521-3539
+Parent: startDivinity
+Bytes: 563
+Parts: 1
+
+Direct call names:
+.getWorldPosition
+.isFinite
+
+Possible callers by name:
+startGrab046

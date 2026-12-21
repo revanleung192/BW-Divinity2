@@ -1,0 +1,18 @@
+Function: registeredHomes074
+File ID: registeredHomes074
+Kind: FunctionDeclaration
+Lines: 23329-23344
+Parent: startDivinity
+Bytes: 522
+Parts: 1
+
+Direct call names:
+.isArray
+.isFinite
+.round
+.set
+
+Possible callers by name:
+recalculate071
+refreshInfluence074
+renderSettlement074

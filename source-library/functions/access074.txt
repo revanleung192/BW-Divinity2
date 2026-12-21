@@ -1,0 +1,29 @@
+function access074(tribe,site){
+ const store=storage051D.sites[tribe];
+ if(!store||!Number.isFinite(store.pickupX)||
+    !Number.isFinite(store.pickupZ))return false;
+ const origin={x:store.pickupX,z:store.pickupZ};
+ if(!walkable051A(origin.x,origin.z,.28))return false;
+ const goal={
+  x:site.x+Math.sin(site.angle)*3.38,
+  z:site.z+Math.cos(site.angle)*3.38
+ };
+ const path=route051A(origin,goal,.85);
+ if(!Array.isArray(path))return false;
+ if(!path.length&&Math.hypot(origin.x-goal.x,origin.z-goal.z)>1.08)
+  return false;
+ let length=0,prev=origin;
+ for(const p of path){
+  if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))return false;
+  length+=Math.hypot(p.x-prev.x,p.z-prev.z);
+  const dx=p.x-prev.x,dz=p.z-prev.z;
+  const t=Math.max(0,Math.min(1,
+   ((site.x-prev.x)*dx+(site.z-prev.z)*dz)/
+   Math.max(.000001,dx*dx+dz*dz)));
+  if(Math.hypot(prev.x+dx*t-site.x,prev.z+dz*t-site.z)<2.65)
+   return false;
+  prev=p;
+ }
+ const straight=Math.hypot(origin.x-goal.x,origin.z-goal.z);
+ return length<=Math.max(65,straight*2.6+24);
+}

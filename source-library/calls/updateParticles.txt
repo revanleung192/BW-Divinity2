@@ -1,0 +1,16 @@
+Function: updateParticles
+File ID: updateParticles
+Kind: FunctionDeclaration
+Lines: 5086-5115
+Parent: startDivinity
+Bytes: 435
+Parts: 1
+
+Direct call names:
+.dispose
+.min
+.remove
+.splice
+
+Possible callers by name:
+animate

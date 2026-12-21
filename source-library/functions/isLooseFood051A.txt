@@ -1,0 +1,4 @@
+function isLooseFood051A(item){
+  return item&&!item.flower048&&item.g&&
+   Number.isFinite(item.x)&&Number.isFinite(item.z);
+ }

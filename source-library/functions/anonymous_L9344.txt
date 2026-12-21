@@ -1,0 +1,5 @@
+()=>{
+    memory050.lastSaved=Date.now();
+    memory050.error=false;
+    notify("💾 世界已自動保存");
+   }

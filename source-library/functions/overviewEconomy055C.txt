@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: overviewEconomy055C
+Parts: 2
+First: overviewEconomy055C.part001.txt
+Last: overviewEconomy055C.part002.txt
+Concatenate parts without inserting extra characters.

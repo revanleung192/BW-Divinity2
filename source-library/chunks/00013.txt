@@ -1,0 +1,138 @@
+.068,skin);
+   arms.push(arm);
+  }
+  return {visual,body,head,legs,arms};
+ }
+ function humanAnimation051G6(a,dt){
+ const pose=a.constructionCarry053A?{mode:"carry",t:0}:a.villagePose051G6;
+
+ if(a.type!=="human"||!a.arms||a.arms.length<2)return;
+
+ if(!a.villageArmBase051G6){
+  a.villageArmBase051G6=a.arms.map(q=>q.rotation.z);
+ }
+
+ const base=a.villageArmBase051G6;
+
+ if(!a.villageBlend051G6){
+  a.villageBlend051G6={x0:0,x1:0,z0:0,z1:0,head:0};
+ }
+
+ const blend=a.villageBlend051G6;
+ const target={x0:0,x1:0,z0:0,z1:0,head:0};
+
+ const available=pose&&!a.grabbed046&&!a.recovering047&&
+  !a.sleeping051G3&&a.g.visible;
+
+ if(available){
+  const t=pose.t||0;
+
+  if(pose.mode==="eat"){
+   const bite=Math.pow(Math.max(0,Math.sin(t*4.8)),2);
+   target.x0=-.52-.31*bite;
+   target.x1=-.83-.76*bite;
+   target.z0=.11;
+   target.z1=-.19;
+   target.head=.08+.14*bite;
+  }else if(pose.mode==="carry"){
+   target.x0=-.48;
+   target.x1=-.68;
+   target.z0=.08;
+   target.z1=-.12;
+  }else if(pose.mode==="chat"){
+   if(pose.speak){
+    target.x1=-.67-.32*Math.sin(t*5.2);
+    target.z1=-.36-.19*Math.sin(t*4.1);
+    target.x0=-.18;
+    target.head=.065*Math.sin(t*5);
+   }else{
+    target.head=.085*Math.sin(t*3.8);
+   }
+  }else if(pose.mode==="rest"){
+   target.x0=-.08;
+   target.x1=-.08;
+   target.head=.16+.025*Math.sin(t*1.4);
+  }
+ }
+
+ if(!pose&&a.reaction052A)reactionPose052A(a,target);
+if(!pose&&a.praying052C&&!a.reaction052A)poseFaith052C(a,target);
+if(!pose&&a.builder053B?.phase==="work")builderPose053B(a,target);
+const k=1-Math.exp(-10*Math.min(.2,dt));
+
+ for(const key of Object.keys(target)){
+  blend[key]+=(target[key]-blend[key])*k;
+ }
+
+ a.arms[0].rotation.x+=blend.x0;
+ a.arms[1].rotation.x+=blend.x1;
+
+ a.arms[0].rotation.z=base[0]+blend.z0;
+ a.arms[1].rotation.z=base[1]+blend.z1;
+
+ if(a.head)a.head.rotation.x+=blend.head;
+}
+class CharacterAnimation{
+  constructor(a){
+   this.a=a;
+   this.wolf=a.type==="beast";
+   this.lastX=a.x;
+   this.lastZ=a.z;
+   this.t=Math.random()*8;
+   this.phase=Math.random()*6.28;
+   this.speed=0;
+   this.happy=0;
+   this.howl=0;
+   this.sit=false;
+   this.seated=0;
+   this.idle=0;
+  }
+  playHappy(){this.happy=1.9}
+  playHowl(){this.howl=3.3}
+  sync(){
+   this.lastX=this.a.x;
+   this.lastZ=this.a.z;
+   this.speed=0;
+  }
+  update(dt){
+   if(!Number.isFinite(dt)||dt<=0)return;
+   const a=this.a;
+   this.t+=dt;
+   const t=this.t;
+   const v=Math.min(10,Math.hypot(
+    a.x-this.lastX,a.z-this.lastZ)/dt);
+   this.lastX=a.x;this.lastZ=a.z;
+   this.speed+=(v-this.speed)*(1-Math.exp(-12*dt));
+   const move=Math.min(1,this.speed/.65);
+   const run=Math.min(1,this.speed/(this.wolf?4.4:1.8));
+   this.phase+=dt*(this.wolf?5.3:6.2)*(1+run*.66);
+   this.idle=move<.08?this.idle+dt:0;
+   this.happy=Math.max(0,this.happy-dt);
+   this.howl=Math.max(0,this.howl-dt);
+   const p=this.phase;
+   const breath=Math.sin(t*(this.wolf?2.1:2.7));
+   const joy=Math.min(1,this.happy*3);
+   const jump=Math.abs(Math.sin(this.happy*Math.PI*2))*.31*joy;
+   const sitTarget=this.sit?1:0;
+   this.seated+=(sitTarget-this.seated)*(1-Math.exp(-7*dt));
+   const seated=this.seated;
+   if(this.wolf){
+    const howl=this.howl>0?
+     Math.min(1,(3.3-this.howl)*2.5,this.howl*2.5):0;
+    const stretch=this.idle>5&&!this.sit?
+     Math.max(0,Math.sin((this.idle-5)*1.2))*.7*(1-howl):0;
+    const gait=move*(1-seated);
+    a.visual.position.y=jump+Math.abs(Math.sin(p))*.078*gait;
+    a.body.position.y=1.18+breath*.025-.27*seated-.13*stretch;
+    a.body.rotation.x=-.33*seated+.27*stretch-.07*howl;
+    a.body.rotation.z=Math.sin(p)*.036*gait;
+    a.body.scale.y=1+breath*.018;
+    a.head.rotation.y=Math.sin(t*.71)*.34*(1-move)*(1-howl);
+    a.head.rotation.x=-.92*howl+breath*.033+
+     Math.sin(p*2)*.038*gait+.13*joy+.18*seated;
+    a.head.rotation.z=Math.sin(t*1.3)*.04+.18*joy;
+    a.jaw.rotation.x=.39*howl+.15*joy+.045*run;
+    a.gem.rotation.y=t*.6;
+    a.blue.emissiveIntensity=1.15+.25*Math.sin(t*2.8)+howl*2.4+joy;
+    a.ears.forEach((ear,i)=>{
+     const side=i===0?-1:

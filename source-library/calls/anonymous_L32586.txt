@@ -1,0 +1,11 @@
+Function: anonymous_L32586
+File ID: anonymous_L32586
+Kind: ArrowFunctionExpression
+Lines: 32586-32586
+Parent: population054H
+Bytes: 18
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

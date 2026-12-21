@@ -1,0 +1,12 @@
+async function loadStage(index,percent){
+
+ showLoad(index,percent);
+
+ // Give the browser time to paint progress.
+
+ await new Promise(resolve=>
+  requestAnimationFrame(()=>
+   requestAnimationFrame(resolve)
+  )
+ );
+}

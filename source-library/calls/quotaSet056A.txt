@@ -1,0 +1,19 @@
+Function: quotaSet056A
+File ID: quotaSet056A
+Kind: FunctionDeclaration
+Lines: 33997-34009
+Parent: startDivinity
+Bytes: 381
+Parts: 1
+
+Direct call names:
+.isArray
+.slice
+.some
+Error
+getEconomy055C
+quotaClearTemps056A
+quotaState056A
+
+Possible callers by name:
+anonymous_L34246

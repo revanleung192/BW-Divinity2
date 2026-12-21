@@ -1,0 +1,9 @@
+function visit(x,z,d=46){
+
+ focus.x=clamp(x,-HW,HW);
+ focus.z=clamp(z,-HH,HH);
+
+ distance=d;
+
+ moveCamera();
+}

@@ -1,0 +1,6 @@
+(f,i)=>{
+   const s=d.nature.flowers[i];
+   f.x=s.x;f.z=s.z;
+   f.g.position.set(...s.position);
+   f.g.rotation.set(...s.rotation);
+  }

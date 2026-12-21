@@ -1,0 +1,22 @@
+Function: box
+File ID: box__4
+Kind: FunctionDeclaration
+Lines: 27222-27230
+Parent: createRanch058
+Bytes: 218
+Parts: 1
+
+Direct call names:
+.add
+.set
+mat
+
+Possible callers by name:
+animal
+cemetery061
+createEquipment051B
+createFarm
+createRanch058
+fence
+house
+makeFactory057

@@ -1,0 +1,3 @@
+other=>
+     other!==r&&other.target&&
+     Math.hypot(other.target.x-point.x,other.target.z-point.z)<1

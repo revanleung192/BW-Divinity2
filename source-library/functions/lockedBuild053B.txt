@@ -1,0 +1,4 @@
+function lockedBuild053B(tribe){
+  const pr=build053B.projects[tribe];
+  return !!(pr&&pr.seconds>0);
+ }

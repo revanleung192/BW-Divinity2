@@ -1,0 +1,19 @@
+Function: displayPower047
+File ID: displayPower047
+Kind: FunctionDeclaration
+Lines: 6280-6320
+Parent: startDivinity
+Bytes: 1200
+Parts: 1
+
+Direct call names:
+.abs
+.getElementById
+.max
+.round
+.set
+launchVector047
+terrain
+
+Possible callers by name:
+updatePhysics047

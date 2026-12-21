@@ -1,0 +1,2 @@
+r=>
+   r.status===2&&personLife054B(r.a)?.tribe===0

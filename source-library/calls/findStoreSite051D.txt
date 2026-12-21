@@ -1,0 +1,28 @@
+Function: findStoreSite051D
+File ID: findStoreSite051D
+Kind: FunctionDeclaration
+Lines: 10347-10437
+Parent: startDivinity
+Bytes: 2151
+Parts: 1
+
+Direct call names:
+.abs
+.cos
+.find
+.isArray
+.max
+.min
+.push
+.sin
+.slice
+.some
+.sort
+bridgeNear048
+insideFarm
+route051A
+terrain
+walkable051A
+
+Possible callers by name:
+createGreatStore051D

@@ -1,0 +1,10 @@
+b=>{
+   if(a===b||b.grabbed046||b.sleeping051G3)return false;
+
+   const before=Math.hypot(a.x-b.x,a.z-b.z);
+   const after=Math.hypot(x-b.x,z-b.z);
+   const radius=b.type==="human"?.49:
+    Math.max(.45,Math.min(2.5,(b.radius||.4)+.2));
+
+   return after<radius&&after<before;
+  }

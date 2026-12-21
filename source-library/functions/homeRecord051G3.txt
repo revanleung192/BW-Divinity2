@@ -1,0 +1,3 @@
+function homeRecord051G3(p){
+  return home051G3.records.get(p);
+ }

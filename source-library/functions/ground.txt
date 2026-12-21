@@ -1,0 +1,32 @@
+function ground(e){
+  const rect=canvas.getBoundingClientRect();
+  if(!rect.width||!rect.height)return null;
+  const cam=typeof camera!=="undefined"?camera:null;
+  if(!cam||!cam.isCamera)return null;
+  const ray=new THREE.Raycaster();
+  const pos=new THREE.Vector2(
+   (e.clientX-rect.left)/rect.width*2-1,
+   -(e.clientY-rect.top)/rect.height*2+1
+  );
+  cam.updateMatrixWorld();
+  ray.setFromCamera(pos,cam);
+  const p=new THREE.Vector3();
+  let prev=0,above=false;
+  for(let d=.2;d<=1700;d+=1.5){
+   ray.ray.at(d,p);
+   if(Math.abs(p.x)>HW||Math.abs(p.z)>HH){prev=d;above=false;continue}
+   const h=terrain(p.x,p.z);
+   if(!Number.isFinite(h))return null;
+   if(p.y<=h&&above){
+    let a=prev,b=d;
+    for(let i=0;i<12;i++){
+     const mid=(a+b)/2;ray.ray.at(mid,p);
+     if(p.y>terrain(p.x,p.z))a=mid;else b=mid;
+    }
+    ray.ray.at(b,p);
+    return {x:Math.round(p.x*2)/2,z:Math.round(p.z*2)/2};
+   }
+   above=p.y>h;prev=d;
+  }
+  return null;
+ }

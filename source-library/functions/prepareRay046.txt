@@ -1,0 +1,11 @@
+function prepareRay046(e){
+  if(e){
+   pickPos046.set(
+    e.clientX/innerWidth*2-1,
+    1-e.clientY/innerHeight*2
+   );
+  }else{
+   pickPos046.copy(pointer);
+  }
+  pickRay046.setFromCamera(pickPos046,camera);
+ }

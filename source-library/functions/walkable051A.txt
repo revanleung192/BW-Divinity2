@@ -1,0 +1,14 @@
+function walkable051A(x,z,r=.32){
+  if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+  if(Math.abs(x)>HW-2||Math.abs(z)>HH-2)return false;
+
+  const y=terrain(x,z);
+  if(!Number.isFinite(y)||y<.52||y>25)return false;
+  if(blocked(x,z,r))return false;
+
+  for(const [dx,dz] of [[r,0],[-r,0],[0,r],[0,-r]]){
+   const yy=terrain(x+dx,z+dz);
+   if(yy<.38||Math.abs(yy-y)>.64)return false;
+  }
+  return true;
+ }

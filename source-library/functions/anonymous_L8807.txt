@@ -1,0 +1,1 @@
+(a,i)=>restoreAgent050(a,d.humans[i])

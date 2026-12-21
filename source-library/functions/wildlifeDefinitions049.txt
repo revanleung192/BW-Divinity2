@@ -1,0 +1,25 @@
+function wildlifeDefinitions049(){
+ return {
+  deer:{name:"鹿",icon:"🦌",count:12,color:0xb88a59,
+   scale:1.03,speed:2.4,fear:10,r:.56,
+   physics:{speed:18,lift:9,bounce:0,spin:3.7,r:.5}},
+  rabbit:{name:"兔子",icon:"🐇",count:18,color:0xd9c8b8,
+   scale:.53,speed:2.8,fear:8,r:.27,
+   physics:{speed:25,lift:12,bounce:0,spin:5.5,r:.24}},
+  boar:{name:"野豬",icon:"🐗",count:8,color:0x79513d,
+   scale:.93,speed:1.9,fear:6,r:.52,
+   physics:{speed:16,lift:8.4,bounce:0,spin:3.6,r:.5}},
+  sheep:{name:"綿羊",icon:"🐑",count:12,color:0xe9e5d7,
+   scale:.83,speed:1.45,fear:8,r:.45,
+   physics:{speed:19,lift:9.6,bounce:0,spin:4.1,r:.42}},
+  cow:{name:"牛",icon:"🐄",count:8,color:0xe2d9c5,
+   scale:1.2,speed:1.15,fear:5,r:.68,
+   physics:{speed:13.5,lift:7.6,bounce:0,spin:2.6,r:.65}},
+  bird:{name:"小鳥",icon:"🐦",count:20,color:0x6f9fb1,
+   scale:.65,speed:4.3,fear:7,r:.2,
+   physics:{speed:28,lift:13,bounce:0,spin:3.8,r:.17}},
+  fish:{name:"魚",icon:"🐟",count:24,color:0xe5a459,
+   scale:.72,speed:1.35,fear:3,r:.18,
+   physics:{speed:26,lift:12,bounce:.1,spin:5.4,r:.16}}
+ };
+}

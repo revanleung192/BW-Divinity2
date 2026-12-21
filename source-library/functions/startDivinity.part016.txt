@@ -1,0 +1,140 @@
+ind(v=>v.faction==="player")||villages[0];
+}
+
+function radiusAt071(angle){
+ const d=domain070;
+ const u=((angle%TAU+TAU)%TAU)*d.sectors/TAU;
+ const k=Math.floor(u),f=u-k;
+ return d.current[k%d.sectors]*(1-f)+
+  d.current[(k+1)%d.sectors]*f;
+}
+
+function inside070(x,z){
+ if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+ const c=center070(),dx=x-c.x,dz=z-c.z;
+ return Math.hypot(dx,dz)<=radiusAt071(Math.atan2(dz,dx))+.0001;
+}
+
+function domainPoints070(){
+ const d=domain070,c=center070(),out=[];
+ const segments=d.sectors*2;
+ for(let i=0;i<=segments;i++){
+  const a=i/segments*TAU;
+  const r=radiusAt071(a);
+  const x=c.x+Math.cos(a)*r;
+  const z=c.z+Math.sin(a)*r;
+  out.push(new THREE.Vector3(x,Math.max(.15,terrain(x,z))+.24,z));
+ }
+ return out;
+}
+
+function homeKeys071(){
+ const player=center070();
+ const rival=villages.find(v=>v.faction==="enemy");
+ const map=new Map();
+ let active=[];
+ try{
+  if(Array.isArray(home051G3.houses))active=home051G3.houses;
+ }catch(e){}
+ const raw=Array.isArray(house.registered051G3)?
+  house.registered051G3:[];
+ const records=active.length?active:raw;
+ for(const h of records){
+  if(!h||!Number.isFinite(h.x)||!Number.isFinite(h.z))continue;
+  if(h.tribe!=null&&h.tribe!==0)continue;
+  if(h.tribe==null&&rival&&
+     Math.hypot(h.x-rival.x,h.z-rival.z)<
+     Math.hypot(h.x-player.x,h.z-player.z))continue;
+  if(h.destroyed||h.removed||h.completed===false||
+     h.underConstruction===true)continue;
+  if(h.g&&h.g.parent===null)continue;
+  const key=Math.round(h.x*100)+":"+Math.round(h.z*100);
+  map.set(key,{x:h.x,z:h.z});
+ }
+ return map;
+}
+
+function completedHomes070(){
+ return new Set(homeKeys071().keys());
+}
+
+function baseline070(){
+ if(domain070.initial!==null)return;
+ const homes=homeKeys071();
+ if(homes.size)domain070.initial=new Set(homes.keys());
+}
+
+function recalculate071(homes){
+ const d=domain070,c=center070(),n=d.sectors;
+ const additions=[];
+ if(d.options.dynamic){
+     const permanent074=registeredHomes074();
+     if(permanent074!==null){
+      for(const [key,h] of permanent074)
+       additions.push({key,x:h.x,z:h.z});
+     }else if(d.initial){
+      for(const [key,h] of homes)
+       if(!d.initial.has(key))additions.push({key,x:h.x,z:h.z});
+     }
+    }
+ additions.sort((a,b)=>a.key.localeCompare(b.key));
+ const signature=additions.map(h=>h.key).join("|");
+ if(d.signature===signature)return;
+ d.signature=signature;
+ const values=new Float64Array(n);
+ values.fill(65*65);
+ const weights=new Float64Array(n);
+ for(const h of additions){
+  const dx=h.x-c.x,dz=h.z-c.z;
+  const angle=Math.atan2(dz,dx);
+  const directional=Math.hypot(dx,dz)>.01?.70:0;
+  let sum=0;
+  for(let i=0;i<n;i++){
+   const w=Math.pow((1+Math.cos(i*TAU/n-angle))*.5,6);
+   weights[i]=w;sum+=w;
+  }
+  for(let i=0;i<n;i++){
+   values[i]+=350*((1-directional)+
+    directional*weights[i]*n/sum);
+  }
+ }
+ for(let i=0;i<n;i++){
+  d.target[i]=Math.sqrt(values[i]);
+  if(!d.options.smooth)d.current[i]=d.target[i];
+ }
+ d.added=additions.length;
+ d.dirty=true;
+ d.moving=d.options.smooth;
+}
+
+function redraw071(){
+ const d=domain070;
+ if(!border||!border.geometry)return;
+ const points=domainPoints070();
+ const geo=border.geometry;
+ const pos=geo.getAttribute("position");
+ if(pos&&pos.count===points.length){
+  for(let i=0;i<points.length;i++){
+   const p=points[i];pos.setXYZ(i,p.x,p.y,p.z);
+  }
+  pos.needsUpdate=true;
+ }else{
+  border.geometry=new THREE.BufferGeometry().setFromPoints(points);
+  geo.dispose();
+ }
+ border.geometry.computeBoundingSphere();
+ if(typeof border.computeLineDistances==="function")
+  border.computeLineDistances();
+ border.visible=state.influence;
+ d.dirty=false;
+}
+
+function information071(){
+ const d=domain070;
+ if(!d.options.hud||!document.body)return;
+ if(!d.ui||!d.ui.isConnected){
+  const ui=document.createElement("div");
+  ui.id="divinityDomain070";
+  ui.style.cssText="position:fixed;left:50%;top:65px;"+
+   "transform:translateX(-50%);pointer-events:none;"+
+   "border:1px solid #65c4ed66;background:#0d2635cf;"+

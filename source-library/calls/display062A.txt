@@ -1,0 +1,24 @@
+Function: display062A
+File ID: display062A
+Kind: FunctionDeclaration
+Lines: 28432-28484
+Parent: startDivinity
+Bytes: 2002
+Parts: 1
+
+Direct call names:
+.addEventListener
+.append
+.createElement
+.filter
+.get
+.isArray
+.isFinite
+.join
+.push
+.toFixed
+attached062A
+
+Possible callers by name:
+onclick__18
+startVillage062A

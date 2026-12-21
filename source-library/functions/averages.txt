@@ -1,0 +1,8 @@
+function averages(key,n){
+    if(list.length<n)return null;
+    const rows=list.slice(-n);
+    for(let i=1;i<rows.length;i++){
+      if(rows[i].day!==rows[i-1].day+1)return null;
+    }
+    return rows.reduce((sum,d)=>sum+d[key],0)/n;
+  }

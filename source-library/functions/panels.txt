@@ -1,0 +1,20 @@
+function panels(){
+   const list=new Set();
+
+   for(const el of document.querySelectorAll(
+    "aside,section,dialog,[role=dialog],div[id],div[class]"
+   )){
+    if(el===bar||bar.contains(el)||el.contains(bar))continue;
+    if(!visible(el))continue;
+
+    const rect=el.getBoundingClientRect();
+    if(rect.width<125||rect.height<75)continue;
+
+    if(rect.width>innerWidth*.95&&rect.height>innerHeight*.95)continue;
+    if(el.querySelector("canvas")&&rect.width>innerWidth*.8)continue;
+
+    list.add(el);
+   }
+
+   return list;
+  }

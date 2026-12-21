@@ -1,0 +1,87 @@
+function pick046(e){
+  prepareRay046(e);
+  const roots=[];
+  const lookup=new Map();
+
+  for(const a of agents){
+   if(a.grabbed046||a.recovering047)continue;
+   roots.push(a.g);
+   lookup.set(a.g,{
+    type:a===beast?"beast":"human",
+    label:a===beast?"月影狼":"村民",
+    agent:a
+   });
+  }
+
+  for(const o of obstacles){
+   if((o.type==="house"||o.type==="temple")&&o.object){
+    roots.push(o.object);
+    lookup.set(o.object,{
+     type:"building",
+     label:o.type==="house"?"房屋":"神殿"
+    });
+   }
+  }
+
+  for(const f of farms){
+   roots.push(f.g);
+   lookup.set(f.g,{type:"farm",farm:f,label:"農田"});
+  }
+
+  roots.push(trunks,pines,leaves,rocks,grass,land);
+  const hits=pickRay046.intersectObjects(roots,true);
+
+  for(const hit of hits){
+   const o=hit.object;
+   if(o===land)return null;
+
+   if(o===trunks||o===pines||o===leaves){
+    if(hit.instanceId===undefined)continue;
+    const p=instancePos046(o,hit.instanceId);
+    const key=key046(p.x,p.z);
+    const crown=crown046.get(key);
+    const obstacle=obstacle046.get(key);
+    if(!crown||crown.trunk===undefined||!obstacle)continue;
+    return {
+     type:"tree",label:"樹木",x:p.x,z:p.z,
+     obstacle,
+     instances:[
+      {batch:trunks,index:crown.trunk},
+      {batch:crown.batch,index:crown.i}
+     ]
+    };
+   }
+
+   if(o===rocks||o===grass){
+    if(hit.instanceId===undefined)continue;
+    const p=instancePos046(o,hit.instanceId);
+    const obstacle=o===rocks?
+     obstacle046.get(key046(p.x,p.z)):null;
+    if(o===rocks&&!obstacle)continue;
+    return {
+     type:o===rocks?"rock":"grass",
+     label:o===rocks?"岩石":"草叢",
+     x:p.x,z:p.z,obstacle,
+     instances:[{batch:o,index:hit.instanceId}]
+    };
+   }
+
+   let node=o;
+   while(node&&!lookup.has(node))node=node.parent;
+   if(!node)continue;
+
+   const item=lookup.get(node);
+   if(item.type==="farm"){
+    const f=item.farm;
+    if((o===f.stems||o===f.ears)&&hit.instanceId!==undefined){
+     return {
+      type:"crop",label:"農作物",farm:f,
+      cropIndex:hit.instanceId
+     };
+    }
+    return {type:"building",label:"固定農田"};
+   }
+   return item;
+  }
+  return null;
+ }

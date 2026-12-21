@@ -1,0 +1,15 @@
+(r,i)=>{
+   if(!r||r.id!==roster056BP1[i].id||
+      ![0,1].includes(r.tribe)||
+      peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
+      !Number.isInteger(r.trait)||r.trait<0||r.trait>=6||
+      !Number.isFinite(r.social)||r.social<0||r.social>100||
+      ![r.chats,r.walks,r.rests].every(n=>
+       Number.isSafeInteger(n)&&n>=0&&n<1e9
+      )||
+      typeof r.last!=="string"||r.last.length>300){
+    throw Error("村民社交資料無效："+(i+1));
+   }
+
+   people.set(r.id,r);
+  }

@@ -1,0 +1,3 @@
+p=>
+   p.tribe===1&&p.agent?.g?.visible&&
+   !p.agent.grabbed046&&!p.agent.sleeping051G3

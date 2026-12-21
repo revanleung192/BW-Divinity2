@@ -1,0 +1,14 @@
+Function: forestDensity072
+File ID: forestDensity072
+Kind: FunctionDeclaration
+Lines: 1602-1608
+Parent: startDivinity
+Bytes: 216
+Parts: 1
+
+Direct call names:
+.cos
+.sin
+
+Possible callers by name:
+ecoTree072

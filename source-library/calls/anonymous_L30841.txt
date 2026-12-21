@@ -1,0 +1,17 @@
+Function: anonymous_L30841
+File ID: anonymous_L30841
+Kind: ArrowFunctionExpression
+Lines: 30841-30849
+Parent: showPopulationTest056BP1
+Bytes: 325
+Parts: 1
+
+Direct call names:
+.appendChild
+.click
+.createElement
+.createObjectURL
+.remove
+setTimeout
+
+Possible callers by name:

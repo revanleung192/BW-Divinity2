@@ -1,0 +1,7 @@
+function radiusAt071(angle){
+ const d=domain070;
+ const u=((angle%TAU+TAU)%TAU)*d.sectors/TAU;
+ const k=Math.floor(u),f=u-k;
+ return d.current[k%d.sectors]*(1-f)+
+  d.current[(k+1)%d.sectors]*f;
+}

@@ -1,0 +1,19 @@
+Function: canFinish053C
+File ID: canFinish053C
+Kind: FunctionDeclaration
+Lines: 29251-29294
+Parent: startDivinity
+Bytes: 1034
+Parts: 1
+
+Direct call names:
+.cos
+.hypot
+.isFinite
+.max
+.sin
+terrain
+walkable051A
+
+Possible callers by name:
+finishHouse053C

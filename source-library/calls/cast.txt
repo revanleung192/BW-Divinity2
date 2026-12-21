@@ -1,0 +1,30 @@
+Function: cast
+File ID: cast
+Kind: FunctionDeclaration
+Lines: 3542-3663
+Parent: startDivinity
+Bytes: 1757
+Parts: 1
+
+Direct call names:
+.max
+.some
+clamp
+dist
+emotionHealing052
+emotionThunder052
+farmMiracle
+grabTreeIndexUpdate046
+inside070
+insideFarm
+lightning
+notify
+particles
+plantTree
+rebuildNavigation
+rnd
+scareWild049
+spiritThunder
+
+Possible callers by name:
+anonymous_L3728

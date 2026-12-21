@@ -1,0 +1,11 @@
+Function: anonymous_L34710
+File ID: anonymous_L34710
+Kind: ArrowFunctionExpression
+Lines: 34710-34710
+Parent: restoreEconomy055C
+Bytes: 16
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

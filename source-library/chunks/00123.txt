@@ -1,0 +1,135 @@
+071b14;border-radius:9px;overflow:hidden"
+  );
+
+  const fill=uiNode052A("div",
+   "height:100%;border-radius:9px;background:"+color+";width:"+n+"%"
+  );
+
+  const value=uiNode052A("span",
+   "color:#ead5a3;text-align:right",Math.round(n)+"%"
+  );
+
+  track.appendChild(fill);
+  row.append(a,track,value);
+  parent.appendChild(row);
+ }
+
+ function uiFold052A(parent,title,nodes,key){
+  if(!nodes.length)return;
+
+  const d=uiNode052A("details",
+   "margin:10px 0;border:1px solid #a9c39b33;padding:9px;border-radius:8px;background:#0e241b77"
+  );
+
+  const s=uiNode052A("summary",
+   "cursor:pointer;color:#e7d3a0;font-size:12px;font-weight:bold",title
+  );
+
+  d.open=influence052A.openSections.has(key);
+
+  d.appendChild(s);
+
+  for(const node of nodes)d.appendChild(node);
+
+  d.addEventListener("toggle",()=>{
+   if(!d.isConnected)return;
+
+   if(d.open)influence052A.openSections.add(key);
+   else influence052A.openSections.delete(key);
+  });
+
+  parent.appendChild(d);
+ }
+
+ function uiOverview052A(parent,own){
+  const records=own.map(p=>emotion052.records.get(p)).filter(Boolean);
+  if(!records.length)return;
+
+  const mean=fn=>records.reduce((sum,r)=>sum+fn(r),0)/records.length;
+
+  const grid=uiNode052A("div",
+   "display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0"
+  );
+
+  for(const [label,value] of [
+   ["總人口","👥 "+own.length],
+   ["平均健康","❤️ "+Math.round(mean(r=>r.p.agent.health))+"%"],
+   ["平均快樂","😊 "+Math.round(mean(r=>r.values[0]))+"%"],
+   ["平均信任","💙 "+Math.round(mean(r=>r.values[2]))+"%"]
+  ]){
+   const card=uiNode052A("div",
+    "background:#224331;border:1px solid #8bad8044;border-radius:9px;padding:10px 3px;text-align:center"
+   );
+
+   card.append(
+    uiNode052A("div","font-size:17px;color:#eed5a0;font-weight:bold",value),
+    uiNode052A("div","font-size:11px;color:#a9c8ac;margin-top:4px",label)
+   );
+
+   grid.appendChild(card);
+  }
+
+  parent.appendChild(grid);
+
+  const count=fn=>own.filter(fn).length+" 人";
+
+  uiSection052A(parent,"📊 村民近況");
+
+  uiLine052A(parent,"🏠 在家睡眠",count(p=>homeRecord051G3(p)?.inside));
+  uiLine052A(parent,"🍞 嚴重飢餓",count(p=>p.hunger<20));
+  uiLine052A(parent,"😴 感到疲倦",count(p=>p.energy<20));
+  uiLine052A(parent,"👥 正在聊天",
+   count(p=>leisure051G5.records.get(p)?.mode==="chat"));
+  uiLine052A(parent,"😨 感到害怕",
+   records.filter(r=>r.values[1]>=55).length+" 人");
+  uiLine052A(parent,"❤️ 受傷村民",count(p=>p.agent.health<100));
+
+  uiSection052A(parent,"🙏 村民對神明的看法");
+
+  const opinions=new Map();
+
+  for(const r of records){
+   const name=opinionEmotion052(r);
+   opinions.set(name,(opinions.get(name)||0)+1);
+  }
+
+  for(const [name,n] of opinions){
+   uiLine052A(parent,name,n+" 人");
+  }
+
+  const houses=village051G6.homes.filter(e=>e.h.tribe===0);
+
+  uiSection052A(parent,"🕯️ 住宅近況");
+
+  uiLine052A(parent,"已登記住宅",houses.length+" 座");
+  uiLine052A(parent,"正在亮燈",
+   houses.filter(e=>e.light>.1).length+" 座");
+  uiLine052A(parent,"正在冒煙",
+   houses.filter(e=>e.intensity>.1).length+" 座");
+ }
+
+ function uiEmotion052A(parent,r){
+  const card=uiNode052A("div",
+   "text-align:center;background:linear-gradient(135deg,#284b3b,#203c31);border:1px solid #a3c19144;border-radius:11px;padding:14px 5px;margin:10px 0 13px"
+  );
+
+  card.append(
+   uiNode052A("div","color:#abc7ad;font-size:11px","對神明的看法"),
+   uiNode052A("div","color:#f0d5a1;font-weight:bold;font-size:19px;margin:9px 0",opinionEmotion052(r)),
+   uiNode052A("div","color:#cae0c4;font-size:12px","目前心情："+moodEmotion052(r))
+  );
+
+  parent.appendChild(card);
+
+  for(let i=0;i<8;i++){
+   uiMeter052A(
+    parent,
+    emotion052.icons[i]+" "+(i===7?"信仰":emotion052.labels[i]),
+    r.values[i],
+    emotion052.colors[i]
+   );
+  }
+
+  uiSection052A(parent,"🖐️ 神明互動");
+  uiLine052A(parent,"被神明拋擲",r.counts.throws+" 次");
+  uiLine052A(parent,"接受治

@@ -1,0 +1,30 @@
+function choose(list,p,book,clock){
+  if(!Array.isArray(list)||!list.length)return null;
+  if(!p?.agent)return list[0];
+  try{
+   const people=civ051.people;
+   const crowd=[];
+   const active=new Set(people);
+   for(const [other,c] of book){
+    if(!active.has(other)||!visible(other)||!c||
+     !Number.isFinite(c.until)||c.until<=clock||
+     !Number.isFinite(c.x)||!Number.isFinite(c.z))
+     book.delete(other);
+   }
+   for(const other of people){
+    if(other===p||!visible(other))continue;
+    const a=other.agent;
+    crowd.push({p:other,x:a.x,z:a.z});
+   }
+   const pt=bestB06(list,p,crowd,book,clock);
+   if(!pt)return list[0];
+   book.set(p,{x:pt.x,z:pt.z,until:clock+12});
+   return pt;
+  }catch(e){
+   if(!choose.warned){
+    choose.warned=true;
+    console.warn('DIVINITY B06 traffic fallback',e);
+   }
+   return list[0];
+  }
+ }

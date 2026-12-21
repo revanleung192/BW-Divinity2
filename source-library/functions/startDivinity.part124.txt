@@ -1,0 +1,181 @@
+t after=clampEmotion052(before+definition.delta[i]*weight);
+   emotion.values[i]=after;
+   changes.push(Math.round((after-before)*10)/10);
+  }
+
+  const name=witnessName052B(subject,p);
+  const description="神明"+definition.label+"了"+name+"。";
+
+  const text=hops===0?
+   "我親眼看到"+description:
+   witnessName052B(from,p)+"告訴我，"+description;
+
+  const news={
+   id:e.id,
+   kind:e.kind,
+   hops,
+   text:text.slice(0,160),
+   time:emotionTime052(),
+   changes,
+   friend
+  };
+
+  r.known.set(e.id,{hops});
+  r.news.unshift(news);
+
+  if(r.news.length>20)r.news.length=20;
+
+  if(p.tribe===0&&hops===0){
+   try{
+    showIcon052A(p,e.kind==="heal"?"🙏":"😨",1.6);
+   }catch(err){}
+  }
+
+  return true;
+ }
+
+ function publishWitness052B(record,kind,delta){
+  if(!record||!Object.hasOwn(witnessDefs052B,kind))return;
+
+  const subject=record.p;
+  if(!subject?.agent?.g)return;
+
+  try{
+   trimWitness052B();
+
+   const def=witnessDefs052B[kind];
+
+   const scale=kind==="heal"?
+    Math.min(1,Math.abs(delta[3]||0)/24):
+    kind==="thunder"?
+    Math.min(1,Math.abs(delta[1]||0)/32):
+    Math.min(1,Math.max(.2,Math.abs(delta[1]||0)/33));
+
+   if(scale<=0)return;
+
+   const e={
+    id:witness052B.next++,
+    kind,
+    subject:subject.id,
+    at:emotion052.clock,
+    scale
+   };
+
+   witness052B.events.push(e);
+   trimWitness052B();
+
+   witnessRecord052B(subject).known.set(e.id,{hops:0});
+
+   const pos=new THREE.Vector3();
+   const other=new THREE.Vector3();
+
+   subject.agent.g.getWorldPosition(pos);
+
+   for(const p of civ051.people){
+    if(p===subject||!awakeWitness052B(p))continue;
+
+    p.agent.g.getWorldPosition(other);
+    const distance=pos.distanceTo(other);
+
+    if(distance>def.radius)continue;
+
+    if(!lineWitness052B(p,subject))continue;
+
+    const attenuation=1-.38*distance/def.radius;
+
+    receiveWitness052B(p,e,0,null,attenuation);
+   }
+  }catch(err){
+   witness052B.error=String(err.message||err);
+   console.warn("Witness event",err);
+  }
+ }
+
+ function chatWitness052B(a,b){
+  try{
+   if(!a||!b||a===b||a.tribe!==b.tribe)return;
+
+   trimWitness052B();
+
+   const x=witnessRecord052B(a);
+   const y=witnessRecord052B(b);
+
+   const candidates=[];
+
+   for(const e of witness052B.events){
+    const ka=x.known.get(e.id),kb=y.known.get(e.id);
+
+    if(ka&&!kb&&ka.hops<3&&b.id!==e.subject){
+     candidates.push({e,from:a,to:b,hops:ka.hops+1});
+    }
+
+    if(kb&&!ka&&kb.hops<3&&a.id!==e.subject){
+     candidates.push({e,from:b,to:a,hops:kb.hops+1});
+    }
+   }
+
+   if(!candidates.length)return;
+
+   const friendship=bondWitness052B(a,b);
+   const chance=.45+.35*Math.min(1,friendship/80);
+
+   if(Math.random()>chance)return;
+
+   candidates.sort((u,v)=>
+    (u.hops-v.hops)||(v.e.at-u.e.at)
+   );
+
+   const pick=candidates[0];
+
+   receiveWitness052B(
+    pick.to,pick.e,pick.hops,pick.from,1
+   );
+  }catch(err){
+   witness052B.error=String(err.message||err);
+   console.warn("Witness chat",err);
+  }
+ }
+
+ function saveWitness052B(){
+  trimWitness052B();
+
+  return {
+   version:1,
+   next:witness052B.next,
+   events:witness052B.events.map(e=>({...e})),
+   people:civ051.people.map(p=>{
+    const r=witnessRecord052B(p);
+
+    return {
+     id:p.id,
+     known:Array.from(r.known,([id,data])=>({
+      id,hops:data.hops
+     })),
+     news:r.news.map(n=>({
+      ...n,
+      changes:n.changes.slice(),
+      time:{...n.time}
+     }))
+    };
+   })
+  };
+ }
+
+ function validateWitness052B(data,clock,roster056BP1=civ051.people){
+  if(data===undefined)return;
+
+  const ok=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
+  const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+
+  const fail=()=>{throw Error("目擊事件及傳聞存檔格式無效。")};
+
+  if(!data||data.version!==1||
+     !integer(data.next,1,1e12)||
+     !Array.isArray(data.events)||data.events.length>96||
+     !Array.isArray(data.people)||
+     data.people.length!==roster056BP1.length)fail();
+
+  const ids=new Set();
+  const people=new Set(roster056BP1.map(p=>p.id));
+
+  for(const e of 

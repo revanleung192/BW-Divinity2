@@ -1,0 +1,198 @@
+mes051G3(){
+  home051G3.houses=[];
+
+  for(const raw of house.registered051G3||[]){
+   if(!raw.g||!Number.isFinite(raw.x)||
+      !Number.isFinite(raw.z)||!Number.isFinite(raw.angle))continue;
+
+   const distances=villages051.slice(0,2).map(v=>
+    Math.hypot(v.x-raw.x,v.z-raw.z)
+   );
+
+   const tribe=distances[0]<=distances[1]?0:1;
+   const windows=[];
+
+   raw.g.traverse(o=>{
+    if(!o.isMesh||!o.material||
+       Array.isArray(o.material)||!o.material.color)return;
+
+    const q=o.position;
+
+    if(Math.abs(Math.abs(q.x)-.85)<.03&&
+       Math.abs(q.y-1.09)<.03&&
+       Math.abs(q.z-1.15)<.03){
+     const material=o.material.clone();
+     o.material=material;
+
+     windows.push({
+      mesh:o,
+      material,
+      original:material.color.clone(),
+      emissive:material.emissive?.clone()||null,
+      intensity:Number.isFinite(material.emissiveIntensity)?
+       material.emissiveIntensity:1
+     });
+    }
+   });
+
+   const index=home051G3.houses.filter(h=>h.tribe===tribe).length;
+
+   home051G3.houses.push({
+    ...raw,
+    tribe,
+    key:homeKey051G3(raw.x,raw.z),
+    number:index+1,
+    capacity:4,
+    residents:[],
+    windows,
+    inside:0
+   });
+  }
+ }
+
+ function homeRecord051G3(p){
+  return home051G3.records.get(p);
+ }
+
+ function personKey051G3(p,i){
+  return String(p.tribe)+":"+String(p.id??i);
+ }
+
+ function createRecord051G3(p,i){
+  return {
+   p,
+   key:personKey051G3(p,i),
+   house:null,
+   offset:(i*23+7)%61,
+   wake:5+((i*17+11)%60)/60,
+   bedtime:20.5+((i*23+7)%61)/60,
+   mode:"day",
+   inside:false,
+   timer:0,
+   retry:0,
+   failures:0,
+   target:null,
+   lastX:p.agent.x,
+   lastZ:p.agent.z,
+   stuck:0,
+   hold:false,
+   wasVisible:true,
+   lastStatus:""
+  };
+ }
+
+ function currentNight051G3(r,h=hour051()){
+  return h>=r.bedtime||h<r.wake;
+ }
+
+ function unavailable051G3(a){
+  return !a||a.grabbed046||a.recovering047||
+   Number.isFinite(a.health)&&a.health<=0;
+ }
+
+ function hasTask051G3(p){
+if(p?.agent?.construction053A)return true;
+
+  return logistics051A.workers.has(p)||
+   labor051B.workers.has(p)||
+   industry051C.workers.has(p);
+ }
+
+ function lockHome051G3(p){
+  const r=homeRecord051G3(p);
+  if(!r)return false;
+
+  if(r.inside||r.mode==="return"||r.mode==="outdoor")return true;
+
+  return currentNight051G3(r);
+ }
+
+ function wantsHome051G3(a){
+  const r=home051G3.peopleByAgent.get(a);
+  return !!r&&(r.inside||r.mode==="outdoor"||
+   r.mode==="entry"||r.mode==="waiting"||
+   r.mode==="return"||r.mode==="retry");
+ }
+
+ function hideHome051G3(r){
+  const p=r.p,a=p.agent;
+
+  if(!r.inside){
+   r.wasVisible=a.g.visible;
+  }
+
+  r.inside=true;
+  r.mode="sleep";
+  r.target=null;
+  r.hold=false;
+  a.path=[];
+  a.target=null;
+  a.wait=0;
+  a.g.visible=false;
+  a.sleeping051G3=true;
+  p.badge.visible=false;
+  p.activity="在住宅內睡眠";
+
+  const equip=labor051B.equipment.get(p);
+  if(equip?.root)equip.root.visible=false;
+ }
+
+ function showHome051G3(r){
+  const p=r.p,a=p.agent;
+
+  if(r.inside||a.sleeping051G3){
+   a.g.visible=r.wasVisible!==false;
+   a.sleeping051G3=false;
+
+   if(!unavailable051G3(a)){
+    a.g.position.set(a.x,terrain(a.x,a.z),a.z);
+    a.animation?.sync?.();
+   }
+  }
+
+  r.inside=false;
+  r.hold=false;
+ }
+
+ function clearRoute051G3(r){
+  const a=r.p.agent;
+
+  if(r.mode==="return"||r.mode==="entry"||
+     r.mode==="retry"||r.mode==="outdoor"||
+     r.mode==="sleep"||r.mode==="waiting"){
+   a.path=[];
+   a.target=null;
+   a.wait=.12;
+   a.stuck=0;
+   a.progressAnchor=null;
+  }
+
+  r.target=null;
+ }
+
+ function resetPerson051G3(r){
+  showHome051G3(r);
+  clearRoute051G3(r);
+  r.mode="day";
+  r.failures=0;
+  r.timer=0;
+  r.retry=0;
+  r.stuck=0;
+  r.hold=false;
+ }
+
+ function allocateHomes051G3(saved=null){
+  for(const old of home051G3.records.values()){
+   showHome051G3(old);
+  }
+
+  home051G3.records.clear();
+  home051G3.peopleByAgent.clear();
+
+  for(const h of home051G3.houses){
+   h.residents=[];
+   h.inside=0;
+  }
+
+  const savedMap=new Map((saved?.people||[]).map(r=>[r.key,r]));
+  const homes=new Map(home051G3.

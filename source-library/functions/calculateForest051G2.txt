@@ -1,0 +1,79 @@
+function calculateForest051G2(){
+  const stats=[0,1].map(()=>({
+   total:0,
+   mature:0,
+   young:0,
+   sapling:0,
+   juvenile:0,
+   stumps:0,
+   oldYoung:0,
+   ratio:1,
+   next:Infinity,
+   germination:Infinity
+  }));
+
+  const young=new Set(nature048.youngTrees.map(t=>t.obstacle));
+
+  for(const o of obstacles){
+   if(o.type!=="tree")continue;
+
+   let tribe;
+
+   try{tribe=owner051A(o)}catch(e){continue}
+
+   if(tribe!==0&&tribe!==1)continue;
+   const village=villages051[tribe];
+   const warehouse=labor051B.warehouses[tribe];
+
+   if(!village||!warehouse)continue;
+
+   if(Math.hypot(village.x-o.x,village.z-o.z)>29)continue;
+   if(Math.hypot(warehouse.x-o.x,warehouse.z-o.z)>27)continue;
+
+   const s=stats[tribe];
+   s.total++;
+
+   const key=treeKey051B(o);
+   const r=forest051G2.records.get(key);
+
+   if(timber051G1.active.has(key)){
+    continue;
+   }
+
+   if(!r){
+    if(young.has(o)){
+     s.oldYoung++;
+    }else if(!timber051G1.cut.has(key)){
+     s.mature++;
+    }
+    continue;
+   }
+
+   if(r.age<1800){
+    s.stumps++;
+    s.germination=Math.min(s.germination,1800-r.age);
+    s.next=Math.min(s.next,1800-r.age+r.duration);
+   }else{
+    if(r.progress<.2)s.sapling++;
+    else if(r.progress<.5)s.young++;
+    else s.juvenile++;
+
+    s.next=Math.min(s.next,Math.max(0,1-r.progress)*r.duration);
+   }
+  }
+
+  for(let tribe=0;tribe<2;tribe++){
+   const s=stats[tribe];
+
+   s.ratio=s.total?s.mature/s.total:1;
+
+   if(s.total>=4){
+    if(s.ratio<.3)forest051G2.protection[tribe]=true;
+    else if(s.ratio>=.4)forest051G2.protection[tribe]=false;
+   }else{
+    forest051G2.protection[tribe]=false;
+   }
+  }
+
+  forest051G2.stats=stats;
+ }

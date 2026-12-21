@@ -1,0 +1,13 @@
+Function: animateFlatTail052E
+File ID: animateFlatTail052E
+Kind: FunctionDeclaration
+Lines: 21967-21977
+Parent: startDivinity
+Bytes: 349
+Parts: 1
+
+Direct call names:
+.sin
+
+Possible callers by name:
+animate__2

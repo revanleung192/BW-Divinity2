@@ -1,0 +1,19 @@
+Function: material
+File ID: material
+Kind: FunctionDeclaration
+Lines: 773-783
+Parent: startDivinity
+Bytes: 164
+Parts: 1
+
+Direct call names:
+.get
+.has
+.set
+
+Possible callers by name:
+batch
+makeReactionRig047
+mesh
+part__4
+piece

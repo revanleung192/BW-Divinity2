@@ -1,0 +1,73 @@
+function issueMeal051G4(r,store){
+  if(r.held||!store)return false;
+
+  const p=r.p,a=p.agent;
+  if(mealUnavailable051G4(p)||mealNight051G4(p))return false;
+
+  if(Math.hypot(a.x-store.x,a.z-store.z)>2.28)return false;
+
+  const kind=chooseMeal051G4(p);
+  if(!kind)return false;
+
+  const amount=kind==="fish"?2:1;
+  const tribe=p.tribe;
+  const food=food051(tribe);
+
+  if(!Number.isFinite(food)||food<amount)return false;
+  if(kind==="fish"&&storage051D.fish[tribe]<1)return false;
+
+  const model=foodModel051G4(kind);
+
+  if(tribe===0)state.food=food-amount;
+  else foodByFaction.enemy=food-amount;
+
+  if(kind==="fish")storage051D.fish[tribe]--;
+
+  normalizeFish051D(tribe);
+
+  r.model=model;
+  r.kind=kind;
+  r.held=true;
+  r.reserved=false;
+  r.served=r.stamp;
+  r.eatTime=0;
+  r.clock=0;
+  r.trip=0;
+  r.route=[];
+  r.target=null;
+
+  p.lastMeal=r.slot>=0?r.slot:-1;
+
+  const stats=meals051G4.stats[tribe];
+
+  if(r.slot===0)stats.breakfast++;
+  else if(r.slot===1)stats.lunch++;
+  else if(r.slot===2)stats.dinner++;
+  else stats.emergency++;
+
+  stats[kind]++;
+  stats.units+=amount;
+
+  meals051G4.refresh=true;
+
+  r.mode="eat";
+
+  if(meals051G4.routeBudget>0){
+   const pos=diningPoint051G4(r,store);
+
+   if(pos){
+    meals051G4.routeBudget--;
+
+    const route=route051A(a,pos,.72);
+
+    if(Array.isArray(route)&&route.length){
+     r.target=pos;
+     r.route=route;
+     r.mode="carry";
+    }
+   }
+  }
+
+  drawMeal051G4(r);
+  return true;
+ }

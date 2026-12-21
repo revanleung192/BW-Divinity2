@@ -1,0 +1,10 @@
+function snapshotBuild053B(){
+  return {
+   version:1,
+   projects:build053B.projects.map(pr=>pr?{
+    tribe:pr.site.tribe,
+    x:pr.site.x,z:pr.site.z,
+    seconds:pr.seconds
+   }:null)
+  };
+ }

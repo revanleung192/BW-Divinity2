@@ -1,0 +1,12 @@
+Function: onclick
+File ID: onclick
+Kind: ArrowFunctionExpression
+Lines: 3195-3195
+Parent: anonymous_L3185
+Bytes: 18
+Parts: 1
+
+Direct call names:
+selectPower
+
+Possible callers by name:

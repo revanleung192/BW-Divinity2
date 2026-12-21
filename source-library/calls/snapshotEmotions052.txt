@@ -1,0 +1,15 @@
+Function: snapshotEmotions052
+File ID: snapshotEmotions052
+Kind: FunctionDeclaration
+Lines: 19203-19225
+Parent: startDivinity
+Bytes: 597
+Parts: 1
+
+Direct call names:
+.map
+saveWitness052B
+snapshotFaith052C
+
+Possible callers by name:
+nativeSnapshot100B05

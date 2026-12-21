@@ -1,0 +1,18 @@
+Function: part
+File ID: part
+Kind: FunctionDeclaration
+Lines: 11611-11621
+Parent: createLogModel051B
+Bytes: 274
+Parts: 1
+
+Direct call names:
+.add
+.set
+
+Possible callers by name:
+box__3
+buildGecko052D
+createLogModel051B
+makeFactory057
+makeSpecial051C

@@ -1,0 +1,1 @@
+s=>s&&inStore051D({x,z},s)

@@ -1,0 +1,10 @@
+function persist077RC2(){
+ const w=workforce077RC2;
+ try{
+  localStorage.setItem(w.key,JSON.stringify({
+   targets:w.targets,version:1
+  }));
+ }catch(e){
+  w.message="本機儲存不可用；本次設定只在目前遊戲有效";
+ }
+}

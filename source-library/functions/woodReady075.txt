@@ -1,0 +1,3 @@
+function woodReady075(site){
+ return !!site&&site.wood>=12;
+}

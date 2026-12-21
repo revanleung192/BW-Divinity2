@@ -1,0 +1,12 @@
+Function: anonymous_L20061
+File ID: anonymous_L20061
+Kind: ArrowFunctionExpression
+Lines: 20061-20065
+Parent: originalMemories052B
+Bytes: 71
+Parts: 1
+
+Direct call names:
+renderLife051G
+
+Possible callers by name:

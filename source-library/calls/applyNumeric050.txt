@@ -1,0 +1,14 @@
+Function: applyNumeric050
+File ID: applyNumeric050
+Kind: FunctionDeclaration
+Lines: 8359-8363
+Parent: startDivinity
+Bytes: 118
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:
+anonymous_L8858
+applyWorld050

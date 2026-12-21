@@ -1,0 +1,141 @@
+nst center=centerVillage059(tribe);
+ if(!center){
+  status.factory="等待村莊資料";
+  return false;
+ }
+ try{
+  const anchor={
+   x:center.x,z:center.z,tribe,
+   angle:.23+tribe*1.21+instant059.attempts*.39,
+   wood:0,stone:0
+  };
+  let selected=null;
+  for(let pass=0;pass<5&&!selected;pass++){
+   anchor.angle+=.37;
+   const p=factoryPosition057(anchor,tribe);
+   if(!p)continue;
+   const avoidRanch=village058.ranches.some(q=>
+    q&&Math.hypot(q.x-p.x,q.z-p.z)<8.7);
+   const avoidSite=supply053A.sites.some(q=>
+    q&&Math.hypot(q.x-p.x,q.z-p.z)<5.8);
+   if(!avoidRanch&&!avoidSite)selected=p;
+  }
+  if(!selected){
+   status.factory="未找到合適平地";
+   village058.nextFactory[tribe]=village058.time+12;
+   return false;
+  }
+  village058.anchors[tribe]=anchor;
+  const record=makeFactory057(anchor,tribe,selected);
+  record.root.name="V059 初始建築工場";
+  record.wood=0;record.stone=0;
+  record.working=false;
+  for(const g of record.logs)g.visible=false;
+  for(const g of record.stones)g.visible=false;
+  industry057.records[tribe]=record;
+  status.factory="已建立";
+  errors.factory="";
+  return true;
+ }catch(e){
+  status.factory="建立失敗";
+  errors.factory=String(e.message||e);
+  console.warn("V059 factory",e);
+  return false;
+ }
+}
+
+function setupRanch059(tribe){
+ const status=instant059.status[tribe];
+ const errors=instant059.errors[tribe];
+ if(village058.ranches[tribe]){
+  status.ranch="已建立";
+  errors.ranch="";
+  return true;
+ }
+ try{
+  const position=ranchSite058(tribe);
+  if(!position){
+   status.ranch="未找到合適平地";
+   village058.nextRanch[tribe]=village058.time+12;
+   return false;
+  }
+  const ranch=createRanch058(tribe,position);
+  ranch.root.name="V059 初始畜牧場";
+  village058.ranches[tribe]=ranch;
+  status.ranch="已建立";
+  errors.ranch="";
+  return true;
+ }catch(e){
+  status.ranch="建立失敗";
+  errors.ranch=String(e.message||e);
+  console.warn("V059 ranch",e);
+  return false;
+ }
+}
+
+function spawnInstant059(force=false,playerOnly=false){
+ if(instant059.scanning)return;
+ if(!worldReady059())return;
+ const now=performance.now();
+ if(!force&&instant059.started&&now<instant059.nextAttempt)return;
+ instant059.scanning=true;
+ try{
+  instant059.attempts++;
+  const end=playerOnly?1:(instant059.config.both?2:1);
+  let complete=true;
+  for(let tribe=0;tribe<end;tribe++){
+   if(instant059.config.factory){
+    if(!setupFactory059(tribe))complete=false;
+   }else instant059.status[tribe].factory="沿用正常建立";
+   if(instant059.config.ranch){
+    if(!setupRanch059(tribe))complete=false;
+   }else instant059.status[tribe].ranch="沿用正常建立";
+  }
+  instant059.started=true;
+    boot061();
+  instant059.nextAttempt=now+(complete?10000:
+   instant059.attempts<3?1800:15000);
+ }finally{
+  instant059.scanning=false;
+ }
+}
+
+function cameraPair059(){
+ try{
+  const list=[];
+  if(typeof controls!=="undefined")list.push(controls);
+  if(typeof orbitControls!=="undefined")list.push(orbitControls);
+  if(typeof cameraControls!=="undefined")list.push(cameraControls);
+  for(const control of list){
+   if(!control||!control.target||!control.target.isVector3||
+      typeof control.update!=="function")continue;
+   const cam=control.object||
+    (typeof camera!=="undefined"?camera:null);
+   if(cam&&cam.isCamera&&cam.position&&cam.position.isVector3)
+    return {control,cam};
+  }
+ }catch(e){}
+ return null;
+}
+
+function focusBuilding059(kind){
+ const record=kind==="factory"?
+  industry057.records[0]:village058.ranches[0];
+ if(!record)return;
+ const pair=cameraPair059();
+ if(!pair)return;
+ try{
+  const {control,cam}=pair;
+  const offset=cam.position.clone().sub(control.target);
+  if(offset.lengthSq()<.01)offset.set(12,16,12);
+  offset.setLength(kind==="factory"?15:21);
+  const point=new THREE.Vector3(
+   record.x,terrain(record.x,record.z)+1,record.z
+  );
+  control.target.copy(point);
+  cam.position.copy(point).add(offset);
+  control.update();
+ }catch(e){console.warn("V059 focus",e);}
+}
+
+function create

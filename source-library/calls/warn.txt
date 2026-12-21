@@ -1,0 +1,17 @@
+Function: warn
+File ID: warn
+Kind: FunctionDeclaration
+Lines: 25693-25699
+Parent: runtime100B04
+Bytes: 146
+Parts: 1
+
+Direct call names:
+.warn
+String
+
+Possible callers by name:
+anonymous_L25857
+onclick__14
+refresh__4
+tick__4

@@ -1,0 +1,6 @@
+e=>{
+  memory050.auto=e.target.checked;
+  memory050.timer=0;
+  memory050.error=false;
+  status050(memory050.auto?"已啟用自動存檔。":"已停用自動存檔。");
+ }

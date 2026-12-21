@@ -1,0 +1,12 @@
+Function: emotionLaunch052
+File ID: emotionLaunch052
+Kind: FunctionDeclaration
+Lines: 18946-18954
+Parent: startDivinity
+Bytes: 194
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+beginThrow047

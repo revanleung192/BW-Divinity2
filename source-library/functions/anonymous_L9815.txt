@@ -1,0 +1,2 @@
+a=>Math.hypot(a.x-door.x,a.z-door.z)<
+    (a.radius||.42)+.45

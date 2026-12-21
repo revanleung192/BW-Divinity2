@@ -1,0 +1,3 @@
+function personLife054B(id){
+  return civ051.people.find(p=>p.id===id);
+ }

@@ -1,0 +1,29 @@
+function spawnHeart054B(p,q){
+  const g=getGeneration054B();
+
+  if(p.tribe!==0||g.hearts.length>=8)return;
+
+  const material=new THREE.SpriteMaterial({
+   map:heartTexture054B(),
+   transparent:true,
+   depthWrite:false,
+   opacity:.95
+  });
+
+  const sprite=new THREE.Sprite(material);
+
+  const x=(p.agent.x+q.agent.x)/2;
+  const z=(p.agent.z+q.agent.z)/2;
+
+  sprite.position.set(x,terrain(x,z)+2.12,z);
+  sprite.scale.setScalar(.42);
+  sprite.raycast=()=>{};
+
+  scene.add(sprite);
+
+  g.hearts.push({
+   sprite,age:0,
+   y:sprite.position.y,
+   x:sprite.position.x
+  });
+ }

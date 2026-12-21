@@ -1,0 +1,2 @@
+p=>
+      p.tribe===c.tribe&&p.badge&&p.agent?.g

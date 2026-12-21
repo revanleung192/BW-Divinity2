@@ -1,0 +1,38 @@
+Function: updateCarrier053A
+File ID: updateCarrier053A
+Kind: FunctionDeclaration
+Lines: 25976-26092
+Parent: startDivinity
+Bytes: 2648
+Parts: 1
+
+Direct call names:
+.add
+.cos
+.floor
+.hypot
+.isInteger
+.max
+.min
+.remove
+.set
+.setScalar
+.sin
+Number
+activeSupply053A
+cancelSupply053A
+cargo093
+materialModel053A
+moveLeisure051G5
+notify
+refreshStore051D
+refreshSupplyVisual053A
+refundBatch093
+reservedSupply053A
+route051A
+suitableCarrier053A
+travelBudget074
+wantsSupply053A
+
+Possible callers by name:
+updateSupply053A

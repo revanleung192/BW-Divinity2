@@ -1,0 +1,6 @@
+function mealUnavailable051G4(p){
+  const a=p.agent;
+
+  return !a||a.grabbed046||a.recovering047||
+   Number.isFinite(a.health)&&a.health<=0;
+ }

@@ -1,0 +1,57 @@
+function createPanel059(){
+ if(!instant059.config.panel||instant059.panel||
+    !document.body)return;
+ const root=document.createElement("div");
+ root.id="divinityInstant059";
+ root.style.cssText=
+  "position:fixed;right:14px;bottom:16px;z-index:9500;"+
+  "width:min(266px,calc(100vw - 28px));color:#dfebdd;"+
+  "background:rgba(12,34,40,.94);border:1px solid #b89a60;"+
+  "border-radius:12px;padding:10px;box-shadow:0 8px 30px #0005;"+
+  "font:12px/1.7 Microsoft JhengHei,sans-serif;pointer-events:auto;";
+ const head=document.createElement("div");
+ head.style.cssText="display:flex;justify-content:space-between;align-items:center;color:#ecd09a;font-weight:bold";
+ const title=document.createElement("span");
+ title.textContent="🏘️ 村莊設施 · V0.6.2a";
+ const toggle=document.createElement("button");
+ toggle.textContent="－";
+ toggle.style.cssText="border:0;background:transparent;color:#ebd197;font-size:18px;cursor:pointer";
+ head.append(title,toggle);
+ const body=document.createElement("div");
+ const info=document.createElement("div");
+ info.style.cssText="margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere";
+ body.append(info);
+ const buttons=document.createElement("div");
+ buttons.style.cssText="display:flex;gap:5px;flex-wrap:wrap";
+ function button(label,handler){
+  const b=document.createElement("button");
+  b.type="button";
+  b.textContent=label;
+  b.style.cssText="flex:1;padding:7px 5px;min-width:66px;font:inherit;cursor:pointer;color:#d9eedf;background:#285344;border:1px solid #608771;border-radius:6px";
+  b.onclick=handler;
+  buttons.append(b);
+  return b;
+ }
+ const factory=button("定位工場",()=>focusBuilding059("factory"));
+ const ranch=button("定位牧場",()=>focusBuilding059("ranch"));
+ const retry=button("重新搜尋",()=>{
+  spawnInstant059(true,true);
+  refreshPanel059(true);
+ });
+ body.append(buttons);
+ const note=document.createElement("div");
+ note.style.cssText="margin-top:6px;color:#a7bdb6;font-size:10px";
+ note.textContent="開發模式 · 不消耗初始物資";
+ body.append(note);
+ toggle.onclick=()=>{
+  body.hidden=!body.hidden;
+  toggle.textContent=body.hidden?"＋":"－";
+ };
+ root.append(head,body);
+ for(const key of ["pointerdown","pointerup","mousedown","mouseup",
+  "click","dblclick","wheel","touchstart","touchend","contextmenu"]){
+  root.addEventListener(key,e=>e.stopPropagation());
+ }
+ document.body.append(root);
+ instant059.panel={root,body,info,factory,ranch,retry,note};
+}

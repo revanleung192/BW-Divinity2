@@ -1,0 +1,25 @@
+function restoreBuild053B(data){
+  validateBuild053B(data,supply053A.sites);
+
+  clearBuild053B();
+
+  for(const p of civ051.people){
+   p.agent.builder053B=null;
+   p.agent.buildSwing053B=0;
+  }
+
+  if(!data)return;
+
+  for(let i=0;i<2;i++){
+   const saved=data.projects[i];
+   const site=supply053A.sites[i];
+
+   if(saved&&site){
+    const pr=createBuild053B(site,saved.seconds);
+
+    build053B.status[i]=pr.completed?
+     "住宅施工完成，正在安全登記":
+     "恢復施工進度，等待建築工";
+   }
+  }
+ }

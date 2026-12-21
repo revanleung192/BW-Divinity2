@@ -1,0 +1,16 @@
+Function: validateBuild053B
+File ID: validateBuild053B
+Kind: FunctionDeclaration
+Lines: 28877-28900
+Parent: startDivinity
+Bytes: 593
+Parts: 1
+
+Direct call names:
+.forEach
+.isArray
+fail
+
+Possible callers by name:
+restoreBuild053B
+validateCiv051

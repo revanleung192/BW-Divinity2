@@ -1,0 +1,27 @@
+Function: startShade051G5
+File ID: startShade051G5
+Kind: FunctionDeclaration
+Lines: 17750-17801
+Parent: startDivinity
+Bytes: 1244
+Parts: 1
+
+Direct call names:
+.atan2
+.cos
+.filter
+.from
+.random
+.sin
+.slice
+.some
+.sort
+.values
+insideFarm
+planLeisure051G5
+startLeisure051G5
+validShadeTree051G5
+walkable051A
+
+Possible callers by name:
+chooseLeisure051G5

@@ -1,0 +1,61 @@
+function updateVillage058(dt){
+ if(!Number.isFinite(dt)||dt<=0)return;
+ village058.time+=dt;
+ village058.scan+=dt;
+ industry057.time+=dt;
+
+ for(let tribe=0;tribe<2;tribe++){
+  const r=village058.ranches[tribe];
+  if(r){
+   try{
+    for(const a of r.animals)updateAnimal058(r,a,Math.min(dt,.1));
+   }catch(e){
+    village058.errors[tribe]=String(e.message||e);
+    removeRanch058(tribe);
+    village058.nextRanch[tribe]=village058.time+30;
+   }
+  }
+  const f=industry057.records[tribe];
+  if(f){
+   if(f.working){
+    f.hammer.rotation.z=-.83+.74*Math.sin(village058.time*5.1);
+    f.hammer.rotation.x=.12*Math.cos(village058.time*5.1);
+   }else{
+    f.hammer.rotation.z=-1.25;
+    f.hammer.rotation.x=0;
+   }
+  }
+ }
+ if(village058.scan<.7)return;
+ village058.scan=0;
+
+ const tribe=village058.turn;
+    village058.turn=1-tribe;
+    try{
+     if(industry057.records[tribe]){
+      permanentFactory058(tribe);
+     }else if(village058.time>=village058.nextFactory[tribe]){
+      if(instant059.config.factory&&
+         (tribe===0||instant059.config.both)){
+       setupFactory059(tribe);
+       village058.nextFactory[tribe]=village058.time+12;
+      }else{
+       permanentFactory058(tribe);
+      }
+     }
+    }catch(e){
+     instant059.errors[tribe].factory=String(e.message||e);
+     village058.nextFactory[tribe]=village058.time+20;
+    }
+
+    try{
+     if(!village058.ranches[tribe]&&
+        village058.time>=village058.nextRanch[tribe]){
+      village058.nextRanch[tribe]=village058.time+15;
+      setupRanch059(tribe);
+     }
+    }catch(e){
+     instant059.errors[tribe].ranch=String(e.message||e);
+     village058.nextRanch[tribe]=village058.time+20;
+    }
+   }

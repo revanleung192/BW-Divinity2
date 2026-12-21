@@ -1,0 +1,181 @@
+ometry(1,1,1),
+    head:new THREE.DodecahedronGeometry(1,0)
+   };
+  }
+
+  const root=new THREE.Group();
+  root.name="Family child "+c.id;
+
+  const body=new THREE.Group();
+  root.add(body);
+
+  const skin=[0xdba777,0xc98d61,0xe1b188][
+   Math.floor(seedLife054B(c.serial,99)*3)
+  ];
+
+  const hair=[0x63432b,0x382a21,0x986637,0x47352b][
+   Math.floor(seedLife054B(c.serial,100)*4)
+  ];
+
+  const cloth=c.tribe===0?
+   [0x6598b6,0x82a99b,0x7a93b5,0x6e9eaa][c.serial%4]:
+   [0xbc795a,0xb55c43,0xc2874c,0xb97450][c.serial%4];
+
+  function add(parent,shape,color,x,y,z,sx,sy,sz){
+   const m=new THREE.Mesh(
+    w.geometry[shape],materialChild054E(color)
+   );
+
+   m.position.set(x,y,z);
+   m.scale.set(sx,sy,sz);
+   m.castShadow=true;
+   m.receiveShadow=true;
+   m.raycast=()=>{};
+   m.userData.familyMember054E=true;
+   parent.add(m);
+
+   return m;
+  }
+
+  const limbs=[];
+  const arms=[];
+
+  if(index===0){
+   add(body,"head",0xe8d6b3,0,.20,0,.19,.23,.17);
+   add(body,"head",skin,0,.455,.015,.16,.165,.15);
+   add(body,"head",hair,0,.536,-.025,.149,.10,.145);
+
+   for(const sign of [-1,1]){
+    add(body,"box",0x35291f,sign*.05,.47,.149,.022,.025,.015);
+   }
+  }else{
+   const height=[.55,.79,1.05,1.34,1.61][index];
+   const leg=height*[0,.31,.35,.39,.42][index];
+   const torso=height*[0,.31,.31,.31,.31][index];
+   const head=height*[0,.19,.17,.15,.135][index];
+
+   const width=height*[0,.31,.27,.24,.225][index];
+
+   for(const sign of [-1,1]){
+    const l=new THREE.Group();
+
+    l.position.set(sign*width*.235,leg,0);
+    body.add(l);
+
+    add(l,"box",0x584737,0,-leg*.46,0,
+     width*.34,leg*.92,width*.36);
+
+    add(l,"box",0x45372c,0,-leg*.93,.023,
+     width*.37,leg*.15,width*.49);
+
+    limbs.push(l);
+   }
+
+   add(body,"box",cloth,0,leg+torso*.5,0,
+    width,torso,width*.72);
+
+   const headY=leg+torso+head*.85;
+
+   add(body,"head",skin,0,headY,0,
+    head,head*1.05,head*.94);
+
+   add(body,"head",hair,0,headY+head*.48,-head*.12,
+    head*1.02,head*.72,head*.97);
+
+   if(c.sex==="F"){
+    add(body,"head",hair,0,headY+head*.08,-head*.76,
+     head*.85,head*.72,head*.42);
+   }
+
+   for(const sign of [-1,1]){
+    add(body,"box",0x32271f,
+     sign*head*.33,headY+head*.035,head*.86,
+     head*.12,head*.15,head*.13);
+
+    const arm=new THREE.Group();
+
+    arm.position.set(sign*width*.62,leg+torso*.87,0);
+    body.add(arm);
+
+    add(arm,"box",cloth,0,-torso*.25,0,
+     width*.26,torso*.55,width*.30);
+
+    add(arm,"box",skin,0,-torso*.72,0,
+     width*.235,torso*.43,width*.26);
+
+    arms.push(arm);
+   }
+  }
+
+  root.visible=false;
+  w.root.add(root);
+
+  return {
+   root,body,limbs,arms,index,
+   target:null,
+   home:null,
+   floor:0,
+   wait:0,
+   phase:seedLife054B(c.serial,115)*6.28,
+   active:false,
+   activity:"在住宅內休息"
+  };
+ }
+
+ function childSafe054E(x,z){
+  if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+
+  const y=terrain(x,z);
+
+  return Number.isFinite(y)&&y>.60&&y<25&&
+   !blocked(x,z,.24);
+ }
+
+ function safeSegment054E(a,b){
+  const d=Math.hypot(a.x-b.x,a.z-b.z);
+  const n=Math.max(1,Math.ceil(d/.28));
+
+  let previous=terrain(a.x,a.z);
+
+  for(let i=1;i<=n;i++){
+   const f=i/n;
+   const x=a.x+(b.x-a.x)*f;
+   const z=a.z+(b.z-a.z)*f;
+
+   if(!childSafe054E(x,z))return false;
+
+   const y=terrain(x,z);
+   if(Math.abs(previous-y)>.20)return false;
+   previous=y;
+  }
+
+  return true;
+ }
+
+ function childPoint054E(home,angle,distance){
+  return {
+   x:home.x+Math.sin(angle)*distance,
+   z:home.z+Math.cos(angle)*distance
+  };
+ }
+
+ function entrance054E(home,c){
+  const offset=(seedLife054B(c.serial,122)-.5)*.62;
+
+  for(const side of [offset,0,.42,-.42,.80,-.80]){
+   const p=childPoint054E(home,home.angle+side,3.18);
+
+   if(childSafe054E(p.x,p.z))return p;
+  }
+
+  return null;
+ }
+
+ function childTarget054E(h,m,c){
+  const radius=[3.4,5,7,9,10][m.index];
+  const a=m.root.position;
+
+  for(let i=0;i<8;i++){
+   const angle=h.angle+(Math.random()-.5)*2.70;
+   const distance=2.95+Math.random()*(radius-2.95);
+   const p=childPoint054E(h,angle,distance)

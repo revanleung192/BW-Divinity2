@@ -1,0 +1,17 @@
+Function: snapshotCiv051
+File ID: snapshotCiv051
+Kind: FunctionDeclaration
+Lines: 9979-9984
+Parent: startDivinity
+Bytes: 269
+Parts: 1
+
+Direct call names:
+.apply
+.isArray
+.save
+.warn
+divinity100B05
+
+Possible callers by name:
+captureWorld050

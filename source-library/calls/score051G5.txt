@@ -1,0 +1,16 @@
+Function: score051G5
+File ID: score051G5
+Kind: FunctionDeclaration
+Lines: 17341-17343
+Parent: startDivinity
+Bytes: 90
+Parts: 1
+
+Direct call names:
+.get
+bondKey051G5
+
+Possible callers by name:
+anonymous_L18263
+bondWitness052B
+startChat051G5

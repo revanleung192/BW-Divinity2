@@ -1,0 +1,21 @@
+Function: adultRemove056B
+File ID: adultRemove056B
+Kind: FunctionDeclaration
+Lines: 9758-9785
+Parent: startDivinity
+Bytes: 1000
+Parts: 1
+
+Direct call names:
+.at
+.delete
+.get
+.indexOf
+.pop
+.remove
+.splice
+Error
+adultState056B
+
+Possible callers by name:
+adultPrepare056B

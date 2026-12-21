@@ -1,0 +1,14 @@
+(s,i)=>{
+   invariant050(s.kind===wild049.animals[i].kind&&
+    ["walk","flee","rest","eat"].includes(s.mode)&&
+    validVector050(s.position)&&validVector050(s.rotation),
+    "動物種類或行為資料無效。");
+
+   for(const k of animalKeys050){
+    invariant050(finite050(s.values[k],-100000,100000),
+     "動物數值錯誤："+k);
+   }
+
+   invariant050(Math.abs(s.values.x)<=HW&&Math.abs(s.values.z)<=HH,
+    "動物位置超出世界。");
+  }

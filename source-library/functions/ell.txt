@@ -1,0 +1,8 @@
+function ell(parent,x,y,z,w,h,d,m){
+   const o=mesh(new THREE.DodecahedronGeometry(1,0),
+     m,parent,x,y,z);
+   o.scale.set(w,h,d);
+   o.castShadow=false;
+   o.receiveShadow=false;
+   return o;
+  }

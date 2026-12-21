@@ -1,0 +1,3 @@
+function require(ok,message){
+    if(!ok)throw Error(message);
+  }

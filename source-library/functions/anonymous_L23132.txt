@@ -1,0 +1,3 @@
+q=>Math.hypot(
+    q.x-site.x,q.z-site.z
+   )<2.75

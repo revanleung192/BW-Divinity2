@@ -1,0 +1,30 @@
+function validateLife051G(data){
+  if(data===undefined)return true;
+  const bounded=(v,max)=>Number.isFinite(v)&&v>=0&&v<=max;
+  if(!data||data.version!==1||
+     !bounded(data.elapsed,1e11)||
+     !Array.isArray(data.records)||data.records.length>10000){
+   throw Error("村民生活存檔格式無效。");
+  }
+
+  const keys=new Set();
+  for(const r of data.records){
+   if(!r||typeof r.key!=="string"||r.key.length>80||
+      keys.has(r.key)||
+      !bounded(r.energy,100)||
+      !bounded(r.distance,1e12)||
+      !bounded(r.active,1e11)||
+      !bounded(r.resting,1e11)||
+      !Array.isArray(r.history)||r.history.length>8){
+    throw Error("村民生活資料無效。");
+   }
+   keys.add(r.key);
+   for(const h of r.history){
+    if(!h||!bounded(h.at,1e11)||
+       typeof h.text!=="string"||h.text.length>80){
+     throw Error("村民活動紀錄無效。");
+    }
+   }
+  }
+  return true;
+ }

@@ -1,0 +1,31 @@
+Function: ledgerPanel055E
+File ID: ledgerPanel055E
+Kind: FunctionDeclaration
+Lines: 33495-33681
+Parent: startDivinity
+Bytes: 7115
+Parts: 2
+
+Direct call names:
+.abs
+.appendChild
+.createElement
+.map
+.max
+.min
+.reverse
+.slice
+.toFixed
+averages
+dateLife054B
+fmt
+fold
+info
+ledgerValid055E
+meter
+report
+showLedger
+sign
+
+Possible callers by name:
+anonymous_L34805

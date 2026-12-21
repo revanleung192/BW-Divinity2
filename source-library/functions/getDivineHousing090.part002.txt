@@ -1,0 +1,107 @@
+rance.position.z=3.35;
+  g.traverse(o=>{
+   o.userData.fixed=true;
+   if(o.isMesh)o.raycast=()=>{};
+  });
+  g.userData.material=mat;g.visible=false;
+  scene.add(g);return g;
+ }
+ function showGhost(g,x,z,angle,color){
+  g.position.set(x,terrain(x,z)+.12,z);
+  g.rotation.y=angle;
+  g.userData.material.color.setHex(color);
+  g.visible=true;
+ }
+ function disposeGhost(g){
+  if(!g)return;
+  g.removeFromParent();
+  g.traverse(o=>{if(o.geometry)o.geometry.dispose()});
+  g.userData.material?.dispose();
+ }
+ function removeVisual(q){
+  disposeGhost(ui.visuals.get(q.id));
+  ui.visuals.delete(q.id);
+ }
+ function clearSession(){
+  for(const q of ui.queue)removeVisual(q);
+  ui.queue.length=0;ui.active=null;
+  closePlacement();
+  say("世界狀態已改變，待建隊列已清除。");
+  drawQueue();
+ }
+ function closePlacement(){
+  ui.placing=false;
+  ui.mouse=null;
+  if(ui.preview)ui.preview.visible=false;
+  if(ui.layer)ui.layer.style.display="none";
+  if(ui.place)ui.place.textContent="🏠 放置住宅";
+ }
+ function startPlacement(){
+  if(!domainCheck090){say("未確認原生神力範圍，不能放置。");return}
+  if(!ready()){say("請等待文明初始化完成。");return}
+  ui.placing=true;ui.turn=0;
+  ui.layer.style.display="block";
+  ui.place.textContent="取消放置";
+  say("移動滑鼠選址 · R旋轉 · 左鍵確認");
+ }
+ function submit(p,repeat){
+  if(!p)return say("未能選取地面。");
+  if(ui.queue.length>=8)return say("待建住宅已達8間。");
+  const result=validate(p.x,p.z,ui.turn);
+  if(!result.spot)return say(result.reason);
+  const q={id:++ui.serial,x:p.x,z:p.z,turn:ui.turn,paused:false,reason:"等待上一項工程完成"};
+  ui.queue.push(q);
+  const g=ghost();
+  showGhost(g,q.x,q.z,result.spot.angle,0xf5cf82);
+  g.userData.material.opacity=.20;
+  ui.visuals.set(q.id,g);
+  if(!repeat)closePlacement();
+  say("已加入住宅藍圖 #"+q.id+"，等待村民施工。");
+  drawQueue();
+ }
+ 
+function createInfo091(){
+ if(!ui.panel||ui.info091)return;
+ const box=document.createElement("div");
+ box.style.cssText="margin:10px 0;padding:11px;background:linear-gradient(135deg,#254b40,#102b30);border:1px solid #8eac7855;border-radius:10px;color:#dce9db";
+ function row(label){
+  const r=document.createElement("div");
+  r.style.cssText="display:flex;justify-content:space-between;gap:6px;font-size:12px;margin:5px 0";
+  const a=document.createElement("span");
+  const b=document.createElement("strong");
+  a.textContent=label;b.style.color="#f0d59f";b.textContent="—";
+  r.append(a,b);box.append(r);return b;
+ }
+ const pop=row("👥 文明人口");
+ const houses=row("🏠 正式住宅");
+ const beds=row("🛏️ 人口／床位");
+ const usage=row("📊 住宅使用率");
+ const future=row("📋 待建床位");
+ const predicted=row("預計住宅使用率");
+ const border=document.createElement("div");
+ border.style.cssText="height:1px;background:#adc49933;margin:9px 0";
+ box.append(border);
+ const domain=row("🔵 神力限制");
+ domain.textContent="神力範圍";
+ const material=row("🪵 工地木材");
+ const track=document.createElement("div");
+ track.style.cssText="height:7px;border-radius:7px;overflow:hidden;background:#071c21;margin:7px 0";
+ const bar=document.createElement("div");
+ bar.style.cssText="height:100%;width:0;background:linear-gradient(90deg,#b58d55,#ecd394);transition:width .3s";
+ track.append(bar);box.append(track);
+ const supply=document.createElement("div");
+ supply.style.cssText="font-size:11px;color:#b0d9b2;margin-top:6px;overflow-wrap:anywhere";
+ box.append(supply);
+ ui.place.parentNode.insertBefore(box,ui.place);
+ ui.info091={box,pop,houses,beds,usage,future,predicted,material,bar,supply};
+}
+function renderInfo091(){
+ if(!ui.panel)return;
+ if(!ui.info091)createInfo091();
+ const d=ui.info091;
+ if(!d)return;
+ const h=housingDemand053(0);
+ const plan=expansion053.plans[0];
+ const site=supply053A.sites[0];
+ const active=!!(site||plan?.stage==="planned");
+ const waiting=ui.queue.filter(q=>!q.paused)

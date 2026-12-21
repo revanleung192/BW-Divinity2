@@ -1,0 +1,41 @@
+Function: overviewEconomy055C
+File ID: overviewEconomy055C
+Kind: FunctionDeclaration
+Lines: 34723-34905
+Parent: startDivinity
+Bytes: 5068
+Parts: 2
+
+Direct call names:
+.appendChild
+.filter
+.find
+.floor
+.from
+.get
+.isFinite
+.push
+.reverse
+.round
+.slice
+.toFixed
+.values
+adaptivePanel055D
+childAge054E
+dateLife054B
+economicStats055C
+el
+fold
+getEconomy055C
+getGeneration054B
+info
+jobDemand055C
+ledgerSafe055E
+lifeName054B
+mealSlots055C
+quotaPanel056A
+quotaState056A
+signed
+
+Possible callers by name:
+overviewExpansion053

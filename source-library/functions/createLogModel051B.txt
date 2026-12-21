@@ -1,0 +1,29 @@
+function createLogModel051B(){
+  const g=new THREE.Group();
+  g.name="實體木材";
+
+  function part(geo,x,y,z,w,h,d,color){
+   const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({
+    color,roughness:.9,flatShading:true
+   }));
+   m.position.set(x,y,z);
+   m.scale.set(w,h,d);
+   m.castShadow=true;
+   m.receiveShadow=true;
+   g.add(m);
+   return m;
+  }
+
+  const trunk=part(logGeometry051B,0,.15,0,.28,1.05,.28,0x80502e);
+  trunk.rotation.z=Math.PI/2;
+
+  for(const s of [-1,1]){
+   const disk=part(logGeometry051B,s*.529,.15,0,.252,.018,.252,0xc89757);
+   disk.rotation.z=Math.PI/2;
+
+   const ring=part(ringGeometry051B,s*.54,.15,0,.15,.15,.15,0x976033);
+   ring.rotation.y=Math.PI/2;
+  }
+
+  return g;
+ }

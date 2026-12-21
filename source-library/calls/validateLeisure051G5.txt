@@ -1,0 +1,24 @@
+Function: validateLeisure051G5
+File ID: validateLeisure051G5
+Kind: FunctionDeclaration
+Lines: 18083-18130
+Parent: startDivinity
+Bytes: 1466
+Parts: 1
+
+Direct call names:
+.add
+.forEach
+.get
+.has
+.isArray
+.isInteger
+.isSafeInteger
+Error
+bondKey051G5
+
+Possible callers by name:
+anonymous_L30736
+anonymous_L30761
+restoreLeisure051G5
+validateCiv051

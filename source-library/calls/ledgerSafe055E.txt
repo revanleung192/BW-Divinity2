@@ -1,0 +1,19 @@
+Function: ledgerSafe055E
+File ID: ledgerSafe055E
+Kind: FunctionDeclaration
+Lines: 33445-33456
+Parent: startDivinity
+Bytes: 254
+Parts: 1
+
+Direct call names:
+.warn
+String
+fn
+
+Possible callers by name:
+closeEconomyDay055C
+ledgerSnapshot055E
+overviewEconomy055C
+restoreEconomy055C
+updateEconomy055C

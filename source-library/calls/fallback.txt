@@ -1,0 +1,15 @@
+Function: fallback
+File ID: fallback
+Kind: FunctionDeclaration
+Lines: 587-591
+Parent: livingWorld096
+Bytes: 108
+Parts: 1
+
+Direct call names:
+setInterval
+stopTimer
+
+Possible callers by name:
+onerror
+startTimer

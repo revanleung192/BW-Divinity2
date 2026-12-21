@@ -1,0 +1,13 @@
+Function: ledgerEmpty055E
+File ID: ledgerEmpty055E
+Kind: FunctionDeclaration
+Lines: 33341-33352
+Parent: startDivinity
+Bytes: 320
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+ledgerNext055E
+ledgerObserve055E

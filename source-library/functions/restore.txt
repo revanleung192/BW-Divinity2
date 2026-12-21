@@ -1,0 +1,8 @@
+function restore(data){
+  const d=normalize(data,opt.housing);
+  buffer=d.buffer;manual=d.manual;latch=d.latch;
+  lastReserve=d.reserve;
+  claims.clear();clock=0;acc=0;
+  core().writeB05(d);
+  refresh();
+ }

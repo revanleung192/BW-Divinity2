@@ -1,0 +1,13 @@
+Function: capturePanel052A
+File ID: capturePanel052A
+Kind: FunctionDeclaration
+Lines: 20213-20219
+Parent: startDivinity
+Bytes: 167
+Parts: 1
+
+Direct call names:
+.push
+
+Possible callers by name:
+renderOriginalLife052A

@@ -1,0 +1,5 @@
+function approach(index,target,rate){
+   v[index]=clampEmotion052(
+    v[index]+(target-v[index])*(1-Math.exp(-rate*elapsed))
+   );
+  }

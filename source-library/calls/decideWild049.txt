@@ -1,0 +1,19 @@
+Function: decideWild049
+File ID: decideWild049
+Kind: FunctionDeclaration
+Lines: 7788-7841
+Parent: startDivinity
+Bytes: 1293
+Parts: 1
+
+Direct call names:
+.atan2
+.cos
+.hypot
+.includes
+.sin
+landOK049
+rand049
+
+Possible callers by name:
+updateWildAgent049

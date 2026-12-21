@@ -1,0 +1,18 @@
+Function: uiSection052A
+File ID: uiSection052A
+Kind: FunctionDeclaration
+Lines: 19884-19890
+Parent: startDivinity
+Bytes: 228
+Parts: 1
+
+Direct call names:
+.appendChild
+uiNode052A
+
+Possible callers by name:
+overviewFaith052C
+personalPanelFaith052C
+renderLife051G
+uiEmotion052A
+uiOverview052A

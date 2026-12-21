@@ -1,0 +1,27 @@
+function rebuildGrabIndex046(){
+  crown046.clear();
+  obstacle046.clear();
+
+  for(const o of obstacles){
+   if(o.type==="tree"||o.type==="rock"){
+    obstacle046.set(key046(o.x,o.z),o);
+   }
+  }
+
+  for(const batch of [pines,leaves]){
+   for(let i=0;i<batch.count;i++){
+    const p=instancePos046(batch,i);
+    crown046.set(key046(p.x,p.z),{batch,i});
+   }
+  }
+
+  for(let i=0;i<trunks.count;i++){
+   const p=instancePos046(trunks,i);
+   const entry=crown046.get(key046(p.x,p.z));
+   if(entry)entry.trunk=i;
+  }
+
+  for(const obj of [trunks,pines,leaves,rocks,grass]){
+   obj.computeBoundingSphere();
+  }
+ }

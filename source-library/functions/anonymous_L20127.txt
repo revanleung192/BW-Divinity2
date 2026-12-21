@@ -1,0 +1,4 @@
+()=>{
+   ui.page=Math.min(pages-1,ui.page+1);
+   renderLife051G();
+  }

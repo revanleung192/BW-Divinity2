@@ -1,0 +1,19 @@
+Function: simulate
+File ID: simulate
+Kind: FunctionDeclaration
+Lines: 538-570
+Parent: livingWorld096
+Bytes: 678
+Parts: 1
+
+Direct call names:
+.error
+.max
+.now
+animate
+paused
+stopTimer
+
+Possible callers by name:
+pulse
+visibility

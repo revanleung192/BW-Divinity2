@@ -1,0 +1,122 @@
+function cast(p){
+
+ const n=state.power;
+
+ if(!p||n===0||state.paused)return;
+
+ if(p.y<.45){
+  notify("請選擇陸地");
+  return;
+ }
+
+ if(!inside070(p.x,p.z)){
+
+  notify("超出神力影響範圍");
+  return;
+ }
+
+ if(state.mana<powers[n][2]){
+
+  notify("神力不足");
+  return;
+ }
+
+ state.mana-=powers[n][2];
+ farmMiracle(p,n);
+ if(n===4){
+     spiritThunder(p);
+     scareWild049(p,18);
+    }
+
+ if(n===1){
+
+  particles(p.x,p.y,p.z,0x95e4ff,210,true);
+
+  state.food+=3;
+  state.moral+=2;
+
+  notify("🌧️ 甘霖降臨！附近農田獲得灌溉，糧食 +3");
+ }
+
+ if(n===2){
+
+  let count=0;
+
+  for(let i=0;i<8;i++){
+
+   const x=p.x+rnd(-4,4);
+   const z=p.z+rnd(-4,4);
+
+   if(agents.some(a=>
+    Math.hypot(a.x-x,a.z-z)<a.radius+2.4
+   ))continue;
+
+   if(!insideFarm(x,z,1.5)&&plantTree(x,z))count++;
+  }
+
+  rebuildNavigation();
+
+  for(const a of agents){
+
+   a.path=[];
+   a.wait=rnd(0,.4);
+  }
+
+  lastFollow=null;
+
+  grabTreeIndexUpdate046();
+    particles(p.x,p.y,p.z,0xaaff7b,55);
+
+  state.moral+=2;
+
+  notify("🌱 森林復甦，新增 "+count+" 棵樹");
+ }
+
+ if(n===3){
+
+  let count=0;
+
+  for(const a of agents){
+
+   if(dist(a,p)<6){
+
+    const beforeHealEmotion052=a.health;
+a.health=100;
+emotionHealing052(a,beforeHealEmotion052);
+    count++;
+   }
+  }
+
+  particles(p.x,p.y,p.z,0xff9ab9,65);
+
+  state.moral+=3;
+
+  notify("❤️ 治療 "+count+" 個生命");
+ }
+
+ if(n===4){
+
+  lightning(p);
+
+  particles(p.x,p.y,p.z,0xff9c32,70);
+
+  for(const a of agents){
+
+   if(dist(a,p)<4){
+
+    const beforeThunderEmotion052=a.health;
+a.health=Math.max(1,a.health-30);
+emotionThunder052(a,beforeThunderEmotion052);
+
+    a.path=[];
+    a.wait=0;
+   }
+  }
+
+  state.moral-=7;
+
+  notify("⚡ 神罰降臨");
+ }
+
+ state.moral=clamp(state.moral,-100,100);
+}

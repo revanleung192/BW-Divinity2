@@ -1,0 +1,10 @@
+function move(direction){
+   const count=selectLife051G.options.length;
+   if(!count)return;
+
+   life051G.selected=(life051G.selected+direction+count)%count;
+   selectLife051G.value=String(life051G.selected);
+
+   ui.page=0;
+   renderLife051G();
+  }

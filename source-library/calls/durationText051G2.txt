@@ -1,0 +1,18 @@
+Function: durationText051G2
+File ID: durationText051G2
+Kind: FunctionDeclaration
+Lines: 15326-15332
+Parent: startDivinity
+Bytes: 227
+Parts: 1
+
+Direct call names:
+.ceil
+.floor
+.isFinite
+.max
+.padStart
+String
+
+Possible callers by name:
+renderForest051G2

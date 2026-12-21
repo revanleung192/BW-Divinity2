@@ -1,0 +1,16 @@
+Function: startRest051G5
+File ID: startRest051G5
+Kind: FunctionDeclaration
+Lines: 17838-17849
+Parent: startDivinity
+Bytes: 267
+Parts: 1
+
+Direct call names:
+.random
+.some
+startLeisure051G5
+walkable051A
+
+Possible callers by name:
+chooseLeisure051G5

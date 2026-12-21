@@ -1,0 +1,96 @@
+function drawMarker053(tribe){
+  clearMarker053(tribe);
+
+  const plan=expansion053.plans[tribe];
+
+  if(!plan)return;
+
+  const preview=plan.stage==="preview"&&!(tribe===0&&supply053A.early);
+
+  if(preview&&(tribe!==0||!expansion053.showPreview))return;
+
+  const g=new THREE.Group();
+  g.name=preview?"住宅預備土地":"住宅建築計劃";
+  g.userData.planning053=true;
+  g.userData.fixed=true;
+
+  const co=Math.cos(plan.angle);
+  const si=Math.sin(plan.angle);
+
+  function pos(u,v){
+   return {
+    x:plan.x+u*co+v*si,
+    z:plan.z-u*si+v*co
+   };
+  }
+
+  function item(u,v,height,w,h,d,color,opacity=1,bearing=0){
+   const pt=pos(u,v);
+   const y=terrain(pt.x,pt.z);
+
+   if(!Number.isFinite(y))return;
+
+   const mesh=new THREE.Mesh(
+    planningGeometry053,planningMaterial053(color,opacity)
+   );
+
+   mesh.position.set(pt.x,y+height,pt.z);
+   mesh.scale.set(w,h,d);
+   mesh.rotation.y=plan.angle+bearing;
+   mesh.userData.planning053=true;
+   mesh.raycast=()=>{};
+   mesh.castShadow=!preview&&h>.18;
+   mesh.receiveShadow=true;
+
+   g.add(mesh);
+  }
+
+  const radius=2.37;
+  const color=preview?0xd1dfac:0xc3985e;
+  const opacity=preview?.60:.93;
+
+  for(const x of [-radius,radius]){
+   for(const z of [-radius,radius]){
+    item(x,z,preview?.17:.35,.13,
+     preview?.34:.70,.13,0x88603b,opacity);
+
+    item(x,z,preview?.34:.70,.16,.07,.16,
+     preview?0xe0dbab:0xf1bf68,opacity);
+   }
+  }
+
+  for(let i=0;i<8;i++){
+   const q=-radius+(i+.5)*radius/4;
+   const length=preview?.34:.58;
+
+   item(q,-radius,.085,length,.065,.085,color,opacity);
+
+   if(Math.abs(q)>.80){
+    item(q,radius,.085,length,.065,.085,color,opacity);
+   }
+
+   item(-radius,q,.085,.085,.065,length,color,opacity);
+   item(radius,q,.085,.085,.065,length,color,opacity);
+  }
+
+  item(-.35,2.75,.08,.10,.045,.63,
+   0xb9d7a2,opacity,.65);
+
+  item(.35,2.75,.08,.10,.045,.63,
+   0xb9d7a2,opacity,-.65);
+
+  if(!preview){
+   item(-radius,-radius,1.05,.105,2.10,.105,0x765031);
+
+   const village=villageCenter053(tribe);
+
+   item(-radius+.42,-radius,1.85,.84,.46,.065,
+    Number.isFinite(village.color)?village.color:0xe5b455);
+
+   item(-radius+.42,-radius,2.075,.84,.045,.073,0xffda85);
+   item(-radius+.42,-radius,1.625,.84,.045,.073,0xffda85);
+  }
+
+  expansion053.marker[tribe]=g;
+  planningRoot053.add(g);
+ }

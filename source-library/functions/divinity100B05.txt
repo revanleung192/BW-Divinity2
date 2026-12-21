@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: divinity100B05
+Parts: 2
+First: divinity100B05.part001.txt
+Last: divinity100B05.part002.txt
+Concatenate parts without inserting extra characters.

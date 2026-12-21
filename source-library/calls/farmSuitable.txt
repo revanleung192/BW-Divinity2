@@ -1,0 +1,16 @@
+Function: farmSuitable
+File ID: farmSuitable
+Kind: FunctionDeclaration
+Lines: 3835-3851
+Parent: startDivinity
+Bytes: 534
+Parts: 1
+
+Direct call names:
+.abs
+.some
+nearby
+terrain
+
+Possible callers by name:
+startDivinity

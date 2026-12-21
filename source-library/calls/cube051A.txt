@@ -1,0 +1,16 @@
+Function: cube051A
+File ID: cube051A
+Kind: FunctionDeclaration
+Lines: 10213-10215
+Parent: startDivinity
+Bytes: 103
+Parts: 1
+
+Direct call names:
+mesh051A
+
+Possible callers by name:
+box__2
+createDepot051A
+createWarehouse051B
+torch051C

@@ -1,0 +1,7 @@
+function quotaCounts056A(people){
+  const counts=Array(8).fill(0);
+  for(const p of people){
+    if(Number.isInteger(p.job)&&p.job>=0&&p.job<8)counts[p.job]++;
+  }
+  return counts;
+}

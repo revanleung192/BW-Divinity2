@@ -1,0 +1,26 @@
+Function: updateChild054E
+File ID: updateChild054E
+Kind: FunctionDeclaration
+Lines: 31998-32112
+Parent: startDivinity
+Bytes: 2285
+Parts: 1
+
+Direct call names:
+.abs
+.atan2
+.hypot
+.min
+.random
+.set
+.sin
+childSafe054E
+childTarget054E
+entrance054E
+lifeWorld054E
+safeSegment054E
+speedEconomy055C
+terrain
+
+Possible callers by name:
+updateNewLife054E

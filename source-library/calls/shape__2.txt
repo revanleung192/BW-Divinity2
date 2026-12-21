@@ -1,0 +1,21 @@
+Function: shape
+File ID: shape__2
+Kind: FunctionDeclaration
+Lines: 2451-2458
+Parent: uprightModel
+Bytes: 200
+Parts: 1
+
+Direct call names:
+.add
+.set
+mat
+
+Possible callers by name:
+ball__2
+ball__4
+create
+el
+human
+uprightModel
+wolf

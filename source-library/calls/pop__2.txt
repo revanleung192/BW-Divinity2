@@ -1,0 +1,13 @@
+Function: pop
+File ID: pop__2
+Kind: FunctionDeclaration
+Lines: 11115-11130
+Parent: route051A
+Bytes: 369
+Parts: 1
+
+Direct call names:
+.pop
+
+Possible callers by name:
+route051A

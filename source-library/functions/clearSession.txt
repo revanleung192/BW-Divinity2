@@ -1,0 +1,7 @@
+function clearSession(){
+  for(const q of ui.queue)removeVisual(q);
+  ui.queue.length=0;ui.active=null;
+  closePlacement();
+  say("世界狀態已改變，待建隊列已清除。");
+  drawQueue();
+ }

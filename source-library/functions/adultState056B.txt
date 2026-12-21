@@ -1,0 +1,8 @@
+function adultState056B(){
+  if(!civ051.adult056B){
+    civ051.adult056B={
+      members:[],timer:0,busy:false,error:"",stopped:false
+    };
+  }
+  return civ051.adult056B;
+}

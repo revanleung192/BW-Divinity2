@@ -1,0 +1,21 @@
+Function: showIcon052A
+File ID: showIcon052A
+Kind: FunctionDeclaration
+Lines: 19541-19572
+Parent: startDivinity
+Bytes: 728
+Parts: 1
+
+Direct call names:
+.add
+.get
+.set
+.setScalar
+reactionTexture052A
+
+Possible callers by name:
+beginFaith052C
+beginReaction052A
+completeFaith052C
+eventIcon052A
+receiveWitness052B

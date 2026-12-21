@@ -1,0 +1,74 @@
+無效。");
+
+  for(const t of d.nature.youngTrees){
+   invariant050(Number.isInteger(t.obstacle)&&
+    d.objects[t.obstacle]?.type==="tree"&&
+    finite050(t.progress,0,1)&&finite050(t.x,-HW,HW)&&
+    finite050(t.z,-HH,HH)&&finite050(t.ground,-100,500),
+    "樹苗位置或成長資料無效。");
+   invariant050(Array.isArray(t.parts)&&t.parts.length===2,
+    "樹苗模型資料無效。");
+   for(const p of t.parts){
+    invariant050(["trunks","pines","leaves"].includes(p.batch)&&
+     Number.isInteger(p.index)&&p.index>=0&&
+     p.index<d.batches[p.batch].count&&
+     Array.isArray(p.matrix)&&p.matrix.length===16&&
+     p.matrix.every(n=>finite050(n,-10000,10000)),
+     "樹苗矩陣無效。");
+   }
+  }
+
+  for(const k of ["time","seed","totalBorn","forestTimer"]){
+   invariant050(finite050(d.nature[k],0,1e12),
+    "自然狀態無效："+k);
+  }
+
+  invariant050(Array.isArray(d.loose)&&d.loose.length<=5000,
+   "散落物件數量無效。");
+
+  for(const item of d.loose){
+   invariant050(finite050(item.x,-HW,HW)&&finite050(item.z,-HH,HH)&&
+    validVector050(item.position)&&validVector050(item.rotation)&&
+    Array.isArray(item.parts)&&item.parts.length<=4,
+    "散落作物資料無效。");
+   for(const p of item.parts){
+    invariant050(["stem","ear"].includes(p.geometry)&&
+     validVector050(p.position)&&validVector050(p.rotation)&&
+     validVector050(p.scale)&&p.scale.every(n=>n>=0&&n<100)&&
+     Number.isInteger(p.color)&&p.color>=0&&p.color<=16777215,
+     "散落作物模型資料無效。");
+   }
+  }
+
+  invariant050(Array.isArray(d.wildlife.animals)&&
+   d.wildlife.animals.length===wild049.animals.length,
+   "動物數量不兼容。");
+
+  invariant050(finite050(d.wildlife.time,0,1e12)&&
+   finite050(d.wildlife.seed,0,4294967295),
+   "動物環境資料無效。");
+
+  d.wildlife.animals.forEach((s,i)=>{
+   invariant050(s.kind===wild049.animals[i].kind&&
+    ["walk","flee","rest","eat"].includes(s.mode)&&
+    validVector050(s.position)&&validVector050(s.rotation),
+    "動物種類或行為資料無效。");
+
+   for(const k of animalKeys050){
+    invariant050(finite050(s.values[k],-100000,100000),
+     "動物數值錯誤："+k);
+   }
+
+   invariant050(Math.abs(s.values.x)<=HW&&Math.abs(s.values.z)<=HH,
+    "動物位置超出世界。");
+  });
+
+  if(d.ratios!==null&&d.ratios!==undefined){
+   for(const [key,range] of Object.entries(limits050)){
+    invariant050(finite050(d.ratios[key],range[0],range[1]),
+     "動物尺寸設定無效："+key);
+   }
+  }
+
+  return true;
+ }

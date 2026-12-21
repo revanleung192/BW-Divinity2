@@ -1,0 +1,5 @@
+(b,i)=>{
+   b.style.background=i===ui.tab?"#80613a":"#294b39";
+   b.style.borderColor=i===ui.tab?"#d1b170":"#9ab88c44";
+   b.style.color=i===ui.tab?"#fff0c8":"#d7e6cf";
+  }

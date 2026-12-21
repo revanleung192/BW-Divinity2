@@ -1,0 +1,4 @@
+()=>{
+   if(!village061.cemeteries[0])cemetery061(0);
+   refreshPanel061();
+  }

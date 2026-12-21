@@ -1,0 +1,18 @@
+Function: scanRadius074
+File ID: scanRadius074
+Kind: FunctionDeclaration
+Lines: 23264-23273
+Parent: startDivinity
+Bytes: 248
+Parts: 1
+
+Direct call names:
+.hypot
+.max
+.min
+homes074
+villageCenter053
+
+Possible callers by name:
+beginScan053
+renderSettlement074

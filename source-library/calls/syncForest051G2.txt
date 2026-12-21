@@ -1,0 +1,20 @@
+Function: syncForest051G2
+File ID: syncForest051G2
+Kind: FunctionDeclaration
+Lines: 15095-15111
+Parent: startDivinity
+Bytes: 409
+Parts: 1
+
+Direct call names:
+.delete
+.has
+.remove
+.set
+newForest051G2
+
+Possible callers by name:
+restoreForest051G2
+snapshotForest051G2
+startDivinity
+updateForest051G2

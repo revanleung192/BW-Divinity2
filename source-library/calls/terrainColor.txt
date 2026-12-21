@@ -1,0 +1,14 @@
+Function: terrainColor
+File ID: terrainColor
+Kind: FunctionDeclaration
+Lines: 1066-1079
+Parent: startDivinity
+Bytes: 294
+Parts: 1
+
+Direct call names:
+.cos
+.sin
+
+Possible callers by name:
+startDivinity

@@ -1,0 +1,16 @@
+Function: instancePos046
+File ID: instancePos046
+Kind: FunctionDeclaration
+Lines: 5321-5324
+Parent: startDivinity
+Bytes: 129
+Parts: 1
+
+Direct call names:
+.getMatrixAt
+.setFromMatrixPosition
+
+Possible callers by name:
+attemptSeed048
+pick046
+rebuildGrabIndex046

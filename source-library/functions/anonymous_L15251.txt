@@ -1,0 +1,6 @@
+([key,r])=>({
+    key,
+    age:r.age,
+    progress:r.progress,
+    duration:r.duration
+   })

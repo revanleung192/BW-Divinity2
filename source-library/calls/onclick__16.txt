@@ -1,0 +1,13 @@
+Function: onclick
+File ID: onclick__16
+Kind: ArrowFunctionExpression
+Lines: 28235-28238
+Parent: refreshPanel061
+Bytes: 79
+Parts: 1
+
+Direct call names:
+cemetery061
+refreshPanel061
+
+Possible callers by name:

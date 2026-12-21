@@ -1,0 +1,2 @@
+q=>
+    q.key===lifeEntries051G().find(e=>e.p===person)?.key

@@ -1,0 +1,16 @@
+Function: restoreCiv051
+File ID: restoreCiv051
+Kind: FunctionDeclaration
+Lines: 10114-10121
+Parent: startDivinity
+Bytes: 244
+Parts: 1
+
+Direct call names:
+.apply
+.restore
+.warn
+divinity100B05
+
+Possible callers by name:
+applyWorld050

@@ -1,0 +1,11 @@
+Function: anonymous_L17161
+File ID: anonymous_L17161
+Kind: ArrowFunctionExpression
+Lines: 17161-17161
+Parent: renderMeals051G4
+Bytes: 35
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

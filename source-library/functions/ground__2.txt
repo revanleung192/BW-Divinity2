@@ -1,0 +1,3 @@
+function ground(x,z){
+  return terrain(position.x+x,position.z+z)-position.y;
+ }

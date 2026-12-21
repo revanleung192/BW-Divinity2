@@ -1,0 +1,55 @@
+function settle047(f){
+if(f.h.type==="wildlife049"){
+     settleWild049(f);
+     return;
+    }
+
+  const h=f.h;
+  let target=safeLanding047(h,f.position.x,f.position.z);
+
+  if(!target&&f.safe&&canPlace046(h,f.safe)){
+   target=f.safe;
+  }
+  if(!target){
+   target=safeLanding047(h,h.x,h.z);
+  }
+
+  h.proxy.rotation.copy(f.originalRotation);
+  force047.flight=null;
+
+  grab046.held=h;
+  grab046.pointerId=null;
+
+  if(target){
+   endGrab046(false,null,target);
+  }else{
+   endGrab046(true);
+  }
+
+  const x=h.type==="human"?h.agent.x:
+   target?target.x:h.x;
+  const z=h.type==="human"?h.agent.z:
+   target?target.z:h.z;
+  const y=terrain(x,z);
+
+  particles(x,y+.21,z,0xc3a47c,h.type==="grass"?5:17);
+
+  emotionSettle052(f);
+if(f.rig){
+   const a=h.agent;
+   a.recovering047=true;
+   a.wait=2.1;
+   a.g.visible=false;
+   f.rig.root.position.set(a.x,terrain(a.x,a.z),a.z);
+   f.rig.root.rotation.set(0,f.direction,0);
+   f.rig.pivot.rotation.set(-Math.PI/2,0,0);
+
+   force047.recoveries.push({
+    a,rig:f.rig,time:0,
+    duration:1.55+f.power*.85
+   });
+   notify("🧑 村民跌倒了，正在恢復……");
+  }else{
+   notify("已落地："+h.label);
+  }
+ }

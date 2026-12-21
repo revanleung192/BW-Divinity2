@@ -1,0 +1,24 @@
+Function: fail
+File ID: fail
+Kind: ArrowFunctionExpression
+Lines: 20703-20703
+Parent: validateWitness052B
+Bytes: 63
+Parts: 1
+
+Direct call names:
+Error
+
+Possible callers by name:
+anonymous_L20723
+anonymous_L24289
+anonymous_L28886
+validateBuild053B
+validateEconomy055C
+validateExpansion053
+validateGenerations054B
+validateLegacy054H
+validateNewLife054E
+validateParents
+validateSupply053A
+validateWitness052B

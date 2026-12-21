@@ -1,0 +1,14 @@
+Function: childBeds054E
+File ID: childBeds054E
+Kind: FunctionDeclaration
+Lines: 31592-31597
+Parent: startDivinity
+Bytes: 160
+Parts: 1
+
+Direct call names:
+.filter
+lifeWorld054E
+
+Possible callers by name:
+availableBed054E

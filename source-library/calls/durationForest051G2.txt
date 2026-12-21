@@ -1,0 +1,14 @@
+Function: durationForest051G2
+File ID: durationForest051G2
+Kind: FunctionDeclaration
+Lines: 14946-14955
+Parent: startDivinity
+Bytes: 194
+Parts: 1
+
+Direct call names:
+.isFinite
+waterDistance
+
+Possible callers by name:
+newForest051G2

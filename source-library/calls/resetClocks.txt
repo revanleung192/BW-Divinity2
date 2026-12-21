@@ -1,0 +1,12 @@
+Function: resetClocks
+File ID: resetClocks
+Kind: FunctionDeclaration
+Lines: 515-521
+Parent: livingWorld096
+Bytes: 196
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+visibility

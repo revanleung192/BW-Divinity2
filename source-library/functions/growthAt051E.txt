@@ -1,0 +1,25 @@
+function growthAt051E(seconds){
+  const hour=Math.max(0,Math.min(120,seconds/3600));
+
+  if(hour>=120){
+   return {
+    index:8,stage:stages051E[8],next:null,
+    ratio:15,fraction:1,overall:1
+   };
+  }
+
+  let index=0;
+
+  while(index<7&&hour>=stages051E[index+1].hour)index++;
+
+  const a=stages051E[index],b=stages051E[index+1];
+  const f=Math.max(0,Math.min(1,
+   (hour-a.hour)/(b.hour-a.hour)
+  ));
+
+  return {
+   index,stage:a,next:b,
+   ratio:a.ratio+(b.ratio-a.ratio)*f,
+   fraction:f,overall:hour/120
+  };
+ }

@@ -1,0 +1,52 @@
+function startShade051G5(r){
+  const a=r.p.agent;
+  const v=villages051[r.tribe];
+
+  const nearbyTrees=obstacles.filter(o=>
+   o.type==="tree"&&
+   Math.hypot(o.x-a.x,o.z-a.z)<10&&
+   Math.hypot(o.x-v.x,o.z-v.z)<26&&
+   owner051A(o)===r.tribe
+  );
+
+  nearbyTrees.sort((u,v)=>
+   Math.hypot(u.x-a.x,u.z-a.z)-Math.hypot(v.x-a.x,v.z-a.z)
+  );
+
+  for(const tree of nearbyTrees.slice(0,8)){
+   if(!validShadeTree051G5(tree))continue;
+
+   const dx=a.x-tree.x,dz=a.z-tree.z;
+   const angle=Math.atan2(dx,dz);
+
+   for(const offset of [0,.8,-.8,1.6,-1.6]){
+    const distance=(tree.r||1.2)+.85;
+    const point={
+     x:tree.x+Math.sin(angle+offset)*distance,
+     z:tree.z+Math.cos(angle+offset)*distance
+    };
+
+    if(!walkable051A(point.x,point.z,.4))continue;
+    if(insideFarm(point.x,point.z,.35))continue;
+
+    if(Array.from(leisure051G5.records.values()).some(other=>
+     other!==r&&other.target&&
+     Math.hypot(other.target.x-point.x,other.target.z-point.z)<1
+    ))continue;
+
+    const path=planLeisure051G5(r,point,.7);
+
+    if(path===null)continue;
+
+    startLeisure051G5(r,path.length?"tree":"shade");
+    r.tree=tree;
+    r.target=point;
+    r.path=path;
+    r.duration=5+Math.random()*5;
+
+    return true;
+   }
+  }
+
+  return false;
+ }

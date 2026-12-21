@@ -1,0 +1,7 @@
+(label,index)=>{
+   const count=children.filter(c=>
+    childIndex054E(childAge054E(c))===index
+   ).length;
+
+   info(root,(index===4?"成年待就業":label)+"："+count+" 人");
+  }

@@ -1,0 +1,15 @@
+Function: updateWarehouses051B
+File ID: updateWarehouses051B
+Kind: FunctionDeclaration
+Lines: 11790-11792
+Parent: startDivinity
+Bytes: 54
+Parts: 1
+
+Direct call names:
+refreshStore051D
+
+Possible callers by name:
+deliverWood051B
+restoreLabor051B
+updateLabor051B

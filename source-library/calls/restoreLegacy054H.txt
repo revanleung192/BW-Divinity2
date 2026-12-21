@@ -1,0 +1,20 @@
+Function: restoreLegacy054H
+File ID: restoreLegacy054H
+Kind: FunctionDeclaration
+Lines: 32881-32905
+Parent: startDivinity
+Bytes: 455
+Parts: 1
+
+Direct call names:
+.clear
+.map
+.set
+getGeneration054B
+getLegacy054H
+snapshotGenerations054B
+snapshotNewLife054E
+validateLegacy054H
+
+Possible callers by name:
+nativeRestore100B05

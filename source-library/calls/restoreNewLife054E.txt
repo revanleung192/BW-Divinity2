@@ -1,0 +1,20 @@
+Function: restoreNewLife054E
+File ID: restoreNewLife054E
+Kind: FunctionDeclaration
+Lines: 32303-32332
+Parent: startDivinity
+Bytes: 638
+Parts: 1
+
+Direct call names:
+.clear
+.map
+.remove
+.values
+getGeneration054B
+lifeWorld054E
+snapshotGenerations054B
+validateNewLife054E
+
+Possible callers by name:
+nativeRestore100B05

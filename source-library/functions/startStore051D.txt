@@ -1,0 +1,25 @@
+function startStore051D(){
+  storage051D.active=true;
+  refreshStore051D();
+
+  panel051.addEventListener("click",event=>{
+   const button=event.target.closest("[data-withdraw051d]");
+   if(!button||!panel051.contains(button))return;
+
+   event.stopPropagation();
+
+   if(!button.disabled){
+    withdrawStore051D(button.dataset.withdraw051d);
+   }
+  });
+
+  if(typeof head051A!=="undefined"&&head051A){
+   head051A.textContent="CIVILIZATION · V0.5.1d";
+  }
+
+  if(typeof footer051A!=="undefined"&&footer051A){
+   footer051A.innerHTML=
+    "中央倉庫 · 集中式資源管理<br>"+
+    "只顯示所屬文明資料<br>P 關閉文明管理";
+  }
+ }

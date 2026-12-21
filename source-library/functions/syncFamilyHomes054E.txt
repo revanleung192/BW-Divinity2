@@ -1,0 +1,19 @@
+function syncFamilyHomes054E(){
+  const w=lifeWorld054E();
+
+  for(const item of [...w.children,...w.pregnancies]){
+if(item.id&&independent054H(item))continue;
+   const mother=personLife054B(item.mother);
+   const father=personLife054B(item.father);
+
+   if(!mother||!father)continue;
+
+   const target=household054E(mother,father);
+
+   if(!target||target.key===item.home)continue;
+
+   if(availableBed054E(target)>=1){
+    item.home=target.key;
+   }
+  }
+ }

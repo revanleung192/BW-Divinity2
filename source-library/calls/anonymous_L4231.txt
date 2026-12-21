@@ -1,0 +1,11 @@
+Function: anonymous_L4231
+File ID: anonymous_L4231
+Kind: ArrowFunctionExpression
+Lines: 4231-4231
+Parent: updateFarmHUD
+Bytes: 14
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

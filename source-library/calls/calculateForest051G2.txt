@@ -1,0 +1,22 @@
+Function: calculateForest051G2
+File ID: calculateForest051G2
+Kind: FunctionDeclaration
+Lines: 15142-15220
+Parent: startDivinity
+Bytes: 1641
+Parts: 1
+
+Direct call names:
+.get
+.has
+.hypot
+.map
+.max
+.min
+owner051A
+treeKey051B
+
+Possible callers by name:
+restoreForest051G2
+startDivinity
+updateForest051G2

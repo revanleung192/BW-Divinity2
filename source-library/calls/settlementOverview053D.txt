@@ -1,0 +1,23 @@
+Function: settlementOverview053D
+File ID: settlementOverview053D
+Kind: FunctionDeclaration
+Lines: 30188-30246
+Parent: startDivinity
+Bytes: 2002
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+.filter
+.padStart
+.push
+.reverse
+.slice
+String
+line
+settlementTime053D
+text
+
+Possible callers by name:
+overviewExpansion053

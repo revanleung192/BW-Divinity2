@@ -1,0 +1,18 @@
+(p,i)=>{
+   p.agent.praying052C=null;
+
+   const f=recordFaith052C(p);
+   const s=data?.people?.[i];
+
+   if(!s)return;
+
+   if(s.tribe!==p.tribe)throw Error("村民信仰身份不符。");
+
+   f.total=s.total;
+   f.templeTotal=s.templeTotal;
+   f.mana=s.mana;
+   f.today=s.today;
+   f.todayMana=s.todayMana;
+   f.next=s.next;
+   f.last=s.last;
+  }

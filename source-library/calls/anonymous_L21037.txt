@@ -1,0 +1,12 @@
+Function: anonymous_L21037
+File ID: anonymous_L21037
+Kind: ArrowFunctionExpression
+Lines: 21037-21041
+Parent: anonymous_L21032__2
+Bytes: 141
+Parts: 1
+
+Direct call names:
+.getBoundingClientRect
+
+Possible callers by name:

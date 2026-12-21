@@ -1,0 +1,71 @@
+function stepScan053(tribe){
+  const scan=expansion053.scans[tribe];
+  if(!scan)return;
+
+  const demand=housingDemand053(tribe);
+
+  if(demand.level===0){
+   expansion053.scans[tribe]=null;
+   expansion053.reasons[tribe]="住宅供應充裕";
+   return;
+  }
+
+  const end=Math.min(scan.candidates.length,scan.cursor+12);
+
+  while(scan.cursor<end){
+   const q=scan.candidates[scan.cursor++];
+
+   const result=inspectSite053(
+    tribe,q.x,q.z,scan.points
+   );
+
+   if(!result)continue;
+
+   scan.best.push(result);
+   scan.best.sort((a,b)=>b.score-a.score);
+
+   if(scan.best.length>36)scan.best.length=36;
+  }
+
+  if(scan.cursor<scan.candidates.length)return;
+
+  if(scan.best.length){
+   const candidate=scan.best.shift();
+   scan.routes++;
+
+   const valid=inspectSite053(
+    tribe,candidate.x,candidate.z,storePoints053()
+   );
+
+   if(valid&&accessibleSite053(tribe,valid)){
+    expansion053.plans[tribe]={
+     kind:"house",
+     tribe,
+     x:valid.x,
+     z:valid.z,
+     angle:valid.angle,
+     stage:demand.level>=2?"planned":"preview"
+    };
+
+    expansion053.scans[tribe]=null;
+    expansion053.next[tribe]=expansion053.clock+20;
+
+    expansion053.reasons[tribe]=demand.level>=2?
+     "已建立住宅建築計劃":"已找到住宅預備土地";
+
+    drawMarker053(tribe);
+
+    if(tribe===0&&demand.level>=2&&typeof notify==="function"){
+     notify("🏗️ 文明已自主規劃新住宅用地");
+    }
+
+    return;
+   }
+
+   if(scan.routes<24&&scan.best.length)return;
+  }
+
+  expansion053.scans[tribe]=null;
+  expansion053.next[tribe]=expansion053.clock+24;
+  expansion053.reasons[tribe]="未找到合適土地，稍後重新勘察";
+ }

@@ -1,0 +1,160 @@
+ const night=state.time%24>=19||state.time%24<5;
+
+  if(a.panic>0){
+   a.mode="flee";a.timer=.45;return;
+  }
+
+  if(a.kind==="fish"){
+   a.mode="walk";
+   a.timer=1.4+rand049()*3.3;
+  }else if(a.kind==="bird"){
+   a.mode=r<(night?.68:.19)&&landOK049(a.x,a.z,.15)?
+    "rest":"walk";
+   a.timer=2.5+rand049()*6;
+   a.altitude=3.4+rand049()*5;
+  }else{
+   a.mode=night&&r<.49?"rest":
+    r<.31?"eat":r<.45?"rest":"walk";
+   a.timer=2.4+rand049()*5;
+  }
+
+  let vx=Math.sin(a.heading)+(rand049()-.5)*1.6;
+  let vz=Math.cos(a.heading)+(rand049()-.5)*1.6;
+
+  const homeDistance=Math.hypot(a.homeX-a.x,a.homeZ-a.z);
+  const range=a.kind==="bird"?35:a.kind==="fish"?12:20;
+  if(homeDistance>range){
+   vx=(a.homeX-a.x)/homeDistance;
+   vz=(a.homeZ-a.z)/homeDistance;
+  }
+
+  if(["deer","sheep","cow","fish"].includes(a.kind)){
+   let sx=0,sz=0,n=0;
+   for(const b of wild049.animals){
+    if(a===b||a.kind!==b.kind||b.held||b.air)continue;
+    const dx=b.x-a.x,dz=b.z-a.z;
+    const d=Math.hypot(dx,dz);
+    if(d<11){
+     sx+=b.x;sz+=b.z;n++;
+     if(d>0&&d<a.def.r*2.6){
+      vx-=dx/d*.9;
+      vz-=dz/d*.9;
+     }
+    }
+   }
+   if(n){
+    vx+=(sx/n-a.x)*.14;
+    vz+=(sz/n-a.z)*.14;
+   }
+  }
+
+  if(Math.hypot(vx,vz)>.01)a.heading=Math.atan2(vx,vz);
+ }
+
+ function updateWildAgent049(a,dt){
+  const t=wild049.time;
+  const mode=a.mode;
+
+  if(a.held||a.air){
+   animateWild049(a.model,t,a.air?"air":"held");
+   return;
+  }
+
+  a.timer-=dt;
+  a.panic=Math.max(0,a.panic-dt);
+  a.avoidTimer=Math.max(0,a.avoidTimer-dt);
+
+  const dx=a.x-beast.x,dz=a.z-beast.z;
+  const distance=Math.hypot(dx,dz);
+
+  if(distance<a.def.fear&&a.kind!=="fish"){
+   a.panic=1.65;
+   a.mode="flee";
+   if(a.avoidTimer<=0)a.heading=Math.atan2(dx,dz);
+   a.timer=.5;
+  }
+
+  if(a.timer<=0)decideWild049(a);
+
+  const move=a.mode==="walk"||a.mode==="flee";
+  const target=move?a.def.speed*(a.mode==="flee"?1.82:1):0;
+
+  a.speed+=(target-a.speed)*(1-Math.exp(-5*dt));
+
+  if(a.speed>.015){
+   const step=a.speed*dt;
+   let moved=false;
+   const choices=[0,.35,-.35,.78,-.78,1.4,-1.4,2.5];
+
+   for(const delta of choices){
+    const angle=a.heading+delta;
+    const x=a.x+Math.sin(angle)*step;
+    const z=a.z+Math.cos(angle)*step;
+
+    if(!habitat049(a.kind,x,z,a.def.r))continue;
+
+    if(a.kind!=="bird"&&a.kind!=="fish"){
+     const nextHeight=terrain(x,z);
+     if(Math.abs(nextHeight-terrain(a.x,a.z))>.48)continue;
+
+     let occupied=false;
+     for(const b of wild049.animals){
+      if(b===a||b.air||b.held||
+         b.kind==="bird"||b.kind==="fish")continue;
+      if(Math.abs(b.x-x)>1.7||Math.abs(b.z-z)>1.7)continue;
+      const before=Math.hypot(b.x-a.x,b.z-a.z);
+      const after=Math.hypot(b.x-x,b.z-z);
+      if(after<a.def.r+b.def.r&&after<before){
+       occupied=true;break;
+      }
+     }
+     if(occupied)continue;
+    }
+
+    a.x=x;a.z=z;
+    a.heading=angle;
+    moved=true;
+    break;
+   }
+
+   if(!moved){
+    a.heading+=Math.PI*.72+rand049()*.9;
+    a.avoidTimer=.45;
+    a.timer=.4;
+    a.speed*=.35;
+   }
+  }
+
+  const angleDifference=Math.atan2(
+   Math.sin(a.heading-a.g.rotation.y),
+   Math.cos(a.heading-a.g.rotation.y)
+  );
+
+  a.g.rotation.y+=angleDifference*(1-Math.exp(-5*dt));
+  a.g.rotation.x=0;
+  a.g.rotation.z=0;
+
+  let y=terrain(a.x,a.z);
+
+  if(a.kind==="bird"){
+   const floor=Math.max(.1,y);
+   const targetY=a.mode==="rest"&&landOK049(a.x,a.z,.14)?
+    floor+.02:floor+a.altitude+.27*Math.sin(t*1.7+a.model.phase);
+   y=a.g.position.y+(targetY-a.g.position.y)*(1-Math.exp(-2.2*dt));
+  }else if(a.kind==="fish"){
+   y=Math.max(y+.16,-.32+.08*Math.sin(t*2+a.model.phase));
+  }
+
+  a.g.position.set(a.x,y,a.z);
+  animateWild049(a.model,t,a.mode,a.speed);
+ }
+
+ function pickWild049(e){
+  prepareRay046(e);
+  const candidates=wild049.animals.filter(a=>!a.held&&!a.air);
+  const hits=pickRay046.intersectObjects(candidates.map(a=>a.g),true);
+  if(!hits.length)return null;
+
+  const hit=hits[0];
+  const ground=pickRay046.intersectObject(land,false)[0];
+  if(ground&&ground.distance+.03<hit.distance)return nul

@@ -1,0 +1,7 @@
+function box(p,x,y,z,w,h,d,c){
+
+ return mesh(
+  new THREE.BoxGeometry(w,h,d),
+  c,p,x,y,z
+ );
+}

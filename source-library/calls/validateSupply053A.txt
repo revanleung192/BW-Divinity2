@@ -1,0 +1,20 @@
+Function: validateSupply053A
+File ID: validateSupply053A
+Kind: FunctionDeclaration
+Lines: 26365-26405
+Parent: startDivinity
+Bytes: 1308
+Parts: 1
+
+Direct call names:
+.hypot
+.isArray
+.isFinite
+Error
+fail
+integer
+validTransit093HF2
+
+Possible callers by name:
+restoreSupply053A
+validateCiv051

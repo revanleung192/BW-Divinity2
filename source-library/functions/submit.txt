@@ -1,0 +1,15 @@
+function submit(p,repeat){
+  if(!p)return say("未能選取地面。");
+  if(ui.queue.length>=8)return say("待建住宅已達8間。");
+  const result=validate(p.x,p.z,ui.turn);
+  if(!result.spot)return say(result.reason);
+  const q={id:++ui.serial,x:p.x,z:p.z,turn:ui.turn,paused:false,reason:"等待上一項工程完成"};
+  ui.queue.push(q);
+  const g=ghost();
+  showGhost(g,q.x,q.z,result.spot.angle,0xf5cf82);
+  g.userData.material.opacity=.20;
+  ui.visuals.set(q.id,g);
+  if(!repeat)closePlacement();
+  say("已加入住宅藍圖 #"+q.id+"，等待村民施工。");
+  drawQueue();
+ }

@@ -1,0 +1,35 @@
+(m,i)=>{
+    const id=base+i;
+    const p=roster[id],c=m?.origin,l=life.get(id);
+    if(!p||p.id!==id||!m||m.id!==id||
+       !c||typeof c.id!=="string"||
+       !Number.isSafeInteger(c.serial)||c.serial<1||
+       c.serial>=data.newLife054E.next||
+       c.id!=="child-"+c.serial||ids.has(c.id)||
+       children.some(k=>k.id===c.id)||
+       !["M","F"].includes(c.sex)||
+       !Number.isSafeInteger(c.bornDay)||c.bornDay<0||
+       data.generations054B.day-c.bornDay<54||
+       typeof c.name!=="string"||!c.name.length||c.name.length>50||
+       ![0,1].includes(c.tribe)||c.tribe!==p.tribe||
+       !Number.isSafeInteger(c.mother)||!Number.isSafeInteger(c.father)||
+       c.mother<0||c.father<0||c.mother>=id||c.father>=id||
+       c.mother===c.father||
+       roster[c.mother]?.tribe!==c.tribe||
+       roster[c.father]?.tribe!==c.tribe||
+       life.get(c.mother)?.sex!=="F"||
+       life.get(c.father)?.sex!=="M"||
+       !l||l.sex!==c.sex||
+       l.origin056B?.id!==c.id||
+       l.origin056B?.mother!==c.mother||
+       l.origin056B?.father!==c.father||
+       l.origin056B?.bornDay!==c.bornDay||
+       !data.generations054B.relations.some(r=>
+         r.status===2&&r.family===c.family&&
+         [r.a,r.b].includes(c.mother)&&
+         [r.a,r.b].includes(c.father))||
+       !m.agent||!finite050(m.agent.x,-HW,HW)||
+       !finite050(m.agent.z,-HH,HH)||
+       !validVector050(m.agent.rotation))bad();
+    ids.add(c.id);
+  }

@@ -1,0 +1,26 @@
+Function: moveIndependent054H
+File ID: moveIndependent054H
+Kind: FunctionDeclaration
+Lines: 32692-32758
+Parent: startDivinity
+Bytes: 1295
+Parts: 1
+
+Direct call names:
+.filter
+.find
+.get
+.set
+.sort
+childAge054E
+entrance054E
+getGeneration054B
+getLegacy054H
+household054E
+independent054H
+legacyEvent054H
+lifeWorld054E
+personLife054B
+
+Possible callers by name:
+updateLegacy054H

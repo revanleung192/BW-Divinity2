@@ -1,0 +1,20 @@
+function validateSacred052D(data){
+  if(data===undefined)return;
+
+  if(!data||data.version!==1){
+   throw Error("第二文明神獸存檔版本不兼容。");
+  }
+
+  const g=data.guardian;
+
+  if(g===null)return;
+
+  if(!g||
+     !Number.isFinite(g.x)||!Number.isFinite(g.z)||
+     Math.abs(g.x)>HW||Math.abs(g.z)>HH||
+     !Number.isFinite(g.yaw)||Math.abs(g.yaw)>1e9||
+     !Number.isFinite(g.energy)||g.energy<0||g.energy>100||
+     typeof g.resting!=="boolean"){
+   throw Error("第二文明神獸存檔資料無效。");
+  }
+ }

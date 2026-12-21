@@ -1,0 +1,14 @@
+Function: resetPerson051G3
+File ID: resetPerson051G3
+Kind: FunctionDeclaration
+Lines: 15653-15662
+Parent: startDivinity
+Bytes: 161
+Parts: 1
+
+Direct call names:
+clearRoute051G3
+showHome051G3
+
+Possible callers by name:
+updateHome051G3

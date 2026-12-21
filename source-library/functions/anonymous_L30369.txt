@@ -1,0 +1,2 @@
+p=>
+     g.people.get(identityLife054B(p)).sex===first.sex

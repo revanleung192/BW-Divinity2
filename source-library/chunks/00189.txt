@@ -1,0 +1,199 @@
+nst log=propSettlement053D(
+     h,"log","wood",
+     -1.53-(i===1?.17:0),
+     -.21,
+     i===2?.24:.09
+    );
+
+    if(log){
+     log.rotation.order="YXZ";
+     log.rotation.x=Math.PI/2;
+    }
+   }
+  }
+
+  if(variant===1||variant===2){
+   propSettlement053D(h,"barrel","barrel",1.59,.43,.255);
+
+   for(const y of [.105,.385]){
+    propSettlement053D(h,"ring","iron",1.59,.43,y);
+   }
+  }
+ }
+
+ function roadSafe053D(x,z){
+  if(!Number.isFinite(x)||!Number.isFinite(z)||
+     Math.abs(x)>HW-1||Math.abs(z)>HH-1)return false;
+
+  const y=terrain(x,z);
+
+  if(!Number.isFinite(y)||y<.72||y>25)return false;
+
+  return !blocked(x,z,.60);
+ }
+
+ function roadEdge053D(a,b){
+  const d=Math.hypot(a.x-b.x,a.z-b.z);
+  const n=Math.max(1,Math.ceil(d/.36));
+  let previous=terrain(a.x,a.z);
+
+  for(let i=1;i<=n;i++){
+   const f=i/n;
+   const x=a.x+(b.x-a.x)*f;
+   const z=a.z+(b.z-a.z)*f;
+
+   if(!roadSafe053D(x,z))return false;
+
+   const y=terrain(x,z);
+
+   if(Math.abs(y-previous)>.22)return false;
+   previous=y;
+  }
+
+  return true;
+ }
+
+ function buildRibbon053D(points,width=.80){
+  if(points.length<2)return false;
+
+  const samples=[];
+
+  for(let i=1;i<points.length;i++){
+   const a=points[i-1],b=points[i];
+   const distance=Math.hypot(b.x-a.x,b.z-a.z);
+
+   if(distance<.001)continue;
+
+   const count=Math.max(1,Math.ceil(distance/.44));
+
+   for(let j=0;j<count;j++){
+    const f=j/count;
+
+    samples.push({
+     x:a.x+(b.x-a.x)*f,
+     z:a.z+(b.z-a.z)*f
+    });
+   }
+  }
+
+  samples.push(points[points.length-1]);
+
+  if(samples.length<2)return false;
+
+  const positions=[],indices=[];
+
+  for(let i=0;i<samples.length;i++){
+   const p=samples[i];
+   const prev=samples[Math.max(0,i-1)];
+   const next=samples[Math.min(samples.length-1,i+1)];
+
+   const dx=next.x-prev.x,dz=next.z-prev.z;
+   const length=Math.hypot(dx,dz)||1;
+
+   const half=width*(.46+.07*stableSettlement053D(p.x,p.z));
+
+   for(const sign of [-1,1]){
+    const x=p.x+sign*(-dz/length)*half;
+    const z=p.z+sign*(dx/length)*half;
+    const y=terrain(x,z);
+
+    if(!Number.isFinite(y)||y<.52||y>25)return false;
+
+    positions.push(x,y+.045,z);
+   }
+
+   if(i){
+    const k=i*2;
+    indices.push(k-2,k-1,k,k,k-1,k+1);
+   }
+  }
+
+  const geometry=new THREE.BufferGeometry();
+
+  geometry.setAttribute("position",
+   new THREE.Float32BufferAttribute(positions,3)
+  );
+
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+
+  const m=new THREE.Mesh(geometry,settlementMaterials053D.soil);
+
+  m.raycast=()=>{};
+  m.receiveShadow=true;
+  m.userData.road053D=true;
+  m.userData.fixed=true;
+
+  settlement053D.root.add(m);
+  return true;
+ }
+
+ function roadJob053D(task){
+  const from=task.from,to=task.to;
+
+  if(!roadSafe053D(from.x,from.z)||
+     !roadSafe053D(to.x,to.z))return null;
+
+  const distance=Math.hypot(to.x-from.x,to.z-from.z);
+
+  if(distance>46||distance<.20)return null;
+
+  const start={
+   i:0,j:0,x:from.x,z:from.z,
+   g:0,f:distance,parent:null
+  };
+
+  return {
+   task,
+   open:[start],
+   best:new Map([["0:0",0]]),
+   closed:new Set(),
+   attempts:0
+  };
+ }
+
+ function advanceRoad053D(job,budget){
+  const target=job.task.to;
+
+  const directions=[
+   [1,0],[-1,0],[0,1],[0,-1],
+   [1,1],[-1,1],[1,-1],[-1,-1]
+  ];
+
+  for(let k=0;k<budget;k++){
+   if(!job.open.length||job.attempts>=650)return -1;
+
+   let best=0;
+
+   for(let i=1;i<job.open.length;i++){
+    if(job.open[i].f<job.open[best].f)best=i;
+   }
+
+   const current=job.open.splice(best,1)[0];
+   const key=current.i+":"+current.j;
+
+   if(job.closed.has(key))continue;
+
+   job.closed.add(key);
+   job.attempts++;
+
+   const remaining=Math.hypot(
+    current.x-target.x,current.z-target.z
+   );
+
+   if(remaining<1.15&&roadEdge053D(current,target)){
+    const path=[target];
+
+    for(let p=current;p;p=p.parent){
+     path.push({x:p.x,z:p.z});
+    }
+
+    path.reverse();
+
+    const smooth=[path[0]];
+
+    for(let i=0;i<path.length-1;){
+     let next=Math.min(i+5,path.length-1);
+
+     while(next>i+1&&!roadEdge053D(path[i],path[next

@@ -1,0 +1,19 @@
+Function: meter
+File ID: meter
+Kind: FunctionDeclaration
+Lines: 33506-33517
+Parent: ledgerPanel055E
+Bytes: 564
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+.max
+.min
+.toFixed
+fmt
+info
+
+Possible callers by name:
+ledgerPanel055E

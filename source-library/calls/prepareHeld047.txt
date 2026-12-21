@@ -1,0 +1,15 @@
+Function: prepareHeld047
+File ID: prepareHeld047
+Kind: FunctionDeclaration
+Lines: 6253-6263
+Parent: startDivinity
+Bytes: 233
+Parts: 1
+
+Direct call names:
+.destroy
+makeReactionRig047
+
+Possible callers by name:
+beginThrow047
+updatePhysics047

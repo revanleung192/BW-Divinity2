@@ -1,0 +1,12 @@
+Function: economyB05
+File ID: economyB05
+Kind: FunctionExpression
+Lines: 25648-25656
+Parent: divinity100B05
+Bytes: 388
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:

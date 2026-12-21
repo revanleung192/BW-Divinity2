@@ -1,0 +1,19 @@
+Function: updateNature048
+File ID: updateNature048
+Kind: FunctionDeclaration
+Lines: 7162-7224
+Parent: startDivinity
+Bytes: 1433
+Parts: 1
+
+Direct call names:
+.forEach
+.set
+.sin
+animateParticles048
+attemptSeed048
+growTrees048
+updateNaturePanel048
+
+Possible callers by name:
+animate

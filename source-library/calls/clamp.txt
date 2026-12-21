@@ -1,0 +1,35 @@
+Function: clamp
+File ID: clamp
+Kind: ArrowFunctionExpression
+Lines: 696-696
+Parent: startDivinity
+Bytes: 34
+Parts: 1
+
+Direct call names:
+.max
+.min
+
+Possible callers by name:
+animate
+anonymous_L3728
+anonymous_L3781
+anonymous_L3811
+baseTerrain062A
+cast
+indexOf
+load
+makeReactionRig047
+measure047
+originalTerrain046
+refreshFarm
+stepFlight047
+strength047
+terrain
+updateEnvironment
+updateGrab046
+updateHand
+updateIrrigation046
+updatePhysics047
+updateSpirit
+visit

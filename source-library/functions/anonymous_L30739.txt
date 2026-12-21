@@ -1,0 +1,3 @@
+()=>{
+      validateWitness052B(witness,1,roster);
+    }

@@ -1,0 +1,24 @@
+Function: updateDomain070
+File ID: updateDomain070
+Kind: FunctionDeclaration
+Lines: 3462-3497
+Parent: startDivinity
+Bytes: 868
+Parts: 1
+
+Direct call names:
+.abs
+.exp
+.max
+.min
+.now
+.sqrt
+baseline070
+homeKeys071
+information071
+recalculate071
+redraw071
+
+Possible callers by name:
+drawMap
+updateInfluence052A

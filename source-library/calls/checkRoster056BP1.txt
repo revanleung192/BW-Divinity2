@@ -1,0 +1,16 @@
+Function: checkRoster056BP1
+File ID: checkRoster056BP1
+Kind: FunctionDeclaration
+Lines: 30638-30647
+Parent: startDivinity
+Bytes: 308
+Parts: 1
+
+Direct call names:
+.includes
+.isArray
+Error
+
+Possible callers by name:
+adultRoster056B
+populationTest056BP1

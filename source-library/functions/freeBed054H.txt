@@ -1,0 +1,9 @@
+function freeBed054H(h){
+  if(!h)return 0;
+
+  if(typeof newLife054E==="undefined"||!newLife054E){
+   return h.capacity-h.residents.length;
+  }
+
+  return homeLoad054H(h).free;
+ }

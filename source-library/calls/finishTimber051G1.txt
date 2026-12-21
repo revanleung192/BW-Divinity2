@@ -1,0 +1,34 @@
+Function: finishTimber051G1
+File ID: finishTimber051G1
+Kind: FunctionDeclaration
+Lines: 14465-14528
+Parent: startDivinity
+Bytes: 1563
+Parts: 1
+
+Direct call names:
+.cos
+.includes
+.indexOf
+.isFinite
+.push
+.remove
+.set
+.sin
+.some
+.splice
+.warn
+Error
+String
+bindVisual051G1
+busyTree051G1
+effects051G1
+insideFarm
+makeLog051B
+releaseTimber051G1
+terrain
+treeKey051B
+walkable051A
+
+Possible callers by name:
+updateTimber051G1

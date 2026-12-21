@@ -1,0 +1,21 @@
+function resetInstant059(){
+  reset061();
+ instant059.generation++;
+ instant059.started=false;
+ instant059.scanning=false;
+ instant059.nextAttempt=0;
+ instant059.lastPanel=0;
+ instant059.attempts=0;
+ instant059.status=[
+  {factory:"等待初始化",ranch:"等待初始化"},
+  {factory:"等待初始化",ranch:"等待初始化"}
+ ];
+ instant059.errors=[
+  {factory:"",ranch:""},
+  {factory:"",ranch:""}
+ ];
+ if(instant059.panel){
+  instant059.panel.root.remove();
+  instant059.panel=null;
+ }
+}

@@ -1,0 +1,13 @@
+Function: anonymous_L18063
+File ID: anonymous_L18063
+Kind: ArrowFunctionExpression
+Lines: 18063-18076
+Parent: snapshotLeisure051G5
+Bytes: 250
+Parts: 1
+
+Direct call names:
+.get
+newLeisure051G5
+
+Possible callers by name:

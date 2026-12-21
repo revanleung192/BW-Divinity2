@@ -1,0 +1,15 @@
+Function: obstacles061
+File ID: obstacles061
+Kind: FunctionDeclaration
+Lines: 28004-28038
+Parent: startDivinity
+Bytes: 1140
+Parts: 1
+
+Direct call names:
+.isArray
+.push
+collect061
+
+Possible callers by name:
+plot061

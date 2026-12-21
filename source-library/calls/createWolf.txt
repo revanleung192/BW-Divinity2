@@ -1,0 +1,29 @@
+Function: createWolf
+File ID: createWolf
+Kind: FunctionDeclaration
+Lines: 2655-2701
+Parent: startDivinity
+Bytes: 1550
+Parts: 1
+
+Direct call names:
+.abs
+.assign
+.cos
+.find
+.hypot
+.isFinite
+.isInteger
+.sin
+Error
+blocked
+cellX
+cellZ
+group
+makeAgent
+nearestCell
+terrain
+uprightModel
+
+Possible callers by name:
+startDivinity

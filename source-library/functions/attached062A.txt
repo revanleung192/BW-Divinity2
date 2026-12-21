@@ -1,0 +1,8 @@
+function attached062A(root){
+ if(!root||!root.visible)return false;
+ for(let p=root;p;p=p.parent){
+  if(!p.visible)return false;
+  if(p===scene)return true;
+ }
+ return false;
+}

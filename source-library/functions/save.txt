@@ -1,0 +1,40 @@
+function save(manual=false){
+
+ try{
+
+  const data={
+   mana:state.mana,
+   love:state.love,
+   moral:state.moral,
+   time:state.time,
+   food:state.food,
+   beastX:beast.x,beastZ:beast.z,
+   farmData:farms.map(f=>({
+    x:f.x,z:f.z,growth:f.growth,
+    water:f.water,health:f.health,ripe:f.ripe
+   })),
+   enemyFood:foodByFaction.enemy,
+    spiritMind:{
+     energy:mind.energy,
+     happiness:mind.happiness,
+     loneliness:mind.loneliness,
+     attention:mind.attention,
+     lastMorning:mind.lastMorning,
+     lastHowl:mind.lastHowl
+    },
+   showHand,
+   focusX:focus.x,focusZ:focus.z,
+   distance,yaw,pitch
+  };
+
+  localStorage.setItem(
+   SAVEKEY,JSON.stringify(data)
+  );
+
+  if(manual)notify("💾 基本進度已儲存");
+
+ }catch(e){
+
+  if(manual)notify("無法存檔，請檢查瀏覽器權限");
+ }
+}

@@ -1,0 +1,12 @@
+Function: anonymous_L30739
+File ID: anonymous_L30739
+Kind: ArrowFunctionExpression
+Lines: 30739-30741
+Parent: populationTest056BP1
+Bytes: 56
+Parts: 1
+
+Direct call names:
+validateWitness052B
+
+Possible callers by name:

@@ -1,0 +1,28 @@
+Function: updateLaborWorker051B
+File ID: updateLaborWorker051B
+Kind: FunctionDeclaration
+Lines: 12304-12405
+Parent: startDivinity
+Bytes: 2205
+Parts: 1
+
+Direct call names:
+.abs
+.atan2
+.hypot
+.isFinite
+.min
+.set
+.shift
+.sin
+.some
+completeLabor051B
+endLabor051B
+particles
+terrain
+validLabor051B
+walkable051A
+wfRemember
+
+Possible callers by name:
+updateLabor051B

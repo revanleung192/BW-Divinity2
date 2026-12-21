@@ -1,0 +1,16 @@
+Function: uprightModel
+File ID: uprightModel
+Kind: FunctionDeclaration
+Lines: 2427-2563
+Parent: startDivinity
+Bytes: 4065
+Parts: 2
+
+Direct call names:
+.push
+ball
+node
+shape
+
+Possible callers by name:
+createWolf

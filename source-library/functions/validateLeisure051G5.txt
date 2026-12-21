@@ -1,0 +1,48 @@
+function validateLeisure051G5(data,peopleData,roster056BP1=civ051.people){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.people)||
+     data.people.length!==roster056BP1.length||
+     !Array.isArray(data.bonds)||
+     data.bonds.length>data.people.length*(data.people.length-1)/2){
+   throw Error("村民社交存檔格式無效。");
+  }
+
+  const people=new Map();
+
+  data.people.forEach((r,i)=>{
+   if(!r||r.id!==roster056BP1[i].id||
+      ![0,1].includes(r.tribe)||
+      peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
+      !Number.isInteger(r.trait)||r.trait<0||r.trait>=6||
+      !Number.isFinite(r.social)||r.social<0||r.social>100||
+      ![r.chats,r.walks,r.rests].every(n=>
+       Number.isSafeInteger(n)&&n>=0&&n<1e9
+      )||
+      typeof r.last!=="string"||r.last.length>300){
+    throw Error("村民社交資料無效："+(i+1));
+   }
+
+   people.set(r.id,r);
+  });
+
+  const seen=new Set();
+
+  for(const b of data.bonds){
+   if(!b||!Number.isInteger(b.a)||!Number.isInteger(b.b)||
+      b.a>=b.b||!people.has(b.a)||!people.has(b.b)||
+      people.get(b.a).tribe!==people.get(b.b).tribe||
+      !Number.isInteger(b.value)||b.value<1||b.value>100||
+      !Number.isSafeInteger(b.chats)||b.chats<1||b.chats>1e9){
+    throw Error("人際關係資料無效。");
+   }
+
+   const key=bondKey051G5(b.a,b.b);
+
+   if(seen.has(key))throw Error("人際關係紀錄重複。");
+   seen.add(key);
+  }
+
+  return true;
+ }

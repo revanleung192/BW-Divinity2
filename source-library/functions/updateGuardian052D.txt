@@ -1,0 +1,79 @@
+function updateGuardian052D(dt){
+  const g=sacred052D.guardian;
+
+  if(!g)return;
+
+  const step=Math.min(.12,dt);
+  const resting=g.action==="rest";
+
+  g.remaining-=step;
+
+  if(g.remaining<=0){
+   chooseGuardian052D(g);
+  }
+
+  let moving=false;
+
+  if(g.path.length&&g.action!=="rest"){
+   const q=g.path[0];
+   const dx=q.x-g.x,dz=q.z-g.z;
+   const d=Math.hypot(dx,dz);
+
+   if(d<.15){
+    g.path.shift();
+
+    if(!g.path.length){
+     g.remaining=2+Math.random()*4;
+     g.action="observe";
+    }
+   }else{
+    const amount=Math.min(d,step*2.15);
+    const x=g.x+dx/d*amount;
+    const z=g.z+dz/d*amount;
+
+    if(guardianClear052D(x,z)){
+     g.x=x;
+     g.z=z;
+     g.blocked=0;
+     moving=true;
+
+     const desired=Math.atan2(dx,dz);
+     const diff=Math.atan2(
+      Math.sin(desired-g.yaw),
+      Math.cos(desired-g.yaw)
+     );
+
+     g.yaw+=diff*Math.min(1,step*8);
+    }else{
+     g.blocked+=step;
+
+     if(g.blocked>1.5){
+      g.path=[];
+      g.action="observe";
+      g.remaining=1.4;
+      g.blocked=0;
+     }
+    }
+   }
+  }
+
+  g.energy=Math.max(0,Math.min(100,
+   g.energy+step*(resting?3.4:moving?-.48:-.10)
+  ));
+
+  if(!guardianClear052D(g.x,g.z,false)){
+   const point=guardianSpawn052D();
+
+   if(point){
+    g.x=point.x;
+    g.z=point.z;
+    g.path=[];
+    g.action="observe";
+    g.remaining=2;
+   }
+  }
+
+  g.model.root.position.set(g.x,terrain(g.x,g.z),g.z);
+  g.model.root.rotation.y=g.yaw;
+  g.model.animate(step,moving,g.action==="rest");
+ }

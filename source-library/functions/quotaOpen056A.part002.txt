@@ -1,0 +1,105 @@
+  "width:54px;box-sizing:border-box;font:14px Microsoft JhengHei;"+
+        "text-align:center;color:#ebd5a9;background:#071b24;"+
+        "border:1px solid #54736c;border-radius:6px;padding:6px 1px");
+      input.type="number";input.min="0";input.max="9999";
+      input.step="1";input.value=String(draft[i]);
+      input.oninput=()=>{
+        const n=input.valueAsNumber;
+        if(Number.isSafeInteger(n)&&n>=0&&n<=9999){
+          draft[i]=n;
+        }
+        render();
+      };
+      input.onchange=()=>set(i,input.valueAsNumber);
+      controls.append(minus,input,plus);
+    }
+    row.appendChild(controls);
+    panel.appendChild(row);
+    entries.push({actual,input,controls});
+  }
+
+  const summary=el("div","",
+    "white-space:pre-line;font-size:12px;line-height:1.85;"+
+    "padding:10px;background:#0a1b24;border-radius:8px;margin:12px 0");
+  panel.appendChild(summary);
+  const presets=el("div",undefined,
+    "display:flex;flex-wrap:wrap;gap:6px;margin:12px 0");
+  function install(v){
+    draft=v.slice();
+    for(let i=0;i<7;i++)entries[i].input.value=String(draft[i]);
+    render();
+  }
+  presets.append(
+    btn("平均分配",()=>install(quotaPreset056A(
+      quotaPeople056A().length,[0,1,2,3,4,5,6]))),
+    btn("資源型",()=>install(quotaPreset056A(
+      quotaPeople056A().length,[1,2,3]))),
+    btn("目前配置",()=>install(
+      quotaCounts056A(quotaPeople056A()).slice(0,7))),
+    btn("清空",()=>install(Array(7).fill(0)))
+  );
+  panel.appendChild(presets);
+
+  const message=el("div","",
+    "font-size:12px;white-space:pre-line;color:#e8c187;margin:8px 0");
+  panel.appendChild(message);
+  const actions=el("div",undefined,
+    "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px");
+  const auto=btn("恢復自主經濟",()=>{
+    q.active=false;e.enabled[0]=true;
+    q.timer=0;
+    notify("🧠 已停止固定職業配置，恢復自主經濟。");
+    dlg.remove();
+  });
+  const apply=btn("確認職業分配",()=>{
+    try{
+      const next=entries.slice(0,7).map(x=>x.input.valueAsNumber);
+      quotaSet056A(next);
+      notify("🏘️ 職業配置已保存，村民將在安全時段陸續轉職。");
+      dlg.remove();
+    }catch(err){
+      message.textContent=String(err.message||err);
+    }
+  },true);
+  auto.style.flex="1";apply.style.flex="1";
+  actions.append(auto,apply);panel.appendChild(actions);
+
+  panel.appendChild(el("div",
+    "工作時段：07:00–18:00。正在工作、休息或進食的村民會等待安全時機轉職。目標可超過目前工作人口，空缺將保留。",
+    "font-size:11px;color:#93b5b8;line-height:1.7;margin-top:13px"));
+
+  function render(){
+    const list=quotaPeople056A();
+    const n=list.length;
+    const counts=quotaCounts056A(list);
+    const total=draft.reduce((a,b)=>a+b,0);
+    const remaining=n-total;
+    const target=quotaTargets056A(draft,n);
+    const plan=quotaPlan056A(counts,target);
+    values[0].textContent=n;
+    values[1].textContent=total;
+    values[2].textContent=remaining<0?
+      "缺 "+(-remaining):String(remaining);
+    values[2].style.color=remaining<0?"#f0a77c":"#afdfb1";
+    mode.textContent=q.active?"👑 玩家指定職業人數":
+      e.enabled[0]?"🧠 原有自主經濟":"👤 未啟用固定配置";
+    bar.replaceChildren();
+    for(let i=0;i<8;i++){
+      const count=target[i];
+      if(count){
+        const segment=el("div");
+        const color="#"+jobs051[i].color.toString(16).padStart(6,"0");
+        segment.style.cssText="flex:"+count+";background:"+color;
+        segment.title=jobs051[i].name+"："+count;
+        bar.appendChild(segment);
+      }
+      entries[i].actual.textContent=counts[i];
+      entries[i].actual.style.color=counts[i]<target[i]?
+        "#f0b588":counts[i]>target[i]?"#a7c8e5":"#a8dbad";
+    }
+    entries[7].controls.textContent="自動："+target[7]+" 人";
+    const pending=plan.excess.reduce((a,b)=>a+b.count,0);
+    const h=hour051();
+    const lines=[
+      "按目前草稿需轉職："+pending+" 人",
+      "

@@ -1,0 +1,7 @@
+function friendWeight052B(score){
+  return score>=80?1.7:
+   score>=60?1.45:
+   score>=35?1.2:
+   score>=20?1:
+   score>=10?.8:.65;
+ }

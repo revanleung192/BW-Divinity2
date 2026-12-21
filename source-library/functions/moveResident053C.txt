@@ -1,0 +1,19 @@
+function moveResident053C(r,destination){
+  if(!r||!destination||r.house===destination||
+     r.p.tribe!==destination.tribe||
+     freeBed054H(destination)<=0||
+     destination.residents.includes(r))return false;
+
+  const old=r.house;
+
+  if(old){
+   const i=old.residents.indexOf(r);
+   if(i<0)return false;
+   old.residents.splice(i,1);
+  }
+
+  r.house=destination;
+  destination.residents.push(r);
+
+  return true;
+ }

@@ -1,0 +1,23 @@
+Function: settle047
+File ID: settle047
+Kind: FunctionDeclaration
+Lines: 6394-6448
+Parent: startDivinity
+Bytes: 1156
+Parts: 1
+
+Direct call names:
+.copy
+.push
+.set
+canPlace046
+emotionSettle052
+endGrab046
+notify
+particles
+safeLanding047
+settleWild049
+terrain
+
+Possible callers by name:
+stepFlight047

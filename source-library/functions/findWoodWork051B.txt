@@ -1,0 +1,44 @@
+function findWoodWork051B(p){
+if(!allowForest051G2(p))return [];
+
+  const a=p.agent;
+  const v=villages051[p.tribe];
+
+  if(!labor051B.warehouses[p.tribe])return [];
+  if(civ051.stocks[p.tribe].wood>=80)return [];
+
+  const existing=looseCrops046.filter(item=>item.wood051B&&
+   owner051A(item)===p.tribe).length;
+
+  if(existing>=18)return [];
+
+  const options=[];
+  const young=new Set(nature048.youngTrees.map(t=>t.obstacle));
+
+  for(const o of obstacles){
+   if(o.type!=="tree"||young.has(o))continue;
+     if(bannedTree051G1(o))continue;
+
+   const key="wood:"+treeKey051B(o);
+   const dist=Math.hypot(a.x-o.x,a.z-o.z);
+
+   if(dist>30||dist<.1)continue;
+   if(Math.hypot(v.x-o.x,v.z-o.z)>29)continue;
+   if(Math.hypot(
+    labor051B.warehouses[p.tribe].x-o.x,
+    labor051B.warehouses[p.tribe].z-o.z
+   )>27)continue;
+   if(owner051A(o)!==p.tribe)continue;
+   if(labor051B.claims.has(key))continue;
+
+   const until=labor051B.cooldown.get(key)||0;
+   if(until>labor051B.time)continue;
+
+   options.push({
+    kind:"wood",object:o,x:o.x,z:o.z,key,distance:dist
+   });
+  }
+
+  options.sort((u,v)=>u.distance-v.distance);
+  return options.filter(o=>!wfFailed(wfLaborFailures,p,o.key)).slice(0,12);
+ }

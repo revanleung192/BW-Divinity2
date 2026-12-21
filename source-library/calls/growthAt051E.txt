@@ -1,0 +1,17 @@
+Function: growthAt051E
+File ID: growthAt051E
+Kind: FunctionDeclaration
+Lines: 13322-13346
+Parent: startDivinity
+Bytes: 513
+Parts: 1
+
+Direct call names:
+.max
+.min
+
+Possible callers by name:
+applyScale051E
+renderGrowth051E
+restoreGrowth051E
+updateGrowth051E

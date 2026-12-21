@@ -1,0 +1,16 @@
+Function: formatDuration051E
+File ID: formatDuration051E
+Kind: FunctionDeclaration
+Lines: 13491-13501
+Parent: startDivinity
+Bytes: 286
+Parts: 1
+
+Direct call names:
+.floor
+.max
+.padStart
+String
+
+Possible callers by name:
+renderGrowth051E

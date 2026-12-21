@@ -1,0 +1,35 @@
+function treeParts051G1(o){
+  let index=timber051G1.index||indexTimber051G1();
+  if(!index)return null;
+
+  const key=treeKey051B(o);
+
+  for(let attempt=0;attempt<2;attempt++){
+   const candidates=index.get(key)||[];
+   const parts=[];
+
+   for(const p of candidates){
+    if(p.index>=p.batch.count)continue;
+    const m=new THREE.Matrix4();
+    p.batch.getMatrixAt(p.index,m);
+    const e=m.elements;
+
+    if(Math.hypot(e[12]-o.x,e[14]-o.z)>.025)continue;
+
+    const scale=Math.hypot(e[0],e[1],e[2]);
+    if(scale<.1)continue;
+    parts.push({batch:p.batch,index:p.index,original:m});
+   }
+
+   if(parts.length===2&&
+      parts.filter(p=>p.batch===trunks).length===1&&
+      parts.filter(p=>p.batch===pines||p.batch===leaves).length===1){
+    return parts;
+   }
+
+   index=indexTimber051G1();
+   if(!index)break;
+  }
+
+  return null;
+ }

@@ -1,0 +1,3 @@
+function homeKey051G3(x,z){
+  return Math.round(x*1000)+":"+Math.round(z*1000);
+ }

@@ -1,0 +1,12 @@
+function ledgerEmpty055E(day,base,partial){
+  return {
+    day,
+    partial:!!partial,
+    start:{food:base.food,wood:base.wood,stone:base.stone},
+    previous:{food:base.food,wood:base.wood,stone:base.stone},
+    incoming:{food:0,wood:0,stone:0},
+    outgoing:{food:0,wood:0,stone:0},
+    served:0,
+    samples:0
+  };
+}

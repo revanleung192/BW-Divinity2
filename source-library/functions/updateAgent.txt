@@ -1,0 +1,247 @@
+function updateAgent(a,dt){
+if(a?.leisure051G5)return;
+
+if(a?.type==="human"&&mealAgentBusy051G4(a))return;
+
+    if(a?.sleeping051G3)return;
+    if(a&&a!==beast&&a.type==="human"&&
+       home051G3.ready&&wantsHome051G3(a)){
+     const homeRoute051G3=home051G3.peopleByAgent.get(a);
+     if(!homeRoute051G3||
+        homeRoute051G3.mode!=="return"||
+        !a.path?.length)return;
+    }
+   
+if(typeof logistics051A!=="undefined"&&
+     Array.prototype.some.call(arguments,x=>hasJob051A(x))){
+     return;
+    }
+
+    if(a.grabbed046||a.recovering047)return;
+
+ if(a.wait>0){
+
+  a.wait-=dt;
+  return;
+ }
+
+ if(!Number.isFinite(a.retry))
+  a.retry=0;
+
+ if(!a.path.length){
+
+  if(pathBudget<=0)return;
+
+  // Follow mode must retry failed paths
+
+  if(a===beast&&state.mode==="follow"){
+
+   if(!a.target)return;
+
+   if(dist(a,a.target)<1.25)return;
+
+   pathBudget--;
+
+   a.recovering=true;
+
+   a.path=findPath(a,a.target);
+
+   a.recovering=false;
+
+   if(!a.path.length){
+
+    a.followFailures=
+     (a.followFailures||0)+1;
+
+    if(a.followFailures>=4){
+
+     a.target=null;
+     a.followFailures=0;
+
+     notify("🐺 神獸找不到安全路線");
+
+    }else{
+
+     a.wait=.65;
+    }
+
+   }else{
+
+    a.followFailures=0;
+   }
+
+   return;
+  }
+
+  pathBudget--;
+
+  chooseTarget(a);
+
+  return;
+ }
+
+ const next=a.path[0];
+
+ const dx=next.x-a.x;
+ const dz=next.z-a.z;
+
+ const d=Math.hypot(dx,dz);
+
+ if(d<.16){
+
+  a.path.shift();
+
+  if(!a.path.length){
+
+   a.wait=a===beast ? .25 : rnd(.6,2.6);
+
+   a.retry=0;
+
+   // Food now comes from crops and miracles.
+  }
+
+  return;
+ }
+
+ const step=Math.min(
+  d,a.speed*dt
+ );
+
+ const ux=dx/d;
+ const uz=dz/d;
+
+ // Different agents prefer different passing sides
+
+ if(!a.avoidSide){
+
+  a.avoidSide=random()<.5?-1:1;
+ }
+
+ const side=a.avoidSide;
+
+ const angles=[
+  0,
+  .4*side,
+  -.4*side,
+  .8*side,
+  -.8*side,
+  1.25*side,
+  -1.25*side
+ ];
+
+ let moved=false;
+ let progress=false;
+
+ for(const angle of angles){
+
+  const cos=Math.cos(angle);
+  const sin=Math.sin(angle);
+
+  const vx=ux*cos-uz*sin;
+  const vz=ux*sin+uz*cos;
+
+  const x=a.x+vx*step;
+  const z=a.z+vz*step;
+
+  if(!canStand(a,x,z))continue;
+
+  const remaining=Math.hypot(
+   next.x-x,next.z-z
+  );
+
+  progress=remaining<d-step*.25;
+
+  a.x=x;
+  a.z=z;
+
+  a.g.rotation.y=Math.atan2(vx,vz);
+
+  moved=true;
+
+  break;
+ }
+
+ // Check actual progress, not just movement
+
+ if(!moved||!progress){
+
+  a.stuck+=dt;
+
+ }else{
+
+  a.stuck=Math.max(
+   0,a.stuck-dt*1.4
+  );
+ }
+
+ if(!a.progressAnchor){
+
+  a.progressAnchor={
+   x:a.x,z:a.z
+  };
+
+  a.progressTime=0;
+ }
+
+ a.progressTime+=dt;
+
+ if(a.progressTime>1.7){
+
+  const travelled=dist(
+   a,a.progressAnchor
+  );
+
+  if(travelled<.3&&a.path.length){
+
+   a.stuck=1.2;
+  }
+
+  a.progressAnchor={
+   x:a.x,z:a.z
+  };
+
+  a.progressTime=0;
+ }
+
+ // Recovery navigation
+
+ if(a.stuck>.75&&pathBudget>0){
+
+  pathBudget--;
+
+  a.retry++;
+  a.stuck=0;
+
+  a.avoidSide*=-1;
+
+  a.recovering=true;
+
+  if(a===beast&&state.mode==="follow"){
+
+   a.path=a.target?
+    findPath(a,a.target):[];
+
+  }else if(a.retry>=3){
+
+   a.path=[];
+   a.target=null;
+   a.retry=0;
+
+  }else{
+
+   a.path=a.target?
+    findPath(a,a.target):[];
+  }
+
+  a.recovering=false;
+
+  a.wait=rnd(.1,.38);
+ }
+
+ if(!moved)return;
+
+
+ a.g.position.set(
+  a.x,terrain(a.x,a.z),a.z
+ );
+}

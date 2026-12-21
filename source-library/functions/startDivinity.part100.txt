@@ -1,0 +1,203 @@
+ns100B06,r.p);
+ if(chosen100B06)return chosen100B06;
+}
+
+
+
+  return null;
+ }
+
+ function chooseMeal051G4(p){
+  const food=Math.max(0,Math.floor(food051(p.tribe)));
+  const fish=normalizeFish051D(p.tribe);
+  const grain=Math.max(0,food-fish*2);
+
+  if(food<1)return null;
+  if(fish>=1&&food>=2&&(p.hunger<=45||grain<1))return "fish";
+  if(grain>=1)return "grain";
+  if(fish>=1&&food>=2)return "fish";
+
+  return null;
+ }
+
+ function issueMeal051G4(r,store){
+  if(r.held||!store)return false;
+
+  const p=r.p,a=p.agent;
+  if(mealUnavailable051G4(p)||mealNight051G4(p))return false;
+
+  if(Math.hypot(a.x-store.x,a.z-store.z)>2.28)return false;
+
+  const kind=chooseMeal051G4(p);
+  if(!kind)return false;
+
+  const amount=kind==="fish"?2:1;
+  const tribe=p.tribe;
+  const food=food051(tribe);
+
+  if(!Number.isFinite(food)||food<amount)return false;
+  if(kind==="fish"&&storage051D.fish[tribe]<1)return false;
+
+  const model=foodModel051G4(kind);
+
+  if(tribe===0)state.food=food-amount;
+  else foodByFaction.enemy=food-amount;
+
+  if(kind==="fish")storage051D.fish[tribe]--;
+
+  normalizeFish051D(tribe);
+
+  r.model=model;
+  r.kind=kind;
+  r.held=true;
+  r.reserved=false;
+  r.served=r.stamp;
+  r.eatTime=0;
+  r.clock=0;
+  r.trip=0;
+  r.route=[];
+  r.target=null;
+
+  p.lastMeal=r.slot>=0?r.slot:-1;
+
+  const stats=meals051G4.stats[tribe];
+
+  if(r.slot===0)stats.breakfast++;
+  else if(r.slot===1)stats.lunch++;
+  else if(r.slot===2)stats.dinner++;
+  else stats.emergency++;
+
+  stats[kind]++;
+  stats.units+=amount;
+
+  meals051G4.refresh=true;
+
+  r.mode="eat";
+
+  if(meals051G4.routeBudget>0){
+   const pos=diningPoint051G4(r,store);
+
+   if(pos){
+    meals051G4.routeBudget--;
+
+    const route=route051A(a,pos,.72);
+
+    if(Array.isArray(route)&&route.length){
+     r.target=pos;
+     r.route=route;
+     r.mode="carry";
+    }
+   }
+  }
+
+  drawMeal051G4(r);
+  return true;
+ }
+
+ function finishMeal051G4(r){
+ if(divinity100B05.instance)divinity100B05.instance.release(r?.p);
+
+  if(!r.held||!r.kind)return;
+
+  const p=r.p;
+  const fish=r.kind==="fish";
+
+  const beforeMealEmotion052=p.hunger;
+p.hunger=100; /* warehouse095 */
+emotionMeal052(p,fish,beforeMealEmotion052);
+  p.energy=Math.min(100,p.energy+(fish?7:3));
+
+  r.lastKind=r.kind;
+  r.lastHour=hour051();
+  r.lastDay=mealDay051G4();
+
+  meals051G4.stats[p.tribe].completed++;
+
+  if(typeof particles==="function"){
+   try{
+    particles(p.agent.x,terrain(p.agent.x,p.agent.z)+.72,
+     p.agent.z,fish?0x9ec9cd:0xe6c577,3);
+   }catch(e){}
+  }
+
+  clearMeal051G4(r);
+  r.retry=8;
+  p.activity="完成進食";
+ }
+
+ function moveMeal051G4(r,dt){
+  const a=r.p.agent;
+  const target=r.target;
+
+  if(!target)return -1;
+
+  const remaining=Math.hypot(a.x-target.x,a.z-target.z);
+  const threshold=r.mode==="carry"?.83:.72;
+
+  if(remaining<=threshold)return 1;
+
+  if(!r.route.length)return -1;
+
+  const n=r.route[0];
+  const dx=n.x-a.x,dz=n.z-a.z;
+  const d=Math.hypot(dx,dz);
+
+  if(d<.07){
+   r.route.shift();
+   return 0;
+  }
+
+  const amount=Math.min(d,(r.held?1.48:1.86)*Math.min(dt,.09));
+  const x=a.x+dx/d*amount;
+  const z=a.z+dz/d*amount;
+
+  if(!walkable051A(x,z,.24)||
+     Math.abs(terrain(x,z)-terrain(a.x,a.z))>.45){
+   return -1;
+  }
+
+  const occupied=agents.some(b=>{
+   if(a===b||b.grabbed046||b.sleeping051G3)return false;
+
+   const before=Math.hypot(a.x-b.x,a.z-b.z);
+   const after=Math.hypot(x-b.x,z-b.z);
+   const radius=b.type==="human"?.49:
+    Math.max(.45,Math.min(2.5,(b.radius||.4)+.2));
+
+   return after<radius&&after<before;
+  });
+
+  if(occupied){
+   r.blocked+=dt;
+   return r.blocked>2.8?-1:0;
+  }
+
+  r.blocked=0;
+  a.x=x;
+  a.z=z;
+  a.g.position.set(x,terrain(x,z),z);
+  a.g.rotation.y=Math.atan2(dx,dz);
+
+  if(d<=amount+.07)r.route.shift();
+
+  return 0;
+ }
+
+ function retryMeal051G4(r){
+  r.reserved=false;
+  r.target=null;
+  r.route=[];
+  r.blocked=0;
+  r.attempts++;
+
+  if(r.held){
+   r.mode="eat";
+   r.clock=0;
+   return;
+  }
+
+  if(r.attempts>=5){
+   clearMeal051G4(r);
+   r.retry=5;
+   r.reason="暫時找不到取食路線";
+   return;

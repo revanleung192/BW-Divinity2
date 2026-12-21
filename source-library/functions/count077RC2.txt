@@ -1,0 +1,4 @@
+function count077RC2(people){
+ return workforce077RC2.ids.map(id=>
+  people.filter(p=>p.job===id).length);
+}

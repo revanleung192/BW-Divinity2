@@ -1,0 +1,77 @@
+function adultPromote056B(c){
+  const s=adultState056B();
+  const w=lifeWorld054E();
+  const g=getGeneration054B();
+  const h=home051G3.houses.find(h=>
+    h.key===c.home&&h.tribe===c.tribe
+  );
+  if(!h||h.residents.length>=h.capacity)return false;
+  const door=entrance054E(h,c);
+  if(!door||nearestCell(door.x,door.z,.42)<0)return false;
+  if(agents.some(a=>Math.hypot(a.x-door.x,a.z-door.z)<
+    (a.radius||.42)+.45))return false;
+  const index=w.children.indexOf(c);
+  if(index<0||childAge054E(c)<18)return false;
+
+  const backup=captureWorld050();
+  validateWorld050(backup);
+  const job=adultJob056B(c.tribe);
+  try{
+    const p=adultCreate056B(c,{
+      x:door.x,z:door.z,rotation:[0,h.angle||0,0]
+    },job);
+    const life=createLife054B(p);
+    life.sex=c.sex;
+    life.initialAge=18;
+    life.birthday=c.bornDay%30;
+    life.partner=null;
+    life.family=null;
+    life.origin056B={...c};
+    g.people.set(String(p.id),life);
+
+    const old=w.models.get(c.id);
+    if(old?.root?.parent)old.root.parent.remove(old.root);
+    w.models.delete(c.id);
+    w.children.splice(index,1);
+    const remaining=w.children.filter(k=>k.family===c.family);
+    if(remaining.length){
+      w.lastBirth.set(c.family,Math.max(...remaining.map(k=>k.bornDay)));
+    }else{
+      w.lastBirth.delete(c.family);
+    }
+
+    const r=createRecord051G3(p,p.id);
+    r.house=h;
+    h.residents.push(r);
+    home051G3.records.set(p,r);
+    home051G3.peopleByAgent.set(p.agent,r);
+
+    syncLife051G();
+    syncMeals051G4();
+    syncLeisure051G5();
+    syncEmotion052();
+    witnessRecord052B(p);
+    recordFaith052C(p);
+    updateEquipment051B(p);
+    updateLights051G3(true);
+
+    const test=captureWorld050();
+    validateWorld050(test);
+    if(test.civilization051.people.length!==civ051.people.length)
+      throw Error("成年後工作名冊保存不完整。");
+    if(test.civilization051.adult056B?.members.length!==s.members.length)
+      throw Error("新增人口記錄保存不完整。");
+    recordNewLife054E(c.tribe,
+      "🎓 "+c.name+" 已經成年，成為"+jobs051[p.job].name+"。",
+      [p]);
+    return true;
+  }catch(e){
+    try{
+      applyWorld050(backup);
+    }catch(rollback){
+      state.paused=true;
+      throw Error("成年轉換及回復失敗，請重新載入原有備份："+rollback.message);
+    }
+    throw Error("成年轉換未能通過驗證，已嘗試回復："+e.message);
+  }
+}

@@ -1,0 +1,141 @@
+|
+       !valid(r.cooldown[k],0,data.clock)
+      )){
+    throw Error("村民情緒事件冷卻資料無效。");
+   }
+  });
+
+  return true;
+ }
+
+ function restoreEmotions052(data){
+  validateEmotions052(data);
+
+  emotion052.records.clear();
+  emotion052.byAgent.clear();
+
+  emotion052.clock=data?.clock??0;
+  emotion052.day=data?.day??1;
+  emotion052.previous=Number(state.time)||0;
+  emotion052.lastHour=hour051();
+  emotion052.error="";
+
+  syncEmotion052();
+
+  civ051.people.forEach((p,i)=>{
+   const r=emotion052.records.get(p);
+   const s=data?.people?.[i];
+
+   if(!s){
+    p.agent.health=100;
+    return;
+   }
+
+   if(r.id!==s.id||r.tribe!==s.tribe){
+    throw Error("村民情緒身份不符。");
+   }
+
+   p.agent.health=s.health;
+   r.values=s.values.slice();
+   r.daily=s.daily.map(m=>({...m,changes:m.changes.slice()}));
+   r.important=s.important.map(m=>({...m,changes:m.changes.slice()}));
+
+   r.counts={
+    throws:s.counts.throws,
+    heals:s.counts.heals,
+    thunder:s.counts.thunder
+   };
+
+   r.cooldown={...s.cooldown};
+   r.wasInside=!!homeRecord051G3(p)?.inside;
+   r.hungry=p.hunger<20;
+   r.held=false;
+  });
+ 
+restoreWitness052B(data?.witness052B);
+restoreFaith052C(data?.faith052C);
+}
+
+ function renderEmotions052(person){
+  if(!person||person.tribe!==0)return;
+
+  const r=emotion052.records.get(person);
+  if(!r)return;
+
+  const summary=summaryLife051G;
+  const details=detailsLife051G;
+
+  const records=civ051.people.filter(p=>p.tribe===0)
+   .map(p=>emotion052.records.get(p)).filter(Boolean);
+
+  if(!records.length)return;
+
+  function section(parent,title){
+   const div=document.createElement("div");
+   div.style.cssText="border-top:1px solid #b4c99544;margin:15px 0 10px;padding-top:11px;color:#efd5a2;font-weight:bold;font-size:14px";
+   div.textContent=title;
+   parent.appendChild(div);
+  }
+
+  function line(parent,label,value){
+   const row=document.createElement("div");
+   row.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0";
+
+   const a=document.createElement("span");
+   const b=document.createElement("span");
+
+   a.textContent=label;
+   b.textContent=String(value);
+   b.style.cssText="color:#ead5a3;text-align:right";
+
+   row.append(a,b);
+   parent.appendChild(row);
+  }
+
+  function bar(parent,n,color){
+   const track=document.createElement("div");
+   track.style.cssText="height:6px;background:#071b14;border-radius:8px;overflow:hidden;margin:3px 0 9px";
+
+   const fill=document.createElement("div");
+   fill.style.cssText="height:100%;width:"+clampEmotion052(n)+
+    "%;background:"+color+";border-radius:8px";
+
+   track.appendChild(fill);
+   parent.appendChild(track);
+  }
+
+  function mean(i){
+   return records.reduce((sum,q)=>sum+q.values[i],0)/records.length;
+  }
+
+  section(summary,"❤️ 我方村民情緒");
+
+  line(summary,"平均快樂",mean(0).toFixed(1)+"%");
+  line(summary,"平均恐懼",mean(1).toFixed(1)+"%");
+  line(summary,"平均信任",mean(2).toFixed(1)+"%");
+  line(summary,"平均安全感",mean(6).toFixed(1)+"%");
+  line(summary,"平均個人信仰",mean(7).toFixed(1)+"%");
+
+  line(summary,"感到害怕",records.filter(q=>q.values[1]>=55).length+" 人");
+  line(summary,"感到憤怒",records.filter(q=>q.values[4]>=60).length+" 人");
+  line(summary,"受傷村民",records.filter(q=>q.p.agent.health<100).length+" 人");
+
+  section(details,"❤️ 個人精神狀態");
+
+  line(details,"當前心情",moodEmotion052(r));
+  line(details,"對神明的看法",opinionEmotion052(r));
+  line(details,"實際健康",person.agent.health.toFixed(1)+"%");
+
+  bar(details,person.agent.health,"#df8f82");
+
+  r.values.forEach((n,i)=>{
+   line(details,emotion052.icons[i]+" "+emotion052.labels[i],n.toFixed(1)+"%");
+   bar(details,n,emotion052.colors[i]);
+  });
+
+  section(details,"🖐️ 神明互動記錄");
+  line(details,"被神明拋擲",r.counts.throws+" 次");
+  line(details,"接受治療",r.counts.heals+" 次");
+  line(details,"受到神罰",r.counts.thunder+" 次");
+
+  funct

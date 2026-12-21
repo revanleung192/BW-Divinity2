@@ -1,0 +1,9 @@
+function box(x,y,z,w,h,d,color,geometry){
+   const m=new THREE.Mesh(geometry||g.box,material061(color));
+   m.position.set(x,y,z);
+   m.scale.set(w,h,d);
+   m.castShadow=true;
+   m.receiveShadow=true;
+   root.add(m);
+   return m;
+  }

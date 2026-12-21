@@ -1,0 +1,19 @@
+Function: depotSite051A
+File ID: depotSite051A
+Kind: FunctionDeclaration
+Lines: 10232-10255
+Parent: startDivinity
+Bytes: 628
+Parts: 1
+
+Direct call names:
+.abs
+.cos
+.sin
+bridgeNear048
+insideFarm
+terrain
+walkable051A
+
+Possible callers by name:
+createDepot051A

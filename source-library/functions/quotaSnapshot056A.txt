@@ -1,0 +1,9 @@
+function quotaSnapshot056A(){
+  const q=quotaState056A();
+  return {
+    version:1,
+    active:q.active,
+    target:q.target.slice(),
+    changes:q.changes
+  };
+}

@@ -1,0 +1,21 @@
+Function: status050
+File ID: status050
+Kind: FunctionDeclaration
+Lines: 9112-9116
+Parent: startDivinity
+Bytes: 139
+Parts: 1
+
+Direct call names:
+el050
+
+Possible callers by name:
+anonymous_L9190
+anonymous_L9198
+anonymous_L9207
+anonymous_L9221
+anonymous_L9275
+anonymous_L9291
+onchange
+refreshSlots050
+task050

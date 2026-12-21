@@ -1,0 +1,20 @@
+function travelBudget074(j,a,speed,minimum){
+ if(j.timePhase074===j.phase&&Number.isFinite(j.timeLimit074))
+  return j.timeLimit074;
+ let distance=0;
+ let x=a.x,z=a.z;
+ if(Array.isArray(j.path)){
+  for(const p of j.path){
+   if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))continue;
+   distance+=Math.hypot(p.x-x,p.z-z);
+   x=p.x;z=p.z;
+  }
+ }
+ if(j.target&&Number.isFinite(j.target.x)&&Number.isFinite(j.target.z)){
+  distance+=Math.hypot(j.target.x-x,j.target.z-z);
+ }
+ j.timePhase074=j.phase;
+ j.timeLimit074=Math.max(minimum,
+  Math.min(480,24+distance/Math.max(.5,speed)*2.15));
+ return j.timeLimit074;
+}

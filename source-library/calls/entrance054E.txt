@@ -1,0 +1,17 @@
+Function: entrance054E
+File ID: entrance054E
+Kind: FunctionDeclaration
+Lines: 31956-31966
+Parent: startDivinity
+Bytes: 251
+Parts: 1
+
+Direct call names:
+childPoint054E
+childSafe054E
+seedLife054B
+
+Possible callers by name:
+adultPromote056B
+moveIndependent054H
+updateChild054E

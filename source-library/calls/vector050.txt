@@ -1,0 +1,17 @@
+Function: vector050
+File ID: vector050
+Kind: FunctionDeclaration
+Lines: 8342-8344
+Parent: startDivinity
+Bytes: 78
+Parts: 1
+
+Direct call names:
+.map
+
+Possible callers by name:
+anonymous_L8424__2
+anonymous_L8486
+anonymous_L8510
+packAgent050
+packLoose050

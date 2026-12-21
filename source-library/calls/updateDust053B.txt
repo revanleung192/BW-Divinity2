@@ -1,0 +1,16 @@
+Function: updateDust053B
+File ID: updateDust053B
+Kind: FunctionDeclaration
+Lines: 26746-26762
+Parent: startDivinity
+Bytes: 333
+Parts: 1
+
+Direct call names:
+.max
+.remove
+.setScalar
+.splice
+
+Possible callers by name:
+updateBuild053B

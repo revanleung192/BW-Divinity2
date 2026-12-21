@@ -1,0 +1,27 @@
+e=>{
+  if(e.button!==0||state.paused||state.power!==0)return;
+  updatePointer(e);
+  const item=pickAll046(e);
+  if(!item)return;
+  if(item.type==="beast")return;
+  if(item.type==="building"){
+   e.stopImmediatePropagation();
+   notify("🏛️ 建築及固定設施不能拿取");
+   return;
+  }
+
+  e.preventDefault();
+  e.stopImmediatePropagation();
+
+  if(item.type==="looseCrop"){
+   grab046.held={...item,proxy:item.loose.g};
+   grab046.pointerId=e.pointerId;
+   canvas.setPointerCapture(e.pointerId);
+   notify(item.loose.resource051C?
+     "已拿起"+resourceText051C(item.loose):
+     item.loose.wood051B?"🪵 已拿起木材":
+     item.loose.flower048?"🌷 已拿起野花":"🌾 已拿起農作物");
+   return;
+  }
+  startGrab046(item,e);
+ }

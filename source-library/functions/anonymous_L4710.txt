@@ -1,0 +1,3 @@
+k=>k&&
+     Number.isFinite(k.x)&&Number.isFinite(k.z)&&
+     Math.hypot(k.x-f.x,k.z-f.z)<.2

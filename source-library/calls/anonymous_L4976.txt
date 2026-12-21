@@ -1,0 +1,11 @@
+Function: anonymous_L4976
+File ID: anonymous_L4976
+Kind: ArrowFunctionExpression
+Lines: 4976-4976
+Parent: updateHUD
+Bytes: 19
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

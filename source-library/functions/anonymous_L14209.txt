@@ -1,0 +1,3 @@
+()=>{
+  life051G.last=performance.now();
+ }

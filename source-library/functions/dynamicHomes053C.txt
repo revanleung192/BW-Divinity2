@@ -1,0 +1,5 @@
+function dynamicHomes053C(tribe){
+  return home051G3.houses.filter(h=>
+   h.dynamic053C&&h.tribe===tribe
+  );
+ }

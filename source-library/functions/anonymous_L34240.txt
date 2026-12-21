@@ -1,0 +1,6 @@
+()=>{
+    q.active=false;e.enabled[0]=true;
+    q.timer=0;
+    notify("🧠 已停止固定職業配置，恢復自主經濟。");
+    dlg.remove();
+  }

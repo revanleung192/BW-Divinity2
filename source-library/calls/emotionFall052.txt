@@ -1,0 +1,14 @@
+Function: emotionFall052
+File ID: emotionFall052
+Kind: FunctionDeclaration
+Lines: 18971-18974
+Parent: startDivinity
+Bytes: 128
+Parts: 1
+
+Direct call names:
+.abs
+.max
+
+Possible callers by name:
+stepFlight047

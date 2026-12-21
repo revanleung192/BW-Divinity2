@@ -1,0 +1,14 @@
+Function: emotionGrab052
+File ID: emotionGrab052
+Kind: FunctionDeclaration
+Lines: 18914-18927
+Parent: startDivinity
+Bytes: 270
+Parts: 1
+
+Direct call names:
+.get
+eventEmotion052
+
+Possible callers by name:
+startGrab046

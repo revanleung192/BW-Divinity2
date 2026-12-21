@@ -1,0 +1,156 @@
+運漁獲：'+pending+'</div>'+
+   '<div>🍎 漁獲提供糧食：'+industry051C.fishDelivered[0]*2+'</div></div>';
+ 
+}
+
+ 
+// DIVINITY_RESOURCE_REFORM_075
+function normalizeResources075(){
+ if(!Array.isArray(civ051.people))return;
+ for(const p of civ051.people){
+  if(p.job!==2)continue;
+  p.job=7;
+  if(typeof p.activity==="string"&&
+     /礦洞|採礦|採石|礦場/.test(p.activity)){
+   p.activity="等待安排工作";
+  }
+ }
+ for(const s of civ051.stocks){
+  if(s)s.stone=0;
+ }
+}
+
+function woodReady075(site){
+ return !!site&&site.wood>=12;
+}
+
+function updateIndustry051C(dt){
+  if(state.paused||!Number.isFinite(dt)||dt<=0)return;
+
+  normalizeResources075();
+ industry051C.time+=dt;
+
+  for(const f of industry051C.flames){
+   const t=industry051C.time;
+   const k=Math.sin(t*11+f.phase);
+   f.fire.scale.y=.29+.06*k;
+   f.fire.position.x+=0;
+   f.fire.rotation.z=.16*Math.sin(t*6.7+f.phase);
+   f.inner.scale.y=.17+.035*Math.cos(t*13+f.phase);
+  }
+
+  for(const [p,t] of Array.from(industry051C.workers.entries())){
+   updateIndustryWorker051C(p,t,dt);
+  }
+
+  industry051C.scan+=dt;
+
+  if(industry051C.scan>=1.5){
+   industry051C.scan=0;
+   industry051C.budget=2;
+
+   refreshStone051C();
+
+   if(!grab046.held&&!force047.flight){
+    const workers=civ051.people.filter(p=>p.job===3);
+
+    if(workers.length){
+     const offset=Math.floor(industry051C.time/1.5)%workers.length;
+
+     for(let i=0;i<workers.length&&industry051C.budget>0;i++){
+      assignIndustry051C(workers[(i+offset)%workers.length]);
+     }
+    }
+   }
+  }
+ }
+
+ for(let tribe=0;tribe<2;tribe++){
+  industry051C.mines[tribe]=buildMine051C(tribe);
+  industry051C.shores[tribe]=searchShore051C(tribe);
+  buildStonePile051C(tribe);
+ }
+
+ refreshStone051C();
+ industry051C.initialized=true;
+
+ if(typeof head051A!=="undefined"&&head051A){
+  head051A.textContent="CIVILIZATION · V0.5.1c";
+ }
+
+ if(typeof footer051A!=="undefined"&&footer051A){
+  footer051A.innerHTML=
+   "山中礦業 · 河岸漁業<br>只顯示所屬文明資料<br>P 關閉文明管理";
+ }
+
+startStore051D();
+// DIVINITY_GROWTH_051E
+
+ // DIVINITY_SCALE_051E1
+const stages051E=[
+  {hour:0,ratio:3.5,name:"🐾 初生幼獸",note:"牠正在慢慢認識這個世界。"},
+  {hour:2,ratio:3.8,name:"🍼 幼獸期",note:"牠對周圍的一切都充滿好奇。"},
+  {hour:6,ratio:4.5,name:"🐺 幼年期",note:"牠開始熟悉村莊及附近的環境。"},
+  {hour:15,ratio:5.5,name:"🌱 少年期",note:"牠的身體正在逐漸強壯。"},
+  {hour:30,ratio:7,name:"💪 青年期",note:"牠已經擁有相當可觀的力量。"},
+  {hour:50,ratio:9,name:"🐺 成年期",note:"牠已成長為成熟的神聖生命。"},
+  {hour:70,ratio:11,name:"👑 成熟期",note:"牠的身影已經比大部分樹木高大。"},
+  {hour:100,ratio:13.5,name:"✨ 巨大神獸",note:"牠的身影已成為村莊的一部分。"},
+  {hour:120,ratio:15,name:"🌟 最大體型",note:"牠已經達到完整的神獸體型。"}
+ ];
+
+ const growth051E={
+  age:0,
+  development:0,
+  referenceHeight:0,
+  originalHeight:0,
+  originalScale:null,
+  lastMultiplier:1,
+  previousFrame:performance.now(),
+  lastStage:0,
+  lastRatio:3.5,
+  uiTimer:0,
+  scaleTimer:0,
+  panelOpen:false,
+  ready:false,
+  error:"",
+  shapeWarning:false,
+  stageNotice:0,
+  rate:1
+ };
+
+ function growthAt051E(seconds){
+  const hour=Math.max(0,Math.min(120,seconds/3600));
+
+  if(hour>=120){
+   return {
+    index:8,stage:stages051E[8],next:null,
+    ratio:15,fraction:1,overall:1
+   };
+  }
+
+  let index=0;
+
+  while(index<7&&hour>=stages051E[index+1].hour)index++;
+
+  const a=stages051E[index],b=stages051E[index+1];
+  const f=Math.max(0,Math.min(1,
+   (hour-a.hour)/(b.hour-a.hour)
+  ));
+
+  return {
+   index,stage:a,next:b,
+   ratio:a.ratio+(b.ratio-a.ratio)*f,
+   fraction:f,overall:hour/120
+  };
+ }
+
+ function metric051E(name){
+  const possibilities=[];
+
+  if(beast&&typeof beast==="object"){
+   possibilities.push(beast,beast.mind,beast.mind049,
+    beast.spirit,beast.stats,beast.needs);
+  }
+
+  if(typeof 

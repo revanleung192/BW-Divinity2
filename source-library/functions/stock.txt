@@ -1,0 +1,4 @@
+function stock(){
+  const n=civ051.stocks?.[0]?.wood;
+  return Number.isFinite(n)?n:null;
+ }

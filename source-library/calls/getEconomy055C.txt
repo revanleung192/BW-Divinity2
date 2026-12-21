@@ -1,0 +1,29 @@
+Function: getEconomy055C
+File ID: getEconomy055C
+Kind: FunctionDeclaration
+Lines: 33182-33206
+Parent: startDivinity
+Bytes: 442
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+adjustWork055C
+anonymous_L34328
+childEconomy055C
+closeEconomyDay055C
+consumeMeal055C
+economicStats055C
+initializeEconomy055C
+overviewEconomy055C
+processFood055C
+quotaOpen056A
+quotaRestore056A
+quotaSet056A
+quotaState056A
+quotaUpdate056A
+restoreEconomy055C
+snapshotEconomy055C
+trend055D
+updateEconomy055C

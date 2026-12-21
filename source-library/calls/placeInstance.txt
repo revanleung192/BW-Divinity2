@@ -1,0 +1,17 @@
+Function: placeInstance
+File ID: placeInstance
+Kind: FunctionDeclaration
+Lines: 1533-1550
+Parent: startDivinity
+Bytes: 288
+Parts: 1
+
+Direct call names:
+.set
+.setMatrixAt
+.updateMatrix
+
+Possible callers by name:
+ecoRock072
+plantTree
+startDivinity

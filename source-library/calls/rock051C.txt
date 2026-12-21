@@ -1,0 +1,13 @@
+Function: rock051C
+File ID: rock051C
+Kind: FunctionDeclaration
+Lines: 12589-12591
+Parent: startDivinity
+Bytes: 105
+Parts: 1
+
+Direct call names:
+mesh051A
+
+Possible callers by name:
+fishingVisual051C

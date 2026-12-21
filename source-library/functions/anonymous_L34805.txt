@@ -1,0 +1,1 @@
+()=>ledgerPanel055E(root,fold,info,s,e)

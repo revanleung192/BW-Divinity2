@@ -1,0 +1,19 @@
+Function: constructionProgress053B
+File ID: constructionProgress053B
+Kind: FunctionDeclaration
+Lines: 26675-26682
+Parent: startDivinity
+Bytes: 203
+Parts: 1
+
+Direct call names:
+.max
+.min
+
+Possible callers by name:
+constructionUsed053B
+createBuild053B
+draw077RC2
+overviewBuild053B
+renderSettlement074
+wfAdvanceBuild

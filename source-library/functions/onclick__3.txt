@@ -1,0 +1,10 @@
+()=>{
+
+ if(!confirm("確定重新開始？"))return;
+
+ try{
+  localStorage.removeItem(SAVEKEY);
+ }catch(e){}
+
+ location.reload();
+}

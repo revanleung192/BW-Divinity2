@@ -1,0 +1,14 @@
+Function: housingPanel078D4
+File ID: housingPanel078D4
+Kind: FunctionDeclaration
+Lines: 25031-25033
+Parent: startDivinity
+Bytes: 79
+Parts: 1
+
+Direct call names:
+familyPanel079
+housingOriginal079
+
+Possible callers by name:
+draw077RC2

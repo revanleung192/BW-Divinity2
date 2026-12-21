@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: overviewNewLife054E
+Parts: 2
+First: overviewNewLife054E.part001.txt
+Last: overviewNewLife054E.part002.txt
+Concatenate parts without inserting extra characters.

@@ -1,0 +1,15 @@
+function transit(){
+  let sum=0,known=true;
+  for(const [p,j] of supply053A.jobs){
+   if(!j)continue;
+   const t=Number.isInteger(j.tribe)?j.tribe:p?.tribe;
+   if(t!==0)continue;
+   if(j.kind!=='wood')continue;
+   if(typeof j.loaded!=='boolean'){known=false;continue}
+   if(!j.loaded)continue;
+   if(typeof cargo093!=='function'){known=false;continue}
+   const n=cargo093(j);
+   if(Number.isFinite(n)&&n>=0)sum+=n;else known=false;
+  }
+  return known?sum:null;
+ }

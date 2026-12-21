@@ -1,0 +1,19 @@
+Function: redraw071
+File ID: redraw071
+Kind: FunctionDeclaration
+Lines: 3413-3433
+Parent: startDivinity
+Bytes: 605
+Parts: 1
+
+Direct call names:
+.computeBoundingSphere
+.computeLineDistances
+.dispose
+.getAttribute
+.setFromPoints
+.setXYZ
+domainPoints070
+
+Possible callers by name:
+updateDomain070

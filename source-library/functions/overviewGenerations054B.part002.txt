@@ -1,0 +1,40 @@
+s,"村民正在逐漸認識彼此。");
+
+  root.appendChild(friends);
+
+  const families=section("💍 家庭資料（"+married.length+"）","families");
+
+  for(const r of married){
+   const p=byId.get(r.a),q=byId.get(r.b);
+
+   const a=homeRecord051G3(p)?.house;
+   const b=homeRecord051G3(q)?.house;
+
+   info(families,
+    "家庭 "+r.family+
+    "\n"+lifeName054B(p)+" ❤️ "+lifeName054B(q)+
+    "\n結婚："+dateLife054B(r.since)+
+    "\n"+(a&&a===b?"共同住宅："+a.number:"等待合適的共同住宅")
+   );
+  }
+
+  if(!married.length)info(families,"目前未有已婚家庭。");
+
+  root.appendChild(families);
+
+  const history=section("📜 文明人生歷史","history");
+
+  const events=g.history.filter(e=>e.tribe===0).slice(-35).reverse();
+
+  for(const e of events){
+   info(history,dateLife054B(e.day)+"\n"+e.message);
+  }
+
+  if(!events.length)info(history,"人生歷史將會隨時間累積。");
+
+  root.appendChild(history);
+
+  if(g.error)info(root,"人生系統提示："+g.error,"#eeac8a");
+
+  nodes.push(root);
+ }

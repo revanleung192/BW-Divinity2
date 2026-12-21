@@ -1,0 +1,7 @@
+function capturePanel052A(key){
+  influence052A.cuts.push({
+   key,
+   summary:summaryLife051G.childNodes.length,
+   details:detailsLife051G.childNodes.length
+  });
+ }

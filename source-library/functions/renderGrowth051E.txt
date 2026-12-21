@@ -1,0 +1,75 @@
+function renderGrowth051E(){
+  const data=growthAt051E(growth051E.development);
+  const content=document.getElementById("growthContent051E");
+  const percent=data.overall*100;
+
+  let html='<div style="padding:13px;margin:15px 0;'+
+   'background:#21465a;border:1px solid #8bc5e044;'+
+   'border-radius:12px">'+
+   '<div style="color:#e9d7a8;font-size:17px;font-weight:bold">'+
+   data.stage.name+'</div>'+
+   '<div style="font-size:12px;color:#bbd9e7;margin-top:5px">'+
+   data.stage.note+'</div></div>';
+
+  html+=row051E("⏳ 陪伴時間",formatDuration051E(growth051E.age));
+  html+=row051E("🌱 有效成長時間",formatDuration051E(growth051E.development));
+  html+=row051E("📏 目標身高",data.ratio.toFixed(3)+" 倍村民");
+  html+=row051E("👑 最大體型","15 倍村民");
+
+  if(growth051E.ready){
+   html+=row051E("村民高度基準",
+    growth051E.referenceHeight.toFixed(2)+" 世界單位");
+  }
+
+  html+='<div style="border-top:1px solid #a3c1d033;'+
+   'padding-top:12px;margin-top:13px">'+
+   row051E("🌱 整體成長",percent.toFixed(3)+"%")+
+   meter051E(percent,"#89c8e4")+
+   row051E("🐾 本階段成長",(data.fraction*100).toFixed(2)+"%")+
+   meter051E(data.fraction*100,"#dfc584")+
+   row051E("成長效率",data.next?
+    (growth051E.rate*100).toFixed(0)+"%":"已達上限")+
+   '</div>';
+
+  if(data.next){
+   const remaining=Math.max(0,
+    data.next.hour*3600-growth051E.development);
+
+   html+=row051E("下一階段",data.next.name);
+
+   html+=row051E("預計剩餘陪伴時間",
+    formatDuration051E(remaining/Math.max(.01,growth051E.rate)));
+  }
+
+  html+='<div style="border-top:1px solid #a3c1d033;'+
+   'padding-top:12px;margin-top:13px;color:#e8d8b0;'+
+   'font-size:14px">生活狀況</div>';
+
+  const stats=[
+   ["health","❤️ 健康","#de8880"],
+   ["energy","⚡ 精力","#e1c369"],
+   ["happiness","😊 快樂","#83cfa1"],
+   ["loneliness","🥺 孤獨","#ac9dd6"]
+  ];
+
+  for(const [key,label,color] of stats){
+   const value=metric051E(key);
+
+   html+=row051E(label,value===null?
+    "未接駁":Math.round(value)+"%");
+
+   if(value!==null)html+=meter051E(value,color);
+  }
+
+  if(growth051E.error){
+   html+='<div style="color:#efb090;font-size:11px;'+
+    'margin-top:10px">'+growth051E.error+'</div>';
+  }
+
+  if(growth051E.shapeWarning){
+   html+='<div style="color:#e6c895;font-size:11px;'+
+    'margin-top:10px">大型體型：專用導航尚未接駁。</div>';
+  }
+
+  content.innerHTML=html;
+ }

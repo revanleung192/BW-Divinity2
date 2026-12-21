@@ -1,0 +1,3 @@
+q=>
+    q!==r&&q.p.tribe===r.p.tribe&&q.reserved&&q.target&&
+    Math.hypot(q.target.x-x,q.target.z-z)<.62

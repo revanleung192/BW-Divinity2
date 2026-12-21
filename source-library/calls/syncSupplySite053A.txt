@@ -1,0 +1,21 @@
+Function: syncSupplySite053A
+File ID: syncSupplySite053A
+Kind: FunctionDeclaration
+Lines: 24575-24614
+Parent: startDivinity
+Bytes: 836
+Parts: 1
+
+Direct call names:
+.hypot
+activeSupply053A
+drawMarker053
+makeSite053A
+refreshSupplyVisual053A
+releaseSite053A
+
+Possible callers by name:
+anonymous_L26267
+dispatch
+restoreSupply053A
+updateSupply053A

@@ -1,0 +1,15 @@
+Function: ball
+File ID: ball__4
+Kind: FunctionDeclaration
+Lines: 7287-7289
+Parent: createWildlifeBuilder049
+Bytes: 92
+Parts: 1
+
+Direct call names:
+shape
+
+Possible callers by name:
+create
+makeReactionRig047
+uprightModel

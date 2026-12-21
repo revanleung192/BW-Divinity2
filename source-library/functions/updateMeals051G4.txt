@@ -1,0 +1,48 @@
+function updateMeals051G4(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0)return;
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+
+  if(!meals051G4.initialized||
+     meals051G4.records.size!==civ051.people.length||
+     civ051.people.some(p=>!meals051G4.records.has(p))){
+   syncMeals051G4();
+  }
+
+  const day=mealDay051G4();
+  const h=hour051();
+  const step=Math.min(.2,dt);
+
+  if(meals051G4.day!==day){
+   meals051G4.day=day;
+   meals051G4.stats=[mealStats051G4(),mealStats051G4()];
+  }
+
+  meals051G4.clock+=step;
+  meals051G4.routeBudget=2;
+
+  for(const r of meals051G4.records.values()){
+   try{
+    updateOneMeal051G4(r,step,h,day);
+   }catch(e){
+    meals051G4.error=String(e.message||e);
+
+    if(r.held){
+     r.mode="eat";
+     r.route=[];
+     r.target=null;
+     r.clock=0;
+    }else{
+     clearMeal051G4(r);
+     r.retry=5;
+    }
+
+    console.warn("Daily Meals",e);
+   }
+  }
+
+  if(meals051G4.refresh){
+   meals051G4.refresh=false;
+   refreshStore051D();
+  }
+ }

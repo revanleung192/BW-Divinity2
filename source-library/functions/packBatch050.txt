@@ -1,0 +1,10 @@
+function packBatch050(batch){
+  const count=batch.count;
+  return {
+   count,
+   matrix:Array.from(
+    batch.instanceMatrix.array.subarray(0,count*16),
+    n=>Number(n.toFixed(6))
+   )
+  };
+ }

@@ -1,0 +1,13 @@
+Function: has
+File ID: has
+Kind: FunctionDeclaration
+Lines: 24738-24741
+Parent: busy077RC2
+Bytes: 110
+Parts: 1
+
+Direct call names:
+.some
+
+Possible callers by name:
+busy077RC2

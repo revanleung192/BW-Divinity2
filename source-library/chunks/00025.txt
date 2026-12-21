@@ -1,0 +1,182 @@
+ness=Math.max(0,mind.happiness-7);
+   setSpiritAction("alert","警戒四周",5);
+  }
+ }
+
+ function chooseSpiritAction(){
+  const hour=state.time%24;
+  const day=Math.floor(state.time/24);
+  const night=hour>=19||hour<5;
+  const home=villages[0];
+
+  if(mind.energy<19){
+   setSpiritAction("rest","坐下休息",15+Math.random()*12);
+   return;
+  }
+
+  if(hour>=6&&hour<9&&mind.lastMorning!==day){
+   mind.lastMorning=day;
+   setSpiritAction("stretch","晨間伸展",3.8);
+   return;
+  }
+
+  if(night&&mind.lastHowl!==day&&Math.random()<.42){
+   mind.lastHowl=day;
+   setSpiritAction("howl","仰天長嗥",3.5);
+   particles(beast.x,beast.g.position.y+3.8,beast.z,0x9deaff,25);
+   notify("🌙 月影狼仰天長嗥");
+   return;
+  }
+
+  if(night&&mind.energy<73&&Math.random()<.68){
+   setSpiritAction("rest","夜間休息",14+Math.random()*14);
+   return;
+  }
+
+  if(dist(beast,home)>37||
+     (hour>=17&&hour<20&&dist(beast,home)>14)){
+   setSpiritAction("travel","返回村莊",24,{
+    x:home.x+5,z:home.z+3
+   });
+   return;
+  }
+
+  const people=agents.filter(a=>
+    a.type==="human"&&dist(a,beast)<25);
+  const fields=farms.filter(f=>dist(f,beast)<25);
+  const trees=nearby(beast.x,beast.z,14).filter(o=>o.type==="tree");
+  const r=Math.random();
+
+  if((r<.23||mind.loneliness>65)&&people.length){
+   const person=people[Math.floor(Math.random()*people.length)];
+   const angle=Math.atan2(beast.x-person.x,beast.z-person.z);
+   setSpiritAction("travel","探望村民",13,{
+    x:person.x+Math.sin(angle)*2.7,
+    z:person.z+Math.cos(angle)*2.7
+   });
+   return;
+  }
+
+  if(r<.39&&fields.length){
+   const f=fields[Math.floor(Math.random()*fields.length)];
+   setSpiritAction("travel","視察農田",13,{x:f.x,z:f.z+3.7});
+   return;
+  }
+
+  if(r<.51&&trees.length){
+   const tr=trees[Math.floor(Math.random()*trees.length)];
+   setSpiritAction("travel","探索森林",12,{x:tr.x+3.5,z:tr.z});
+   return;
+  }
+
+  if(r<.64){
+   setSpiritAction("observe","觀察四周",4+Math.random()*5);
+   return;
+  }
+
+  if(r<.72){
+   setSpiritAction("stretch","伸展身體",3.5);
+   return;
+  }
+
+  setSpiritAction("explore","自由探索",8+Math.random()*11);
+ }
+
+ function updateSpirit(dt){
+  mind.remaining-=dt;
+  mind.attention+=dt;
+
+  const resting=mind.action==="rest";
+  const moving=beast.path.length>0&&!resting;
+
+  mind.energy=clamp(mind.energy+
+    dt*(resting?3.9:moving?-.43:-.115),0,100);
+
+  mind.loneliness=clamp(mind.loneliness+
+    dt*(mind.attention>35?.073:.009),0,100);
+
+  if(agents.some(a=>a.type==="human"&&dist(a,beast)<4)){
+   mind.loneliness=Math.max(0,mind.loneliness-dt*.31);
+   mind.happiness=Math.min(100,mind.happiness+dt*.12);
+  }
+
+  mind.happiness=clamp(mind.happiness-
+   dt*(mind.loneliness>65?.13:.012),0,100);
+
+  if(mind.remaining<=0)chooseSpiritAction();
+
+  if(mind.action==="explore"){
+   updateAgent(beast,dt);
+  }else if(mind.action==="travel"){
+   if(beast.path.length){
+    updateAgent(beast,dt);
+   }else{
+    const label=mind.label;
+    setSpiritAction("observe",label,3+Math.random()*5);
+   }
+  }
+
+  beast.animation.update(dt);
+ }
+
+
+
+
+
+
+// ==========================================
+// DEBUG VISUALIZATION
+// ==========================================
+
+const debugGroup=new THREE.Group();
+
+scene.add(debugGroup);
+
+const circleGeo=new THREE.RingGeometry(
+ .975,1,24
+);
+
+const debugRed=new THREE.MeshBasicMaterial({
+ color:0xff604c,
+ transparent:true,
+ opacity:.75,
+ side:THREE.DoubleSide
+});
+
+const debugGreen=new THREE.MeshBasicMaterial({
+ color:0x63ff98,
+ side:THREE.DoubleSide
+});
+
+const debugRings=[];
+
+function debugRing(x,y,z,r,mat){
+
+ const m=new THREE.Mesh(circleGeo,mat);
+
+ m.position.set(x,y+.14,z);
+ m.rotation.x=-Math.PI/2;
+ m.scale.setScalar(r);
+
+ debugGroup.add(m);
+
+ debugRings.push(m);
+}
+
+for(const o of obstacles){
+
+ debugRing(
+  o.x,terrain(o.x,o.z),o.z,o.r,debugRed
+ );
+}
+
+const beastRing=new THREE.Mesh(
+ circleGeo,debugGreen
+);
+
+beastRing.rotation.x=-Math.PI/2;
+beastRing.scale.setScalar(beast.radius);
+
+debugGroup.add(beastRing);
+
+const debugPath=new 

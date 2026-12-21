@@ -1,0 +1,25 @@
+function homeKeys071(){
+ const player=center070();
+ const rival=villages.find(v=>v.faction==="enemy");
+ const map=new Map();
+ let active=[];
+ try{
+  if(Array.isArray(home051G3.houses))active=home051G3.houses;
+ }catch(e){}
+ const raw=Array.isArray(house.registered051G3)?
+  house.registered051G3:[];
+ const records=active.length?active:raw;
+ for(const h of records){
+  if(!h||!Number.isFinite(h.x)||!Number.isFinite(h.z))continue;
+  if(h.tribe!=null&&h.tribe!==0)continue;
+  if(h.tribe==null&&rival&&
+     Math.hypot(h.x-rival.x,h.z-rival.z)<
+     Math.hypot(h.x-player.x,h.z-player.z))continue;
+  if(h.destroyed||h.removed||h.completed===false||
+     h.underConstruction===true)continue;
+  if(h.g&&h.g.parent===null)continue;
+  const key=Math.round(h.x*100)+":"+Math.round(h.z*100);
+  map.set(key,{x:h.x,z:h.z});
+ }
+ return map;
+}

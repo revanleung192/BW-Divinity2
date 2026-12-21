@@ -1,0 +1,3 @@
+function location(q){
+  return q?" ("+q.x.toFixed(1)+", "+q.z.toFixed(1)+")":"";
+ }

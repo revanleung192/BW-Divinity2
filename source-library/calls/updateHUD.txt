@@ -1,0 +1,25 @@
+Function: updateHUD
+File ID: updateHUD
+Kind: FunctionDeclaration
+Lines: 4969-5036
+Parent: startDivinity
+Bytes: 1840
+Parts: 1
+
+Direct call names:
+$
+.filter
+.find
+.floor
+.padStart
+.round
+.toFixed
+String
+spiritMood
+terrain
+updateFarmHUD
+
+Possible callers by name:
+animate
+applyWorld050
+startDivinity

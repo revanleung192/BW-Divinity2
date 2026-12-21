@@ -1,0 +1,51 @@
+Function: hour051
+File ID: hour051
+Kind: FunctionDeclaration
+Lines: 9461-9463
+Parent: startDivinity
+Bytes: 64
+Parts: 1
+
+Direct call names:
+Number
+
+Possible callers by name:
+adjustWork055C
+adultUpdate056B
+advanceCalendar054B
+anonymous_L21212
+apply077RC2
+assignIndustry051C
+assignLabor051B
+assignWorker051A
+balanceResidents053C
+currentNight051G3
+eligibleBuilder053B
+eligibleFaith052C
+emotionTime052
+finishHouse053C
+finishMeal051G4
+householdTick054B
+initializeLife054B
+leisureAvailable051G5
+mealNight051G4
+nativeRestore100B05
+quotaUpdate056A
+render
+renderHome051G3
+renderOwnCivilization051A
+restoreEmotions052
+restoreGenerations054B
+startDivinity
+suitableCarrier053A
+timeEconomy055C
+tryVisit052D
+updateCivilization051
+updateEmotions052
+updateHome051G3
+updateLegacy054H
+updateLeisure051G5
+updateLights051G3
+updateMeals051G4
+updateNewLife054E
+updateVisit052D

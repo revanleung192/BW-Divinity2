@@ -1,0 +1,8 @@
+function uiNode052A(tag,css,text){
+  const el=document.createElement(tag);
+
+  if(css)el.style.cssText=css;
+  if(text!==undefined)el.textContent=String(text);
+
+  return el;
+ }

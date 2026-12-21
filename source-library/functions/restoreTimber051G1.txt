@@ -1,0 +1,40 @@
+function restoreTimber051G1(data){
+  validateTimber051G1(data);
+  undoTreeDisplay051G1();
+
+  for(const a of Array.from(timber051G1.active.values())){
+   releaseTimber051G1(a);
+  }
+
+  for(const v of timber051G1.visuals.values()){
+   timberRoot051G1.remove(v.stump);
+  }
+
+  timber051G1.visuals.clear();
+  timber051G1.cut.clear();
+  timber051G1.index=null;
+  timber051G1.produced=data?.produced||0;
+  timber051G1.fallback=0;
+  timber051G1.error="";
+
+  if(!data)return;
+
+  const trees=new Map(
+   obstacles.filter(o=>o.type==="tree").map(o=>[treeKey051B(o),o])
+  );
+
+  for(const r of data.cut){
+   const key=treeKey051B(r);
+   const o=trees.get(key);
+   if(!o)continue;
+
+   const parts=treeParts051G1(o);
+   if(!parts){
+    timber051G1.fallback++;
+    continue;
+   }
+
+   timber051G1.cut.set(key,{...r});
+   bindVisual051G1(o,r,parts);
+  }
+ }

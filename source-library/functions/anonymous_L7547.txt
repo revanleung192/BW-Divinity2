@@ -1,0 +1,6 @@
+(ear,i)=>{
+  const s=i===0?-1:1;
+  ear.rotation.x=.085*Math.sin(phase+i)+
+   (panic&&k==="rabbit"?-.36:0);
+  ear.rotation.z=s*(.066*Math.sin(phase*.78+i));
+ }

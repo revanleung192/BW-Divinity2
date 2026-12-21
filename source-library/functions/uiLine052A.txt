@@ -1,0 +1,11 @@
+function uiLine052A(parent,label,value){
+  const row=uiNode052A("div",
+   "display:flex;justify-content:space-between;align-items:center;gap:8px;margin:7px 0;font-size:12px;line-height:1.5"
+  );
+
+  const a=uiNode052A("span","color:#c6d9c1",label);
+  const b=uiNode052A("span","color:#ead5a3;text-align:right;overflow-wrap:anywhere",value);
+
+  row.append(a,b);
+  parent.appendChild(row);
+ }

@@ -1,0 +1,5 @@
+h=>{
+      const x=h.x+Math.sin(h.angle)*3.5;
+      const z=h.z+Math.cos(h.angle)*3.5;
+      return Math.abs(x-p.x)<4.5&&Math.abs(z-p.z)<3.8;
+    }

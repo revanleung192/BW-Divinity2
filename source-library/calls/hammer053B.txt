@@ -1,0 +1,13 @@
+Function: hammer053B
+File ID: hammer053B
+Kind: FunctionDeclaration
+Lines: 26697-26717
+Parent: startDivinity
+Bytes: 387
+Parts: 1
+
+Direct call names:
+piece
+
+Possible callers by name:
+updateBuilder053B

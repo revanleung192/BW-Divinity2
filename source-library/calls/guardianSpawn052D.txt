@@ -1,0 +1,17 @@
+Function: guardianSpawn052D
+File ID: guardianSpawn052D
+Kind: FunctionDeclaration
+Lines: 22503-22518
+Parent: startDivinity
+Bytes: 337
+Parts: 1
+
+Direct call names:
+.cos
+.sin
+guardianClear052D
+
+Possible callers by name:
+createRival052D
+restoreSacred052D
+updateGuardian052D

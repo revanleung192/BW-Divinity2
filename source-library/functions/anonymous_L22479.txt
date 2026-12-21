@@ -1,0 +1,3 @@
+v=>v!==home&&
+   Number.isFinite(v.x)&&Number.isFinite(v.z)&&
+   Math.hypot(v.x+48,v.z-32)>12

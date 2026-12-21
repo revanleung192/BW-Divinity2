@@ -1,0 +1,13 @@
+Function: dispose
+File ID: dispose
+Kind: FunctionDeclaration
+Lines: 26632-26636
+Parent: buildHouseStages053B
+Bytes: 112
+Parts: 1
+
+Direct call names:
+.dispose
+.values
+
+Possible callers by name:

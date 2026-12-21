@@ -1,0 +1,19 @@
+Function: controls077RC3
+File ID: controls077RC3
+Kind: FunctionDeclaration
+Lines: 24871-24886
+Parent: startDivinity
+Bytes: 567
+Parts: 1
+
+Direct call names:
+.every
+.isArray
+.reduce
+.slice
+count077RC2
+people077RC2
+
+Possible callers by name:
+click077RC3
+draw077RC2

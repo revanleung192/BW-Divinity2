@@ -1,0 +1,160 @@
+ion memories(title,list,limit){
+   section(details,title+" · "+list.length);
+
+   if(!list.length){
+    const tip=document.createElement("div");
+    tip.style.cssText="font-size:12px;color:#a9c4ac";
+    tip.textContent="尚未有相關記憶。";
+    details.appendChild(tip);
+    return;
+   }
+
+   for(const m of list.slice(0,limit)){
+    const box=document.createElement("div");
+    box.style.cssText="padding:9px 10px;background:#0c231a88;border-left:2px solid #bca56e88;margin:8px 0;border-radius:5px;font-size:12px;line-height:1.7";
+
+    const time=document.createElement("div");
+    time.style.color="#a9bea4";
+
+    const hh=String(Math.floor(m.minute/60)).padStart(2,"0");
+    const mm=String(m.minute%60).padStart(2,"0");
+
+    time.textContent=(m.relative?"情緒紀元 ":"遊戲日序 ")+m.day+
+     " · "+hh+":"+mm;
+
+    const text=document.createElement("div");
+    text.style.color="#ecdcbb";
+    text.textContent=m.text;
+
+    const effects=document.createElement("div");
+    effects.style.cssText="color:#9bcab5;font-size:11px";
+
+    effects.textContent=m.changes.map((n,i)=>
+     Math.abs(n)>=.1?emotion052.labels[i]+
+      (n>0?"+":"")+n:""
+    ).filter(Boolean).join(" · ");
+
+    box.append(time,text,effects);
+    details.appendChild(box);
+   }
+  }
+
+  memories("⭐ 重要記憶",r.important,5);
+  memories("📖 日常記憶",r.daily,6);
+
+  if(emotion052.error){
+   const warning=document.createElement("div");
+   warning.style.cssText="font-size:11px;color:#efb18e;line-height:1.7;margin-top:10px";
+   warning.textContent="情緒系統提示："+emotion052.error;
+   details.appendChild(warning);
+  }
+ }
+
+ syncEmotion052();
+
+
+// DIVINITY_DIVINE_INFLUENCE_052A
+
+ const influence052A={
+  time:0,
+  hover:null,
+  dwell:0,
+  reacted:false,
+  cooldown:new Map(),
+  icons:new Map(),
+  textures:new Map(),
+  gifts:new WeakMap(),
+  error:"",
+  tab:0,
+  memoryType:"important",
+  page:0,
+  selectedId:null,
+  nav:null,
+  openSections:new Set(),
+  cuts:[],
+  lastPerson:null
+ };
+
+ const iconRoot052A=new THREE.Group();
+ iconRoot052A.name="Villager reactions 052A";
+ scene.add(iconRoot052A);
+
+ function reactionTexture052A(icon){
+  if(influence052A.textures.has(icon)){
+   return influence052A.textures.get(icon);
+  }
+
+  const canvas=document.createElement("canvas");
+  canvas.width=128;
+  canvas.height=128;
+
+  const ctx=canvas.getContext("2d");
+
+  ctx.fillStyle="rgba(15,35,29,.87)";
+  ctx.beginPath();
+  ctx.arc(64,60,47,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.lineWidth=3;
+  ctx.strokeStyle="rgba(240,213,150,.8)";
+  ctx.stroke();
+
+  ctx.fillStyle="#ffe7ae";
+  ctx.font='55px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.fillText(icon,64,62);
+
+  const texture=new THREE.CanvasTexture(canvas);
+
+  if(THREE.SRGBColorSpace)texture.colorSpace=THREE.SRGBColorSpace;
+
+  texture.needsUpdate=true;
+  influence052A.textures.set(icon,texture);
+
+  return texture;
+ }
+
+ function showIcon052A(p,icon,duration=1.8){
+  if(!p||p.tribe!==0||!p.agent)return;
+
+  let entry=influence052A.icons.get(p);
+
+  if(!entry){
+   const mat=new THREE.SpriteMaterial({
+    transparent:true,
+    depthWrite:false,
+    depthTest:true,
+    toneMapped:false,
+    map:reactionTexture052A(icon)
+   });
+
+   const sprite=new THREE.Sprite(mat);
+   sprite.scale.setScalar(.89);
+   sprite.visible=false;
+
+   iconRoot052A.add(sprite);
+
+   entry={sprite,until:0,start:0,duration:0};
+   influence052A.icons.set(p,entry);
+  }
+
+  const now=influence052A.time;
+
+  entry.sprite.material.map=reactionTexture052A(icon);
+  entry.sprite.material.needsUpdate=true;
+  entry.start=now;
+  entry.duration=duration;
+  entry.until=now+duration;
+ }
+
+ function reactionAllowed052A(p){
+  if(!p||p.tribe!==0)return false;
+
+  const a=p.agent;
+  if(!a||a.type!=="human"||!a.g.visible||
+     a.grabbed046||a.recovering047||a.sleeping051G3||
+     (Number.isFinite(a.health)&&a.health<=0))return false;
+
+  const home=homeRecord051G3(p);
+  if(home?.inside||home?.hold)return fal

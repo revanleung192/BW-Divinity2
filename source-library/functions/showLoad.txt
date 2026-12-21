@@ -1,0 +1,37 @@
+function showLoad(index,percent){
+
+ const container=
+  document.getElementById("loadSteps");
+
+ container.innerHTML=loadingSteps.map(
+  (name,i)=>{
+
+   const icon=
+    i<index?"✅":
+    i===index?"⏳":"⬜";
+
+   const cls=
+    i<index?"done":
+    i===index?"current":"";
+
+   return `<div class="loadStep ${cls}">
+    ${icon}　${name}
+   </div>`;
+  }
+ ).join("");
+
+ document.getElementById(
+  "loadProgress"
+ ).style.width=percent+"%";
+
+ document.getElementById(
+  "loadPercent"
+ ).textContent=percent+"%";
+
+ document.getElementById(
+  "loadingText"
+ ).textContent=
+ index<loadingSteps.length?
+ "正在"+loadingSteps[index]+"……":
+ "世界已準備完成！";
+}

@@ -1,0 +1,7 @@
+e=>{
+   ui.mouse={clientX:e.clientX,clientY:e.clientY};
+   if(!raf)raf=requestAnimationFrame(()=>{
+    raf=0;
+    try{updatePreview()}catch(e){say(e.message)}
+   });
+  }

@@ -1,0 +1,16 @@
+Function: startLeisure051G5
+File ID: startLeisure051G5
+Kind: FunctionDeclaration
+Lines: 17451-17467
+Parent: startDivinity
+Bytes: 256
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+startChat051G5
+startRest051G5
+startShade051G5
+startWalk051G5
+tryVisit052D

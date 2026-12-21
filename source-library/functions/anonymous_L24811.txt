@@ -1,0 +1,2 @@
+p=>
+  p&&p.tribe===0&&p.alive!==false&&p.dead!==true

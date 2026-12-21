@@ -1,0 +1,11 @@
+Function: anonymous_L20245
+File ID: anonymous_L20245
+Kind: ArrowFunctionExpression
+Lines: 20245-20249
+Parent: renderLife051G
+Bytes: 172
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

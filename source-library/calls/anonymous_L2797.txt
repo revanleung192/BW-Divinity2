@@ -1,0 +1,14 @@
+Function: anonymous_L2797
+File ID: anonymous_L2797
+Kind: ArrowFunctionExpression
+Lines: 2797-2799
+Parent: chooseTarget
+Bytes: 107
+Parts: 1
+
+Direct call names:
+.cos
+.hypot
+.sin
+
+Possible callers by name:

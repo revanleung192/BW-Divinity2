@@ -1,0 +1,14 @@
+Function: setJob055C
+File ID: setJob055C
+Kind: FunctionDeclaration
+Lines: 33784-33794
+Parent: startDivinity
+Bytes: 265
+Parts: 1
+
+Direct call names:
+.isInteger
+
+Possible callers by name:
+adjustWork055C
+quotaUpdate056A

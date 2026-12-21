@@ -1,0 +1,33 @@
+Function: owner051A
+File ID: owner051A
+Kind: FunctionDeclaration
+Lines: 11010-11018
+Parent: startDivinity
+Bytes: 207
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:
+anonymous_L11201
+anonymous_L11438
+anonymous_L12175
+anonymous_L12228
+anonymous_L12505
+anonymous_L12849
+anonymous_L13194
+anonymous_L14840
+anonymous_L17754
+anonymous_L24721
+anonymous_L24723
+calculateForest051G2
+findWoodWork051B
+ownFarm051B
+planar058
+plot061
+startWalk051G5
+suitable051C
+updateIndustryWorker051C
+wfOverview
+wfPositions

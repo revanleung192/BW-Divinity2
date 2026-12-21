@@ -1,0 +1,22 @@
+function hideHome051G3(r){
+  const p=r.p,a=p.agent;
+
+  if(!r.inside){
+   r.wasVisible=a.g.visible;
+  }
+
+  r.inside=true;
+  r.mode="sleep";
+  r.target=null;
+  r.hold=false;
+  a.path=[];
+  a.target=null;
+  a.wait=0;
+  a.g.visible=false;
+  a.sleeping051G3=true;
+  p.badge.visible=false;
+  p.activity="在住宅內睡眠";
+
+  const equip=labor051B.equipment.get(p);
+  if(equip?.root)equip.root.visible=false;
+ }

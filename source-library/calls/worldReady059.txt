@@ -1,0 +1,17 @@
+Function: worldReady059
+File ID: worldReady059
+Kind: FunctionDeclaration
+Lines: 27652-27667
+Parent: startDivinity
+Bytes: 543
+Parts: 1
+
+Direct call names:
+.isArray
+centerVillage059
+
+Possible callers by name:
+boot061
+bootInstant059
+spawnInstant059
+tryStart

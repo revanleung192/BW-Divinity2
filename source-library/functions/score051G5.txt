@@ -1,0 +1,3 @@
+function score051G5(a,b){
+  return leisure051G5.bonds.get(bondKey051G5(a,b))?.value||0;
+ }

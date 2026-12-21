@@ -1,0 +1,12 @@
+function recordNewLife054E(tribe,message,parents=[]){
+  const w=lifeWorld054E();
+  const g=getGeneration054B();
+
+  w.history.push({
+   tribe,day:g.day,message:String(message).slice(0,240)
+  });
+
+  if(w.history.length>160)w.history.shift();
+
+  eventLife054B(tribe,message,parents,true);
+ }

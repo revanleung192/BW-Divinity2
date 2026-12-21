@@ -1,0 +1,15 @@
+Function: anonymous_L9310
+File ID: anonymous_L9310
+Kind: ArrowFunctionExpression
+Lines: 9310-9326
+Parent: startDivinity
+Bytes: 348
+Parts: 1
+
+Direct call names:
+.preventDefault
+.stopImmediatePropagation
+closeMemory050
+openMemory050
+
+Possible callers by name:

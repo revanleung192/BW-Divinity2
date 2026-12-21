@@ -1,0 +1,16 @@
+function showHome051G3(r){
+  const p=r.p,a=p.agent;
+
+  if(r.inside||a.sleeping051G3){
+   a.g.visible=r.wasVisible!==false;
+   a.sleeping051G3=false;
+
+   if(!unavailable051G3(a)){
+    a.g.position.set(a.x,terrain(a.x,a.z),a.z);
+    a.animation?.sync?.();
+   }
+  }
+
+  r.inside=false;
+  r.hold=false;
+ }

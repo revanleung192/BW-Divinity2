@@ -1,0 +1,14 @@
+Function: onclick
+File ID: onclick__21
+Kind: ArrowFunctionExpression
+Lines: 34789-34799
+Parent: overviewEconomy055C
+Bytes: 355
+Parts: 1
+
+Direct call names:
+notify
+quotaOpen056A
+quotaState056A
+
+Possible callers by name:

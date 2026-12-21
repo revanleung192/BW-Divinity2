@@ -1,0 +1,10 @@
+(a,i)=>{
+   const s=d.wildlife.animals[i];
+   applyNumeric050(a,s.values,animalKeys050);
+   a.mode=s.mode;
+   a.held=false;
+   a.air=false;
+   a.g.position.set(...s.position);
+   a.g.rotation.set(...s.rotation);
+   a.g.visible=true;
+  }

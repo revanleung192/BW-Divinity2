@@ -1,0 +1,4 @@
+function mealAgentBusy051G4(a){
+  const r=meals051G4.byAgent.get(a);
+  return !!r&&r.mode!=="idle";
+ }

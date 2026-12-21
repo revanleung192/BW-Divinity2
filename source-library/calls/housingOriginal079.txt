@@ -1,0 +1,19 @@
+Function: housingOriginal079
+File ID: housingOriginal079
+Kind: FunctionDeclaration
+Lines: 24942-24976
+Parent: startDivinity
+Bytes: 1660
+Parts: 1
+
+Direct call names:
+.ceil
+.isFinite
+.max
+.min
+.toFixed
+Number
+housingDemand053
+
+Possible callers by name:
+housingPanel078D4

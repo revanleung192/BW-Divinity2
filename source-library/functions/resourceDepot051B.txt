@@ -1,0 +1,3 @@
+function resourceDepot051B(tribe,item){
+return storage051D.sites[tribe]||null;
+}

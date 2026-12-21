@@ -1,0 +1,30 @@
+function ledgerObserve055E(e,tribe,day){
+  if(!e||!e.initialized||!Number.isSafeInteger(day))return null;
+  const base=e.baseline[tribe];
+  if(!base)return null;
+  const resources=resourceEconomy055C(tribe);
+  if(!["food","wood","stone"].every(k=>
+    Number.isFinite(resources[k])&&resources[k]>=0))return null;
+  if(!e.ledger055E)e.ledger055E=[null,null];
+  let r=e.ledger055E[tribe];
+  if(!r||r.day!==day){
+    r=ledgerEmpty055E(day,base,true);
+    e.ledger055E[tribe]=r;
+  }
+  const served=e.daily[tribe].served;
+  if(!Number.isSafeInteger(served)||served<r.served){
+    r=ledgerEmpty055E(day,base,true);
+    e.ledger055E[tribe]=r;
+  }
+  const meals=Math.max(0,served-r.served);
+  for(const key of ["food","wood","stone"]){
+    const change=resources[key]-r.previous[key]+
+      (key==="food"?meals:0);
+    if(change>0)r.incoming[key]+=change;
+    if(change<0)r.outgoing[key]-=change;
+    r.previous[key]=resources[key];
+  }
+  r.served=served;
+  r.samples++;
+  return r;
+}

@@ -1,0 +1,33 @@
+ntinue;
+
+   const list=children.filter(c=>c.family===r.family);
+
+   info(tree,
+    "家庭 "+r.family+
+    "\n"+lifeName054B(parents.father)+" ❤️ "+
+    lifeName054B(parents.mother)+
+    (list.length?"\n└ "+list.map(c=>
+     c.name+"（"+childAge054E(c)+" 歲）"
+    ).join("\n└ "):"\n暫時沒有子女")
+   );
+  }
+
+  if(!married.length)info(tree,"等待第一個家庭成立。");
+
+  root.appendChild(tree);
+
+  const history=section("📜 出生及成長歷史","history");
+  const events=w.history.filter(e=>e.tribe===0).slice(-30).reverse();
+
+  for(const event of events){
+   info(history,dateLife054B(event.day)+"\n"+event.message);
+  }
+
+  if(!events.length)info(history,"尚未有出生及成長事件。");
+
+  root.appendChild(history);
+
+  if(w.error)info(root,"人口系統提示："+w.error,"#ef9e7f");
+
+  nodes.push(root);
+ }

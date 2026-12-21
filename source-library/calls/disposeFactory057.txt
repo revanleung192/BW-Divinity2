@@ -1,0 +1,17 @@
+Function: disposeFactory057
+File ID: disposeFactory057
+Kind: FunctionDeclaration
+Lines: 27019-27028
+Parent: startDivinity
+Bytes: 315
+Parts: 1
+
+Direct call names:
+.clear
+.dispose
+.remove
+.values
+
+Possible callers by name:
+resetIndustry057
+updateIndustry057

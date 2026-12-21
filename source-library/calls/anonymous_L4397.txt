@@ -1,0 +1,12 @@
+Function: anonymous_L4397
+File ID: anonymous_L4397
+Kind: ArrowFunctionExpression
+Lines: 4397-4397
+Parent: updateSpirit
+Bytes: 36
+Parts: 1
+
+Direct call names:
+dist
+
+Possible callers by name:

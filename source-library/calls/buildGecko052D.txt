@@ -1,0 +1,20 @@
+Function: buildGecko052D
+File ID: buildGecko052D
+Kind: FunctionDeclaration
+Lines: 21979-22176
+Parent: startDivinity
+Bytes: 4741
+Parts: 2
+
+Direct call names:
+.add
+.floor
+.push
+.set
+.sin
+buildFlatTail052E
+group
+part
+
+Possible callers by name:
+createRival052D

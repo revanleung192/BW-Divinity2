@@ -1,0 +1,22 @@
+Function: mesh
+File ID: mesh
+Kind: FunctionDeclaration
+Lines: 785-797
+Parent: startDivinity
+Bytes: 207
+Parts: 1
+
+Direct call names:
+.add
+.set
+material
+
+Possible callers by name:
+ball
+box
+createGodHand
+cyl
+ell
+house
+startDivinity
+temple

@@ -1,0 +1,25 @@
+Function: makeFall048
+File ID: makeFall048
+Kind: FunctionDeclaration
+Lines: 6748-6848
+Parent: startDivinity
+Bytes: 2716
+Parts: 1
+
+Direct call names:
+.abs
+.add
+.atan2
+.cos
+.isFinite
+.push
+.set
+.sin
+box048
+bridgeNear048
+object048
+random048
+terrain
+
+Possible callers by name:
+startDivinity

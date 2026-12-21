@@ -1,0 +1,13 @@
+Function: reserve
+File ID: reserve
+Kind: FunctionDeclaration
+Lines: 25623-25626
+Parent: extensionB05
+Bytes: 144
+Parts: 1
+
+Direct call names:
+.isFinite
+.set
+
+Possible callers by name:

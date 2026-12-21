@@ -1,0 +1,20 @@
+Function: finishForest051G2
+File ID: finishForest051G2
+Kind: FunctionDeclaration
+Lines: 15113-15140
+Parent: startDivinity
+Bytes: 676
+Parts: 1
+
+Direct call names:
+.delete
+.includes
+.remove
+.set
+busyTree051G1
+particles
+terrain
+treeKey051B
+
+Possible callers by name:
+updateForest051G2

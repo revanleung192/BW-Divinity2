@@ -1,0 +1,15 @@
+function marker(x,z,r,color){
+
+ ctx.fillStyle=color;
+
+ ctx.beginPath();
+
+ ctx.arc(x+HW,z+HH,r,0,TAU);
+
+ ctx.fill();
+
+ ctx.lineWidth=1;
+ ctx.strokeStyle="#18232a";
+
+ ctx.stroke();
+}

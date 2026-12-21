@@ -1,0 +1,3 @@
+function stage054E(age){
+ return age<3?"嬰兒":age<7?"幼童":age<13?"兒童":age<18?"少年":"成年";
+}

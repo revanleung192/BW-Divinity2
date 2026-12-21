@@ -1,0 +1,47 @@
+function updateGrowth051E(dt){
+  const now=performance.now();
+  const realElapsed=living096?.active?dt:(now-growth051E.previousFrame)/1000;
+
+  growth051E.previousFrame=now;
+
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     !Number.isFinite(realElapsed)||
+     realElapsed<=0||realElapsed>1.5)return;
+
+  if(typeof memory050!=="undefined"&&memory050.open)return;
+
+  const elapsed=Math.min(.5,realElapsed);
+
+  growth051E.rate=rate051E();
+  growth051E.age+=elapsed;
+
+  growth051E.development=Math.min(
+   432000,
+   growth051E.development+elapsed*growth051E.rate
+  );
+
+  growth051E.scaleTimer+=elapsed;
+  growth051E.uiTimer+=elapsed;
+
+  if(growth051E.scaleTimer>=.5){
+   growth051E.scaleTimer=0;
+
+   if(growth051E.ready)applyScale051E();
+
+   const data=growthAt051E(growth051E.development);
+
+   if(data.index>growth051E.lastStage){
+    growth051E.lastStage=data.index;
+
+    if(typeof notify==="function"){
+     notify("🐺 月影狼已成長至「"+data.stage.name+"」！");
+    }
+   }
+  }
+
+  if(growth051E.panelOpen&&growth051E.uiTimer>=.5){
+   growth051E.uiTimer=0;
+   renderGrowth051E();
+  }
+ }

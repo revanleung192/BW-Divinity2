@@ -1,0 +1,12 @@
+Function: buildModelSystem
+File ID: buildModelSystem
+Kind: FunctionDeclaration
+Lines: 2097-2423
+Parent: startDivinity
+Bytes: 10546
+Parts: 3
+
+Direct call names:
+
+Possible callers by name:
+startDivinity

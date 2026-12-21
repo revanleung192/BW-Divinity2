@@ -1,0 +1,6 @@
+function packAgent050(a){
+  return {
+   x:a.x,z:a.z,
+   rotation:vector050(a.g.rotation)
+  };
+ }

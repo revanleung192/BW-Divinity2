@@ -1,0 +1,19 @@
+Function: getLegacy054H
+File ID: getLegacy054H
+Kind: FunctionDeclaration
+Lines: 32524-32537
+Parent: startDivinity
+Bytes: 202
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+checkMilestones054H
+independent054H
+legacyEvent054H
+moveIndependent054H
+overviewLegacy054H
+restoreLegacy054H
+snapshotLegacy054H
+updateLegacy054H

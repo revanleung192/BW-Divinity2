@@ -1,0 +1,171 @@
+#ffe2d7";
+  ctx.stroke();
+
+  g.texture=new THREE.CanvasTexture(c);
+  g.texture.colorSpace=THREE.SRGBColorSpace;
+
+  return g.texture;
+ }
+
+ function spawnHeart054B(p,q){
+  const g=getGeneration054B();
+
+  if(p.tribe!==0||g.hearts.length>=8)return;
+
+  const material=new THREE.SpriteMaterial({
+   map:heartTexture054B(),
+   transparent:true,
+   depthWrite:false,
+   opacity:.95
+  });
+
+  const sprite=new THREE.Sprite(material);
+
+  const x=(p.agent.x+q.agent.x)/2;
+  const z=(p.agent.z+q.agent.z)/2;
+
+  sprite.position.set(x,terrain(x,z)+2.12,z);
+  sprite.scale.setScalar(.42);
+  sprite.raycast=()=>{};
+
+  scene.add(sprite);
+
+  g.hearts.push({
+   sprite,age:0,
+   y:sprite.position.y,
+   x:sprite.position.x
+  });
+ }
+
+ function clearHearts054B(){
+  const g=getGeneration054B();
+
+  for(const e of g.hearts){
+   scene.remove(e.sprite);
+   e.sprite.material.dispose();
+  }
+
+  g.hearts.length=0;
+ }
+
+ function updateHearts054B(dt){
+  const g=getGeneration054B();
+
+  for(let i=g.hearts.length-1;i>=0;i--){
+   const e=g.hearts[i];
+
+   e.age+=dt;
+
+   const f=Math.min(1,e.age/2.25);
+
+   e.sprite.position.y=e.y+f*1.15;
+   e.sprite.position.x=e.x+Math.sin(f*4)*.12;
+   e.sprite.material.opacity=.95*(1-f);
+   e.sprite.scale.setScalar(.40+.14*f);
+
+   if(f>=1){
+    scene.remove(e.sprite);
+    e.sprite.material.dispose();
+    g.hearts.splice(i,1);
+   }
+  }
+ }
+
+ // DIVINITY_POPULATION_056B_P1
+function related056BP1(a,b,lookup){
+  if(a===b)return true;
+  function ancestors(id){
+    const result=new Set();
+    let current=[id];
+    for(let depth=0;depth<2;depth++){
+      const next=[];
+      for(const n of current){
+        const life=lookup(n);
+        const origin=life?.origin056B;
+        if(!origin)continue;
+        for(const parent of [origin.mother,origin.father]){
+          if(Number.isSafeInteger(parent)&&parent>=0&&!result.has(parent)){
+            result.add(parent);
+            next.push(parent);
+          }
+        }
+      }
+      current=next;
+    }
+    return result;
+  }
+  const x=ancestors(a),y=ancestors(b);
+  if(x.has(b)||y.has(a))return true;
+  for(const k of x)if(y.has(k))return true;
+  return false;
+}
+
+function kinGuard056BP1(p,q){
+  const g=getGeneration054B();
+  return related056BP1(
+    p.id,q.id,id=>g.people.get(String(id))
+  );
+}
+
+function checkRoster056BP1(list){
+  if(!Array.isArray(list)||list.length>10000)
+    throw Error("人口測試名冊格式無效。");
+  for(let i=0;i<list.length;i++){
+    const p=list[i];
+    if(!p||p.id!==i||![0,1].includes(p.tribe))
+      throw Error("測試名冊身份無效："+i);
+  }
+  return list;
+}
+
+function populationTest056BP1(){
+  const lines=[];
+  let passed=0,failed=0;
+  function test(name,callback){
+    try{
+      callback();
+      lines.push("✓ "+name);passed++;
+    }catch(e){
+      lines.push("✗ "+name+"："+String(e?.message||e));failed++;
+    }
+  }
+  function require(ok,message){
+    if(!ok)throw Error(message);
+  }
+  function reject(fn){
+    let error=null;
+    try{fn()}catch(e){error=e}
+    if(!error)throw Error("錯誤資料未被拒絕");
+    if(error.name!=="Error")throw error;
+  }
+  function clone(v){
+    return typeof structuredClone==="function"?
+      structuredClone(v):JSON.parse(JSON.stringify(v));
+  }
+  try{
+    if(!home051G3.ready||!getGeneration054B().ready||
+      !civ051.people.length)
+      throw Error("文明尚未完成初始化，請稍後再試。");
+
+    const original=civ051.people;
+    const initialLength=original.length;
+    const base=checkRoster056BP1(
+      original.map(p=>({id:p.id,tribe:p.tribe}))
+    );
+    const roster=base.map(p=>({...p}));
+    const id=roster.length;
+    roster.push({id,tribe:0});
+    checkRoster056BP1(roster);
+
+    const meals={
+      version:1,day:0,
+      stats:[mealStats051G4(),mealStats051G4()],
+      people:roster.map(p=>({
+        id:p.id,tribe:p.tribe,served:-1,
+        kind:null,slot:-1,stamp:-1,eatTime:0,
+        lastKind:"",lastHour:-1,lastDay:-1
+      }))
+    };
+    const leisure={
+      version:1,bonds:[],
+      people:roster.map

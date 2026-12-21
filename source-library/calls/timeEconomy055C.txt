@@ -1,0 +1,16 @@
+Function: timeEconomy055C
+File ID: timeEconomy055C
+Kind: FunctionDeclaration
+Lines: 33208-33210
+Parent: startDivinity
+Bytes: 77
+Parts: 1
+
+Direct call names:
+getGeneration054B
+hour051
+
+Possible callers by name:
+adjustWork055C
+restoreEconomy055C
+updateEconomy055C

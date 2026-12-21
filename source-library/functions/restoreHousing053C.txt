@@ -1,0 +1,42 @@
+function restoreHousing053C(data){
+  validateHousing053C(data);
+
+  const previous=snapshotHousing053C();
+
+  for(const e of housing053C.entries.slice()){
+   removeEntry053C(e);
+  }
+
+  housing053C.transferred.clear();
+  housing053C.nativeEffect=new WeakSet();
+
+  try{
+   for(const h of data?.houses||[]){
+    createPermanent053C(h);
+   }
+
+   rebuildNavigation();
+
+  }catch(error){
+   for(const e of housing053C.entries.slice()){
+    removeEntry053C(e);
+   }
+
+   for(const h of previous.houses){
+    createPermanent053C(h);
+   }
+
+   rebuildNavigation();
+   throw error;
+  }
+
+  housing053C.timer=0;
+  housing053C.balanceTimer=0;
+  housing053C.clock=0;
+  housing053C.status=["",""];
+  housing053C.errors=["",""];
+  housing053C.processing=false;
+ refreshInfluence074();
+ 
+settlement053D.force=true;
+}

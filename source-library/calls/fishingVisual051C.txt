@@ -1,0 +1,19 @@
+Function: fishingVisual051C
+File ID: fishingVisual051C
+Kind: FunctionDeclaration
+Lines: 12887-12928
+Parent: startDivinity
+Bytes: 1088
+Parts: 1
+
+Direct call names:
+.add
+.get
+.localToWorld
+.set
+.setAttribute
+.sin
+rock051C
+
+Possible callers by name:
+updateIndustryWorker051C

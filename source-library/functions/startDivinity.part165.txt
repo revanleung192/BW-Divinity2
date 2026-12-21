@@ -1,0 +1,195 @@
+llY,fullZ);
+   m.position.y=baseY;
+
+   if(axis==="y"){
+    m.scale.y=fullY*q;
+    m.position.y=baseY-fullY*(1-q)/2;
+   }else if(axis==="x"){
+    m.scale.x=fullX*q;
+   }else if(axis==="z"){
+    m.scale.z=fullZ*q;
+   }else if(axis==="roof"){
+    m.scale.y=q;
+    m.position.y=2.03+.85*q;
+   }
+  }
+ }
+
+ function dispose(){
+  boxGeo.dispose();
+  roofGeo.dispose();
+  for(const m of materials.values())m.dispose();
+ }
+
+ setProgress(0);
+
+ return {root,setProgress,dispose};
+}
+
+ const build053B={
+  projects:[null,null],
+  jobs:new Map(),
+  errors:["",""],
+  status:["等待材料","等待材料"],
+  timer:0,
+  turn:0,
+  seconds:120
+ };
+
+ const buildRoot053B=new THREE.Group();
+ buildRoot053B.name="Active construction 053B";
+ scene.add(buildRoot053B);
+
+ const hammerGeo053B=new THREE.BoxGeometry(1,1,1);
+
+ const hammerMat053B={
+  wood:new THREE.MeshStandardMaterial({
+   color:0x895632,roughness:.96,flatShading:true
+  }),
+  head:new THREE.MeshStandardMaterial({
+   color:0x707777,roughness:.74,flatShading:true
+  })
+ };
+
+ const dustGeo053B=new THREE.IcosahedronGeometry(.05,0);
+ const dustMat053B=new THREE.MeshStandardMaterial({
+  color:0xd5b085,roughness:1,flatShading:true
+ });
+
+ const dust053B=[];
+
+ function constructionProgress053B(site){
+  if(!site)return 0;
+
+  const pr=build053B.projects[site.tribe];
+
+  return pr&&pr.site===site?
+   Math.max(0,Math.min(100,pr.seconds/build053B.seconds*100)):0;
+ }
+
+ function constructionUsed053B(site){
+  return materialUse053B(constructionProgress053B(site));
+ }
+
+ function lockedBuild053B(tribe){
+  const pr=build053B.projects[tribe];
+  return !!(pr&&pr.seconds>0);
+ }
+
+ function isBuilder053B(p){
+  return !!p&&jobs051[p.job]?.id==="builder";
+ }
+
+ function hammer053B(){
+  const g=new THREE.Group();
+
+  function piece(mat,x,y,z,w,h,d){
+   const m=new THREE.Mesh(
+    hammerGeo053B,hammerMat053B[mat]
+   );
+
+   m.position.set(x,y,z);
+   m.scale.set(w,h,d);
+   m.raycast=()=>{};
+   m.castShadow=true;
+   g.add(m);
+  }
+
+  piece("wood",0,.24,0,.065,.58,.065);
+  piece("head",0,.53,0,.14,.15,.34);
+
+  g.name="Builder hammer";
+  return g;
+ }
+
+ function emitDust053B(j){
+  if(dust053B.length>=28)return;
+
+  const a=j.p.agent;
+  const angle=a.g.rotation.y;
+
+  for(let i=0;i<3;i++){
+   if(dust053B.length>=28)break;
+
+   const m=new THREE.Mesh(dustGeo053B,dustMat053B);
+   const x=a.x+Math.sin(angle)*.70+(Math.random()-.5)*.34;
+   const z=a.z+Math.cos(angle)*.70+(Math.random()-.5)*.34;
+
+   m.position.set(x,terrain(x,z)+.18,z);
+   m.raycast=()=>{};
+
+   buildRoot053B.add(m);
+
+   dust053B.push({
+    m,age:0,
+    dx:(Math.random()-.5)*.45,
+    dz:(Math.random()-.5)*.45,
+    up:.40+Math.random()*.39
+   });
+  }
+ }
+
+ function updateDust053B(dt){
+  for(let i=dust053B.length-1;i>=0;i--){
+   const q=dust053B[i];
+
+   q.age+=dt;
+   q.m.position.x+=q.dx*dt;
+   q.m.position.z+=q.dz*dt;
+   q.m.position.y+=q.up*dt;
+
+   q.m.scale.setScalar(Math.max(.01,1-q.age/.55));
+
+   if(q.age>=.55){
+    buildRoot053B.remove(q.m);
+    dust053B.splice(i,1);
+   }
+  }
+ }
+
+ function destroyBuild053B(tribe){
+  const pr=build053B.projects[tribe];
+
+  if(!pr)return;
+
+  for(const [p,j] of Array.from(build053B.jobs)){
+   if(j.tribe===tribe)stopBuilder053B(p);
+  }
+
+  buildRoot053B.remove(pr.model.root);
+  pr.model.dispose();
+  build053B.projects[tribe]=null;
+ }
+
+ function createBuild053B(site,seconds=0){
+  const tribe=site.tribe;
+  const current=build053B.projects[tribe];
+
+  if(current&&current.site===site)return current;
+
+  destroyBuild053B(tribe);
+
+  const village=villageCenter053(tribe);
+
+  const model=buildHouseStages053B(
+   THREE,Number.isFinite(village.color)?
+    village.color:tribe===0?0x9e583a:0xb36d36
+  );
+
+  model.root.position.set(site.x,terrain(site.x,site.z),site.z);
+  model.root.rotation.y=site.angle;
+
+  buildRoot053B.add(model.root);
+
+  const pr={
+   site,model,seconds,
+   completed:seconds>=build053B.seconds
+  };
+
+  build053B.projects[tribe]=pr;
+  model.setProgress(constructionProgress053B(site));
+
+  site.visualKey="";
+  refreshSupplyVisual053A(site);
+
+  ret

@@ -1,0 +1,10 @@
+function checkRoster056BP1(list){
+  if(!Array.isArray(list)||list.length>10000)
+    throw Error("人口測試名冊格式無效。");
+  for(let i=0;i<list.length;i++){
+    const p=list[i];
+    if(!p||p.id!==i||![0,1].includes(p.tribe))
+      throw Error("測試名冊身份無效："+i);
+  }
+  return list;
+}

@@ -1,0 +1,37 @@
+function makeSmoke053C(h){
+  h.g.updateWorldMatrix(true,false);
+
+  const origin=h.g.localToWorld(
+   new THREE.Vector3(.78,3.25,-.45)
+  );
+
+  const e={
+   h,
+   origin,
+   intensity:0,
+   phase:Math.random()*Math.PI*2,
+   smoke:[]
+  };
+
+  for(let i=0;i<6;i++){
+   const mat=new THREE.MeshBasicMaterial({
+    color:0xe3e3dc,
+    opacity:0,
+    transparent:true,
+    depthWrite:false
+   });
+
+   const m=new THREE.Mesh(housingSmokeGeo053C,mat);
+   m.visible=false;
+   m.raycast=()=>{};
+   housingSmokeRoot053C.add(m);
+
+   e.smoke.push({
+    m,
+    phase:i/6,
+    seed:Math.random()*5
+   });
+  }
+
+  return e;
+ }

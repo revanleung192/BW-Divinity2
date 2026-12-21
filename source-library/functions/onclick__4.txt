@@ -1,0 +1,31 @@
+()=>{
+
+ state.quality=(state.quality+1)%3;
+
+ const q=state.quality;
+
+ renderer.setPixelRatio(
+  Math.min(devicePixelRatio,[.75,1,1.25][q])
+ );
+
+ renderer.shadowMap.enabled=q>0;
+
+ grass.visible=q>0;
+
+ grass.castShadow=false;
+
+ trunks.castShadow=q===2;
+ leaves.castShadow=q===2;
+ pines.castShadow=q===2;
+
+ scene.traverse(o=>{
+
+  if(o.material&&!Array.isArray(o.material))
+   o.material.needsUpdate=true;
+ });
+
+ $("quality").textContent=
+ "畫質："+["低","中","高"][q];
+
+ notify("畫質已切換為："+["低","中","高"][q]);
+}

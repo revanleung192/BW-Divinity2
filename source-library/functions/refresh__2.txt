@@ -1,0 +1,17 @@
+function refresh(){
+  if(!panelInfo||!panelInfo.isConnected)return;
+  const data=divinity100B04().readB05();
+  const stock=civ051.stocks?.[0]?.wood;
+  const cost=expansion053.types?.house?.wood;
+  const beds=expansion053.types?.house?.capacity;
+  const free=Number.isFinite(stock)?Math.max(0,stock-data.reserve):null;
+  const houses=free!==null&&Number.isFinite(cost)&&cost>0?
+   Math.floor(free/cost):null;
+  panelInfo.textContent=
+   '目前木材儲備：'+data.reserve+
+   '\n供應政策：'+(data.paused?'已手動暫停':'未手動暫停')+
+   '\n可支配庫存：'+(free??'—')+
+   '\n可負擔住宅上限：'+(houses??'—')+' 間'+
+   '\n相應床位上限：'+(houses!==null&&Number.isFinite(beds)?houses*beds:'—')+
+   '\n估算未扣除排隊工程及在途承諾。';
+ }

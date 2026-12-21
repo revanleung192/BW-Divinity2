@@ -1,0 +1,14 @@
+function statusHome051G3(r){
+  if(!r)return "";
+
+  if(r.inside)return "💤 在住宅內睡眠";
+
+  switch(r.mode){
+   case "return":return "🏠 正在步行回家";
+   case "entry":return "🚪 正在進入住宅";
+   case "waiting":return "等待返回住宅";
+   case "retry":return "重新尋找回家路線";
+   case "outdoor":return r.house?"戶外休息・等待通路":"無固定住所・戶外休息";
+   default:return "";
+  }
+ }

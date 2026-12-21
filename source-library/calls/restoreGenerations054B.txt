@@ -1,0 +1,23 @@
+Function: restoreGenerations054B
+File ID: restoreGenerations054B
+Kind: FunctionDeclaration
+Lines: 31281-31324
+Parent: startDivinity
+Bytes: 800
+Parts: 1
+
+Direct call names:
+.clear
+.map
+.set
+Number
+String
+clearHearts054B
+getGeneration054B
+hour051
+initializeLife054B
+pairKey054B
+validateGenerations054B
+
+Possible callers by name:
+nativeRestore100B05

@@ -1,0 +1,67 @@
+function moveIndependent054H(c){
+  const s=getLegacy054H();
+  const w=lifeWorld054E();
+  const g=getGeneration054B();
+
+  if(childAge054E(c)<18||independent054H(c))return false;
+
+  const old=home051G3.houses.find(h=>
+   h.key===c.home&&h.tribe===c.tribe
+  );
+
+  if(!old)return false;
+
+  const mother=personLife054B(c.mother);
+  const father=personLife054B(c.father);
+
+  const familyHome=mother&&father?
+   household054E(mother,father):null;
+
+  const options=home051G3.houses.filter(h=>
+   h.tribe===c.tribe&&h!==old&&h!==familyHome&&
+   freeBed054H(h)>0
+  );
+
+  options.sort((a,b)=>
+   homeLoad054H(a).total-homeLoad054H(b).total||
+   Math.hypot(a.x-old.x,a.z-old.z)-
+   Math.hypot(b.x-old.x,b.z-old.z)
+  );
+
+  let destination=null;
+
+  for(const h of options){
+   if(entrance054E(h,c)){
+    destination=h;
+    break;
+   }
+  }
+
+  if(!destination)return false;
+
+  const original=c.home;
+  c.home=destination.key;
+
+  s.independent.set(c.id,{
+   id:c.id,
+   day:g.day,
+   from:original,
+   home:destination.key
+  });
+
+  const model=w.models.get(c.id);
+
+  if(model){
+   model.active=false;
+   model.target=null;
+   model.root.visible=false;
+   model.home=null;
+  }
+
+  legacyEvent054H(c.tribe,
+   "🏠 "+c.name+" 已經獨立生活，搬入住宅 "+
+   destination.number+"。"
+  );
+
+  return true;
+ }

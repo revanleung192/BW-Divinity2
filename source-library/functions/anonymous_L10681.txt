@@ -1,0 +1,3 @@
+(pieces,n)=>{
+    for(const m of pieces)m.visible=n<logCount;
+   }

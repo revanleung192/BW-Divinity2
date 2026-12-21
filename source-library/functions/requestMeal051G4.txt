@@ -1,0 +1,18 @@
+function requestMeal051G4(r,slot,stamp){
+  const a=r.p.agent;
+
+  r.slot=slot;
+  r.stamp=stamp;
+  r.mode="plan";
+  r.clock=0;
+  r.trip=0;
+  r.attempts=0;
+  r.blocked=0;
+  r.reason="";
+  r.route=[];
+  r.target=null;
+  a.path=[];
+  a.target=null;
+  a.wait=0;
+  a.stuck=0;
+ }

@@ -1,0 +1,23 @@
+function ledgerValid055E(r){
+  if(!r||typeof r!=="object"||
+    !Number.isSafeInteger(r.day)||r.day<0||
+    typeof r.partial!=="boolean"||
+    !Number.isSafeInteger(r.samples)||r.samples<0||
+    !Number.isSafeInteger(r.served)||r.served<0||
+    r.served>10000)return false;
+  for(const name of ["start","previous","incoming","outgoing"]){
+    if(!r[name]||typeof r[name]!=="object")return false;
+    for(const key of ["food","wood","stone"]){
+      const n=r[name][key];
+      if(!Number.isFinite(n)||n<0||n>1e14)return false;
+    }
+  }
+  for(const key of ["food","wood","stone"]){
+    const actual=r.previous[key]-r.start[key];
+    const expected=r.incoming[key]-r.outgoing[key]-
+      (key==="food"?r.served:0);
+    if(Math.abs(expected-actual)>.0001*Math.max(1,Math.abs(actual)))
+      return false;
+  }
+  return true;
+}

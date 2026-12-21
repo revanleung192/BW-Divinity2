@@ -1,0 +1,22 @@
+function disableWorker051A(worker,drop=true){
+  const task=logistics051A.workers.get(worker);
+  if(!task)return;
+
+  if(task.item){
+   logistics051A.claims.delete(task.item);
+
+   if(task.carry&&drop&&looseCrops046.includes(task.item)){
+    const a=worker.agent;
+    const item=task.item;
+    item.x=a.x;
+    item.z=a.z;
+    item.g.position.set(a.x,terrain(a.x,a.z)+.025,a.z);
+    item.g.rotation.set(0,0,0);
+   }
+  }
+
+  logistics051A.workers.delete(worker);
+  worker.agent.path=[];
+  worker.agent.target=null;
+  worker.agent.wait=.12;
+ }

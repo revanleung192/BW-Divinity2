@@ -1,0 +1,37 @@
+Function: overviewGenerations054B
+File ID: overviewGenerations054B
+Kind: FunctionDeclaration
+Lines: 31326-31508
+Parent: startDivinity
+Bytes: 5037
+Parts: 2
+
+Direct call names:
+.appendChild
+.filter
+.floor
+.from
+.get
+.map
+.max
+.push
+.reduce
+.reverse
+.slice
+.sort
+.toFixed
+.values
+ageStage054B
+currentAge054B
+dateLife054B
+friendStage054B
+getGeneration054B
+homeRecord051G3
+info
+initializeLife054B
+lifeName054B
+lifeRecord054B
+section
+
+Possible callers by name:
+overviewExpansion053

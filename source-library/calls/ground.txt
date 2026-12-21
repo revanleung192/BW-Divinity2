@@ -1,0 +1,24 @@
+Function: ground
+File ID: ground
+Kind: FunctionDeclaration
+Lines: 23664-23695
+Parent: installDivineHousing090
+Bytes: 950
+Parts: 1
+
+Direct call names:
+.abs
+.at
+.getBoundingClientRect
+.isFinite
+.round
+.setFromCamera
+.updateMatrixWorld
+terrain
+
+Possible callers by name:
+animal
+anonymous_L24036
+createRanch058
+fence
+updatePreview

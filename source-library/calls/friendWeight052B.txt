@@ -1,0 +1,12 @@
+Function: friendWeight052B
+File ID: friendWeight052B
+Kind: FunctionDeclaration
+Lines: 20403-20409
+Parent: startDivinity
+Bytes: 134
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+receiveWitness052B

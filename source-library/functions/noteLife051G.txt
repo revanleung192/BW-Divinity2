@@ -1,0 +1,9 @@
+function noteLife051G(life,text){
+  if(life.mode===text)return;
+  life.mode=text;
+  life.history.unshift({
+   at:life051G.elapsed,
+   text
+  });
+  if(life.history.length>8)life.history.length=8;
+ }

@@ -1,0 +1,15 @@
+Function: clearHeld047
+File ID: clearHeld047
+Kind: FunctionDeclaration
+Lines: 6270-6278
+Parent: startDivinity
+Bytes: 163
+Parts: 1
+
+Direct call names:
+.destroy
+hidePanel047
+resetMeasure047
+
+Possible callers by name:
+updatePhysics047

@@ -1,0 +1,153 @@
+dyY=legLength+.29;
+   const width=rabbit?.355:cow?.48:.405;
+   const length=rabbit?.53:cow?.86:.71;
+   body.position.y=bodyY;
+
+   ball(body,0,0,0,width,.4,length,color);
+
+   if(sheep){
+    for(let i=0;i<9;i++){
+     const a=i/9*Math.PI*2;
+     ball(body,Math.cos(a)*.25,.09,Math.sin(a)*.45,
+      .255,.27,.29,i%2?0xe7e3d7:0xf2eee1);
+    }
+   }
+
+   if(cow){
+    for(const s of [-1,1]){
+     ball(body,s*.379,.06,.18,.139,.25,.29,0x49413a);
+     ball(body,s*.346,.12,-.35,.126,.189,.24,0x49413a);
+    }
+   }
+
+   if(deer){
+    for(const s of [-1,1]){
+     for(let i=0;i<3;i++){
+      ball(body,s*.365,.07+i*.041,-.29+i*.22,
+       .047,.041,.059,0xead6a9);
+     }
+    }
+    const neck=ball(body,0,.32,.48,.236,.51,.226,color);
+    neck.rotation.x=.34;
+   }
+
+   if(boar){
+    for(let i=0;i<5;i++){
+     ball(body,0,.365,-.36+i*.165,.095,.116,.139,0x57382b);
+    }
+   }
+
+   const headY=deer?.65:rabbit?.24:boar?.025:.16;
+   const headZ=deer?.65:rabbit?.43:boar?.64:length*.86;
+   head=node(body,0,headY,headZ);
+
+   const faceColor=sheep?0x6c6258:color;
+   ball(head,0,0,0,rabbit?.314:.275,rabbit?.32:.291,
+    rabbit?.292:.326,faceColor);
+
+   const muzzle=boar?.343:.256;
+   ball(head,0,-.085,muzzle,
+    boar?.22:.19,.155,boar?.225:.163,
+    boar?0x9b6c5a:rabbit?white:cow?0xe1aa98:
+    sheep?0x7c7165:0xdac09c);
+
+   if(!cow&&!boar){
+    ball(head,0,-.071,muzzle+.135,.07,.056,.047,
+     rabbit?0xd98e93:black);
+   }
+
+   for(const s of [-1,1]){
+    ball(head,s*.199,.045,.181,.048,.052,.052,black);
+    if(boar||cow){
+     ball(head,s*.073,-.064,muzzle+.145,.031,.027,.026,dark);
+    }
+
+    const ear=node(head,s*.164,.207,-.057);
+    ears.push(ear);
+
+    if(rabbit){
+     const outer=ball(ear,0,.293,0,.113,.37,.088,color);
+     const inner=ball(ear,0,.297,.057,.066,.289,.045,0xe4aaaa);
+     outer.rotation.z=-s*.11;
+     inner.rotation.z=-s*.11;
+    }else{
+     const outside=ball(ear,s*.092,.057,0,.17,.086,.097,faceColor);
+     outside.rotation.z=s*.36;
+    }
+
+    if(deer&&variant%3!==1){
+     const antler=node(head,s*.128,.214,-.06);
+     const branch=shape(antler,cube,s*.076,.235,-.026,
+      .055,.51,.051,0x875a36);
+     branch.rotation.z=-s*.29;
+     for(let j=0;j<2;j++){
+      const tip=shape(antler,cube,
+       s*(.141+j*.046),.245+j*.164,.044,.044,.254,.045,0xa47a4a);
+      tip.rotation.z=-s*.65;
+      tip.rotation.x=.34;
+     }
+    }
+
+    if(cow){
+     const horn=shape(head,cone,s*.201,.244,-.014,
+      .088,.226,.083,0xe9d9a9);
+     horn.rotation.z=-s*.63;
+    }
+
+    if(boar){
+     const tusk=shape(head,cone,s*.187,-.107,.352,
+      .047,.183,.043,white);
+     tusk.rotation.z=-s*.24;
+    }
+   }
+
+   for(const side of [-1,1]){
+    for(const front of [-1,1]){
+     const leg=node(body,side*width*.61,-.177,front*length*.57);
+     legs.push(leg);
+     const h=bodyY-.177;
+     const w=rabbit&&front<0?.139:deer?.076:.104;
+     ball(leg,0,-h*.46,0,w,h*.57,w,
+      sheep?0x696459:deer?0x946544:faceColor);
+     ball(leg,0,-h+.05,.033,w*1.07,.082,w*1.31,
+      rabbit?white:dark);
+    }
+   }
+
+   tail=node(body,0,.096,-length*.88);
+   if(rabbit){
+    ball(tail,0,.025,-.034,.176,.164,.174,white);
+   }else if(cow){
+    ball(tail,0,-.22,-.076,.032,.29,.035,0x766656);
+    ball(tail,0,-.47,-.086,.079,.116,.084,dark);
+   }else{
+    ball(tail,0,.031,-.075,.105,.113,.206,
+     deer?white:faceColor);
+   }
+  }
+
+  return {kind,root,visual,body,head,tail,legs,ears,wings,
+   baseY:body.position.y,phase:variant*1.73};
+ }
+
+ return {create};
+}
+
+function animateWild049(model,t,mode,speed=1){
+ const k=model.kind;
+ const held=mode==="held";
+ const air=mode==="air";
+ const panic=held||air||mode==="flee";
+ const walking=mode==="walk"||mode==="flee";
+ const eat=mode==="eat";
+ const rest=mode==="rest";
+ const phase=t*(panic?11:walking?6.1:2.2)+model.phase;
+ const wave=Math.sin(phase);
+
+ model.visual.rotation.z=held?wave*.17:0;
+ model.visual.rotation.x=held?Math.cos(phase*.74)*.125:0;
+ model.visual.position.y=0;
+ model.body.position.y=model.baseY;
+
+ if(k==="fish"){
+  model.body.rotation

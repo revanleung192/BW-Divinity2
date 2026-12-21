@@ -1,0 +1,35 @@
+function removeEntry053C(entry){
+  if(!entry)return;
+
+  const {raw,h,obstacle,effect}=entry;
+
+  if(effect){
+   for(const item of effect.smoke){
+    if(item.m.parent)item.m.parent.remove(item.m);
+    item.m.material.dispose();
+   }
+  }
+
+  if(h){
+   for(const w of h.windows||[]){
+    if(w.private053C)w.material.dispose();
+   }
+  }
+
+  if(obstacle)removeObstacle046(obstacle);
+
+  if(raw?.g?.parent)raw.g.parent.remove(raw.g);
+
+  if(raw){
+   const ri=house.registered051G3.indexOf(raw);
+   if(ri>=0)house.registered051G3.splice(ri,1);
+  }
+
+  if(h){
+   const hi=home051G3.houses.indexOf(h);
+   if(hi>=0)home051G3.houses.splice(hi,1);
+  }
+
+  const index=housing053C.entries.indexOf(entry);
+  if(index>=0)housing053C.entries.splice(index,1);
+ }

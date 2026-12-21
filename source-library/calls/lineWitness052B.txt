@@ -1,0 +1,27 @@
+Function: lineWitness052B
+File ID: lineWitness052B
+Kind: FunctionDeclaration
+Lines: 20424-20491
+Parent: startDivinity
+Bytes: 1558
+Parts: 1
+
+Direct call names:
+.add
+.applyMatrix4
+.clone
+.computeBoundingBox
+.getSize
+.getWorldPosition
+.has
+.intersectObjects
+.isArray
+.length
+.map
+.max
+.normalize
+.set
+.subVectors
+
+Possible callers by name:
+publishWitness052B

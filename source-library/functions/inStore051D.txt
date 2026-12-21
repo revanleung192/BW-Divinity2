@@ -1,0 +1,7 @@
+function inStore051D(item,store){
+  if(!store||!item)return false;
+
+  return Math.hypot(item.x-store.cx,item.z-store.cz)
+   <=store.buildingRadius+.12||
+   Math.hypot(item.x-store.x,item.z-store.z)<=1.45;
+ }

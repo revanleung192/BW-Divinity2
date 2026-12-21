@@ -1,0 +1,13 @@
+Function: scanResources051B
+File ID: scanResources051B
+Kind: FunctionDeclaration
+Lines: 11824-11826
+Parent: startDivinity
+Bytes: 53
+Parts: 1
+
+Direct call names:
+manualDelivery051D
+
+Possible callers by name:
+updateLogistics051A

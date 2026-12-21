@@ -1,0 +1,19 @@
+Function: restoreFaith052C
+File ID: restoreFaith052C
+Kind: FunctionDeclaration
+Lines: 21661-21695
+Parent: startDivinity
+Bytes: 712
+Parts: 1
+
+Direct call names:
+.clear
+.forEach
+emotionTime052
+findTemple052C
+restoreSacred052D
+syncDayFaith052C
+validateFaith052C
+
+Possible callers by name:
+restoreEmotions052

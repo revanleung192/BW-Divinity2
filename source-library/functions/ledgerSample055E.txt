@@ -1,0 +1,7 @@
+function ledgerSample055E(e){
+  if(!e||!e.initialized||!Number.isFinite(e.lastHour))return;
+  const day=Math.floor(e.lastHour/24);
+  for(let tribe=0;tribe<2;tribe++){
+    ledgerObserve055E(e,tribe,day);
+  }
+}

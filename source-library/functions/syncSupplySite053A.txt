@@ -1,0 +1,40 @@
+function syncSupplySite053A(tribe){
+  const plan=expansion053.plans[tribe];
+
+  let site=supply053A.sites[tribe];
+
+  if(site&&(!plan||
+     Math.hypot(site.x-plan.x,site.z-plan.z)>.01)){
+   releaseSite053A(tribe);
+   site=null;
+  }
+
+  if(!plan){
+   if(tribe===0)supply053A.early=false;
+   supply053A.status[tribe]="等待合適住宅用地";
+   return;
+  }
+
+  if(!activeSupply053A(tribe)){
+   if(site)releaseSite053A(tribe);
+   supply053A.status[tribe]="預備土地，等待住宅需求";
+   return;
+  }
+
+  if(!site){
+   site=makeSite053A(tribe,plan);
+   supply053A.sites[tribe]=site;
+   drawMarker053(tribe);
+  }
+
+  site.angle=plan.angle;
+
+  refreshSupplyVisual053A(site);
+
+  const type=expansion053.types.house;
+
+  supply053A.status[tribe]=
+   site.wood>=type.wood?
+   "✅ 建築材料全部到齊":
+   "正在籌備建築材料";
+ }

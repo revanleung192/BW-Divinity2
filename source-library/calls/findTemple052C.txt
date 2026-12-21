@@ -1,0 +1,18 @@
+Function: findTemple052C
+File ID: findTemple052C
+Kind: FunctionDeclaration
+Lines: 21251-21268
+Parent: startDivinity
+Bytes: 405
+Parts: 1
+
+Direct call names:
+.filter
+.find
+.slice
+.sort
+
+Possible callers by name:
+restoreFaith052C
+startDivinity
+updateFaith052C

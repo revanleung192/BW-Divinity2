@@ -1,0 +1,18 @@
+Function: disableWorker051A
+File ID: disableWorker051A
+Kind: FunctionDeclaration
+Lines: 10965-10986
+Parent: startDivinity
+Bytes: 536
+Parts: 1
+
+Direct call names:
+.delete
+.get
+.includes
+.set
+terrain
+
+Possible callers by name:
+stopLogistics051A
+updateWorker051A

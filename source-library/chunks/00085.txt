@@ -1,0 +1,165 @@
+高度基準",
+    growth051E.referenceHeight.toFixed(2)+" 世界單位");
+  }
+
+  html+='<div style="border-top:1px solid #a3c1d033;'+
+   'padding-top:12px;margin-top:13px">'+
+   row051E("🌱 整體成長",percent.toFixed(3)+"%")+
+   meter051E(percent,"#89c8e4")+
+   row051E("🐾 本階段成長",(data.fraction*100).toFixed(2)+"%")+
+   meter051E(data.fraction*100,"#dfc584")+
+   row051E("成長效率",data.next?
+    (growth051E.rate*100).toFixed(0)+"%":"已達上限")+
+   '</div>';
+
+  if(data.next){
+   const remaining=Math.max(0,
+    data.next.hour*3600-growth051E.development);
+
+   html+=row051E("下一階段",data.next.name);
+
+   html+=row051E("預計剩餘陪伴時間",
+    formatDuration051E(remaining/Math.max(.01,growth051E.rate)));
+  }
+
+  html+='<div style="border-top:1px solid #a3c1d033;'+
+   'padding-top:12px;margin-top:13px;color:#e8d8b0;'+
+   'font-size:14px">生活狀況</div>';
+
+  const stats=[
+   ["health","❤️ 健康","#de8880"],
+   ["energy","⚡ 精力","#e1c369"],
+   ["happiness","😊 快樂","#83cfa1"],
+   ["loneliness","🥺 孤獨","#ac9dd6"]
+  ];
+
+  for(const [key,label,color] of stats){
+   const value=metric051E(key);
+
+   html+=row051E(label,value===null?
+    "未接駁":Math.round(value)+"%");
+
+   if(value!==null)html+=meter051E(value,color);
+  }
+
+  if(growth051E.error){
+   html+='<div style="color:#efb090;font-size:11px;'+
+    'margin-top:10px">'+growth051E.error+'</div>';
+  }
+
+  if(growth051E.shapeWarning){
+   html+='<div style="color:#e6c895;font-size:11px;'+
+    'margin-top:10px">大型體型：專用導航尚未接駁。</div>';
+  }
+
+  content.innerHTML=html;
+ }
+
+ function updateGrowth051E(dt){
+  const now=performance.now();
+  const realElapsed=living096?.active?dt:(now-growth051E.previousFrame)/1000;
+
+  growth051E.previousFrame=now;
+
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     !Number.isFinite(realElapsed)||
+     realElapsed<=0||realElapsed>1.5)return;
+
+  if(typeof memory050!=="undefined"&&memory050.open)return;
+
+  const elapsed=Math.min(.5,realElapsed);
+
+  growth051E.rate=rate051E();
+  growth051E.age+=elapsed;
+
+  growth051E.development=Math.min(
+   432000,
+   growth051E.development+elapsed*growth051E.rate
+  );
+
+  growth051E.scaleTimer+=elapsed;
+  growth051E.uiTimer+=elapsed;
+
+  if(growth051E.scaleTimer>=.5){
+   growth051E.scaleTimer=0;
+
+   if(growth051E.ready)applyScale051E();
+
+   const data=growthAt051E(growth051E.development);
+
+   if(data.index>growth051E.lastStage){
+    growth051E.lastStage=data.index;
+
+    if(typeof notify==="function"){
+     notify("🐺 月影狼已成長至「"+data.stage.name+"」！");
+    }
+   }
+  }
+
+  if(growth051E.panelOpen&&growth051E.uiTimer>=.5){
+   growth051E.uiTimer=0;
+   renderGrowth051E();
+  }
+ }
+
+ document.addEventListener("visibilitychange",()=>{
+  growth051E.previousFrame=performance.now();
+ });
+
+ window.addEventListener("focus",()=>{
+  growth051E.previousFrame=performance.now();
+ });
+
+ if(initializeGrowth051E()){
+  applyScale051E();
+ }else{
+  console.warn("神獸體型校準未完成："+growth051E.error);
+ }
+
+
+// DIVINITY_LIFECORE_051G
+
+ const life051G={
+  version:1,
+  people:[],
+  elapsed:0,
+  last:performance.now(),
+  visible:false,
+  renderTimer:0,
+  sample:0,
+  selected:0
+ };
+
+ function position051G(person){
+  const a=person?.agent;
+  if(!a)return null;
+  if(Number.isFinite(a.x)&&Number.isFinite(a.z)){
+   return {x:a.x,z:a.z};
+  }
+  const pos=a.g?.position;
+  if(pos&&Number.isFinite(pos.x)&&Number.isFinite(pos.z)){
+   return {x:pos.x,z:pos.z};
+  }
+  return null;
+ }
+
+ function lifeEntries051G(){
+  if(!Array.isArray(civ051.people))return [];
+  const counters=new Map();
+
+  return civ051.people.map(p=>{
+   const tribe=p.tribe;
+   const local=counters.get(tribe)||0;
+   counters.set(tribe,local+1);
+   return {p,key:String(tribe)+":"+local,tribe,local};
+  });
+ }
+
+ function createLife051G(entry){
+  const position=position051G(entry.p);
+  return {
+   key:entry.key,
+   energy:94,
+   distance:0,
+   active:0

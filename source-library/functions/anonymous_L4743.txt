@@ -1,0 +1,3 @@
+a=>
+     a!==beast&&Math.hypot(a.x-x,a.z-z)<
+     a.radius+beast.radius

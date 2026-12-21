@@ -1,0 +1,60 @@
+function validateCiv051(data){
+  const roster056B=adultRoster056B(data);
+validateGrowth051E(data?.growth051E);
+validateTimber051G1(data?.timber051G1);
+validateForest051G2(data?.forest051G2);
+validateLife051G(data?.life051G);
+validateMeals051G4(data?.meals051G4,data?.people,roster056B);
+validateLeisure051G5(data?.leisure051G5,data?.people,roster056B);
+validateEmotions052(data?.emotions052,data?.people,roster056B);
+validateHome051G3(data?.home051G3);
+validateGenerations054B(data?.generations054B,data?.people);
+validateNewLife054E(data?.newLife054E,data?.generations054B,data?.people);
+validateEconomy055C(data?.economy055C,data?.newLife054E,data?.generations054B,data?.people);
+validateLegacy054H(data?.legacy054H,data?.generations054B,data?.newLife054E);
+validateExpansion053(data?.expansion053);
+validateSupply053A(data?.supply053A,data?.expansion053?.plans);
+validateBuild053B(data?.build053B,data?.supply053A?.sites);
+validateHousing053C(data?.housing053C,data?.expansion053?.plans,data?.home051G3);
+
+validateStore051D(data?.store051D);
+
+validateIndustry051C(data?.industry051C);
+
+validateLabor051B(data?.labor051B);
+
+if(data?.delivered!==undefined){
+     if(!Array.isArray(data.delivered)||
+        data.delivered.length!==2||
+        !data.delivered.every(n=>Number.isInteger(n)&&n>=0&&n<1e9)){
+      throw Error("搬運統計資料無效。");
+     }
+    }
+
+  if(data===undefined)return true;
+  if(!data||data.version!==1||
+     !Array.isArray(data.people)||
+     data.people.length!==roster056B.length||
+     !Array.isArray(data.stocks)||data.stocks.length!==2){
+   throw Error("文明存檔格式不兼容。");
+  }
+
+  for(const s of data.stocks){
+   if(!s||!Number.isFinite(s.wood)||s.wood<0||s.wood>1e8||
+      !Number.isFinite(s.stone)||s.stone<0||s.stone>1e8){
+    throw Error("文明資源數值無效。");
+   }
+  }
+
+  data.people.forEach((p,i)=>{
+   if(!p||p.id!==i||![0,1].includes(p.tribe)||
+      !Number.isInteger(p.job)||p.job<0||p.job>=jobs051.length||
+      !Number.isFinite(p.hunger)||p.hunger<0||p.hunger>100||
+      !Number.isFinite(p.energy)||p.energy<0||p.energy>100||
+      ![-1,0,1,2].includes(p.lastMeal)){
+    throw Error("村民生活資料無效："+(i+1));
+   }
+  });
+
+  return true;
+ }

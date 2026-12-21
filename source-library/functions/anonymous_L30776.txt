@@ -1,0 +1,15 @@
+()=>{
+      const relatives=new Map([
+        [0,{}],[1,{}],[2,{}],[3,{}],
+        [4,{origin056B:{mother:0,father:1}}],
+        [5,{origin056B:{mother:0,father:1}}],
+        [6,{origin056B:{mother:4,father:3}}],
+        [7,{origin056B:{mother:0,father:2}}]
+      ]);
+      const lookup=id=>relatives.get(id);
+      require(related056BP1(0,4,lookup),"父母未受保護");
+      require(related056BP1(4,5,lookup),"兄弟姊妹未受保護");
+      require(related056BP1(0,6,lookup),"祖父母未受保護");
+      require(related056BP1(4,7,lookup),"同母親屬未受保護");
+      require(!related056BP1(1,2,lookup),"非親屬被誤判");
+    }

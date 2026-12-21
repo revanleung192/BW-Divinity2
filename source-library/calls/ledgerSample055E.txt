@@ -1,0 +1,16 @@
+Function: ledgerSample055E
+File ID: ledgerSample055E
+Kind: FunctionDeclaration
+Lines: 33418-33424
+Parent: startDivinity
+Bytes: 208
+Parts: 1
+
+Direct call names:
+.floor
+.isFinite
+ledgerObserve055E
+
+Possible callers by name:
+anonymous_L33486
+anonymous_L34524

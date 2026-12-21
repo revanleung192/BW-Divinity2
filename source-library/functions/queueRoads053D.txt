@@ -1,0 +1,50 @@
+function queueRoads053D(tribe){
+  const homes=home051G3.houses.filter(h=>h.tribe===tribe);
+  const entrances=[];
+
+  for(const h of homes){
+   const start=localSettlement053D(h,0,1.83);
+   const ending=localSettlement053D(h,0,3.20);
+
+   const y0=terrain(start.x,start.z);
+   const y1=terrain(ending.x,ending.z);
+
+   const safeEntrance=Number.isFinite(y0)&&
+    Number.isFinite(y1)&&
+    Math.abs(y0-y1)<.65&&
+    roadSafe053D(ending.x,ending.z);
+
+   if(!safeEntrance)continue;
+
+   buildRibbon053D([start,ending],.78);
+   entrances.push(ending);
+  }
+
+  if(entrances.length<2)return;
+
+  const connected=[entrances[0]];
+  const waiting=entrances.slice(1);
+
+  while(waiting.length){
+   let choice=null;
+
+   for(const a of connected){
+    for(let i=0;i<waiting.length;i++){
+     const b=waiting[i];
+     const distance=Math.hypot(a.x-b.x,a.z-b.z);
+
+     if(!choice||distance<choice.distance){
+      choice={from:a,to:b,index:i,distance};
+     }
+    }
+   }
+
+   if(!choice)break;
+
+   connected.push(waiting.splice(choice.index,1)[0]);
+
+   settlement053D.queue.push({
+    tribe,from:choice.from,to:choice.to
+   });
+  }
+ }

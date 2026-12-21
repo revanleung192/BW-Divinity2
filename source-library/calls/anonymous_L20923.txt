@@ -1,0 +1,13 @@
+Function: anonymous_L20923
+File ID: anonymous_L20923
+Kind: ArrowFunctionExpression
+Lines: 20923-20926
+Parent: uiMemories052A
+Bytes: 76
+Parts: 1
+
+Direct call names:
+.min
+renderLife051G
+
+Possible callers by name:

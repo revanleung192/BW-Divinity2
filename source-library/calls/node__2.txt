@@ -1,0 +1,21 @@
+Function: node
+File ID: node__2
+Kind: FunctionDeclaration
+Lines: 2445-2449
+Parent: uprightModel
+Bytes: 107
+Parts: 1
+
+Direct call names:
+.add
+.set
+
+Possible callers by name:
+button__2
+create
+divider
+human
+line__10
+mount__3
+uprightModel
+wolf

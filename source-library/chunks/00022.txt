@@ -1,0 +1,139 @@
+422d);
+  for(let row=0;row<4;row++){
+   box(g,0,.04,(row-1.5)*1.01,6,.12,.65,0x845337);
+  }
+  for(const side of [-1,1]){
+   for(const end of [-1,1]){
+    box(g,side*3,.27,end*2.16,.13,.61,.13,0x785137);
+   }
+   box(g,side*3,.35,0,.085,.105,4.3,0x976740);
+   box(g,-1.88,.35,side*2.16,2.25,.105,.085,0x976740);
+   box(g,1.88,.35,side*2.16,2.25,.105,.085,0x976740);
+  }
+  const stemMat=new THREE.MeshStandardMaterial({
+   color:0x589636,flatShading:true
+  });
+  const earMat=new THREE.MeshStandardMaterial({
+   color:0xa5bc40,flatShading:true
+  });
+  const stems=new THREE.InstancedMesh(stalkGeometry,stemMat,24);
+  const ears=new THREE.InstancedMesh(headGeometry,earMat,24);
+  stems.castShadow=true;
+  ears.castShadow=true;
+  stems.frustumCulled=false;
+  ears.frustumCulled=false;
+  g.add(stems,ears);
+  const cells=[];
+  for(let r=0;r<4;r++){
+   for(let i=0;i<6;i++){
+    cells.push({
+     x:(i-2.5)*.92+(farmRand()-.5)*.22,
+     z:(r-1.5)*1.01+(farmRand()-.5)*.14,
+     h:.87+farmRand()*.24
+    });
+   }
+  }
+  const f={
+   g,x,z,y,v,stems,ears,cells,
+   growth:.17+farmRand()*.77,
+   water:.48+farmRand()*.4,
+   health:1,ripe:0
+  };
+  farms.push(f);
+  refreshFarm(f);
+ }
+
+ function refreshFarm(f){
+  const k=clamp(f.growth,0,1);
+  const health=clamp(f.health,0,1);
+  const stemColor=new THREE.Color(
+   k<.35?0x74ad3f:k<.72?0x78a13b:
+   k<1?0xa8ad42:0xd4aa47
+  );
+  const earColor=new THREE.Color(k<.75?0x91bd46:
+    k<1?0xdac353:0xf4d37b);
+  stemColor.lerp(new THREE.Color(0x725034),1-health);
+  earColor.lerp(new THREE.Color(0x8b613f),1-health);
+  f.stems.material.color.copy(stemColor);
+  f.ears.material.color.copy(earColor);
+  f.cells.forEach((p,i)=>{
+   const h=(.045+k*.87)*p.h*(.5+health*.5);
+   farmDummy.rotation.set(0,0,0);
+   farmDummy.position.set(p.x,.12+h*.5,p.z);
+   farmDummy.scale.set(1,h,1);
+   farmDummy.updateMatrix();
+   f.stems.setMatrixAt(i,farmDummy.matrix);
+   const s=Math.max(.001,(k-.35)/.65);
+   farmDummy.position.set(p.x,.12+h,p.z);
+   farmDummy.scale.set(s*.82,s*1.86,s*.82);
+   farmDummy.rotation.z=Math.sin(i)*.19;
+   farmDummy.updateMatrix();
+   f.ears.setMatrixAt(i,farmDummy.matrix);
+  });
+  f.stems.instanceMatrix.needsUpdate=true;
+  f.ears.instanceMatrix.needsUpdate=true;
+    if(f.picked046&&f.picked046.size)hideTakenCrops046(f);
+ }
+
+ for(const v of villages){
+  let made=0;
+  const candidates=[];
+  for(const r of [9,11,13,15,17,18]){
+   for(let i=0;i<48;i++){
+    const angle=i/48*TAU;
+    candidates.push({
+     x:v.x+Math.cos(angle)*r,
+     z:v.z+Math.sin(angle)*r
+    });
+   }
+  }
+  
+{
+  const outer081=[];
+  for(const radius081 of [23,26,29,32,35,39,43]){
+    for(let k081=0;k081<64;k081++){
+      const angle081=k081*Math.PI/32+radius081*.11;
+      outer081.push({
+        x:v.x+Math.cos(angle081)*radius081,
+        z:v.z+Math.sin(angle081)*radius081
+      });
+    }
+  }
+  for(const p of [...candidates,...outer081]){
+    if(made>=5)break;
+    if(!Number.isFinite(p.x)||!Number.isFinite(p.z))continue;
+    if(initialLots062A.some(q=>
+      Math.hypot(q.x-p.x,q.z-p.z)<q.r+5.1))continue;
+    if((house.registered051G3||[]).some(h=>{
+      const x=h.x+Math.sin(h.angle)*3.5;
+      const z=h.z+Math.cos(h.angle)*3.5;
+      return Math.abs(x-p.x)<4.5&&Math.abs(z-p.z)<3.8;
+    }))continue;
+    if(!farmSuitable(p.x,p.z))continue;
+    const before081=farms.length;
+    createFarm(v,p.x,p.z);
+    if(farms.length!==before081+1)
+      throw Error("V081：農田原生登記失敗。");
+    made++;
+  }
+  if(made!==5)
+    console.warn("DIVINITY 081：安全農田位置不足",made);
+}
+ }
+
+ function insideFarm(x,z,margin=0){
+  return farms.some(f=>
+   Math.abs(x-f.x)<3.25+margin&&
+   Math.abs(z-f.z)<2.4+margin);
+ }
+
+ let farmTimer=0;
+ function collectFarm(f,manual=false){
+  if(f.growth<1)return false;
+  const available046=Math.max(0,24-(f.picked046?.size||0));
+    const amount=Math.round(18*f.health*available046/24);
+    if(f.picked046)f.picked046.clear();
+  if(f.v.faction==="player"){
+   state.food+=amount;
+  }else{
+   foodByFaction.enemy+=amount;

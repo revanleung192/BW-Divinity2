@@ -1,0 +1,3 @@
+(a,b)=>
+  Math.hypot(a.agent.x-site.x,a.agent.z-site.z)-
+  Math.hypot(b.agent.x-site.x,b.agent.z-site.z)

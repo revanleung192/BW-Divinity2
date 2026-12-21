@@ -1,0 +1,7 @@
+h=>{
+   if(h.tribe!==p.tribe)return false;
+
+   const need=(a.house===h?0:1)+(b.house===h?0:1);
+
+   return freeBed054H(h)>=need;
+  }

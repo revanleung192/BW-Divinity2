@@ -1,0 +1,85 @@
+function updateTimber051G1(dt){
+  if(state.paused||!Number.isFinite(dt)||dt<=0)return;
+  if(!timber051G1.enabled)return;
+
+  const step=Math.min(.2,dt);
+
+  for(const a of Array.from(timber051G1.active.values())){
+   if(busyTree051G1(a.o)||!obstacles.includes(a.o)||
+      treeKey051B(a.o)!==a.key){
+    releaseTimber051G1(a);
+    continue;
+   }
+
+   a.clock+=step;
+
+   if(a.phase==="chop"){
+    const period=1.05;
+    const f=Math.min(1,a.clock/period);
+    a.axe.rotation.z=-.35-Math.sin(f*Math.PI)*1.8;
+    a.angle=.018*Math.sin(f*Math.PI*2);
+
+    if(a.clock>=period){
+     a.clock-=period;
+     a.hits++;
+
+     effects051G1(
+      a.x-a.dx*.15,a.y+.62,a.z-a.dz*.15,
+      0xe3bd84,5
+     );
+
+     if(a.hits%2===0){
+      effects051G1(a.x,a.y+2.45*a.s,a.z,0x79a957,2);
+     }
+
+     if(a.hits>=a.total){
+      a.phase="fall";a.clock=0;
+      a.axe.visible=false;
+     }
+    }
+   }else if(a.phase==="fall"){
+    const f=Math.min(1,a.clock/2.6);
+    a.angle=f*f*Math.PI*.485;
+
+    if(f>=1){
+     a.phase="ground";a.clock=0;
+     effects051G1(
+      a.x+a.dx*1.7*a.s,a.y+.25,
+      a.z+a.dz*1.7*a.s,0xbda77c,13
+     );
+    }
+   }else if(a.phase==="ground"&&a.clock>=1.15){
+    finishTimber051G1(a);
+   }
+  }
+
+  timber051G1.refresh+=step;
+  if(timber051G1.refresh>2){
+   timber051G1.refresh=0;
+   const current=new Set(obstacles);
+
+   for(const [key,v] of timber051G1.visuals){
+    if(busyTree051G1(v.o)){
+     v.stump.visible=false;
+     continue;
+    }
+
+    if(!current.has(v.o)||treeKey051B(v.o)!==key){
+     timberRoot051G1.remove(v.stump);
+     timber051G1.visuals.delete(key);
+     timber051G1.cut.delete(key);
+     timber051G1.index=null;
+    }else{
+     v.stump.visible=
+     (forest051G2.records.get(key)?.age??0)<1800;
+    }
+   }
+  }
+
+  timber051G1.hudTime+=step;
+
+  if(timber051G1.visible&&timber051G1.hudTime>.35){
+   timber051G1.hudTime=0;
+   renderTimber051G1();
+  }
+ }

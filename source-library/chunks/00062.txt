@@ -1,0 +1,144 @@
+Finite(s.stone)||s.stone<0||s.stone>1e8){
+    throw Error("文明資源數值無效。");
+   }
+  }
+
+  data.people.forEach((p,i)=>{
+   if(!p||p.id!==i||![0,1].includes(p.tribe)||
+      !Number.isInteger(p.job)||p.job<0||p.job>=jobs051.length||
+      !Number.isFinite(p.hunger)||p.hunger<0||p.hunger>100||
+      !Number.isFinite(p.energy)||p.energy<0||p.energy>100||
+      ![-1,0,1,2].includes(p.lastMeal)){
+    throw Error("村民生活資料無效："+(i+1));
+   }
+  });
+
+  return true;
+ }
+
+ function nativeRestore100B05(data){
+ try{if(divinity100B04.instance)divinity100B04.instance.reset()}catch(err100B04){console.warn("DIVINITY B04 restore",err100B04)}
+
+restoreLogistics051A(data);
+
+  validateCiv051(data);
+
+  if(data){
+   data.people.forEach((s,i)=>{
+    const p=civ051.people[i];
+    p.tribe=s.tribe;p.job=s.job;
+    p.hunger=s.hunger;p.energy=s.energy;
+    p.lastMeal=s.lastMeal;
+    p.badge.material=badgeMaterials051[p.job];
+   });
+
+   civ051.stocks=data.stocks.map(s=>({
+    wood:s.wood,stone:s.stone
+   }));
+  }else{
+   const counts=[0,0];
+
+   civ051.people.forEach((p,i)=>{
+    p.tribe=tribeOf051(p.agent);
+    p.job=[0,1,3,4,5,7,0,1,4,3,5,6,0,1,4,7,0,3,5,6,1,4,0,7][counts[p.tribe]++%24];
+    p.hunger=80+(i*7)%19;
+    p.energy=78+(i*11)%21;
+    p.lastMeal=-1;
+    p.badge.material=badgeMaterials051[p.job];
+   });
+
+   civ051.stocks=[
+    {wood:0,stone:0},{wood:0,stone:0}
+   ];
+  }
+
+  restoreLabor051B(data?.labor051B);
+    restoreIndustry051C(data?.industry051C);
+     restoreStore051D(data?.store051D);
+    restoreGrowth051E(data?.growth051E);
+restoreTimber051G1(data?.timber051G1);
+restoreForest051G2(data?.forest051G2);
+restoreLife051G(data?.life051G);
+    civ051.previousTime=Number(state.time)||0;
+  for(const p of civ051.people){
+   p.activity=schedule051(p,hour051());
+  }
+  restoreHousing053C(data?.housing053C);
+restoreHome051G3(data?.home051G3);
+clearBuild053B();
+restoreExpansion053(data?.expansion053);
+restoreSupply053A(data?.supply053A);
+restoreBuild053B(data?.build053B);
+     restoreMeals051G4(data?.meals051G4);
+restoreLeisure051G5(data?.leisure051G5);
+restoreEmotions052(data?.emotions052);
+restoreGenerations054B(data?.generations054B);
+restoreNewLife054E(data?.newLife054E);
+restoreLegacy054H(data?.legacy054H);
+restoreEconomy055C(data?.economy055C);
+resetInfluence052A();
+resetVillage051G6();
+if(civ051.show)renderPanel051();
+ 
+ normalizeResources075();
+}
+ function restoreCiv051(data){
+ const result=nativeRestore100B05.apply(this,arguments);
+ if(result!==false){
+ try{divinity100B05().restore(data?.constructionPolicy100B05);}
+ catch(e){console.warn("DIVINITY B05 restore",e);}
+ }
+ return result;
+ }
+
+
+ function updateCivilization051(dt){
+  if(state.paused||!Number.isFinite(dt)||dt<=0)return;
+
+  const now=Number(state.time)||0;
+  let elapsed=now-civ051.previousTime;
+  if(elapsed<0&&elapsed>-24.1)elapsed+=24;
+  civ051.previousTime=now;
+
+  if(!Number.isFinite(elapsed)||elapsed<0||elapsed>1){
+   elapsed=0;
+  }
+
+  const h=hour051();
+
+  for(const p of civ051.people){
+   const energyBeforeHome051G3=p.energy;
+     simulatePerson051(p,elapsed,h);
+     simulateHome051G3(p,energyBeforeHome051G3,elapsed);
+     const recordHome051G3=homeRecord051G3(p);
+     const labelHome051G3=statusHome051G3(recordHome051G3);
+     if(labelHome051G3)p.activity=labelHome051G3;
+
+   const a=p.agent;
+     if(a.leisure051G5){
+      const activeLeisure051G5=leisure051G5.records.get(p);
+      const leisureText051G5=statusLeisure051G5(activeLeisure051G5);
+      if(leisureText051G5)p.activity=leisureText051G5;
+     }
+   p.badge.visible=p.tribe===0&&civ051.showBadges&&a.g.visible&&
+    !a.grabbed046&&!a.recovering047;
+
+   if(p.badge.visible){
+    const position=new THREE.Vector3();
+    a.g.getWorldPosition(position);
+    p.badge.position.set(
+     position.x,position.y+p.height+.23,position.z
+    );
+    p.badge.rotation.y+=dt*1.4;
+   }
+  }
+
+  civ051.hudTimer+=dt;
+  if(civ051.show&&civ051.hudTimer>.75){
+   civ051.hudTimer=0;
+   renderPanel051();
+  }
+ }
+
+
+// DIVINITY_TRIBAL_0

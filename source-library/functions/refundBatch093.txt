@@ -1,0 +1,4 @@
+function refundBatch093(j,amount){
+ if(!Number.isInteger(amount)||amount<=0)return;
+ civ051.stocks[j.tribe][j.kind]+=amount;
+}

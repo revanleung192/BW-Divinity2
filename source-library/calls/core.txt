@@ -1,0 +1,17 @@
+Function: core
+File ID: core
+Kind: FunctionDeclaration
+Lines: 25496-25498
+Parent: extensionB05
+Bytes: 46
+Parts: 1
+
+Direct call names:
+divinity100B04
+
+Possible callers by name:
+anonymous_L25550
+anonymous_L25555
+refresh__3
+restore
+save__2

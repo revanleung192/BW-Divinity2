@@ -1,0 +1,5 @@
+function ownFarm051B(f,tribe){
+  if(f.faction==="player")return tribe===0;
+  if(f.faction==="enemy")return tribe===1;
+  return owner051A(f)===tribe;
+ }

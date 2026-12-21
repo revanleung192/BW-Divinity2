@@ -1,0 +1,14 @@
+function blocked(x,z,r){
+
+ for(const o of nearby(x,z,r+4)){
+
+  collisionChecks++;
+
+  const dx=x-o.x,dz=z-o.z;
+
+  if(dx*dx+dz*dz<(r+o.r)**2)
+   return true;
+ }
+
+ return false;
+}

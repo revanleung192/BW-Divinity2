@@ -1,0 +1,12 @@
+function snapshotNewLife054E(){
+  const w=lifeWorld054E();
+
+  return {
+   version:1,
+   next:w.next,
+   children:w.children.map(c=>({...c})),
+   pregnancies:w.pregnancies.map(p=>({...p})),
+   lastBirth:Array.from(w.lastBirth.entries()),
+   history:w.history.map(e=>({...e}))
+  };
+ }

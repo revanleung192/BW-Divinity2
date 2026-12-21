@@ -1,0 +1,19 @@
+Function: releaseVisit052D
+File ID: releaseVisit052D
+Kind: FunctionDeclaration
+Lines: 22241-22264
+Parent: startDivinity
+Bytes: 562
+Parts: 1
+
+Direct call names:
+.delete
+.get
+.max
+cancelFaith052C
+hasTask051G3
+
+Possible callers by name:
+releaseLeisure051G5
+resetVisits052D
+updateSacred052D

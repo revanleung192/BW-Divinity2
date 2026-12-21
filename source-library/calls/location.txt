@@ -1,0 +1,13 @@
+Function: location
+File ID: location
+Kind: FunctionDeclaration
+Lines: 27887-27889
+Parent: refreshPanel059
+Bytes: 83
+Parts: 1
+
+Direct call names:
+.toFixed
+
+Possible callers by name:
+refreshPanel059

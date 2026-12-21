@@ -1,0 +1,16 @@
+function stopTimer(){
+  if(bg.worker){
+   bg.worker.onmessage=null;
+   bg.worker.onerror=null;
+   bg.worker.terminate();
+   bg.worker=null;
+  }
+  if(bg.url){
+   URL.revokeObjectURL(bg.url);
+   bg.url=null;
+  }
+  if(bg.timer!==null){
+   clearInterval(bg.timer);
+   bg.timer=null;
+  }
+ }

@@ -1,0 +1,34 @@
+Function: plot061
+File ID: plot061
+Kind: FunctionDeclaration
+Lines: 28040-28116
+Parent: startDivinity
+Bytes: 2431
+Parts: 1
+
+Direct call names:
+.abs
+.atan2
+.cos
+.delete
+.hypot
+.isArray
+.isFinite
+.max
+.push
+.set
+.sin
+.some
+bridgeNear048
+centerVillage059
+getLot062A
+insideFarm
+obstacles061
+owner051A
+point061
+terrain
+walkable051A
+
+Possible callers by name:
+cemetery061
+factoryPosition057

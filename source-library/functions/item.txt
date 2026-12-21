@@ -1,0 +1,20 @@
+function item(u,v,height,w,h,d,color,opacity=1,bearing=0){
+   const pt=pos(u,v);
+   const y=terrain(pt.x,pt.z);
+
+   if(!Number.isFinite(y))return;
+
+   const mesh=new THREE.Mesh(
+    planningGeometry053,planningMaterial053(color,opacity)
+   );
+
+   mesh.position.set(pt.x,y+height,pt.z);
+   mesh.scale.set(w,h,d);
+   mesh.rotation.y=plan.angle+bearing;
+   mesh.userData.planning053=true;
+   mesh.raycast=()=>{};
+   mesh.castShadow=!preview&&h>.18;
+   mesh.receiveShadow=true;
+
+   g.add(mesh);
+  }

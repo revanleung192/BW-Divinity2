@@ -1,0 +1,11 @@
+(p,i)=>{
+   const r=createRecord051G3(p,i);
+   records.push(r);
+   home051G3.records.set(p,r);
+   home051G3.peopleByAgent.set(p.agent,r);
+
+   if(p.agent.sleeping051G3){
+    p.agent.sleeping051G3=false;
+    p.agent.g.visible=true;
+   }
+  }

@@ -1,0 +1,21 @@
+function allowForest051G2(p){
+  const tribe=p?.tribe;
+
+  if(tribe!==0&&tribe!==1)return true;
+  const s=forest051G2.stats[tribe];
+
+  if(!s||s.total<4)return true;
+
+  if(forest051G2.protection[tribe])return false;
+
+  const interval=s.ratio<.4?12:s.ratio<.6?5:0;
+
+  if(interval<=0)return true;
+
+  if(forest051G2.clock<forest051G2.nextSearch[tribe]){
+   return false;
+  }
+
+  forest051G2.nextSearch[tribe]=forest051G2.clock+interval;
+  return true;
+ }

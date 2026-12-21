@@ -1,0 +1,14 @@
+Function: onclick
+File ID: onclick__3
+Kind: ArrowFunctionExpression
+Lines: 4798-4807
+Parent: startDivinity
+Bytes: 131
+Parts: 1
+
+Direct call names:
+.reload
+.removeItem
+confirm
+
+Possible callers by name:

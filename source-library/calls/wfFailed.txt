@@ -1,0 +1,16 @@
+Function: wfFailed
+File ID: wfFailed
+Kind: FunctionDeclaration
+Lines: 11951-11960
+Parent: startDivinity
+Bytes: 197
+Parts: 1
+
+Direct call names:
+.delete
+.get
+
+Possible callers by name:
+anonymous_L12045
+anonymous_L12163
+anonymous_L12208

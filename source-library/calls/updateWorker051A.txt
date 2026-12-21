@@ -1,0 +1,33 @@
+Function: updateWorker051A
+File ID: updateWorker051A
+Kind: FunctionDeclaration
+Lines: 11239-11370
+Parent: startDivinity
+Bytes: 2726
+Parts: 1
+
+Direct call names:
+.abs
+.atan2
+.cos
+.hypot
+.includes
+.isFinite
+.max
+.min
+.set
+.shift
+.sin
+deliver051A
+deliveryText051C
+disableWorker051A
+handBusyItem051A
+notify
+resourceDepot051B
+resourceText051C
+route051A
+terrain
+walkable051A
+
+Possible callers by name:
+updateLogistics051A

@@ -1,0 +1,141 @@
+knees[i].rotation.x=.47*lift+1.32*rest;
+   a.feet[i].rotation.x=-a.legs[i].rotation.x-a.knees[i].rotation.x;
+   a.arms[i].rotation.x=-step*(.35+.24*run)-.45*joy-.27*howl-.42*rest;
+   a.arms[i].rotation.z=sign*(.13+stretch*2.28+joy*.75+alert*.22+howl*.21);
+   a.elbows[i].rotation.x=-.18-.28*move-.35*joy-.42*rest;
+   a.hands[i].rotation.z=sign*(.07+.16*stretch);
+  }
+ }
+}
+   function createWolf(){
+    const g=group();
+    const parts=uprightModel(THREE,g);
+    
+  const village072=villages.find(v=>v.faction==="player")||villages[0];
+  let point072=null;
+  const rings072=[19,17,21,15,22,24,27,30,12,34,38,43];
+  for(const radius072 of rings072){
+   for(let k072=0;k072<36;k072++){
+    const a072=k072/36*TAU;
+    const tx072=village072.x+Math.cos(a072)*radius072;
+    const tz072=village072.z+Math.sin(a072)*radius072;
+    const id072=nearestCell(tx072,tz072,1.47);
+    if(!Number.isInteger(id072)||id072<0||id072>=N)continue;
+    const x072=cellX(id072),z072=cellZ(id072);
+    const d072=Math.hypot(x072-village072.x,z072-village072.z);
+    if(d072<11||d072>47)continue;
+    const y072=terrain(x072,z072);
+    if(!Number.isFinite(y072)||y072<.85||y072>12)continue;
+    if(blocked(x072,z072,1.75))continue;
+    if(Math.abs(terrain(x072+1.5,z072)-y072)>.7||
+       Math.abs(terrain(x072-1.5,z072)-y072)>.7||
+       Math.abs(terrain(x072,z072+1.5)-y072)>.7||
+       Math.abs(terrain(x072,z072-1.5)-y072)>.7)continue;
+    point072={x:x072,z:z072};break;
+   }
+   if(point072)break;
+  }
+  if(!point072){
+   point072={x:village072.x+19,z:village072.z};
+  }
+  const a=makeAgent(
+   g,point072.x,point072.z,1.47,4.4,"beast",village072
+  );
+  if(a){
+   eco072.beast={
+    x:a.x,z:a.z,
+    distance:Math.hypot(a.x-village072.x,a.z-village072.z)
+   };
+  }
+
+    if(!a)throw Error("找不到神獸安全出生位置");
+    Object.assign(a,parts);
+    a.species="moonveil_wolf";
+    a.animation=new AwakeningMotion(a);
+    return a;
+   }
+
+
+const beast=createWolf();
+
+function createVillager(v,initial081=false){
+ let point=null;
+ for(let attempt=0;attempt<80;attempt++){
+  const angle=rnd(0,TAU),r=initial081?rnd(6,22):rnd(4,13);
+  const x=v.x+Math.cos(angle)*r;
+  const z=v.z+Math.sin(angle)*r;
+  const id=nearestCell(x,z,.42);
+  if(id<0)continue;
+  const p={x:cellX(id),z:cellZ(id)};
+  if(agents.some(o=>dist(o,p)<o.radius+(initial081?1.25:.55)))continue;
+   if(initial081&&initialLots062A.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<q.r+1.5))continue;
+  point=p;
+  break;
+ }
+ if(!point)return;
+ const g=group();
+ const parts=modelSystem.human(g,v.color,agents.length);
+ const a=makeAgent(
+  g,point.x,point.z,.42,rnd(1,1.65),"human",v
+ );
+ if(!a){scene.remove(g);return}
+ Object.assign(a,parts);
+ a.animation=new modelSystem.CharacterAnimation(a);
+ return a;
+}
+
+
+
+for(const v of villages){
+  let made081=0;
+  for(let attempt081=0;attempt081<192&&made081<24;attempt081++){
+    const before081=agents.length;
+    const a081=createVillager(v,true);
+    if(!a081){
+      if(agents.length!==before081)
+        throw Error("V081：生成失敗後角色名冊異常。");
+      continue;
+    }
+    if(agents.length!==before081+1||
+       agents[before081]!==a081||a081.type!=="human")
+      throw Error("V081：初始村民名冊不同步。");
+    made081++;
+  }
+  if(made081!==24)
+    throw Error("V081：初始村民位置不足，成功生成"+made081+"人。");
+}
+
+// ==========================================
+// DYNAMIC COLLISION AND MOVEMENT
+// ==========================================
+
+let guard={x:beast.x,z:beast.z};
+
+function chooseTarget(a){
+
+ const home=a===beast?
+  (state.mode==="guard"?guard:a):
+  a.home;
+
+ const radius=a===beast?
+     (state.mode==="guard"?5:13):(a.type==="human"?26:13);
+
+ for(let i=0;i<12;i++){
+
+  const angle=rnd(0,TAU);
+  const range=rnd(3,radius);
+
+  const p={
+   x:home.x+Math.sin(angle)*range,
+   z:home.z+Math.cos(angle)*range
+  };
+
+  const id=nearestCell(p.x,p.z,a.radius);
+
+  if(id<0)continue;
+
+  p.x=cellX(id);
+  p.z=cellZ(id);
+
+  if(a!==beast&&a.type==="human"&&i<9){
+      

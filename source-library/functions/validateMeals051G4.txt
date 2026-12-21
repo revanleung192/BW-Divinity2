@@ -1,0 +1,44 @@
+function validateMeals051G4(data,peopleData,roster056BP1=civ051.people){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Number.isSafeInteger(data.day)||data.day< -1||
+     !Array.isArray(data.stats)||data.stats.length!==2||
+     !Array.isArray(data.people)||
+     data.people.length!==roster056BP1.length){
+   throw Error("村民用餐存檔格式無效。");
+  }
+
+  for(const s of data.stats){
+   if(!s||!Object.keys(mealStats051G4()).every(k=>
+    Number.isSafeInteger(s[k])&&s[k]>=0&&s[k]<1e9
+   )){
+    throw Error("村民用餐統計無效。");
+   }
+
+   if(s.units!==s.grain+2*s.fish||
+      s.grain+s.fish!==s.breakfast+s.lunch+s.dinner+s.emergency){
+    throw Error("用餐資源統計不一致。");
+   }
+  }
+
+  data.people.forEach((r,i)=>{
+   if(!r||r.id!==roster056BP1[i].id||
+      ![0,1].includes(r.tribe)||
+      peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
+      !Number.isSafeInteger(r.served)||r.served< -2||
+      ![null,"grain","fish"].includes(r.kind)||
+      ![-1,0,1,2].includes(r.slot)||
+      !Number.isSafeInteger(r.stamp)||r.stamp< -2||
+      !Number.isFinite(r.eatTime)||r.eatTime<0||r.eatTime>5.4||
+      !["","grain","fish"].includes(r.lastKind)||
+      !Number.isFinite(r.lastHour)||r.lastHour< -1||r.lastHour>=24||
+      !Number.isSafeInteger(r.lastDay)||r.lastDay< -1||
+      r.kind===null&&(r.eatTime!==0||r.slot!==-1||r.stamp!==-1)||
+      r.kind!==null&&r.stamp!==r.served){
+    throw Error("村民用餐資料無效："+(i+1));
+   }
+  });
+
+  return true;
+ }

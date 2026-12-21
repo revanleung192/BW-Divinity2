@@ -1,0 +1,22 @@
+Function: chooseTarget
+File ID: chooseTarget
+Kind: FunctionDeclaration
+Lines: 2759-2812
+Parent: startDivinity
+Bytes: 1233
+Parts: 1
+
+Direct call names:
+.cos
+.hypot
+.sin
+.some
+cellX
+cellZ
+dist
+findPath
+nearestCell
+rnd
+
+Possible callers by name:
+updateAgent

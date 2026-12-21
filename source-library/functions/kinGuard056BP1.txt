@@ -1,0 +1,6 @@
+function kinGuard056BP1(p,q){
+  const g=getGeneration054B();
+  return related056BP1(
+    p.id,q.id,id=>g.people.get(String(id))
+  );
+}

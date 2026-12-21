@@ -1,0 +1,102 @@
+function progressRelation054B(p,q,r){
+  const g=getGeneration054B();
+  const a=lifeRecord054B(p),b=lifeRecord054B(q);
+
+  if(!a||!b)return;
+
+  const adult=currentAge054B(a)>=18&&currentAge054B(b)>=18;
+  const compatible=adult&&a.sex!==b.sex&&p.tribe===q.tribe&&!kinGuard056BP1(p,q);
+
+  if(r.last!==g.day){
+   r.last=g.day;
+   r.today=0;
+  }
+
+  const chatting=/聊天|交談|社交|談話/.test(
+   String(p.activity||"")+" "+String(q.activity||"")
+  );
+
+  const amount=chatting?2.0:.48;
+  const gain=Math.max(0,Math.min(amount,20-r.today));
+
+  if(gain>0){
+   const before=r.friendship;
+
+   r.friendship=Math.min(100,r.friendship+gain);
+   r.today+=gain;
+   r.contacts++;
+
+   if(before<45&&r.friendship>=45){
+    eventLife054B(
+     p.tribe,
+     "👥 "+lifeName054B(p)+" 與 "+lifeName054B(q)+" 成為朋友。",
+     [p,q]
+    );
+   }
+
+   if(compatible&&
+      (a.partner===null||a.partner===q.id)&&
+      (b.partner===null||b.partner===p.id)){
+    const factor=compatibility054B(p.id,q.id);
+
+    r.ab=Math.min(100,r.ab+gain*factor*
+     (.79+.28*seedLife054B(r.a,r.b+30)));
+
+    r.ba=Math.min(100,r.ba+gain*factor*
+     (.79+.28*seedLife054B(r.b,r.a+30)));
+   }
+  }
+
+  if(!compatible)return;
+
+  if(r.status===0&&
+     a.partner===null&&b.partner===null&&
+     r.friendship>=55&&r.ab>=58&&r.ba>=58&&
+     g.day-r.first>=2){
+   a.partner=q.id;
+   b.partner=p.id;
+   r.status=1;
+   r.since=g.day;
+
+   eventLife054B(
+    p.tribe,
+    "❤️ "+lifeName054B(p)+" 與 "+lifeName054B(q)+" 成為戀人。",
+    [p,q],true
+   );
+
+   spawnHeart054B(p,q);
+   r.heartCooldown=g.effectTimer+25;
+   return;
+  }
+
+  if(r.status===1&&
+     a.partner===q.id&&b.partner===p.id&&
+     g.day-r.since>=3&&
+     r.friendship>=78&&r.ab>=80&&r.ba>=80){
+
+   const family=g.nextFamily++;
+
+   a.family=family;
+   b.family=family;
+
+   r.family=family;
+   r.status=2;
+   r.since=g.day;
+
+   eventLife054B(
+    p.tribe,
+    "💍 "+lifeName054B(p)+" 與 "+lifeName054B(q)+" 結為伴侶。",
+    [p,q],true
+   );
+
+   spawnHeart054B(p,q);
+   r.heartCooldown=g.effectTimer+30;
+   return;
+  }
+
+  if(r.status>0&&g.effectTimer>=r.heartCooldown&&
+     Math.random()<.075){
+   spawnHeart054B(p,q);
+   r.heartCooldown=g.effectTimer+35;
+  }
+ }

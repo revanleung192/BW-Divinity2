@@ -1,0 +1,15 @@
+Function: compatibility054B
+File ID: compatibility054B
+Kind: FunctionDeclaration
+Lines: 30504-30508
+Parent: startDivinity
+Bytes: 108
+Parts: 1
+
+Direct call names:
+.max
+.min
+seedLife054B
+
+Possible callers by name:
+progressRelation054B

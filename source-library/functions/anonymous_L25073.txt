@@ -1,0 +1,2 @@
+p=>
+   (p.job===1?"🪓 ":"🎣 ")+String(p.activity||"等待任務")

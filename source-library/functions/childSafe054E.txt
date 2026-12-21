@@ -1,0 +1,8 @@
+function childSafe054E(x,z){
+  if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+
+  const y=terrain(x,z);
+
+  return Number.isFinite(y)&&y>.60&&y<25&&
+   !blocked(x,z,.24);
+ }

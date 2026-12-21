@@ -1,0 +1,18 @@
+Function: lightning
+File ID: lightning
+Kind: FunctionDeclaration
+Lines: 3245-3280
+Parent: startDivinity
+Bytes: 562
+Parts: 1
+
+Direct call names:
+.add
+.push
+.set
+.setFromPoints
+rnd
+setTimeout
+
+Possible callers by name:
+cast

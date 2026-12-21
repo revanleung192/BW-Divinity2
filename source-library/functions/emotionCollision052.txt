@@ -1,0 +1,14 @@
+function emotionCollision052(f,o,dot){
+  if(f.h.type!=="human")return;
+
+  const speed=Math.abs(Number(dot)||0);
+
+  if(speed>(f.emotionImpact052||0)){
+   f.emotionImpact052=speed;
+
+   f.emotionHit052=o.type==="tree"?"樹木":
+    o.type==="rock"?"岩石":
+    o.type==="house"?"住宅":
+    o.type==="temple"?"神殿":"障礙物";
+  }
+ }

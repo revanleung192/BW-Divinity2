@@ -1,0 +1,20 @@
+Function: makeSpecial051C
+File ID: makeSpecial051C
+Kind: FunctionDeclaration
+Lines: 12710-12766
+Parent: startDivinity
+Bytes: 1236
+Parts: 1
+
+Direct call names:
+.add
+.push
+.random
+.set
+part
+terrain
+
+Possible callers by name:
+restoreIndustry051C
+updateIndustryWorker051C
+withdrawStore051D

@@ -1,0 +1,16 @@
+Function: childName054E
+File ID: childName054E
+Kind: FunctionDeclaration
+Lines: 31603-31619
+Parent: startDivinity
+Bytes: 486
+Parts: 1
+
+Direct call names:
+.floor
+.some
+lifeWorld054E
+seedLife054B
+
+Possible callers by name:
+birth054E

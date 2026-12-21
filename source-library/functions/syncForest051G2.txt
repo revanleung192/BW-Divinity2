@@ -1,0 +1,17 @@
+function syncForest051G2(){
+  for(const [key,data] of timber051G1.cut){
+   if(!forest051G2.records.has(key)){
+    forest051G2.records.set(key,newForest051G2(key,data));
+   }
+  }
+
+  for(const [key,record] of forest051G2.records){
+   if(timber051G1.cut.has(key))continue;
+
+   if(record.decoration?.parent){
+    record.decoration.parent.remove(record.decoration);
+   }
+
+   forest051G2.records.delete(key);
+  }
+ }

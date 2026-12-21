@@ -1,0 +1,227 @@
+reeTarget072/
+  Math.max(1,villages.length)*.32));
+ const rv=Math.min(22,Math.floor(rockTarget072/
+  Math.max(1,villages.length)*.32));
+ for(const v of villages){
+  const result={trees:0,rocks:0};
+  for(let i=0;i<1400&&result.trees<tv;i++){
+   const p=ecoPoint072(v,34,63);
+   if(ecoTree072(p.x,p.z,true))result.trees++;
+  }
+  for(let i=0;i<800&&result.rocks<rv;i++){
+   const p=ecoPoint072(v,38,66);
+   if(ecoRock072(p.x,p.z,true))result.rocks++;
+  }
+  eco072.starter.push(result);
+ }
+}
+
+for(let i=0;i<Math.max(18000,treeTarget072*12)&&
+    trunks.count<treeTarget072;i++){
+ const x=rnd(-HW+5,HW-5);
+ const z=rnd(-HH+5,HH-5);
+ ecoTree072(x,z);
+}
+
+for(let i=0;i<Math.max(8500,rockTarget072*25)&&
+    rocks.count<rockTarget072;i++){
+ const x=rnd(-HW+5,HW-5);
+ const z=rnd(-HH+5,HH-5);
+ ecoRock072(x,z);
+}
+
+for(let i=0;i<Math.max(18000,grassTarget072*6)&&
+    grass.count<grassTarget072;i++){
+ const x=rnd(-HW+4,HW-4);
+ const z=rnd(-HH+4,HH-4);
+ if(nearVillage(x,z,22))continue;
+ const y=terrain(x,z);
+ if(!Number.isFinite(y)||y<2||y>11)continue;
+ const s=rnd(.5,1.25);
+ placeInstance(
+  grass,x,y+.18*s,z,s,s,s,rnd(0,TAU)
+ );
+}
+
+eco072.trees=trunks.count-ecoTreeStart072;
+eco072.rocks=rocks.count-ecoRockStart072;
+eco072.grass=grass.count-ecoGrassStart072;
+eco072.generationMs=performance.now()-eco072.started;
+
+// ==========================================
+// NAVIGATION GRID
+// CELL SIZE = 1 WORLD UNIT
+// ==========================================
+
+await loadStage(4,65);
+const GW=W+1,GH=H+1;
+const N=GW*GH;
+
+const heightGrid=new Float32Array(N);
+const clearance=new Float32Array(N);
+
+function indexOf(x,z){
+
+ const ix=clamp(Math.round(x)+HW,0,W);
+ const iz=clamp(Math.round(z)+HH,0,H);
+
+ return ix+iz*GW;
+}
+
+function cellX(i){return i%GW-HW}
+function cellZ(i){return Math.floor(i/GW)-HH}
+
+function rebuildNavigation(){
+
+ clearance.fill(100);
+
+ for(let i=0;i<N;i++){
+
+  const x=cellX(i),z=cellZ(i);
+
+  const y=terrainPos.getY(i);
+
+  heightGrid[i]=y;
+
+  if(y<.52||y>32)clearance[i]=-1;
+ }
+
+ for(const o of obstacles){
+
+  const radius=o.r+4;
+
+  const minX=Math.max(-HW,Math.floor(o.x-radius));
+  const maxX=Math.min(HW,Math.ceil(o.x+radius));
+  const minZ=Math.max(-HH,Math.floor(o.z-radius));
+  const maxZ=Math.min(HH,Math.ceil(o.z+radius));
+
+  for(let z=minZ;z<=maxZ;z++){
+
+   for(let x=minX;x<=maxX;x++){
+
+    const i=indexOf(x,z);
+
+    const d=Math.hypot(
+     x-o.x,z-o.z
+    )-o.r;
+
+    clearance[i]=Math.min(clearance[i],d);
+   }
+  }
+ }
+}
+
+await loadStage(5,75);
+rebuildNavigation();
+
+// ==========================================
+// A* PRIORITY QUEUE
+// ==========================================
+
+class Heap{
+
+ constructor(){this.data=[]}
+
+ push(id,f){
+
+  const a=this.data;
+
+  let i=a.length;
+
+  a.push({id,f});
+
+  while(i>0){
+
+   const parent=(i-1)>>1;
+
+   if(a[parent].f<=f)break;
+
+   a[i]=a[parent];
+   i=parent;
+  }
+
+  a[i]={id,f};
+ }
+
+ pop(){
+
+  const a=this.data;
+  const result=a[0];
+  const last=a.pop();
+
+  if(a.length){
+
+   let i=0;
+
+   while(true){
+
+    let child=i*2+1;
+
+    if(child>=a.length)break;
+
+    if(child+1<a.length&&
+    a[child+1].f<a[child].f)child++;
+
+    if(a[child].f>=last.f)break;
+
+    a[i]=a[child];
+
+    i=child;
+   }
+
+   a[i]=last;
+  }
+
+  return result.id;
+ }
+
+ get length(){
+  return this.data.length;
+ }
+}
+
+const costGrid=new Float32Array(N);
+const parentGrid=new Int32Array(N);
+const visited=new Uint32Array(N);
+const closed=new Uint32Array(N);
+
+let searchId=0;
+let pathSearches=0;
+
+function nearestCell(x,z,r){
+
+ const startX=Math.round(x);
+ const startZ=Math.round(z);
+
+ for(let ring=0;ring<=12;ring++){
+
+  let best=-1;
+  let score=Infinity;
+
+  for(let dz=-ring;dz<=ring;dz++){
+
+   for(let dx=-ring;dx<=ring;dx++){
+
+    if(Math.max(Math.abs(dx),Math.abs(dz))!==ring)
+     continue;
+
+    const xx=startX+dx;
+    const zz=startZ+dz;
+
+    if(Math.abs(xx)>=HW||Math.abs(zz)>=HH)
+     continue;
+
+    const i=indexOf(xx,zz);
+
+    if(clearance[i]<r+.15)continue;
+
+    const d=(xx-x)**2+(zz-z)**2;
+
+    if(d<score){
+     best=i;
+     score=d;
+    }
+   }
+  }
+
+ 

@@ -1,0 +1,166 @@
+(tribe!==0&&tribe!==1)continue;
+   const village=villages051[tribe];
+   const warehouse=labor051B.warehouses[tribe];
+
+   if(!village||!warehouse)continue;
+
+   if(Math.hypot(village.x-o.x,village.z-o.z)>29)continue;
+   if(Math.hypot(warehouse.x-o.x,warehouse.z-o.z)>27)continue;
+
+   const s=stats[tribe];
+   s.total++;
+
+   const key=treeKey051B(o);
+   const r=forest051G2.records.get(key);
+
+   if(timber051G1.active.has(key)){
+    continue;
+   }
+
+   if(!r){
+    if(young.has(o)){
+     s.oldYoung++;
+    }else if(!timber051G1.cut.has(key)){
+     s.mature++;
+    }
+    continue;
+   }
+
+   if(r.age<1800){
+    s.stumps++;
+    s.germination=Math.min(s.germination,1800-r.age);
+    s.next=Math.min(s.next,1800-r.age+r.duration);
+   }else{
+    if(r.progress<.2)s.sapling++;
+    else if(r.progress<.5)s.young++;
+    else s.juvenile++;
+
+    s.next=Math.min(s.next,Math.max(0,1-r.progress)*r.duration);
+   }
+  }
+
+  for(let tribe=0;tribe<2;tribe++){
+   const s=stats[tribe];
+
+   s.ratio=s.total?s.mature/s.total:1;
+
+   if(s.total>=4){
+    if(s.ratio<.3)forest051G2.protection[tribe]=true;
+    else if(s.ratio>=.4)forest051G2.protection[tribe]=false;
+   }else{
+    forest051G2.protection[tribe]=false;
+   }
+  }
+
+  forest051G2.stats=stats;
+ }
+
+ function allowForest051G2(p){
+  const tribe=p?.tribe;
+
+  if(tribe!==0&&tribe!==1)return true;
+  const s=forest051G2.stats[tribe];
+
+  if(!s||s.total<4)return true;
+
+  if(forest051G2.protection[tribe])return false;
+
+  const interval=s.ratio<.4?12:s.ratio<.6?5:0;
+
+  if(interval<=0)return true;
+
+  if(forest051G2.clock<forest051G2.nextSearch[tribe]){
+   return false;
+  }
+
+  forest051G2.nextSearch[tribe]=forest051G2.clock+interval;
+  return true;
+ }
+
+ function snapshotForest051G2(){
+  syncForest051G2();
+
+  return {
+   version:1,
+   restored:forest051G2.restored.slice(),
+   protection:forest051G2.protection.slice(),
+   trees:Array.from(forest051G2.records,([key,r])=>({
+    key,
+    age:r.age,
+    progress:r.progress,
+    duration:r.duration
+   }))
+  };
+ }
+
+ function validateForest051G2(data){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.trees)||data.trees.length>20000||
+     !Array.isArray(data.restored)||data.restored.length!==2||
+     !data.restored.every(n=>Number.isSafeInteger(n)&&n>=0&&n<1e9)||
+     !Array.isArray(data.protection)||data.protection.length!==2||
+     !data.protection.every(n=>typeof n==="boolean")){
+   throw Error("森林再生存檔格式無效。");
+  }
+
+  const keys=new Set();
+
+  for(const r of data.trees){
+   if(!r||typeof r.key!=="string"||
+      !/^-?\d+:-?\d+$/.test(r.key)||r.key.length>50||
+      keys.has(r.key)||
+      !Number.isFinite(r.age)||r.age<0||r.age>1800.01||
+      !Number.isFinite(r.progress)||r.progress<0||r.progress>1||
+      !Number.isFinite(r.duration)||r.duration<1800||r.duration>7200||
+      (r.age<1799.99&&r.progress>.00001)){
+    throw Error("樹樁或樹苗生長資料無效。");
+   }
+
+   keys.add(r.key);
+  }
+  return true;
+ }
+
+ function restoreForest051G2(data){
+  validateForest051G2(data);
+
+  for(const r of forest051G2.records.values()){
+   if(r.decoration?.parent)r.decoration.parent.remove(r.decoration);
+  }
+
+  forest051G2.records.clear();
+  forest051G2.restored=data?.restored?.slice()||[0,0];
+  forest051G2.protection=data?.protection?.slice()||[false,false];
+  forest051G2.nextSearch=[0,0];
+  forest051G2.clock=0;
+  forest051G2.scan=0;
+  forest051G2.lastError="";
+
+  const saved=new Map((data?.trees||[]).map(r=>[r.key,r]));
+
+  syncForest051G2();
+
+  for(const [key,r] of forest051G2.records){
+   const old=saved.get(key);
+
+   if(old){
+    r.age=old.age;
+    r.progress=old.progress;
+    r.duration=old.duration;
+   }
+
+   const v=timber051G1.visuals.get(key);
+   const record=timber051G1.cut.get(key);
+   if(v&&record)decorateForest051G2(r,v,record);
+  }
+
+  calculateForest051G2();
+ }
+
+ function durationText051G2(seconds){
+  if(!Number.isFinite(seconds))return "—";
+  const value=Math.max(0,Math.ceil(seconds));
+
+  return String(Math.floor(

@@ -1,0 +1,82 @@
+(entry,i)=>{
+    const r=life051G.people[i];
+    const pos=position051G(entry.p);
+    if(!r||!pos)return;
+     const residence051G3=homeRecord051G3(entry.p);
+     if(Number.isFinite(entry.p.energy)){
+      r.energy=Math.max(0,Math.min(100,entry.p.energy));
+     }
+     if(residence051G3?.inside){
+      r.pos=pos;
+      r.moving=false;
+      r.idle+=step;
+      r.resting+=step;
+      noteLife051G(r,"住宅內睡眠");
+      return;
+     }
+    const leisureLife051G5=leisure051G5.records.get(entry.p);
+     if(leisureLife051G5&&leisureLife051G5.mode!=="idle"){
+      const oldPosLeisure051G5=r.pos;
+      r.pos=pos;
+      const travelledLeisure051G5=oldPosLeisure051G5?
+       Math.hypot(pos.x-oldPosLeisure051G5.x,
+        pos.z-oldPosLeisure051G5.z):0;
+
+      r.moving=travelledLeisure051G5>.025;
+
+      if(r.moving&&travelledLeisure051G5<12){
+       r.distance+=travelledLeisure051G5;
+       r.active+=step;
+      }
+
+      if(leisureLife051G5.mode==="rest"||
+         leisureLife051G5.mode==="shade")r.resting+=step;
+
+      r.energy=entry.p.energy;
+
+      const leisureLabel051G5=statusLeisure051G5(leisureLife051G5);
+      if(leisureLabel051G5)noteLife051G(r,leisureLabel051G5);
+      return;
+     }
+     const previous=r.pos;
+    r.pos=pos;
+    if(!previous)return;
+
+    const activeMeal051G4=mealRecord051G4(entry.p);
+     if(activeMeal051G4&&activeMeal051G4.mode!=="idle"&&
+        activeMeal051G4.mode!=="paused"){
+      const movingMeal051G4=Math.hypot(
+       pos.x-previous.x,pos.z-previous.z
+      );
+      r.moving=movingMeal051G4>.025;
+      if(r.moving&&movingMeal051G4<12){
+       r.distance+=movingMeal051G4;
+       r.active+=step;
+      }
+      r.energy=entry.p.energy;
+      const labelMeal051G4=mealStatus051G4(activeMeal051G4);
+      if(labelMeal051G4)noteLife051G(r,labelMeal051G4);
+      return;
+     }
+     const distance=Math.hypot(pos.x-previous.x,pos.z-previous.z);
+    if(!Number.isFinite(distance)||distance>12)return;
+
+    r.moving=distance>.025;
+
+    if(r.moving){
+     r.distance+=distance;
+     r.active+=step;
+     r.idle=0;
+     r.energy=Number.isFinite(entry.p.energy)?entry.p.energy:r.energy;
+     noteLife051G(r,r.energy<25?"疲倦地移動":"正在移動");
+    }else{
+     r.idle+=step;
+     if(r.idle>=8){
+      r.resting+=step;
+      r.energy=Number.isFinite(entry.p.energy)?entry.p.energy:r.energy;
+      noteLife051G(r,"停留中・精力恢復");
+     }else{
+      noteLife051G(r,"短暫停留");
+     }
+    }
+   }

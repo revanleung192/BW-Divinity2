@@ -1,0 +1,20 @@
+Function: validateForest051G2
+File ID: validateForest051G2
+Kind: FunctionDeclaration
+Lines: 15260-15288
+Parent: startDivinity
+Bytes: 982
+Parts: 1
+
+Direct call names:
+.add
+.every
+.has
+.isArray
+.isFinite
+.test
+Error
+
+Possible callers by name:
+restoreForest051G2
+validateCiv051

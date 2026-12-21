@@ -1,0 +1,23 @@
+function snapshotEmotions052(){
+  return {
+   version:1,
+   clock:emotion052.clock,
+witness052B:saveWitness052B(),
+faith052C:snapshotFaith052C(),
+   day:emotion052.day,
+   people:civ051.people.map(p=>{
+    const r=emotion052.records.get(p)||initialEmotion052(p);
+
+    return {
+     id:p.id,
+     tribe:p.tribe,
+     health:clampEmotion052(p.agent.health),
+     values:r.values.slice(),
+     daily:r.daily.map(m=>({...m,changes:m.changes.slice()})),
+     important:r.important.map(m=>({...m,changes:m.changes.slice()})),
+     counts:{...r.counts},
+     cooldown:{...r.cooldown}
+    };
+   })
+  };
+ }

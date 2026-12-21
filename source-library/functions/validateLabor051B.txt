@@ -1,0 +1,34 @@
+function validateLabor051B(data){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.logs)||data.logs.length>500||
+     !Array.isArray(data.cooldown)||data.cooldown.length>5000){
+   throw Error("勞動系統存檔格式無效。");
+  }
+
+  for(const k of ["harvested","collected","delivered"]){
+   if(!Array.isArray(data[k])||data[k].length!==2||
+      !data[k].every(n=>Number.isInteger(n)&&n>=0&&n<1e9)){
+    throw Error("生產統計資料無效。");
+   }
+  }
+
+  for(const o of data.logs){
+   if(!o||!Number.isFinite(o.x)||!Number.isFinite(o.z)||
+      Math.abs(o.x)>HW||Math.abs(o.z)>HH||
+      !Number.isFinite(o.rotation)||Math.abs(o.rotation)>1e5){
+    throw Error("木材位置資料無效。");
+   }
+  }
+
+  for(const pair of data.cooldown){
+   if(!Array.isArray(pair)||pair.length!==2||
+      typeof pair[0]!=="string"||
+      !/^wood:-?\d+:-?\d+$/.test(pair[0])||
+      !Number.isFinite(pair[1])||pair[1]<0||pair[1]>181){
+    throw Error("樹木採集冷卻資料無效。");
+   }
+  }
+  return true;
+ }

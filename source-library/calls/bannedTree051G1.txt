@@ -1,0 +1,15 @@
+Function: bannedTree051G1
+File ID: bannedTree051G1
+Kind: FunctionDeclaration
+Lines: 14315-14322
+Parent: startDivinity
+Bytes: 188
+Parts: 1
+
+Direct call names:
+.has
+busyTree051G1
+treeKey051B
+
+Possible callers by name:
+findWoodWork051B

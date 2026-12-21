@@ -1,0 +1,18 @@
+function householdTick054B(){
+  const h=hour051();
+
+  if(h<7||h>=18)return;
+
+  const g=getGeneration054B();
+
+  for(const relation of g.relations.values()){
+   if(relation.status!==2)continue;
+
+   const p=personLife054B(relation.a);
+   const q=personLife054B(relation.b);
+
+   if(!p||!q||p.tribe!==q.tribe)continue;
+
+   joinHousehold054B(p,q,relation.family);
+  }
+ }

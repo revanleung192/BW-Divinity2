@@ -1,0 +1,25 @@
+function displayForest051G2(v,part){
+  const r=forest051G2.records.get(v.key);
+
+  if(!r||r.age<1800){
+   writeVisual051G1(part,v.x,v.z,null);
+   return;
+  }
+
+  const p=Math.max(0,Math.min(1,r.progress));
+  const smooth=p*p*(3-2*p);
+  const s=.08+.92*smooth;
+  const y=terrain(v.x,v.z);
+
+  forestScaleMatrix051G2.makeTranslation(v.x,y,v.z);
+  forestLocalMatrix051G2.makeScale(s,s,s);
+  forestBackMatrix051G2.makeTranslation(-v.x,-y,-v.z);
+
+  forestScaleMatrix051G2
+   .multiply(forestLocalMatrix051G2)
+   .multiply(forestBackMatrix051G2);
+
+  writeVisual051G1(
+   part,v.x,v.z,forestScaleMatrix051G2
+  );
+ }

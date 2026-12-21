@@ -1,0 +1,14 @@
+function budget055C(wood,stone,deliveredWood,deliveredStone,
+ transitWood,transitStone,planned){
+ const needWood=planned?
+  Math.max(0,12-deliveredWood-transitWood):0;
+ const needStone=0;
+
+ return {
+  needWood,needStone,
+  missingWood:Math.max(0,needWood-wood),
+  missingStone:0,
+  targetWood:24+needWood,
+  targetStone:0
+ };
+}

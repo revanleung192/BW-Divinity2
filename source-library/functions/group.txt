@@ -1,0 +1,6 @@
+function group(){
+
+ const g=new THREE.Group();
+ scene.add(g);
+ return g;
+}

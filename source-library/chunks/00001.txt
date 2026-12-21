@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIVINITY · ALPHA V1.0.0 DEV B06 — Village Traffic Candidate</title>
+<style>
+    #grabInfo046{box-shadow:0 4px 16px #0005}
+    @media(max-height:760px){
+     #stats{transform:scale(.8);transform-origin:left top}
+    }
+    *{box-sizing:border-box}
+body{
+ margin:0;overflow:hidden;background:#102431;
+ color:#f8e8be;font-family:"Microsoft JhengHei",sans-serif;
+ user-select:none
+}
+canvas{display:block}
+#game{position:fixed;inset:0;touch-action:none}
+#ui{position:fixed;inset:0;pointer-events:none}
+.panel{
+ background:linear-gradient(140deg,#142a32ed,#101b24ed);
+ border:1px solid #b69b6190;border-radius:13px;
+ box-shadow:0 6px 25px #0005;
+ padding:15px;backdrop-filter:blur(7px)
+}
+#stats{position:absolute;top:18px;left:18px;width:222px}
+h1{
+ margin:0;font-family:Georgia,serif;
+ letter-spacing:5px;color:#f3d598;font-size:24px
+}
+.sub{
+ font-size:11px;color:#b5ac91;
+ letter-spacing:2px;margin:7px 0 16px
+}
+.row{
+ display:flex;justify-content:space-between;
+ font-size:13px;margin:10px 0
+}
+.bar{
+ height:7px;border-radius:6px;background:#0005;
+ overflow:hidden;margin:7px 0
+}
+#manaFill{
+ background:linear-gradient(90deg,#397aff,#7af5ff);
+ height:100%;transition:width .2s
+}
+#beast{
+ position:absolute;left:18px;bottom:20px;
+ width:222px;font-size:13px;line-height:1.9
+}
+#beast strong{color:#f2d398;font-size:15px}
+#top{
+ position:absolute;left:50%;top:18px;
+ transform:translateX(-50%);font-size:13px;
+ text-align:center;white-space:nowrap
+}
+#tools{
+ position:absolute;bottom:20px;left:50%;
+ transform:translateX(-50%);
+ display:flex;gap:7px;pointer-events:auto;padding:10px
+}
+button{
+ cursor:pointer;border:1px solid #b59a6955;
+ border-radius:8px;background:#263942;
+ color:#efdfbd;transition:.18s
+}
+button:hover{background:#44595d}
+button.active{
+ background:#675636;border-color:#f7cc75;
+ box-shadow:0 0 12px #ffc05836
+}
+#tools button{width:73px;height:74px}
+#tools b{font-size:25px;display:block;margin-bottom:5px}
+#tools small{display:block;color:#89d9e9}
+#mapPanel{
+ position:absolute;right:18px;bottom:18px;
+ pointer-events:auto;padding:9px
+}
+#map{
+ width:250px;height:190px;border-radius:8px;cursor:crosshair
+}
+.caption{
+ font-size:11px;text-align:center;
+ letter-spacing:2px;margin:5px;color:#e9ce94
+}
+#settings{
+ position:absolute;top:18px;right:18px;
+ pointer-events:auto;display:flex;gap:5px;padding:8px
+}
+#settings button{padding:8px;font-size:12px}
+#msg{
+ position:absolute;top:17%;left:50%;
+ transform:translateX(-50%);background:#10232de8;
+ padding:12px 23px;border-radius:20px;
+ opacity:0;transition:.3s;white-space:nowrap
+}
+#debug{
+ display:none;position:absolute;right:18px;top:90px;
+ font:12px/1.65 monospace;
+ color:#98efbd;white-space:pre
+}
+#hint{
+ position:absolute;bottom:125px;left:50%;
+ transform:translateX(-50%);padding:7px 15px;
+ background:#10242bd9;border-radius:9px;font-size:12px;
+ white-space:nowrap
+}
+#pause{
+ display:none;position:absolute;top:45%;width:100%;
+ text-align:center;font-size:36px;letter-spacing:7px;
+ text-shadow:0 3px 10px #000
+}
+#loading{
+ position:fixed;inset:0;z-index:20;background:#10212d;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ text-align:center
+}
+#loading h1{font-size:46px}
+#loading p{font-size:14px;letter-spacing:3px}
+@media(max-width:1000px){
+ #stats,#beast{transform:scale(.8);transform-origin:left top}
+ #beast{transform-origin:left bottom}
+ #mapPanel{transform:scale(.7);transform-origin:right bottom}
+ #tools button{width:56px}
+ #top{display:none}
+}
+</style>
+<style>
+#loading{
+ overflow:auto;
+ padding:18px 10px;
+}
+
+#loadingText{
+ user-select:text;
+ overflow-wrap:anywhere;
+}
+
+@media(max-height:700px){
+ #loading{
+  justify-content:flex-start;
+ }
+
+ #loading h1{
+  font-size:32px;
+ }
+
+ #loadCard{
+  padding:15px;
+ }
+
+ .loadStep{
+  padding:5px;
+ }
+}
+</style>
+
+<style>
+#beast{
+ border-color:#91d3eb77;
+ background:linear-gradient(145deg,#19394bf0,#1

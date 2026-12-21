@@ -1,0 +1,12 @@
+Function: onclick
+File ID: onclick__5
+Kind: ArrowFunctionExpression
+Lines: 9274-9280
+Parent: startDivinity
+Bytes: 177
+Parts: 1
+
+Direct call names:
+task050
+
+Possible callers by name:

@@ -1,0 +1,12 @@
+Function: anonymous_L3964
+File ID: anonymous_L3964
+Kind: ArrowFunctionExpression
+Lines: 3964-3965
+Parent: startDivinity
+Bytes: 45
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

@@ -1,0 +1,15 @@
+Function: btn
+File ID: btn
+Kind: FunctionDeclaration
+Lines: 23863-23868
+Parent: drawQueue
+Bytes: 194
+Parts: 1
+
+Direct call names:
+.append
+.createElement
+
+Possible callers by name:
+drawQueue
+quotaOpen056A

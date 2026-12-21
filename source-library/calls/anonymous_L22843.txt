@@ -1,0 +1,11 @@
+Function: anonymous_L22843
+File ID: anonymous_L22843
+Kind: ArrowFunctionExpression
+Lines: 22843-22843
+Parent: overviewSacred052D
+Bytes: 19
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

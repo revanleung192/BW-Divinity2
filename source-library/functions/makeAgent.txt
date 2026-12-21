@@ -1,0 +1,24 @@
+function makeAgent(g,x,z,radius,speed,type,home){
+
+ const id=nearestCell(x,z,radius);
+
+ if(id<0)return null;
+
+ x=cellX(id);
+ z=cellZ(id);
+
+ const a={
+  g,x,z,radius,speed,type,home,
+  path:[],target:null,
+  wait:rnd(0,5),
+  stuck:0,phase:rnd(0,TAU),
+  health:100,
+  legs:[]
+ };
+
+ g.position.set(x,terrain(x,z),z);
+
+ agents.push(a);
+
+ return a;
+}

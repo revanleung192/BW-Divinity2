@@ -1,0 +1,19 @@
+Function: panels
+File ID: panels
+Kind: FunctionDeclaration
+Lines: 20992-21011
+Parent: setupHotbar052B
+Bytes: 529
+Parts: 1
+
+Direct call names:
+.add
+.contains
+.getBoundingClientRect
+.querySelector
+.querySelectorAll
+visible
+
+Possible callers by name:
+anonymous_L21032__2
+observeKey

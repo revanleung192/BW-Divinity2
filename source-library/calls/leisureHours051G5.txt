@@ -1,0 +1,13 @@
+Function: leisureHours051G5
+File ID: leisureHours051G5
+Kind: FunctionDeclaration
+Lines: 17403-17405
+Parent: startDivinity
+Bytes: 70
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+leisureAvailable051G5
+updateLeisure051G5

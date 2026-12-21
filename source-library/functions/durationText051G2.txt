@@ -1,0 +1,7 @@
+function durationText051G2(seconds){
+  if(!Number.isFinite(seconds))return "—";
+  const value=Math.max(0,Math.ceil(seconds));
+
+  return String(Math.floor(value/60)).padStart(2,"0")+":"+
+   String(value%60).padStart(2,"0");
+ }

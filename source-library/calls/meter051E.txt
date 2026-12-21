@@ -1,0 +1,14 @@
+Function: meter051E
+File ID: meter051E
+Kind: FunctionDeclaration
+Lines: 13606-13612
+Parent: startDivinity
+Bytes: 293
+Parts: 1
+
+Direct call names:
+.max
+.min
+
+Possible callers by name:
+renderGrowth051E

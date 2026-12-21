@@ -1,0 +1,12 @@
+Function: anonymous_L30848
+File ID: anonymous_L30848
+Kind: ArrowFunctionExpression
+Lines: 30848-30848
+Parent: anonymous_L30841
+Bytes: 28
+Parts: 1
+
+Direct call names:
+.revokeObjectURL
+
+Possible callers by name:

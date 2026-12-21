@@ -1,0 +1,115 @@
+ion:1,next:1,events:[],
+      people:roster.map(p=>({
+        id:p.id,known:[],news:[]
+      }))
+    };
+    const faith={
+      version:1,day:1,
+      people:roster.map(p=>({
+        id:p.id,tribe:p.tribe,total:0,
+        templeTotal:0,mana:0,today:0,todayMana:0,
+        next:1,last:"尚未祈禱"
+      }))
+    };
+    const emotions={
+      version:1,day:1,clock:1,
+      people:roster.map(p=>({
+        id:p.id,tribe:p.tribe,health:100,
+        values:Array(8).fill(50),
+        daily:[],important:[],
+        counts:{throws:0,heals:0,thunder:0},
+        cooldown:{}
+      })),
+      witness052B:witness
+    };
+
+    lines.push("DIVINITY V0.5.6b-P1");
+    lines.push("獨立驗證名冊 · 模擬新增一人");
+    lines.push("不建立人物、不改變工作或資源。","");
+    test("進食名冊增加一人",()=>{
+      validateMeals051G4(meals,roster,roster);
+    });
+    test("社交名冊增加一人",()=>{
+      validateLeisure051G5(leisure,roster,roster);
+    });
+    test("目擊記憶名冊增加一人",()=>{
+      validateWitness052B(witness,1,roster);
+    });
+    test("情緒及嵌套記憶名冊",()=>{
+      validateEmotions052(emotions,roster,roster);
+    });
+    test("信仰名冊增加一人",()=>{
+      validateFaith052C(faith,1,roster,roster);
+    });
+    test("情緒、見證及信仰聯合驗證",()=>{
+      const x=clone(emotions);
+      x.faith052C=clone(faith);
+      validateEmotions052(x,roster,roster);
+    });
+    test("拒絕重複村民 ID",()=>{
+      const x=clone(meals);
+      x.people[id].id=0;
+      reject(()=>validateMeals051G4(x,roster,roster));
+    });
+    test("拒絕錯誤部族身份",()=>{
+      const x=clone(leisure);
+      x.people[id].tribe=1;
+      reject(()=>validateLeisure051G5(x,roster,roster));
+    });
+    test("拒絕缺少村民的見證名冊",()=>{
+      const x=clone(witness);
+      x.people.pop();
+      reject(()=>validateWitness052B(x,1,roster));
+    });
+    test("拒絕錯誤信仰身份",()=>{
+      const x=clone(faith);
+      x.people[id].id=0;
+      reject(()=>validateFaith052C(x,1,roster,roster));
+    });
+    test("保留原有固定名冊防護",()=>{
+      reject(()=>validateMeals051G4(meals,roster));
+    });
+    test("親屬關係保護演算",()=>{
+      const relatives=new Map([
+        [0,{}],[1,{}],[2,{}],[3,{}],
+        [4,{origin056B:{mother:0,father:1}}],
+        [5,{origin056B:{mother:0,father:1}}],
+        [6,{origin056B:{mother:4,father:3}}],
+        [7,{origin056B:{mother:0,father:2}}]
+      ]);
+      const lookup=id=>relatives.get(id);
+      require(related056BP1(0,4,lookup),"父母未受保護");
+      require(related056BP1(4,5,lookup),"兄弟姊妹未受保護");
+      require(related056BP1(0,6,lookup),"祖父母未受保護");
+      require(related056BP1(4,7,lookup),"同母親屬未受保護");
+      require(!related056BP1(1,2,lookup),"非親屬被誤判");
+    });
+    test("正式工作名冊未被替換",()=>{
+      require(civ051.people===original&&
+        civ051.people.length===initialLength,
+        "正式名冊出現意外變化");
+    });
+  }catch(e){
+    failed++;
+    lines.push("✗ 測試初始化："+String(e?.message||e));
+  }
+  lines.push("","通過："+passed+"　失敗："+failed);
+  lines.push("此為資料驗證測試，不代表已完成成年就業。");
+  return {lines,passed,failed};
+}
+
+function showPopulationTest056BP1(){
+  const old=document.getElementById("populationTest056BP1");
+  if(old){old.remove();return;}
+  const result=populationTest056BP1();
+  const overlay=document.createElement("div");
+  overlay.id="populationTest056BP1";
+  overlay.style.cssText=
+    "position:fixed;inset:0;z-index:10000;display:flex;"+
+    "align-items:center;justify-content:center;background:#020b13aa;"+
+    "padding:14px;box-sizing:border-box;pointer-events:auto;";
+  const panel=document.createElement("div");
+  panel.style.cssText=
+    "width:min(490px,96vw);max-height:90vh;overflow:auto;"+
+    "background:linear-gradient(155deg,#1d3c37,#10232c);"+
+    

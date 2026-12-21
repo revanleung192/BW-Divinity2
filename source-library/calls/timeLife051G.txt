@@ -1,0 +1,16 @@
+Function: timeLife051G
+File ID: timeLife051G
+Kind: FunctionDeclaration
+Lines: 13820-13828
+Parent: startDivinity
+Bytes: 260
+Parts: 1
+
+Direct call names:
+.floor
+.max
+.padStart
+String
+
+Possible callers by name:
+renderOriginalLife052A

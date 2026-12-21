@@ -1,0 +1,13 @@
+Function: anonymous_L4710
+File ID: anonymous_L4710
+Kind: ArrowFunctionExpression
+Lines: 4710-4712
+Parent: load
+Bytes: 92
+Parts: 1
+
+Direct call names:
+.hypot
+.isFinite
+
+Possible callers by name:

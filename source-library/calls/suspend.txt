@@ -1,0 +1,12 @@
+Function: suspend
+File ID: suspend
+Kind: FunctionDeclaration
+Lines: 653-658
+Parent: livingWorld096
+Bytes: 93
+Parts: 1
+
+Direct call names:
+stopTimer
+
+Possible callers by name:

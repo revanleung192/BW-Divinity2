@@ -1,0 +1,17 @@
+function childName054E(id,sex){
+  const names=sex==="F"?
+   ["安娜","伊芙","莉娜","艾莉","露西","希雅","梅雅","米娜","芙蕾","娜拉","艾拉","索菲"]:
+   ["里奧","艾文","諾亞","伊恩","洛克","凱恩","雷恩","亞倫","米洛","奧斯","卡爾","羅恩"];
+
+  const index=Math.floor(seedLife054B(id,64)*names.length);
+
+  let value=names[index];
+
+  const w=lifeWorld054E();
+
+  if(w.children.some(c=>c.name===value)){
+   value+="·"+id;
+  }
+
+  return value;
+ }

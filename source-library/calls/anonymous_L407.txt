@@ -1,0 +1,12 @@
+Function: anonymous_L407
+File ID: anonymous_L407
+Kind: ArrowFunctionExpression
+Lines: 407-410
+Parent: loadStage
+Bytes: 76
+Parts: 1
+
+Direct call names:
+requestAnimationFrame
+
+Possible callers by name:

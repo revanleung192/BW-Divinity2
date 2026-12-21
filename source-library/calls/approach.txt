@@ -1,0 +1,14 @@
+Function: approach
+File ID: approach
+Kind: FunctionDeclaration
+Lines: 19128-19132
+Parent: simulateEmotion052
+Bytes: 135
+Parts: 1
+
+Direct call names:
+.exp
+clampEmotion052
+
+Possible callers by name:
+simulateEmotion052

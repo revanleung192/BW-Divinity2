@@ -1,0 +1,15 @@
+function snapshotIndustry051C(){
+  return {
+   version:1,
+   reserves:[0,0],
+   mined:[0,0],
+   caught:industry051C.caught.slice(),
+   stoneDelivered:[0,0],
+   fishDelivered:industry051C.fishDelivered.slice(),
+   resources:looseCrops046.filter(o=>o.resource051C==="fish").map(o=>({
+    kind:o.resource051C,
+    x:o.x,z:o.z,
+    rotation:o.g.rotation.y
+   }))
+  };
+ }

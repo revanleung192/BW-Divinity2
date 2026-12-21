@@ -1,0 +1,12 @@
+Function: anonymous_L3849
+File ID: anonymous_L3849
+Kind: ArrowFunctionExpression
+Lines: 3849-3849
+Parent: farmSuitable
+Bytes: 43
+Parts: 1
+
+Direct call names:
+.abs
+
+Possible callers by name:

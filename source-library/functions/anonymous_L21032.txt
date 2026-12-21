@@ -1,0 +1,19 @@
+()=>requestAnimationFrame(()=>{
+    const after=panels();
+
+    const added=Array.from(after).filter(el=>!before.has(el));
+
+    added.sort((a,b)=>{
+     const x=a.getBoundingClientRect();
+     const y=b.getBoundingClientRect();
+     return y.width*y.height-x.width*x.height;
+    });
+
+    if(added.length){
+     tracked.set(key,added[0]);
+    }else if(tracked.has(key)&&!visible(tracked.get(key))){
+     tracked.delete(key);
+    }
+
+    paint();
+   })

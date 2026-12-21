@@ -1,0 +1,12 @@
+Function: oncomplete
+File ID: oncomplete
+Kind: ArrowFunctionExpression
+Lines: 8968-8968
+Parent: anonymous_L8960
+Bytes: 27
+Parts: 1
+
+Direct call names:
+resolve
+
+Possible callers by name:

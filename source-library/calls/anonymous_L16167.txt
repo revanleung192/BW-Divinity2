@@ -1,0 +1,11 @@
+Function: anonymous_L16167
+File ID: anonymous_L16167
+Kind: ArrowFunctionExpression
+Lines: 16167-16167
+Parent: renderHome051G3
+Bytes: 21
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

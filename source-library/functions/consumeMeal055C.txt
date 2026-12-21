@@ -1,0 +1,23 @@
+function consumeMeal055C(c,r,day,slot,time){
+  const e=getEconomy055C();
+  const stamp=day*3+slot;
+
+  if(r.lastStamp>=stamp)return;
+
+  r.lastStamp=stamp;
+
+  const daily=e.daily[c.tribe];
+  const portions=mealSlots055C(
+   Math.max(0,Math.floor((day-c.bornDay)/30))
+  ).length;
+
+  if(takeFamilyFood055C(c.tribe)){
+   r.hunger=Math.min(100,r.hunger+30/portions);
+   r.lastMeal=time;
+   r.served++;
+   daily.served++;
+  }else{
+   r.missed++;
+   daily.missed++;
+  }
+ }

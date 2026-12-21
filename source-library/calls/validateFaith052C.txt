@@ -1,0 +1,20 @@
+Function: validateFaith052C
+File ID: validateFaith052C
+Kind: FunctionDeclaration
+Lines: 21630-21659
+Parent: startDivinity
+Bytes: 980
+Parts: 1
+
+Direct call names:
+.forEach
+.isArray
+Error
+integer
+validateSacred052D
+
+Possible callers by name:
+anonymous_L30745
+anonymous_L30771
+restoreFaith052C
+validateEmotions052

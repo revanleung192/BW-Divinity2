@@ -1,0 +1,20 @@
+Function: advanceCalendar054B
+File ID: advanceCalendar054B
+Kind: FunctionDeclaration
+Lines: 30420-30444
+Parent: startDivinity
+Bytes: 702
+Parts: 1
+
+Direct call names:
+.isFinite
+Number
+ageAtDay079
+eventLife054B
+getGeneration054B
+hour051
+lifeName054B
+lifeRecord054B
+
+Possible callers by name:
+updateGenerations054B

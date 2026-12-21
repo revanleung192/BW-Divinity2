@@ -1,0 +1,7 @@
+function snapshotGrowth051E(){
+  return {
+   version:1,
+   age:growth051E.age,
+   development:growth051E.development
+  };
+ }

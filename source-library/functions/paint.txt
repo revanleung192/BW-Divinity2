@@ -1,0 +1,15 @@
+function paint(){
+   for(const [key,b] of buttons){
+    let active=visible(tracked.get(key));
+
+    if(key==="L"){
+     active=visible(summaryLife051G)||visible(detailsLife051G);
+    }
+
+    b.dataset.active=active?"1":"0";
+    b.setAttribute("aria-pressed",String(active));
+    b.style.background=active?"#69522f":"transparent";
+    b.style.color=active?"#fff0c1":"#e6daba";
+    b.style.borderColor=active?"#e0b96b":"transparent";
+   }
+  }

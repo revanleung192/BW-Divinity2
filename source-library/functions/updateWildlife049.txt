@@ -1,0 +1,14 @@
+function updateWildlife049(dt){
+  if(state.paused||dt<=0)return;
+  wild049.time+=dt;
+
+  for(const a of wild049.animals){
+   updateWildAgent049(a,dt);
+  }
+
+  wild049.hud+=dt;
+  if(wild049.hud>.55){
+   wild049.hud=0;
+   if(wild049.show)updateWildPanel049();
+  }
+ }

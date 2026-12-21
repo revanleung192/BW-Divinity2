@@ -1,0 +1,16 @@
+function familyParents054E(relation){
+  const a=personLife054B(relation.a);
+  const b=personLife054B(relation.b);
+
+  if(!a||!b||a.tribe!==b.tribe)return null;
+
+  const la=lifeRecord054B(a),lb=lifeRecord054B(b);
+
+  if(!la||!lb||la.family!==relation.family||
+     lb.family!==relation.family||la.sex===lb.sex)return null;
+
+  const mother=la.sex==="F"?a:b;
+  const father=la.sex==="M"?a:b;
+
+  return {mother,father,tribe:a.tribe};
+ }

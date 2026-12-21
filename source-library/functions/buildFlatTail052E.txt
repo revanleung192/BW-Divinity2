@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: buildFlatTail052E
+Parts: 2
+First: buildFlatTail052E.part001.txt
+Last: buildFlatTail052E.part002.txt
+Concatenate parts without inserting extra characters.

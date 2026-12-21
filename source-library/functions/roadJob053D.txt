@@ -1,0 +1,23 @@
+function roadJob053D(task){
+  const from=task.from,to=task.to;
+
+  if(!roadSafe053D(from.x,from.z)||
+     !roadSafe053D(to.x,to.z))return null;
+
+  const distance=Math.hypot(to.x-from.x,to.z-from.z);
+
+  if(distance>46||distance<.20)return null;
+
+  const start={
+   i:0,j:0,x:from.x,z:from.z,
+   g:0,f:distance,parent:null
+  };
+
+  return {
+   task,
+   open:[start],
+   best:new Map([["0:0",0]]),
+   closed:new Set(),
+   attempts:0
+  };
+ }

@@ -1,0 +1,21 @@
+Function: updateChat051G5
+File ID: updateChat051G5
+Kind: FunctionDeclaration
+Lines: 17669-17731
+Parent: startDivinity
+Bytes: 1335
+Parts: 1
+
+Direct call names:
+.atan2
+.floor
+.hypot
+.sin
+leisureAvailable051G5
+moveLeisure051G5
+showBubble051G5
+statusLeisure051G5
+stopSession051G5
+
+Possible callers by name:
+updateLeisure051G5

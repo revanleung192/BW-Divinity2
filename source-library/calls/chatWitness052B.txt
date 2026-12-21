@@ -1,0 +1,23 @@
+Function: chatWitness052B
+File ID: chatWitness052B
+Kind: FunctionDeclaration
+Lines: 20627-20670
+Parent: startDivinity
+Bytes: 953
+Parts: 1
+
+Direct call names:
+.get
+.min
+.push
+.random
+.sort
+.warn
+String
+bondWitness052B
+receiveWitness052B
+trimWitness052B
+witnessRecord052B
+
+Possible callers by name:
+stopSession051G5

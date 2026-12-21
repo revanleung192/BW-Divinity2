@@ -1,0 +1,4 @@
+function food051(tribe){
+  return tribe===0?Number(state.food)||0:
+   Number(foodByFaction.enemy)||0;
+ }

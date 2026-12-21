@@ -1,0 +1,12 @@
+Function: anonymous_L8575
+File ID: anonymous_L8575
+Kind: ArrowFunctionExpression
+Lines: 8575-8575
+Parent: anonymous_L8566
+Bytes: 34
+Parts: 1
+
+Direct call names:
+.isInteger
+
+Possible callers by name:

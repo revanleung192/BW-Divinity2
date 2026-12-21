@@ -1,0 +1,77 @@
+function animateWild049(model,t,mode,speed=1){
+ const k=model.kind;
+ const held=mode==="held";
+ const air=mode==="air";
+ const panic=held||air||mode==="flee";
+ const walking=mode==="walk"||mode==="flee";
+ const eat=mode==="eat";
+ const rest=mode==="rest";
+ const phase=t*(panic?11:walking?6.1:2.2)+model.phase;
+ const wave=Math.sin(phase);
+
+ model.visual.rotation.z=held?wave*.17:0;
+ model.visual.rotation.x=held?Math.cos(phase*.74)*.125:0;
+ model.visual.position.y=0;
+ model.body.position.y=model.baseY;
+
+ if(k==="fish"){
+  model.body.rotation.y=wave*(held?.57:.18);
+  model.body.rotation.z=held?Math.cos(phase)*.43:0;
+  model.tail.rotation.y=Math.sin(phase*1.7)*.59;
+  return;
+ }
+
+ if(k==="bird"){
+  model.wings.forEach((wing,i)=>{
+   const s=i===0?-1:1;
+   wing.rotation.z=s*(rest?.12:
+    Math.sin(t*(panic?24:14)+model.phase)*.77);
+   wing.rotation.y=rest?s*1.03:0;
+  });
+  model.legs.forEach(leg=>{
+   leg.rotation.x=rest?0:1.06;
+  });
+  model.tail.rotation.x=.12*Math.sin(phase);
+  model.head.rotation.y=.18*Math.sin(phase*.47);
+  return;
+ }
+
+ const hop=k==="rabbit"&&walking?
+  Math.abs(Math.sin(phase))*.32:0;
+
+ model.body.position.y=model.baseY+hop+
+  (walking?.042*Math.abs(wave):.014*wave);
+
+ model.body.rotation.z=held?.088*wave:0;
+ model.body.rotation.x=walking?.023*wave:0;
+
+ if(model.head){
+  model.head.rotation.x=eat?.75+.11*wave:
+   rest?.19:panic?-.16+.08*wave:.04*wave;
+  model.head.rotation.y=held?.31*wave:.15*Math.sin(phase*.39);
+ }
+
+ model.legs.forEach((leg,i)=>{
+  const sign=i===0||i===3?1:-1;
+  if(held||air){
+   leg.rotation.x=Math.sin(phase*1.5+i*1.7)*.85;
+   leg.rotation.z=Math.cos(phase+i)*.23;
+  }else{
+   leg.rotation.x=walking?
+    (k==="rabbit"?Math.cos(phase)*(i%2?.43:-.59):wave*sign*.49):0;
+   leg.rotation.z=0;
+  }
+ });
+
+ model.ears.forEach((ear,i)=>{
+  const s=i===0?-1:1;
+  ear.rotation.x=.085*Math.sin(phase+i)+
+   (panic&&k==="rabbit"?-.36:0);
+  ear.rotation.z=s*(.066*Math.sin(phase*.78+i));
+ });
+
+ if(model.tail){
+  model.tail.rotation.y=Math.sin(phase*.86)*.36;
+  model.tail.rotation.x=.116*Math.cos(phase*.67);
+ }
+}

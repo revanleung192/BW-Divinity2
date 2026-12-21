@@ -1,0 +1,20 @@
+Function: createFarm
+File ID: createFarm
+Kind: FunctionDeclaration
+Lines: 3856-3903
+Parent: startDivinity
+Bytes: 1306
+Parts: 1
+
+Direct call names:
+.add
+.push
+.set
+box
+farmRand
+group
+refreshFarm
+terrain
+
+Possible callers by name:
+startDivinity

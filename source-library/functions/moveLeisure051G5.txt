@@ -1,0 +1,53 @@
+function moveLeisure051G5(r,dt,speed,reach){
+  const a=r.p.agent,t=r.target;
+
+  if(!t)return -1;
+
+  const distance=Math.hypot(t.x-a.x,t.z-a.z);
+  if(distance<=reach)return 1;
+  if(!r.path.length)return -1;
+
+  const point=r.path[0];
+  const dx=point.x-a.x,dz=point.z-a.z;
+  const d=Math.hypot(dx,dz);
+
+  if(d<.065){
+   r.path.shift();
+   return 0;
+  }
+
+  const k=Math.min(d,speed*Math.min(dt,.1));
+  const x=a.x+dx/d*k;
+  const z=a.z+dz/d*k;
+
+  if(!walkable051A(x,z,.28)||
+     Math.abs(terrain(x,z)-terrain(a.x,a.z))>.4){
+   return -1;
+  }
+
+  const occupied=agents.some(b=>{
+   if(b===a||b.grabbed046||b.sleeping051G3)return false;
+
+   const old=Math.hypot(b.x-a.x,b.z-a.z);
+   const next=Math.hypot(b.x-x,b.z-z);
+   const radius=b.type==="human"?.68:
+    Math.max(.55,(Number(b.radius)||.4)+.25);
+
+   return next<radius&&next<old;
+  });
+
+  if(occupied){
+   r.blocked+=dt;
+   return r.blocked>2.2?-1:0;
+  }
+
+  r.blocked=0;
+  a.x=x;
+  a.z=z;
+  a.g.position.set(x,terrain(x,z),z);
+  a.g.rotation.y=Math.atan2(dx,dz);
+
+  if(d<=k+.065)r.path.shift();
+
+  return 0;
+ }

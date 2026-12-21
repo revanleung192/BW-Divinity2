@@ -1,0 +1,19 @@
+Function: chooseGuardian052D
+File ID: chooseGuardian052D
+Kind: FunctionDeclaration
+Lines: 22576-22645
+Parent: startDivinity
+Bytes: 1407
+Parts: 1
+
+Direct call names:
+.cos
+.filter
+.floor
+.hypot
+.random
+.sin
+guardianRoute052D
+
+Possible callers by name:
+updateGuardian052D

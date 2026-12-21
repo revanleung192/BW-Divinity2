@@ -1,0 +1,15 @@
+Function: statsLogistics051A
+File ID: statsLogistics051A
+Kind: FunctionDeclaration
+Lines: 11435-11453
+Parent: startDivinity
+Bytes: 517
+Parts: 1
+
+Direct call names:
+.entries
+.filter
+.from
+
+Possible callers by name:
+renderOwnCivilization051A

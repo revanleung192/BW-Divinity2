@@ -1,0 +1,214 @@
+ r.clock=0;
+   return;
+  }
+
+  if(r.attempts>=5){
+   clearMeal051G4(r);
+   r.retry=5;
+   r.reason="暫時找不到取食路線";
+   return;
+  }
+
+  r.mode="retry";
+  r.clock=0;
+ }
+
+ function updateOneMeal051G4(r,dt,h,day){
+  /* Warehouse095: preserve normal trip and original issueMeal. */
+  const meal095=r;
+  const heldBefore095=!!meal095?.held;
+  try {
+ 
+  const p=r.p,a=p.agent;
+
+  if(mealUnavailable051G4(p)||mealNight051G4(p)){
+   if(r.mode!=="idle"&&r.mode!=="paused"){
+    pauseMeal051G4(r);
+   }
+
+   if(r.model)r.model.visible=false;
+   return;
+  }
+
+  if(r.mode==="paused"){
+   if(r.held&&!workBusy051G4(p)){
+    r.mode="eat";
+    r.clock=0;
+    drawMeal051G4(r);
+   }
+   return;
+  }
+
+  if(workBusy051G4(p)){
+   if(r.mode!=="idle")pauseMeal051G4(r);
+   return;
+  }
+
+  r.retry=Math.max(0,r.retry-dt);
+
+  const slot=mealSlot051G4(h);
+
+  if(slot<0&&!r.held)p.lastMeal=-1;
+
+  if(r.mode==="idle"){
+   if(r.retry>0)return;
+
+   const emergency=p.hunger<20&&h>=5&&h<21;
+   const regular=slot>=0&&p.hunger<82&&
+    h>=[6,12,18][slot]+r.offset;
+
+   if(!regular&&!emergency)return;
+
+   if(!storage051D.sites[p.tribe]){
+    r.reason="尚未建立中央倉庫";
+    r.retry=5;
+    return;
+   }
+
+   const actualSlot=slot>=0?slot:-1;
+   const stamp=actualSlot>=0?day*3+actualSlot:-2;
+
+   if(actualSlot>=0&&
+      (r.served===stamp||p.lastMeal===actualSlot))return;
+
+   if(chooseMeal051G4(p)===null){
+    r.reason="中央倉庫糧食不足";
+    r.retry=3;
+    p.activity=r.reason;
+    return;
+   }
+
+   requestMeal051G4(r,actualSlot,stamp);
+  }
+
+  r.clock+=dt;
+  r.trip+=dt;
+
+  if(!r.held&&r.trip>65){
+   clearMeal051G4(r);
+   r.retry=5;
+   r.reason="取食行程逾時";
+   return;
+  }
+
+  const store=storage051D.sites[p.tribe];
+
+  if(!store&&!r.held){
+   clearMeal051G4(r);
+   r.retry=5;
+   return;
+  }
+
+  if(r.mode==="retry"){
+   if(r.clock>=1.2+r.attempts*.4){
+    r.mode="plan";
+    r.clock=0;
+   }
+  }
+
+  if(r.mode==="plan"&&meals051G4.routeBudget>0){
+   const target=opening051G4(r,store);
+
+   if(!target){
+    if(r.clock>3)retryMeal051G4(r);
+    return;
+   }
+
+   meals051G4.routeBudget--;
+
+   let path=route051A(a,target,.66);
+
+   if(!path&&Math.hypot(a.x-target.x,a.z-target.z)>48){
+    const far=findPath(a,target);
+    if(Array.isArray(far)&&far.length)path=far;
+   }
+
+   if(!Array.isArray(path)){
+    retryMeal051G4(r);
+    return;
+   }
+
+   r.target=target;
+   r.route=path;
+   r.reserved=true;
+   r.mode="walk";
+   r.clock=0;
+  }
+
+  if(r.mode==="walk"){
+   const result=moveMeal051G4(r,dt);
+
+   if(result===1){
+    if(Math.hypot(a.x-store.x,a.z-store.z)>2.28){
+     retryMeal051G4(r);
+     return;
+    }
+
+    r.mode="queue";
+    r.clock=0;
+
+    a.g.rotation.y=Math.atan2(
+     store.cx-a.x,store.cz-a.z
+    );
+   }else if(result<0){
+    retryMeal051G4(r);
+    return;
+   }
+  }else if(r.mode==="queue"&&r.clock>.65){
+   if(!issueMeal051G4(r,store)){
+    r.mode="empty";
+    r.clock=0;
+   }
+  }else if(r.mode==="empty"){
+   if(r.clock>3.5){
+    clearMeal051G4(r);
+    r.retry=4;
+    r.reason="中央倉庫糧食不足";
+    return;
+   }
+
+   if(chooseMeal051G4(p)&&r.clock>1){
+    r.mode="queue";
+    r.clock=0;
+   }
+  }else if(r.mode==="carry"){
+   const result=moveMeal051G4(r,dt);
+
+   if(result!==0||r.clock>12){
+    r.mode="eat";
+    r.clock=0;
+    r.route=[];
+    r.blocked=0;
+   }
+  }else if(r.mode==="eat"){
+   r.eatTime+=dt;
+
+   const duration=r.kind==="fish"?5.4:4.2;
+
+   if(r.eatTime>=duration){
+    finishMeal051G4(r);
+    return;
+   }
+  }
+
+  if(r.held)drawMeal051G4(r);
+
+  const status=mealStatus051G4(r);
+  if(status)p.activity=status;
+
+  const equip=labor051B.equipment.get(p);
+  if(equip?.root&&r.held) equip.root.visible=false;
+ 
+  } finally {
+   if(meal095 && !heldBefore095 && meal095.held &&
+      meal095.kind && meal095.p &&
+      meal095.p.agent && !meal095.p.agent.grabbed046 &&
+      !meal095.p.agent.recovering047){
+    meal095.mode="eat";
+    finishMeal051G4(meal095);
+   }
+  }
+ }
+
+ function updateMeals051G4(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||

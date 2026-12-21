@@ -1,0 +1,6 @@
+function node(parent,x=0,y=0,z=0){
+  const g=new T.Group();
+  g.position.set(x,y,z);
+  if(parent)parent.add(g);
+  return g;
+ }

@@ -1,0 +1,51 @@
+function mount(){
+  if(!document.body)return;
+  if(document.getElementById('divinityB04Control'))return;
+  launcher=button(document.body,'建築管理 · F2',()=>toggle());
+  launcher.id='divinityB04Control';
+  launcher.style.cssText+=';position:fixed;bottom:252px;right:18px;z-index:9800;pointer-events:auto;background:#18333deb;border:1px solid #b79a62;color:#f1d398;padding:9px 14px;box-shadow:0 4px 12px #0005';
+  stopEvents(launcher);
+  panel=node('div',document.body,null,
+   'display:none;position:fixed;z-index:9801;right:18px;top:78px;width:min(330px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;pointer-events:auto;box-sizing:border-box;padding:18px;background:linear-gradient(145deg,#173542fa,#0d202bfa);color:#ebdfc5;border:1px solid #b99b62;border-radius:14px;box-shadow:0 12px 35px #0007;font:13px/1.65 Microsoft JhengHei,sans-serif;user-select:none');
+  panel.id='divinityB04Panel';stopEvents(panel);
+  const title=node('div',panel,null,'display:flex;justify-content:space-between;align-items:center');
+  const heading=node('div',title);
+  node('div',heading,'DIVINITY','font:19px Georgia,serif;letter-spacing:4px;color:#f1d393');
+  node('div',heading,'建築及資源管理','font-size:13px;color:#a9c7d0;margin-top:5px');
+  button(title,'×',()=>toggle(false));
+  divider();
+  node('strong',panel,'中央倉庫','color:#f0d294;font-size:14px');
+  line(panel,'木材庫存','stock');
+  line(panel,'文明儲備','reserve');
+  line(panel,'超出儲備','available');
+  const holder=node('div',panel,null,
+   'display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0');
+  buttons=levels.map(n=>button(holder,String(n),()=>{
+   reserve=n;refresh();
+  }));
+  node('div',panel,'儲備大於0時，新增派工需要額外6木材緩衝。已出發的任務不會取消。',
+   'font-size:11px;color:#93b5c1');
+  divider();
+  node('strong',panel,'當前住宅工程','color:#f0d294;font-size:14px');
+  line(panel,'工程階段','stage');
+  line(panel,'已交付木材','delivered');
+  const track=node('div',panel,null,
+   'height:8px;background:#071822;border-radius:7px;overflow:hidden;margin:10px 0');
+  refs.fill=node('div',track,null,
+   'height:100%;width:0;background:linear-gradient(90deg,#498e85,#c7d286);transition:width .25s');
+  line(panel,'在途木材（可辨認）','transit');
+  line(panel,'尚欠木材','missing');
+  line(panel,'施工工作記錄','builders');
+  refs.pause=button(panel,'暫停新增建材供應',()=>{
+   paused=!paused;refresh();
+  });
+  refs.pause.style.width='100%';
+  refs.pause.style.marginTop='9px';
+  divider();
+  refs.status=node('div',panel,'正常供應',
+   'font-size:13px;text-align:center;border-radius:8px;padding:10px;background:#1b463b;color:#a7edbd');
+  node('div',panel,'只管理自己的文明。政策於重新讀檔後重設，不改寫世界存檔。',
+   'font-size:11px;color:#8fb0bc;margin-top:10px');
+  node('div',panel,'V1.0.0 DEV B04 · Candidate',
+   'font:10px monospace;letter-spacing:1px;color:#7298a5;margin-top:11px;text-align:center');
+ }

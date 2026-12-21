@@ -1,0 +1,15 @@
+Function: pulse
+File ID: pulse
+Kind: FunctionDeclaration
+Lines: 582-586
+Parent: livingWorld096
+Bytes: 127
+Parts: 1
+
+Direct call names:
+.now
+account
+simulate
+
+Possible callers by name:
+onmessage

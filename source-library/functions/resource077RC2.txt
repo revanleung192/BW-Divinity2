@@ -1,0 +1,14 @@
+function resource077RC2(){
+ const result={wood:0,fish:null,groundWood:null,groundFish:null};
+ try{result.wood=Number(civ051.stocks[0]?.wood)||0;}catch(e){}
+ try{
+  result.fish=industry051C.caught[0];
+ }catch(e){}
+ try{
+  result.groundWood=looseCrops046.filter(o=>
+   o.wood051B&&owner051A(o)===0).length;
+  result.groundFish=looseCrops046.filter(o=>
+   o.resource051C==="fish"&&owner051A(o)===0).length;
+ }catch(e){}
+ return result;
+}

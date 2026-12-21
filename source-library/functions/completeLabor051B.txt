@@ -1,0 +1,24 @@
+function completeLabor051B(p,task){
+  if(!validLabor051B(task))return;
+  const drop=openDrop051B(p.agent);
+  if(!drop)return;
+
+  if(task.kind==="farm"){
+   const f=task.farm;
+   if(!f.picked046)f.picked046=new Set();
+
+   if(f.picked046.has(task.index))return;
+   f.picked046.add(task.index);
+   refreshFarm(f);
+   makeWheat051B(drop.x,drop.z);
+   labor051B.harvested[p.tribe]++;
+  }else{
+   harvestTimber051G1(p,task,drop);
+   labor051B.collected[p.tribe]++;
+
+   labor051B.cooldown.set(task.key,labor051B.time+180);
+  }
+
+  p.energy=Math.max(0,p.energy-(task.kind==="wood"?3.2:1.6));
+  p.hunger=Math.max(0,p.hunger-.5);
+ }

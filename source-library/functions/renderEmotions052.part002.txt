@@ -1,0 +1,15 @@
+me,text,effects);
+    details.appendChild(box);
+   }
+  }
+
+  memories("⭐ 重要記憶",r.important,5);
+  memories("📖 日常記憶",r.daily,6);
+
+  if(emotion052.error){
+   const warning=document.createElement("div");
+   warning.style.cssText="font-size:11px;color:#efb18e;line-height:1.7;margin-top:10px";
+   warning.textContent="情緒系統提示："+emotion052.error;
+   details.appendChild(warning);
+  }
+ }

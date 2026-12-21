@@ -1,0 +1,28 @@
+Function: finishHouse053C
+File ID: finishHouse053C
+Kind: FunctionDeclaration
+Lines: 29312-29403
+Parent: startDivinity
+Bytes: 2040
+Parts: 1
+
+Direct call names:
+.from
+.hypot
+.isFinite
+.some
+.values
+canFinish053C
+createPermanent053C
+destroyBuild053B
+hideConstructionMarker053C
+hour051
+notify
+rebuildNavigation
+refreshInfluence074
+removeEntry053C
+removeSupplyVisual053A
+updateLights051G3
+
+Possible callers by name:
+updateHousing053C

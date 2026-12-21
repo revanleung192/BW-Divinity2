@@ -1,0 +1,12 @@
+Function: anonymous_L4212
+File ID: anonymous_L4212
+Kind: ArrowFunctionExpression
+Lines: 4212-4217
+Parent: updateHand
+Bytes: 167
+Parts: 1
+
+Direct call names:
+.sin
+
+Possible callers by name:

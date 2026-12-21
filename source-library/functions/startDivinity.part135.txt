@@ -1,0 +1,198 @@
+ion resetVisits052D(){
+  for(const r of Array.from(sacred052D.visits.keys())){
+   releaseVisit052D(r);
+
+   if(r.mode==="templeWalk052D"||r.mode==="templePray052D"){
+    releaseLeisure051G5(r,1);
+   }
+  }
+
+  sacred052D.visits.clear();
+  sacred052D.slotOwners.clear();
+ }
+
+ function findRivalTemple052D(){
+  const temples=temple.faithTemples052C||[];
+  const other=typeof villages051!=="undefined"?villages051[1]:null;
+
+  if(other&&Number.isFinite(other.x)&&Number.isFinite(other.z)){
+   const near=temples.find(v=>
+    Math.hypot(v.x-other.x,v.z-other.z)<2
+   );
+
+   if(near)return near;
+  }
+
+  const home=faith052C.temple;
+  const possible=temples.filter(v=>v!==home&&
+   Number.isFinite(v.x)&&Number.isFinite(v.z)&&
+   Math.hypot(v.x+48,v.z-32)>12
+  );
+
+  return possible.length===1?possible[0]:null;
+ }
+
+ function guardianClear052D(x,z,checkPeople=true){
+  if(!walkable051A(x,z,.77)||insideFarm(x,z,.55))return false;
+
+  if(checkPeople){
+   for(const a of agents){
+    if(a.grabbed046||a.sleeping051G3)continue;
+
+    if(Math.hypot(a.x-x,a.z-z)<.78+(a.radius||.32)){
+     return false;
+    }
+   }
+  }
+
+  return true;
+ }
+
+ function guardianSpawn052D(){
+  const t=sacred052D.temple;
+  if(!t)return null;
+
+  for(let radius=5;radius<=17;radius+=1.4){
+   for(let i=0;i<24;i++){
+    const angle=i*Math.PI/12+.35;
+    const x=t.x+Math.sin(angle)*radius;
+    const z=t.z+Math.cos(angle)*radius;
+
+    if(guardianClear052D(x,z))return {x,z};
+   }
+  }
+
+  return null;
+ }
+
+ function createRival052D(){
+  if(sacred052D.guardian)return sacred052D.guardian;
+
+  sacred052D.temple=findRivalTemple052D();
+
+  if(!sacred052D.temple){
+   throw Error("未能辨識第二文明神殿。");
+  }
+
+  const spawn=guardianSpawn052D();
+
+  if(!spawn){
+   throw Error("第二文明神殿附近沒有安全出生位置。");
+  }
+
+  const model=buildGecko052D(THREE);
+
+  model.root.scale.setScalar(1.04);
+  model.root.position.set(spawn.x,terrain(spawn.x,spawn.z),spawn.z);
+
+  scene.add(model.root);
+
+  const g={
+   model,
+   x:spawn.x,
+   z:spawn.z,
+   energy:86,
+   action:"observe",
+   remaining:3,
+   path:[],
+   blocked:0,
+   yaw:0,
+   target:null
+  };
+
+  sacred052D.guardian=g;
+
+  return g;
+ }
+
+ function guardianRoute052D(g,target){
+  if(!guardianClear052D(target.x,target.z))return null;
+
+  const path=route051A(g,target,.90);
+
+  if(!path||path.length>65)return null;
+
+  if(path.some(q=>!guardianClear052D(q.x,q.z,false)))return null;
+
+  if(!path.length&&Math.hypot(g.x-target.x,g.z-target.z)>1){
+   return null;
+  }
+
+  return path;
+ }
+
+ function chooseGuardian052D(g){
+  const t=sacred052D.temple;
+
+  g.path=[];
+  g.blocked=0;
+  g.target=null;
+
+  if(g.energy<23||Math.random()<.14){
+   g.action="rest";
+   g.remaining=6+Math.random()*8;
+   return;
+  }
+
+  const pick=Math.random();
+
+  if(pick<.18){
+   g.action="observe";
+   g.remaining=2+Math.random()*5;
+   return;
+  }
+
+  const villagers=civ051.people.filter(p=>
+   p.tribe===1&&p.agent?.g?.visible&&
+   !p.agent.grabbed046&&!p.agent.sleeping051G3
+  );
+
+  let center=t;
+  let radius=6+Math.random()*8;
+  let mode="patrol";
+
+  if(Math.hypot(g.x-t.x,g.z-t.z)>23||pick<.35){
+   radius=5+Math.random()*3;
+   mode="return";
+  }else if(pick<.63&&villagers.length){
+   const p=villagers[Math.floor(Math.random()*villagers.length)];
+
+   if(Math.hypot(p.agent.x-t.x,p.agent.z-t.z)<20){
+    center=p.agent;
+    radius=2.5+Math.random()*1.5;
+    mode="observeVillagers";
+   }
+  }else if(pick>.79){
+   radius=13+Math.random()*8;
+   mode="explore";
+  }
+
+  for(let i=0;i<3;i++){
+   const angle=Math.random()*Math.PI*2;
+
+   const target={
+    x:center.x+Math.sin(angle)*radius,
+    z:center.z+Math.cos(angle)*radius
+   };
+
+   if(Math.hypot(target.x-t.x,target.z-t.z)>25)continue;
+
+   const path=guardianRoute052D(g,target);
+
+   if(!path||!path.length)continue;
+
+   g.action=mode;
+   g.path=path;
+   g.target=target;
+   g.remaining=22;
+   return;
+  }
+
+  g.action="observe";
+  g.remaining=2+Math.random()*3;
+ }
+
+ function updateGuardian052D(dt){
+  const g=sacred052D.guardian;
+
+  if(!g)ret

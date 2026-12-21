@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: setupHotbar052B
+Parts: 2
+First: setupHotbar052B.part001.txt
+Last: setupHotbar052B.part002.txt
+Concatenate parts without inserting extra characters.

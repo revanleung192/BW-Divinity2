@@ -1,0 +1,8 @@
+row=>{
+    const count=active.filter(a=>a.job===row.job).length;
+    if(row.job===0){
+      const need=crisis?limit:Math.min(2,limit);
+      return count<need;
+    }
+    return count===0;
+  }

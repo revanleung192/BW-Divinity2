@@ -1,0 +1,19 @@
+Function: assignBatch093
+File ID: assignBatch093
+Kind: FunctionDeclaration
+Lines: 24502-24513
+Parent: startDivinity
+Bytes: 436
+Parts: 1
+
+Direct call names:
+.floor
+.max
+.min
+.values
+Number
+cargo093
+reservedSupply053A
+
+Possible callers by name:
+assignSupply053A

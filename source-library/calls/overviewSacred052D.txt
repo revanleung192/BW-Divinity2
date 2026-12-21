@@ -1,0 +1,23 @@
+Function: overviewSacred052D
+File ID: overviewSacred052D
+Kind: FunctionDeclaration
+Lines: 22830-22861
+Parent: startDivinity
+Bytes: 945
+Parts: 1
+
+Direct call names:
+.appendChild
+.filter
+.from
+.max
+.toFixed
+.values
+line
+manaRate052D
+sacredSlots052D
+uiFold052A
+uiNode052A
+
+Possible callers by name:
+renderLife051G

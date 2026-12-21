@@ -1,0 +1,34 @@
+function restoreExpansion053(data){
+  validateExpansion053(data);
+
+  for(let i=0;i<2;i++)clearMarker053(i);
+
+  expansion053.plans=[null,null];
+  expansion053.scans=[null,null];
+  expansion053.errors=["",""];
+  expansion053.reasons=["等待重新評估","等待重新評估"];
+  expansion053.next=[.25,.50];
+  expansion053.clock=0;
+  expansion053.timer=0;
+  expansion053.turn=0;
+  expansion053.showPreview=data?.showPreview??true;
+
+  if(data){
+   for(let i=0;i<2;i++){
+    const plan=data.plans[i];
+
+    if(plan){
+     const center=villageCenter053(i);
+
+     expansion053.plans[i]={
+      kind:"house",
+      tribe:i,
+      stage:plan.stage,
+      x:plan.x,
+      z:plan.z,
+      angle:Math.atan2(center.x-plan.x,center.z-plan.z)
+     };
+    }
+   }
+  }
+ }

@@ -1,0 +1,19 @@
+(a,i)=>{
+  const tribe=tribeOf051(a);
+  const order=counts051[tribe]++;
+  const job=[0,1,3,4,5,7,0,1,4,3,5,6,0,1,4,7,0,3,5,6,1,4,0,7][order%24];
+
+  const p={
+   agent:a,
+   id:i,
+   tribe,job,
+   name:names051[i]||"村民 "+(i+1),
+   hunger:80+(i*7)%19,
+   energy:78+(i*11)%21,
+   activity:"自由活動",
+   lastMeal:-1,
+   badge:null
+  };
+
+  civ051.people.push(p);
+ }

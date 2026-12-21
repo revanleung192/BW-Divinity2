@@ -1,0 +1,124 @@
+nerations054B.day-c.bornDay<54||
+       typeof c.name!=="string"||!c.name.length||c.name.length>50||
+       ![0,1].includes(c.tribe)||c.tribe!==p.tribe||
+       !Number.isSafeInteger(c.mother)||!Number.isSafeInteger(c.father)||
+       c.mother<0||c.father<0||c.mother>=id||c.father>=id||
+       c.mother===c.father||
+       roster[c.mother]?.tribe!==c.tribe||
+       roster[c.father]?.tribe!==c.tribe||
+       life.get(c.mother)?.sex!=="F"||
+       life.get(c.father)?.sex!=="M"||
+       !l||l.sex!==c.sex||
+       l.origin056B?.id!==c.id||
+       l.origin056B?.mother!==c.mother||
+       l.origin056B?.father!==c.father||
+       l.origin056B?.bornDay!==c.bornDay||
+       !data.generations054B.relations.some(r=>
+         r.status===2&&r.family===c.family&&
+         [r.a,r.b].includes(c.mother)&&
+         [r.a,r.b].includes(c.father))||
+       !m.agent||!finite050(m.agent.x,-HW,HW)||
+       !finite050(m.agent.z,-HH,HH)||
+       !validVector050(m.agent.rotation))bad();
+    ids.add(c.id);
+  });
+  for(let i=0;i<base;i++){
+    if(life.get(i)?.origin056B)bad();
+  }
+  return checkRoster056BP1(roster);
+}
+
+function adultSnapshot056B(){
+  const s=adultState056B();
+  if(!s.members.length)return undefined;
+  return {
+    version:1,
+    members:s.members.map(p=>({
+      id:p.id,
+      origin:{...p.origin056B},
+      agent:packAgent050(p.agent)
+    }))
+  };
+}
+
+function adultCreate056B(c,position,job){
+  const s=adultState056B();
+  const id=civ051.people.length;
+  if(id!==humans050.length+s.members.length)
+    throw Error("正式名冊與新世代名冊不同步。");
+  const v=villages051[c.tribe];
+  if(!v)throw Error("找不到所屬村莊。");
+  const before=agents.length;
+  let a=null,badge=null;
+  try{
+    a=createVillager(v);
+    if(!a||agents.length!==before+1||agents[before]!==a||
+       a.type!=="human"||!a.g)
+      throw Error("未能建立唯一正式村民模型。");
+    if(tribeOf051(a)!==c.tribe)
+      throw Error("新模型所屬村莊不符。");
+    restoreAgent050(a,position);
+    const template=civ051.people.find(p=>
+      p.tribe===c.tribe&&p.badge&&p.agent?.g
+    );
+    if(!template)throw Error("找不到職業標記模板。");
+    badge=template.badge.clone();
+    badge.material=badgeMaterials051[job];
+    badge.visible=false;
+    if(!template.badge.parent)throw Error("職業標記尚未初始化。");
+    template.badge.parent.add(badge);
+    const p={
+      agent:a,id,tribe:c.tribe,job,
+      name:c.name,hunger:80,energy:90,
+      activity:"成年生活",lastMeal:-1,
+      badge,height:template.height,
+      origin056B:{...c}
+    };
+    a.health=100;
+    civ051.people.push(p);
+    s.members.push(p);
+    return p;
+  }catch(e){
+    if(badge?.parent)badge.parent.remove(badge);
+    while(agents.length>before){
+      const x=agents.pop();
+      if(x?.g?.parent)x.g.parent.remove(x.g);
+    }
+    throw e;
+  }
+}
+
+function adultRemove056B(p){
+  const s=adultState056B();
+  if(civ051.people.at(-1)!==p||s.members.at(-1)!==p)
+    throw Error("新增村民移除順序錯誤。");
+  const a=p.agent;
+  const equip=labor051B.equipment.get(p);
+  if(equip?.root?.parent)equip.root.parent.remove(equip.root);
+  labor051B.equipment.delete(p);
+  const meal=meals051G4.records.get(p);
+  if(meal?.model?.parent)meal.model.parent.remove(meal.model);
+  for(const map of [
+    meals051G4.records,home051G3.records,
+    leisure051G5.records,emotion052.records,
+    witness052B.records,faith052C.records
+  ])map.delete(p);
+  for(const map of [
+    meals051G4.byAgent,home051G3.peopleByAgent,
+    leisure051G5.byAgent,emotion052.byAgent
+  ])map.delete(a);
+  leisure051G5.byId.delete(p.id);
+  const idx=agents.indexOf(a);
+  if(idx<0)throw Error("行動代理遺失。");
+  agents.splice(idx,1);
+  if(p.badge?.parent)p.badge.parent.remove(p.badge);
+  if(a.g?.parent)a.g.parent.remove(a.g);
+  civ051.people.pop();
+  s.members.pop();
+}
+
+function adultPrepare056B(data){
+  const s=adultState056B();
+  const members=data?.adult056B?.members||[];
+  while(s.members.length)
+    a

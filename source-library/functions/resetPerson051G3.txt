@@ -1,0 +1,10 @@
+function resetPerson051G3(r){
+  showHome051G3(r);
+  clearRoute051G3(r);
+  r.mode="day";
+  r.failures=0;
+  r.timer=0;
+  r.retry=0;
+  r.stuck=0;
+  r.hold=false;
+ }

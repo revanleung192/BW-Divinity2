@@ -1,0 +1,25 @@
+Function: beginScan053
+File ID: beginScan053
+Kind: FunctionDeclaration
+Lines: 23473-23517
+Parent: startDivinity
+Bytes: 1336
+Parts: 1
+
+Direct call names:
+.atan2
+.ceil
+.cos
+.from
+.max
+.sin
+.slice
+.sort
+add
+homes074
+scanRadius074
+storePoints053
+villageCenter053
+
+Possible callers by name:
+reviewExpansion053

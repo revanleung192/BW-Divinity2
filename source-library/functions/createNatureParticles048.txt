@@ -1,0 +1,14 @@
+function createNatureParticles048(count,color,size){
+  const data=new Float32Array(count*3);
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute("position",
+   new THREE.BufferAttribute(data,3));
+  const mat=new THREE.PointsMaterial({
+   color,size,transparent:true,opacity:.8,
+   depthWrite:false,sizeAttenuation:true
+  });
+  const cloud=new THREE.Points(geometry,mat);
+  cloud.frustumCulled=false;
+  natureRoot048.add(cloud);
+  return {data,geometry,mat,cloud};
+ }

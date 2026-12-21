@@ -1,0 +1,22 @@
+Function: renderTimber051G1
+File ID: renderTimber051G1
+Kind: FunctionDeclaration
+Lines: 14825-14879
+Parent: startDivinity
+Bytes: 1953
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+.filter
+.from
+.getElementById
+.replaceChildren
+.values
+line
+renderForest051G2
+
+Possible callers by name:
+toggleTimber051G1
+updateTimber051G1

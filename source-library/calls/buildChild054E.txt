@@ -1,0 +1,19 @@
+Function: buildChild054E
+File ID: buildChild054E
+Kind: FunctionDeclaration
+Lines: 31790-31917
+Parent: startDivinity
+Bytes: 2874
+Parts: 1
+
+Direct call names:
+.add
+.floor
+.push
+.set
+add
+lifeWorld054E
+seedLife054B
+
+Possible callers by name:
+updateNewLife054E

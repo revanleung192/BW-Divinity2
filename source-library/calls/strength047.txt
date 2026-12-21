@@ -1,0 +1,19 @@
+Function: strength047
+File ID: strength047
+Kind: FunctionDeclaration
+Lines: 6074-6078
+Parent: startDivinity
+Bytes: 196
+Parts: 1
+
+Direct call names:
+.exp
+.hypot
+.now
+clamp
+
+Possible callers by name:
+anonymous_L6631
+beginThrow047
+launchVector047
+updatePhysics047

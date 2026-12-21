@@ -1,0 +1,18 @@
+Function: fence
+File ID: fence
+Kind: FunctionDeclaration
+Lines: 27235-27258
+Parent: createRanch058
+Bytes: 724
+Parts: 1
+
+Direct call names:
+.atan2
+.floor
+.hypot
+.push
+box
+ground
+
+Possible callers by name:
+createRanch058

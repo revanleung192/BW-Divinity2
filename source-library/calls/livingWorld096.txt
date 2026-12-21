@@ -1,0 +1,12 @@
+Function: livingWorld096
+File ID: livingWorld096
+Kind: FunctionDeclaration
+Lines: 504-666
+Parent: startDivinity
+Bytes: 3920
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+startDivinity

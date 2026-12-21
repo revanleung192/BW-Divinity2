@@ -1,0 +1,15 @@
+Function: mealSlots055C
+File ID: mealSlots055C
+Kind: FunctionDeclaration
+Lines: 33162-33164
+Parent: startDivinity
+Bytes: 70
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+anonymous_L33723
+consumeMeal055C
+overviewEconomy055C
+processFood055C

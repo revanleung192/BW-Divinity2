@@ -1,0 +1,14 @@
+Function: witnessName052B
+File ID: witnessName052B
+Kind: FunctionDeclaration
+Lines: 20388-20392
+Parent: startDivinity
+Bytes: 192
+Parts: 1
+
+Direct call names:
+.slice
+String
+
+Possible callers by name:
+receiveWitness052B

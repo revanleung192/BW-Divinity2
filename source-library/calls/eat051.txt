@@ -1,0 +1,14 @@
+Function: eat051
+File ID: eat051
+Kind: FunctionDeclaration
+Lines: 9448-9459
+Parent: startDivinity
+Bytes: 242
+Parts: 1
+
+Direct call names:
+.max
+.min
+food051
+
+Possible callers by name:

@@ -1,0 +1,13 @@
+Function: markGift052A
+File ID: markGift052A
+Kind: FunctionDeclaration
+Lines: 19786-19794
+Parent: startDivinity
+Bytes: 165
+Parts: 1
+
+Direct call names:
+.set
+
+Possible callers by name:
+endGrab046

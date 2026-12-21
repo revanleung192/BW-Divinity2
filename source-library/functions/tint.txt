@@ -1,0 +1,30 @@
+function tint(i,j,s,c){
+  const q=i/(rings.length-1);
+
+  const noise=.5+.5*Math.sin(
+   i*1.72+j*.91+Math.sin(i*.74+j*1.27)
+  );
+
+  const blend=.5+.5*Math.cos(i*1.25+j*.55);
+
+  let color=skin.clone();
+
+  if(s<-.23){
+   color=belly.clone().lerp(cream,Math.min(.8,-s*.62));
+  }else if(Math.abs(c)>.945){
+   color=edge.clone().lerp(cream,.28+noise*.30);
+  }else{
+   color.lerp(light,noise*.30);
+
+   const patch=Math.max(0,
+    Math.sin(i*1.05+j*.67)*.58+
+    Math.cos(i*.72-j*.8)*.34
+   );
+
+   color.lerp(dark,Math.min(.72,patch*.64+blend*.12));
+
+   if(q>.72)color.lerp(dark,.24);
+  }
+
+  return color;
+ }

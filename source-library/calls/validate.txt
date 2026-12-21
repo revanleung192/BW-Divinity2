@@ -1,0 +1,23 @@
+Function: validate
+File ID: validate
+Kind: FunctionDeclaration
+Lines: 23643-23663
+Parent: installDivineHousing090
+Bytes: 1008
+Parts: 1
+
+Direct call names:
+.atan2
+.hypot
+.isFinite
+accessibleSite053
+footprint
+inspectSite053
+ready
+storePoints053
+villageCenter053
+
+Possible callers by name:
+dispatch
+submit
+updatePreview

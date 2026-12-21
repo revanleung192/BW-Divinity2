@@ -1,0 +1,11 @@
+Function: anonymous_L3384
+File ID: anonymous_L3384
+Kind: ArrowFunctionExpression
+Lines: 3384-3384
+Parent: recalculate071
+Bytes: 8
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

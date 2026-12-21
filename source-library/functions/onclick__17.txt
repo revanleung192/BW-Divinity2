@@ -1,0 +1,5 @@
+()=>{
+   body.hidden=!body.hidden;
+   head.textContent="🏘️ 村莊建築 · V0.6.1 "+(body.hidden?"＋":"－");
+   if(!body.hidden)refreshPanel061();
+  }

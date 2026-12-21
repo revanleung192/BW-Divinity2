@@ -1,0 +1,17 @@
+Function: manualHarvest
+File ID: manualHarvest
+Kind: FunctionDeclaration
+Lines: 4054-4064
+Parent: startDivinity
+Bytes: 341
+Parts: 1
+
+Direct call names:
+.floor
+collectFarm
+farmAtPointer
+getGround
+notify
+
+Possible callers by name:
+anonymous_L4851

@@ -1,0 +1,22 @@
+Function: joinHousehold054B
+File ID: joinHousehold054B
+Kind: FunctionDeclaration
+Lines: 31035-31086
+Parent: startDivinity
+Bytes: 1178
+Parts: 1
+
+Direct call names:
+.filter
+.includes
+.indexOf
+.push
+.sort
+.splice
+eventLife054B
+homeRecord051G3
+householdReady054B
+updateLights051G3
+
+Possible callers by name:
+householdTick054B

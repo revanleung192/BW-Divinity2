@@ -1,0 +1,20 @@
+Function: domainPoints070
+File ID: domainPoints070
+Kind: FunctionDeclaration
+Lines: 3321-3332
+Parent: startDivinity
+Bytes: 323
+Parts: 1
+
+Direct call names:
+.cos
+.max
+.push
+.sin
+center070
+radiusAt071
+terrain
+
+Possible callers by name:
+redraw071
+startDivinity

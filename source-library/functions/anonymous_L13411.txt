@@ -1,0 +1,9 @@
+p=>{
+   if(!p||!p.agent)return 0;
+
+   if(Number.isFinite(p.height)&&p.height>.15&&p.height<8){
+    return p.height;
+   }
+
+   return finiteHeight051E(p.agent.g);
+  }

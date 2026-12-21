@@ -1,0 +1,4 @@
+function emotionFall052(f,vy){
+  if(f.h.type!=="human")return;
+  f.emotionFall052=Math.max(f.emotionFall052||0,Math.abs(vy));
+ }

@@ -1,0 +1,16 @@
+Function: place
+File ID: place
+Kind: FunctionDeclaration
+Lines: 24465-24475
+Parent: refreshSupplyVisual053A
+Bytes: 256
+Parts: 1
+
+Direct call names:
+.add
+.set
+materialModel053A
+terrain
+
+Possible callers by name:
+refreshSupplyVisual053A

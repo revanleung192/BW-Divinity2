@@ -1,0 +1,11 @@
+function animateFlatTail052E(tail,time,moving,resting){
+ const frequency=moving?3.0:1.03;
+ const swing=resting?.045:moving?.215:.087;
+
+ tail.rotation.y=Math.sin(time*frequency)*swing;
+ tail.rotation.x=(resting?-.095:-.025)+
+  Math.sin(time*(moving?3.1:1.42))*(moving?.035:.014);
+
+ tail.rotation.z=Math.sin(time*frequency+.7)*
+  (moving?.026:.009);
+}

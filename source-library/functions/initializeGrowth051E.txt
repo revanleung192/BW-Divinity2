@@ -1,0 +1,34 @@
+function initializeGrowth051E(){
+  if(growth051E.ready)return true;
+
+  if(!beast||!beast.g||!beast.g.isObject3D){
+   growth051E.error="無法辨識神獸模型，保留原有體型。";
+   return false;
+  }
+
+  const ref=humanHeight051E();
+  const base=finiteHeight051E(beast.g);
+
+  if(!ref||!base){
+   growth051E.error="未能量度模型高度，保留原有體型。";
+   return false;
+  }
+
+  const scale=beast.g.scale.clone();
+
+  if(![scale.x,scale.y,scale.z].every(v=>
+   Number.isFinite(v)&&v>0
+  )){
+   growth051E.error="神獸模型縮放數據無效。";
+   return false;
+  }
+
+  growth051E.referenceHeight=ref;
+  growth051E.originalHeight=base;
+  growth051E.originalScale=scale;
+  growth051E.ready=true;
+  growth051E.error="";
+  growth051E.previousFrame=performance.now();
+
+  return true;
+ }

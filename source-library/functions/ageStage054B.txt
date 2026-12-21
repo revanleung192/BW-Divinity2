@@ -1,0 +1,11 @@
+function ageStage054B(age){
+  if(age<3)return "嬰兒";
+  if(age<7)return "幼童";
+  if(age<13)return "兒童";
+  if(age<18)return "少年";
+  if(age<30)return "青年成年";
+  if(age<45)return "成年";
+  if(age<65)return "中年";
+  if(age<80)return "老年";
+  return "高齡";
+ }

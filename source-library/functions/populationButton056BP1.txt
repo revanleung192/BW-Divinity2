@@ -1,0 +1,13 @@
+function populationButton056BP1(root){
+  const btn=document.createElement("button");
+  btn.type="button";
+  btn.textContent="🧪 人口接口測試 · P1";
+  btn.style.cssText=
+    "display:block;width:100%;padding:9px;margin:6px 0;"+
+    "cursor:pointer;background:#244a42;color:#d4e9d8;"+
+    "border:1px solid #638a77;border-radius:7px;font-size:12px";
+  btn.onclick=e=>{
+    e.stopPropagation();showPopulationTest056BP1();
+  };
+  root.appendChild(btn);
+}

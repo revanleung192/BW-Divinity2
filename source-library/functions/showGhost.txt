@@ -1,0 +1,6 @@
+function showGhost(g,x,z,angle,color){
+  g.position.set(x,terrain(x,z)+.12,z);
+  g.rotation.y=angle;
+  g.userData.material.color.setHex(color);
+  g.visible=true;
+ }

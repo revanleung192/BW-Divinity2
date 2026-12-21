@@ -1,0 +1,4 @@
+function fishOK049(x,z){
+  if(Math.abs(x)>HW-2||Math.abs(z)>HH-2)return false;
+  return terrain(x,z)<-.46;
+ }

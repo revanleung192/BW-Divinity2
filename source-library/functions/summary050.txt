@@ -1,0 +1,14 @@
+function summary050(d){
+  const time=Number(d.summary?.time)||0;
+  const day=Math.floor(time/24)+1;
+  const hour=Math.floor(time%24);
+  const minute=Math.floor((time-Math.floor(time))*60);
+
+  return "第 "+day+" 天 · "+
+   String(hour).padStart(2,"0")+":"+
+   String(minute).padStart(2,"0")+
+   " ｜ 村民 "+(d.summary?.humans??0)+
+   " ｜ 動物 "+(d.summary?.animals??0)+
+   " ｜ 糧食 "+Math.round(d.summary?.food??0)+
+   " ｜ 親密度 "+Math.round(d.summary?.love??0)+"%";
+ }

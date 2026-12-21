@@ -1,0 +1,45 @@
+function updateLegacy054H(dt){
+  if(!Number.isFinite(dt)||dt<=0||
+     state.paused||(document.hidden&&!living096?.active)||!home051G3.ready||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const g=getGeneration054B();
+
+  if(!g.ready)return;
+
+  const s=getLegacy054H();
+
+  try{
+   checkMilestones054H();
+
+   s.timer+=Math.min(.15,dt);
+
+   if(s.timer<7)return;
+
+   s.timer=0;
+   const hour=hour051();
+
+   if(hour<7||hour>=18)return;
+
+   const children=lifeWorld054E().children;
+
+   for(let tribe=0;tribe<2;tribe++){
+    const candidates=children.filter(c=>
+     c.tribe===tribe&&childAge054E(c)>=18&&
+     !independent054H(c)
+    ).sort((a,b)=>a.bornDay-b.bornDay);
+
+    for(const c of candidates){
+     if(moveIndependent054H(c))break;
+    }
+   }
+  }catch(e){
+   const message=String(e.message||e);
+
+   if(s.error!==message){
+    console.warn("DIVINITY Legacy",e);
+   }
+
+   s.error=message;
+  }
+ }

@@ -1,0 +1,15 @@
+Function: visit
+File ID: visit
+Kind: FunctionDeclaration
+Lines: 3150-3158
+Parent: startDivinity
+Bytes: 110
+Parts: 1
+
+Direct call names:
+clamp
+moveCamera
+
+Possible callers by name:
+anonymous_L4633
+anonymous_L4851

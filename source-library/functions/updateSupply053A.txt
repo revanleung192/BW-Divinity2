@@ -1,0 +1,56 @@
+function updateSupply053A(dt){
+ try{divinity100B06().tick(dt)}catch(e){if(!divinity100B06.warned){divinity100B06.warned=true;console.warn("DIVINITY B06",e)}}
+try{divinity100B05().tick(dt)}catch(e){if(!divinity100B05.warned){divinity100B05.warned=true;console.warn("DIVINITY B05",e)}}
+
+ try{divinity100B04().tick(dt)}catch(err100B04){if(!divinity100B04.uiWarned){divinity100B04.uiWarned=true;console.warn("DIVINITY B04 UI",err100B04)}}
+
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  if(!home051G3.ready)return;
+
+  const step=Math.min(.15,dt);
+  supply053A.clock+=step;
+
+  try{
+   trackHandSupply053A();
+
+   for(let tribe=0;tribe<2;tribe++){
+    syncSupplySite053A(tribe);
+   }
+
+   for(const [p,j] of Array.from(supply053A.jobs)){
+    try{
+     updateCarrier053A(p,j,step);
+    }catch(e){
+     cancelSupply053A(p,true);
+     supply053A.errors[j.tribe]=String(e.message||e);
+     console.warn("Construction carrier",e);
+    }
+   }
+
+   acceptHandSupply053A(step);
+
+   supply053A.timer+=step;
+
+   if(supply053A.timer>=.85){
+    supply053A.timer=0;
+
+    const tribe=supply053A.turn;
+    supply053A.turn=1-tribe;
+
+    if(!grab046.held&&!force047.flight){
+     assignSupply053A(tribe);
+    }
+   }
+  }catch(e){
+   const message=String(e.message||e);
+
+   if(supply053A.errors[0]!==message){
+    console.warn("Construction logistics",e);
+   }
+
+   supply053A.errors[0]=message;
+  }
+ }

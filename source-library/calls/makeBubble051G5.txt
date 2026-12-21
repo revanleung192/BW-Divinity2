@@ -1,0 +1,15 @@
+Function: makeBubble051G5
+File ID: makeBubble051G5
+Kind: FunctionDeclaration
+Lines: 17283-17295
+Parent: startDivinity
+Bytes: 308
+Parts: 1
+
+Direct call names:
+.add
+.set
+bubbleTexture051G5
+
+Possible callers by name:
+showBubble051G5

@@ -1,0 +1,2 @@
+k=>
+          Math.abs(entry[k]-(r.previous[k]-r.start[k]))>.001

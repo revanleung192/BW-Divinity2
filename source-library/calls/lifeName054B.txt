@@ -1,0 +1,24 @@
+Function: lifeName054B
+File ID: lifeName054B
+Kind: FunctionDeclaration
+Lines: 30289-30291
+Parent: startDivinity
+Bytes: 98
+Parts: 1
+
+Direct call names:
+Number
+String
+
+Possible callers by name:
+adjustWork055C
+advanceCalendar054B
+beginPregnancy054E
+birth054E
+checkMilestones054H
+overviewEconomy055C
+overviewGenerations054B
+overviewLegacy054H
+overviewNewLife054E
+population054H
+progressRelation054B

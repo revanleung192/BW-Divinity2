@@ -1,0 +1,11 @@
+function lifeEntries051G(){
+  if(!Array.isArray(civ051.people))return [];
+  const counters=new Map();
+
+  return civ051.people.map(p=>{
+   const tribe=p.tribe;
+   const local=counters.get(tribe)||0;
+   counters.set(tribe,local+1);
+   return {p,key:String(tribe)+":"+local,tribe,local};
+  });
+ }

@@ -1,0 +1,129 @@
+unts=Array.from({length:4},()=>({total:0,work:0,travel:0}));
+ for(const p of civ051.people){
+  if(p.tribe!==0||!Number.isInteger(p.job)||p.job<0||p.job>3)continue;
+  const c=counts[p.job];
+  c.total++;
+  const task=p.job<2?labor051B.workers.get(p):industry051C.workers.get(p);
+  if(task?.phase==="work")c.work++;
+  if(task?.phase==="travel")c.travel++;
+ }
+ const labels=["🌾 農夫","🪓 伐木工","停用職業","🎣 漁夫"];
+ let html='<div style="margin-top:12px;padding:10px;border:1px solid #c0a86a55;border-radius:8px;background:#102d3233">';
+ html+='<div style="color:#e8ce94;margin-bottom:7px">文明生產效率</div>';
+ html+='<table style="width:100%;font-size:12px;text-align:right;color:#cfdfcf"><tr><th style="text-align:left">職業</th><th>現有</th><th>工作</th><th>前往</th></tr>';
+ counts.forEach((c,i)=>{
+  html+='<tr><td style="text-align:left">'+labels[i]+'</td><td>'+c.total+'</td><td style="color:#a7dfad">'+c.work+'</td><td>'+c.travel+'</td></tr>';
+ });
+ html+='</table>';
+ const pending={stone:0,fish:0,wood:0};
+ for(const item of looseCrops046){
+  if(owner051A(item)!==0)continue;
+  if(item.resource051C==="stone")pending.stone++;
+  else if(item.resource051C==="fish")pending.fish++;
+  else if(item.wood051B)pending.wood++;
+ }
+ html+='<div style="margin-top:8px;color:#bbd6ce">地面物資：木材 '+pending.wood+' · 魚獲 '+pending.fish+'</div>';
+ if(pending.wood>=18||pending.fish>=12)
+  html+='<div style="color:#efc17c">物流積壓：部分生產暫停接單</div>';
+ if(industry051C.reserves[0]<=0)
+  ;
+ html+='</div>';
+ return html;
+}
+
+ function endLabor051B(p){
+  const task=labor051B.workers.get(p);
+  if(!task)return;
+
+  labor051B.claims.delete(task.key);
+  labor051B.workers.delete(p);
+
+  const a=p.agent;
+  a.path=[];
+  a.target=null;
+  a.wait=.22;
+
+  if(task.baseRotation){
+   a.g.rotation.x=task.baseRotation.x;
+   a.g.rotation.z=task.baseRotation.z;
+  }
+ }
+
+ function ownFarm051B(f,tribe){
+  if(f.faction==="player")return tribe===0;
+  if(f.faction==="enemy")return tribe===1;
+  return owner051A(f)===tribe;
+ }
+
+ function findFarmWork051B(p){
+  const a=p.agent;
+  const options=[];
+
+  farms.forEach((f,index)=>{
+   if(!ownFarm051B(f,p.tribe))return;
+   if(!Number.isFinite(f.growth)||f.growth<.999)return;
+   if(f.health<=0)return;
+   if(!Array.isArray(f.cells))return;
+
+   for(let i=0;i<f.cells.length;i++){
+    if(f.picked046?.has(i))continue;
+
+    const cell=f.cells[i];
+    if(!cell||!Number.isFinite(cell.x)||!Number.isFinite(cell.z))continue;
+
+    const x=f.x+cell.x;
+    const z=f.z+cell.z;
+    const key="farm:"+index+":"+i;
+    const distance=Math.hypot(a.x-x,a.z-z);
+
+    if(distance>35||labor051B.claims.has(key))continue;
+    options.push({kind:"farm",farm:f,index:i,x,z,key,distance});
+   }
+  });
+
+  options.sort((u,v)=>u.distance-v.distance);
+  return options.filter(o=>!wfFailed(wfLaborFailures,p,o.key)).slice(0,12);
+ }
+
+ function findWoodWork051B(p){
+if(!allowForest051G2(p))return [];
+
+  const a=p.agent;
+  const v=villages051[p.tribe];
+
+  if(!labor051B.warehouses[p.tribe])return [];
+  if(civ051.stocks[p.tribe].wood>=80)return [];
+
+  const existing=looseCrops046.filter(item=>item.wood051B&&
+   owner051A(item)===p.tribe).length;
+
+  if(existing>=18)return [];
+
+  const options=[];
+  const young=new Set(nature048.youngTrees.map(t=>t.obstacle));
+
+  for(const o of obstacles){
+   if(o.type!=="tree"||young.has(o))continue;
+     if(bannedTree051G1(o))continue;
+
+   const key="wood:"+treeKey051B(o);
+   const dist=Math.hypot(a.x-o.x,a.z-o.z);
+
+   if(dist>30||dist<.1)continue;
+   if(Math.hypot(v.x-o.x,v.z-o.z)>29)continue;
+   if(Math.hypot(
+    labor051B.warehouses[p.tribe].x-o.x,
+    labor051B.warehouses[p.tribe].z-o.z
+   )>27)continue;
+   if(owner051A(o)!==p.tribe)continue;
+   if(labor051B.claims.has(key))continue;
+
+   const until=labor051B.cooldown.get(key)||0;
+   if(until>labor051B.time)continue;
+
+   options.push({
+    kind:"wood",object:o,x:o.x,z:o.z,key,distance:dist
+   });
+  }
+
+  options.sort((u,v)=>u.distance-v.

@@ -1,0 +1,26 @@
+function human(g,color,id){
+  const skin=[0xf2bc8a,0xe6ae7b,0xc98c60,0x9e674a][id%4];
+  const hair=[0x553821,0x372723,0x805334,0x302a2a,0xb78a51][id%5];
+  const visual=node(g);
+  const body=node(visual,0,.4,0);
+  shape(body,cylinder,0,.2,0,.26,.46,.26,color);
+  shape(body,cylinder,0,.035,0,.27,.065,.27,0x63452b);
+  const head=node(body,0,.57,0);
+  el(head,0,.02,0,.247,.262,.235,skin);
+  el(head,0,.15,-.05,.242,.175,.225,hair);
+  for(const side of [-1,1]){
+   el(head,side*.089,.033,.211,.024,.03,.018,0x322920);
+  }
+  const legs=[],arms=[];
+  for(const side of [-1,1]){
+   const leg=node(visual,side*.107,.4,0);
+   shape(leg,cube,0,-.18,0,.135,.34,.145,0x5a4636);
+   shape(leg,cube,0,-.35,.028,.15,.1,.205,0x3b302a);
+   legs.push(leg);
+   const arm=node(body,side*.258,.33,0);
+   el(arm,0,-.09,0,.086,.16,.086,color);
+   el(arm,0,-.262,0,.065,.13,.068,skin);
+   arms.push(arm);
+  }
+  return {visual,body,head,legs,arms};
+ }

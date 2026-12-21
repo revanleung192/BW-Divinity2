@@ -1,0 +1,13 @@
+Function: oninput
+File ID: oninput
+Kind: ArrowFunctionExpression
+Lines: 34198-34204
+Parent: quotaOpen056A
+Bytes: 152
+Parts: 1
+
+Direct call names:
+.isSafeInteger
+render
+
+Possible callers by name:

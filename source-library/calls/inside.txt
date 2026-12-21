@@ -1,0 +1,13 @@
+Function: inside
+File ID: inside
+Kind: FunctionDeclaration
+Lines: 23622-23624
+Parent: footprint
+Bytes: 66
+Parts: 1
+
+Direct call names:
+safeDomain
+
+Possible callers by name:
+footprint

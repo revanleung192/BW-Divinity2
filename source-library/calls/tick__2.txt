@@ -1,0 +1,15 @@
+Function: tick
+File ID: tick__2
+Kind: FunctionDeclaration
+Lines: 25467-25480
+Parent: runtimeB06
+Bytes: 324
+Parts: 1
+
+Direct call names:
+.isFinite
+.warn
+mount
+refresh
+
+Possible callers by name:

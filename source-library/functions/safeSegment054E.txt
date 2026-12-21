@@ -1,0 +1,20 @@
+function safeSegment054E(a,b){
+  const d=Math.hypot(a.x-b.x,a.z-b.z);
+  const n=Math.max(1,Math.ceil(d/.28));
+
+  let previous=terrain(a.x,a.z);
+
+  for(let i=1;i<=n;i++){
+   const f=i/n;
+   const x=a.x+(b.x-a.x)*f;
+   const z=a.z+(b.z-a.z)*f;
+
+   if(!childSafe054E(x,z))return false;
+
+   const y=terrain(x,z);
+   if(Math.abs(previous-y)>.20)return false;
+   previous=y;
+  }
+
+  return true;
+ }

@@ -1,0 +1,12 @@
+function adultJob056B(tribe){
+  if(tribe!==0)return 7;
+  const q=quotaState056A();
+  if(!q.active)return 7;
+  const counts=quotaCounts056A(quotaPeople056A());
+  let best=7,missing=0;
+  for(let i=0;i<7;i++){
+    const n=q.target[i]-counts[i];
+    if(n>missing){missing=n;best=i;}
+  }
+  return best;
+}

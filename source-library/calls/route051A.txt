@@ -1,0 +1,38 @@
+Function: route051A
+File ID: route051A
+Kind: FunctionDeclaration
+Lines: 11092-11179
+Parent: startDivinity
+Bytes: 1901
+Parts: 1
+
+Direct call names:
+.add
+.get
+.has
+.hypot
+.push
+.reverse
+.set
+clearLine051A
+key
+pop
+push
+
+Possible callers by name:
+access074
+accessibleSite053
+assignBuilder053B
+assignLabor051B
+assignSupply053A
+assignWorker051A
+findStoreSite051D
+guardianRoute052D
+issueMeal051G4
+planLeisure051G5
+searchShore051C
+tryVisit052D
+updateCarrier053A
+updateOneMeal051G4
+updateWorker051A
+wfAssignIndustry

@@ -1,0 +1,19 @@
+Function: adultState056B
+File ID: adultState056B
+Kind: FunctionDeclaration
+Lines: 9616-9623
+Parent: startDivinity
+Bytes: 173
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+adultCreate056B
+adultInfo056B
+adultPrepare056B
+adultPromote056B
+adultRemove056B
+adultSnapshot056B
+adultUpdate056B
+beginPregnancy054E

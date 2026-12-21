@@ -1,0 +1,6 @@
+function capacity072(batch){
+ const c=batch?.instanceMatrix?.count;
+ if(!Number.isFinite(c)||c<1)
+  throw Error("V0.7.2 無法讀取模型容量");
+ return Math.floor(c);
+}

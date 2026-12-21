@@ -1,0 +1,14 @@
+Function: row
+File ID: row
+Kind: FunctionDeclaration
+Lines: 23777-23784
+Parent: createInfo091
+Bytes: 357
+Parts: 1
+
+Direct call names:
+.append
+.createElement
+
+Possible callers by name:
+createInfo091

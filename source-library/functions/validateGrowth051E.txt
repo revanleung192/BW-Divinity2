@@ -1,0 +1,13 @@
+function validateGrowth051E(data){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Number.isFinite(data.age)||data.age<0||data.age>1e11||
+     !Number.isFinite(data.development)||
+     data.development<0||data.development>432000.001||
+     data.development>data.age*1.201+.01){
+   throw Error("神獸成長存檔資料無效。");
+  }
+
+  return true;
+ }

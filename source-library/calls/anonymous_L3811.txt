@@ -1,0 +1,14 @@
+Function: anonymous_L3811
+File ID: anonymous_L3811
+Kind: ArrowFunctionExpression
+Lines: 3811-3820
+Parent: startDivinity
+Bytes: 96
+Parts: 1
+
+Direct call names:
+.exp
+.preventDefault
+clamp
+
+Possible callers by name:

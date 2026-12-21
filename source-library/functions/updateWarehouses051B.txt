@@ -1,0 +1,3 @@
+function updateWarehouses051B(){
+refreshStore051D();
+}

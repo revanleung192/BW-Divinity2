@@ -1,0 +1,4 @@
+function validVector050(v){
+  return Array.isArray(v)&&v.length===3&&
+   v.every(n=>finite050(n,-100000,100000));
+ }

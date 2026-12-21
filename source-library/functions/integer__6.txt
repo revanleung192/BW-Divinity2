@@ -1,0 +1,1 @@
+(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max

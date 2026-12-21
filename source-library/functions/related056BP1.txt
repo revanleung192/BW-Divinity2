@@ -1,0 +1,27 @@
+function related056BP1(a,b,lookup){
+  if(a===b)return true;
+  function ancestors(id){
+    const result=new Set();
+    let current=[id];
+    for(let depth=0;depth<2;depth++){
+      const next=[];
+      for(const n of current){
+        const life=lookup(n);
+        const origin=life?.origin056B;
+        if(!origin)continue;
+        for(const parent of [origin.mother,origin.father]){
+          if(Number.isSafeInteger(parent)&&parent>=0&&!result.has(parent)){
+            result.add(parent);
+            next.push(parent);
+          }
+        }
+      }
+      current=next;
+    }
+    return result;
+  }
+  const x=ancestors(a),y=ancestors(b);
+  if(x.has(b)||y.has(a))return true;
+  for(const k of x)if(y.has(k))return true;
+  return false;
+}

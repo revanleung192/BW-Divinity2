@@ -1,0 +1,89 @@
+,"homes");
+
+  for(const h of p.homes){
+   const load=homeLoad054H(h);
+
+   const d=section(
+    "住宅 "+String(h.number).padStart(2,"0")+
+    " · "+load.total+" / "+h.capacity,
+    "home-"+h.key
+   );
+
+   info(d,
+    "原有居民："+load.adults+
+    "\n家庭人口："+load.children.length+
+    "\n懷孕預留："+load.reserved.length+
+    "\n可用床位："+Math.max(0,load.free)
+   );
+
+   for(const c of load.children){
+    info(d,
+     "└ "+c.name+" · "+childAge054E(c)+" 歲"+
+     (independent054H(c)?" · 獨立生活":"")
+    );
+   }
+
+   if(load.free<0){
+    info(d,"⚠ 超額使用 "+(-load.free)+" 個床位","#efae82");
+   }
+
+   homes.appendChild(d);
+  }
+
+  root.appendChild(homes);
+
+  const adults=section("🧑 成年子女及獨立生活","adults");
+  const grown=p.children.filter(c=>childAge054E(c)>=18);
+
+  for(const c of grown){
+   const record=s.independent.get(c.id);
+   const h=p.homes.find(q=>q.key===c.home);
+
+   info(adults,
+    c.name+" · "+childAge054E(c)+" 歲"+
+    "\n"+(record?"獨立生活":"等待合適住宅")+
+    "\n住所："+(h?"住宅 "+h.number:"未找到")+
+    "\n職業方向："+c.aspiration+
+    "\n工作狀態：等待正式職業 AI 接管"
+   );
+  }
+
+  if(!grown.length)info(adults,"目前沒有已成年子女。");
+  root.appendChild(adults);
+
+  const elders=section("👴 文明長者","elders");
+  const old=p.ages.filter(a=>a.age>=65)
+   .sort((a,b)=>b.age-a.age);
+
+  for(const person of old){
+   info(elders,
+    person.name+" · "+person.age+" 歲 · "+
+    (person.age>=100?"百歲長者":person.age>=80?"高齡長者":"長者")
+   );
+  }
+
+  if(!old.length)info(elders,"目前沒有 65 歲以上的居民。");
+
+  root.appendChild(elders);
+
+  const history=section("📜 人生里程碑","history");
+
+  const events=[
+   ...g.history,
+   ...s.history
+  ].filter(e=>e.tribe===0)
+   .sort((a,b)=>b.day-a.day)
+   .slice(0,50);
+
+  for(const event of events){
+   info(history,dateLife054B(event.day)+"\n"+event.message);
+  }
+
+  if(!events.length)info(history,"暫時沒有重要人生事件。");
+
+  root.appendChild(history);
+
+  if(s.error)info(root,"世代系統提示："+s.error,"#eeac8a");
+
+  nodes.push(root);
+ }

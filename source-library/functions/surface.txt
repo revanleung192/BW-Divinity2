@@ -1,0 +1,11 @@
+function surface(i,factor){
+  const [length,width,height,centerY]=rings[i];
+  const c=Math.sign(factor)*Math.pow(Math.abs(factor),1/.91);
+  const s=Math.sqrt(Math.max(0,1-c*c));
+
+  return {
+   x:width*factor,
+   y:centerY+height*Math.pow(s,.79),
+   z:-length
+  };
+ }

@@ -1,0 +1,38 @@
+Function: validateCiv051
+File ID: validateCiv051
+Kind: FunctionDeclaration
+Lines: 9987-10046
+Parent: startDivinity
+Bytes: 2225
+Parts: 1
+
+Direct call names:
+.every
+.forEach
+.isArray
+.isFinite
+Error
+adultRoster056B
+validateBuild053B
+validateEconomy055C
+validateEmotions052
+validateExpansion053
+validateForest051G2
+validateGenerations054B
+validateGrowth051E
+validateHome051G3
+validateHousing053C
+validateIndustry051C
+validateLabor051B
+validateLegacy054H
+validateLeisure051G5
+validateLife051G
+validateMeals051G4
+validateNewLife054E
+validateStore051D
+validateSupply053A
+validateTimber051G1
+
+Possible callers by name:
+nativeRestore100B05
+validateWorld050

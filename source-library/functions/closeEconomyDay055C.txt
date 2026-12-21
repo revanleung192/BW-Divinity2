@@ -1,0 +1,31 @@
+function closeEconomyDay055C(day){
+  const e=getEconomy055C();
+
+  for(let tribe=0;tribe<2;tribe++){
+   const end=resourceEconomy055C(tribe);
+   const start=e.baseline[tribe]||end;
+   const meals=e.daily[tribe];
+
+   e.history[tribe].push({
+    day,
+    food:end.food-start.food,
+    wood:end.wood-start.wood,
+    stone:end.stone-start.stone,
+    served:meals.served,
+    missed:meals.missed
+   });
+
+   ledgerSafe055E(e,()=>ledgerClose055E(e,tribe,day));
+if(e.history[tribe].length>14)e.history[tribe].shift();
+
+   e.baseline[tribe]=end;
+   e.daily[tribe]={served:0,missed:0};
+   ledgerSafe055E(e,()=>ledgerNext055E(e,tribe,day,end));
+  }
+
+  for(const r of e.children.values()){
+   r.day=day+1;
+   r.served=0;
+   r.missed=0;
+  }
+ }

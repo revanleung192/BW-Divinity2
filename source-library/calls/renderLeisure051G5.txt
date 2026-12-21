@@ -1,0 +1,30 @@
+Function: renderLeisure051G5
+File ID: renderLeisure051G5
+Kind: FunctionDeclaration
+Lines: 18175-18288
+Parent: startDivinity
+Bytes: 3647
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+.filter
+.from
+.get
+.map
+.reduce
+.round
+.sort
+.toFixed
+.values
+Number
+bar
+line
+relation051G5
+section
+socialText051G5
+statusLeisure051G5
+
+Possible callers by name:
+renderOriginalLife052A

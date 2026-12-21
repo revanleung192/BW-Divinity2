@@ -1,0 +1,33 @@
+function decorateSettlement053D(h){
+  propSettlement053D(h,"box","stone",0,1.34,.115,
+   .90,.23,.35);
+
+  propSettlement053D(h,"box","stone",0,1.66,.070,
+   1.03,.14,.32);
+
+  const variant=Math.floor(stableSettlement053D(h.x,h.z)*4);
+
+  if(variant===0||variant===2){
+   for(let i=0;i<3;i++){
+    const log=propSettlement053D(
+     h,"log","wood",
+     -1.53-(i===1?.17:0),
+     -.21,
+     i===2?.24:.09
+    );
+
+    if(log){
+     log.rotation.order="YXZ";
+     log.rotation.x=Math.PI/2;
+    }
+   }
+  }
+
+  if(variant===1||variant===2){
+   propSettlement053D(h,"barrel","barrel",1.59,.43,.255);
+
+   for(const y of [.105,.385]){
+    propSettlement053D(h,"ring","iron",1.59,.43,y);
+   }
+  }
+ }

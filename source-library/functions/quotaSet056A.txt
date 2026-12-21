@@ -1,0 +1,13 @@
+function quotaSet056A(values){
+  if(!Array.isArray(values)||values.length!==7||
+    values.some(n=>!Number.isSafeInteger(n)||n<0||n>9999))
+    throw Error("職業人數必須為 0 至 9999 的整數。");
+  const e=getEconomy055C();
+  const q=quotaState056A();
+  q.active=true;
+  q.target=values.slice();
+  q.timer=1;
+  q.error="";
+  e.enabled[0]=false;
+  quotaClearTemps056A(e);
+}

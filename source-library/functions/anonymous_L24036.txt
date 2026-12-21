@@ -1,0 +1,6 @@
+e=>{
+   e.preventDefault();e.stopPropagation();
+   if(e.button===2){closePlacement();return}
+   if(e.button!==0||!ui.placing)return;
+   try{submit(ground(e),e.shiftKey)}catch(err){say(err.message)}
+  }

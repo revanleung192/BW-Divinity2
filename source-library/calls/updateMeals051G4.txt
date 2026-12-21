@@ -1,0 +1,25 @@
+Function: updateMeals051G4
+File ID: updateMeals051G4
+Kind: FunctionDeclaration
+Lines: 16954-17001
+Parent: startDivinity
+Bytes: 1035
+Parts: 1
+
+Direct call names:
+.isFinite
+.min
+.some
+.values
+.warn
+String
+clearMeal051G4
+hour051
+mealDay051G4
+mealStats051G4
+refreshStore051D
+syncMeals051G4
+updateOneMeal051G4
+
+Possible callers by name:
+animate

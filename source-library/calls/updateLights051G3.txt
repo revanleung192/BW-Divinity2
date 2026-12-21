@@ -1,0 +1,21 @@
+Function: updateLights051G3
+File ID: updateLights051G3
+Kind: FunctionDeclaration
+Lines: 15845-15879
+Parent: startDivinity
+Bytes: 844
+Parts: 1
+
+Direct call names:
+.filter
+.isFinite
+.lerp
+hour051
+
+Possible callers by name:
+adultPromote056B
+allocateHomes051G3
+finishHouse053C
+joinHousehold054B
+resetVillage051G6
+updateHome051G3

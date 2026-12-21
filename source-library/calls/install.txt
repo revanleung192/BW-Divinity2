@@ -1,0 +1,18 @@
+Function: install
+File ID: install
+Kind: FunctionDeclaration
+Lines: 34219-34223
+Parent: quotaOpen056A
+Bytes: 124
+Parts: 1
+
+Direct call names:
+.slice
+String
+render
+
+Possible callers by name:
+anonymous_L34225
+anonymous_L34227
+anonymous_L34229
+anonymous_L34231

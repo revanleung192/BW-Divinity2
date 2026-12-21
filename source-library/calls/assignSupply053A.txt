@@ -1,0 +1,27 @@
+Function: assignSupply053A
+File ID: assignSupply053A
+Kind: FunctionDeclaration
+Lines: 25878-25974
+Parent: startDivinity
+Bytes: 2281
+Parts: 1
+
+Direct call names:
+.block
+.filter
+.from
+.isFinite
+.min
+.set
+.slice
+.sort
+.values
+.warn
+activeSupply053A
+assignBatch093
+divinity100B04
+route051A
+walkable051A
+
+Possible callers by name:
+updateSupply053A

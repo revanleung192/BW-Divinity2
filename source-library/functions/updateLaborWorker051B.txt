@@ -1,0 +1,102 @@
+function updateLaborWorker051B(p,task,dt){
+  const a=p.agent;
+
+  if(a.grabbed046||a.recovering047||
+     Number.isFinite(a.health)&&a.health<=0||
+     !validLabor051B(task)){
+   endLabor051B(p);
+   return;
+  }
+
+  task.elapsed+=dt;
+  if(task.elapsed>65){
+   endLabor051B(p);
+   return;
+  }
+
+  const dx=task.x-a.x,dz=task.z-a.z;
+  const dist=Math.hypot(dx,dz);
+
+  if(task.phase==="travel"&&dist<=task.reach+.08){
+   task.phase="work";
+   task.path=[];
+   a.g.rotation.y=Math.atan2(dx,dz);
+  }
+
+  if(task.phase==="travel"){
+   p.activity=task.kind==="farm"?"前往成熟農田":"前往成年樹木";
+
+   if(!task.path.length){
+    endLabor051B(p);
+    return;
+   }
+
+   const next=task.path[0];
+   const vx=next.x-a.x,vz=next.z-a.z;
+   const len=Math.hypot(vx,vz);
+
+   if(len<.065){
+    task.path.shift();
+    return;
+   }
+
+   const amount=Math.min(len,1.8*Math.min(dt,.09));
+   const x=a.x+vx/len*amount,z=a.z+vz/len*amount;
+
+   if(!walkable051A(x,z,.24)||
+      Math.abs(terrain(x,z)-terrain(a.x,a.z))>.45){
+    endLabor051B(p);
+    return;
+   }
+
+   const occupied=agents.some(b=>{
+    if(b===a||b.grabbed046||b.sleeping051G3)return false;
+    const before=Math.hypot(b.x-a.x,b.z-a.z);
+    const after=Math.hypot(b.x-x,b.z-z);
+    return after<.43&&after<before;
+   });
+
+   if(occupied){
+    task.blocked+=dt;
+    if(task.blocked>2.2){wfRemember(wfLaborFailures,p,task.key);endLabor051B(p);}
+    return;
+   }
+
+   task.blocked=0;
+   a.x=x;a.z=z;
+   a.g.position.set(x,terrain(x,z),z);
+   a.g.rotation.y=Math.atan2(vx,vz);
+
+   if(len<=amount+.065)task.path.shift();
+   return;
+  }
+
+  if(dist>task.reach+.5){
+   endLabor051B(p);return;
+  }
+
+  task.work+=dt;
+  task.hit+=dt;
+
+  const harvest=task.kind==="farm";
+
+  p.activity=harvest?"正在收割小麥":"正在採集木材";
+
+  a.g.rotation.y=Math.atan2(dx,dz);
+  a.g.rotation.x=harvest?
+   .19+.14*Math.sin(task.work*5.8):
+   .095*Math.sin(task.work*5.2);
+
+  if(task.hit>(harvest?.72:1.1)){
+   task.hit=0;
+   if(typeof particles==="function"){
+    particles(task.x,terrain(task.x,task.z)+(harvest?.4:1),
+     task.z,harvest?0xe1c866:0xb78e55,harvest?4:7);
+   }
+  }
+
+  if(task.work>=(harvest?3.5:7.5)){
+   completeLabor051B(p,task);
+   endLabor051B(p);
+  }
+ }

@@ -1,0 +1,5 @@
+async()=>{
+      if(!confirm("讀取此世界？目前未保存的進度將會被取代。"))return;
+      loadWorld050(data);
+      status050("✓ 世界已成功讀取。");
+     }

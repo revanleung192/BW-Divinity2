@@ -1,0 +1,6 @@
+function farmAtPointer(p){
+  if(!p)return null;
+  return farms.find(f=>
+   Math.abs(p.x-f.x)<3.3&&
+   Math.abs(p.z-f.z)<2.5)||null;
+ }

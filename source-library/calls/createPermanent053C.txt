@@ -1,0 +1,25 @@
+Function: createPermanent053C
+File ID: createPermanent053C
+Kind: FunctionDeclaration
+Lines: 29048-29153
+Parent: startDivinity
+Bytes: 2509
+Parts: 1
+
+Direct call names:
+.filter
+.find
+.isFinite
+.push
+.slice
+.some
+.traverse
+Error
+homeKey051G3
+house
+makeSmoke053C
+removeEntry053C
+
+Possible callers by name:
+finishHouse053C
+restoreHousing053C

@@ -1,0 +1,12 @@
+Function: release
+File ID: release
+Kind: FunctionDeclaration
+Lines: 25605-25605
+Parent: extensionB05
+Bytes: 42
+Parts: 1
+
+Direct call names:
+.delete
+
+Possible callers by name:

@@ -1,0 +1,23 @@
+Function: overviewHousing053C
+File ID: overviewHousing053C
+Kind: FunctionDeclaration
+Lines: 29610-29700
+Parent: startDivinity
+Bytes: 2580
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+.filter
+.max
+.padStart
+.push
+.reduce
+.toFixed
+String
+line
+text
+
+Possible callers by name:
+overviewExpansion053

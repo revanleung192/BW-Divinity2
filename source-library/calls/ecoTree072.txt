@@ -1,0 +1,21 @@
+Function: ecoTree072
+File ID: ecoTree072
+Kind: FunctionDeclaration
+Lines: 1647-1662
+Parent: startDivinity
+Bytes: 521
+Parts: 1
+
+Direct call names:
+.isFinite
+.min
+capacity072
+ecoBounds072
+forestDensity072
+nearVillage
+plantTree
+random
+terrain
+
+Possible callers by name:
+startDivinity

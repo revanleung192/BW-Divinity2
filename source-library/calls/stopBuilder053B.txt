@@ -1,0 +1,20 @@
+Function: stopBuilder053B
+File ID: stopBuilder053B
+Kind: FunctionDeclaration
+Lines: 26812-26839
+Parent: startDivinity
+Bytes: 530
+Parts: 1
+
+Direct call names:
+.delete
+.get
+.remove
+.test
+
+Possible callers by name:
+clearBuild053B
+destroyBuild053B
+updateBuild053B
+updateBuilder053B
+wfAdvanceBuild

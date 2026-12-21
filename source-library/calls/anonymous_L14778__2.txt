@@ -1,0 +1,12 @@
+Function: anonymous_L14778
+File ID: anonymous_L14778__2
+Kind: ArrowFunctionExpression
+Lines: 14778-14778
+Parent: restoreTimber051G1
+Bytes: 21
+Parts: 1
+
+Direct call names:
+treeKey051B
+
+Possible callers by name:

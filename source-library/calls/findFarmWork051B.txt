@@ -1,0 +1,16 @@
+Function: findFarmWork051B
+File ID: findFarmWork051B
+Kind: FunctionDeclaration
+Lines: 12136-12164
+Parent: startDivinity
+Bytes: 822
+Parts: 1
+
+Direct call names:
+.filter
+.forEach
+.slice
+.sort
+
+Possible callers by name:
+assignLabor051B

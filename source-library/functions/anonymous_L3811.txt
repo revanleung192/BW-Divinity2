@@ -1,0 +1,10 @@
+e=>{
+
+ e.preventDefault();
+
+ distance=clamp(
+  distance*Math.exp(e.deltaY*.0011),
+  7,390
+ );
+
+}

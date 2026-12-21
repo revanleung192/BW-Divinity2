@@ -1,0 +1,14 @@
+function next(){
+  if(epoch!==village061.epoch)return;
+  try{
+   if(!village061.cemeteries[tribe]){
+    village061.attempts[tribe]++;
+    cemetery061(tribe);
+   }
+   refreshPanel061();
+  }catch(e){
+   console.warn("DIVINITY 061 initialization",e);
+  }
+  tribe++;
+  if(tribe<2)requestAnimationFrame(next);
+ }

@@ -1,0 +1,18 @@
+Function: bootInstant059
+File ID: bootInstant059
+Kind: FunctionDeclaration
+Lines: 27911-27919
+Parent: startDivinity
+Bytes: 221
+Parts: 1
+
+Direct call names:
+.now
+boot061
+refreshPanel059
+spawnInstant059
+worldReady059
+
+Possible callers by name:
+tryStart
+updateBuild053B

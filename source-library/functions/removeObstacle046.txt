@@ -1,0 +1,12 @@
+function removeObstacle046(o){
+  if(!o)return;
+  const key=bucketKey(o.x,o.z);
+  const list=buckets.get(key);
+  if(list){
+   const i=list.indexOf(o);
+   if(i>=0)list.splice(i,1);
+   if(!list.length)buckets.delete(key);
+  }
+  const j=obstacles.indexOf(o);
+  if(j>=0)obstacles.splice(j,1);
+ }

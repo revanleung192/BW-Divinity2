@@ -1,0 +1,11 @@
+Function: anonymous_L24982
+File ID: anonymous_L24982
+Kind: ArrowFunctionExpression
+Lines: 24982-24982
+Parent: familyPanel079
+Bytes: 14
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

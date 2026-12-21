@@ -1,0 +1,28 @@
+function validateIndustry051C(data){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.resources)||data.resources.length>500){
+   throw Error("礦業及漁業存檔格式無效。");
+  }
+
+  for(const k of [
+   "reserves","mined","caught","stoneDelivered","fishDelivered"
+  ]){
+   if(!Array.isArray(data[k])||data[k].length!==2||
+      !data[k].every(n=>Number.isInteger(n)&&n>=0&&
+       n<=(k==="reserves"?600:1e8))){
+    throw Error("礦業或漁業統計無效："+k);
+   }
+  }
+
+  for(const o of data.resources){
+   if(!o||!["stone","fish"].includes(o.kind)||
+      !Number.isFinite(o.x)||!Number.isFinite(o.z)||
+      Math.abs(o.x)>HW||Math.abs(o.z)>HH||
+      !Number.isFinite(o.rotation)||Math.abs(o.rotation)>1e5){
+    throw Error("石材或漁獲位置資料無效。");
+   }
+  }
+  return true;
+ }

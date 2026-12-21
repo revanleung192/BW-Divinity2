@@ -1,0 +1,24 @@
+function baseTerrain062A(x,z){
+  const base=originalTerrain046(x,z);
+  const d=waterDistance(x,z)/continentScale070;
+
+  if(d>4.5||base<-.1||base>12)return base;
+
+  let protect=1;
+  for(const v of villages){
+   const distance=Math.hypot(x-v.x,z-v.z)/continentScale070;
+   protect=Math.min(protect,clamp((distance-19)/5,0,1));
+  }
+
+  const spawn=Math.hypot(x/continentScale070+43,z/continentScale070-36);
+  protect=Math.min(protect,clamp((spawn-5)/4,0,1));
+
+  if(protect<=0)return base;
+
+  const t=clamp((d+1.4)/5.9,0,1);
+  const smooth=t*t*(3-2*t);
+  const floor=-1.8-Math.min(2.8,Math.max(0,-d)*.36);
+  const carved=floor+(base-floor)*smooth;
+
+  return Math.min(base,base+(carved-base)*protect);
+ }

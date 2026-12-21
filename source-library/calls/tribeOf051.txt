@@ -1,0 +1,16 @@
+Function: tribeOf051
+File ID: tribeOf051
+Kind: FunctionDeclaration
+Lines: 9406-9419
+Parent: startDivinity
+Bytes: 371
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:
+adultCreate056B
+adultRoster056B
+anonymous_L10070
+anonymous_L9423

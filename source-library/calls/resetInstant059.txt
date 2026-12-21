@@ -1,0 +1,14 @@
+Function: resetInstant059
+File ID: resetInstant059
+Kind: FunctionDeclaration
+Lines: 27938-27958
+Parent: startDivinity
+Bytes: 493
+Parts: 1
+
+Direct call names:
+.remove
+reset061
+
+Possible callers by name:
+resetVillage058

@@ -1,0 +1,13 @@
+Function: snapshotLife051G
+File ID: snapshotLife051G
+Kind: FunctionDeclaration
+Lines: 13840-13853
+Parent: startDivinity
+Bytes: 293
+Parts: 1
+
+Direct call names:
+.map
+
+Possible callers by name:
+nativeSnapshot100B05

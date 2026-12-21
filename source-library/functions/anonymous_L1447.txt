@@ -1,0 +1,1 @@
+q=>Math.hypot(q.x-ex,q.z-ez)<q.r+1.4

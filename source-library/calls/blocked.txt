@@ -1,0 +1,26 @@
+Function: blocked
+File ID: blocked
+Kind: FunctionDeclaration
+Lines: 1283-1296
+Parent: startDivinity
+Bytes: 176
+Parts: 1
+
+Direct call names:
+nearby
+
+Possible callers by name:
+attemptSeed048
+canPlace046
+canStand
+childSafe054E
+closeSocial054B
+createWolf
+ecoRock072
+houseSafe081
+inspectSite053
+landOK049
+plantTree
+roadSafe053D
+startDivinity
+walkable051A

@@ -1,0 +1,3 @@
+(){
+  this.lastX=this.a.x;this.lastZ=this.a.z;this.speed=0;
+ }

@@ -1,0 +1,4 @@
+()=>{
+   w.newsPage=Math.max(0,w.newsPage-1);
+   renderLife051G();
+  }

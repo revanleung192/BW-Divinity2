@@ -1,0 +1,14 @@
+(p,i)=>{
+   const h=(.045+k*.87)*p.h*(.5+health*.5);
+   farmDummy.rotation.set(0,0,0);
+   farmDummy.position.set(p.x,.12+h*.5,p.z);
+   farmDummy.scale.set(1,h,1);
+   farmDummy.updateMatrix();
+   f.stems.setMatrixAt(i,farmDummy.matrix);
+   const s=Math.max(.001,(k-.35)/.65);
+   farmDummy.position.set(p.x,.12+h,p.z);
+   farmDummy.scale.set(s*.82,s*1.86,s*.82);
+   farmDummy.rotation.z=Math.sin(i)*.19;
+   farmDummy.updateMatrix();
+   f.ears.setMatrixAt(i,farmDummy.matrix);
+  }

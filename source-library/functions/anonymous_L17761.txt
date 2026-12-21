@@ -1,0 +1,2 @@
+(u,v)=>
+   Math.hypot(u.x-a.x,u.z-a.z)-Math.hypot(v.x-a.x,v.z-a.z)

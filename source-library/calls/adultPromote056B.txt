@@ -1,0 +1,48 @@
+Function: adultPromote056B
+File ID: adultPromote056B
+Kind: FunctionDeclaration
+Lines: 9805-9881
+Parent: startDivinity
+Bytes: 2406
+Parts: 1
+
+Direct call names:
+.delete
+.filter
+.find
+.get
+.indexOf
+.map
+.max
+.push
+.remove
+.set
+.some
+.splice
+Error
+String
+adultCreate056B
+adultJob056B
+adultState056B
+applyWorld050
+captureWorld050
+childAge054E
+createLife054B
+createRecord051G3
+entrance054E
+getGeneration054B
+lifeWorld054E
+nearestCell
+recordFaith052C
+recordNewLife054E
+syncEmotion052
+syncLeisure051G5
+syncLife051G
+syncMeals051G4
+updateEquipment051B
+updateLights051G3
+validateWorld050
+witnessRecord052B
+
+Possible callers by name:
+adultUpdate056B

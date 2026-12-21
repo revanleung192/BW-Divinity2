@@ -1,0 +1,56 @@
+function updateHousing053C(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     !home051G3.ready||housing053C.processing||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const step=Math.min(.15,dt);
+
+  housing053C.clock+=step;
+  housing053C.timer+=step;
+  housing053C.balanceTimer+=step;
+
+  try{
+   updatePermanentSmoke053C(step);
+  }catch(e){
+   if(housing053C.errors[0]!==e.message){
+    console.warn("新住宅煙霧",e);
+   }
+   housing053C.errors[0]=String(e.message||e);
+  }
+
+  if(housing053C.timer>=.75){
+   housing053C.timer=0;
+
+   for(let tribe=0;tribe<2;tribe++){
+    const pr=build053B.projects[tribe];
+
+    if(!pr?.completed)continue;
+
+    try{
+     finishHouse053C(tribe);
+    }catch(e){
+     const msg=String(e.message||e);
+
+     if(housing053C.errors[tribe]!==msg){
+      console.warn("正式住宅登記",e);
+     }
+
+     housing053C.errors[tribe]=msg;
+    }
+   }
+  }
+
+  if(housing053C.balanceTimer>=4){
+   housing053C.balanceTimer=0;
+
+   for(let tribe=0;tribe<2;tribe++){
+    try{
+     balanceResidents053C(tribe);
+    }catch(e){
+     housing053C.errors[tribe]=String(e.message||e);
+     console.warn("住宅居民安排",e);
+    }
+   }
+  }
+ }

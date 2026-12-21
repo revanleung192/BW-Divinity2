@@ -1,0 +1,6 @@
+function pos(u,v){
+   return {
+    x:plan.x+u*co+v*si,
+    z:plan.z-u*si+v*co
+   };
+  }

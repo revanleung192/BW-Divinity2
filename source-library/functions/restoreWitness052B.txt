@@ -1,0 +1,27 @@
+function restoreWitness052B(data){
+  validateWitness052B(data,emotion052.clock);
+
+  witness052B.next=data?.next??1;
+  witness052B.events=(data?.events||[]).map(e=>({...e}));
+  witness052B.records.clear();
+  witness052B.error="";
+  witness052B.newsMode=false;
+  witness052B.newsPage=0;
+
+  civ051.people.forEach((p,i)=>{
+   const r=witnessRecord052B(p);
+   const saved=data?.people?.[i];
+
+   if(!saved)return;
+
+   r.known=new Map(saved.known.map(k=>[k.id,{hops:k.hops}]));
+
+   r.news=saved.news.map(n=>({
+    ...n,
+    time:{...n.time},
+    changes:n.changes.slice()
+   }));
+  });
+
+  trimWitness052B();
+ }

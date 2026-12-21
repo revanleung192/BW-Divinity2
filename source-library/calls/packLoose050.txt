@@ -1,0 +1,14 @@
+Function: packLoose050
+File ID: packLoose050
+Kind: FunctionDeclaration
+Lines: 8419-8432
+Parent: startDivinity
+Bytes: 403
+Parts: 1
+
+Direct call names:
+.filter
+.map
+vector050
+
+Possible callers by name:

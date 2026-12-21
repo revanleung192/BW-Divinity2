@@ -1,0 +1,112 @@
+function updateVisit052D(r,dt){
+  const visit=sacred052D.visits.get(r);
+
+  if(!visit){
+   releaseLeisure051G5(r,2);
+   return;
+  }
+
+  const p=r.p,a=p.agent,f=recordFaith052C(p);
+  const emotion=emotion052.records.get(p);
+
+  const abort=()=>{
+   releaseLeisure051G5(r,3.5);
+  };
+
+  if(!emotion||!faith052C.temple||
+     !leisureAvailable051G5(r)||
+     p.tribe!==0||a.health<=0||
+     p.energy<25||p.hunger<30||
+     a.grabbed046||a.recovering047||
+     a.sleeping051G3||hasTask051G3(p)||
+     mealBusy051G4(p)||hour051()>=20.35||
+     !walkable051A(visit.slot.x,visit.slot.z,.32)){
+   abort();
+   return;
+  }
+
+  visit.duration+=dt;
+  r.clock+=dt;
+
+  if(visit.duration>28){
+   abort();
+   return;
+  }
+
+  if(visit.phase==="walk"){
+   if(visit.duration>23){
+    abort();
+    return;
+   }
+
+   const result=moveLeisure051G5(
+    r,dt,Math.max(.85,a.speed*.78),.65
+   );
+
+   if(result<0){
+    abort();
+    return;
+   }
+
+   p.activity="前往神殿朝拜";
+
+   if(result!==1)return;
+
+   if(Math.hypot(a.x-visit.slot.x,a.z-visit.slot.z)>1.12){
+    abort();
+    return;
+   }
+
+   if(f.action||f.today>=3||emotion052.clock<f.next){
+    abort();
+    return;
+   }
+
+   const t=faith052C.temple;
+
+   a.g.rotation.y=Math.atan2(t.x-a.x,t.z-a.z);
+
+   visit.phase="worship";
+   r.mode="templePray052D";
+   r.path=[];
+   r.clock=0;
+
+   beginFaith052C(p,f,personalFaith052C(emotion),true);
+
+   f.action.sacred052D=true;
+   f.action.duration=3.15;
+
+   p.activity="在神殿前朝拜";
+
+   return;
+  }
+
+  if(visit.phase==="worship"){
+   if(!f.action?.sacred052D||
+      Math.hypot(a.x-visit.slot.x,a.z-visit.slot.z)>1.15){
+    abort();
+    return;
+   }
+
+   const t=faith052C.temple;
+
+   a.g.rotation.y=Math.atan2(t.x-a.x,t.z-a.z);
+
+   const action=f.action;
+
+   action.elapsed=Math.min(action.duration,action.elapsed+dt);
+
+   const q=action.elapsed/action.duration;
+   const bow=Math.sin(q*Math.PI);
+
+   a.g.rotation.x=visit.tilt+.27*bow;
+   p.activity="在神殿前朝拜";
+
+   if(action.elapsed>=action.duration){
+    completeFaith052C(p,f,emotion);
+    f.last="🏛️ 完成神殿朝拜";
+    r.last="完成神殿朝拜";
+    releaseLeisure051G5(r,7+Math.random()*5);
+   }
+  }
+ }

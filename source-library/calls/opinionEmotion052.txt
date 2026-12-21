@@ -1,0 +1,15 @@
+Function: opinionEmotion052
+File ID: opinionEmotion052
+Kind: FunctionDeclaration
+Lines: 18846-18859
+Parent: startDivinity
+Bytes: 524
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+beginReaction052A
+renderEmotions052
+uiEmotion052A
+uiOverview052A

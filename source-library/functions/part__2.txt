@@ -1,0 +1,13 @@
+function part(geometry,x,y,z,w,h,d,color){
+   const m=new THREE.Mesh(
+    geometry,new THREE.MeshStandardMaterial({
+     color,roughness:.85,flatShading:true
+    })
+   );
+   m.position.set(x,y,z);
+   m.scale.set(w,h,d);
+   m.castShadow=true;
+   m.receiveShadow=true;
+   g.add(m);
+   return m;
+  }

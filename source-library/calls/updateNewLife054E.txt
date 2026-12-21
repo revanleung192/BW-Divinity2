@@ -1,0 +1,30 @@
+Function: updateNewLife054E
+File ID: updateNewLife054E
+Kind: FunctionDeclaration
+Lines: 32114-32176
+Parent: startDivinity
+Bytes: 1215
+Parts: 1
+
+Direct call names:
+.find
+.get
+.isFinite
+.min
+.remove
+.set
+.warn
+String
+adultUpdate056B
+buildChild054E
+childAge054E
+childIndex054E
+getGeneration054B
+hour051
+lifeWorld054E
+processNewDay054E
+syncFamilyHomes054E
+updateChild054E
+
+Possible callers by name:
+animate

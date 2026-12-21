@@ -1,0 +1,16 @@
+Function: clearSession
+File ID: clearSession
+Kind: FunctionDeclaration
+Lines: 23735-23741
+Parent: installDivineHousing090
+Bytes: 200
+Parts: 1
+
+Direct call names:
+closePlacement
+drawQueue
+removeVisual
+say
+
+Possible callers by name:
+tick

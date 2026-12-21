@@ -1,0 +1,3 @@
+function currentAge054B(life){
+  return ageAtDay079(life,getGeneration054B().day);
+}

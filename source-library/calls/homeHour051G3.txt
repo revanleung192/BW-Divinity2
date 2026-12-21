@@ -1,0 +1,15 @@
+Function: homeHour051G3
+File ID: homeHour051G3
+Kind: FunctionDeclaration
+Lines: 15475-15479
+Parent: startDivinity
+Bytes: 154
+Parts: 1
+
+Direct call names:
+.floor
+.padStart
+String
+
+Possible callers by name:
+renderHome051G3

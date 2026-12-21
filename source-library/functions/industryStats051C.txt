@@ -1,0 +1,14 @@
+function industryStats051C(){
+
+  const shore=industry051C.shores[0];
+  const pending=looseCrops046.filter(o=>
+   o.resource051C==="fish"&&owner051A(o)===0&&
+   !logistics051A.claims.has(o)).length;
+  return '<div style="border-top:1px solid #a4bfab44;margin-top:10px;padding-top:10px;color:#c6d8d2">'+
+   '<div style="font-size:14px;color:#a7d8ed">🎣 河岸漁業</div>'+
+   '<div>漁場：'+(shore?"已找到水岸":"未找到合適水岸")+'</div>'+
+   '<div>🐟 累計漁獲：'+industry051C.caught[0]+'</div>'+
+   '<div>📦 待搬運漁獲：'+pending+'</div>'+
+   '<div>🍎 漁獲提供糧食：'+industry051C.fishDelivered[0]*2+'</div></div>';
+ 
+}

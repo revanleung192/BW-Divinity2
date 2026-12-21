@@ -1,0 +1,6 @@
+function wantsHome051G3(a){
+  const r=home051G3.peopleByAgent.get(a);
+  return !!r&&(r.inside||r.mode==="outdoor"||
+   r.mode==="entry"||r.mode==="waiting"||
+   r.mode==="return"||r.mode==="retry");
+ }

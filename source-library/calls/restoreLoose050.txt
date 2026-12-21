@@ -1,0 +1,18 @@
+Function: restoreLoose050
+File ID: restoreLoose050
+Kind: FunctionDeclaration
+Lines: 8725-8758
+Parent: startDivinity
+Bytes: 885
+Parts: 1
+
+Direct call names:
+.add
+.push
+.remove
+.set
+.splice
+.traverse
+
+Possible callers by name:
+applyWorld050

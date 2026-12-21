@@ -1,0 +1,15 @@
+Function: materialModel053A
+File ID: materialModel053A
+Kind: FunctionDeclaration
+Lines: 24388-24420
+Parent: startDivinity
+Bytes: 662
+Parts: 1
+
+Direct call names:
+.set
+add
+
+Possible callers by name:
+place
+updateCarrier053A

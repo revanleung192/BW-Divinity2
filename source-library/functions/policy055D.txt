@@ -1,0 +1,6 @@
+function policy055D(s){
+  const days=s.status.days;
+  return days<1?"🔴 緊急糧食應變":
+    days<2?"🟠 生存優先":
+    days<4?"🟡 糧食補充":"🟢 正常發展";
+}

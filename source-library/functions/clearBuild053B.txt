@@ -1,0 +1,18 @@
+function clearBuild053B(){
+  queueMicrotask(()=>scheduleInstant059());
+  resetVillage058();
+  resetIndustry057();
+  for(const p of Array.from(build053B.jobs.keys())){
+   stopBuilder053B(p);
+  }
+
+  for(let i=0;i<2;i++)destroyBuild053B(i);
+
+  for(const d of dust053B)buildRoot053B.remove(d.m);
+
+  dust053B.length=0;
+  build053B.timer=0;
+  build053B.turn=0;
+  build053B.errors=["",""];
+  build053B.status=["等待材料","等待材料"];
+ }

@@ -1,0 +1,6 @@
+el=>{
+   const s=(el.textContent||"").replace(/\s/g,"");
+   return s.length<65&&
+    /N自然/.test(s)&&/B動物/.test(s)&&
+    /P文明/.test(s)&&/M存檔/.test(s);
+  }

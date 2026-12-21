@@ -1,0 +1,12 @@
+function landOK049(x,z,r=.32){
+  if(Math.abs(x)>HW-3||Math.abs(z)>HH-3)return false;
+  const y=terrain(x,z);
+  if(y<.65||y>13)return false;
+  if(blocked(x,z,r))return false;
+  if(insideFarm(x,z,.15))return false;
+  for(const [dx,dz] of [[r,0],[-r,0],[0,r],[0,-r]]){
+   const yy=terrain(x+dx,z+dz);
+   if(yy<.38||Math.abs(yy-y)>.85)return false;
+  }
+  return true;
+ }

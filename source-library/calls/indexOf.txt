@@ -1,0 +1,17 @@
+Function: indexOf
+File ID: indexOf
+Kind: FunctionDeclaration
+Lines: 1745-1751
+Parent: startDivinity
+Bytes: 122
+Parts: 1
+
+Direct call names:
+.round
+clamp
+
+Possible callers by name:
+canPlace046
+findPath
+nearestCell
+rebuildNavigation

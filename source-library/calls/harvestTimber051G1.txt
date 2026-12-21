@@ -1,0 +1,16 @@
+Function: harvestTimber051G1
+File ID: harvestTimber051G1
+Kind: FunctionDeclaration
+Lines: 14449-14458
+Parent: startDivinity
+Bytes: 228
+Parts: 1
+
+Direct call names:
+.warn
+String
+makeLog051B
+startTimber051G1
+
+Possible callers by name:
+completeLabor051B

@@ -1,0 +1,13 @@
+Function: awakeWitness052B
+File ID: awakeWitness052B
+Kind: FunctionDeclaration
+Lines: 20411-20417
+Parent: startDivinity
+Bytes: 187
+Parts: 1
+
+Direct call names:
+homeRecord051G3
+
+Possible callers by name:
+publishWitness052B

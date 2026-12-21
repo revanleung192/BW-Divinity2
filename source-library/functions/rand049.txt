@@ -1,0 +1,4 @@
+function rand049(){
+  wild049.seed=(Math.imul(wild049.seed,1664525)+1013904223)>>>0;
+  return wild049.seed/4294967296;
+ }

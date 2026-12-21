@@ -1,0 +1,22 @@
+Function: trimWitness052B
+File ID: trimWitness052B
+Kind: FunctionDeclaration
+Lines: 20493-20507
+Parent: startDivinity
+Bytes: 346
+Parts: 1
+
+Direct call names:
+.delete
+.filter
+.has
+.keys
+.map
+.slice
+.values
+
+Possible callers by name:
+chatWitness052B
+publishWitness052B
+restoreWitness052B
+saveWitness052B

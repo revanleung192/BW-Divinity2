@@ -1,0 +1,1 @@
+h=>(h===a.house||h===b.house)?0:1

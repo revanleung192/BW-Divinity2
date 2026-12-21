@@ -1,0 +1,156 @@
+tart(2,"0")+
+   ":"+String(minute%60).padStart(2,"0");
+ }
+
+ function settlementOverview053D(nodes,line,text){
+  const homes=home051G3.houses.filter(h=>h.tribe===0);
+  const added=homes.filter(h=>h.dynamic053C);
+
+  text("🏘️ 村莊發展","#e6ce98");
+
+  line("初始住宅",(homes.length-added.length)+" 座");
+  line("自主興建住宅",added.length+" 座");
+  line("空置住宅",homes.filter(h=>!h.residents.length).length+" 座");
+  line("住宅連接道路",settlement053D.counts[0]+" 條");
+
+  const pending=settlement053D.queue.filter(t=>t.tribe===0).length+
+   (settlement053D.active?.task.tribe===0?1:0);
+
+  if(pending)line("正在規劃道路",pending+" 條");
+
+  if(settlement053D.skipped[0]){
+   line("未能安全連接",settlement053D.skipped[0]+" 條");
+  }
+
+  if(settlement053D.errors[0]){
+   text("村莊環境提示："+settlement053D.errors[0],"#e7a881");
+  }
+
+  const details=document.createElement("details");
+  details.style.cssText=
+   "margin:8px 0;padding:9px;border:1px solid #a9bc8944;border-radius:9px";
+
+  const summary=document.createElement("summary");
+  summary.style.cssText="cursor:pointer;color:#e4c88c;font-size:12px";
+  summary.textContent="📜 文明建築歷史（"+added.length+"）";
+
+  details.appendChild(summary);
+
+  for(const h of added.slice().reverse()){
+   const record=document.createElement("div");
+
+   record.style.cssText=
+    "margin-top:8px;padding:8px;border-top:1px solid #acc6a733;color:#c5d9bd;font-size:11px;line-height:1.9;white-space:pre-line";
+
+   record.textContent=
+    "🏠 住宅 "+String(h.number).padStart(2,"0")+
+    "\n落成時間："+settlementTime053D(h.completedHour053D)+
+    "\n建築材料：12 木材"+
+    "\n新增床位："+h.capacity+
+    "　現有居民："+h.residents.length;
+
+   details.appendChild(record);
+  }
+
+  if(!added.length){
+   const empty=document.createElement("div");
+   empty.textContent="暫時沒有自主興建的住宅。";
+   empty.style.cssText="font-size:11px;color:#b9c9b3;padding:8px";
+   details.appendChild(empty);
+  }
+
+  nodes.push(details);
+ }
+
+
+// DIVINITY_GENERATIONS_054B
+
+ var generation054B;
+
+ function getGeneration054B(){
+  if(!generation054B){
+   generation054B={
+    ready:false,
+    day:0,
+    previous:null,
+    people:new Map(),
+    relations:new Map(),
+    history:[],
+    nextFamily:1,
+    timer:0,
+    housingTimer:0,
+    effectTimer:0,
+    hearts:[],
+    texture:null,
+    open:new Set(),
+    error:""
+   };
+  }
+
+  return generation054B;
+ }
+
+ function seedLife054B(n,salt=0){
+  const v=Math.sin((n+1)*127.1+(salt+1)*311.7)*43758.5453123;
+  return v-Math.floor(v);
+ }
+
+ function identityLife054B(p){
+  return String(p.id);
+ }
+
+ function pairKey054B(a,b){
+  return a<b?a+":"+b:b+":"+a;
+ }
+
+ function lifeName054B(p){
+  return String(p.name||p.agent?.name||("村民 "+(Number(p.id)+1)));
+ }
+
+ function createLife054B(p){
+  const id=Number(p.id);
+
+  return {
+   id,
+   sex:seedLife054B(id,4)<.5?"M":"F",
+   initialAge:18+Math.floor(seedLife054B(id,8)*40),
+   birthday:Math.floor(seedLife054B(id,11)*30),
+   partner:null,
+   family:null,
+   events:[]
+  };
+ }
+
+ function ageFromBirth079(bornDay,day){
+ const elapsed=Math.max(0,day-bornDay);
+ return elapsed<54?Math.floor(elapsed/3):18+Math.floor((elapsed-54)/10);
+}
+
+function ageAtDay079(life,day){
+ if(life?.origin056B&&Number.isSafeInteger(life.origin056B.bornDay)){
+  return ageFromBirth079(life.origin056B.bornDay,day);
+ }
+ const birthday=Number.isSafeInteger(life.birthday)?life.birthday:0;
+ const phase=Math.floor(Math.max(0,Math.min(29,birthday))/3);
+ return life.initialAge+Math.floor((day+((10-phase)%10))/10);
+}
+
+
+function currentAge054B(life){
+  return ageAtDay079(life,getGeneration054B().day);
+}
+
+
+ function ageStage054B(age){
+  if(age<3)return "嬰兒";
+  if(age<7)return "幼童";
+  if(age<13)return "兒童";
+  if(age<18)return "少年";
+  if(age<30)return "青年成年";
+  if(age<45)return "成年";
+  if(age<65)return "中年";
+  if(age<80)return "老年";
+  return "高齡";
+ }
+
+ function friendStage0

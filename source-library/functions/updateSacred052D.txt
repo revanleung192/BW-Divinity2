@@ -1,0 +1,27 @@
+function updateSacred052D(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  try{
+   sacred052D.rate=manaRate052D();
+
+   for(const [r] of sacred052D.visits){
+    if(!["templeWalk052D","templePray052D"].includes(r.mode)||
+       !leisure051G5.records.has(r.p)){
+     releaseVisit052D(r);
+    }
+   }
+
+   updateGuardian052D(dt);
+
+  }catch(e){
+   const msg=String(e.message||e);
+
+   if(sacred052D.error!==msg){
+    console.warn("Sacred Guardians",e);
+   }
+
+   sacred052D.error=msg;
+  }
+ }

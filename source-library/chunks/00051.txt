@@ -1,0 +1,114 @@
+狀態無效："+k);
+  }
+
+  function checkAgent(a){
+   invariant050(a&&finite050(a.x,-HW,HW)&&finite050(a.z,-HH,HH)&&
+    validVector050(a.rotation),"角色位置或朝向無效。");
+  }
+
+  checkAgent(d.beast);
+  invariant050(Array.isArray(d.humans)&&
+   d.humans.length===humans050.length,"村民人數不一致。");
+  d.humans.forEach(checkAgent);
+
+  invariant050(Array.isArray(d.farms)&&d.farms.length===farms.length,
+   "農田數量不兼容。");
+
+  d.farms.forEach((s,i)=>{
+   const f=farms[i];
+   invariant050(finite050(s.x,-HW,HW)&&finite050(s.z,-HH,HH)&&
+    Math.hypot(f.x-s.x,f.z-s.z)<.25,"農田位置不一致。");
+   for(const k of ["growth","health","water"]){
+    invariant050(finite050(s[k],0,1),"農田數值無效。");
+   }
+   invariant050(finite050(s.ripe,0,1000000),"成熟時間無效。");
+   invariant050(Array.isArray(s.picked)&&s.picked.length<=24&&
+    s.picked.every(n=>Number.isInteger(n)&&n>=0&&n<24),
+    "農作物索引無效。");
+  });
+
+  invariant050(d.batches&&typeof d.batches==="object",
+   "缺少自然物件資料。");
+
+  for(const [k,b] of Object.entries(batches050)){
+   const saved=d.batches[k];
+   invariant050(saved&&Number.isInteger(saved.count)&&
+    saved.count>=0&&saved.count<=b.instanceMatrix.count,
+    "物件容量不兼容："+k);
+   invariant050(Array.isArray(saved.matrix)&&
+    saved.matrix.length===saved.count*16&&
+    saved.matrix.every(n=>finite050(n,-100000,100000)),
+    "模型矩陣錯誤："+k);
+   for(let i=0;i<saved.count;i++){
+    const m=i*16;
+    invariant050(
+     Math.abs(saved.matrix[m+12])<=HW+5&&
+     Math.abs(saved.matrix[m+14])<=HH+5&&
+     Math.abs(saved.matrix[m+13])<1000&&
+     Math.abs(saved.matrix[m+15]-1)<.01,
+     "模型的位置資料超出世界範圍："+k
+    );
+   }
+  }
+
+  invariant050(Array.isArray(d.objects)&&d.objects.length<=30000,
+   "自然障礙資料過多或無效。");
+
+  const treeCount=d.objects.filter(o=>o.type==="tree").length;
+  const rockCount=d.objects.filter(o=>o.type==="rock").length;
+
+  invariant050(treeCount===d.batches.trunks.count,
+   "樹木及樹幹數量不一致。");
+  invariant050(treeCount===d.batches.pines.count+d.batches.leaves.count,
+   "樹木及樹冠數量不一致。");
+  invariant050(rockCount===d.batches.rocks.count,
+   "岩石模型數量不一致。");
+
+  for(const o of d.objects){
+   invariant050(["tree","rock"].includes(o.type)&&
+    finite050(o.x,-HW,HW)&&finite050(o.z,-HH,HH)&&
+    finite050(o.r,.001,30),"障礙物資料無效。");
+  }
+
+  invariant050(Array.isArray(d.nature.flowers)&&
+   d.nature.flowers.length===nature048.flowers.length,
+   "野花數量與目前世界不同。");
+
+  d.nature.flowers.forEach((f,i)=>{
+   invariant050(finite050(f.x,-HW,HW)&&finite050(f.z,-HH,HH)&&
+    f.kind===nature048.flowers[i].kind&&
+    validVector050(f.position)&&validVector050(f.rotation),
+    "野花資料不兼容。");
+  });
+
+  invariant050(Array.isArray(d.nature.youngTrees)&&
+   d.nature.youngTrees.length<=32,"樹苗資料無效。");
+
+  for(const t of d.nature.youngTrees){
+   invariant050(Number.isInteger(t.obstacle)&&
+    d.objects[t.obstacle]?.type==="tree"&&
+    finite050(t.progress,0,1)&&finite050(t.x,-HW,HW)&&
+    finite050(t.z,-HH,HH)&&finite050(t.ground,-100,500),
+    "樹苗位置或成長資料無效。");
+   invariant050(Array.isArray(t.parts)&&t.parts.length===2,
+    "樹苗模型資料無效。");
+   for(const p of t.parts){
+    invariant050(["trunks","pines","leaves"].includes(p.batch)&&
+     Number.isInteger(p.index)&&p.index>=0&&
+     p.index<d.batches[p.batch].count&&
+     Array.isArray(p.matrix)&&p.matrix.length===16&&
+     p.matrix.every(n=>finite050(n,-10000,10000)),
+     "樹苗矩陣無效。");
+   }
+  }
+
+  for(const k of ["time","seed","totalBorn","forestTimer"]){
+   invariant050(finite050(d.nature[k],0,1e12),
+    "自然狀態無效："+k);
+  }
+
+  invariant050(Array.isArray(d.loose)&&d.loose.length<=5000,
+   "散落物件數量無效。");
+
+  for(const item of d.loose){
+   invariant050(fin

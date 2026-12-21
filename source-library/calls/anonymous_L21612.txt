@@ -1,0 +1,12 @@
+Function: anonymous_L21612
+File ID: anonymous_L21612
+Kind: ArrowFunctionExpression
+Lines: 21612-21626
+Parent: snapshotFaith052C
+Bytes: 276
+Parts: 1
+
+Direct call names:
+recordFaith052C
+
+Possible callers by name:

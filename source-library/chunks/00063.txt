@@ -1,0 +1,159 @@
+51A
+
+ const logistics051A={
+  depots:[],
+  workers:new Map(),
+  claims:new Map(),
+  delivered:[0,0],
+  scan:0,
+  time:0,
+  routeBudget:0,
+  enabled:true
+ };
+
+ const civRoot051A=new THREE.Group();
+ civRoot051A.name="Tribal Logistics 051A";
+ scene.add(civRoot051A);
+
+ const boxGeo051A=new THREE.BoxGeometry(1,1,1);
+ const cylGeo051A=new THREE.CylinderGeometry(.5,.5,1,8);
+ const mats051A=new Map();
+
+ function material051A(color){
+  if(!mats051A.has(color)){
+   mats051A.set(color,new THREE.MeshStandardMaterial({
+    color,roughness:.89,flatShading:true
+   }));
+  }
+  return mats051A.get(color);
+ }
+
+ function mesh051A(parent,geo,x,y,z,w,h,d,color){
+  const m=new THREE.Mesh(geo,material051A(color));
+  m.position.set(x,y,z);
+  m.scale.set(w,h,d);
+  m.receiveShadow=true;
+  m.castShadow=true;
+  parent.add(m);
+  return m;
+ }
+
+ function cube051A(parent,x,y,z,w,h,d,color){
+  return mesh051A(parent,boxGeo051A,x,y,z,w,h,d,color);
+ }
+
+ function walkable051A(x,z,r=.32){
+  if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+  if(Math.abs(x)>HW-2||Math.abs(z)>HH-2)return false;
+
+  const y=terrain(x,z);
+  if(!Number.isFinite(y)||y<.52||y>25)return false;
+  if(blocked(x,z,r))return false;
+
+  for(const [dx,dz] of [[r,0],[-r,0],[0,r],[0,-r]]){
+   const yy=terrain(x+dx,z+dz);
+   if(yy<.38||Math.abs(yy-y)>.64)return false;
+  }
+  return true;
+ }
+
+ function depotSite051A(v){
+  for(const radius of [7,9,11,13,15,17,19]){
+   for(let i=0;i<32;i++){
+    const a=i/32*Math.PI*2;
+    const x=v.x+Math.sin(a)*radius;
+    const z=v.z+Math.cos(a)*radius;
+    if(!walkable051A(x,z,1.15))continue;
+    if(insideFarm(x,z,2.2))continue;
+
+    if(typeof bridgeNear048==="function"&&bridgeNear048(x,z,2))continue;
+
+    const y=terrain(x,z);
+    let good=true;
+    for(const [dx,dz] of [[1,1],[-1,1],[1,-1],[-1,-1]]){
+     if(!walkable051A(x+dx,z+dz,.18)||
+        Math.abs(terrain(x+dx,z+dz)-y)>.33){
+      good=false;break;
+     }
+    }
+    if(good)return {x,z,y};
+   }
+  }
+  return null;
+ }
+
+ function createDepot051A(tribe){
+  const v=villages051[tribe];
+  const p=depotSite051A(v);
+  if(!p)return null;
+
+  const g=new THREE.Group();
+  g.name=tribe===0?"曙光糧食收集點":"赤日糧食收集點";
+  g.position.set(p.x,p.y+.025,p.z);
+  civRoot051A.add(g);
+
+  for(let i=0;i<7;i++){
+   cube051A(g,-1.05+i*.35,.035,0,.338,.09,2.1,
+    i%2?0x9c7247:0x89613d);
+  }
+
+  for(const x of [-.78,.78]){
+   cube051A(g,x,.23,-.67,.57,.39,.5,0x8d653e);
+   cube051A(g,x,.435,-.67,.61,.055,.54,0xb58a52);
+   cube051A(g,x,.25,-.94,.5,.066,.036,0xd0a76e);
+  }
+
+  mesh051A(g,cylGeo051A,.78,.33,.63,.48,.55,.48,0x93633c);
+  mesh051A(g,cylGeo051A,.78,.52,.63,.5,.07,.5,0x4d4d48);
+  mesh051A(g,cylGeo051A,.78,.16,.63,.5,.07,.5,0x4d4d48);
+
+  for(let i=0;i<6;i++){
+   const stem=cube051A(g,-.79+(i%3)*.07,.42,
+    .48+Math.floor(i/3)*.09,.034,.7,.034,0xd6ac4b);
+   stem.rotation.z=(i-2.5)*.05;
+
+   mesh051A(g,cylGeo051A,-.79+(i%3)*.07,.78,
+    .48+Math.floor(i/3)*.09,.065,.19,.065,0xe8c66b);
+  }
+
+  cube051A(g,-1.02,1.27,-.94,.075,2.5,.075,0x64472e);
+
+  const flag=cube051A(g,-.65,2.28,-.94,.75,.4,.038,
+   tribe===0?0x397caa:0xb64232);
+
+  const ring=new THREE.Mesh(
+   new THREE.RingGeometry(1.64,1.69,44),
+   new THREE.MeshBasicMaterial({
+    color:tribe===0?0x8bcaf4:0xe38f76,
+    transparent:true,opacity:.44,side:THREE.DoubleSide,
+    depthWrite:false
+   })
+  );
+  ring.rotation.x=-Math.PI/2;
+  ring.position.y=.103;
+  g.add(ring);
+
+  return {tribe,g,x:p.x,z:p.z,y:p.y,flag,radius:1.68};
+ }
+
+ 
+// DIVINITY_STOREHOUSE_051D
+
+ const storage051D={
+  sites:[null,null],
+  fish:[0,0],
+  withdrawn:new WeakMap(),
+  time:0,visualTimer:0,
+  active:false,
+  restored:false
+ };
+
+ const storageRoot051D=new THREE.Group();
+ storageRoot051D.name="Great Storehouse 051D";
+ scene.add(storageRoot051D);
+
+ const wallGeo051D=new THREE.BoxGeometry(1,1,1);
+ const towerGeo051D=new THREE.CylinderGeometry(.5,.5,1,8);
+ const floorGeo051D=new THREE.CylinderGeometry(.5,.5,1,32);
+ const pileGeo051D=new THREE.DodecahedronGeometry(1,1);
+ const stoneGeo05

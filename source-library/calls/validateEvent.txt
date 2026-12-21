@@ -1,0 +1,13 @@
+Function: validateEvent
+File ID: validateEvent
+Kind: FunctionDeclaration
+Lines: 31192-31196
+Parent: validateGenerations054B
+Bytes: 159
+Parts: 1
+
+Direct call names:
+.includes
+integer
+
+Possible callers by name:

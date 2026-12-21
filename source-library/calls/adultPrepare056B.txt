@@ -1,0 +1,21 @@
+Function: adultPrepare056B
+File ID: adultPrepare056B
+Kind: FunctionDeclaration
+Lines: 9787-9803
+Parent: startDivinity
+Bytes: 471
+Parts: 1
+
+Direct call names:
+.at
+Error
+adultCreate056B
+adultRemove056B
+adultState056B
+syncEmotion052
+syncLeisure051G5
+syncLife051G
+syncMeals051G4
+
+Possible callers by name:
+applyWorld050

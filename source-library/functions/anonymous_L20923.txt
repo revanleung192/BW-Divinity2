@@ -1,0 +1,4 @@
+()=>{
+   w.newsPage=Math.min(pages-1,w.newsPage+1);
+   renderLife051G();
+  }

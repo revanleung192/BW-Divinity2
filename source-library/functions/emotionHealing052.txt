@@ -1,0 +1,23 @@
+function emotionHealing052(a,before){
+  const r=emotion052.byAgent.get(a);
+  if(!r)return;
+
+  const amount=Math.max(0,a.health-before);
+  if(!Number.isFinite(amount)||amount<=0)return;
+
+  const now=emotion052.clock;
+  const last=r.cooldown.healReward;
+  const factor=Number.isFinite(last)&&now-last<12?.2:1;
+  const scale=Math.min(1,amount/30)*factor;
+
+  r.cooldown.healReward=now;
+  r.counts.heals++;
+
+  eventEmotion052(
+   r,"heal",
+   "❤️ 神明治療了我的傷勢・恢復 "+
+    Math.round(amount*10)/10+" 點健康",
+   [8,-8,12,24,0,0,10,4].map(n=>n*scale),
+   true
+  );
+ }

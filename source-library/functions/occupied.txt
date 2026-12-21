@@ -1,0 +1,17 @@
+function occupied(p,x,z){
+  if(!opt.traffic||!p?.agent||!Number.isFinite(x)||!Number.isFinite(z))
+   return false;
+  try{
+   for(const [other,c] of claims){
+    if(other!==p&&c.until>clock&&Math.hypot(c.x-x,c.z-z)<.9)return true;
+   }
+   for(const other of civ051.people){
+    if(other===p)continue;
+    const a=other?.agent;
+    if(!a?.g?.visible||a.grabbed046||a.sleeping051G3||a.health<=0)continue;
+    if(Number.isFinite(a.x)&&Number.isFinite(a.z)&&Math.hypot(a.x-x,a.z-z)<.75)
+     return true;
+   }
+  }catch(e){return false}
+  return false;
+ }

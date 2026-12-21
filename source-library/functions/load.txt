@@ -1,0 +1,105 @@
+function load(){
+
+ try{
+
+  const raw=localStorage.getItem(SAVEKEY);
+
+  if(!raw)return;
+
+  const d=JSON.parse(raw);
+    if(d.spiritMind&&typeof d.spiritMind==="object"){
+     const s=d.spiritMind;
+     for(const k of ["energy","happiness","loneliness"]){
+      if(Number.isFinite(s[k]))mind[k]=clamp(s[k],0,100);
+     }
+     for(const k of ["attention","lastMorning","lastHowl"]){
+      if(Number.isFinite(s[k]))mind[k]=s[k];
+     }
+    }
+  if(Array.isArray(d.farmData)){
+   for(const f of farms){
+    const item=d.farmData.find(k=>k&&
+     Number.isFinite(k.x)&&Number.isFinite(k.z)&&
+     Math.hypot(k.x-f.x,k.z-f.z)<.2);
+    if(!item)continue;
+    for(const k of ["growth","water","health","ripe"]){
+     if(Number.isFinite(item[k])){
+      f[k]=clamp(item[k],0,k==="ripe"?25:1);
+     }
+    }
+    refreshFarm(f);
+   }
+  }
+  if(Number.isFinite(d.enemyFood)){
+   foodByFaction.enemy=Math.max(0,d.enemyFood);
+  }
+  if(typeof d.showHand==="boolean")showHand=d.showHand;
+
+  for(const k of ["mana","love","moral","time","food"]){
+
+   if(Number.isFinite(d[k]))state[k]=d[k];
+  }
+
+  if(Number.isFinite(d.beastX)&&
+  Number.isFinite(d.beastZ)){
+
+   const p=nearestCell(
+    d.beastX,d.beastZ,beast.radius
+   );
+
+   if(p>=0){
+
+    const x=cellX(p),z=cellZ(p);
+
+    if(!agents.some(a=>
+     a!==beast&&Math.hypot(a.x-x,a.z-z)<
+     a.radius+beast.radius
+    )){
+
+     beast.x=x;
+     beast.z=z;
+
+     beast.g.position.set(x,terrain(x,z),z);
+    }
+   }
+  }
+
+  if(
+   Number.isFinite(d.focusX)&&
+   Number.isFinite(d.focusZ)
+  ){
+
+   focus.x=clamp(d.focusX,-HW,HW);
+   focus.z=clamp(d.focusZ,-HH,HH);
+  }
+
+  if(Number.isFinite(d.distance)){
+
+   distance=clamp(d.distance,7,390);
+  }
+
+  if(Number.isFinite(d.yaw)){
+
+   yaw=d.yaw;
+  }
+
+  if(Number.isFinite(d.pitch)){
+
+   pitch=clamp(d.pitch,.18,1.5);
+  }
+
+  state.mana=clamp(state.mana,0,100);
+
+  state.love=clamp(state.love,0,100);
+
+  state.moral=clamp(state.moral,-100,100);
+
+  state.food=Math.max(0,state.food);
+
+  state.time=Math.max(0,state.time);
+
+ }catch(e){
+
+  console.warn("存檔載入失敗",e);
+ }
+}

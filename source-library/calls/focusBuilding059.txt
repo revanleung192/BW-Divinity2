@@ -1,0 +1,24 @@
+Function: focusBuilding059
+File ID: focusBuilding059
+Kind: FunctionDeclaration
+Lines: 27797-27815
+Parent: startDivinity
+Bytes: 585
+Parts: 1
+
+Direct call names:
+.add
+.clone
+.copy
+.lengthSq
+.set
+.setLength
+.sub
+.update
+.warn
+cameraPair059
+terrain
+
+Possible callers by name:
+anonymous_L27851
+anonymous_L27852

@@ -1,0 +1,13 @@
+Function: onclick
+File ID: onclick__11
+Kind: ArrowFunctionExpression
+Lines: 25250-25250
+Parent: init077RC2
+Bytes: 34
+Parts: 1
+
+Direct call names:
+.stopPropagation
+toggle
+
+Possible callers by name:

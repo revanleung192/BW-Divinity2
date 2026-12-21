@@ -1,0 +1,20 @@
+(x,z)=>{
+    if(Math.abs(x)>HW-5||Math.abs(z)>HH-5)return false;
+    const h=terrain(x,z);
+    if(!Number.isFinite(h)||h<1.2||h>12)return false;
+    if(waterDistance(x,z)<3.5)return false;
+    if(initialLots062A.some(q=>Math.hypot(q.x-x,q.z-z)<q.r+3.6))return false;
+    if(planned081.some(q=>Math.hypot(q.x-x,q.z-z)<7))return false;
+    if(blocked(x,z,3.1))return false;
+    for(const dx of [-2,0,2]){
+      for(const dz of [-2,0,2]){
+        const y=terrain(x+dx,z+dz);
+        if(!Number.isFinite(y)||Math.abs(y-h)>.38)return false;
+      }
+    }
+    const a=Math.atan2(v.x-x,v.z-z);
+    const ex=x+Math.sin(a)*3.5,ez=z+Math.cos(a)*3.5;
+    if(blocked(ex,ez,.75))return false;
+    if(initialLots062A.some(q=>Math.hypot(q.x-ex,q.z-ez)<q.r+1.4))return false;
+    return true;
+  }

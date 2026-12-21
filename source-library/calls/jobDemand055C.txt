@@ -1,0 +1,14 @@
+Function: jobDemand055C
+File ID: jobDemand055C
+Kind: FunctionDeclaration
+Lines: 33916-33920
+Parent: startDivinity
+Bytes: 139
+Parts: 1
+
+Direct call names:
+economicStats055C
+scores055D
+
+Possible callers by name:
+overviewEconomy055C

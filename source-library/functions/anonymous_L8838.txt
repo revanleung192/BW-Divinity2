@@ -1,0 +1,5 @@
+p=>({
+     batch:batches050[p.batch],
+     index:p.index,
+     original:new THREE.Matrix4().fromArray(p.matrix)
+    })

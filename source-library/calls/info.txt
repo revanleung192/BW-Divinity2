@@ -1,0 +1,23 @@
+Function: info
+File ID: info
+Kind: FunctionDeclaration
+Lines: 31369-31373
+Parent: overviewGenerations054B
+Bytes: 190
+Parts: 1
+
+Direct call names:
+.appendChild
+element
+
+Possible callers by name:
+adaptivePanel055D
+anonymous_L32389
+ledgerPanel055E
+meter
+overviewEconomy055C
+overviewGenerations054B
+overviewLegacy054H
+overviewNewLife054E
+quotaPanel056A
+showLedger

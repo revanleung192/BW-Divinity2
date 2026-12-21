@@ -1,0 +1,16 @@
+Function: busy077RC2
+File ID: busy077RC2
+Kind: FunctionDeclaration
+Lines: 24729-24755
+Parent: startDivinity
+Bytes: 991
+Parts: 1
+
+Direct call names:
+.test
+String
+has
+
+Possible callers by name:
+anonymous_L24912
+apply077RC2

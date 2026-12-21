@@ -1,0 +1,12 @@
+Function: anonymous_L21103
+File ID: anonymous_L21103
+Kind: ArrowFunctionExpression
+Lines: 21103-21103
+Parent: setupHotbar052B
+Bytes: 22
+Parts: 1
+
+Direct call names:
+.stopPropagation
+
+Possible callers by name:

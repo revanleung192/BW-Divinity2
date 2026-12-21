@@ -1,0 +1,3 @@
+p=>p&&p.tribe===0&&
+  Number.isInteger(p.job)&&p.job>=0&&p.job<=7&&
+  p.dead!==true&&p.alive!==false

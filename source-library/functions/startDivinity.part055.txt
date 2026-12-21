@@ -1,0 +1,125 @@
+tyle="color:#9cbea8;margin:4px 0 12px">
+   CIVILIZATION · V0.5.1
+  </div>
+  <div style="display:flex;gap:7px;margin-bottom:13px">
+   <button id="dawn051">🔵 曙光部族</button>
+   <button id="red051">🔴 赤日部族</button>
+  </div>
+  <div id="stats051"></div>
+  <div id="roles051"></div>
+  <div style="margin:12px 0">
+   <label style="cursor:pointer">
+    <input type="checkbox" id="badges051"> 顯示職業識別標記
+   </label>
+  </div>
+  <div style="font-size:14px;color:#e8ce96;margin:12px 0 8px">
+   👥 村民生活狀態
+  </div>
+  <div id="list051"></div>
+  <div style="color:#8fb49c;font-size:11px;margin-top:12px">
+   第一階段：職業及生活模擬<br>
+   工作導航與資源生產尚未接駁<br>
+   P 關閉文明管理
+  </div>
+ `;
+
+ document.body.appendChild(panel051);
+
+ const get051=id=>document.getElementById(id);
+
+ for(const id of ["dawn051","red051"]){
+  get051(id).style.cssText=
+   "flex:1;display:block;width:auto;cursor:pointer;"+
+   "padding:9px 6px;border-radius:8px;"+
+   "border:1px solid #94b69b66;background:#294d3b;"+
+   "color:#e4edda;font-size:12px;font-family:inherit";
+ }
+
+ function bar051(value,color){
+  return '<div style="background:#081d17;height:6px;'+
+   'border-radius:5px;overflow:hidden;margin:3px 0 8px">'+
+   '<div style="height:100%;background:'+color+
+   ';width:'+Math.max(0,Math.min(100,value))+'%"></div></div>';
+ }
+
+ function renderPanel051(){
+     civ051.selected=0;
+     renderOwnCivilization051A();
+    }
+
+get051("badges051").onchange=e=>{
+  civ051.showBadges=e.target.checked;
+ };
+
+ for(const ev of ["pointerdown","pointermove","pointerup",
+  "mousedown","mouseup","click","wheel","contextmenu"]){
+  panel051.addEventListener(ev,e=>e.stopPropagation());
+ }
+
+ window.addEventListener("keydown",e=>{
+  if(e.code!=="KeyP"||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(memory050.open)return;
+  if(/TEXTAREA|SELECT/.test(e.target?.tagName||""))return;
+
+  civ051.show=!civ051.show;
+  panel051.style.display=civ051.show?"block":"none";
+
+  if(civ051.show)renderPanel051();
+ });
+
+ // DIVINITY_ADULT_EMPLOYMENT_056B
+function adultState056B(){
+  if(!civ051.adult056B){
+    civ051.adult056B={
+      members:[],timer:0,busy:false,error:"",stopped:false
+    };
+  }
+  return civ051.adult056B;
+}
+
+function adultJob056B(tribe){
+  if(tribe!==0)return 7;
+  const q=quotaState056A();
+  if(!q.active)return 7;
+  const counts=quotaCounts056A(quotaPeople056A());
+  let best=7,missing=0;
+  for(let i=0;i<7;i++){
+    const n=q.target[i]-counts[i];
+    if(n>missing){missing=n;best=i;}
+  }
+  return best;
+}
+
+function adultRoster056B(data){
+  const base=humans050.length;
+  const ext=data?.adult056B;
+  if(ext===undefined)return civ051.people.slice(0,base);
+  const bad=()=>{throw Error("新增成年村民身份資料無效。")};
+  if(!ext||ext.version!==1||!Array.isArray(ext.members)||
+    ext.members.length>128||!Array.isArray(data.people)||
+    data.people.length!==base+ext.members.length)bad();
+  const roster=data.people;
+  if(!Array.isArray(data.generations054B?.people)||
+     !Number.isSafeInteger(data.generations054B.day))bad();
+  const ids=new Set();
+  const life=new Map(data.generations054B.people.map(r=>[r.id,r]));
+  const children=data.newLife054E?.children;
+  if(!Array.isArray(children))bad();
+  for(let i=0;i<base;i++){
+    if(!roster[i]||roster[i].id!==i||
+       roster[i].tribe!==tribeOf051(humans050[i]))bad();
+  }
+  ext.members.forEach((m,i)=>{
+    const id=base+i;
+    const p=roster[id],c=m?.origin,l=life.get(id);
+    if(!p||p.id!==id||!m||m.id!==id||
+       !c||typeof c.id!=="string"||
+       !Number.isSafeInteger(c.serial)||c.serial<1||
+       c.serial>=data.newLife054E.next||
+       c.id!=="child-"+c.serial||ids.has(c.id)||
+       children.some(k=>k.id===c.id)||
+       !["M","F"].includes(c.sex)||
+       !Number.isSafeInteger(c.bornDay)||c.bornDay<0||
+       data.generations054B.day-c.bornDay<54||
+       typeof c.name!=="string"||!c.name.length||c.name.length>50||
+       ![0,1].includes(c.tribe)||

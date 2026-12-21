@@ -1,0 +1,51 @@
+Function: getGeneration054B
+File ID: getGeneration054B
+Kind: FunctionDeclaration
+Lines: 30253-30274
+Parent: startDivinity
+Bytes: 357
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+adjustWork055C
+adultInfo056B
+adultPromote056B
+adultUpdate056B
+advanceCalendar054B
+checkMilestones054H
+childAge054E
+clearHearts054B
+currentAge054B
+eventLife054B
+familyPanel079
+getRelation054B
+heartTexture054B
+householdTick054B
+initializeLife054B
+kinGuard056BP1
+legacyEvent054H
+lifeRecord054B
+moveIndependent054H
+nativeSnapshot100B05
+overviewEconomy055C
+overviewGenerations054B
+overviewLegacy054H
+overviewNewLife054E
+populationTest056BP1
+processNewDay054E
+progressRelation054B
+recordNewLife054E
+restoreEconomy055C
+restoreGenerations054B
+restoreLegacy054H
+restoreNewLife054E
+snapshotGenerations054B
+spawnHeart054B
+timeEconomy055C
+updateEconomy055C
+updateGenerations054B
+updateHearts054B
+updateLegacy054H
+updateNewLife054E

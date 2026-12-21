@@ -1,0 +1,215 @@
+psStart>=1000){
+
+  fps=Math.round(
+   fpsFrames*1000/(now-fpsStart)
+  );
+
+  fpsFrames=0;
+  fpsStart=now;
+ }
+
+ const speed=dt*
+ Math.max(7,distance*.55)*
+ (keys.ShiftLeft||keys.ShiftRight?2.8:1);
+
+ const forward=(keys.KeyW?1:0)-(keys.KeyS?1:0);
+
+ const side=(keys.KeyD?1:0)-(keys.KeyA?1:0);
+
+ focus.x+=(
+  -Math.sin(yaw)*forward+
+  Math.cos(yaw)*side
+ )*speed;
+
+ focus.z+=(
+  -Math.cos(yaw)*forward-
+  Math.sin(yaw)*side
+ )*speed;
+
+ focus.x=clamp(focus.x,-HW,HW);
+ focus.z=clamp(focus.z,-HH,HH);
+
+ moveCamera();
+
+ if(hasPointer&&frame%4===0){
+
+  mousePoint=getGround();
+ }
+
+ if(mousePoint&&hasPointer){
+
+  cursor.visible=mousePoint.y>.1;
+
+  cursor.position.copy(mousePoint);
+  cursor.position.y+=.13;
+
+  cursor.scale.setScalar(
+   state.power===0?1:3.2
+  );
+
+ }else{
+
+  cursor.visible=false;
+ }
+
+ }
+ if(!state.paused){
+
+  elapsed+=dt;
+
+  state.time+=dt*.055;
+
+  state.mana=Math.min(100,state.mana+dt*manaRate052D());
+
+  pathBudget=2;
+
+  for(const a of agents){
+     if(a===beast){
+      updateSpirit(dt);
+     }else{
+      updateAgent(a,dt);
+      if(a.animation)a.animation.update(dt);
+     }
+    }
+    
+updateFarms(dt);
+  updateEnvironment(dt);
+
+  updateParticles(dt);
+
+  saveTimer+=dt;
+
+  if(saveTimer>30){
+
+   saveTimer=0;
+   save();
+  }
+ }
+
+ if(!background096){
+ leash.visible=false;
+mapTimer+=dt;
+ hudTimer+=dt;
+
+ if(mapTimer>.14){
+
+  mapTimer=0;
+  drawMap();
+
+  if(state.showBounds)updateDebugPath();
+ }
+
+ if(hudTimer>.3){
+
+  hudTimer=0;
+  updateHUD();
+ }
+
+ updateHand(dt);
+ }
+    updateGrab046(dt);
+    updatePhysics047(dt);
+    updateNature048(dt);
+    updateWildlife049(dt);
+    updateCivilization051(dt);
+    updateLogistics051A(dt);
+    updateLabor051B(dt);
+    updateIndustry051C(dt);
+    updateStore051D(dt);
+    updateGrowth051E(dt);
+updateTimber051G1(dt);
+updateForest051G2(dt);
+updateHome051G3(dt);
+updateMeals051G4(dt);
+updateLeisure051G5(dt);
+updateVillage051G6(dt);
+updateEmotions052(dt);
+updateInfluence052A(dt);
+updateFaith052C(dt);
+updateSacred052D(dt);
+updateExpansion053(dt);
+updateSupply053A(dt);
+updateBuild053B(dt);
+updateGenerations054B(dt);
+updateNewLife054E(dt);
+updateLegacy054H(dt);
+updateEconomy055C(dt);
+updateHousing053C(dt);
+updateSettlement053D(dt);
+updateLife051G(dt);
+updateMemory050(dt);
+    if(!background096)renderer.render(scene,camera);
+}
+
+window.addEventListener("resize",()=>{
+
+ camera.aspect=innerWidth/innerHeight;
+
+ camera.updateProjectionMatrix();
+
+ renderer.setSize(innerWidth,innerHeight);
+});
+
+
+ const grab046={
+  held:null,
+  hover:null,
+  lastPick:0,
+  pointerId:null,
+  justChanged:false
+ };
+
+ const pickRay046=new THREE.Raycaster();
+ const pickPos046=new THREE.Vector2();
+ const matrix046=new THREE.Matrix4();
+ const pos046=new THREE.Vector3();
+ const zero046=new THREE.Matrix4().makeScale(0,0,0);
+
+ const grabInfo046=document.createElement("div");
+ grabInfo046.id="grabInfo046";
+ grabInfo046.style.cssText=
+  "position:absolute;display:none;pointer-events:none;"+
+  "border:1px solid #e7c87b77;background:#102737ef;"+
+  "color:#ffdf9a;font-size:12px;padding:8px 13px;"+
+  "border-radius:10px;white-space:nowrap;z-index:8;";
+ document.getElementById("ui").appendChild(grabInfo046);
+
+ const crown046=new Map();
+ const obstacle046=new Map();
+
+ function key046(x,z){
+  return Math.round(x*1000)+":"+Math.round(z*1000);
+ }
+
+ function getInstance046(obj,i){
+  const m=new THREE.Matrix4();
+  obj.getMatrixAt(i,m);
+  return m;
+ }
+
+ function instancePos046(obj,i){
+  obj.getMatrixAt(i,matrix046);
+  return new THREE.Vector3().setFromMatrixPosition(matrix046);
+ }
+
+ function rebuildGrabIndex046(){
+  crown046.clear();
+  obstacle046.clear();
+
+  for(const o of obstacles){
+   if(o.type==="tree"||o.type==="rock"){
+    obstacle046.set(key046(o.x,o.z),o);
+   }
+  }
+
+  for(const batch of [pines,leaves]){
+   for(let i=0;i<batch.count;i++){
+    const p=instancePos046(batch,i);
+    crown046.set(key046(p.x,p.z),{batch,i});
+   }
+  }
+
+  for(let i=0;i<trunks.count;i++){
+   const p=instancePos046(trunks,i);
+   const entry=crown046.get(key046(p.x,p.z));
+   if(e

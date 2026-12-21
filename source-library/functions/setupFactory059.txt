@@ -1,0 +1,53 @@
+function setupFactory059(tribe){
+ const status=instant059.status[tribe];
+ const errors=instant059.errors[tribe];
+ if(industry057.records[tribe]){
+  status.factory="已建立";
+  errors.factory="";
+  return true;
+ }
+ const center=centerVillage059(tribe);
+ if(!center){
+  status.factory="等待村莊資料";
+  return false;
+ }
+ try{
+  const anchor={
+   x:center.x,z:center.z,tribe,
+   angle:.23+tribe*1.21+instant059.attempts*.39,
+   wood:0,stone:0
+  };
+  let selected=null;
+  for(let pass=0;pass<5&&!selected;pass++){
+   anchor.angle+=.37;
+   const p=factoryPosition057(anchor,tribe);
+   if(!p)continue;
+   const avoidRanch=village058.ranches.some(q=>
+    q&&Math.hypot(q.x-p.x,q.z-p.z)<8.7);
+   const avoidSite=supply053A.sites.some(q=>
+    q&&Math.hypot(q.x-p.x,q.z-p.z)<5.8);
+   if(!avoidRanch&&!avoidSite)selected=p;
+  }
+  if(!selected){
+   status.factory="未找到合適平地";
+   village058.nextFactory[tribe]=village058.time+12;
+   return false;
+  }
+  village058.anchors[tribe]=anchor;
+  const record=makeFactory057(anchor,tribe,selected);
+  record.root.name="V059 初始建築工場";
+  record.wood=0;record.stone=0;
+  record.working=false;
+  for(const g of record.logs)g.visible=false;
+  for(const g of record.stones)g.visible=false;
+  industry057.records[tribe]=record;
+  status.factory="已建立";
+  errors.factory="";
+  return true;
+ }catch(e){
+  status.factory="建立失敗";
+  errors.factory=String(e.message||e);
+  console.warn("V059 factory",e);
+  return false;
+ }
+}

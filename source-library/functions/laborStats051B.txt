@@ -1,0 +1,22 @@
+function laborStats051B(){
+  const farmers=Array.from(labor051B.workers.keys())
+   .filter(p=>p.tribe===0&&p.job===0).length;
+  const cutters=Array.from(labor051B.workers.keys())
+   .filter(p=>p.tribe===0&&p.job===1).length;
+  const logs=looseCrops046.filter(o=>
+   o.wood051B&&owner051A(o)===0&&
+   !logistics051A.claims.has(o)
+  ).length;
+
+  return wfOverview()+'<div style="padding-top:10px;margin-top:10px;'+
+   'border-top:1px solid #a1bd9b44;color:#c8dab3">'+
+   '<div>🏚️ 中央倉庫・木材區：'+
+   (labor051B.warehouses[0]?"已建立":"找不到合適位置")+'</div>'+
+   '<div>👨‍🌾 執行收割任務：'+farmers+'</div>'+
+   '<div>🪓 執行採木任務：'+cutters+'</div>'+
+   '<div>🌾 累計收割：'+labor051B.harvested[0]+'</div>'+
+   '<div>🪵 累計採木：'+labor051B.collected[0]+'</div>'+
+   '<div>📦 待搬運木材：'+logs+'</div>'+
+   '<div>🪵 已入庫木材：'+labor051B.delivered[0]+'</div>'+
+   '</div>';
+ }

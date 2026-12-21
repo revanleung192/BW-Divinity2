@@ -1,0 +1,22 @@
+Function: reactionTexture052A
+File ID: reactionTexture052A
+Kind: FunctionDeclaration
+Lines: 19505-19539
+Parent: startDivinity
+Bytes: 845
+Parts: 1
+
+Direct call names:
+.arc
+.beginPath
+.createElement
+.fill
+.fillText
+.get
+.getContext
+.has
+.set
+.stroke
+
+Possible callers by name:
+showIcon052A

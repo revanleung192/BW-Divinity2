@@ -1,0 +1,22 @@
+Function: population054H
+File ID: population054H
+Kind: FunctionDeclaration
+Lines: 32581-32622
+Parent: startDivinity
+Bytes: 998
+Parts: 1
+
+Direct call names:
+.filter
+.max
+.push
+.reduce
+childAge054E
+currentAge054B
+lifeName054B
+lifeRecord054B
+lifeWorld054E
+pressure054H
+
+Possible callers by name:
+overviewLegacy054H

@@ -1,0 +1,120 @@
+nger)+'%</div>'+
+   bar051(hunger,hunger<30?"#dd8063":"#a7c579")+
+   '<div>⚡ 平均精力：'+Math.round(energy)+'%</div>'+
+   bar051(energy,energy<30?"#d88b66":"#d5bc6b")+
+   '<div>飢餓：'+people.filter(p=>p.hunger<25).length+
+   ' 人　疲倦：'+people.filter(p=>p.energy<25).length+' 人</div>'+
+   '<div style="border-top:1px solid #87b5ae44;'+
+   'margin-top:11px;padding-top:10px;color:#b8d8cb">'+
+   '<div>🏚️ 中央倉庫・糧食區：'+(log.ready?"已建立":"未找到合適位置")+'</div>'+
+   '<div>🌾 待搬運農作物：'+log.waiting+'</div>'+
+   '<div>📦 正在搬運：'+log.carrying+'</div>'+
+   '<div>🍎 累計交付：'+log.delivered+'</div></div>';
+
+  let html='<div style="display:grid;grid-template-columns:1fr 1fr;'+
+   'gap:5px;margin-top:12px;padding-top:10px;'+
+   'border-top:1px solid #96b69a33">';
+
+  jobs051.forEach((j,i)=>{
+   html+='<div><span style="color:#'+
+    j.color.toString(16).padStart(6,"0")+'">◆</span> '+
+    j.icon+' '+j.name+' '+people.filter(p=>p.job===i).length+'</div>';
+  });
+
+  get051("roles051").innerHTML=html+"</div>";
+
+  get051("stats051").insertAdjacentHTML(
+     "beforeend",storageStats051D()+laborStats051B()+industryStats051C()
+    );
+    const list=get051("list051");
+  list.textContent="";
+
+  for(const p of people){
+   const card=document.createElement("div");
+   card.style.cssText=
+    "padding:9px 10px;margin-bottom:6px;"+
+    "background:#0b211b;border:1px solid #8fab8b24;"+
+    "border-radius:8px";
+
+   const job=jobs051[p.job];
+   const title=document.createElement("div");
+   title.style.cssText="color:#e8d5a7;font-weight:bold";
+   title.textContent=job.icon+" "+p.name+" · "+job.name;
+
+   const detail=document.createElement("div");
+   detail.style.cssText="color:#b2cfb5;font-size:11px";
+
+   const task=logistics051A.workers.get(p);
+   const activeLabor051B=labor051B.workers.get(p);
+    const activeIndustry051C=industry051C.workers.get(p);
+    const status=task?
+     (task.carry?"搬運":"前往收集")+resourceText051C(task.item):
+     activeIndustry051C?
+      (activeIndustry051C.kind==="stone"?
+       (activeIndustry051C.phase==="work"?"正在礦洞採礦":"前往山中礦洞"):
+       (activeIndustry051C.phase==="work"?"正在釣魚":"前往水岸")):
+     activeLabor051B?
+      (activeLabor051B.kind==="farm"?
+       (activeLabor051B.phase==="work"?"正在收割":"前往農田"):
+       (activeLabor051B.phase==="work"?"正在採集木材":"前往森林")):
+     p.activity;
+
+   detail.textContent=status+" ｜ 🍖 "+
+    Math.round(p.hunger)+"% ｜ ⚡ "+Math.round(p.energy)+"%";
+
+   card.append(title,detail);
+   list.appendChild(card);
+  }
+ }
+
+ const oldButton051A=get051("dawn051");
+ if(oldButton051A)oldButton051A.parentElement.remove();
+
+ const title051A=panel051.firstElementChild;
+ if(title051A)title051A.textContent="🏘️ 我的文明";
+
+ const footer051A=panel051.lastElementChild;
+ if(footer051A){
+  footer051A.innerHTML=
+   "部族主權 · 資源搬運<br>只顯示所屬部族的文明資料<br>P 關閉文明管理";
+ }
+
+ const head051A=panel051.children[1];
+ if(head051A)head051A.textContent="CIVILIZATION · V0.5.1a";
+
+ const check051A=get051("badges051");
+ if(check051A&&check051A.parentElement){
+  for(const n of check051A.parentElement.childNodes){
+   if(n.nodeType===3)n.nodeValue=" 顯示我方職業識別標記";
+  }
+ }
+
+ function restoreLogistics051A(data){
+  logistics051A.workers.clear();
+  logistics051A.claims.clear();
+  logistics051A.scan=0;
+  logistics051A.delivered=[
+   data?.delivered?.[0]??0,
+   data?.delivered?.[1]??0
+  ];
+
+  for(const item of looseCrops046){
+   if(!isLooseFood051A(item))continue;
+   const ground=terrain(item.x,item.z);
+   if(item.g.position.y>ground+.25){
+    item.g.position.set(item.x,ground+.025,item.z);
+    item.g.rotation.set(0,0,0);
+   }
+  }
+ }
+
+
+// DIVINITY_HARVEST_LABOR_051B
+
+ const labor051B={
+  time:0,scan:0,
+  workers:new Map(),
+  claims:new Set(),
+  cooldown:new Map(),
+  warehouses:[],
+  equipment:new Map(),

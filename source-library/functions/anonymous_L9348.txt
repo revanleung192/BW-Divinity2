@@ -1,0 +1,6 @@
+err=>{
+    memory050.auto=false;
+    memory050.error=true;
+    notify("⚠ 自動存檔失敗，請按 M 匯出 JSON。");
+    console.warn("DIVINITY autosave",err);
+   }

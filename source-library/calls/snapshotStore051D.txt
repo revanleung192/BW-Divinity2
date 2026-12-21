@@ -1,0 +1,13 @@
+Function: snapshotStore051D
+File ID: snapshotStore051D
+Kind: FunctionDeclaration
+Lines: 10885-10893
+Parent: startDivinity
+Bytes: 128
+Parts: 1
+
+Direct call names:
+normalizeFish051D
+
+Possible callers by name:
+nativeSnapshot100B05

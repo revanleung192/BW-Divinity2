@@ -1,0 +1,5 @@
+function witnessName052B(p,viewer){
+  if(!p)return "一名村民";
+  if(viewer&&p.tribe!==viewer.tribe)return "另一部族的村民";
+  return String(p.name||("村民 "+p.id)).slice(0,50);
+ }

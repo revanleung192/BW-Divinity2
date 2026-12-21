@@ -1,0 +1,15 @@
+Function: decorateSettlement053D
+File ID: decorateSettlement053D
+Kind: FunctionDeclaration
+Lines: 29790-29822
+Parent: startDivinity
+Bytes: 688
+Parts: 1
+
+Direct call names:
+.floor
+propSettlement053D
+stableSettlement053D
+
+Possible callers by name:
+refreshSettlement053D

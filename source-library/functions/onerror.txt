@@ -1,0 +1,5 @@
+e=>{
+    if(bg.worker!==worker)return;
+    console.warn("DIVINITY 096 HF1 Worker fallback",e.message);
+    fallback();
+   }

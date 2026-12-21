@@ -1,0 +1,115 @@
+luence074(){
+ try{
+  const entries=registeredHomes074();
+  if(!entries)return;
+  domain070.signature=null;
+  domain070.lastCheck=-Infinity;
+  recalculate071(homeKeys071());
+  domain070.dirty=true;
+ }catch(e){
+  console.warn("Settlement influence 074",e);
+ }
+}
+
+function access074(tribe,site){
+ const store=storage051D.sites[tribe];
+ if(!store||!Number.isFinite(store.pickupX)||
+    !Number.isFinite(store.pickupZ))return false;
+ const origin={x:store.pickupX,z:store.pickupZ};
+ if(!walkable051A(origin.x,origin.z,.28))return false;
+ const goal={
+  x:site.x+Math.sin(site.angle)*3.38,
+  z:site.z+Math.cos(site.angle)*3.38
+ };
+ const path=route051A(origin,goal,.85);
+ if(!Array.isArray(path))return false;
+ if(!path.length&&Math.hypot(origin.x-goal.x,origin.z-goal.z)>1.08)
+  return false;
+ let length=0,prev=origin;
+ for(const p of path){
+  if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))return false;
+  length+=Math.hypot(p.x-prev.x,p.z-prev.z);
+  const dx=p.x-prev.x,dz=p.z-prev.z;
+  const t=Math.max(0,Math.min(1,
+   ((site.x-prev.x)*dx+(site.z-prev.z)*dz)/
+   Math.max(.000001,dx*dx+dz*dz)));
+  if(Math.hypot(prev.x+dx*t-site.x,prev.z+dz*t-site.z)<2.65)
+   return false;
+  prev=p;
+ }
+ const straight=Math.hypot(origin.x-goal.x,origin.z-goal.z);
+ return length<=Math.max(65,straight*2.6+24);
+}
+
+function showSettlement074(){
+ let panel=document.getElementById("settlementPanel074");
+ if(!panel){
+  panel=document.createElement("div");
+  panel.id="settlementPanel074";
+  panel.style.cssText="display:none;position:fixed;"+
+   "right:18px;top:88px;max-height:72vh;overflow:auto;"+
+   "pointer-events:auto;width:min(315px,90vw);z-index:205;"+
+   "background:#0c2527f2;border:1px solid #b8a16c99;"+
+   "border-radius:14px;padding:16px;"+
+   "font:13px/1.9 Microsoft JhengHei,sans-serif;"+
+   "color:#c3e6ca;white-space:pre-wrap;"+
+   "box-shadow:0 12px 36px #0007";
+  document.body.appendChild(panel);
+ }
+ panel.style.display=panel.style.display==="none"?"block":"none";
+ if(panel.style.display==="block")renderSettlement074();
+}
+
+function renderSettlement074(){
+ const panel=document.getElementById("settlementPanel074");
+ if(!panel||panel.style.display==="none")return;
+ try{
+  const d=housingDemand053(0);
+  const site=supply053A.sites[0];
+  const plan=expansion053.plans[0];
+  const scan=expansion053.scans[0];
+  const c=villageCenter053(0);
+  const lines=[
+   "DIVINITY · 0.7.4",
+   "曙光文明 · 住宅發展",
+   "────────────────",
+   "住宅："+d.houses+" 間",
+   "人口需求："+d.population,
+   "總床位："+d.capacity,
+   "空置床位："+d.available,
+   "住宅使用率："+(d.rate*100).toFixed(1)+"%",
+   d.label,
+   "────────────────",
+   "規劃半徑："+scanRadius074(0).toFixed(1),
+   "規劃上限："+settlement074.maxRadius,
+   "新增住宅："+(registeredHomes074()?.size??0),
+   expansion053.reasons[0]||""
+  ];
+  if(scan){
+   lines.push("勘察："+scan.cursor+" / "+scan.candidates.length);
+   lines.push("合適候選："+scan.best.length);
+  }
+  if(plan){
+   lines.push("工地距離："+Math.hypot(plan.x-c.x,plan.z-c.z).toFixed(1));
+   lines.push("狀態："+(plan.stage==="planned"?"正式擴建":"預備土地"));
+  }
+  if(site){
+   lines.push("木材："+site.wood+" / 12");
+   
+   lines.push("施工："+constructionProgress053B(site).toFixed(1)+"%");
+   lines.push("搬運工："+Array.from(supply053A.jobs.values()).filter(j=>j.tribe===0).length);
+   lines.push("建築工："+Array.from(build053B.jobs.values()).filter(j=>j.tribe===0).length);
+  }
+  lines.push("────────────────");
+  lines.push(supply053A.status[0]||"");
+  lines.push(build053B.status[0]||"");
+  lines.push(housing053C.status[0]||"");
+  for(const msg of [
+   expansion053.errors[0],supply053A.errors[0],
+   build053B.errors[0],housing053C.errors[0]
+  ]){
+   if(msg)lines.push("注意："+msg);
+  }
+  lines.push("F9 關閉");
+  panel.textContent=lines.join("\n");
+ }catch(e){panel.text

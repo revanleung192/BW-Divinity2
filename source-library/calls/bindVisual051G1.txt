@@ -1,0 +1,18 @@
+Function: bindVisual051G1
+File ID: bindVisual051G1
+Kind: FunctionDeclaration
+Lines: 14381-14391
+Parent: startDivinity
+Bytes: 278
+Parts: 1
+
+Direct call names:
+.get
+.remove
+.set
+makeStump051G1
+treeKey051B
+
+Possible callers by name:
+finishTimber051G1
+restoreTimber051G1

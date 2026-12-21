@@ -1,0 +1,15 @@
+Function: animateParticles048
+File ID: animateParticles048
+Kind: FunctionDeclaration
+Lines: 6961-6994
+Parent: startDivinity
+Bytes: 1040
+Parts: 1
+
+Direct call names:
+.cos
+.sin
+terrain
+
+Possible callers by name:
+updateNature048

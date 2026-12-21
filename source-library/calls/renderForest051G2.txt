@@ -1,0 +1,18 @@
+Function: renderForest051G2
+File ID: renderForest051G2
+Kind: FunctionDeclaration
+Lines: 15334-15394
+Parent: startDivinity
+Bytes: 2196
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+.getElementById
+.toFixed
+durationText051G2
+line
+
+Possible callers by name:
+renderTimber051G1

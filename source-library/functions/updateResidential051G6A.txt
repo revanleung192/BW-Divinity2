@@ -1,0 +1,34 @@
+function updateResidential051G6A(e,dt,immediate){
+if(e?.h?.dynamic053C)e.h.nativeResidential053D=true;
+
+  const count=countResidents051G6A(e.h);
+  e.count=count;
+
+  const occupied=count>0;
+
+  const lightTarget=occupied?1:0;
+  const smokeTarget=occupied?Math.min(1,.76+count*.06):0;
+
+  const lightBlend=immediate?1:1-Math.exp(-dt*4.4);
+  const smokeBlend=immediate?1:1-Math.exp(-dt*1.4);
+
+  e.light+=(lightTarget-e.light)*lightBlend;
+  e.intensity+=(smokeTarget-e.intensity)*smokeBlend;
+
+  if(e.light<.002)e.light=0;
+  if(e.intensity<.002)e.intensity=0;
+
+  const t=village051G6.clock;
+  const flicker=.975+.025*Math.sin(t*2.7+e.phase);
+
+  e.windowMat.opacity=e.light*flicker;
+  e.doorMat.opacity=e.light*.83;
+  e.floorMat.opacity=e.light*.68*flicker;
+
+  for(const pane of e.panes)pane.visible=e.light>.008;
+
+  e.door.visible=e.light>.008;
+  e.floor.visible=e.light>.008;
+
+  updatePuffs051G6A(e,t);
+ }

@@ -1,0 +1,28 @@
+function stopBuilder053B(p){
+  const j=build053B.jobs.get(p);
+  if(!j)return;
+
+  build053B.jobs.delete(p);
+
+  if(j.hammer?.parent){
+   j.hammer.parent.remove(j.hammer);
+  }
+
+  const a=p.agent;
+
+  if(a&&a.builder053B===j){
+   a.builder053B=null;
+   a.construction053A=false;
+   a.buildSwing053B=0;
+
+   if(!a.grabbed046&&!a.recovering047&&
+      !a.sleeping051G3){
+    a.wait=.15;
+   }
+
+   if(typeof p.activity==="string"&&
+      /住宅工地|住宅施工|正在建造/.test(p.activity)){
+    p.activity="施工暫停";
+   }
+  }
+ }

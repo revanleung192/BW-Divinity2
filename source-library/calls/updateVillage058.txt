@@ -1,0 +1,22 @@
+Function: updateVillage058
+File ID: updateVillage058
+Kind: FunctionDeclaration
+Lines: 27535-27595
+Parent: startDivinity
+Bytes: 1668
+Parts: 1
+
+Direct call names:
+.cos
+.isFinite
+.min
+.sin
+String
+permanentFactory058
+removeRanch058
+setupFactory059
+setupRanch059
+updateAnimal058
+
+Possible callers by name:
+updateBuild053B

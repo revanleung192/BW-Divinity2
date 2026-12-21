@@ -1,0 +1,17 @@
+Function: animalSpace058
+File ID: animalSpace058
+Kind: FunctionDeclaration
+Lines: 27388-27403
+Parent: startDivinity
+Bytes: 549
+Parts: 1
+
+Direct call names:
+.abs
+.ground
+.hypot
+.some
+walkable051A
+
+Possible callers by name:
+updateAnimal058

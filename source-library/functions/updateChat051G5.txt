@@ -1,0 +1,63 @@
+function updateChat051G5(s,dt){
+  const r=s.a,q=s.b;
+  const a=r.p.agent,b=q.p.agent;
+
+  if(!leisureAvailable051G5(r)||!leisureAvailable051G5(q)){
+   stopSession051G5(s,false);
+   return;
+  }
+
+  s.clock+=dt;
+
+  const dx=b.x-a.x,dz=b.z-a.z;
+  const d=Math.hypot(dx,dz);
+
+  if(s.phase==="meet"){
+   b.g.rotation.y=Math.atan2(-dx,-dz);
+
+   if(d<=1.53&&d>=.65){
+    s.phase="chat";
+    s.clock=0;
+    r.mode="chat";
+    q.mode="chat";
+    r.path=[];
+   }else{
+    const result=moveLeisure051G5(r,dt,1.35,1.45);
+
+    if(result<0||s.clock>10||d<.65){
+     stopSession051G5(s,false);
+     return;
+    }
+   }
+  }
+
+  if(s.phase==="chat"){
+   if(d>2.1||d<.5){
+    stopSession051G5(s,false);
+    return;
+   }
+
+   a.g.rotation.y=Math.atan2(dx,dz);
+   b.g.rotation.y=Math.atan2(-dx,-dz);
+
+   const turn=Math.floor(s.clock/1.65)%2;
+   const wave=Math.sin(s.clock*4.7);
+
+   a.g.rotation.x=(r.baseTilt||0)+wave*(turn===0?.045:.017);
+   b.g.rotation.x=(q.baseTilt||0)-wave*(turn===1?.045:.017);
+
+   showBubble051G5(r,turn===0,s.clock);
+   showBubble051G5(q,turn===1,s.clock);
+
+   r.p.activity="與"+(q.p.name||"村民")+"聊天";
+   q.p.activity="與"+(r.p.name||"村民")+"聊天";
+
+   if(s.clock>=s.duration){
+    stopSession051G5(s,true);
+    return;
+   }
+  }else{
+   r.p.activity=statusLeisure051G5(r);
+   q.p.activity=statusLeisure051G5(q);
+  }
+ }

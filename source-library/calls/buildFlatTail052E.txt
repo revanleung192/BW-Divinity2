@@ -1,0 +1,28 @@
+Function: buildFlatTail052E
+File ID: buildFlatTail052E
+Kind: FunctionDeclaration
+Lines: 21705-21965
+Parent: startDivinity
+Bytes: 5538
+Parts: 2
+
+Direct call names:
+.abs
+.add
+.computeBoundingBox
+.computeBoundingSphere
+.computeVertexNormals
+.cos
+.pow
+.push
+.set
+.setAttribute
+.setIndex
+.sign
+.sin
+details
+surface
+tint
+
+Possible callers by name:
+buildGecko052D

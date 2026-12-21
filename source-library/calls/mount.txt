@@ -1,0 +1,19 @@
+Function: mount
+File ID: mount
+Kind: FunctionDeclaration
+Lines: 25426-25466
+Parent: runtimeB06
+Bytes: 1740
+Parts: 1
+
+Direct call names:
+.append
+.createElement
+.getElementById
+refresh
+
+Possible callers by name:
+tick__2
+tick__3
+tick__4
+toggle__3

@@ -1,0 +1,3 @@
+(seed,i)=>{
+    seed.tree=trees.length?trees[i%trees.length]:null;
+   }

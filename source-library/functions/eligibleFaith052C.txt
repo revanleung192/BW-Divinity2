@@ -1,0 +1,32 @@
+function eligibleFaith052C(p){
+  const a=p.agent;
+
+  if(!a||p.tribe!==0||!a.g?.visible||
+     a.health<=0||a.grabbed046||a.recovering047||
+     a.sleeping051G3||a.reaction052A||
+     a.villagePose051G6)return false;
+
+  if(p.hunger<35||p.energy<30)return false;
+
+  const home=homeRecord051G3(p);
+  if(home?.inside||home?.hold)return false;
+
+  const meal=mealRecord051G4(p);
+
+  if(meal?.held||
+     meal&&meal.mode!=="idle"&&meal.mode!=="paused")return false;
+
+  const social=leisure051G5.records.get(p);
+
+  if(social&&social.mode!=="idle")return false;
+
+  if(a.path?.length)return false;
+
+  if(typeof hasTask051G3==="function"&&hasTask051G3(p))return false;
+
+  const h=hour051();
+
+  if(h<6.3||h>=20.5)return false;
+
+  return Number.isFinite(a.x)&&Number.isFinite(a.z);
+ }

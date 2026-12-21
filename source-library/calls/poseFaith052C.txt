@@ -1,0 +1,15 @@
+Function: poseFaith052C
+File ID: poseFaith052C
+Kind: FunctionDeclaration
+Lines: 21510-21526
+Parent: startDivinity
+Bytes: 510
+Parts: 1
+
+Direct call names:
+.max
+.min
+.sin
+
+Possible callers by name:
+humanAnimation051G6

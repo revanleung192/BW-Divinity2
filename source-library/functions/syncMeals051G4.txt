@@ -1,0 +1,18 @@
+function syncMeals051G4(){
+  const old=meals051G4.records;
+  const next=new Map(),byAgent=new Map();
+
+  civ051.people.forEach((p,i)=>{
+   const r=old.get(p)||newMealRecord051G4(p,i);
+   next.set(p,r);
+   byAgent.set(p.agent,r);
+  });
+
+  for(const [p,r] of old){
+   if(!next.has(p)&&r.model?.parent)r.model.parent.remove(r.model);
+  }
+
+  meals051G4.records=next;
+  meals051G4.byAgent=byAgent;
+  meals051G4.initialized=true;
+ }

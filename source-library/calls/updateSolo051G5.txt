@@ -1,0 +1,23 @@
+Function: updateSolo051G5
+File ID: updateSolo051G5
+Kind: FunctionDeclaration
+Lines: 17898-17961
+Parent: startDivinity
+Bytes: 1359
+Parts: 1
+
+Direct call names:
+.max
+.min
+.random
+.sin
+emotionRest052
+leisureAvailable051G5
+moveLeisure051G5
+releaseLeisure051G5
+statusLeisure051G5
+updateVisit052D
+validShadeTree051G5
+
+Possible callers by name:
+updateLeisure051G5

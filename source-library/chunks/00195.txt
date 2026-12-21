@@ -1,0 +1,109 @@
+anel.style.cssText=
+    "width:min(490px,96vw);max-height:90vh;overflow:auto;"+
+    "background:linear-gradient(155deg,#1d3c37,#10232c);"+
+    "border:1px solid #d5b77588;border-radius:15px;padding:19px;"+
+    "box-sizing:border-box;color:#d9e9df;font:13px Microsoft JhengHei,sans-serif;";
+  const title=document.createElement("div");
+  title.style.cssText="font-size:18px;color:#efd09a;font-weight:bold;margin-bottom:14px";
+  title.textContent="👥 人口系統相容性測試";
+  const report=document.createElement("pre");
+  report.style.cssText=
+    "white-space:pre-wrap;overflow-wrap:anywhere;background:#081922;"+
+    "border-radius:9px;padding:13px;font:12px/1.95 Consolas,Microsoft JhengHei,monospace;"+
+    "user-select:text;color:"+(result.failed?"#ffc09d":"#a8e2b8");
+  report.textContent=result.lines.join("\n");
+  const actions=document.createElement("div");
+  actions.style.cssText="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px";
+  function button(name,fn){
+    const b=document.createElement("button");
+    b.type="button";b.textContent=name;b.onclick=fn;
+    b.style.cssText=
+      "cursor:pointer;flex:1;padding:10px;border-radius:7px;"+
+      "background:#285045;border:1px solid #668e7b;color:#e0efe1;font-size:13px";
+    actions.appendChild(b);
+    return b;
+  }
+  button("下載測試記錄",()=>{
+    const url=URL.createObjectURL(new Blob([report.textContent],{
+      type:"text/plain;charset=utf-8"
+    }));
+    const a=document.createElement("a");
+    a.href=url;a.download="Divinity_056b_P1_Test.txt";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+  });
+  const close=button("關閉",()=>overlay.remove());
+  panel.append(title,report,actions);
+  overlay.appendChild(panel);
+  for(const ev of ["pointerdown","pointerup","pointermove","mousedown",
+    "mouseup","click","dblclick","wheel","contextmenu","keyup"]){
+    overlay.addEventListener(ev,e=>e.stopPropagation());
+  }
+  overlay.addEventListener("keydown",e=>{
+    e.stopPropagation();
+    if(e.key==="Escape")overlay.remove();
+  });
+  overlay.addEventListener("click",e=>{
+    if(e.target===overlay)overlay.remove();
+  });
+  document.body.appendChild(overlay);
+  close.focus();
+}
+
+function populationButton056BP1(root){
+  const btn=document.createElement("button");
+  btn.type="button";
+  btn.textContent="🧪 人口接口測試 · P1";
+  btn.style.cssText=
+    "display:block;width:100%;padding:9px;margin:6px 0;"+
+    "cursor:pointer;background:#244a42;color:#d4e9d8;"+
+    "border:1px solid #638a77;border-radius:7px;font-size:12px";
+  btn.onclick=e=>{
+    e.stopPropagation();showPopulationTest056BP1();
+  };
+  root.appendChild(btn);
+}
+window.addEventListener('keydown',function(e){if(e.code!=='KeyU'||!e.altKey||!e.shiftKey||e.ctrlKey||e.metaKey||e.repeat)return;if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;if(typeof memory050!=='undefined'&&memory050?.open)return;e.preventDefault();showPopulationTest056BP1();});
+
+function progressRelation054B(p,q,r){
+  const g=getGeneration054B();
+  const a=lifeRecord054B(p),b=lifeRecord054B(q);
+
+  if(!a||!b)return;
+
+  const adult=currentAge054B(a)>=18&&currentAge054B(b)>=18;
+  const compatible=adult&&a.sex!==b.sex&&p.tribe===q.tribe&&!kinGuard056BP1(p,q);
+
+  if(r.last!==g.day){
+   r.last=g.day;
+   r.today=0;
+  }
+
+  const chatting=/聊天|交談|社交|談話/.test(
+   String(p.activity||"")+" "+String(q.activity||"")
+  );
+
+  const amount=chatting?2.0:.48;
+  const gain=Math.max(0,Math.min(amount,20-r.today));
+
+  if(gain>0){
+   const before=r.friendship;
+
+   r.friendship=Math.min(100,r.friendship+gain);
+   r.today+=gain;
+   r.contacts++;
+
+   if(before<45&&r.friendship>=45){
+    eventLife054B(
+     p.tribe,
+     "👥 "+lifeName054B(p)+" 與 "+lifeName054B(q)+" 成為朋友。",
+     [p,q]
+    );
+   }
+
+   if(compatible&&
+      (a.partner===null||a.partner===q.id)&&
+      (b.partner===null||b.partner===p.id)){
+    const factor=compatibility054B(p.id,q.id);
+
+    r.ab=Math.

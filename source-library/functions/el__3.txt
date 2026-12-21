@@ -1,0 +1,6 @@
+function el(tag,value,style){
+   const d=document.createElement(tag);
+   if(value!==undefined)d.textContent=value;
+   if(style)d.style.cssText=style;
+   return d;
+  }

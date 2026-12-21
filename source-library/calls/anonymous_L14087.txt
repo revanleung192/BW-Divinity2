@@ -1,0 +1,13 @@
+Function: anonymous_L14087
+File ID: anonymous_L14087
+Kind: ArrowFunctionExpression
+Lines: 14087-14093
+Parent: startDivinity
+Bytes: 276
+Parts: 1
+
+Direct call names:
+.test
+toggleLife051G
+
+Possible callers by name:

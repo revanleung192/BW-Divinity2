@@ -1,0 +1,20 @@
+Function: updateSacred052D
+File ID: updateSacred052D
+Kind: FunctionDeclaration
+Lines: 22727-22753
+Parent: startDivinity
+Bytes: 596
+Parts: 1
+
+Direct call names:
+.has
+.includes
+.isFinite
+.warn
+String
+manaRate052D
+releaseVisit052D
+updateGuardian052D
+
+Possible callers by name:
+animate

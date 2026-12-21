@@ -1,0 +1,14 @@
+e=>{
+  if(e.target!==canvas||e.button!==0)return;
+  if(force047.flight&&state.power===0){
+   e.preventDefault();
+   e.stopImmediatePropagation();
+   notify("物件仍在飛行中，請稍候");
+   return;
+  }
+
+  resetMeasure047();
+  force047.last={
+   x:e.clientX,z:e.clientY,time:performance.now()
+  };
+ }

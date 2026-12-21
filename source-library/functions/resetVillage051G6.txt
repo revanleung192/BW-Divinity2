@@ -1,0 +1,21 @@
+function resetVillage051G6(){
+  village051G6.clock=0;
+  village051G6.error="";
+
+  try{
+   syncHomes051G6A();
+
+   for(const p of civ051.people){
+    p.agent.villagePose051G6=null;
+   }
+
+   updateLights051G3(true);
+
+   for(const e of village051G6.homes){
+    updateResidential051G6A(e,0,true);
+   }
+  }catch(e){
+   village051G6.error=String(e.message||e);
+   console.warn("Residential initialization",e);
+  }
+ }

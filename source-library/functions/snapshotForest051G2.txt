@@ -1,0 +1,15 @@
+function snapshotForest051G2(){
+  syncForest051G2();
+
+  return {
+   version:1,
+   restored:forest051G2.restored.slice(),
+   protection:forest051G2.protection.slice(),
+   trees:Array.from(forest051G2.records,([key,r])=>({
+    key,
+    age:r.age,
+    progress:r.progress,
+    duration:r.duration
+   }))
+  };
+ }

@@ -1,0 +1,26 @@
+Function: stopSession051G5
+File ID: stopSession051G5
+Kind: FunctionDeclaration
+Lines: 17502-17538
+Parent: startDivinity
+Bytes: 904
+Parts: 1
+
+Direct call names:
+.delete
+.floor
+.get
+.has
+.max
+.min
+.random
+.set
+bondKey051G5
+chatWitness052B
+emotionChat052
+releaseLeisure051G5
+
+Possible callers by name:
+cancelLeisure051G5
+updateChat051G5
+updateLeisure051G5

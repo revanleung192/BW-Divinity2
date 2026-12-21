@@ -1,0 +1,25 @@
+Function: add
+File ID: add__2
+Kind: FunctionDeclaration
+Lines: 22976-23012
+Parent: storePoints053
+Bytes: 869
+Parts: 1
+
+Direct call names:
+.isFinite
+.max
+.min
+.push
+Number
+add
+
+Possible callers by name:
+add__2
+beginScan053
+buildChild054E
+ghost
+materialModel053A
+overviewFaith052C
+scores055D
+storePoints053

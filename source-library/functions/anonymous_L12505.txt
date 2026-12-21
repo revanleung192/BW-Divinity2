@@ -1,0 +1,3 @@
+o=>
+   o.wood051B&&owner051A(o)===0&&
+   !logistics051A.claims.has(o)

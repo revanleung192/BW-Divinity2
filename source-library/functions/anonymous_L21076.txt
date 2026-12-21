@@ -1,0 +1,18 @@
+e=>{
+    e.preventDefault();
+    e.stopPropagation();
+
+    button.blur();
+
+    const options={
+     key:key.toLowerCase(),
+     code:"Key"+key,
+     bubbles:true,
+     cancelable:true,
+     composed:true,
+     repeat:false
+    };
+
+    document.body.dispatchEvent(new KeyboardEvent("keydown",options));
+    document.body.dispatchEvent(new KeyboardEvent("keyup",options));
+   }

@@ -1,0 +1,21 @@
+Function: updateExpansion053
+File ID: updateExpansion053
+Kind: FunctionDeclaration
+Lines: 24130-24171
+Parent: startDivinity
+Bytes: 1118
+Parts: 1
+
+Direct call names:
+.error
+.isFinite
+.min
+.tick
+.warn
+String
+getDivineHousing090
+reviewExpansion053
+stepScan053
+
+Possible callers by name:
+animate

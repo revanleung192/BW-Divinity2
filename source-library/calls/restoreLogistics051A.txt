@@ -1,0 +1,16 @@
+Function: restoreLogistics051A
+File ID: restoreLogistics051A
+Kind: FunctionDeclaration
+Lines: 11566-11583
+Parent: startDivinity
+Bytes: 462
+Parts: 1
+
+Direct call names:
+.clear
+.set
+isLooseFood051A
+terrain
+
+Possible callers by name:
+nativeRestore100B05

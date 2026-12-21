@@ -1,0 +1,12 @@
+Function: buildMine051C
+File ID: buildMine051C
+Kind: FunctionDeclaration
+Lines: 12642-12644
+Parent: startDivinity
+Bytes: 45
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+startDivinity

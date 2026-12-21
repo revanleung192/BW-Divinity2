@@ -1,0 +1,129 @@
+t pr=build053B.projects[tribe];
+ text("🏭 建築產業 · V0.5.9","#e8c98c");
+ if(!site){
+  line("工程狀態","暫無住宅工程");
+  line("工程安排","等待新工程");
+  return;
+ }
+
+ const wood=Math.max(0,Number(site.wood)||0);
+ const stone=Math.max(0,Number(site.stone)||0);
+ const missingWood=Math.max(0,12-wood);
+ const missingStone=0;
+ const ready=!missingWood&&!missingStone;
+ const progress=Math.min(12,wood)/12*100;
+ const jobs=Array.from(build053B.jobs.values())
+  .filter(j=>j.tribe===tribe&&j.site===site);
+ const workers=jobs.filter(j=>j.phase==="work").length;
+ const walking=jobs.filter(j=>j.phase==="walk").length;
+ const efficiency=wfBuilderRates[Math.min(5,workers)]||0;
+ const complete=pr&&pr.site===site&&pr.completed;
+
+ line("建築工場",complete?"工程完成":
+  r&&r.site===site?"已設立":"等待合適位置");
+ line("工程階段",complete?"等待住宅登記":
+  !ready?"運送建築材料":
+  workers?"住宅協作施工":
+  walking?"建築工前往工地":"等待建築工");
+
+ const meter=uiNode052A("div","");
+ uiMeter052A(meter,"材料準備",progress,"#9bc6a0");
+ nodes.push(meter);
+ line("木材供應",Math.min(12,wood)+" / 12");
+
+ line("欠缺木材",String(missingWood));
+
+ if(missingWood||missingStone){
+  const stock=civ051.stocks[tribe];
+  const woodStock=Math.max(0,Number(stock.wood)||0);
+  const stoneStock=Math.max(0,Number(stock.stone)||0);
+  if(woodStock<missingWood)
+   text("倉庫現有庫存不足以補齊全部所欠材料，請留意生產及運輸。","#e1b77b");
+  else text("倉庫材料足夠，等待工地物資運送。","#a6d3ab");
+ }
+
+ if(ready&&!complete){
+  line("已分配建築工",jobs.length+" 人");
+  line("實際施工效率",Math.round(efficiency*100)+"%");
+  if(pr&&pr.site===site&&efficiency>0){
+   const remaining=Math.max(0,build053B.seconds-pr.seconds);
+   line("預計剩餘施工",Math.ceil(remaining/efficiency)+" 秒");
+   text("按目前人手估算，不包括休息及施工中斷。","#9eb7b8");
+  }
+ }
+ if(industry057.errors[0])
+  text("工場顯示提示："+industry057.errors[0],"#e6ae83");
+}
+
+ 
+// DIVINITY_VILLAGE_LIVESTOCK_058
+const village058={
+ ranches:[null,null],
+ anchors:[null,null],
+ nextRanch:[0,0],
+ nextFactory:[0,0],
+ errors:["",""],
+ time:0,
+ scan:0,
+ turn:0
+};
+
+function planar058(x,z,tribe,padding){
+ if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+ if(Math.abs(x)>HW-padding||Math.abs(z)>HH-padding)return false;
+ if(!walkable051A(x,z,.34))return false;
+ if(insideFarm(x,z,1.2))return false;
+ if(owner051A({x,z})!==tribe)return false;
+ if(typeof bridgeNear048==="function"&&bridgeNear048(x,z,1.5))return false;
+ return true;
+}
+
+function ranchSite058(tribe){
+    return getLot062A(tribe,"ranch");
+   }
+
+   function createRanch058(tribe,position){
+ const root=new THREE.Group();
+ root.name="V058 畜牧場";
+ root.position.set(position.x,position.y,position.z);
+
+ const geometry=new THREE.BoxGeometry(1,1,1);
+ const stoneGeometry=new THREE.DodecahedronGeometry(1,0);
+ const mats=new Map();
+
+ function mat(color){
+  if(!mats.has(color))
+   mats.set(color,new THREE.MeshStandardMaterial({
+    color,roughness:.92,flatShading:true
+   }));
+  return mats.get(color);
+ }
+ function box(parent,x,y,z,w,h,d,color,geo=geometry){
+  const m=new THREE.Mesh(geo,mat(color));
+  m.position.set(x,y,z);
+  m.scale.set(w,h,d);
+  m.castShadow=true;
+  m.receiveShadow=true;
+  parent.add(m);
+  return m;
+ }
+ function ground(x,z){
+  return terrain(position.x+x,position.z+z)-position.y;
+ }
+
+ function fence(x1,z1,x2,z2,n,gate){
+  const points=[];
+  for(let i=0;i<=n;i++){
+   const x=x1+(x2-x1)*i/n;
+   const z=z1+(z2-z1)*i/n;
+   const y=ground(x,z);
+   points.push({x,y,z});
+   box(root,x,y+.53,z,.13,1.12,.13,0x795334);
+   box(root,x,y+1.09,z,.15,.07,.15,0xa57b4b);
+  }
+  for(let i=0;i<n;i++){
+   if(gate&&i===Math.floor(n/2))continue;
+   const a=points[i],b=points[i+1];
+   const dx=b.x-a.x,dz=b.z-a.z,dy=b.y-a.y;
+   for(const h of [.38,.80]){
+    const rail=box(root,(a.x+b.x)/2,(a.y+b.y)/2+h

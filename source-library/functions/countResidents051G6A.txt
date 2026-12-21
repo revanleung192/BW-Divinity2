@@ -1,0 +1,10 @@
+function countResidents051G6A(h){
+  let count=0;
+
+  for(const r of h.residents){
+   if(r.inside&&r.house===h)count++;
+  }
+
+  h.inside=count;
+  return count;
+ }

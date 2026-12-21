@@ -1,0 +1,16 @@
+Function: lockHome051G3
+File ID: lockHome051G3
+Kind: FunctionDeclaration
+Lines: 15581-15588
+Parent: startDivinity
+Bytes: 180
+Parts: 1
+
+Direct call names:
+currentNight051G3
+homeRecord051G3
+
+Possible callers by name:
+assignIndustry051C
+assignLabor051B
+assignWorker051A

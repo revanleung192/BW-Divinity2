@@ -1,0 +1,18 @@
+function restoreGrowth051E(data){
+  validateGrowth051E(data);
+
+  growth051E.age=data?.age??0;
+  growth051E.development=data?.development??0;
+  growth051E.previousFrame=performance.now();
+
+  const stage=growthAt051E(growth051E.development);
+
+  growth051E.lastStage=stage.index;
+  growth051E.scaleTimer=0;
+  growth051E.uiTimer=0;
+  growth051E.rate=rate051E();
+
+  if(initializeGrowth051E())applyScale051E();
+
+  if(growth051E.panelOpen)renderGrowth051E();
+ }

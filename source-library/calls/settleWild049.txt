@@ -1,0 +1,14 @@
+Function: settleWild049
+File ID: settleWild049
+Kind: FunctionDeclaration
+Lines: 8038-8053
+Parent: startDivinity
+Bytes: 306
+Parts: 1
+
+Direct call names:
+finishWild049
+particles
+
+Possible callers by name:
+settle047

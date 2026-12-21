@@ -1,0 +1,17 @@
+Function: chooseMeal051G4
+File ID: chooseMeal051G4
+Kind: FunctionDeclaration
+Lines: 16557-16568
+Parent: startDivinity
+Bytes: 337
+Parts: 1
+
+Direct call names:
+.floor
+.max
+food051
+normalizeFish051D
+
+Possible callers by name:
+issueMeal051G4
+updateOneMeal051G4

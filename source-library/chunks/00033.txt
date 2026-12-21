@@ -1,0 +1,168 @@
+🏛️ 建築及固定設施不能拿取");
+   return;
+  }
+
+  e.preventDefault();
+  e.stopImmediatePropagation();
+
+  if(item.type==="looseCrop"){
+   grab046.held={...item,proxy:item.loose.g};
+   grab046.pointerId=e.pointerId;
+   canvas.setPointerCapture(e.pointerId);
+   notify(item.loose.resource051C?
+     "已拿起"+resourceText051C(item.loose):
+     item.loose.wood051B?"🪵 已拿起木材":
+     item.loose.flower048?"🌷 已拿起野花":"🌾 已拿起農作物");
+   return;
+  }
+  startGrab046(item,e);
+ },true);
+
+ canvas.addEventListener("pointerup",e=>{
+  if(grab046.held&&e.pointerId===grab046.pointerId){
+   endGrab046(false,e);
+  }
+ },true);
+
+ canvas.addEventListener("pointercancel",()=>{
+  if(grab046.held)endGrab046(true);
+ },true);
+
+ canvas.addEventListener("lostpointercapture",()=>{
+  if(grab046.held)endGrab046(true);
+ });
+
+ window.addEventListener("blur",()=>{
+  if(grab046.held)endGrab046(true);
+ });
+
+ window.addEventListener("keydown",e=>{
+  if(!grab046.held)return;
+  if(e.code==="Escape"){
+   e.preventDefault();
+   e.stopImmediatePropagation();
+   endGrab046(true);
+  }else if(e.code==="Space"||/^Digit[1-5]$/.test(e.code)){
+   endGrab046(true);
+  }
+ },true);
+
+ document.getElementById("tools").addEventListener(
+  "pointerdown",()=>{
+   if(grab046.held)endGrab046(true);
+  },true
+ );
+
+ function updateGrab046(dt){
+  const h=grab046.held;
+
+  if(h){
+   if(state.paused||state.power!==0){
+    endGrab046(true);return;
+   }
+
+   prepareRay046();
+   const p=hitGround046();
+
+   if(p){
+    const lift=h.type==="tree"?2.8:
+     h.type==="rock"?2.1:h.type==="human"?2.3:1.7;
+    const scale=clamp(distance*.028,.72,2.1);
+    const y=Math.max(0,p.y)+lift*scale;
+    pos046.set(p.x,y,p.z);
+    h.proxy.position.lerp(pos046,1-Math.exp(-24*dt));
+
+    if(showHand){
+     godHand.root.visible=true;
+     godHand.root.position.set(
+      h.proxy.position.x,
+      h.proxy.position.y+
+      (h.type==="tree"?2.7:h.type==="human"?1.3:.75),
+      h.proxy.position.z
+     );
+     godHand.fingers.forEach(f=>{
+      f.base.rotation.x=.72;
+      f.tip.rotation.x=.9;
+     });
+     godHand.thumb.rotation.x=.54;
+    }
+
+    const ok=canPlace046(h,p);
+    cursor.visible=true;
+    cursor.position.set(p.x,Math.max(p.y,.1)+.17,p.z);
+    cursor.material.color.setHex(ok?0x77ff9d:0xff6655);
+    grabInfo046.textContent=ok?
+     "🖐️ "+h.label+" · 放開左鍵放下":
+     "⛔ 此處不能放置";
+    grabInfo046.style.display="block";
+   }
+  }else{
+   cursor.material.color.setHex(0xffda80);
+
+   if(!hasPointer||state.paused||state.power!==0||rotating){
+    grabInfo046.style.display="none";
+    return;
+   }
+
+   grab046.lastPick-=dt;
+   if(grab046.lastPick<=0){
+    grab046.lastPick=.16;
+    grab046.hover=pickAll046();
+   }
+
+   const hover=grab046.hover;
+   if(hover){
+    grabInfo046.style.display="block";
+    grabInfo046.textContent=hover.type==="beast"?
+     "🐺 撫摸月影狼":
+     hover.type==="building"?
+     "🏛️ "+hover.label+" · 不可拿取":
+     "🖐️ "+hover.label+" · 按住左鍵";
+   }else{
+    grabInfo046.style.display="none";
+   }
+  }
+
+  grabInfo046.style.left=
+   clamp((pointer.x+1)*innerWidth/2+17,4,Math.max(4,innerWidth-200))+"px";
+  grabInfo046.style.top=
+   clamp((1-pointer.y)*innerHeight/2+18,4,Math.max(4,innerHeight-48))+"px";
+ }
+
+ function updateIrrigation046(step){
+  for(const f of farms){
+   const d=waterDistance(f.x,f.z);
+   if(d<18){
+    f.water=Math.min(1,f.water+
+     step*.0075*clamp((18-d)/15,0,1));
+   }
+  }
+ }
+
+ const oldGrowth046=refreshFarm;
+
+ function hideTakenCrops046(f){
+  if(!f.picked046)return;
+  for(const index of f.picked046){
+   f.stems.setMatrixAt(index,zero046);
+   f.ears.setMatrixAt(index,zero046);
+  }
+  f.stems.instanceMatrix.needsUpdate=true;
+  f.ears.instanceMatrix.needsUpdate=true;
+ }
+
+ function grabTreeIndexUpdate046(){
+  rebuildGrabIndex046();
+ }
+
+// DIVINITY_DIVINE_FORCE_047
+
+ const force047={
+  flight:null,
+  recoveries:[],
+  last:null,
+  vx:0,vz:0,
+  lastMove:0,
+  active:null,
+  rig:null,
+  clo

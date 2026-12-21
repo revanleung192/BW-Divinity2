@@ -1,0 +1,16 @@
+Function: tryStart
+File ID: tryStart
+Kind: FunctionDeclaration
+Lines: 27924-27934
+Parent: scheduleInstant059
+Bytes: 280
+Parts: 1
+
+Direct call names:
+.now
+.warn
+bootInstant059
+setTimeout
+worldReady059
+
+Possible callers by name:

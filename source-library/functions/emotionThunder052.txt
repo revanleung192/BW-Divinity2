@@ -1,0 +1,19 @@
+function emotionThunder052(a,before){
+  const r=emotion052.byAgent.get(a);
+  if(!r)return;
+
+  const damage=Math.max(0,before-a.health);
+  if(!Number.isFinite(damage)||damage<=0)return;
+
+  const scale=Math.min(1,damage/30);
+
+  r.counts.thunder++;
+
+  eventEmotion052(
+   r,"thunder",
+   "⚡ 神罰傷害了我・損失 "+
+    Math.round(damage*10)/10+" 點健康",
+   [-16,32,-22,0,18,8,-24,3].map(n=>n*scale),
+   true
+  );
+ }

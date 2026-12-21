@@ -1,0 +1,33 @@
+Function: renderOwnCivilization051A
+File ID: renderOwnCivilization051A
+Kind: FunctionDeclaration
+Lines: 11455-11542
+Parent: startDivinity
+Bytes: 3452
+Parts: 1
+
+Direct call names:
+.append
+.appendChild
+.createElement
+.filter
+.floor
+.forEach
+.get
+.insertAdjacentHTML
+.padStart
+.round
+String
+avg
+bar051
+food051
+get051
+hour051
+industryStats051C
+laborStats051B
+resourceText051C
+statsLogistics051A
+storageStats051D
+
+Possible callers by name:
+renderPanel051

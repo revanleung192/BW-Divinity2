@@ -1,0 +1,15 @@
+Function: quotaClearTemps056A
+File ID: quotaClearTemps056A
+Kind: FunctionDeclaration
+Lines: 33987-33995
+Parent: startDivinity
+Bytes: 210
+Parts: 1
+
+Direct call names:
+.delete
+.from
+
+Possible callers by name:
+quotaRestore056A
+quotaSet056A

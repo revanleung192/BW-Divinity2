@@ -1,0 +1,11 @@
+Function: anonymous_L2659
+File ID: anonymous_L2659
+Kind: ArrowFunctionExpression
+Lines: 2659-2659
+Parent: createWolf
+Bytes: 23
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

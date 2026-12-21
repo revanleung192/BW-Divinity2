@@ -1,0 +1,14 @@
+Function: fishOK049
+File ID: fishOK049
+Kind: FunctionDeclaration
+Lines: 7586-7589
+Parent: startDivinity
+Bytes: 109
+Parts: 1
+
+Direct call names:
+.abs
+terrain
+
+Possible callers by name:
+habitat049

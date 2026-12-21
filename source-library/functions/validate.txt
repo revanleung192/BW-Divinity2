@@ -1,0 +1,21 @@
+function validate(x,z,turn,ignore=null,full=true){
+  if(!domainCheck090)return {reason:"尚未辨認原生神力邊界，禁止放置"};
+  if(!ready())return {reason:"文明尚未準備完成"};
+  if(!Number.isFinite(x)||!Number.isFinite(z))return {reason:"找不到地面"};
+  const center=villageCenter053(0);
+  const angle=Math.atan2(center.x-x,center.z-z)+turn*Math.PI/2;
+  if(!footprint(x,z,angle))return {reason:"超出玩家神力範圍"};
+  for(const q of ui.queue){
+   if(q!==ignore&&Math.hypot(q.x-x,q.z-z)<7.5)
+     return {reason:"與待建住宅太接近"};
+  }
+  const plan=expansion053.plans[0];
+  if(plan&&plan.stage==="planned"&&
+     Math.hypot(plan.x-x,plan.z-z)<7.5)
+    return {reason:"與現有住宅工程重疊"};
+  const spot=inspectSite053(0,x,z,storePoints053(),angle);
+  if(!spot)return {reason:"此位置無法建造，請檢查地形、建築間距及出入口"};
+  if(full&&!accessibleSite053(0,spot))
+   return {reason:"沒有合適的村民通行路線"};
+  return {spot};
+ }

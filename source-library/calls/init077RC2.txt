@@ -1,0 +1,17 @@
+Function: init077RC2
+File ID: init077RC2
+Kind: FunctionDeclaration
+Lines: 25195-25293
+Parent: startDivinity
+Bytes: 4238
+Parts: 2
+
+Direct call names:
+.addEventListener
+.append
+.appendChild
+.createElement
+.querySelector
+
+Possible callers by name:
+anonymous_L25296

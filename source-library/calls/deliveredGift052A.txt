@@ -1,0 +1,17 @@
+Function: deliveredGift052A
+File ID: deliveredGift052A
+Kind: FunctionDeclaration
+Lines: 19796-19835
+Parent: startDivinity
+Bytes: 1044
+Parts: 1
+
+Direct call names:
+.delete
+.get
+.hypot
+.isFinite
+eventEmotion052
+
+Possible callers by name:
+manualDelivery051D

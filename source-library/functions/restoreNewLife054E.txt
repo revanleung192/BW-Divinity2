@@ -1,0 +1,30 @@
+function restoreNewLife054E(data){
+  const w=lifeWorld054E();
+  const g=getGeneration054B();
+
+  validateNewLife054E(
+   data,snapshotGenerations054B(),civ051.people
+  );
+
+  for(const m of w.models.values())w.root.remove(m.root);
+
+  w.models.clear();
+  w.opened.clear();
+  w.children=[];
+  w.pregnancies=[];
+  w.lastBirth.clear();
+  w.history=[];
+  w.next=1;
+  w.timer=0;
+  w.clock=0;
+  w.error="";
+  w.lastDay=g.day;
+
+  if(!data)return;
+
+  w.next=data.next;
+  w.children=data.children.map(c=>({...c}));
+  w.pregnancies=data.pregnancies.map(p=>({...p}));
+  w.lastBirth=new Map(data.lastBirth);
+  w.history=data.history.map(e=>({...e}));
+ }

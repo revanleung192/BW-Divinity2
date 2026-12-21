@@ -1,0 +1,11 @@
+Function: anonymous_L18656
+File ID: anonymous_L18656
+Kind: ArrowFunctionExpression
+Lines: 18656-18656
+Parent: renderVillage051G6
+Bytes: 17
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

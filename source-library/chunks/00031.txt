@@ -1,0 +1,148 @@
+false;
+
+  if(h.type==="crop"){
+   return !blocked(p.x,p.z,.14);
+  }
+
+  const radius=h.type==="human"?h.agent.radius:
+   h.obstacle?h.obstacle.r:.16;
+
+  if(blocked(p.x,p.z,radius+.06))return false;
+
+  for(const a of agents){
+   if(a.grabbed046)continue;
+   if(Math.hypot(a.x-p.x,a.z-p.z)<a.radius+radius+.12)return false;
+  }
+
+  if((h.type==="rock"||h.type==="tree")&&
+     (insideFarm(p.x,p.z,radius)||
+      bridgeNear048(p.x,p.z,radius)))return false;
+
+  for(const [dx,dz] of [[radius,0],[-radius,0],[0,radius],[0,-radius]]){
+   const otherY=terrain(p.x+dx,p.z+dz);
+   if(otherY<.43||Math.abs(otherY-y)>1.1)return false;
+  }
+
+  if(h.type==="human"&&
+     clearance[indexOf(p.x,p.z)]<radius+.15)return false;
+
+  return true;
+ }
+
+ function startGrab046(item,e){
+     if(item){
+      const point070=grabPosition070(item);
+      if(!point070){
+       notify("無法確認物件位置");
+       return false;
+      }
+      if(!inside070(point070.x,point070.z)){
+       notify("超出神力影響範圍");
+       return false;
+      }
+     }
+   
+if(item?.type==="human"&&item.agent?.sleeping051G3){
+     return false;
+    }
+
+if(item&&item.type==="wildlife049"){
+     return grabWild049(item,e);
+    }
+
+  if(!item||grab046.held)return false;
+  if(item.type==="beast"||item.type==="building")return false;
+
+  const h={...item,original:null,proxy:null,parts:[]};
+
+  if(h.type==="human"){
+   const a=h.agent;
+     if(a.leisure051G5){
+      const rLeisureGrab051G5=leisure051G5.byAgent.get(a);
+      if(rLeisureGrab051G5)cancelLeisure051G5(rLeisureGrab051G5);
+     }
+   h.x=a.x;h.z=a.z;
+   h.original=a.g.position.clone();
+   a.grabbed046=true;
+   a.path=[];a.target=null;
+   a.wait=0;
+   h.proxy=a.g;
+  }else if(h.type==="crop"){
+   const f=h.farm;
+   const index=h.cropIndex;
+   if(f.growth<.12){
+    notify("🌱 幼苗太小，暫時無法拿取");
+    return false;
+   }
+   if(!f.picked046)f.picked046=new Set();
+   if(f.picked046.has(index))return false;
+   const cell=f.cells[index];
+   h.x=f.x+cell.x;
+   h.z=f.z+cell.z;
+   h.proxy=new THREE.Group();
+   scene.add(h.proxy);
+   for(const batch of [f.stems,f.ears]){
+    const m=getInstance046(batch,index);
+    const pos=new THREE.Vector3();
+    const q=new THREE.Quaternion();
+    const s=new THREE.Vector3();
+    m.decompose(pos,q,s);
+    const clone=new THREE.Mesh(batch.geometry,batch.material.clone());
+    clone.position.set(pos.x-cell.x,pos.y,pos.z-cell.z);
+    clone.quaternion.copy(q);
+    clone.scale.copy(s);
+    h.proxy.add(clone);
+    h.parts.push({batch,index,matrix:m});
+    batch.setMatrixAt(index,zero046);
+    batch.instanceMatrix.needsUpdate=true;
+   }
+   f.picked046.add(index);
+   h.proxy.position.set(h.x,terrain(h.x,h.z),h.z);
+  }else{
+   h.proxy=new THREE.Group();
+   scene.add(h.proxy);
+   const y=terrain(h.x,h.z);
+   h.proxy.position.set(h.x,y,h.z);
+   for(const part of h.instances){
+    const m=getInstance046(part.batch,part.index);
+    const pos=new THREE.Vector3();
+    const q=new THREE.Quaternion();
+    const s=new THREE.Vector3();
+    m.decompose(pos,q,s);
+    const clone=new THREE.Mesh(part.batch.geometry,part.batch.material);
+    clone.position.set(pos.x-h.x,pos.y-y,pos.z-h.z);
+    clone.quaternion.copy(q);
+    clone.scale.copy(s);
+    clone.castShadow=part.batch.castShadow;
+    clone.receiveShadow=true;
+    h.proxy.add(clone);
+    h.parts.push({...part,matrix:m});
+    part.batch.setMatrixAt(part.index,zero046);
+    invalidate046(part.batch);
+   }
+   if(h.obstacle){
+    removeObstacle046(h.obstacle);
+    navigation046();
+   }
+  }
+
+  h.originalY=terrain(h.x,h.z);
+  grab046.held=h;
+emotionGrab052(h);
+  grab046.pointerId=e.pointerId;
+
+  canvas.setPointerCapture(e.pointerId);
+  handPress=.35;
+  notify("🖐️ 已拿起"+h.label+" · 放開左鍵放下");
+  return true;
+ }
+
+ const looseCrops046=[];
+
+ function endGrab046(cancel=false,e=null,landing047=null){
+if(grab046.held?.type==="wildlife049"){
+     const wildHeld049=grab046.held;
+     if(e){
+      updatePointer(e);
+      prepareRay046(e);
+     }e

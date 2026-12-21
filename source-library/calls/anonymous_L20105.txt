@@ -1,0 +1,12 @@
+Function: anonymous_L20105
+File ID: anonymous_L20105
+Kind: ArrowFunctionExpression
+Lines: 20105-20107
+Parent: originalMemories052B
+Bytes: 72
+Parts: 1
+
+Direct call names:
+.abs
+
+Possible callers by name:

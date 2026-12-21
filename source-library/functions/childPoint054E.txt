@@ -1,0 +1,6 @@
+function childPoint054E(home,angle,distance){
+  return {
+   x:home.x+Math.sin(angle)*distance,
+   z:home.z+Math.cos(angle)*distance
+  };
+ }

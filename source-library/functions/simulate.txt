@@ -1,0 +1,33 @@
+function simulate(limit,budget){
+  if(bg.running||bg.failed||paused())return;
+  bg.running=true;
+  const start=performance.now();
+  try{
+   let count=0;
+   while(bg.debt>=.05-1e-8&&count<limit){
+    if(paused()){
+     bg.debt=0;
+     break;
+    }
+    bg.debt=Math.max(0,bg.debt-.05);
+    bg.active=true;
+    try{
+     animate(performance.now(),.05);
+    }finally{
+     bg.active=false;
+    }
+    bg.steps++;
+    bg.simulated+=.05;
+    count++;
+    if(performance.now()-start>=budget)break;
+   }
+  }catch(e){
+   bg.failed=true;
+   bg.debt=0;
+   stopTimer();
+   console.error("DIVINITY 096 HF1 background simulation",e);
+  }finally{
+   bg.active=false;
+   bg.running=false;
+  }
+ }

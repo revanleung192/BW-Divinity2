@@ -1,0 +1,14 @@
+Function: toggleTimber051G1
+File ID: toggleTimber051G1
+Kind: FunctionDeclaration
+Lines: 14881-14885
+Parent: startDivinity
+Bytes: 149
+Parts: 1
+
+Direct call names:
+renderTimber051G1
+
+Possible callers by name:
+anonymous_L14896
+onclick__9

@@ -1,0 +1,18 @@
+Function: obstacleHit047
+File ID: obstacleHit047
+Kind: FunctionDeclaration
+Lines: 6450-6488
+Parent: startDivinity
+Bytes: 868
+Parts: 1
+
+Direct call names:
+.hypot
+.max
+emotionCollision052
+nearby
+particles
+terrain
+
+Possible callers by name:
+stepFlight047

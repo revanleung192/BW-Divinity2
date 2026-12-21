@@ -1,0 +1,55 @@
+function renderTimber051G1(){
+  const body=document.getElementById("timberBody051G1");
+  body.replaceChildren();
+
+  function line(label,value){
+   const row=document.createElement("div");
+   row.style.cssText="display:flex;justify-content:space-between;gap:9px;margin:5px 0";
+   const a=document.createElement("span");
+   const b=document.createElement("span");
+   a.textContent=label;b.textContent=String(value);
+   b.style.color="#edd4a1";row.append(a,b);body.appendChild(row);
+  }
+
+  const cut=Array.from(timber051G1.cut.values()).filter(v=>v.tribe===0);
+  const active=Array.from(timber051G1.active.values()).filter(a=>a.tribe===0);
+  const logs=looseCrops046.filter(item=>
+   item.wood051B&&owner051A(item)===0
+  );
+
+  line("🪓 我方伐木工",
+   civ051.people.filter(p=>p.tribe===0&&p.job===1).length+" 人");
+  line("🌲 正在砍伐",active.length+" 棵");
+  line("🪵 我方樹樁",cut.length+" 個");
+  line("📦 地面木材",logs.length+" 根");
+  line("🏛️ 倉庫木材",civ051.stocks[0].wood+" 根");
+  line("生產庫存目標","80 根");
+
+  for(const a of active){
+   const name=a.phase==="chop"?"揮斧":
+    a.phase==="fall"?"樹木倒下":"分割木材";
+   line("目前工作",name);
+   line("砍伐進度",a.hits+" / "+a.total);
+   line("預計木材",a.yield+" 根");
+
+   const bar=document.createElement("div");
+   bar.style.cssText="height:6px;border-radius:6px;overflow:hidden;background:#081d14";
+   const fill=document.createElement("div");
+   fill.style.cssText="height:100%;background:#a6ce86;width:"+
+    100*a.hits/a.total+"%";
+   bar.appendChild(fill);body.appendChild(bar);
+  }
+
+  if(!active.length){
+   line("狀態",timber051G1.enabled?"等待伐木工作":"特效已停用");
+  }
+
+  if(timber051G1.error){
+   const warning=document.createElement("div");
+   warning.style.color="#edb08d";
+   warning.textContent="整合提示："+timber051G1.error;
+   body.appendChild(warning);
+  }
+ 
+renderForest051G2();
+}

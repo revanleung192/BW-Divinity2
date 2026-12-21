@@ -1,0 +1,16 @@
+Function: capacity072
+File ID: capacity072
+Kind: FunctionDeclaration
+Lines: 1595-1600
+Parent: startDivinity
+Bytes: 172
+Parts: 1
+
+Direct call names:
+.floor
+.isFinite
+Error
+
+Possible callers by name:
+ecoTree072
+startDivinity

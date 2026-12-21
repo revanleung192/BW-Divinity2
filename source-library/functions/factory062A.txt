@@ -1,0 +1,22 @@
+function factory062A(tribe){
+ let r=village062A.factories[tribe];
+ if(r&&r.root){
+  if(!r.root.parent)scene.add(r.root);
+  return r;
+ }
+ const p=getLot062A(tribe,"factory");
+ if(!p)throw Error("未能配置建築廠乾土地皮");
+ const anchor={
+  x:p.x,z:p.z,tribe,
+  angle:p.yaw,wood:0,stone:0,
+  initial062A:true
+ };
+ r=makeFactory057(anchor,tribe,p);
+ if(!r||!r.root)throw Error("建築廠模型建立失敗");
+ r.root.name="V062a 初始常設建築廠";
+ fixed062A(r.root);
+ for(const m of r.logs||[])m.visible=false;
+ for(const m of r.stones||[])m.visible=false;
+ village062A.factories[tribe]=r;
+ return r;
+}

@@ -1,0 +1,23 @@
+Function: familyPanel079
+File ID: familyPanel079
+Kind: FunctionDeclaration
+Lines: 24978-25029
+Parent: startDivinity
+Bytes: 2254
+Parts: 1
+
+Direct call names:
+.add
+.filter
+.isFinite
+.isInteger
+.min
+childAge054E
+date
+getGeneration054B
+housingDemand053
+lifeRecord054B
+lifeWorld054E
+
+Possible callers by name:
+housingPanel078D4

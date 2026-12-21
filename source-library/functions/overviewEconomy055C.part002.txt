@@ -1,0 +1,44 @@
+y){
+   const p=civ051.people.find(p=>p.id===r.id);
+
+   if(p){
+    info(workers,
+     lifeName054B(p)+" → "+jobs051[r.job].name+
+     "\n開始："+dateLife054B(r.day)
+    );
+   }
+  }
+
+  if(!temporary.length)info(workers,"目前沒有臨時調配人員。");
+
+  const recommended=jobDemand055C(0);
+
+  info(workers,recommended<0?
+   "目前沒有額外支援需求。":
+   "建議支援："+jobs051[recommended].name,"#e6c98f");
+
+  root.appendChild(workers);
+
+  const history=fold("📜 每日經濟歷史","history");
+  const signed=n=>(n>0?"+":"")+Number(n.toFixed(2));
+
+  for(const day of e.history[0].slice().reverse()){
+   info(history,
+    dateLife054B(day.day)+
+    "\n🌾 糧食淨變化："+signed(day.food)+
+    "\n🪵 木材淨變化："+signed(day.wood)+
+    
+    "\n家庭供餐："+day.served+"　未能供餐："+day.missed
+   );
+  }
+
+  if(!e.history[0].length){
+   info(history,"等待下一個午夜建立經濟結餘。");
+  }
+
+  root.appendChild(history);
+
+  if(e.error)info(root,"經濟系統提示："+e.error,"#eeac8a");
+
+  nodes.push(root);
+ }

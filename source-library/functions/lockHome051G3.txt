@@ -1,0 +1,8 @@
+function lockHome051G3(p){
+  const r=homeRecord051G3(p);
+  if(!r)return false;
+
+  if(r.inside||r.mode==="return"||r.mode==="outdoor")return true;
+
+  return currentNight051G3(r);
+ }

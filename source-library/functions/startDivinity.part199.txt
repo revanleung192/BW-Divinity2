@@ -1,0 +1,210 @@
+;
+
+   if(Math.hypot(a.x-p.x,a.z-p.z)<.40)continue;
+   if(!safeSegment054E(a,p))continue;
+
+   let occupied=false;
+
+   for(const other of lifeWorld054E().models.values()){
+    if(other===m||!other.root.visible)continue;
+    const q=other.root.position;
+
+    if(Math.hypot(q.x-p.x,q.z-p.z)<.55){
+     occupied=true;
+     break;
+    }
+   }
+
+   if(!occupied)return p;
+  }
+
+  return null;
+ }
+
+ function updateChild054E(c,m,h,dt,hour){
+  const night=hour<5||hour>=19;
+
+  if(!h||night){
+   m.root.visible=false;
+   m.active=false;
+   m.target=null;
+   m.activity=h?"在住宅內休息":"等待家庭住所";
+   return;
+  }
+
+  if(!m.active||m.home!==h.key){
+   const p=entrance054E(h,c);
+
+   if(!p){
+    m.root.visible=false;
+    m.activity="等待安全住宅入口";
+    return;
+   }
+
+   m.root.position.set(p.x,terrain(p.x,p.z),p.z);
+   m.home=h.key;
+   m.active=true;
+   m.root.visible=true;
+   m.target=null;
+   m.wait=1+Math.random()*3;
+  }
+
+  const pos=m.root.position;
+  const w=lifeWorld054E();
+
+  if(m.index===0){
+   m.body.position.y=.015*Math.sin(w.clock*2.3+m.phase);
+   m.activity="在住宅附近休息";
+   m.root.rotation.y=h.angle;
+   return;
+  }
+
+  const noon=hour>=12&&hour<14;
+  const evening=hour>=17;
+
+  if(noon){
+   m.target=null;
+   m.activity="午間休息";
+   m.wait=1;
+  }
+
+  if(!m.target&&!noon){
+   m.wait-=dt;
+
+   if(m.wait<=0){
+    if(evening){
+     const door=entrance054E(h,c);
+
+     if(door&&safeSegment054E(pos,door))m.target=door;
+    }else{
+     m.target=childTarget054E(h,m,c);
+    }
+
+    m.wait=1.5+Math.random()*4;
+   }
+  }
+
+  let moving=false;
+
+  if(m.target){
+   const dx=m.target.x-pos.x;
+   const dz=m.target.z-pos.z;
+   const d=Math.hypot(dx,dz);
+
+   if(d<.09){
+    m.target=null;
+   }else{
+    const speed=[0,.60,.84,1.03,1.12][m.index]*speedEconomy055C(c);
+    const step=Math.min(d,speed*dt);
+
+    const next={
+     x:pos.x+dx/d*step,
+     z:pos.z+dz/d*step
+    };
+
+    if(childSafe054E(next.x,next.z)&&
+       Math.abs(terrain(next.x,next.z)-pos.y)<.22){
+
+     pos.x=next.x;
+     pos.z=next.z;
+     pos.y=terrain(pos.x,pos.z);
+
+     m.root.rotation.y=Math.atan2(dx,dz);
+
+     moving=true;
+     m.phase+=dt*(m.index===1?8:6);
+    }else{
+     m.target=null;
+    }
+   }
+  }
+
+  const swing=moving?Math.sin(m.phase)*.42:0;
+
+  m.limbs[0].rotation.x=swing;
+  m.limbs[1].rotation.x=-swing;
+  m.arms[0].rotation.x=-swing*.75;
+  m.arms[1].rotation.x=swing*.75;
+
+  m.body.position.y=moving?
+   Math.abs(Math.sin(m.phase))*.026:0;
+
+  if(!noon){
+   m.activity=evening?"返回住宅附近":
+    m.index===4?"成年，等待職業登記":
+    m.index===3?"觀察及學習生活技能":
+    moving?"在住宅附近玩耍":"休息及觀察";
+  }
+ }
+
+ function updateNewLife054E(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     !home051G3.ready||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const g=getGeneration054B();
+  if(!g.ready)return;
+
+  const w=lifeWorld054E();
+
+  try{
+      adultUpdate056B(dt);
+const step=Math.min(.15,dt);
+
+   w.clock+=step;
+   w.timer+=step;
+
+   if(w.lastDay===null)w.lastDay=g.day;
+
+   if(g.day>w.lastDay){
+    const previous=w.lastDay;
+    w.lastDay=g.day;
+
+    for(let day=previous+1;day<=g.day;day++){
+     processNewDay054E(day);
+    }
+   }
+
+   if(w.timer>=3){
+    w.timer=0;
+    syncFamilyHomes054E();
+   }
+
+   const hour=hour051();
+
+   for(const c of w.children){
+    const age=childAge054E(c);
+    const index=childIndex054E(age);
+
+    let m=w.models.get(c.id);
+
+    if(!m||m.index!==index){
+     if(m)w.root.remove(m.root);
+
+     m=buildChild054E(c,index);
+     w.models.set(c.id,m);
+    }
+
+    const home=home051G3.houses.find(h=>
+     h.key===c.home&&h.tribe===c.tribe
+    );
+
+    updateChild054E(c,m,home,step,hour);
+   }
+
+  }catch(e){
+   const msg=String(e.message||e);
+
+   if(w.error!==msg)console.warn("DIVINITY New Life",e);
+   w.error=msg;
+  }
+ }
+
+ function snapshotNewLife054E(){
+  const w=lifeWorld054E();
+
+  return {
+   version:1,
+   next:w.next,
+   ch

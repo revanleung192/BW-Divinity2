@@ -1,0 +1,8 @@
+function point061(q){
+ if(!q)return null;
+ for(const p of [q,q.position,q.root&&q.root.position,
+  q.group&&q.group.position,q.mesh&&q.mesh.position]){
+  if(p&&Number.isFinite(p.x)&&Number.isFinite(p.z))return p;
+ }
+ return null;
+}

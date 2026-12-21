@@ -1,0 +1,13 @@
+Function: block051D
+File ID: block051D
+Kind: FunctionDeclaration
+Lines: 10335-10337
+Parent: startDivinity
+Bytes: 95
+Parts: 1
+
+Direct call names:
+mesh051A
+
+Possible callers by name:
+createGreatStore051D

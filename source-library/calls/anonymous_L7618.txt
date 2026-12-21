@@ -1,0 +1,12 @@
+Function: anonymous_L7618
+File ID: anonymous_L7618
+Kind: ArrowFunctionExpression
+Lines: 7618-7619
+Parent: spawn049
+Bytes: 53
+Parts: 1
+
+Direct call names:
+.floor
+
+Possible callers by name:

@@ -1,0 +1,115 @@
+function updateChild054E(c,m,h,dt,hour){
+  const night=hour<5||hour>=19;
+
+  if(!h||night){
+   m.root.visible=false;
+   m.active=false;
+   m.target=null;
+   m.activity=h?"在住宅內休息":"等待家庭住所";
+   return;
+  }
+
+  if(!m.active||m.home!==h.key){
+   const p=entrance054E(h,c);
+
+   if(!p){
+    m.root.visible=false;
+    m.activity="等待安全住宅入口";
+    return;
+   }
+
+   m.root.position.set(p.x,terrain(p.x,p.z),p.z);
+   m.home=h.key;
+   m.active=true;
+   m.root.visible=true;
+   m.target=null;
+   m.wait=1+Math.random()*3;
+  }
+
+  const pos=m.root.position;
+  const w=lifeWorld054E();
+
+  if(m.index===0){
+   m.body.position.y=.015*Math.sin(w.clock*2.3+m.phase);
+   m.activity="在住宅附近休息";
+   m.root.rotation.y=h.angle;
+   return;
+  }
+
+  const noon=hour>=12&&hour<14;
+  const evening=hour>=17;
+
+  if(noon){
+   m.target=null;
+   m.activity="午間休息";
+   m.wait=1;
+  }
+
+  if(!m.target&&!noon){
+   m.wait-=dt;
+
+   if(m.wait<=0){
+    if(evening){
+     const door=entrance054E(h,c);
+
+     if(door&&safeSegment054E(pos,door))m.target=door;
+    }else{
+     m.target=childTarget054E(h,m,c);
+    }
+
+    m.wait=1.5+Math.random()*4;
+   }
+  }
+
+  let moving=false;
+
+  if(m.target){
+   const dx=m.target.x-pos.x;
+   const dz=m.target.z-pos.z;
+   const d=Math.hypot(dx,dz);
+
+   if(d<.09){
+    m.target=null;
+   }else{
+    const speed=[0,.60,.84,1.03,1.12][m.index]*speedEconomy055C(c);
+    const step=Math.min(d,speed*dt);
+
+    const next={
+     x:pos.x+dx/d*step,
+     z:pos.z+dz/d*step
+    };
+
+    if(childSafe054E(next.x,next.z)&&
+       Math.abs(terrain(next.x,next.z)-pos.y)<.22){
+
+     pos.x=next.x;
+     pos.z=next.z;
+     pos.y=terrain(pos.x,pos.z);
+
+     m.root.rotation.y=Math.atan2(dx,dz);
+
+     moving=true;
+     m.phase+=dt*(m.index===1?8:6);
+    }else{
+     m.target=null;
+    }
+   }
+  }
+
+  const swing=moving?Math.sin(m.phase)*.42:0;
+
+  m.limbs[0].rotation.x=swing;
+  m.limbs[1].rotation.x=-swing;
+  m.arms[0].rotation.x=-swing*.75;
+  m.arms[1].rotation.x=swing*.75;
+
+  m.body.position.y=moving?
+   Math.abs(Math.sin(m.phase))*.026:0;
+
+  if(!noon){
+   m.activity=evening?"返回住宅附近":
+    m.index===4?"成年，等待職業登記":
+    m.index===3?"觀察及學習生活技能":
+    moving?"在住宅附近玩耍":"休息及觀察";
+  }
+ }

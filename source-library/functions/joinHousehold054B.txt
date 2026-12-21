@@ -1,0 +1,52 @@
+function joinHousehold054B(p,q,family){
+  const a=homeRecord051G3(p),b=homeRecord051G3(q);
+
+  if(!a||!b||!householdReady054B(a)||
+     !householdReady054B(b))return;
+
+  if(a.house&&a.house===b.house)return;
+
+  const available=home051G3.houses.filter(h=>{
+   if(h.tribe!==p.tribe)return false;
+
+   const need=(a.house===h?0:1)+(b.house===h?0:1);
+
+   return freeBed054H(h)>=need;
+  });
+
+  available.sort((u,v)=>{
+   const rank=h=>(h===a.house||h===b.house)?0:1;
+
+   return rank(u)-rank(v)||
+    u.residents.length-v.residents.length;
+  });
+
+  const target=available[0];
+
+  if(!target)return;
+
+  if(a.house&&!a.house.residents.includes(a))return;
+  if(b.house&&!b.house.residents.includes(b))return;
+  if(a.house!==target&&target.residents.includes(a))return;
+  if(b.house!==target&&target.residents.includes(b))return;
+
+  for(const r of [a,b]){
+   if(r.house===target)continue;
+
+   if(r.house){
+    const index=r.house.residents.indexOf(r);
+    r.house.residents.splice(index,1);
+   }
+
+   r.house=target;
+   target.residents.push(r);
+  }
+
+  eventLife054B(
+   p.tribe,
+   "🏠 家庭 "+family+" 搬入住宅 "+target.number+"。",
+   [p,q],true
+  );
+
+  updateLights051G3(true);
+ }

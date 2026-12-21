@@ -1,0 +1,15 @@
+Function: collect061
+File ID: collect061
+Kind: FunctionDeclaration
+Lines: 27993-28002
+Parent: startDivinity
+Bytes: 270
+Parts: 1
+
+Direct call names:
+.push
+.values
+point061
+
+Possible callers by name:
+obstacles061

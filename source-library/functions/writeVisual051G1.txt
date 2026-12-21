@@ -1,0 +1,24 @@
+function writeVisual051G1(part,x,z,transform){
+  const batch=part.batch;
+
+  if(part.index<0||part.index>=batch.count)return;
+
+  batch.getMatrixAt(part.index,mRead051G1);
+
+  const e=mRead051G1.elements;
+  if(Math.hypot(e[12]-x,e[14]-z)>.03)return;
+
+  renderBackup051G1.push({
+   batch,index:part.index,matrix:mRead051G1.clone()
+  });
+
+  if(transform){
+   mOut051G1.multiplyMatrices(transform,mRead051G1);
+  }else{
+   mOut051G1.copy(hidden051G1);
+   mOut051G1.setPosition(e[12],e[13],e[14]);
+  }
+
+  batch.setMatrixAt(part.index,mOut051G1);
+  modifiedBatches051G1.add(batch);
+ }

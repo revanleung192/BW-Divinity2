@@ -1,0 +1,13 @@
+Function: deliveryText051C
+File ID: deliveryText051C
+Kind: FunctionDeclaration
+Lines: 12813-12818
+Parent: startDivinity
+Bytes: 201
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+manualDelivery051D
+updateWorker051A

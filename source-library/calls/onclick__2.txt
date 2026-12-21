@@ -1,0 +1,12 @@
+Function: onclick
+File ID: onclick__2
+Kind: ArrowFunctionExpression
+Lines: 4796-4796
+Parent: startDivinity
+Bytes: 14
+Parts: 1
+
+Direct call names:
+save
+
+Possible callers by name:

@@ -1,0 +1,10 @@
+function harvestTimber051G1(p,task,drop){
+  try{
+   if(startTimber051G1(p,task,drop))return;
+  }catch(e){
+   timber051G1.error=String(e.message||e);
+   console.warn("Timberfall fallback",e);
+  }
+
+  makeLog051B(drop.x,drop.z);
+ }

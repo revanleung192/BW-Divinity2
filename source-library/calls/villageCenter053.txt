@@ -1,0 +1,26 @@
+Function: villageCenter053
+File ID: villageCenter053
+Kind: FunctionDeclaration
+Lines: 22963-22971
+Parent: startDivinity
+Bytes: 184
+Parts: 1
+
+Direct call names:
+.isFinite
+Error
+
+Possible callers by name:
+accessibleSite053
+anonymous_L24289
+beginScan053
+createBuild053B
+drawMarker053
+inspectSite053
+overviewExpansion053
+renderSettlement074
+restoreExpansion053
+scanRadius074
+siteScore074
+updatePreview
+validate

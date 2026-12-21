@@ -1,0 +1,18 @@
+Function: scores055D
+File ID: scores055D
+Kind: FunctionDeclaration
+Lines: 33822-33857
+Parent: startDivinity
+Bytes: 1106
+Parts: 1
+
+Direct call names:
+.min
+.sort
+add
+trend055D
+
+Possible callers by name:
+adaptivePanel055D
+adjustWork055C
+jobDemand055C

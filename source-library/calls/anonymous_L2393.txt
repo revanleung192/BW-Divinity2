@@ -1,0 +1,14 @@
+Function: anonymous_L2393
+File ID: anonymous_L2393
+Kind: ArrowFunctionExpression
+Lines: 2393-2404
+Parent: update
+Bytes: 499
+Parts: 1
+
+Direct call names:
+.cos
+.max
+.sin
+
+Possible callers by name:

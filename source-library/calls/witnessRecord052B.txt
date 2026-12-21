@@ -1,0 +1,20 @@
+Function: witnessRecord052B
+File ID: witnessRecord052B
+Kind: FunctionDeclaration
+Lines: 20379-20386
+Parent: startDivinity
+Bytes: 160
+Parts: 1
+
+Direct call names:
+.get
+.set
+
+Possible callers by name:
+adultPromote056B
+anonymous_L20679
+anonymous_L20761
+chatWitness052B
+publishWitness052B
+receiveWitness052B
+uiMemories052A

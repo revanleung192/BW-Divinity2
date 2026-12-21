@@ -1,0 +1,3 @@
+function invariant050(ok,message){
+  if(!ok)throw Error(message);
+ }

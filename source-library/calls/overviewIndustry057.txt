@@ -1,0 +1,26 @@
+Function: overviewIndustry057
+File ID: overviewIndustry057
+Kind: FunctionDeclaration
+Lines: 27119-27177
+Parent: startDivinity
+Bytes: 2228
+Parts: 1
+
+Direct call names:
+.ceil
+.filter
+.from
+.max
+.min
+.push
+.round
+.values
+Number
+String
+line
+text
+uiMeter052A
+uiNode052A
+
+Possible callers by name:
+overviewBuild053B

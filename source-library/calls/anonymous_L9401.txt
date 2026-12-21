@@ -1,0 +1,11 @@
+Function: anonymous_L9401
+File ID: anonymous_L9401
+Kind: ArrowFunctionExpression
+Lines: 9401-9401
+Parent: startDivinity
+Bytes: 22
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

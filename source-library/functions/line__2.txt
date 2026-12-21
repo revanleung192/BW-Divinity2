@@ -1,0 +1,9 @@
+function line(label,value){
+   const row=document.createElement("div");
+   row.style.cssText="display:flex;justify-content:space-between;gap:8px;margin:5px 0";
+   const a=document.createElement("span");
+   const b=document.createElement("span");
+   a.textContent=label;b.textContent=String(value);
+   b.style.color="#e6d7a7";
+   row.append(a,b);body.appendChild(row);
+  }

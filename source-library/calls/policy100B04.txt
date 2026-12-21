@@ -1,0 +1,12 @@
+Function: policy100B04
+File ID: policy100B04
+Kind: FunctionExpression
+Lines: 25867-25873
+Parent: divinity100B04
+Bytes: 205
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:

@@ -1,0 +1,12 @@
+Function: constructor
+File ID: constructor__3
+Kind: FunctionExpression
+Lines: 2565-2571
+Parent: startDivinity
+Bytes: 145
+Parts: 1
+
+Direct call names:
+.sync
+
+Possible callers by name:

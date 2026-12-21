@@ -1,0 +1,8 @@
+rget?.tagName||''))return;
+  if(e.code==='F2'){
+   e.preventDefault();
+   try{toggle()}catch(error){warn(error)}
+  }
+ });
+ return {block,tick,reset,readB05(){return {reserve,paused}},writeB05(d){reserve=d.reserve;paused=d.paused;if(open)refresh()},refreshB05(){if(open)refresh()}};
+}

@@ -1,0 +1,18 @@
+Function: bar
+File ID: bar
+Kind: FunctionDeclaration
+Lines: 18214-18224
+Parent: renderLeisure051G5
+Bytes: 391
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+.max
+.min
+
+Possible callers by name:
+anonymous_L19414
+renderEmotions052
+renderLeisure051G5

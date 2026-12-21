@@ -1,0 +1,10 @@
+function householdReady054B(r){
+  const a=r?.p?.agent;
+
+  return !!(r&&a&&!r.inside&&!r.hold&&
+   r.mode==="day"&&!a.grabbed046&&
+   !a.recovering047&&!a.sleeping051G3&&
+   !a.construction053A&&!a.praying052C&&
+   !a.reaction052A&&!unavailable051G3(a)&&
+   !hasTask051G3(r.p));
+ }

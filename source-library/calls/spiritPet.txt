@@ -1,0 +1,14 @@
+Function: spiritPet
+File ID: spiritPet
+Kind: FunctionDeclaration
+Lines: 4292-4296
+Parent: startDivinity
+Bytes: 143
+Parts: 1
+
+Direct call names:
+.max
+.min
+
+Possible callers by name:
+anonymous_L3728

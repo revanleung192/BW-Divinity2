@@ -1,0 +1,16 @@
+Function: inStore051D
+File ID: inStore051D
+Kind: FunctionDeclaration
+Lines: 10645-10651
+Parent: startDivinity
+Bytes: 207
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:
+anonymous_L10739
+anonymous_L17818
+diningPoint051G4
+manualDelivery051D

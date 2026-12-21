@@ -1,0 +1,15 @@
+Function: planningMaterial053
+File ID: planningMaterial053
+Kind: FunctionDeclaration
+Lines: 22907-22922
+Parent: startDivinity
+Bytes: 355
+Parts: 1
+
+Direct call names:
+.get
+.has
+.set
+
+Possible callers by name:
+item

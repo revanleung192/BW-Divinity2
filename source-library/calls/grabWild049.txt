@@ -1,0 +1,15 @@
+Function: grabWild049
+File ID: grabWild049
+Kind: FunctionDeclaration
+Lines: 7963-7986
+Parent: startDivinity
+Bytes: 484
+Parts: 1
+
+Direct call names:
+.clone
+.setPointerCapture
+notify
+
+Possible callers by name:
+startGrab046

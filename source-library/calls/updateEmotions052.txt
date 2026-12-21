@@ -1,0 +1,21 @@
+Function: updateEmotions052
+File ID: updateEmotions052
+Kind: FunctionDeclaration
+Lines: 19152-19201
+Parent: startDivinity
+Bytes: 1100
+Parts: 1
+
+Direct call names:
+.isFinite
+.some
+.values
+.warn
+Number
+String
+hour051
+simulateEmotion052
+syncEmotion052
+
+Possible callers by name:
+animate

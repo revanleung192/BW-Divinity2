@@ -1,0 +1,23 @@
+Function: showPopulationTest056BP1
+File ID: showPopulationTest056BP1
+Kind: FunctionDeclaration
+Lines: 30805-30866
+Parent: startDivinity
+Bytes: 2749
+Parts: 1
+
+Direct call names:
+.addEventListener
+.append
+.appendChild
+.createElement
+.focus
+.getElementById
+.join
+.remove
+button
+populationTest056BP1
+
+Possible callers by name:
+anonymous_L30881
+onclick__19

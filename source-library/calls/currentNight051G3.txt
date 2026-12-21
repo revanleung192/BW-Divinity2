@@ -1,0 +1,16 @@
+Function: currentNight051G3
+File ID: currentNight051G3
+Kind: FunctionDeclaration
+Lines: 15564-15566
+Parent: startDivinity
+Bytes: 78
+Parts: 1
+
+Direct call names:
+hour051
+
+Possible callers by name:
+allocateHomes051G3
+lockHome051G3
+mealNight051G4
+updateHome051G3

@@ -1,0 +1,5 @@
+()=>{
+     w.newsMode=true;
+     w.newsPage=0;
+     renderLife051G();
+    }

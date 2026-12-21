@@ -1,0 +1,12 @@
+function centerVillage059(tribe){
+ const options=[];
+ if(typeof labor051B!=="undefined"&&labor051B.warehouses)
+  options.push(labor051B.warehouses[tribe]);
+ if(typeof logistics051A!=="undefined"&&logistics051A.depots)
+  options.push(logistics051A.depots[tribe]);
+ if(typeof storage051D!=="undefined"&&storage051D.sites)
+  options.push(storage051D.sites[tribe]);
+ if(typeof villages051!=="undefined")
+  options.push(villages051[tribe]);
+ return options.find(v=>v&&Number.isFinite(v.x)&&Number.isFinite(v.z))||null;
+}

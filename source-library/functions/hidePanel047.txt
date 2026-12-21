@@ -1,0 +1,4 @@
+function hidePanel047(){
+  powerPanel047.style.display="none";
+  guide047.visible=false;
+ }

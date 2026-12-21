@@ -1,0 +1,28 @@
+Function: updateTimber051G1
+File ID: updateTimber051G1
+Kind: FunctionDeclaration
+Lines: 14530-14614
+Parent: startDivinity
+Bytes: 1878
+Parts: 1
+
+Direct call names:
+.delete
+.from
+.get
+.has
+.includes
+.isFinite
+.min
+.remove
+.sin
+.values
+busyTree051G1
+effects051G1
+finishTimber051G1
+releaseTimber051G1
+renderTimber051G1
+treeKey051B
+
+Possible callers by name:
+animate

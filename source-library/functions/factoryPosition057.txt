@@ -1,0 +1,9 @@
+function factoryPosition057(site,tribe){
+    try{
+     return plot061(tribe,"factory");
+    }catch(e){
+     console.warn("DIVINITY 061 factory",e);
+     village061.errors[tribe].set("factory",String(e.message||e));
+     return null;
+    }
+   }

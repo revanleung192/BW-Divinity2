@@ -1,0 +1,49 @@
+function finishWild049(h,p,cancel){
+  const a=h.animal;
+  let target=null;
+
+  if(!cancel&&p){
+   target=nearestHabitat049(a,p.x,p.z);
+  }
+
+  if(!target)target={x:h.x,z:h.z};
+
+  a.x=target.x;a.z=target.z;
+  a.homeX=a.x;a.homeZ=a.z;
+  a.held=false;a.air=false;
+  a.mode="flee";
+  a.panic=cancel?0:2.1;
+  a.timer=.8;
+  a.heading+=Math.PI*.6;
+  a.speed=0;
+  a.g.rotation.set(0,a.heading,0);
+
+  const ground=terrain(a.x,a.z);
+  const y=a.kind==="fish"?Math.max(-.32,ground+.15):
+   a.kind==="bird"?Math.max(.1,ground)+.5:ground;
+
+  a.g.position.set(a.x,y,a.z);
+
+  if(cancel&&h.original){
+   a.g.position.copy(h.original);
+  }
+
+  grab046.held=null;
+  grab046.hover=null;
+  grabInfo046.style.display="none";
+
+  const id=grab046.pointerId;
+  grab046.pointerId=null;
+  if(id!==null&&canvas.hasPointerCapture(id)){
+   canvas.releasePointerCapture(id);
+  }
+
+  if(cancel){
+   notify("已取消搬運，"+a.def.name+"返回原位");
+  }else if(a.kind==="fish"&&p&&
+    Math.hypot(a.x-p.x,a.z-p.z)>1.2){
+   notify("🐟 魚已返回合適水域");
+  }else{
+   notify(a.def.icon+" 已放下"+a.def.name);
+  }
+ }

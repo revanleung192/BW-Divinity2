@@ -1,0 +1,5 @@
+(arm,i)=>{
+   const s=i===0?1:-1;
+   arm.rotation.x=-s*stride*.39-.14-(resting?.24:0);
+   arm.rotation.z=-s*(.065+.025*Math.sin(time*2));
+  }

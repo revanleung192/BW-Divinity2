@@ -1,0 +1,17 @@
+Function: object048
+File ID: object048
+Kind: FunctionDeclaration
+Lines: 6688-6696
+Parent: startDivinity
+Bytes: 251
+Parts: 1
+
+Direct call names:
+.add
+.set
+material048
+
+Possible callers by name:
+box048
+makeFall048
+makeFlower048

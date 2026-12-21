@@ -1,0 +1,6 @@
+function section(title){
+   const el=document.createElement("div");
+   el.style.cssText="border-top:1px solid #a9c39b44;margin:14px 0 9px;padding-top:10px;color:#ecd6a4;font-weight:bold;font-size:14px";
+   el.textContent=title;
+   summary.appendChild(el);
+  }

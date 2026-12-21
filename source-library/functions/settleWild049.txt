@@ -1,0 +1,16 @@
+function settleWild049(f){
+  const h=f.h;
+  const a=h.animal;
+  force047.flight=null;
+  a.air=false;
+
+  finishWild049(h,{x:f.position.x,z:f.position.z},false);
+
+  const y=a.g.position.y;
+  particles(a.x,y+.14,a.z,
+   a.kind==="fish"?0x9bdce6:0xc2a483,10);
+
+  a.panic=3.5;
+  a.mode="flee";
+  a.timer=.45;
+ }

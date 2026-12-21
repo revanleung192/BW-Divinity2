@@ -1,0 +1,15 @@
+function clearLine051A(x,z,tx,tz){
+  const distance=Math.hypot(tx-x,tz-z);
+  const steps=Math.max(1,Math.ceil(distance/.32));
+  let last=terrain(x,z);
+
+  for(let i=1;i<=steps;i++){
+   const k=i/steps;
+   const xx=x+(tx-x)*k,zz=z+(tz-z)*k;
+   if(!walkable051A(xx,zz,.25))return false;
+   const y=terrain(xx,zz);
+   if(Math.abs(y-last)>.42)return false;
+   last=y;
+  }
+  return true;
+ }

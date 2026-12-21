@@ -1,0 +1,19 @@
+Function: updateHearts054B
+File ID: updateHearts054B
+Kind: FunctionDeclaration
+Lines: 30579-30600
+Parent: startDivinity
+Bytes: 453
+Parts: 1
+
+Direct call names:
+.dispose
+.min
+.remove
+.setScalar
+.sin
+.splice
+getGeneration054B
+
+Possible callers by name:
+updateGenerations054B

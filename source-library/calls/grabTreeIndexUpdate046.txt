@@ -1,0 +1,13 @@
+Function: grabTreeIndexUpdate046
+File ID: grabTreeIndexUpdate046
+Kind: FunctionDeclaration
+Lines: 5962-5964
+Parent: startDivinity
+Bytes: 62
+Parts: 1
+
+Direct call names:
+rebuildGrabIndex046
+
+Possible callers by name:
+cast

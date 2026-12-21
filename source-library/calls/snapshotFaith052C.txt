@@ -1,0 +1,15 @@
+Function: snapshotFaith052C
+File ID: snapshotFaith052C
+Kind: FunctionDeclaration
+Lines: 21605-21628
+Parent: startDivinity
+Bytes: 446
+Parts: 1
+
+Direct call names:
+.map
+snapshotSacred052D
+syncDayFaith052C
+
+Possible callers by name:
+snapshotEmotions052

@@ -1,0 +1,20 @@
+Function: validateHome051G3
+File ID: validateHome051G3
+Kind: FunctionDeclaration
+Lines: 16057-16094
+Parent: startDivinity
+Bytes: 884
+Parts: 1
+
+Direct call names:
+.add
+.get
+.has
+.isArray
+.set
+.test
+Error
+
+Possible callers by name:
+restoreHome051G3
+validateCiv051

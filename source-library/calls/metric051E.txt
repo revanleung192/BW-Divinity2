@@ -1,0 +1,21 @@
+Function: metric051E
+File ID: metric051E
+Kind: FunctionDeclaration
+Lines: 13348-13383
+Parent: startDivinity
+Bytes: 848
+Parts: 1
+
+Direct call names:
+.charAt
+.isFinite
+.max
+.min
+.push
+.slice
+.toUpperCase
+Number
+
+Possible callers by name:
+rate051E
+renderGrowth051E

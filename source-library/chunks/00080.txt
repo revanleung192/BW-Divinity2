@@ -1,0 +1,181 @@
+ine){
+   industryRoot051C.remove(t.line);
+   t.line.geometry.dispose();
+   t.line.material.dispose();
+   t.line=null;
+  }
+  if(t.float){
+   industryRoot051C.remove(t.float);
+   t.float=null;
+  }
+ }
+
+ function finishIndustry051C(p){
+  const t=industry051C.workers.get(p);
+  if(!t)return;
+
+  disposeFishing051C(t);
+  industry051C.claims.delete(t.key);
+  industry051C.workers.delete(p);
+
+  const a=p.agent;
+  a.path=[];
+  a.target=null;
+  a.wait=.22;
+  a.g.rotation.x=t.rotation.x;
+  a.g.rotation.z=t.rotation.z;
+ }
+
+ function fishingVisual051C(p,t){
+  const a=p.agent;
+  const water=t.site.water;
+  const equip=labor051B.equipment.get(p);
+
+  if(!t.line){
+   const geom=new THREE.BufferGeometry();
+   geom.setAttribute("position",new THREE.BufferAttribute(
+    new Float32Array(9),3
+   ));
+   t.line=new THREE.Line(geom,new THREE.LineBasicMaterial({
+    color:0xe3e4cf,transparent:true,opacity:.83
+   }));
+   t.line.frustumCulled=false;
+   industryRoot051C.add(t.line);
+
+   t.float=rock051C(industryRoot051C,
+    water.x,.11,water.z,.075,.11,.075,0xe65842);
+  }
+
+  const tip=new THREE.Vector3(.026,1.14,.02);
+
+  if(equip){
+   equip.tool.localToWorld(tip);
+  }else{
+   tip.set(a.x,a.g.position.y+p.height,a.z);
+  }
+
+  const y=.105+.045*Math.sin(t.work*3.7);
+
+  t.float.position.set(water.x,y,water.z);
+
+  const array=t.line.geometry.attributes.position.array;
+
+  array[0]=tip.x;array[1]=tip.y;array[2]=tip.z;
+  array[3]=(tip.x+water.x)*.5;
+  array[4]=(tip.y+y)*.5-.18;
+  array[5]=(tip.z+water.z)*.5;
+  array[6]=water.x;array[7]=y;array[8]=water.z;
+
+  t.line.geometry.attributes.position.needsUpdate=true;
+ }
+
+ function updateIndustryWorker051C(p,t,dt){
+  const a=p.agent;
+  const mine=t.kind==="stone";
+     if(t.wfMain&&(
+      p.tribe!==t.wfTribe||p.job!==(mine?2:3)||
+      (mine?industry051C.mines[p.tribe]:industry051C.shores[p.tribe])!==t.wfMain||
+      (mine&&industry051C.reserves[p.tribe]<=0)
+     )){
+      finishIndustry051C(p);return;
+     }
+
+  if(a.grabbed046||a.recovering047||
+     Number.isFinite(a.health)&&a.health<=0){
+   finishIndustry051C(p);
+   return;
+  }
+
+  t.elapsed+=dt;
+
+  if(t.elapsed>95){
+   finishIndustry051C(p);
+   return;
+  }
+
+  const dx=t.site.x-a.x,dz=t.site.z-a.z;
+  const distance=Math.hypot(dx,dz);
+
+  if(t.phase==="travel"&&distance<=t.reach+.08){
+   t.phase="work";
+   t.path=[];
+  }
+
+  if(t.phase==="travel"){
+   p.activity=mine?"前往山中礦洞":"前往水岸";
+
+   if(!t.path.length){
+    finishIndustry051C(p);
+    return;
+   }
+
+   const next=t.path[0];
+   const vx=next.x-a.x,vz=next.z-a.z;
+   const len=Math.hypot(vx,vz);
+
+   if(len<.06){
+    t.path.shift();return;
+   }
+
+   const amount=Math.min(len,1.81*Math.min(dt,.09));
+   const x=a.x+vx/len*amount,z=a.z+vz/len*amount;
+
+   if(!walkable051A(x,z,.24)||
+      Math.abs(terrain(x,z)-terrain(a.x,a.z))>.46){
+    finishIndustry051C(p);return;
+   }
+
+   const occupied=agents.some(b=>{
+    if(b===a||b.grabbed046||b.sleeping051G3)return false;
+    const before=Math.hypot(b.x-a.x,b.z-a.z);
+    const after=Math.hypot(b.x-x,b.z-z);
+    return after<.43&&after<before;
+   });
+
+   if(occupied){
+    t.blocked+=dt;
+    if(t.blocked>2.3){wfRemember(wfIndustryFailures,p,t.key);finishIndustry051C(p);}
+    return;
+   }
+
+   t.blocked=0;
+   a.x=x;a.z=z;
+   a.g.position.set(x,terrain(x,z),z);
+   a.g.rotation.y=Math.atan2(vx,vz);
+
+   if(len<=amount+.06)t.path.shift();
+   return;
+  }
+
+  if(distance>t.reach+.55){
+   finishIndustry051C(p);return;
+  }
+
+  t.work+=dt;
+  t.effect+=dt;
+
+  const goal=mine?
+   {x:t.site.entranceX,z:t.site.entranceZ}:t.site.water;
+
+  a.g.rotation.y=Math.atan2(goal.x-a.x,goal.z-a.z);
+
+  const equip=labor051B.equipment.get(p);
+
+  if(mine){
+   p.activity="正在礦洞採礦";
+
+   const wave=Math.sin(t.work*5.1);
+   a.g.rotation.x=.11+.13*wave;
+
+   if(equip){
+    equip.root.quaternion.copy(a.g.getWorldQuaternion(
+     new THREE.Quaternion()
+    ));
+    equip.tool.rotation.x=.42+wave*.95;
+    equip.tool.rotation.z=-.32+wave*.36;
+   }
+
+   if(t.effect>1.18){
+    t.effect=0;
+
+    if(type

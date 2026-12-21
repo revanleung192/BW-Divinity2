@@ -1,0 +1,144 @@
+;border-left:3px solid "+
+    (n.hops?"#77abc3":"#c8a266")+
+    ";margin:9px 0;border-radius:6px;font-size:12px;line-height:1.7"
+   );
+
+   const hh=String(Math.floor(n.time.minute/60)).padStart(2,"0");
+   const mm=String(n.time.minute%60).padStart(2,"0");
+
+   box.appendChild(uiNode052A("div",
+    "font-weight:bold;color:#ead4a0",
+    n.hops?"💬 聽聞消息":"👁️ 親眼目擊"
+   ));
+
+   box.appendChild(uiNode052A("div",
+    "font-size:11px;color:#9cbca3",
+    (n.time.relative?"情緒紀元 ":"遊戲日序 ")+
+    n.time.day+" · "+hh+":"+mm
+   ));
+
+   box.appendChild(uiNode052A("div",
+    "color:#e6e6d0;overflow-wrap:anywhere;margin:4px 0",
+    n.text
+   ));
+
+   if(n.hops){
+    box.appendChild(uiNode052A("div",
+     "font-size:11px;color:#9dbed1",
+     "消息轉述層級："+n.hops
+    ));
+   }
+
+   const changes=n.changes.map((value,i)=>
+    value?emotion052.labels[i]+(value>0?"+":"")+value:""
+   ).filter(Boolean).join(" · ");
+
+   box.appendChild(uiNode052A("div",
+    "font-size:11px;color:#9bcab5",changes
+   ));
+
+   parent.appendChild(box);
+  }
+
+  const nav=uiNode052A("div",
+   "display:grid;grid-template-columns:38px 1fr 38px;align-items:center;gap:6px;text-align:center;margin-top:12px"
+  );
+
+  const prev=uiButton052A("◀",()=>{
+   w.newsPage=Math.max(0,w.newsPage-1);
+   renderLife051G();
+  });
+
+  const next=uiButton052A("▶",()=>{
+   w.newsPage=Math.min(pages-1,w.newsPage+1);
+   renderLife051G();
+  });
+
+  prev.disabled=w.newsPage===0;
+  next.disabled=w.newsPage>=pages-1;
+  prev.style.opacity=prev.disabled?".35":"1";
+  next.style.opacity=next.disabled?".35":"1";
+
+  nav.append(
+   prev,
+   uiNode052A("span","font-size:12px;color:#ead3a0",
+    (w.newsPage+1)+" / "+pages),
+   next
+  );
+
+  parent.appendChild(nav);
+
+  if(w.error){
+   parent.appendChild(uiNode052A("div",
+    "font-size:11px;color:#efb18e;margin-top:10px",
+    "目擊系統提示："+w.error
+   ));
+  }
+ }
+
+ function setupHotbar052B(){
+  if(document.getElementById("divinity-hotbar-052b"))return;
+
+  const definitions=[
+   ["N","自然"],["T","森林"],["B","動物"],
+   ["K","神獸"],["P","文明"],["L","村民"],["M","存檔"]
+  ];
+
+  const nodes=Array.from(document.querySelectorAll("div,span,p,small,section"));
+
+  const original=nodes.filter(el=>{
+   const s=(el.textContent||"").replace(/\s/g,"");
+   return s.length<65&&
+    /N自然/.test(s)&&/B動物/.test(s)&&
+    /P文明/.test(s)&&/M存檔/.test(s);
+  }).sort((a,b)=>a.textContent.length-b.textContent.length)[0];
+
+  const bar=document.createElement("div");
+  bar.id="divinity-hotbar-052b";
+  bar.setAttribute("aria-label","遊戲功能快捷欄");
+
+  bar.style.cssText=
+   "display:flex;align-items:center;justify-content:center;"+
+   "flex-wrap:wrap;gap:3px;padding:5px 7px;"+
+   "background:#142832ed;border:1px solid #8da5a044;"+
+   "border-radius:11px;box-sizing:border-box;"+
+   "box-shadow:0 3px 10px #0003;pointer-events:auto;"+
+   "user-select:none;white-space:nowrap;"+
+   "font-family:Microsoft JhengHei,sans-serif;"+
+   "width:max-content;max-width:calc(100vw - 18px);"+
+   "touch-action:manipulation;";
+
+  const buttons=new Map();
+  const tracked=witness052B.active;
+
+  function visible(el){
+   if(!el||!el.isConnected||!el.getClientRects().length)return false;
+   const style=getComputedStyle(el);
+   return style.visibility!=="hidden"&&style.display!=="none"&&
+    Number(style.opacity)!==0;
+  }
+
+  function panels(){
+   const list=new Set();
+
+   for(const el of document.querySelectorAll(
+    "aside,section,dialog,[role=dialog],div[id],div[class]"
+   )){
+    if(el===bar||bar.contains(el)||el.contains(bar))continue;
+    if(!visible(el))continue;
+
+    const rect=el.getBoundingClientRect();
+    if(rect.width<125||rect.height<75)continue;
+
+    if(rect.width>innerWidth*.95&&rect.height>innerHeight*.95)continue;
+    if(el.querySelector("canvas")&&rect.width>innerWidth*.8)continue;
+
+    list.add(el);
+   }
+
+   return list;
+  }
+
+  function paint(){
+   for(const [key,b] of buttons){
+    let active=visible(tracked

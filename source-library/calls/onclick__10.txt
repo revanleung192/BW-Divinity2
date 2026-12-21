@@ -1,0 +1,13 @@
+Function: onclick
+File ID: onclick__10
+Kind: ArrowFunctionExpression
+Lines: 24016-24016
+Parent: prepare
+Bytes: 48
+Parts: 1
+
+Direct call names:
+closePlacement
+startPlacement
+
+Possible callers by name:

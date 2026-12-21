@@ -1,0 +1,2 @@
+item=>
+   item.wood051B&&owner051A(item)===0

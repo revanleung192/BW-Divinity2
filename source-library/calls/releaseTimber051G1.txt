@@ -1,0 +1,17 @@
+Function: releaseTimber051G1
+File ID: releaseTimber051G1
+Kind: FunctionDeclaration
+Lines: 14460-14463
+Parent: startDivinity
+Bytes: 117
+Parts: 1
+
+Direct call names:
+.delete
+.remove
+
+Possible callers by name:
+finishTimber051G1
+onBeforeRender
+restoreTimber051G1
+updateTimber051G1

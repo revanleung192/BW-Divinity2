@@ -1,0 +1,22 @@
+Function: refreshPanel061
+File ID: refreshPanel061
+Kind: FunctionDeclaration
+Lines: 28215-28281
+Parent: startDivinity
+Bytes: 2621
+Parts: 1
+
+Direct call names:
+.addEventListener
+.append
+.createElement
+.get
+.join
+.push
+.toFixed
+point061
+
+Possible callers by name:
+next
+onclick__16
+onclick__17

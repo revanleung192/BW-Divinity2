@@ -1,0 +1,24 @@
+Function: leisureAvailable051G5
+File ID: leisureAvailable051G5
+Kind: FunctionDeclaration
+Lines: 17427-17449
+Parent: startDivinity
+Bytes: 611
+Parts: 1
+
+Direct call names:
+.has
+.isFinite
+homeRecord051G3
+hour051
+leisureHours051G5
+mealBusy051G4
+mealNight051G4
+
+Possible callers by name:
+chooseLeisure051G5
+startChat051G5
+updateChat051G5
+updateLeisure051G5
+updateSolo051G5
+updateVisit052D

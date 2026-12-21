@@ -1,0 +1,13 @@
+Function: anonymous_L9198
+File ID: anonymous_L9198
+Kind: ArrowFunctionExpression
+Lines: 9198-9201
+Parent: anonymous_L9197
+Bytes: 115
+Parts: 1
+
+Direct call names:
+exportWorld050
+status050
+
+Possible callers by name:

@@ -1,0 +1,17 @@
+Function: summary050
+File ID: summary050
+Kind: FunctionDeclaration
+Lines: 9125-9138
+Parent: startDivinity
+Bytes: 488
+Parts: 1
+
+Direct call names:
+.floor
+.padStart
+.round
+Number
+String
+
+Possible callers by name:
+refreshSlots050

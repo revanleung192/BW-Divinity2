@@ -1,0 +1,18 @@
+Function: onclick
+File ID: onclick__12
+Kind: ArrowFunctionExpression
+Lines: 25444-25453
+Parent: mount
+Bytes: 257
+Parts: 1
+
+Direct call names:
+.readB05
+.refreshB05
+.stopPropagation
+.warn
+.writeB05
+divinity100B04
+refresh
+
+Possible callers by name:

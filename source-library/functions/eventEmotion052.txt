@@ -1,0 +1,34 @@
+function eventEmotion052(r,kind,text,delta,important=false,cooldown=0){
+  if(!r)return false;
+
+  const now=emotion052.clock;
+  const old=r.cooldown[kind];
+
+  if(cooldown>0&&Number.isFinite(old)&&now-old<cooldown)return false;
+
+  if(cooldown>0)r.cooldown[kind]=now;
+
+  const changes=[];
+
+  for(let i=0;i<8;i++){
+   const before=r.values[i];
+   const value=clampEmotion052(before+(Number(delta[i])||0));
+
+   changes.push(Math.round((value-before)*10)/10);
+   r.values[i]=value;
+  }
+
+  const list=important?r.important:r.daily;
+
+  list.unshift({
+   ...emotionTime052(),
+   kind,
+   text:String(text).slice(0,180),
+   changes
+  });
+
+  list.length=Math.min(list.length,important?12:24);
+try{eventIcon052A(r,kind)}catch(e){console.warn("Reaction icon",e)}
+publishWitness052B(r,kind,delta);
+  return true;
+ }

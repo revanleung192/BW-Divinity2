@@ -1,0 +1,97 @@
+);
+  w.draft=d.counts.slice();
+  persist077RC2();
+ w.message="已切換及保存自動就業模式。";
+ }else if(op==="manual"){
+  if(!w.editing){
+   w.draft=w.manual?w.targets.slice():d.counts.slice();
+  }
+  w.editing=true;
+  w.message="手動模式：先減少一項職業，再增加另一項職業。";
+ }else if(op==="reset"){
+  w.draft=d.counts.slice();
+  w.message="已按目前職業人數重設。";
+ }else if(op==="apply"){
+  const total=w.draft.reduce((a,b)=>a+b,0);
+  if(total>d.capacity)return;
+  w.targets=w.draft.slice();
+  w.manual=true;
+  w.editing=true;
+  w.next=0;
+  persist077RC2();
+  w.message=d.eligible.length?
+   "已確認目標，等待合資格村民完成目前活動。":
+   "已確認目標，但未找到合資格成人，未執行轉職。";
+ }else if(b.dataset.i!==undefined&&w.editing){
+  const i=Number(b.dataset.i),delta=Number(b.dataset.d);
+  if(!Number.isInteger(i)||i<0||i>5||![-1,1].includes(delta))return;
+  const total=w.draft.reduce((a,b)=>a+b,0);
+  if(w.draft[i]+delta<0)return;
+  if(delta>0&&total>=d.capacity)return;
+  w.draft[i]+=delta;
+  w.message="目標已修改，請按確認調配。";
+ }
+ draw077RC2();
+}
+
+
+
+
+function init077RC2(){
+ const w=workforce077RC2;
+ if(w.panel||!document.body)return;
+ const style=document.createElement("style");
+ style.textContent=
+  '#wf077Panel{position:fixed;right:14px;top:78px;'+
+  'width:min(355px,94vw);max-height:79vh;overflow:auto;'+
+  'background:#10292bf7;border:1px solid #bd9d69;'+
+  'border-radius:14px;padding:15px;z-index:810;'+
+  'box-shadow:0 15px 40px #0008;color:#d9e6dc;'+
+  'font:13px/1.75 Microsoft JhengHei,sans-serif;pointer-events:auto}'+
+  '#wf077Panel button,#wf077Open{cursor:pointer;padding:7px 10px;'+
+  'border:1px solid #789b76;background:#284a41;color:#e6e5cc;'+
+  'border-radius:7px;font:13px Microsoft JhengHei,sans-serif}'+
+  '#wf077Panel button:disabled{opacity:.3;cursor:not-allowed}'+
+  '#wf077Panel button:hover:not(:disabled),#wf077Open:hover{filter:brightness(1.2)}'+
+  '#wf077Panel .wf077card{background:#0a2025;padding:10px;'+
+  'margin:9px 0;border:1px solid #718d7144;border-radius:9px}'+
+  '#wf077Panel .wf077row{display:flex;gap:6px;margin:8px 0}'+
+  '#wf077Panel .wf077row button{flex:1}'+
+  '#wf077Panel .wf077job{display:grid;grid-template-columns:1fr 38px 32px 38px 32px;'+
+  'align-items:center;gap:4px;border-bottom:1px solid #8aa47c33;padding:7px 0;text-align:center}'+
+  '#wf077Panel .wf077job span:first-child{text-align:left}'+
+  '#wf077Panel .wf077job button{padding:6px 0}'+
+  '#wf077Panel strong{color:#e9cd95}'+
+  '#wf077Panel .wf077active{border-color:#deb96a;background:#4a613d}'+
+  '#wf077Panel .wf077gold{background:#ddbf84;color:#17332f;font-weight:bold}'+
+  '#wf077Open{position:fixed;top:76px;right:18px;z-index:809;'+
+  'pointer-events:auto;background:#173c38ed;color:#f0d49b;'+
+  'border-color:#b49358;padding:9px 14px}';
+ document.head.appendChild(style);
+ const button=document.createElement("button");
+ button.id="wf077Open";
+ button.textContent="👥 職業調配";
+ const panel=document.createElement("div");
+ panel.id="wf077Panel";
+ panel.style.display="none";
+ panel.innerHTML=
+  '<div style="display:flex;justify-content:space-between;align-items:center">'+
+  '<strong style="font-size:17px">🏛️ 我的文明 · 職業調配</strong>'+
+  '<button data-op="close">×</button></div>'+
+  '<div style="font-size:10px;color:#99b9ae;letter-spacing:2px">DIVINITY 0.7.7 RC3</div>'+
+  '<div id="wf077Body"></div>';
+ document.body.append(button,panel);
+ w.panel=panel;
+ panel.addEventListener("click",click077RC3,true);
+ w.body=panel.querySelector("#wf077Body");
+ const toggle=()=>{
+  panel.style.display=panel.style.display==="none"?"block":"none";
+  button.style.display=panel.style.display==="none"?"block":"none";
+  if(panel.style.display==="block"){
+   if(!w.ready)load077RC2();
+   draw077RC2();
+  }
+ };
+ button.onclick=e=>{e.stopPropagation();toggle();};
+ for(const element of [button,panel]){
+  for(const event of ["wheel","pointerdown"

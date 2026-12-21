@@ -1,0 +1,18 @@
+function showSettlement074(){
+ let panel=document.getElementById("settlementPanel074");
+ if(!panel){
+  panel=document.createElement("div");
+  panel.id="settlementPanel074";
+  panel.style.cssText="display:none;position:fixed;"+
+   "right:18px;top:88px;max-height:72vh;overflow:auto;"+
+   "pointer-events:auto;width:min(315px,90vw);z-index:205;"+
+   "background:#0c2527f2;border:1px solid #b8a16c99;"+
+   "border-radius:14px;padding:16px;"+
+   "font:13px/1.9 Microsoft JhengHei,sans-serif;"+
+   "color:#c3e6ca;white-space:pre-wrap;"+
+   "box-shadow:0 12px 36px #0007";
+  document.body.appendChild(panel);
+ }
+ panel.style.display=panel.style.display==="none"?"block":"none";
+ if(panel.style.display==="block")renderSettlement074();
+}

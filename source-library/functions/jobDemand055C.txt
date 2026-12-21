@@ -1,0 +1,5 @@
+function jobDemand055C(tribe){
+  const s=economicStats055C(tribe);
+  const rows=scores055D(tribe,s);
+  return rows.length?rows[0].job:-1;
+}

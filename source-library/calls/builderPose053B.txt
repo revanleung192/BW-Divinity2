@@ -1,0 +1,12 @@
+Function: builderPose053B
+File ID: builderPose053B
+Kind: FunctionDeclaration
+Lines: 28658-28672
+Parent: startDivinity
+Bytes: 306
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+humanAnimation051G6

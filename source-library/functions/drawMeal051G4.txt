@@ -1,0 +1,40 @@
+function drawMeal051G4(r){
+  if(r?.held){removeMealModel051G4(r);return;} /* warehouse095 */
+
+  if(!r.held||!r.kind)return;
+
+  const p=r.p,a=p.agent;
+
+  if(!r.model)r.model=foodModel051G4(r.kind);
+
+  const g=r.model;
+
+  g.visible=a.g.visible&&!a.grabbed046&&!a.recovering047&&
+   !a.sleeping051G3;
+
+  if(!g.visible)return;
+
+  const h=Number.isFinite(p.height)?
+   Math.max(.65,Math.min(2.1,p.height)):1.1;
+
+  const angle=a.g.rotation.y;
+  const sin=Math.sin(angle),cos=Math.cos(angle);
+
+  const bite=r.mode==="eat"?
+   Math.pow(Math.max(0,Math.sin(r.eatTime*4.8)),2):0;
+
+  const reach=.26-.09*bite;
+  const side=.13;
+  const y=terrain(a.x,a.z)+h*(.52+.29*bite);
+
+  g.position.set(
+   a.x+sin*reach+cos*side,
+   y,
+   a.z+cos*reach-sin*side
+  );
+
+  g.rotation.set(.15+.42*bite,angle,.05*Math.sin(r.clock*3));
+
+  const size=Math.max(.7,Math.min(1.15,h));
+  g.scale.setScalar(size);
+ }

@@ -1,0 +1,6 @@
+function(...args){
+  undoTreeDisplay051G1();
+  if(typeof originalAfterTimber051G1==="function"){
+   originalAfterTimber051G1.apply(this,args);
+  }
+ }

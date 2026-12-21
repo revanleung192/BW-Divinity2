@@ -1,0 +1,1 @@
+(d){reserve=d.reserve;paused=d.paused;if(open)refresh()}

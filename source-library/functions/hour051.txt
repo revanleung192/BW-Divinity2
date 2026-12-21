@@ -1,0 +1,3 @@
+function hour051(){
+  return ((Number(state.time)%24)+24)%24;
+ }

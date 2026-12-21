@@ -1,0 +1,152 @@
+01e2af0);
+}
+#beast strong{color:#b8eaff}
+#beastLove{color:#f0c2d5}
+#beastPath{color:#b0d3da}
+@media(max-width:760px){
+ #mapPanel{transform:scale(.52)}
+ #beast{bottom:105px;transform:scale(.7)}
+ #stats{transform:scale(.65)}
+ #tools{bottom:8px;max-width:98vw;gap:4px}
+ #tools button{width:55px;height:65px;font-size:11px}
+ #settings{right:7px;top:8px}
+ #settings button{font-size:10px;padding:6px}
+ #hint{bottom:90px;font-size:10px}
+}
+</style>
+
+<style>
+#farmHint{
+ display:none;position:absolute;bottom:162px;
+ left:50%;transform:translateX(-50%);
+ white-space:nowrap;color:#f6df91;
+ font-size:13px;padding:10px 16px;
+ pointer-events:none;border-color:#aaa55b77
+}
+#farmCount{color:#d2cf80;font-size:11px}
+@media(max-width:700px){
+ #farmHint{font-size:10px;bottom:119px;
+  max-width:95vw;white-space:normal}
+}
+</style>
+<style>
+   #beast{width:218px;line-height:1.68}
+   #beastMood{color:#a1d6f3}
+   #beastEnergy{color:#efd797}
+   #beastJoy{color:#b5e9bb}
+   #beastLonely{color:#adc9e8}
+   @media(max-height:740px){
+    #beast{transform:scale(.76);transform-origin:left bottom}
+   }
+   </style><meta name="divinity-integrated-workforce" content="0.5.6c-integration">
+<meta name="divinity-construction-industry" content="0.5.7">
+<meta name="divinity-village-livestock" content="0.5.8">
+<meta name="divinity-instant-village" content="0.5.9">
+<meta name="divinity-village-restructure" content="0.6.1-dev">
+<meta name="divinity-initial-village" content="0.6.2a-dev">
+<meta name="divinity-world-expansion" content="0.7.0-dev">
+<meta name="divinity-living-influence" content="0.7.1-dev">
+<meta name="divinity-living-ecosystem" content="0.7.2-dev">
+<meta name="divinity-natural-landscape" content="0.7.3-dev">
+<meta name="divinity-living-settlement" content="0.7.4-dev">
+<meta name="divinity-resource-reform" content="0.7.5-dev">
+<meta name="divinity-workforce-077" content="0.7.7-rc2">
+<meta name="divinity-workforce-077-rc3" content="0.7.7-rc3">
+<meta name="divinity-078-dev3" content="workforce-candidate">
+<meta name="divinity-078-dev4" content="family-candidate">
+<meta name="divinity-079-hf2" content="generation-recovery-candidate">
+<meta name="divinity-081-dev" content="living-settlement-candidate">
+<meta name="divinity-090-native" content="native-housing-candidate">
+<meta name="divinity-091-construction" content="native-domain-candidate">
+<meta name="divinity-092-rapid" content="construction-candidate">
+<meta name="divinity-093-hf2" content="batch-delivery-candidate">
+<meta name="divinity-094-extended" content="construction-candidate">
+<meta name="divinity-095-warehouse" content="instant-meal-candidate">
+<meta name="divinity-096-living" content="HF1-background-candidate">
+<meta name="divinity-build04" content="100B04-candidate-HF1">
+<meta name="divinity-build05" content="100B05-candidate">
+<meta name="divinity-build06" content="100B06-traffic-candidate">
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<style>
+#loading{
+ background:
+ radial-gradient(
+ ellipse at center,
+ #24404b 0%,
+ #12232f 48%,
+ #080e17 100%
+ );
+}
+
+#loading h1{
+ font-family:Georgia,serif;
+ font-size:clamp(30px,6vw,64px);
+ letter-spacing:12px;
+ color:#f6d698;
+ text-shadow:0 0 40px #ffcb7044;
+}
+
+#loadCard{
+ width:min(420px,88vw);
+ text-align:left;
+ padding:24px;
+ background:#07141c65;
+ border:1px solid #c5a76d55;
+ border-radius:14px;
+ margin-top:18px;
+}
+
+.loadStep{
+ font-size:14px;
+ padding:8px 4px;
+ color:#778d96;
+}
+
+.loadStep.done{
+ color:#b7dfb0;
+}
+
+.loadStep.current{
+ color:#f6d796;
+}
+
+#loadTrack{
+ height:12px;
+ background:#0006;
+ border-radius:10px;
+ overflow:hidden;
+ margin-top:20px;
+}
+
+#loadProgress{
+ height:100%;
+ width:0%;
+ background:linear-gradient(
+  90deg,#866331,#f4ce79,#fff0ad
+ );
+ border-radius:10px;
+ transition:width .25s;
+}
+
+#loadPercent{
+ font:16px Georgia,serif;
+ margin-top:10px;
+ color:#ffd992;
+ text-align:center;
+}
+
+#loadingText{
+ font-size:12px!important;
+ letter-spacing:1px!important;
+ color:#b8c7ce;
+ max-width:480px;
+ line-height:1.8;
+}
+
+#loadTip{
+ color:#7795a2;
+ font-size:12px

@@ -1,0 +1,92 @@
+v>';
+ }catch(e){}
+
+ let work="";
+ try{
+  const cutters=d.all.filter(p=>p.job===1);
+  const fishers=d.all.filter(p=>p.job===3);
+  const active=cutters.filter(p=>labor051B.workers.has(p)).length;
+  const activities=cutters.concat(fishers).map(p=>
+   (p.job===1?"🪓 ":"🎣 ")+String(p.activity||"等待任務"));
+  work='<div class="wf077card"><b>🌲 實際工作情況</b>'+
+   '<div>執行伐木任務：'+active+" / "+cutters.length+'</div>'+
+   '<div id="wf077activities"></div></div>';
+  w.rc3Activities=activities;
+ }catch(e){w.rc3Activities=[];}
+
+ const rows=w.labels.map((label,i)=>
+  '<div class="wf077job"><span>'+label+'</span>'+
+  '<b>'+counts[i]+'</b>'+
+  '<button data-i="'+i+'" data-d="-1" '+
+   (disabled||target[i]<=0?"disabled":"")+'>−</button>'+
+  '<strong>'+target[i]+'</strong>'+
+  '<button data-i="'+i+'" data-d="1" '+
+   (disabled||remaining<=0?"disabled":"")+'>＋</button></div>'
+ ).join("");
+
+ w.body.innerHTML=
+  '<div class="wf077card"><b style="color:#9ad9ff">🔵 曙光文明</b>'+
+  '<div>基礎村民：'+d.all.length+'</div>'+
+  '<div>現任專職村民：'+d.assigned.length+'</div>'+
+  '<div>已確認成年資格：'+d.eligible.length+'</div>'+
+  '<div>年齡或資格未確認：'+d.unknown.length+'</div>'+
+  '<div>可加入工作的普通村民：'+d.freeAdults.length+'</div></div>'+
+  '<div class="wf077card"><b>📦 中央倉庫</b>'+
+  '<div>🪵 實際木材：'+res.wood+'</div>'+
+  '<div>地面木材：'+(res.groundWood??"未提供")+'</div>'+
+  '<div>🎣 累計漁獲：'+(res.fish??"未提供")+'</div>'+
+  '<div>地面漁獲：'+(res.groundFish??"未提供")+'</div></div>'+
+  '<div class="wf077row">'+
+  '<button data-op="auto" class="'+
+   (!w.editing&&!w.manual?"wf077active":"")+'">自動就業</button>'+
+  '<button data-op="manual" class="'+
+   (w.editing||w.manual?"wf077active":"")+'">手動調配</button></div>'+
+  '<div class="wf077job" style="font-size:11px;color:#a5c6bb">'+
+  '<span>職業</span><span>實際</span><span></span><span>目標</span><span></span></div>'+
+  rows+
+  '<div class="wf077card">已分配目標：'+used+" / "+d.capacity+
+  '<br>餘下可分配名額：'+Math.max(0,remaining)+
+  '<br><small style="color:#a3c4b8">容量包括現有專職及已確認的普通成年村民。</small></div>'+
+  '<div class="wf077row">'+
+  '<button data-op="reset" '+(disabled?"disabled":"")+'>按目前人數</button>'+
+  '<button data-op="apply" class="wf077gold" '+
+  (disabled||remaining<0?"disabled":"")+'>確認調配</button></div>'+
+  '<div class="wf077card" id="wf077msg" style="color:#d9dca7"></div>'+
+  work+build+
+  '<div style="font-size:11px;color:#9ebcb0;margin-top:12px">'+
+  'DEV 4 家庭發展候選版 · 未確認年齡的村民不會被強制轉職。'+
+  '原有經濟AI仍存在，請核對目標與實際工作是否一致。</div>';
+
+ w.body.querySelector("#wf077msg").textContent=(w.native078D3?"原生名冊："+w.nativeCount078D3+"人。":"原生名冊未有效返回。")+
+  w.message+" 本次轉職："+w.changed+" 人。";
+ const a=w.body.querySelector("#wf077activities");
+ if(a){
+  a.style.whiteSpace="pre-wrap";
+  a.textContent=(w.rc3Activities||[]).join("\n");
+ }
+ const previous078D4=w.body.querySelector("#housing078D4");
+if(previous078D4)previous078D4.remove();
+const familyPanel078D4=housingPanel078D4();
+if(familyPanel078D4){
+ const cards078D4=Array.from(w.body.querySelectorAll(".wf077card"));
+ const site078D4=cards078D4.find(c=>c.textContent.includes("工地木材"));
+ if(site078D4)site078D4.insertAdjacentHTML("beforebegin",familyPanel078D4);
+ else w.body.insertAdjacentHTML("beforeend",familyPanel078D4);
+}
+w.panel.scrollTop=scroll;
+}
+
+function click077RC3(e){
+ const w=workforce077RC2;
+ const b=e.target.closest("button");
+ if(!b||b.disabled)return;
+ const op=b.dataset.op;
+ if(op==="close")return;
+ e.preventDefault();
+ e.stopImmediatePropagation();
+ controls077RC3();
+ const d=capacity077RC3();
+ if(op==="auto"){
+  w.manual=false;
+  w.editing=false;
+  w.targets=d.counts.slice(

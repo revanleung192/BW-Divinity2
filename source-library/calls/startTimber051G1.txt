@@ -1,0 +1,28 @@
+Function: startTimber051G1
+File ID: startTimber051G1
+Kind: FunctionDeclaration
+Lines: 14393-14447
+Parent: startDivinity
+Bytes: 1234
+Parts: 1
+
+Direct call names:
+.atan2
+.has
+.hypot
+.includes
+.isFinite
+.normalize
+.set
+.some
+axe051G1
+busyTree051G1
+terrain
+timberHits051G1
+timberSize051G1
+timberYield051G1
+treeKey051B
+treeParts051G1
+
+Possible callers by name:
+harvestTimber051G1

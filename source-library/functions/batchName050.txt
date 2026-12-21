@@ -1,0 +1,6 @@
+function batchName050(batch){
+  for(const [name,b] of Object.entries(batches050)){
+   if(b===batch)return name;
+  }
+  return null;
+ }

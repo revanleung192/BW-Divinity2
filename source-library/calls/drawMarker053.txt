@@ -1,0 +1,28 @@
+Function: drawMarker053
+File ID: drawMarker053
+Kind: FunctionDeclaration
+Lines: 23151-23246
+Parent: startDivinity
+Bytes: 2279
+Parts: 1
+
+Direct call names:
+.abs
+.add
+.cos
+.isFinite
+.sin
+clearMarker053
+item
+villageCenter053
+
+Possible callers by name:
+anonymous_L24247
+anonymous_L26267
+anonymous_L26288
+dispatch
+hideConstructionMarker053C
+restoreSupply053A
+reviewExpansion053
+stepScan053
+syncSupplySite053A

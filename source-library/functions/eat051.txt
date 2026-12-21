@@ -1,0 +1,12 @@
+function eat051(p){
+  const food=food051(p.tribe);
+  if(food<1)return false;
+
+  if(p.tribe===0){
+   state.food=Math.max(0,food-1);
+  }else{
+   foodByFaction.enemy=Math.max(0,food-1);
+  }
+  p.hunger=Math.min(100,p.hunger+28);
+  return true;
+ }

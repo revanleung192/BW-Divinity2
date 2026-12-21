@@ -1,0 +1,16 @@
+Function: random048
+File ID: random048
+Kind: FunctionDeclaration
+Lines: 6661-6664
+Parent: startDivinity
+Bytes: 129
+Parts: 1
+
+Direct call names:
+.imul
+
+Possible callers by name:
+attemptSeed048
+makeFall048
+makeFlower048
+startDivinity

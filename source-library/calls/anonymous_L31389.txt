@@ -1,0 +1,13 @@
+Function: anonymous_L31389
+File ID: anonymous_L31389
+Kind: ArrowFunctionExpression
+Lines: 31389-31394
+Parent: overviewGenerations054B
+Bytes: 135
+Parts: 1
+
+Direct call names:
+.get
+homeRecord051G3
+
+Possible callers by name:

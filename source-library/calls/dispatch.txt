@@ -1,0 +1,30 @@
+Function: dispatch
+File ID: dispatch
+Kind: FunctionDeclaration
+Lines: 23895-23948
+Parent: installDivineHousing090
+Bytes: 1826
+Parts: 1
+
+Direct call names:
+.error
+.hypot
+.indexOf
+.some
+.splice
+.values
+Error
+String
+clearMarker053
+drawMarker053
+drawQueue
+lockedBuild053B
+ready
+releaseSite053A
+removeVisual
+say
+syncSupplySite053A
+validate
+
+Possible callers by name:
+tick

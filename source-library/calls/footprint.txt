@@ -1,0 +1,16 @@
+Function: footprint
+File ID: footprint
+Kind: FunctionDeclaration
+Lines: 23618-23642
+Parent: installDivineHousing090
+Bytes: 680
+Parts: 1
+
+Direct call names:
+.cos
+.isFinite
+.sin
+inside
+
+Possible callers by name:
+validate

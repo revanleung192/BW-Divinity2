@@ -1,0 +1,15 @@
+Function: refreshSettlement053D
+File ID: refreshSettlement053D
+Kind: FunctionDeclaration
+Lines: 30110-30119
+Parent: startDivinity
+Bytes: 175
+Parts: 1
+
+Direct call names:
+clearSettlement053D
+decorateSettlement053D
+queueRoads053D
+
+Possible callers by name:
+updateSettlement053D

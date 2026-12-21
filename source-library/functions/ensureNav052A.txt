@@ -1,0 +1,64 @@
+function ensureNav052A(){
+  const ui=influence052A;
+
+  if(ui.nav?.root.isConnected)return ui.nav;
+
+  const root=uiNode052A("div",
+   "position:sticky;top:0;z-index:5;background:#163226;padding:7px 0 9px;margin-bottom:8px;border-bottom:1px solid #b4c79644"
+  );
+
+  const tabs=uiNode052A("div",
+   "display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px"
+  );
+
+  const buttons=[];
+
+  ["總覽","生活","社交","情緒","記憶"].forEach((label,i)=>{
+   const b=uiButton052A(label,()=>{
+    ui.tab=i;
+    ui.page=0;
+    renderLife051G();
+
+    const scroll=root.parentElement;
+    if(scroll)scroll.scrollTop=0;
+   });
+
+   buttons.push(b);
+   tabs.appendChild(b);
+  });
+
+  const picker=uiNode052A("div",
+   "display:grid;grid-template-columns:31px minmax(0,1fr) 31px;gap:6px;align-items:center;margin-top:8px"
+  );
+
+  function move(direction){
+   const count=selectLife051G.options.length;
+   if(!count)return;
+
+   life051G.selected=(life051G.selected+direction+count)%count;
+   selectLife051G.value=String(life051G.selected);
+
+   ui.page=0;
+   renderLife051G();
+  }
+
+  const prev=uiButton052A("◀",()=>move(-1));
+  const next=uiButton052A("▶",()=>move(1));
+
+  selectLife051G.style.width="100%";
+  selectLife051G.style.minWidth="0";
+  selectLife051G.style.margin="0";
+  selectLife051G.style.fontSize="12px";
+
+  picker.append(prev,selectLife051G,next);
+  root.append(tabs,picker);
+
+  summaryLife051G.parentNode.insertBefore(root,summaryLife051G);
+
+  for(const event of ["pointerdown","pointerup","click","wheel"]){
+   root.addEventListener(event,e=>e.stopPropagation());
+  }
+
+  ui.nav={root,tabs,picker,buttons};
+  return ui.nav;
+ }

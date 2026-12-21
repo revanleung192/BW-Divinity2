@@ -1,0 +1,38 @@
+function diningPoint051G4(r,store){
+  const options=[
+   [-2.2,.3],[2.2,.3],[-3.2,.8],[3.2,.8],
+   [-1.5,1.6],[1.5,1.6],[-4,1.8],[4,1.8],
+   [-2.4,2.6],[2.4,2.6],[0,3.2],
+   [-3.3,3.5],[3.3,3.5]
+  ];
+
+  
+ const options100B06=[];
+for(let i=0;i<options.length;i++){
+   const [side,forward]=options[(r.id+i)%options.length];
+
+   const x=store.pickupX+store.dx*forward+store.dz*side;
+   const z=store.pickupZ+store.dz*forward-store.dx*side;
+
+   if(!walkable051A(x,z,.32)||insideFarm(x,z,.35))continue;
+   if(inStore051D({x,z},store))continue;
+
+   if(Array.from(meals051G4.records.values()).some(q=>
+    q!==r&&q.target&&q.p.tribe===r.p.tribe&&
+    (q.mode==="carry"||q.mode==="eat")&&
+    Math.hypot(q.target.x-x,q.target.z-z)<.85
+   ))continue;
+
+   
+ options100B06.push({x,z});
+ if(options100B06.length>=32)break;
+  }
+ if(options100B06.length){
+ const chosen100B06=divinity100B05().chooseB06(options100B06,r.p);
+ if(chosen100B06)return chosen100B06;
+}
+
+
+
+  return null;
+ }

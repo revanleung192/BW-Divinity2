@@ -1,0 +1,35 @@
+function refreshPanel059(force=false){
+ if(!instant059.config.panel)return;
+ const now=performance.now();
+ if(!force&&now-instant059.lastPanel<500)return;
+ instant059.lastPanel=now;
+ createPanel059();
+ const ui=instant059.panel;
+ if(!ui)return;
+ const f=industry057.records[0];
+ const r=village058.ranches[0];
+ const state=instant059.status[0];
+ const errors=instant059.errors[0];
+ function location(q){
+  return q?" ("+q.x.toFixed(1)+", "+q.z.toFixed(1)+")":"";
+ }
+ const lines=[
+  "🏭 工場："+(f?"已建立":state.factory)+location(f),
+  "🐄 牧場："+(r?"已建立":state.ranch)+location(r)
+ ];
+ if(r){
+  lines.push("牛 "+r.animals.filter(a=>a.kind==="cow").length+
+   " 隻　羊 "+r.animals.filter(a=>a.kind==="sheep").length+" 隻");
+ }
+ if(!f&&errors.factory)lines.push("工場："+errors.factory);
+ if(!r&&errors.ranch)lines.push("牧場："+errors.ranch);
+ ui.info.textContent=lines.join("\n");
+ const compatible=!!cameraPair059();
+ ui.factory.disabled=!compatible||!f;
+ ui.ranch.disabled=!compatible||!r;
+ ui.factory.style.opacity=ui.factory.disabled?".4":"1";
+ ui.ranch.style.opacity=ui.ranch.disabled?".4":"1";
+ ui.note.textContent=compatible?
+  "開發模式 · 不消耗初始物資":
+  "開發模式 · 鏡頭接口未匹配，可按座標查看";
+}

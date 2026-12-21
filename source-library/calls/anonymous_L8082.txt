@@ -1,0 +1,11 @@
+Function: anonymous_L8082
+File ID: anonymous_L8082
+Kind: ArrowFunctionExpression
+Lines: 8082-8082
+Parent: updateWildPanel049
+Bytes: 17
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

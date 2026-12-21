@@ -1,0 +1,33 @@
+e=>{
+  e.stopPropagation();
+  const b=e.target.closest("button");
+  if(!b||b.disabled)return;
+  const op=b.dataset.op;
+  if(op==="close"){toggle();return;}
+  const all=people077RC2().filter(adult077RC2);
+  if(!w.draft)w.draft=w.targets.slice();
+  if(b.dataset.i!==undefined){
+   const i=Number(b.dataset.i),d=Number(b.dataset.d);
+   if(!Number.isInteger(i)||i<0||i>=6)return;
+   if(w.draft[i]+d<0)return;
+   if(d>0&&w.draft.reduce((a,b)=>a+b,0)>=all.length)return;
+   w.draft[i]+=d;
+   w.message="目標已修改，請按確認調配";
+  }else if(op==="auto"){
+   w.manual=false;
+   w.message="已停止手動補充調配，沿用原有自動就業";
+  }else if(op==="manual"){
+   w.message="請使用＋及－設定目標，按確認調配後生效";
+  }else if(op==="reset"){
+   w.draft=count077RC2(all);
+   w.message="已將待確認目標重設為目前成年村民職業";
+  }else if(op==="apply"){
+   if(!all.length||w.draft.reduce((a,b)=>a+b,0)>all.length)return;
+   w.targets=w.draft.slice();
+   w.manual=true;
+   w.next=0;
+   w.message="目標已保存，等待安全工作轉換時段";
+   persist077RC2();
+  }
+  draw077RC2();
+ }

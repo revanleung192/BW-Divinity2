@@ -1,0 +1,15 @@
+Function: updateIrrigation046
+File ID: updateIrrigation046
+Kind: FunctionDeclaration
+Lines: 5940-5948
+Parent: startDivinity
+Bytes: 191
+Parts: 1
+
+Direct call names:
+.min
+clamp
+waterDistance
+
+Possible callers by name:
+updateFarms

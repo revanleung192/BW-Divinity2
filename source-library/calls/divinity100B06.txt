@@ -1,0 +1,14 @@
+Function: divinity100B06
+File ID: divinity100B06
+Kind: FunctionDeclaration
+Lines: 25483-25486
+Parent: startDivinity
+Bytes: 128
+Parts: 1
+
+Direct call names:
+runtimeB06
+
+Possible callers by name:
+chooseB06
+updateSupply053A

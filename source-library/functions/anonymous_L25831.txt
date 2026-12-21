@@ -1,0 +1,6 @@
+(b,i)=>{
+    const selected=levels[i]===reserve;
+    b.style.background=selected?'#806337':'#24434e';
+    b.style.borderColor=selected?'#e6c47c':'#52717b';
+    b.setAttribute('aria-pressed',String(selected));
+   }

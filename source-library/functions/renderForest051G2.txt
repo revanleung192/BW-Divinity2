@@ -1,0 +1,61 @@
+function renderForest051G2(){
+  const body=document.getElementById("timberBody051G1");
+  if(!body)return;
+
+  const s=forest051G2.stats[0];
+  if(!s)return;
+
+  const divider=document.createElement("div");
+  divider.style.cssText="border-top:1px solid #a7c69644;margin:15px 0 10px";
+  body.appendChild(divider);
+
+  const title=document.createElement("div");
+  title.textContent="🌱 附近森林生命";
+  title.style.cssText="color:#eed8a6;font-weight:bold;font-size:15px;margin-bottom:8px";
+  body.appendChild(title);
+
+  function line(label,value){
+   const row=document.createElement("div");
+   row.style.cssText="display:flex;justify-content:space-between;gap:8px;margin:5px 0";
+   const a=document.createElement("span");
+   const b=document.createElement("span");
+   a.textContent=label;b.textContent=String(value);
+   b.style.color="#e6d7a7";
+   row.append(a,b);body.appendChild(row);
+  }
+
+  line("🌲 成年樹木",s.mature+" 棵");
+  line("🌳 青年樹木",s.juvenile+" 棵");
+  line("🌿 幼樹",s.young+s.oldYoung+" 棵");
+  line("🌱 新生樹苗",s.sapling+" 棵");
+  line("🪵 腐化樹樁",s.stumps+" 個");
+
+  const ratio=s.total?s.ratio*100:0;
+
+  line("成熟森林比例",s.total?ratio.toFixed(1)+"%":"—");
+
+  const bar=document.createElement("div");
+  bar.style.cssText="height:7px;border-radius:8px;background:#071b13;overflow:hidden;margin:7px 0 10px";
+  const fill=document.createElement("div");
+  fill.style.cssText="height:100%;width:"+ratio+"%;background:"+
+   (ratio<30?"#dc8974":ratio<55?"#ddbe76":"#99ce82");
+
+  bar.appendChild(fill);body.appendChild(bar);
+
+  const mode=forest051G2.protection[0]?"🔴 森林保護期":
+   s.total<4?"⚪ 樣本不足":
+   s.ratio<.4?"🟠 限制砍伐":
+   s.ratio<.6?"🟡 減少砍伐":"🟢 正常伐木";
+
+  line("保護狀態",mode);
+  line("已完成再生",forest051G2.restored[0]+" 棵");
+  line("下一棵發芽",durationText051G2(s.germination));
+  line("下一棵成年",durationText051G2(s.next));
+
+  if(forest051G2.lastError){
+   const warning=document.createElement("div");
+   warning.style.color="#f0af8d";
+   warning.textContent="森林更新提示："+forest051G2.lastError;
+   body.appendChild(warning);
+  }
+ }

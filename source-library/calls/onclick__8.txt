@@ -1,0 +1,12 @@
+Function: onclick
+File ID: onclick__8
+Kind: ArrowFunctionExpression
+Lines: 14078-14080
+Parent: startDivinity
+Bytes: 33
+Parts: 1
+
+Direct call names:
+toggleLife051G
+
+Possible callers by name:

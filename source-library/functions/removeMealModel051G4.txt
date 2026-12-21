@@ -1,0 +1,4 @@
+function removeMealModel051G4(r){
+  if(r.model?.parent)r.model.parent.remove(r.model);
+  r.model=null;
+ }

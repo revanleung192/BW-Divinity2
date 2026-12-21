@@ -1,0 +1,21 @@
+Function: updateEquipment051B
+File ID: updateEquipment051B
+Kind: FunctionDeclaration
+Lines: 11909-11937
+Parent: startDivinity
+Bytes: 823
+Parts: 1
+
+Direct call names:
+.get
+.getWorldPosition
+.getWorldQuaternion
+.remove
+.sin
+createEquipment051B
+mealRecord051G4
+
+Possible callers by name:
+adultPromote056B
+restoreLabor051B
+updateLabor051B

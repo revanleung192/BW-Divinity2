@@ -1,0 +1,1 @@
+v=>Math.hypot(x-v.x,z-v.z)<19

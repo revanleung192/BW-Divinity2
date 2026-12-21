@@ -1,0 +1,16 @@
+Function: opening051G4
+File ID: opening051G4
+Kind: FunctionDeclaration
+Lines: 16489-16516
+Parent: startDivinity
+Bytes: 699
+Parts: 1
+
+Direct call names:
+.from
+.some
+.values
+walkable051A
+
+Possible callers by name:
+updateOneMeal051G4

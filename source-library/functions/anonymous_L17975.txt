@@ -1,0 +1,2 @@
+p=>!leisure051G5.records.has(p)||
+      leisure051G5.records.get(p).tribe!==p.tribe

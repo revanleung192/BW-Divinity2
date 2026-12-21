@@ -1,0 +1,26 @@
+function snapshotEconomy055C(){
+  const e=getEconomy055C();
+
+  if(!e.initialized)return undefined;
+
+  const children=lifeWorld054E().children;
+
+  return {
+   version:1,
+   enabled:e.enabled[0],
+   quota056A:quotaSnapshot056A(),
+   ledger055E:ledgerSnapshot055E(e),
+   lastHour:e.lastHour,
+   children:children.map(c=>({
+    ...childEconomy055C(c,e.lastHour)
+   })),
+   temporary:Array.from(e.temporary.values())
+    .filter(r=>civ051.people.some(p=>
+     p.id===r.id&&p.tribe===r.tribe&&p.job===r.job
+    )).map(r=>({...r})),
+   history:e.history.map(list=>list.map(r=>({...r}))),
+   baseline:e.baseline.map(r=>({...r})),
+   daily:e.daily.map(r=>({...r})),
+   adjustments:e.adjustments.slice()
+  };
+ }

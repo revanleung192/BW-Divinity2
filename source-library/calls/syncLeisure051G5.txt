@@ -1,0 +1,17 @@
+Function: syncLeisure051G5
+File ID: syncLeisure051G5
+Kind: FunctionDeclaration
+Lines: 17385-17401
+Parent: startDivinity
+Bytes: 423
+Parts: 1
+
+Direct call names:
+.forEach
+
+Possible callers by name:
+adultPrepare056B
+adultPromote056B
+restoreLeisure051G5
+startDivinity
+updateLeisure051G5

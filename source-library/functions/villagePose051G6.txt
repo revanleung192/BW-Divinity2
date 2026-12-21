@@ -1,0 +1,41 @@
+function villagePose051G6(p,t){
+  const a=p.agent;
+  if(!a||a.type!=="human")return;
+
+  a.villagePose051G6=null;
+
+  if(!a.g.visible||a.grabbed046||a.recovering047||
+     a.sleeping051G3||
+     Number.isFinite(a.health)&&a.health<=0)return;
+
+  const meal=mealRecord051G4(p);
+
+  if(meal?.mode==="eat"&&meal.held){
+   a.villagePose051G6={
+    mode:"eat",
+    t:Number.isFinite(meal.eatTime)?meal.eatTime:t
+   };
+   return;
+  }
+
+  if(meal?.held){
+   a.villagePose051G6={mode:"carry",t};
+   return;
+  }
+
+  const r=leisure051G5.records.get(p);
+  if(!r)return;
+
+  if(r.mode==="chat"&&r.session){
+   const s=r.session;
+   const turn=Math.floor(s.clock/1.65)%2;
+
+   a.villagePose051G6={
+    mode:"chat",
+    t:s.clock,
+    speak:s.a===r?turn===0:turn===1
+   };
+  }else if(r.mode==="shade"||r.mode==="rest"){
+   a.villagePose051G6={mode:"rest",t:r.clock};
+  }
+ }

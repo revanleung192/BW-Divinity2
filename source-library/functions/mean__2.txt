@@ -1,0 +1,1 @@
+fn=>records.reduce((sum,r)=>sum+fn(r),0)/records.length

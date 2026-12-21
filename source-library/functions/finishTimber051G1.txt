@@ -1,0 +1,64 @@
+function finishTimber051G1(a){
+  if(!obstacles.includes(a.o)||busyTree051G1(a.o)||
+     treeKey051B(a.o)!==a.key){
+   releaseTimber051G1(a);
+   return;
+  }
+
+  const data={x:a.x,z:a.z,s:a.s,tribe:a.tribe};
+  const added=[];
+
+  try{
+   for(let i=0;i<a.yield;i++){
+    let position=null;
+
+    for(let k=0;k<18;k++){
+     const angle=i*2.399+k*.71;
+     const radius=i===0&&k===0?0:.4+(k%5)*.35+i*.12;
+     const x=a.drop.x+Math.cos(angle)*radius;
+     const z=a.drop.z+Math.sin(angle)*radius;
+
+     if(!Number.isFinite(terrain(x,z)))continue;
+
+     if(typeof walkable051A==="function"&&
+        !walkable051A(x,z,.15))continue;
+
+     if(typeof insideFarm==="function"&&insideFarm(x,z,.15))continue;
+
+     if(added.some(item=>Math.hypot(item.x-x,item.z-z)<.45))continue;
+
+     position={x,z};break;
+    }
+
+    if(!position)position={x:a.drop.x,z:a.drop.z};
+
+    const item=makeLog051B(position.x,position.z);
+
+    if(!item||!item.g||!item.wood051B||
+       !looseCrops046.includes(item)){
+     throw Error("木材生成接口不相符");
+    }
+    added.push(item);
+   }
+
+   bindVisual051G1(a.o,data,a.parts);
+   timber051G1.cut.set(a.key,data);
+   timber051G1.produced+=added.length;
+
+  }catch(e){
+   for(const item of added){
+    const i=looseCrops046.indexOf(item);
+    if(i>=0)looseCrops046.splice(i,1);
+    if(item.g?.parent)item.g.parent.remove(item.g);
+   }
+
+   timber051G1.error=String(e.message||e);
+   console.warn("Timberfall production",e);
+   releaseTimber051G1(a);
+   return;
+  }
+
+  releaseTimber051G1(a);
+
+  effects051G1(a.x,a.y+.35,a.z,0xd2ad79,8);
+ }

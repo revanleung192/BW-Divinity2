@@ -1,0 +1,57 @@
+Function: notify
+File ID: notify
+Kind: FunctionDeclaration
+Lines: 832-842
+Parent: startDivinity
+Bytes: 166
+Parts: 1
+
+Direct call names:
+$
+clearTimeout
+setTimeout
+
+Possible callers by name:
+acceptHandSupply053A
+adjustWork055C
+adultUpdate056B
+anonymous_L26267
+anonymous_L34240
+anonymous_L34246
+anonymous_L3728
+anonymous_L4851
+anonymous_L5801
+anonymous_L6616
+anonymous_L8279
+anonymous_L9344
+anonymous_L9348
+beginThrow047
+cast
+chooseSpiritAction
+collectFarm
+endGrab046
+eventLife054B
+finishHouse053C
+finishWild049
+grabWild049
+legacyEvent054H
+manualDelivery051D
+manualHarvest
+onclick__21
+onclick__4
+openMemory050
+reviewExpansion053
+save
+scanDelivery051A
+settle047
+startDivinity
+startGrab046
+stepScan053
+updateAgent
+updateCarrier053A
+updateEconomy055C
+updateGrowth051E
+updateMemory050
+updateWorker051A
+wfAdvanceBuild
+withdrawStore051D

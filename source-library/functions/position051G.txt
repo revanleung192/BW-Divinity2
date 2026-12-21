@@ -1,0 +1,12 @@
+function position051G(person){
+  const a=person?.agent;
+  if(!a)return null;
+  if(Number.isFinite(a.x)&&Number.isFinite(a.z)){
+   return {x:a.x,z:a.z};
+  }
+  const pos=a.g?.position;
+  if(pos&&Number.isFinite(pos.x)&&Number.isFinite(pos.z)){
+   return {x:pos.x,z:pos.z};
+  }
+  return null;
+ }

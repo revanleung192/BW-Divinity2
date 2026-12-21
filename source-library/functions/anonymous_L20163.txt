@@ -1,0 +1,13 @@
+(label,i)=>{
+   const b=uiButton052A(label,()=>{
+    ui.tab=i;
+    ui.page=0;
+    renderLife051G();
+
+    const scroll=root.parentElement;
+    if(scroll)scroll.scrollTop=0;
+   });
+
+   buttons.push(b);
+   tabs.appendChild(b);
+  }

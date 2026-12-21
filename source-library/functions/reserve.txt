@@ -1,0 +1,4 @@
+function reserve(p,x,z){
+  if(!opt.traffic||!p?.agent||!Number.isFinite(x)||!Number.isFinite(z))return;
+  claims.set(p,{x,z,until:clock+12});
+ }

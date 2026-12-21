@@ -1,0 +1,162 @@
+e=String(e.message||e);
+
+   if(expansion053.errors[tribe]!==message){
+    console.warn("Civilization expansion",e);
+   }
+
+   expansion053.errors[tribe]=message;
+   expansion053.scans[tribe]=null;
+   expansion053.next[tribe]=expansion053.clock+20;
+  }
+ }
+
+ function overviewExpansion053(parent){
+  const d=housingDemand053(0);
+  const plan=expansion053.plans[0];
+  const type=expansion053.types.house;
+  const stock=civ051.stocks[0];
+
+  const nodes=[];
+
+  function line(label,value){
+   const el=uiNode052A("div","");
+   uiLine052A(el,label,value);
+   nodes.push(el);
+  }
+
+  function text(value,color="#e2cea0"){
+   nodes.push(uiNode052A("div",
+    "font-size:12px;line-height:1.8;color:"+color+
+    ";margin:8px 0;overflow-wrap:anywhere",value
+   ));
+  }
+
+  line("🏠 現有住宅",d.houses+" 座");
+  line("👥 目前人口",d.population+" 人");
+  line("住宅容量",d.capacity+" 人");
+  line("剩餘床位",d.available+" 個");
+  line("未分配住宅",d.homeless+" 人");
+
+  const meter=uiNode052A("div","");
+  uiMeter052A(meter,"住宅使用率",
+   Math.min(100,d.rate*100),
+   d.level>=3?"#dd8377":d.level>=2?"#e3ad63":"#9bc78a"
+  );
+  nodes.push(meter);
+
+  if(d.rate>1)line("實際使用率",(d.rate*100).toFixed(1)+"%");
+
+  text(d.label);
+
+  text(expansion053.reasons[0],"#b4d2b5");
+
+  const scan=expansion053.scans[0];
+
+  if(scan){
+   line("土地勘察",Math.floor(
+    100*scan.cursor/scan.candidates.length
+   )+"%");
+  }
+
+  if(plan){
+   text("🚩 "+(plan.stage==="planned"?
+    "正式住宅建築計劃":"住宅預備土地"));
+
+   line("建築類型",type.name);
+   line("預計新增容量","+"+type.capacity+" 人");
+   line("距離神殿",Math.hypot(
+    plan.x-villageCenter053(0).x,
+    plan.z-villageCenter053(0).z
+   ).toFixed(1));
+
+   line("預定地座標",plan.x.toFixed(1)+" / "+plan.z.toFixed(1));
+  }
+
+  
+line("🔨 建築工",d.builders+" 人");
+supplyOverview053A(nodes,line,text,plan);
+overviewGenerations054B(nodes,line,text);
+overviewNewLife054E(nodes,line,text);
+overviewLegacy054H(nodes,line,text);
+overviewEconomy055C(nodes,line,text);
+overviewHousing053C(nodes,line,text);
+settlementOverview053D(nodes,line,text);
+const button=uiButton052A(
+   expansion053.showPreview?
+    "隱藏我方住宅預備地":"顯示我方住宅預備地",
+   ()=>{
+    expansion053.showPreview=!expansion053.showPreview;
+    drawMarker053(0);
+    renderLife051G();
+   }
+  );
+
+  button.style.width="100%";
+  button.style.marginTop="7px";
+  nodes.push(button);
+
+  if(expansion053.errors[0]){
+   text("建築規劃提示："+expansion053.errors[0],"#edab87");
+  }
+
+  uiFold052A(parent,"🏗️ 文明建築及擴張",nodes,"expansion053");
+ }
+
+ function snapshotExpansion053(){
+  return {
+   version:1,
+   showPreview:expansion053.showPreview,
+   plans:expansion053.plans.map(p=>p?{
+    kind:"house",
+    tribe:p.tribe,
+    stage:p.stage,
+    x:p.x,
+    z:p.z,
+    angle:p.angle
+   }:null)
+  };
+ }
+
+ function validateExpansion053(data){
+  if(data===undefined)return true;
+
+  const fail=()=>{throw Error("文明建築計劃存檔格式無效。")};
+
+  if(!data||data.version!==1||
+     typeof data.showPreview!=="boolean"||
+     !Array.isArray(data.plans)||data.plans.length!==2)fail();
+
+  data.plans.forEach((p,i)=>{
+   if(p===null)return;
+
+   if(!p||p.kind!=="house"||p.tribe!==i||
+      !["preview","planned"].includes(p.stage)||
+      !Number.isFinite(p.x)||!Number.isFinite(p.z)||
+      !Number.isFinite(p.angle)||
+      Math.abs(p.angle)>Math.PI+.001||
+      Math.abs(p.x)>HW-5||Math.abs(p.z)>HH-5){
+    fail();
+   }
+
+   const v=villageCenter053(i);
+   const d=Math.hypot(p.x-v.x,p.z-v.z);
+
+   if(d<11.8||d>96.01)fail();
+  });
+
+  const a=data.plans[0],b=data.plans[1];
+
+  if(a&&b&&Math.hypot(a.x-b.x,a.z-b.z)<7)fail();
+
+  return true;
+ }
+
+ function restoreExpansion053(data){
+  validateExpansion053(data);
+
+  for(let i=0;i<2;i++)clearMarker053(i);
+
+  expansion053.plans=[null,null];
+  expansion053.scans=[null,null];
+  expansion053.errors=["",""];
+  expansion053.reasons=["等

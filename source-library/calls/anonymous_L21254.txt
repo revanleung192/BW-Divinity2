@@ -1,0 +1,12 @@
+Function: anonymous_L21254
+File ID: anonymous_L21254
+Kind: ArrowFunctionExpression
+Lines: 21254-21256
+Parent: findTemple052C
+Bytes: 70
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:

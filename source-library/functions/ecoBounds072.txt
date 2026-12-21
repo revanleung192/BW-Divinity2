@@ -1,0 +1,3 @@
+function ecoBounds072(x,z){
+ return Math.abs(x)<HW-5&&Math.abs(z)<HH-5;
+}

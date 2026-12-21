@@ -1,0 +1,89 @@
+function advanceRoad053D(job,budget){
+  const target=job.task.to;
+
+  const directions=[
+   [1,0],[-1,0],[0,1],[0,-1],
+   [1,1],[-1,1],[1,-1],[-1,-1]
+  ];
+
+  for(let k=0;k<budget;k++){
+   if(!job.open.length||job.attempts>=650)return -1;
+
+   let best=0;
+
+   for(let i=1;i<job.open.length;i++){
+    if(job.open[i].f<job.open[best].f)best=i;
+   }
+
+   const current=job.open.splice(best,1)[0];
+   const key=current.i+":"+current.j;
+
+   if(job.closed.has(key))continue;
+
+   job.closed.add(key);
+   job.attempts++;
+
+   const remaining=Math.hypot(
+    current.x-target.x,current.z-target.z
+   );
+
+   if(remaining<1.15&&roadEdge053D(current,target)){
+    const path=[target];
+
+    for(let p=current;p;p=p.parent){
+     path.push({x:p.x,z:p.z});
+    }
+
+    path.reverse();
+
+    const smooth=[path[0]];
+
+    for(let i=0;i<path.length-1;){
+     let next=Math.min(i+5,path.length-1);
+
+     while(next>i+1&&!roadEdge053D(path[i],path[next])){
+      next--;
+     }
+
+     smooth.push(path[next]);
+     i=next;
+    }
+
+    return buildRibbon053D(smooth,.86)?1:-1;
+   }
+
+   for(const [di,dj] of directions){
+    const i=current.i+di,j=current.j+dj;
+
+    if(Math.abs(i)>48||Math.abs(j)>48)continue;
+
+    const nextKey=i+":"+j;
+
+    if(job.closed.has(nextKey))continue;
+
+    const x=job.task.from.x+i*.90;
+    const z=job.task.from.z+j*.90;
+    const next={x,z};
+
+    if(!roadEdge053D(current,next))continue;
+
+    const slope=Math.abs(
+     terrain(x,z)-terrain(current.x,current.z)
+    );
+
+    const g=current.g+Math.hypot(di,dj)*.90+slope*2;
+
+    if(g>65||g>=(job.best.get(nextKey)??Infinity))continue;
+
+    job.best.set(nextKey,g);
+
+    job.open.push({
+     i,j,x,z,g,
+     f:g+Math.hypot(x-target.x,z-target.z),
+     parent:current
+    });
+   }
+  }
+
+  return 0;
+ }

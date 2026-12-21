@@ -1,0 +1,11 @@
+Function: anonymous_L8368
+File ID: anonymous_L8368
+Kind: ArrowFunctionExpression
+Lines: 8368-8368
+Parent: safeWorld050
+Bytes: 32
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

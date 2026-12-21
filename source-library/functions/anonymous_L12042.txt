@@ -1,0 +1,4 @@
+(site,i)=>({
+  site,key:kind+":"+tribe+":"+i,
+  d:Math.hypot(a.x-site.x,a.z-site.z)
+ })

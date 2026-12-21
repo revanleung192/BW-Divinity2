@@ -1,0 +1,13 @@
+Function: buildingStage053B
+File ID: buildingStage053B
+Kind: FunctionDeclaration
+Lines: 26463-26470
+Parent: startDivinity
+Bytes: 345
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+overviewBuild053B
+wfAdvanceBuild

@@ -1,0 +1,1 @@
+h=>({at:h.at,text:h.text})

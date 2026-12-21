@@ -1,0 +1,30 @@
+Function: renderMeals051G4
+File ID: renderMeals051G4
+Kind: FunctionDeclaration
+Lines: 17117-17217
+Parent: startDivinity
+Bytes: 3533
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+.filter
+.floor
+.getElementById
+.map
+.max
+.min
+.padStart
+.round
+Number
+String
+food051
+line
+mealRecord051G4
+mealStatus051G4
+normalizeFish051D
+section
+
+Possible callers by name:
+renderOriginalLife052A

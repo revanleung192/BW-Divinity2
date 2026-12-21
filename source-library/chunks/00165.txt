@@ -1,0 +1,171 @@
+&looseCrops046.includes(held)?held:null);
+
+  if(item&&(item.wood051B)){
+   supply053A.lastHeld=item;
+  }
+
+  if(!held&&supply053A.lastHeld){
+   const previous=supply053A.lastHeld;
+   supply053A.lastHeld=null;
+
+   supply053A.handCandidates.set(previous,{
+    until:supply053A.clock+12,
+    stable:0,
+    x:NaN,z:NaN
+   });
+  }
+ }
+
+ function acceptHandSupply053A(dt){
+  const site=supply053A.sites[0];
+
+  for(const [item,record] of supply053A.handCandidates){
+   if(!looseCrops046.includes(item)||
+      supply053A.clock>record.until){
+    supply053A.handCandidates.delete(item);
+    continue;
+   }
+
+   if(!site||!activeSupply053A(0)||
+      grab046.held||force047.flight||
+      handBusyItem051A(item)||
+      logistics051A.claims.has(item))continue;
+
+   const kind=item.wood051B?"wood":null;
+
+   if(!kind||!wantsSupply053A(0,kind))continue;
+
+   const x=item.x,z=item.z;
+
+   if(!Number.isFinite(x)||!Number.isFinite(z))continue;
+
+   const g=item.g;
+
+   if(!g||!g.parent)continue;
+
+   const localX=(x-site.x)*Math.cos(site.angle)-
+    (z-site.z)*Math.sin(site.angle);
+
+   const localZ=(x-site.x)*Math.sin(site.angle)+
+    (z-site.z)*Math.cos(site.angle);
+
+   if(Math.abs(localX)>2.35||Math.abs(localZ)>2.35){
+    record.stable=0;
+    continue;
+   }
+
+   if(Number.isFinite(record.x)&&
+      Math.hypot(x-record.x,z-record.z)<.035){
+    record.stable+=dt;
+   }else{
+    record.stable=0;
+   }
+
+   record.x=x;
+   record.z=z;
+
+   if(record.stable<.35)continue;
+
+   const index=looseCrops046.indexOf(item);
+
+   if(index<0||handBusyItem051A(item)||
+      logistics051A.claims.has(item))continue;
+
+   looseCrops046.splice(index,1);
+   logistics051A.claims.delete(item);
+
+   if(g.parent)g.parent.remove(g);
+
+   site[kind]++;
+   site.handWood++;
+
+   supply053A.handCandidates.delete(item);
+
+   refreshSupplyVisual053A(site);
+
+   notify("🪵 神之手已向住宅工地提供木材 +1");
+  }
+ }
+
+ function updateSupply053A(dt){
+ try{divinity100B06().tick(dt)}catch(e){if(!divinity100B06.warned){divinity100B06.warned=true;console.warn("DIVINITY B06",e)}}
+try{divinity100B05().tick(dt)}catch(e){if(!divinity100B05.warned){divinity100B05.warned=true;console.warn("DIVINITY B05",e)}}
+
+ try{divinity100B04().tick(dt)}catch(err100B04){if(!divinity100B04.uiWarned){divinity100B04.uiWarned=true;console.warn("DIVINITY B04 UI",err100B04)}}
+
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  if(!home051G3.ready)return;
+
+  const step=Math.min(.15,dt);
+  supply053A.clock+=step;
+
+  try{
+   trackHandSupply053A();
+
+   for(let tribe=0;tribe<2;tribe++){
+    syncSupplySite053A(tribe);
+   }
+
+   for(const [p,j] of Array.from(supply053A.jobs)){
+    try{
+     updateCarrier053A(p,j,step);
+    }catch(e){
+     cancelSupply053A(p,true);
+     supply053A.errors[j.tribe]=String(e.message||e);
+     console.warn("Construction carrier",e);
+    }
+   }
+
+   acceptHandSupply053A(step);
+
+   supply053A.timer+=step;
+
+   if(supply053A.timer>=.85){
+    supply053A.timer=0;
+
+    const tribe=supply053A.turn;
+    supply053A.turn=1-tribe;
+
+    if(!grab046.held&&!force047.flight){
+     assignSupply053A(tribe);
+    }
+   }
+  }catch(e){
+   const message=String(e.message||e);
+
+   if(supply053A.errors[0]!==message){
+    console.warn("Construction logistics",e);
+   }
+
+   supply053A.errors[0]=message;
+  }
+ }
+
+ function supplyOverview053A(nodes,line,text,plan){
+  const site=supply053A.sites[0];
+  const stock=civ051.stocks[0];
+  const type=expansion053.types.house;
+
+  const wood=site?.wood||0;
+  const stone=site?.stone||0;
+
+  const workers=civ051.people.filter(p=>
+   p.tribe===0&&p.job===4
+  );
+
+  const assigned=Array.from(supply053A.jobs.values())
+   .filter(j=>j.tribe===0);
+
+  const inWood=assigned.filter(j=>
+   j.loaded&&j.kind==="wood").length;
+
+  const inStone=assigned.filter(j=>
+   j.loaded&&j.kind==="stone").length;
+
+  text("📦 工地建築材料");
+
+  if(plan&&plan.stage==="preview"&&!supply053A.early){
+   const start=u

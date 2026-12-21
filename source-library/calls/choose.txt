@@ -1,0 +1,20 @@
+Function: choose
+File ID: choose
+Kind: FunctionDeclaration
+Lines: 25379-25408
+Parent: runtimeB06
+Bytes: 842
+Parts: 1
+
+Direct call names:
+.delete
+.has
+.isArray
+.isFinite
+.push
+.set
+.warn
+bestB06
+visible
+
+Possible callers by name:

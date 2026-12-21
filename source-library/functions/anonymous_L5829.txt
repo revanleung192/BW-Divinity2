@@ -1,0 +1,5 @@
+e=>{
+  if(grab046.held&&e.pointerId===grab046.pointerId){
+   endGrab046(false,e);
+  }
+ }

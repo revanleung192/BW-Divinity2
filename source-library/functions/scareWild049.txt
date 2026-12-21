@@ -1,0 +1,13 @@
+function scareWild049(p,radius=14){
+  for(const a of wild049.animals){
+   if(a.held||a.air)continue;
+   const dx=a.x-p.x,dz=a.z-p.z;
+   const d=Math.hypot(dx,dz);
+   if(d<radius){
+    a.panic=2.6+rand049()*3.5;
+    a.heading=Math.atan2(dx,dz);
+    a.mode="flee";
+    a.timer=a.panic;
+   }
+  }
+ }

@@ -1,0 +1,25 @@
+Function: reviewExpansion053
+File ID: reviewExpansion053
+Kind: FunctionDeclaration
+Lines: 24070-24128
+Parent: startDivinity
+Bytes: 1578
+Parts: 1
+
+Direct call names:
+.pauseAuto
+.protect
+accessibleSite053
+beginScan053
+clearMarker053
+divinity100B05
+drawMarker053
+getDivineHousing090
+housingDemand053
+inspectSite053
+lockedBuild053B
+notify
+storePoints053
+
+Possible callers by name:
+updateExpansion053

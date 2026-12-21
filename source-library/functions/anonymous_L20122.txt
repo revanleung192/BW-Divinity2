@@ -1,0 +1,4 @@
+()=>{
+   ui.page=Math.max(0,ui.page-1);
+   renderLife051G();
+  }

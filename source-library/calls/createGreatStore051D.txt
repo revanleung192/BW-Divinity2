@@ -1,0 +1,28 @@
+Function: createGreatStore051D
+File ID: createGreatStore051D
+Kind: FunctionDeclaration
+Lines: 10439-10643
+Parent: startDivinity
+Bytes: 5325
+Parts: 2
+
+Direct call names:
+.add
+.atan2
+.cos
+.floor
+.max
+.push
+.set
+.setScalar
+.sin
+.sqrt
+.warn
+block051D
+findStoreSite051D
+shape051D
+terrain
+tube051D
+
+Possible callers by name:
+startDivinity

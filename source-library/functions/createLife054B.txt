@@ -1,0 +1,13 @@
+function createLife054B(p){
+  const id=Number(p.id);
+
+  return {
+   id,
+   sex:seedLife054B(id,4)<.5?"M":"F",
+   initialAge:18+Math.floor(seedLife054B(id,8)*40),
+   birthday:Math.floor(seedLife054B(id,11)*30),
+   partner:null,
+   family:null,
+   events:[]
+  };
+ }

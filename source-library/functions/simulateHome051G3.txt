@@ -1,0 +1,13 @@
+function simulateHome051G3(p,before,elapsed){
+  const r=homeRecord051G3(p);
+  if(!r||!Number.isFinite(before)||
+     !Number.isFinite(elapsed)||elapsed<=0||elapsed>1)return;
+
+  if(r.inside||r.mode==="outdoor"){
+   const rate=r.inside?10:4;
+   const baseline=Math.min(100,before+rate*elapsed);
+   p.energy=Math.min(100,Math.max(
+    Number.isFinite(p.energy)?p.energy:0,baseline
+   ));
+  }
+ }

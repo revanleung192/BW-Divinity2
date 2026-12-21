@@ -1,0 +1,17 @@
+Function: updateDebugPath
+File ID: updateDebugPath
+Kind: FunctionDeclaration
+Lines: 4491-4513
+Parent: startDivinity
+Bytes: 399
+Parts: 1
+
+Direct call names:
+.copy
+.dispose
+.push
+.setFromPoints
+terrain
+
+Possible callers by name:
+animate

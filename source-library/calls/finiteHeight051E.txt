@@ -1,0 +1,16 @@
+Function: finiteHeight051E
+File ID: finiteHeight051E
+Kind: FunctionDeclaration
+Lines: 13398-13408
+Parent: startDivinity
+Bytes: 276
+Parts: 1
+
+Direct call names:
+.isFinite
+.setFromObject
+.updateWorldMatrix
+
+Possible callers by name:
+anonymous_L13411
+initializeGrowth051E

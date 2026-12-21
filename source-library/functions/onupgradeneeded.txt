@@ -1,0 +1,6 @@
+()=>{
+    const db=request.result;
+    if(!db.objectStoreNames.contains("worlds")){
+     db.createObjectStore("worlds");
+    }
+   }

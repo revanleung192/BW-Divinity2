@@ -1,0 +1,19 @@
+Function: updatePuffs051G6A
+File ID: updatePuffs051G6A
+Kind: FunctionDeclaration
+Lines: 18477-18511
+Parent: startDivinity
+Bytes: 737
+Parts: 1
+
+Direct call names:
+.cos
+.distanceToSquared
+.min
+.pow
+.set
+.sin
+
+Possible callers by name:
+updatePermanentSmoke053C
+updateResidential051G6A

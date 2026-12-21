@@ -1,0 +1,2 @@
+q=>
+      Math.hypot(q.x-x,q.z-z)<q.r+r+4

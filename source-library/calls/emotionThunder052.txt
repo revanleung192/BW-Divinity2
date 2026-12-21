@@ -1,0 +1,19 @@
+Function: emotionThunder052
+File ID: emotionThunder052
+Kind: FunctionDeclaration
+Lines: 19044-19062
+Parent: startDivinity
+Bytes: 425
+Parts: 1
+
+Direct call names:
+.get
+.isFinite
+.map
+.max
+.min
+.round
+eventEmotion052
+
+Possible callers by name:
+cast

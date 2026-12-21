@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: buildModelSystem
+Parts: 3
+First: buildModelSystem.part001.txt
+Last: buildModelSystem.part003.txt
+Concatenate parts without inserting extra characters.

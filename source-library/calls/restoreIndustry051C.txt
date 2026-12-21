@@ -1,0 +1,22 @@
+Function: restoreIndustry051C
+File ID: restoreIndustry051C
+Kind: FunctionDeclaration
+Lines: 13142-13189
+Parent: startDivinity
+Bytes: 1122
+Parts: 1
+
+Direct call names:
+.clear
+.remove
+.slice
+.splice
+.traverse
+.values
+disposeFishing051C
+makeSpecial051C
+normalizeResources075
+validateIndustry051C
+
+Possible callers by name:
+nativeRestore100B05

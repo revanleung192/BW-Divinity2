@@ -1,0 +1,2 @@
+v=>
+    Math.hypot(v.x-raw.x,v.z-raw.z)

@@ -1,0 +1,14 @@
+function packLoose050(item){
+  return {
+   x:item.x,z:item.z,
+   position:vector050(item.g.position),
+   rotation:vector050(item.g.rotation),
+   parts:item.g.children.filter(o=>o.isMesh).map(o=>({
+    geometry:o.geometry===stalkGeometry?"stem":"ear",
+    position:vector050(o.position),
+    rotation:vector050(o.rotation),
+    scale:vector050(o.scale),
+    color:o.material.color.getHex()
+   }))
+  };
+ }

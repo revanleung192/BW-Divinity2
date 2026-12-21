@@ -1,0 +1,12 @@
+Function: ensureAdaptive055D
+File ID: ensureAdaptive055D
+Kind: FunctionDeclaration
+Lines: 33859-33862
+Parent: startDivinity
+Bytes: 125
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+adjustWork055C

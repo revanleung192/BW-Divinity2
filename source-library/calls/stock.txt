@@ -1,0 +1,14 @@
+Function: stock
+File ID: stock
+Kind: FunctionDeclaration
+Lines: 25680-25683
+Parent: runtime100B04
+Bytes: 92
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:
+block__2
+refresh__4

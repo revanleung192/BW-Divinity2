@@ -1,0 +1,42 @@
+function fishingVisual051C(p,t){
+  const a=p.agent;
+  const water=t.site.water;
+  const equip=labor051B.equipment.get(p);
+
+  if(!t.line){
+   const geom=new THREE.BufferGeometry();
+   geom.setAttribute("position",new THREE.BufferAttribute(
+    new Float32Array(9),3
+   ));
+   t.line=new THREE.Line(geom,new THREE.LineBasicMaterial({
+    color:0xe3e4cf,transparent:true,opacity:.83
+   }));
+   t.line.frustumCulled=false;
+   industryRoot051C.add(t.line);
+
+   t.float=rock051C(industryRoot051C,
+    water.x,.11,water.z,.075,.11,.075,0xe65842);
+  }
+
+  const tip=new THREE.Vector3(.026,1.14,.02);
+
+  if(equip){
+   equip.tool.localToWorld(tip);
+  }else{
+   tip.set(a.x,a.g.position.y+p.height,a.z);
+  }
+
+  const y=.105+.045*Math.sin(t.work*3.7);
+
+  t.float.position.set(water.x,y,water.z);
+
+  const array=t.line.geometry.attributes.position.array;
+
+  array[0]=tip.x;array[1]=tip.y;array[2]=tip.z;
+  array[3]=(tip.x+water.x)*.5;
+  array[4]=(tip.y+y)*.5-.18;
+  array[5]=(tip.z+water.z)*.5;
+  array[6]=water.x;array[7]=y;array[8]=water.z;
+
+  t.line.geometry.attributes.position.needsUpdate=true;
+ }

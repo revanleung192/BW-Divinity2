@@ -1,0 +1,22 @@
+Function: hasTask051G3
+File ID: hasTask051G3
+Kind: FunctionDeclaration
+Lines: 15573-15579
+Parent: startDivinity
+Bytes: 174
+Parts: 1
+
+Direct call names:
+.has
+
+Possible callers by name:
+allocateHomes051G3
+eligibleFaith052C
+householdReady054B
+jobAvailable055C
+reactionAllowed052A
+releaseVisit052D
+residentAvailable053C
+tryVisit052D
+updateHome051G3
+updateVisit052D

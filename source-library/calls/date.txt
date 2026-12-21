@@ -1,0 +1,13 @@
+Function: date
+File ID: date
+Kind: ArrowFunctionExpression
+Lines: 25005-25006
+Parent: familyPanel079
+Bytes: 119
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:
+familyPanel079

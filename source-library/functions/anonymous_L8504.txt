@@ -1,0 +1,1 @@
+f=>!f.flower048&&!f.wood051B&&!f.resource051C

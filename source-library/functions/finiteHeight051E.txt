@@ -1,0 +1,11 @@
+function finiteHeight051E(root){
+  if(!root||!root.isObject3D)return 0;
+
+  root.updateWorldMatrix(true,true);
+
+  const box=new THREE.Box3().setFromObject(root,true);
+  const height=box.max.y-box.min.y;
+
+  return Number.isFinite(height)&&height>.05&&height<200?
+   height:0;
+ }

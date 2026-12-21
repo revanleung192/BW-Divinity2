@@ -1,0 +1,4 @@
+function bucketKey(x,z){
+
+ return Math.floor(x/BUCKET)+":"+Math.floor(z/BUCKET);
+}

@@ -1,0 +1,4 @@
+resolve=>
+  requestAnimationFrame(()=>
+   requestAnimationFrame(resolve)
+  )

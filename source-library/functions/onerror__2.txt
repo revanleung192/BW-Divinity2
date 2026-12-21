@@ -1,0 +1,3 @@
+()=>reject(
+    request.error||Error("無法開啟瀏覽器存檔空間。")
+   )

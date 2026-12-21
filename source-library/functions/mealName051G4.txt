@@ -1,0 +1,3 @@
+function mealName051G4(slot){
+  return slot===0?"早餐":slot===1?"午餐":slot===2?"晚餐":"緊急補餐";
+ }

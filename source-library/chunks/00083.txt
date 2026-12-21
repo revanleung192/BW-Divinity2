@@ -1,0 +1,167 @@
+of beast==="object"){
+   possibilities.push(beast,beast.mind,beast.mind049,
+    beast.spirit,beast.stats,beast.needs);
+  }
+
+  if(typeof mind!=="undefined"&&mind&&typeof mind==="object"){
+   possibilities.push(mind);
+  }
+
+  if(typeof spirit!=="undefined"&&spirit&&typeof spirit==="object"){
+   possibilities.push(spirit);
+  }
+
+  for(const obj of possibilities){
+   if(!obj||typeof obj!=="object")continue;
+
+   const value=obj[name];
+
+   if(!Number.isFinite(value)||value<0||value>100)continue;
+
+   const maxKey="max"+name.charAt(0).toUpperCase()+name.slice(1);
+   const maximum=Number(obj[maxKey]);
+
+   if(Number.isFinite(maximum)&&maximum>0){
+    return Math.max(0,Math.min(100,value/maximum*100));
+   }
+
+   if(value>0&&value<=1)continue;
+   return value;
+  }
+
+  return null;
+ }
+
+ function rate051E(){
+  const health=metric051E("health");
+  const energy=metric051E("energy");
+  const happiness=metric051E("happiness");
+
+  const score=.70+
+   .1*(health===null?.75:health/100)+
+   .1*(energy===null?.75:energy/100)+
+   .1*(happiness===null?.75:happiness/100);
+
+  return Math.max(.84,Math.min(1.2,score*1.2));
+ }
+
+ function finiteHeight051E(root){
+  if(!root||!root.isObject3D)return 0;
+
+  root.updateWorldMatrix(true,true);
+
+  const box=new THREE.Box3().setFromObject(root,true);
+  const height=box.max.y-box.min.y;
+
+  return Number.isFinite(height)&&height>.05&&height<200?
+   height:0;
+ }
+
+ function humanHeight051E(){
+  const heights=civ051.people.map(p=>{
+   if(!p||!p.agent)return 0;
+
+   if(Number.isFinite(p.height)&&p.height>.15&&p.height<8){
+    return p.height;
+   }
+
+   return finiteHeight051E(p.agent.g);
+  }).filter(h=>Number.isFinite(h)&&h>.15&&h<8);
+
+  if(!heights.length)return 0;
+
+  heights.sort((a,b)=>a-b);
+  const middle=Math.floor(heights.length/2);
+
+  return heights.length%2?
+   heights[middle]:(heights[middle-1]+heights[middle])/2;
+ }
+
+ function initializeGrowth051E(){
+  if(growth051E.ready)return true;
+
+  if(!beast||!beast.g||!beast.g.isObject3D){
+   growth051E.error="無法辨識神獸模型，保留原有體型。";
+   return false;
+  }
+
+  const ref=humanHeight051E();
+  const base=finiteHeight051E(beast.g);
+
+  if(!ref||!base){
+   growth051E.error="未能量度模型高度，保留原有體型。";
+   return false;
+  }
+
+  const scale=beast.g.scale.clone();
+
+  if(![scale.x,scale.y,scale.z].every(v=>
+   Number.isFinite(v)&&v>0
+  )){
+   growth051E.error="神獸模型縮放數據無效。";
+   return false;
+  }
+
+  growth051E.referenceHeight=ref;
+  growth051E.originalHeight=base;
+  growth051E.originalScale=scale;
+  growth051E.ready=true;
+  growth051E.error="";
+  growth051E.previousFrame=performance.now();
+
+  return true;
+ }
+
+ function applyScale051E(){
+  if(!growth051E.ready)return;
+
+  const stage=growthAt051E(growth051E.development);
+  const desired=growth051E.referenceHeight*stage.ratio;
+  const multiplier=desired/growth051E.originalHeight;
+
+  if(!Number.isFinite(multiplier)||multiplier<.02||multiplier>100){
+   growth051E.error="體型校準超出安全範圍，保留現有體型。";
+   return;
+  }
+
+  const scale=growth051E.originalScale;
+
+  beast.g.scale.set(
+   scale.x*multiplier,
+   scale.y*multiplier,
+   scale.z*multiplier
+  );
+
+  beast.g.updateMatrixWorld(true);
+  growth051E.lastMultiplier=multiplier;
+  growth051E.lastRatio=stage.ratio;
+  growth051E.shapeWarning=stage.ratio>=4;
+ }
+
+ function formatDuration051E(seconds){
+  seconds=Math.max(0,Math.floor(seconds));
+
+  const h=Math.floor(seconds/3600);
+  const m=Math.floor(seconds%3600/60);
+  const s=seconds%60;
+
+  return String(h).padStart(2,"0")+":"+
+   String(m).padStart(2,"0")+":"+
+   String(s).padStart(2,"0");
+ }
+
+ function snapshotGrowth051E(){
+  return {
+   version:1,
+   age:growth051E.age,
+   development:growth051E.development
+  };
+ }
+
+ function validateGrowth051E(data){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Number.isFinite(data.age)||data.age<0||data.age>1e11||
+     !Number.isFinite(data.development)||
+     data.development<0||data.developme

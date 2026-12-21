@@ -1,0 +1,11 @@
+function setJob055C(p,job){
+  if(!Number.isInteger(job)||job<0||job>=jobs051.length||
+     !p.badge||!badgeMaterials051[job])return false;
+
+  p.job=job;
+  p.badge.material=badgeMaterials051[job];
+
+  p.activity="準備工作："+jobs051[job].name;
+
+  return true;
+ }

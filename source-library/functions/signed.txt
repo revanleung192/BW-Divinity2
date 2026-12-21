@@ -1,0 +1,2 @@
+value=>value===null?"資料不足":
+    (value>0?"+":"")+value.toFixed(2)+"／日"

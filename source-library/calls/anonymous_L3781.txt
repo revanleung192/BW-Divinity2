@@ -1,0 +1,13 @@
+Function: anonymous_L3781
+File ID: anonymous_L3781
+Kind: ArrowFunctionExpression
+Lines: 3781-3797
+Parent: startDivinity
+Bytes: 175
+Parts: 1
+
+Direct call names:
+clamp
+updatePointer
+
+Possible callers by name:

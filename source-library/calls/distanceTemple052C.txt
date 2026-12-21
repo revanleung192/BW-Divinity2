@@ -1,0 +1,13 @@
+Function: distanceTemple052C
+File ID: distanceTemple052C
+Kind: FunctionDeclaration
+Lines: 21270-21276
+Parent: startDivinity
+Bytes: 139
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:
+updateFaith052C

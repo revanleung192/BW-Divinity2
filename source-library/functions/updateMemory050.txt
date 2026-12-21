@@ -1,0 +1,36 @@
+function updateMemory050(dt){
+  if(!memory050.auto||memory050.open||memory050.busy||
+     state.paused||!Number.isFinite(dt)||dt<=0)return;
+
+  memory050.timer+=dt;
+
+  if(memory050.timer<memory050.interval)return;
+  if(!safeWorld050())return;
+
+  memory050.timer=0;
+  memory050.busy=true;
+
+  try{
+   const d=captureWorld050();
+   validateWorld050(d);
+
+   dbAction050("put","auto",d).then(()=>{
+    memory050.lastSaved=Date.now();
+    memory050.error=false;
+    notify("💾 世界已自動保存");
+   }).catch(err=>{
+    memory050.auto=false;
+    memory050.error=true;
+    notify("⚠ 自動存檔失敗，請按 M 匯出 JSON。");
+    console.warn("DIVINITY autosave",err);
+   }).finally(()=>{
+    memory050.busy=false;
+   });
+  }catch(err){
+   memory050.busy=false;
+   memory050.auto=false;
+   memory050.error=true;
+   notify("⚠ 世界快照檢查失敗，請按 M 查看。");
+   console.warn("DIVINITY snapshot",err);
+  }
+ }

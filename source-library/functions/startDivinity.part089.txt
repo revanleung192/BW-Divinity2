@@ -1,0 +1,138 @@
+e||e);
+   timber051G1.enabled=false;
+   for(const a of Array.from(timber051G1.active.values())){
+    releaseTimber051G1(a);
+   }
+   console.warn("Timberfall visual disabled",e);
+  }
+ };
+
+ scene.onAfterRender=function(...args){
+  undoTreeDisplay051G1();
+  if(typeof originalAfterTimber051G1==="function"){
+   originalAfterTimber051G1.apply(this,args);
+  }
+ };
+
+ function snapshotTimber051G1(){
+  return {
+   version:1,
+   produced:timber051G1.produced,
+   cut:Array.from(timber051G1.cut.values()).map(v=>({
+    x:v.x,z:v.z,s:v.s,tribe:v.tribe
+   }))
+  };
+ }
+
+ function validateTimber051G1(data){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.cut)||data.cut.length>20000||
+     !Number.isSafeInteger(data.produced)||data.produced<0||
+     data.produced>100000000){
+   throw Error("森林砍伐資料無效。");
+  }
+
+  const keys=new Set();
+
+  for(const r of data.cut){
+   if(!r||!Number.isFinite(r.x)||!Number.isFinite(r.z)||
+      Math.abs(r.x)>10000||Math.abs(r.z)>10000||
+      !Number.isFinite(r.s)||r.s<.5||r.s>2||
+      !Number.isInteger(r.tribe)||r.tribe<0||r.tribe>100){
+    throw Error("樹樁存檔資料無效。");
+   }
+
+   const k=treeKey051B(r);
+
+   if(keys.has(k))throw Error("樹樁位置重複。");
+   keys.add(k);
+  }
+
+  return true;
+ }
+
+ function restoreTimber051G1(data){
+  validateTimber051G1(data);
+  undoTreeDisplay051G1();
+
+  for(const a of Array.from(timber051G1.active.values())){
+   releaseTimber051G1(a);
+  }
+
+  for(const v of timber051G1.visuals.values()){
+   timberRoot051G1.remove(v.stump);
+  }
+
+  timber051G1.visuals.clear();
+  timber051G1.cut.clear();
+  timber051G1.index=null;
+  timber051G1.produced=data?.produced||0;
+  timber051G1.fallback=0;
+  timber051G1.error="";
+
+  if(!data)return;
+
+  const trees=new Map(
+   obstacles.filter(o=>o.type==="tree").map(o=>[treeKey051B(o),o])
+  );
+
+  for(const r of data.cut){
+   const key=treeKey051B(r);
+   const o=trees.get(key);
+   if(!o)continue;
+
+   const parts=treeParts051G1(o);
+   if(!parts){
+    timber051G1.fallback++;
+    continue;
+   }
+
+   timber051G1.cut.set(key,{...r});
+   bindVisual051G1(o,r,parts);
+  }
+ }
+
+ const timberPanel051G1=document.createElement("section");
+ timberPanel051G1.id="timberPanel051G1";
+ timberPanel051G1.style.cssText=
+  "display:none;position:fixed;left:18px;top:50%;"+
+  "transform:translateY(-50%);width:min(315px,94vw);"+
+  "max-height:86vh;overflow:auto;z-index:125;"+
+  "background:linear-gradient(155deg,#294834f7,#10261df7);"+
+  "color:#e3ebdb;border:1px solid #a9c39088;"+
+  "border-radius:16px;padding:18px;pointer-events:auto;"+
+  "font:13px Microsoft JhengHei,sans-serif;line-height:1.8;"+
+  "box-shadow:0 14px 42px #0008";
+
+ timberPanel051G1.innerHTML=
+  '<div style="display:flex;align-items:center;justify-content:space-between">'+
+  '<div style="font-weight:bold;color:#edd6a4;font-size:18px">'+
+  '🌲 森林生命系統</div>'+
+  '<button id="closeTimber051G1" style="width:auto;padding:4px 10px;'+
+  'border-radius:6px;border:1px solid #8dad78;background:#31583e;'+
+  'color:#fff;cursor:pointer">×</button></div>'+
+  '<div style="color:#a3c7a6;font-size:10px;letter-spacing:2px">'+
+  'LIVING FOREST · V0.5.1g2</div>'+
+  '<div id="timberBody051G1" style="margin:12px 0"></div>'+
+  '<div style="font-size:11px;color:#a0bfa3">'+
+  '只顯示我方伐木及木材資料。<br>'+
+  '樹樁仍保留原有障礙範圍。<br>T 關閉</div>';
+
+ document.body.appendChild(timberPanel051G1);
+
+ function renderTimber051G1(){
+  const body=document.getElementById("timberBody051G1");
+  body.replaceChildren();
+
+  function line(label,value){
+   const row=document.createElement("div");
+   row.style.cssText="display:flex;justify-content:space-between;gap:9px;margin:5px 0";
+   const a=document.createElement("span");
+   const b=document.createElement("span");
+   a.textContent=label;b.textContent=String(value);
+   b.style.color="#edd4a1";row.append(a,b);body.appendChild(row);
+  }
+
+  const cut=Array.from(timber051G1.cut.values()).filt

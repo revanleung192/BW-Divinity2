@@ -1,0 +1,18 @@
+Function: updateResidential051G6A
+File ID: updateResidential051G6A
+Kind: FunctionDeclaration
+Lines: 18513-18546
+Parent: startDivinity
+Bytes: 899
+Parts: 1
+
+Direct call names:
+.exp
+.min
+.sin
+countResidents051G6A
+updatePuffs051G6A
+
+Possible callers by name:
+resetVillage051G6
+updateVillage051G6

@@ -1,0 +1,3 @@
+function center070(){
+ return villages.find(v=>v.faction==="player")||villages[0];
+}

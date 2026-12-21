@@ -1,0 +1,7 @@
+()=>{
+    ledgerSample055E(e);
+    return [0,1].map(tribe=>{
+      const r=e.ledger055E?.[tribe];
+      return ledgerValid055E(r)?ledgerCopy055E(r):null;
+    });
+  }

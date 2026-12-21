@@ -1,0 +1,11 @@
+function navigation046(){
+  rebuildNavigation();
+  for(const a of agents){
+   if(a.grabbed046)continue;
+   a.path=[];
+   a.target=null;
+   a.wait=.1+Math.random()*.3;
+   a.progressAnchor=null;
+   a.stuck=0;
+  }
+ }

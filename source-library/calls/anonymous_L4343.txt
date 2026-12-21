@@ -1,0 +1,12 @@
+Function: anonymous_L4343
+File ID: anonymous_L4343
+Kind: ArrowFunctionExpression
+Lines: 4343-4344
+Parent: chooseSpiritAction
+Bytes: 42
+Parts: 1
+
+Direct call names:
+dist
+
+Possible callers by name:

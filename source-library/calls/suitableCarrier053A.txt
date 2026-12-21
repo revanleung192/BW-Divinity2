@@ -1,0 +1,19 @@
+Function: suitableCarrier053A
+File ID: suitableCarrier053A
+Kind: FunctionDeclaration
+Lines: 24636-24666
+Parent: startDivinity
+Bytes: 794
+Parts: 1
+
+Direct call names:
+.get
+.has
+homeRecord051G3
+hour051
+mealBusy051G4
+mealNight051G4
+
+Possible callers by name:
+anonymous_L25931
+updateCarrier053A

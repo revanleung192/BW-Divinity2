@@ -1,0 +1,3 @@
+s=>({
+    wood:s.wood,stone:s.stone
+   })

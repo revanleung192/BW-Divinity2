@@ -1,0 +1,2 @@
+q=>q&&
+     Math.hypot(q.x-position.x,q.z-position.z)<5.8

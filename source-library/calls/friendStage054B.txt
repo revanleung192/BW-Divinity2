@@ -1,0 +1,12 @@
+Function: friendStage054B
+File ID: friendStage054B
+Kind: FunctionDeclaration
+Lines: 30339-30346
+Parent: startDivinity
+Bytes: 217
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+overviewGenerations054B

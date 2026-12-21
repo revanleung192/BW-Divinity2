@@ -1,0 +1,12 @@
+Function: newMealRecord051G4
+File ID: newMealRecord051G4
+Kind: FunctionDeclaration
+Lines: 16238-16264
+Parent: startDivinity
+Bytes: 383
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+anonymous_L16270

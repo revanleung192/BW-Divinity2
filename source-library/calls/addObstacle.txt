@@ -1,0 +1,20 @@
+Function: addObstacle
+File ID: addObstacle
+Kind: FunctionDeclaration
+Lines: 1244-1257
+Parent: startDivinity
+Bytes: 223
+Parts: 1
+
+Direct call names:
+.get
+.has
+.push
+.set
+bucketKey
+
+Possible callers by name:
+ecoRock072
+house
+plantTree
+temple

@@ -1,0 +1,17 @@
+Function: storePoints053
+File ID: storePoints053
+Kind: FunctionDeclaration
+Lines: 22973-23026
+Parent: startDivinity
+Bytes: 1244
+Parts: 1
+
+Direct call names:
+.isArray
+add
+
+Possible callers by name:
+beginScan053
+reviewExpansion053
+stepScan053
+validate

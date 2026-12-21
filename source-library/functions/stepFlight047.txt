@@ -1,0 +1,64 @@
+function stepFlight047(f,dt){
+  const p=f.position,v=f.velocity;
+  const old=p.clone();
+
+  f.time+=dt;
+  f.collisionTimer=Math.max(0,f.collisionTimer-dt);
+
+  v.y-=gravity047*dt;
+  p.addScaledVector(v,dt);
+
+  if(Math.abs(p.x)>HW-2){
+   p.x=clamp(p.x,-HW+2,HW-2);
+   v.x*=-.34;
+  }
+  if(Math.abs(p.z)>HH-2){
+   p.z=clamp(p.z,-HH+2,HH-2);
+   v.z*=-.34;
+  }
+
+  obstacleHit047(f,old);
+
+  const ground=terrain(p.x,p.z);
+  if(ground>.62&&canPlace046(f.h,p)){
+   f.safe={x:p.x,z:p.z};
+  }
+
+  if(p.y<=Math.max(ground,0)&&v.y<0){
+emotionFall052(f,v.y);
+   p.y=Math.max(ground,0);
+   if(ground>.62&&f.spec.bounce>0&&
+      Math.abs(v.y)>3.3&&f.bounces<2){
+    v.y=-v.y*f.spec.bounce;
+    v.x*=.62;
+    v.z*=.62;
+    f.bounces++;
+    particles(p.x,p.y+.1,p.z,0xbda181,7);
+   }else{
+    settle047(f);
+    return false;
+   }
+  }
+
+  if(f.time>5){
+   settle047(f);
+   return false;
+  }
+
+  f.h.proxy.position.copy(p);
+
+  if(f.rig){
+   f.rig.root.position.copy(p);
+   f.rig.root.rotation.y=f.direction;
+   f.rig.pivot.rotation.x=f.time*f.spec.spin;
+   f.rig.pivot.rotation.z=.31*Math.sin(f.time*5);
+   animateReaction047(f.rig,"air",force047.clock,f.power);
+  }else{
+   const direction=Math.hypot(v.x,v.z)||1;
+   f.h.proxy.rotation.x+=dt*f.spec.spin*v.z/direction;
+   f.h.proxy.rotation.z-=dt*f.spec.spin*v.x/direction;
+   f.h.proxy.rotation.y+=dt*.65;
+  }
+
+  return true;
+ }

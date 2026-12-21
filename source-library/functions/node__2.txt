@@ -1,0 +1,5 @@
+function node(p,x=0,y=0,z=0){
+  const q=new THREE.Group();
+  q.position.set(x,y,z);
+  p.add(q);return q;
+ }

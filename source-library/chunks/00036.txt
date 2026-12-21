@@ -1,0 +1,182 @@
+.destroy();
+   force047.rig=null;
+  }
+  force047.active=h;
+  if(h&&h.type==="human"){
+   force047.rig=makeReactionRig047(h.agent);
+  }
+ }
+
+ function hidePanel047(){
+  powerPanel047.style.display="none";
+  guide047.visible=false;
+ }
+
+ function clearHeld047(){
+  if(force047.rig){
+   force047.rig.destroy();
+   force047.rig=null;
+  }
+  force047.active=null;
+  hidePanel047();
+  resetMeasure047();
+ }
+
+ function displayPower047(h,p){
+  powerPanel047.style.display="block";
+
+  const percent=Math.round(p*100);
+  const color=p<.2?"#79df9e":p<.5?"#f2db75":
+     p<.8?"#f4a553":"#ff7266";
+
+  document.getElementById("p047name").textContent=
+   "🖐️ 正在拿取："+h.label;
+  document.getElementById("p047num").textContent=percent+"%";
+  document.getElementById("p047num").style.color=color;
+  document.getElementById("p047bar").style.width=percent+"%";
+  document.getElementById("p047bar").style.background=color;
+  document.getElementById("p047help").textContent=
+   p<.2?"放開左鍵：正常放下":"放開左鍵：拋出物件";
+
+  if(p<.2){
+   guide047.visible=false;
+   return;
+  }
+
+  guide047.visible=true;
+  const v=launchVector047(h);
+  const start=h.proxy.position;
+  let done=false;
+  for(let i=0;i<dots047.length;i++){
+   const t=(i+1)*.069;
+   const x=start.x+v.x*t;
+   const z=start.z+v.z*t;
+   const y=start.y+v.y*t-.5*gravity047*t*t;
+
+   if(done||Math.abs(x)>HW-1||Math.abs(z)>HH-1){
+    dots047[i].visible=false;
+    continue;
+   }
+   const ground=terrain(x,z);
+   dots047[i].visible=true;
+   dots047[i].position.set(x,Math.max(ground+.11,y),z);
+   if(y<=ground+.12)done=true;
+  }
+ }
+
+ function beginThrow047(h){
+  if(force047.flight||!h)return false;
+  const power=strength047();
+  if(power<.2)return false;
+
+  prepareHeld047(h);
+
+  const v=launchVector047(h);
+  const spec=h.type==="wildlife049"?
+     h.animal.def.physics:(specs047[h.type]||specs047.rock);
+    if(h.type==="wildlife049"){
+     h.animal.held=false;
+     h.animal.air=true;
+     h.animal.mode="air";
+    }
+  const rig=force047.rig;
+
+  const flight={
+   h,position:h.proxy.position.clone(),
+   velocity:v,
+   rig,
+   spec,
+   power,
+   originalRotation:h.proxy.rotation.clone(),
+   time:0,bounces:0,
+   safe:null,
+   collisionTimer:0,
+   direction:Math.atan2(v.x,v.z)
+  };
+
+  force047.flight=flight;
+emotionLaunch052(flight);
+  force047.rig=null;
+  force047.active=null;
+
+  const id=grab046.pointerId;
+  grab046.held=null;
+  grab046.pointerId=null;
+  grab046.hover=null;
+  grabInfo046.style.display="none";
+
+  if(id!==null&&canvas.hasPointerCapture(id)){
+   canvas.releasePointerCapture(id);
+  }
+
+  hidePanel047();
+  resetMeasure047();
+
+  notify("💨 已拋出"+h.label+" · 力度 "+Math.round(power*100)+"%");
+  return true;
+ }
+
+ function safeLanding047(h,x,z){
+  const point={x,z};
+
+  if(canPlace046(h,point))return point;
+
+  for(let ring=1;ring<=16;ring++){
+   const radius=ring*.6;
+   const samples=10+ring;
+   for(let i=0;i<samples;i++){
+    const angle=i/samples*Math.PI*2;
+    const q={
+     x:x+Math.cos(angle)*radius,
+     z:z+Math.sin(angle)*radius
+    };
+    if(canPlace046(h,q))return q;
+   }
+  }
+  return null;
+ }
+
+ function settle047(f){
+if(f.h.type==="wildlife049"){
+     settleWild049(f);
+     return;
+    }
+
+  const h=f.h;
+  let target=safeLanding047(h,f.position.x,f.position.z);
+
+  if(!target&&f.safe&&canPlace046(h,f.safe)){
+   target=f.safe;
+  }
+  if(!target){
+   target=safeLanding047(h,h.x,h.z);
+  }
+
+  h.proxy.rotation.copy(f.originalRotation);
+  force047.flight=null;
+
+  grab046.held=h;
+  grab046.pointerId=null;
+
+  if(target){
+   endGrab046(false,null,target);
+  }else{
+   endGrab046(true);
+  }
+
+  const x=h.type==="human"?h.agent.x:
+   target?target.x:h.x;
+  const z=h.type==="human"?h.agent.z:
+   target?target.z:h.z;
+  const y=terrain(x,z);
+
+  particles(x,y+.21,z,0xc3a47c,h.type==="grass"?5:17);
+
+  emotionSettle052(f);
+if(f.rig){
+   const a=h.agent;
+   a.recovering047=true;
+   a.wait=2.1;
+   a.g.visible=false;
+   f.rig.root.position.set(a.x,terrain(a.x,a.z),a.z);
+   f.rig.root.rot

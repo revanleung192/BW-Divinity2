@@ -1,0 +1,182 @@
+.5)return 5;
+  if(record.progress<1)return 6;
+  return 7;
+ }
+
+ function decorateForest051G2(r,v,data){
+  if(!v?.stump)return;
+
+  const stage=stepForest051G2(r);
+  const stump=v.stump;
+
+  if(r.stump!==stump){
+   r.stage=-1;
+   r.stump=stump;
+   r.decoration=null;
+  }
+
+  if(r.stage!==stage){
+   r.stage=stage;
+
+   if(r.decoration?.parent){
+    r.decoration.parent.remove(r.decoration);
+   }
+
+   r.decoration=null;
+
+   const base=stump.children[0];
+   const cut=stump.children[1];
+
+   if(base&&cut){
+    base.material=stage===0?matTimber051G1:
+     stage<3?agedWood051G2:rottenWood051G2;
+    cut.material=stage===0?matCut051G1:
+     stage<3?agedCut051G2:rottenCut051G2;
+   }
+
+   if(stage===2||stage===3){
+    const g=new THREE.Group();
+    g.name="Forest moss and fungi";
+    stump.add(g);
+    r.decoration=g;
+
+    for(let i=0;i<5;i++){
+     const a=i*1.2566;
+     const moss=new THREE.Mesh(mossGeo051G2,mossMat051G2);
+     moss.position.set(Math.cos(a)*.138,.345,Math.sin(a)*.138);
+     moss.scale.set(.069,.032,.05);
+     g.add(moss);
+    }
+
+    if(stage===3){
+     for(let i=0;i<3;i++){
+      const a=i*2.094+.6;
+      const size=.7+i*.16;
+      const mushroom=new THREE.Group();
+
+      mushroom.position.set(
+       Math.cos(a)*.245,.005,Math.sin(a)*.245
+      );
+      mushroom.scale.setScalar(size);
+      const stem=new THREE.Mesh(mushroomStem051G2,mushroomWhite051G2);
+      stem.position.y=.05;
+
+      const cap=new THREE.Mesh(mushroomCap051G2,mushroomMat051G2);
+      cap.position.y=.12;
+
+      mushroom.add(stem,cap);
+      g.add(mushroom);
+     }
+    }
+   }
+  }
+
+  if(stage<4){
+   const fraction=Math.max(0,Math.min(1,(r.age-1200)/600));
+   const height=1-fraction*.88;
+   const width=1-fraction*.38;
+
+   stump.scale.set(
+    data.s*width,
+    data.s*height,
+    data.s*width
+   );
+
+   stump.visible=!busyTree051G1(v.o);
+  }else{
+   stump.visible=false;
+  }
+ }
+
+ const forestScaleMatrix051G2=new THREE.Matrix4();
+ const forestBackMatrix051G2=new THREE.Matrix4();
+ const forestLocalMatrix051G2=new THREE.Matrix4();
+
+ function displayForest051G2(v,part){
+  const r=forest051G2.records.get(v.key);
+
+  if(!r||r.age<1800){
+   writeVisual051G1(part,v.x,v.z,null);
+   return;
+  }
+
+  const p=Math.max(0,Math.min(1,r.progress));
+  const smooth=p*p*(3-2*p);
+  const s=.08+.92*smooth;
+  const y=terrain(v.x,v.z);
+
+  forestScaleMatrix051G2.makeTranslation(v.x,y,v.z);
+  forestLocalMatrix051G2.makeScale(s,s,s);
+  forestBackMatrix051G2.makeTranslation(-v.x,-y,-v.z);
+
+  forestScaleMatrix051G2
+   .multiply(forestLocalMatrix051G2)
+   .multiply(forestBackMatrix051G2);
+
+  writeVisual051G1(
+   part,v.x,v.z,forestScaleMatrix051G2
+  );
+ }
+
+ function syncForest051G2(){
+  for(const [key,data] of timber051G1.cut){
+   if(!forest051G2.records.has(key)){
+    forest051G2.records.set(key,newForest051G2(key,data));
+   }
+  }
+
+  for(const [key,record] of forest051G2.records){
+   if(timber051G1.cut.has(key))continue;
+
+   if(record.decoration?.parent){
+    record.decoration.parent.remove(record.decoration);
+   }
+
+   forest051G2.records.delete(key);
+  }
+ }
+
+ function finishForest051G2(key,data,r,v){
+  if(!v||!v.o||busyTree051G1(v.o))return;
+
+  if(!obstacles.includes(v.o)||treeKey051B(v.o)!==key)return;
+
+  if(v.stump?.parent)v.stump.parent.remove(v.stump);
+
+  timber051G1.visuals.delete(key);
+  timber051G1.cut.delete(key);
+  forest051G2.records.delete(key);
+  timber051G1.index=null;
+
+  const woodKey="wood:"+key;
+
+  if(labor051B.cooldown instanceof Map){
+   labor051B.cooldown.set(woodKey,labor051B.time+30);
+  }
+
+  if(data.tribe===0||data.tribe===1){
+   forest051G2.restored[data.tribe]++;
+  }
+
+  if(typeof particles==="function"){
+   try{
+    particles(data.x,terrain(data.x,data.z)+.45,data.z,0x89c55e,5);
+   }catch(e){}
+  }
+ }
+
+ function calculateForest051G2(){
+  const stats=[0,1].map(()=>({
+   total:0,
+   mature:0,
+   young:0,
+   sapling:0,
+   juvenile:0,
+   stumps:0,
+   oldYoung:0,
+   ratio:1,
+   next:Infinity,
+   germination:Infinity
+  }));
+
+  const young=new Set(nature048.youngTrees.map(t=>t.obs

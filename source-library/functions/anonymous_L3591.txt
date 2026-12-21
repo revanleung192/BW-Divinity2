@@ -1,0 +1,2 @@
+a=>
+    Math.hypot(a.x-x,a.z-z)<a.radius+2.4

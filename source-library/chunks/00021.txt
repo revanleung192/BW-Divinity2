@@ -1,0 +1,228 @@
+=3;
+
+  notify("❤️ 治療 "+count+" 個生命");
+ }
+
+ if(n===4){
+
+  lightning(p);
+
+  particles(p.x,p.y,p.z,0xff9c32,70);
+
+  for(const a of agents){
+
+   if(dist(a,p)<4){
+
+    const beforeThunderEmotion052=a.health;
+a.health=Math.max(1,a.health-30);
+emotionThunder052(a,beforeThunderEmotion052);
+
+    a.path=[];
+    a.wait=0;
+   }
+  }
+
+  state.moral-=7;
+
+  notify("⚡ 神罰降臨");
+ }
+
+ state.moral=clamp(state.moral,-100,100);
+}
+
+// ==========================================
+// POINTER INTERACTION
+// ==========================================
+
+const ray=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+
+let hasPointer=false;
+let rotating=false;
+let oldX=0,oldY=0;
+let mousePoint=null;
+let lastFollow=null;
+let followTimer=0;
+
+function updatePointer(e){
+
+ pointer.x=e.clientX/innerWidth*2-1;
+ pointer.y=1-e.clientY/innerHeight*2;
+
+ hasPointer=true;
+}
+
+function getGround(){
+
+ ray.setFromCamera(pointer,camera);
+
+ const hit=ray.intersectObject(land,false)[0];
+
+ return hit?hit.point:null;
+}
+
+const cursor=new THREE.Mesh(
+ new THREE.RingGeometry(.8,.89,40),
+ new THREE.MeshBasicMaterial({
+  color:0xffda80,
+  side:THREE.DoubleSide,
+  transparent:true,
+  opacity:.85
+ })
+);
+
+cursor.rotation.x=-Math.PI/2;
+scene.add(cursor);
+
+const linePoints=[
+ new THREE.Vector3(),
+ new THREE.Vector3()
+];
+
+const leash=new THREE.Line(
+ new THREE.BufferGeometry().setFromPoints(linePoints),
+ new THREE.LineBasicMaterial({
+  color:0x71eaff,
+  transparent:true,
+  opacity:.75
+ })
+);
+
+leash.frustumCulled=false;
+scene.add(leash);
+
+canvas.addEventListener("contextmenu",e=>e.preventDefault());
+
+canvas.addEventListener("pointerdown",e=>{
+
+ updatePointer(e);
+
+ oldX=e.clientX;
+ oldY=e.clientY;
+
+ canvas.setPointerCapture(e.pointerId);
+
+ if(e.button===2){
+
+  rotating=true;
+  return;
+ }
+
+ if(e.button!==0||state.paused)return;
+
+ ray.setFromCamera(pointer,camera);
+
+ if(state.power===0){
+
+  const hit=ray.intersectObject(beast.g,true);
+
+  if(hit.length){
+
+   // Creature is never assigned to a held object.
+   // Pet interaction only.
+
+   state.love=clamp(state.love+3,0,100);
+   beast.animation.playHappy();
+ spiritPet();
+     petMotion=1.15;
+
+   particles(
+    beast.x,
+    beast.g.position.y+2.7,
+    beast.z,
+    0xff9cb8,28
+   );
+
+   notify("🐺 月影狼感受到你嘅關愛！");
+
+   return;
+  }
+
+  // Spirit chooses its own destinations.
+
+  return;
+ }
+
+ cast(getGround());
+});
+
+canvas.addEventListener("pointermove",e=>{
+
+ updatePointer(e);
+
+ if(rotating){
+
+  yaw-=(e.clientX-oldX)*.007;
+
+  pitch=clamp(
+   pitch+(e.clientY-oldY)*.006,
+   .18,1.5
+  );
+ }
+
+ oldX=e.clientX;
+ oldY=e.clientY;
+});
+
+canvas.addEventListener("pointerup",()=>{
+ rotating=false;
+});
+
+canvas.addEventListener("pointercancel",()=>{
+ rotating=false;
+});
+
+canvas.addEventListener("pointerleave",()=>{
+ hasPointer=false;
+});
+
+canvas.addEventListener("wheel",e=>{
+
+ e.preventDefault();
+
+ distance=clamp(
+  distance*Math.exp(e.deltaY*.0011),
+  7,390
+ );
+
+},{passive:false});
+
+
+// DIVINITY_FARMS_044
+
+ const farms=[];
+ const foodByFaction={enemy:240};
+ const farmRand=(()=>{
+  let seed=70943;
+  return ()=>{
+   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+   return seed/4294967296;
+  };
+ })();
+
+ function farmSuitable(x,z){
+  if(Math.abs(x)>HW-5||Math.abs(z)>HH-5)return false;
+  const h=terrain(x,z);
+  if(h<2||h>8)return false;
+  for(const dx of [-3.2,0,3.2]){
+   for(const dz of [-2.4,0,2.4]){
+    if(Math.abs(terrain(x+dx,z+dz)-h)>.25)return false;
+   }
+  }
+  if(nearby(x,z,8).some(o=>{
+   const dx=Math.max(0,Math.abs(o.x-x)-3.25);
+   const dz=Math.max(0,Math.abs(o.z-z)-2.4);
+   return Math.hypot(dx,dz)<o.r+.35;
+  }))return false;
+  if(farms.some(f=>Math.abs(f.x-x)<7.2&&Math.abs(f.z-z)<5.8))return false;
+  return true;
+ }
+
+ const stalkGeometry=new THREE.CylinderGeometry(.031,.043,1,4);
+ const headGeometry=new THREE.DodecahedronGeometry(.105,0);
+ const farmDummy=new THREE.Object3D();
+ function createFarm(v,x,z){
+  const g=group();
+  const y=terrain(x,z);
+  g.position.set(x,y+.05,z);
+  box(g,0,-.055,0,6.25,.17,4.5,0x68

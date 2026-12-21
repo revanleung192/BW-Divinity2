@@ -1,0 +1,44 @@
+function(...args){
+  if(typeof originalBeforeTimber051G1==="function"){
+   originalBeforeTimber051G1.apply(this,args);
+  }
+
+  if(!timber051G1.enabled)return;
+
+  try{
+   if(renderBackup051G1.length)undoTreeDisplay051G1();
+
+   for(const v of timber051G1.visuals.values()){
+    if(busyTree051G1(v.o))continue;
+    for(const part of v.parts){
+     displayForest051G2(v,part);
+    }
+   }
+
+   for(const a of timber051G1.active.values()){
+    if(busyTree051G1(a.o))continue;
+    const pivotY=a.y+.19*a.s;
+
+    mRot051G1.makeRotationAxis(a.axis,a.angle);
+    mBack051G1.makeTranslation(-a.x,-pivotY,-a.z);
+    mPivot051G1.makeTranslation(a.x,pivotY,a.z);
+    mPivot051G1.multiply(mRot051G1).multiply(mBack051G1);
+
+    for(const part of a.parts){
+     writeVisual051G1(part,a.x,a.z,mPivot051G1);
+    }
+   }
+
+   for(const batch of modifiedBatches051G1){
+    batch.instanceMatrix.needsUpdate=true;
+   }
+  }catch(e){
+   undoTreeDisplay051G1();
+   timber051G1.error=String(e.message||e);
+   timber051G1.enabled=false;
+   for(const a of Array.from(timber051G1.active.values())){
+    releaseTimber051G1(a);
+   }
+   console.warn("Timberfall visual disabled",e);
+  }
+ }

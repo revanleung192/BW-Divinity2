@@ -1,0 +1,26 @@
+Function: buildRibbon053D
+File ID: buildRibbon053D
+Kind: FunctionDeclaration
+Lines: 29856-29930
+Parent: startDivinity
+Bytes: 1609
+Parts: 1
+
+Direct call names:
+.add
+.ceil
+.computeBoundingSphere
+.computeVertexNormals
+.hypot
+.isFinite
+.max
+.min
+.push
+.setAttribute
+.setIndex
+stableSettlement053D
+terrain
+
+Possible callers by name:
+advanceRoad053D
+queueRoads053D

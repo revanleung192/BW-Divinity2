@@ -1,0 +1,18 @@
+原生名冊："+w.nativeCount078D3+"人。":"原生名冊未有效返回。")+
+  w.message+" 本次轉職："+w.changed+" 人。";
+ const a=w.body.querySelector("#wf077activities");
+ if(a){
+  a.style.whiteSpace="pre-wrap";
+  a.textContent=(w.rc3Activities||[]).join("\n");
+ }
+ const previous078D4=w.body.querySelector("#housing078D4");
+if(previous078D4)previous078D4.remove();
+const familyPanel078D4=housingPanel078D4();
+if(familyPanel078D4){
+ const cards078D4=Array.from(w.body.querySelectorAll(".wf077card"));
+ const site078D4=cards078D4.find(c=>c.textContent.includes("工地木材"));
+ if(site078D4)site078D4.insertAdjacentHTML("beforebegin",familyPanel078D4);
+ else w.body.insertAdjacentHTML("beforeend",familyPanel078D4);
+}
+w.panel.scrollTop=scroll;
+}

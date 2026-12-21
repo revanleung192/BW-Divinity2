@@ -1,0 +1,16 @@
+Function: syncDayFaith052C
+File ID: syncDayFaith052C
+Kind: FunctionDeclaration
+Lines: 21387-21398
+Parent: startDivinity
+Bytes: 204
+Parts: 1
+
+Direct call names:
+.values
+emotionTime052
+
+Possible callers by name:
+restoreFaith052C
+snapshotFaith052C
+updateFaith052C

@@ -1,0 +1,51 @@
+function beginThrow047(h){
+  if(force047.flight||!h)return false;
+  const power=strength047();
+  if(power<.2)return false;
+
+  prepareHeld047(h);
+
+  const v=launchVector047(h);
+  const spec=h.type==="wildlife049"?
+     h.animal.def.physics:(specs047[h.type]||specs047.rock);
+    if(h.type==="wildlife049"){
+     h.animal.held=false;
+     h.animal.air=true;
+     h.animal.mode="air";
+    }
+  const rig=force047.rig;
+
+  const flight={
+   h,position:h.proxy.position.clone(),
+   velocity:v,
+   rig,
+   spec,
+   power,
+   originalRotation:h.proxy.rotation.clone(),
+   time:0,bounces:0,
+   safe:null,
+   collisionTimer:0,
+   direction:Math.atan2(v.x,v.z)
+  };
+
+  force047.flight=flight;
+emotionLaunch052(flight);
+  force047.rig=null;
+  force047.active=null;
+
+  const id=grab046.pointerId;
+  grab046.held=null;
+  grab046.pointerId=null;
+  grab046.hover=null;
+  grabInfo046.style.display="none";
+
+  if(id!==null&&canvas.hasPointerCapture(id)){
+   canvas.releasePointerCapture(id);
+  }
+
+  hidePanel047();
+  resetMeasure047();
+
+  notify("💨 已拋出"+h.label+" · 力度 "+Math.round(power*100)+"%");
+  return true;
+ }

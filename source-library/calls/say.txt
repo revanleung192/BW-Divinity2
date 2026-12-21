@@ -1,0 +1,21 @@
+Function: say
+File ID: say
+Kind: ArrowFunctionExpression
+Lines: 23605-23608
+Parent: installDivineHousing090
+Bytes: 68
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+anonymous_L24031
+anonymous_L24036
+anonymous_L24043
+clearSession
+dispatch
+prepare
+startPlacement
+submit
+tick
+updatePreview

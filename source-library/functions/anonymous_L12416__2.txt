@@ -1,0 +1,4 @@
+o=>({
+    x:o.x,z:o.z,
+    rotation:o.g.rotation.y
+   })

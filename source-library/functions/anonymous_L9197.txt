@@ -1,0 +1,6 @@
+()=>{
+     task050(async()=>{
+      exportWorld050(data);
+      status050("✓ 已要求瀏覽器下載 JSON 世界存檔。");
+     });
+    }

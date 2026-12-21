@@ -1,0 +1,22 @@
+Function: balanceResidents053C
+File ID: balanceResidents053C
+Kind: FunctionDeclaration
+Lines: 29190-29249
+Parent: startDivinity
+Bytes: 1480
+Parts: 1
+
+Direct call names:
+.add
+.filter
+.from
+.some
+.sort
+.values
+freeBed054H
+hour051
+moveResident053C
+residentAvailable053C
+
+Possible callers by name:
+updateHousing053C

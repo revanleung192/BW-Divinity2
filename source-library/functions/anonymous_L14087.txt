@@ -1,0 +1,7 @@
+e=>{
+  if(e.code!=="KeyL"||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||"")||
+     e.target?.isContentEditable)return;
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+  toggleLife051G(!life051G.visible);
+ }

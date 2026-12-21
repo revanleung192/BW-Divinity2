@@ -1,0 +1,2 @@
+q=>
+        Math.hypot(q.x-p.x,q.z-p.z)<q.r+1.7

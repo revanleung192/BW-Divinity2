@@ -1,0 +1,23 @@
+Function: updateForest051G2
+File ID: updateForest051G2
+Kind: FunctionDeclaration
+Lines: 15396-15451
+Parent: startDivinity
+Bytes: 1200
+Parts: 1
+
+Direct call names:
+.from
+.get
+.isFinite
+.min
+.warn
+String
+busyTree051G1
+calculateForest051G2
+decorateForest051G2
+finishForest051G2
+syncForest051G2
+
+Possible callers by name:
+animate

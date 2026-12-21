@@ -1,0 +1,16 @@
+Function: launchVector047
+File ID: launchVector047
+Kind: FunctionDeclaration
+Lines: 6080-6091
+Parent: startDivinity
+Bytes: 365
+Parts: 1
+
+Direct call names:
+.hypot
+.max
+strength047
+
+Possible callers by name:
+beginThrow047
+displayPower047

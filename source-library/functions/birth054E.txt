@@ -1,0 +1,44 @@
+function birth054E(pregnancy,day){
+  const w=lifeWorld054E();
+
+  const mother=personLife054B(pregnancy.mother);
+  const father=personLife054B(pregnancy.father);
+
+  if(!mother||!father)return false;
+
+  const id=w.next++;
+  const sex=seedLife054B(id,85)<.5?"F":"M";
+
+  const occupations=[
+   "採集者","農夫","伐木工","採礦者","搬運工","建築工","祭司"
+  ];
+
+  const child={
+   id:"child-"+id,
+   serial:id,
+   family:pregnancy.family,
+   tribe:pregnancy.tribe,
+   mother:mother.id,
+   father:father.id,
+   name:childName054E(id,sex),
+   sex,
+   bornDay:day,
+   home:pregnancy.home,
+   aspiration:occupations[
+    Math.floor(seedLife054B(id,91)*occupations.length)
+   ]
+  };
+
+  w.children.push(child);
+  w.lastBirth.set(pregnancy.family,day);
+
+  recordNewLife054E(
+   child.tribe,
+   "👶 "+lifeName054B(mother)+" 與 "+
+   lifeName054B(father)+" 迎來了"+
+   (sex==="F"?"女兒":"兒子")+" "+child.name+"！",
+   [mother,father]
+  );
+
+  return true;
+ }

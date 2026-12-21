@@ -1,0 +1,9 @@
+function updateIrrigation046(step){
+  for(const f of farms){
+   const d=waterDistance(f.x,f.z);
+   if(d<18){
+    f.water=Math.min(1,f.water+
+     step*.0075*clamp((18-d)/15,0,1));
+   }
+  }
+ }

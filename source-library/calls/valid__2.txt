@@ -1,0 +1,18 @@
+Function: valid
+File ID: valid__2
+Kind: ArrowFunctionExpression
+Lines: 21633-21633
+Parent: validateFaith052C
+Bytes: 47
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:
+anonymous_L19255
+anonymous_L19261
+anonymous_L19267
+anonymous_L19283
+anonymous_L21643
+validateEmotions052

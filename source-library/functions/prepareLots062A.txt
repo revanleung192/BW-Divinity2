@@ -1,0 +1,64 @@
+function prepareLots062A(){
+ const bases=[
+  villages.find(v=>v.faction==="player")||villages[0],
+  villages.find(v=>v.faction==="enemy")||villages[1]
+ ];
+ const definitions=[
+  {kind:"ranch",dx:23,dz:17,r:6.15},
+  {kind:"cemetery",dx:-24,dz:-17,r:5.85},
+  {kind:"factory",dx:20,dz:-16,r:3.65}
+ ];
+
+ for(let tribe=0;tribe<2;tribe++){
+  const v=bases[tribe],other=bases[1-tribe];
+  if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.z))
+   continue;
+  for(const spec of definitions){
+   let best=null,bestScore=Infinity;
+   for(const scale of [1,.88,1.12,.78,1.25,1.4]){
+    for(let k=0;k<48;k++){
+     const step=k%2===0?k/2:-(k+1)/2;
+     const a=step*Math.PI/24;
+     const c=Math.cos(a),s=Math.sin(a);
+     const x=v.x+(spec.dx*c-spec.dz*s)*scale;
+     const z=v.z+(spec.dx*s+spec.dz*c)*scale;
+     const r=spec.r;
+     const d=Math.hypot(x-v.x,z-v.z);
+     if(d<17+r)continue;
+     if(Math.abs(x)>HW-r-5||Math.abs(z)>HH-r-5)continue;
+     if(other&&Math.hypot(x-other.x,z-other.z)<d+2*r)
+      continue;
+     if(initialLots062A.some(q=>
+      Math.hypot(q.x-x,q.z-z)<q.r+r+4))continue;
+     const y=baseTerrain062A(x,z);
+     if(!Number.isFinite(y)||y<1.05||y>15)continue;
+     if(waterDistance(x,z)<r+.7)continue;
+     let valid=true,variation=0;
+     for(let ring=1;ring<=3&&valid;ring++){
+      for(let j=0;j<20;j++){
+       const angle=j*Math.PI/10;
+       const px=x+Math.cos(angle)*(r+1.5)*ring/3;
+       const pz=z+Math.sin(angle)*(r+1.5)*ring/3;
+       const h=baseTerrain062A(px,pz);
+       if(!Number.isFinite(h)||h<.7||
+          waterDistance(px,pz)<.35){
+        valid=false;break;
+       }
+       variation=Math.max(variation,Math.abs(h-y));
+      }
+     }
+     if(!valid||variation>3.2)continue;
+     const score=variation*3+
+      Math.abs(scale-1)*22+Math.abs(step)*.22;
+     if(score<bestScore){
+      bestScore=score;
+      best={x,z,y,r,tribe,kind:spec.kind,
+       yaw:Math.atan2(v.x-x,v.z-z)};
+     }
+    }
+   }
+   if(best)initialLots062A.push(best);
+   else console.warn("V062a 無安全初始地皮",tribe,spec.kind);
+  }
+ }
+}

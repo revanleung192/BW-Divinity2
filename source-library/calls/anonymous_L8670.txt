@@ -1,0 +1,11 @@
+Function: anonymous_L8670
+File ID: anonymous_L8670
+Kind: ArrowFunctionExpression
+Lines: 8670-8670
+Parent: validateWorld050
+Bytes: 14
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

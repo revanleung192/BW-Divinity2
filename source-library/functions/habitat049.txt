@@ -1,0 +1,7 @@
+function habitat049(kind,x,z,r){
+  if(kind==="fish")return fishOK049(x,z);
+  if(kind==="bird"){
+   return Math.abs(x)<HW-4&&Math.abs(z)<HH-4;
+  }
+  return landOK049(x,z,r);
+ }

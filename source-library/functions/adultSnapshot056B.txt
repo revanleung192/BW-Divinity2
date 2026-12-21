@@ -1,0 +1,12 @@
+function adultSnapshot056B(){
+  const s=adultState056B();
+  if(!s.members.length)return undefined;
+  return {
+    version:1,
+    members:s.members.map(p=>({
+      id:p.id,
+      origin:{...p.origin056B},
+      agent:packAgent050(p.agent)
+    }))
+  };
+}

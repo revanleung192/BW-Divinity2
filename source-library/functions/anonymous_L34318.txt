@@ -1,0 +1,4 @@
+event=>{
+    event.stopPropagation();
+    if(event.key==="Escape")dlg.remove();
+  }

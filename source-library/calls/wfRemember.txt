@@ -1,0 +1,20 @@
+Function: wfRemember
+File ID: wfRemember
+Kind: FunctionDeclaration
+Lines: 11962-11972
+Parent: startDivinity
+Bytes: 232
+Parts: 1
+
+Direct call names:
+.delete
+.get
+.keys
+.next
+.set
+
+Possible callers by name:
+assignLabor051B
+updateIndustryWorker051C
+updateLaborWorker051B
+wfAssignIndustry

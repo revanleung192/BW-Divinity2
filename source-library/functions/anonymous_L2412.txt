@@ -1,0 +1,3 @@
+(leg,i)=>{
+     leg.rotation.x=swing*(i===0?1:-1)*(.36+run*.19);
+    }

@@ -1,0 +1,10 @@
+function push(n){
+   let i=heap.length;
+   heap.push(n);
+   while(i>0){
+    const p=(i-1)>>1;
+    if(heap[p].score<=n.score)break;
+    heap[i]=heap[p];i=p;
+   }
+   heap[i]=n;
+  }

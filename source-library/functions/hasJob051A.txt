@@ -1,0 +1,21 @@
+function hasJob051A(a){
+if(a?.construction053A)return true;
+
+if(a&&a!==beast){
+     for(const person051C of industry051C.workers.keys()){
+      if(person051C.agent===a)return true;
+     }
+    }
+
+if(a&&a!==beast){
+     for(const person051B of labor051B.workers.keys()){
+      if(person051B.agent===a)return true;
+     }
+    }
+
+  if(!a||a===beast)return false;
+  for(const p of logistics051A.workers.keys()){
+   if(p.agent===a)return true;
+  }
+  return false;
+ }

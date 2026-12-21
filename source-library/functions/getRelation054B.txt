@@ -1,0 +1,27 @@
+function getRelation054B(p,q){
+  const g=getGeneration054B();
+  const a=Math.min(p.id,q.id),b=Math.max(p.id,q.id);
+  const key=pairKey054B(a,b);
+
+  let r=g.relations.get(key);
+
+  if(!r){
+   r={
+    a,b,
+    friendship:0,
+    ab:0,ba:0,
+    first:g.day,
+    last:g.day,
+    today:0,
+    status:0,
+    since:0,
+    family:null,
+    contacts:0,
+    heartCooldown:0
+   };
+
+   g.relations.set(key,r);
+  }
+
+  return r;
+ }

@@ -1,0 +1,6 @@
+function familyExtra054H(tribe){
+  if(typeof newLife054E==="undefined"||!newLife054E)return 0;
+
+  return newLife054E.children.filter(c=>c.tribe===tribe).length+
+   newLife054E.pregnancies.filter(p=>p.tribe===tribe).length;
+ }

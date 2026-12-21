@@ -1,0 +1,26 @@
+Function: updateWildAgent049
+File ID: updateWildAgent049
+Kind: FunctionDeclaration
+Lines: 7843-7939
+Parent: startDivinity
+Bytes: 2404
+Parts: 1
+
+Direct call names:
+.abs
+.atan2
+.cos
+.exp
+.hypot
+.max
+.set
+.sin
+animateWild049
+decideWild049
+habitat049
+landOK049
+rand049
+terrain
+
+Possible callers by name:
+updateWildlife049

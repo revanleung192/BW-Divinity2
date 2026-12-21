@@ -1,0 +1,18 @@
+Function: landOK049
+File ID: landOK049
+Kind: FunctionDeclaration
+Lines: 7573-7584
+Parent: startDivinity
+Bytes: 366
+Parts: 1
+
+Direct call names:
+.abs
+blocked
+insideFarm
+terrain
+
+Possible callers by name:
+decideWild049
+habitat049
+updateWildAgent049

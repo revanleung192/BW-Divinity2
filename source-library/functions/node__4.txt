@@ -1,0 +1,7 @@
+function node(tag,parent,text,style){
+  const e=document.createElement(tag);
+  if(text!=null)e.textContent=text;
+  if(style)e.style.cssText=style;
+  if(parent)parent.append(e);
+  return e;
+ }

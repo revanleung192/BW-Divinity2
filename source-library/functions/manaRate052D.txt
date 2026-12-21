@@ -1,0 +1,12 @@
+function manaRate052D(){
+  let faith=0;
+
+  for(const p of civ051.people){
+   if(p.tribe!==0||p.agent.health<=0)continue;
+   const r=emotion052.records.get(p);
+   if(!r||!Number.isFinite(r.values[7]))continue;
+   faith+=Math.max(0,Math.min(100,r.values[7]));
+  }
+
+  return Math.min(1.5,.20+faith*.0008);
+ }

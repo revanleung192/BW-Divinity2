@@ -1,0 +1,17 @@
+Function: restoreLife051G
+File ID: restoreLife051G
+Kind: FunctionDeclaration
+Lines: 13886-13905
+Parent: startDivinity
+Bytes: 588
+Parts: 1
+
+Direct call names:
+.map
+.now
+lifeEntries051G
+renderLife051G
+validateLife051G
+
+Possible callers by name:
+nativeRestore100B05

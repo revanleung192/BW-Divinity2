@@ -1,0 +1,15 @@
+function takeFamilyFood055C(tribe){
+  const food=Number(food051(tribe));
+
+  if(!Number.isFinite(food)||food<1)return false;
+
+  if(tribe===0){
+   state.food=food-1;
+  }else if(tribe===1){
+   foodByFaction.enemy=food-1;
+  }else{
+   return false;
+  }
+
+  return true;
+ }

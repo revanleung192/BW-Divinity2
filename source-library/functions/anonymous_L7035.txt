@@ -1,0 +1,1 @@
+a=>Math.hypot(a.x-x,a.z-z)<3

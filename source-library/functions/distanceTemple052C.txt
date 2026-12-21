@@ -1,0 +1,7 @@
+function distanceTemple052C(p){
+  const t=faith052C.temple;
+
+  if(!t)return Infinity;
+
+  return Math.hypot(p.agent.x-t.x,p.agent.z-t.z);
+ }

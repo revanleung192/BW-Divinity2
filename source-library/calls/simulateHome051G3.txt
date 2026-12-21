@@ -1,0 +1,16 @@
+Function: simulateHome051G3
+File ID: simulateHome051G3
+Kind: FunctionDeclaration
+Lines: 15881-15893
+Parent: startDivinity
+Bytes: 391
+Parts: 1
+
+Direct call names:
+.isFinite
+.max
+.min
+homeRecord051G3
+
+Possible callers by name:
+updateCivilization051

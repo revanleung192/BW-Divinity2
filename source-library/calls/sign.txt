@@ -1,0 +1,15 @@
+Function: sign
+File ID: sign
+Kind: ArrowFunctionExpression
+Lines: 33502-33502
+Parent: ledgerPanel055E
+Bytes: 22
+Parts: 1
+
+Direct call names:
+fmt
+
+Possible callers by name:
+ledgerPanel055E
+report
+showLedger

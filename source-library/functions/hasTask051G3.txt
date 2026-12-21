@@ -1,0 +1,7 @@
+function hasTask051G3(p){
+if(p?.agent?.construction053A)return true;
+
+  return logistics051A.workers.has(p)||
+   labor051B.workers.has(p)||
+   industry051C.workers.has(p);
+ }

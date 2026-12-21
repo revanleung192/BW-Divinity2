@@ -1,0 +1,17 @@
+Function: ecoPoint072
+File ID: ecoPoint072
+Kind: FunctionDeclaration
+Lines: 1610-1614
+Parent: startDivinity
+Bytes: 162
+Parts: 1
+
+Direct call names:
+.cos
+.sin
+.sqrt
+random
+rnd
+
+Possible callers by name:
+startDivinity

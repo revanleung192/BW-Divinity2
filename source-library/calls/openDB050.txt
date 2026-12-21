@@ -1,0 +1,13 @@
+Function: openDB050
+File ID: openDB050
+Kind: FunctionDeclaration
+Lines: 8919-8956
+Parent: startDivinity
+Bytes: 895
+Parts: 1
+
+Direct call names:
+.resolve
+
+Possible callers by name:
+dbAction050

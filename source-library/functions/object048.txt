@@ -1,0 +1,9 @@
+function object048(parent,geo,material,x,y,z,w,h,d){
+  const m=new THREE.Mesh(geo,
+   material&&material.isMaterial?material:material048(material));
+  m.position.set(x,y,z);
+  m.scale.set(w,h,d);
+  m.receiveShadow=true;
+  parent.add(m);
+  return m;
+ }

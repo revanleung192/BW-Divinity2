@@ -1,0 +1,83 @@
+function adjustWork055C(tribe){
+    if(tribe===0&&quotaState056A().active)return;
+  const e=getEconomy055C();
+  ensureAdaptive055D(e);
+  const hour=hour051();
+  if(hour<7||hour>=18)return;
+  const now=timeEconomy055C();
+  if(!Number.isFinite(now))return;
+
+  for(const [id,until] of e.cooldown055D){
+    if(until<=now||until>now+24)e.cooldown055D.delete(id);
+  }
+
+  const s=economicStats055C(tribe);
+  const limit=limit055D(s.people.length);
+  const crisis=s.status.days<2;
+
+  for(const [id,r] of Array.from(e.temporary)){
+    if(r.tribe!==tribe)continue;
+    const p=civ051.people.find(q=>q.id===id);
+    if(!p||p.tribe!==tribe||p.job!==r.job){
+      e.temporary.delete(id);
+      e.started055D.delete(id);
+    }
+  }
+
+  let active=Array.from(e.temporary.values())
+    .filter(r=>r.tribe===tribe);
+  for(const r of active){
+    const p=civ051.people.find(q=>q.id===r.id);
+    if(!p)continue;
+    const emergency=crisis&&r.job!==0;
+    const started=e.started055D.get(r.id);
+    const recent=Number.isFinite(started)&&
+      now>=started&&now-started<2;
+    if(e.enabled[tribe]&&!emergency&&active.length<=limit&&
+      (shouldKeep055C(r.job,s)||recent))continue;
+    if(!jobAvailable055C(p))continue;
+    if(setJob055C(p,r.original)){
+      e.temporary.delete(r.id);
+      e.started055D.delete(r.id);
+      e.cooldown055D.set(r.id,now+3);
+      e.adjustments[tribe]++;
+      if(tribe===0)notify("👥 "+lifeName054B(p)+" 已回復原有職業。");
+    }
+    return;
+  }
+
+  if(!e.enabled[tribe]||active.length>=limit)return;
+
+  const rows=scores055D(tribe,s);
+  const choice=rows.find(row=>{
+    const count=active.filter(a=>a.job===row.job).length;
+    if(row.job===0){
+      const need=crisis?limit:Math.min(2,limit);
+      return count<need;
+    }
+    return count===0;
+  });
+  if(!choice)return;
+
+  const candidates=s.people.filter(p=>
+    p.job===7&&!e.temporary.has(p.id)&&
+    (crisis||!e.cooldown055D.has(p.id))&&
+    jobAvailable055C(p)
+  ).sort((a,b)=>b.energy-a.energy);
+  const p=candidates[0];
+  if(!p)return;
+
+  if(setJob055C(p,choice.job)){
+    e.temporary.set(p.id,{
+      id:p.id,tribe,original:7,job:choice.job,
+      day:getGeneration054B().day
+    });
+    e.started055D.set(p.id,now);
+    e.cooldown055D.delete(p.id);
+    e.adjustments[tribe]++;
+    if(tribe===0){
+      notify("👥 "+lifeName054B(p)+" 支援"+
+        jobs051[choice.job].name+"："+choice.reason+"。");
+    }
+  }
+}

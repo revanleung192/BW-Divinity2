@@ -1,0 +1,13 @@
+Function: start
+File ID: start
+Kind: FunctionExpression
+Lines: 659-664
+Parent: livingWorld096
+Bytes: 187
+Parts: 1
+
+Direct call names:
+.addEventListener
+visibility
+
+Possible callers by name:

@@ -1,0 +1,12 @@
+Function: anonymous_L13125
+File ID: anonymous_L13125
+Kind: ArrowFunctionExpression
+Lines: 13125-13126
+Parent: validateIndustry051C
+Bytes: 65
+Parts: 1
+
+Direct call names:
+.isInteger
+
+Possible callers by name:

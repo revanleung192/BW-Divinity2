@@ -1,0 +1,31 @@
+function adultInfo056B(root){
+  const s=adultState056B();
+  const w=lifeWorld054E();
+  const g=getGeneration054B();
+  const people=civ051.people.filter(p=>p.tribe===0);
+  const kids=w.children.filter(c=>c.tribe===0);
+  const young=kids.filter(c=>childAge054E(c)<18);
+  const waiting=kids.length-young.length;
+  const next=young.length?
+    Math.min(...young.map(c=>Math.max(0,c.bornDay+54-g.day))):null;
+
+  const box=document.createElement("div");
+  box.style.cssText="white-space:pre-line;background:#0a2027;"+
+    "border:1px solid #48706466;border-radius:9px;"+
+    "padding:12px;margin:9px 0;color:#b9dcc7;font-size:12px;line-height:1.9";
+  const lines=[
+    "👥 總人口："+(people.length+kids.length)+" 人",
+    "🧑 正式工作人口："+people.length+" 人",
+    "👶 未成年人口："+young.length+" 人",
+    "🤰 懷孕家庭："+w.pregnancies.filter(p=>p.tribe===0).length+" 戶",
+    "🎓 新世代工作人口："+s.members.filter(p=>p.tribe===0).length+" 人",
+    "🌱 下一名成年村民："+(next===null?"暫無":next+" 日後")
+  ];
+  if(waiting)lines.push("⏳ 等待成年交接："+waiting+" 人");
+  if(s.stopped){
+    lines.push("⚠ 成年轉換已暫停："+s.error);
+    box.style.color="#efb598";
+  }
+  box.textContent=lines.join("\n");
+  root.appendChild(box);
+}

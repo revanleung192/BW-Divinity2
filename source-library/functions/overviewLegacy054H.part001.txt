@@ -1,0 +1,146 @@
+function overviewLegacy054H(nodes,line,text){
+  const s=getLegacy054H();
+  const g=getGeneration054B();
+
+  if(!g.ready)return;
+
+  const p=population054H(0);
+  const w=lifeWorld054E();
+
+  function element(tag,value,style){
+   const e=document.createElement(tag);
+   if(value!==undefined)e.textContent=value;
+   if(style)e.style.cssText=style;
+   return e;
+  }
+
+  function section(label,key){
+   const d=element("details",undefined,
+    "margin:7px 0;padding:8px;border:1px solid #a9bc8944;border-radius:9px");
+
+   d.appendChild(element("summary",label,
+    "cursor:pointer;color:#e7cc96;font-size:12px;line-height:1.65"));
+
+   d.open=s.open.has(key);
+
+   d.addEventListener("toggle",()=>{
+    if(d.open)s.open.add(key);
+    else s.open.delete(key);
+   });
+
+   return d;
+  }
+
+  function info(parent,value,color="#c6dbc3"){
+   parent.appendChild(element("div",value,
+    "padding:4px 3px;font-size:11px;line-height:1.8;"+
+    "white-space:pre-line;color:"+color));
+  }
+
+  const root=section("🌳 世代傳承及人口結構","root");
+
+  info(root,"🗓️ "+dateLife054B(g.day),"#e3c78f");
+  info(root,"👥 文明總人口："+p.actual+" 人");
+  info(root,"原有工作人口："+p.people.length+" 人");
+  info(root,"家庭人口："+p.children.length+" 人");
+
+  const bands=[
+   [0,3,"👶 嬰兒"],
+   [3,7,"🧒 幼童"],
+   [7,13,"👦 兒童"],
+   [13,18,"🧑 少年"],
+   [18,45,"👨 成年"],
+   [45,65,"🧔 中年"],
+   [65,80,"👴 老年"],
+   [80,Infinity,"🌳 高齡"]
+  ];
+
+  for(const [min,max,label] of bands){
+   const n=p.ages.filter(a=>a.age>=min&&a.age<max).length;
+   info(root,label+"："+n+" 人");
+  }
+
+  info(root,"平均年齡："+p.average.toFixed(1)+" 歲");
+
+  info(root,"🏠 住宅總容量："+p.capacity+" 人");
+  info(root,"懷孕預留："+p.births.length+" 個床位");
+  info(root,"預計住宅需求："+p.projected+" / "+p.capacity);
+
+  info(root,p.demand.label+" · "+
+   (p.capacity?(p.demand.rate*100).toFixed(1)+"%":"沒有住宅"),
+   "#edd19a"
+  );
+
+  if(p.conflicts.length){
+   info(root,"⚠ "+p.conflicts.length+
+    " 間住宅有超額家庭床位，請留意住宅分配。","#f1aa7b");
+  }
+
+  const families=section("🌳 家庭族譜","families");
+
+  const married=Array.from(g.relations.values()).filter(r=>
+   r.status===2&&personLife054B(r.a)?.tribe===0
+  );
+
+  for(const relation of married){
+   const parents=familyParents054E(relation);
+   if(!parents)continue;
+
+   const list=p.children.filter(c=>c.family===relation.family)
+    .sort((a,b)=>a.bornDay-b.bornDay);
+
+   const group=section(
+    "家庭 "+relation.family+" · "+(list.length+2)+" 人",
+    "family"+relation.family
+   );
+
+   const father=parents.father,mother=parents.mother;
+
+   info(group,
+    "👨 "+lifeName054B(father)+"　"+
+    currentAge054B(lifeRecord054B(father))+" 歲"+
+    "\n❤️"+
+    "\n👩 "+lifeName054B(mother)+"　"+
+    currentAge054B(lifeRecord054B(mother))+" 歲"+
+    "\n結婚："+dateLife054B(relation.since)
+   );
+
+   for(const c of list){
+    const member=section(
+     "└ "+c.name+" · "+childAge054E(c)+" 歲",
+     "family-child-"+c.id
+    );
+
+    const home=p.homes.find(h=>h.key===c.home);
+    const independent=s.independent.get(c.id);
+
+    info(member,
+     "出生："+dateLife054B(c.bornDay)+
+     "\n住所："+(home?"住宅 "+home.number:"待核對")+
+     "\n生活："+(independent?"獨立生活":"與家庭共同生活")+
+     "\n職業興趣："+c.aspiration
+    );
+
+    if(independent){
+     info(member,"獨立日期："+dateLife054B(independent.day),"#e7cb90");
+    }
+
+    const siblings=list.filter(other=>other.id!==c.id);
+
+    for(const other of siblings){
+     info(member,siblingLabel054H(c,other)+"："+other.name);
+    }
+
+    group.appendChild(member);
+   }
+
+   if(!list.length)info(group,"暫時沒有子女。");
+
+   families.appendChild(group);
+  }
+
+  if(!married.length)info(families,"目前尚未建立已婚家庭。");
+
+  root.appendChild(families);
+
+  const homes=section("🏠 家庭住宅使用情況"

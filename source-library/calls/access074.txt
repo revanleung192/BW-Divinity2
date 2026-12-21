@@ -1,0 +1,21 @@
+Function: access074
+File ID: access074
+Kind: FunctionDeclaration
+Lines: 23359-23387
+Parent: startDivinity
+Bytes: 1039
+Parts: 1
+
+Direct call names:
+.cos
+.hypot
+.isArray
+.isFinite
+.max
+.min
+.sin
+route051A
+walkable051A
+
+Possible callers by name:
+accessibleSite053

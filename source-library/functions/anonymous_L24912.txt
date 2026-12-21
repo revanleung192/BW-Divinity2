@@ -1,0 +1,2 @@
+p=>
+  eligibility077RC3(p)===true&&!busy077RC2(p)

@@ -1,0 +1,22 @@
+function getGeneration054B(){
+  if(!generation054B){
+   generation054B={
+    ready:false,
+    day:0,
+    previous:null,
+    people:new Map(),
+    relations:new Map(),
+    history:[],
+    nextFamily:1,
+    timer:0,
+    housingTimer:0,
+    effectTimer:0,
+    hearts:[],
+    texture:null,
+    open:new Set(),
+    error:""
+   };
+  }
+
+  return generation054B;
+ }

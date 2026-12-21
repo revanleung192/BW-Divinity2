@@ -1,0 +1,7 @@
+o=>({
+    geometry:o.geometry===stalkGeometry?"stem":"ear",
+    position:vector050(o.position),
+    rotation:vector050(o.rotation),
+    scale:vector050(o.scale),
+    color:o.material.color.getHex()
+   })

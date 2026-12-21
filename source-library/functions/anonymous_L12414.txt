@@ -1,0 +1,1 @@
+([key,t])=>[key,Math.max(0,t-labor051B.time)]

@@ -1,0 +1,3 @@
+function quotaPeople056A(){
+  return civ051.people.filter(p=>p.tribe===0);
+}

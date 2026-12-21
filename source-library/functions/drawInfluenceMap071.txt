@@ -1,0 +1,21 @@
+function drawInfluenceMap071(){
+ const d=domain070;
+ if(!d.options.map||!state.influence)return;
+ const v=center070();
+ ctx.save();
+ ctx.beginPath();
+ for(let i=0;i<=d.sectors;i++){
+  const a=i*TAU/d.sectors;
+  const r=d.current[i%d.sectors];
+  const x=v.x+Math.cos(a)*r+HW;
+  const z=v.z+Math.sin(a)*r+HH;
+  if(!i)ctx.moveTo(x,z);else ctx.lineTo(x,z);
+ }
+ ctx.closePath();
+ ctx.fillStyle="rgba(47,170,255,.075)";
+ ctx.fill();
+ ctx.strokeStyle="rgba(102,218,255,.9)";
+ ctx.lineWidth=2.8;
+ ctx.stroke();
+ ctx.restore();
+}

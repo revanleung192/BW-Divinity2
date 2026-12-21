@@ -1,0 +1,8 @@
+function restoreObstacle046(o,x,z){
+  if(!o)return;
+  o.x=x;o.z=z;
+  if(!obstacles.includes(o))obstacles.push(o);
+  const key=bucketKey(x,z);
+  if(!buckets.has(key))buckets.set(key,[]);
+  if(!buckets.get(key).includes(o))buckets.get(key).push(o);
+ }

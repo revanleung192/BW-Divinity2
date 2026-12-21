@@ -1,0 +1,20 @@
+function trackHandSupply053A(){
+  const held=grab046.held;
+  const item=held?.loose||
+   (held&&looseCrops046.includes(held)?held:null);
+
+  if(item&&(item.wood051B)){
+   supply053A.lastHeld=item;
+  }
+
+  if(!held&&supply053A.lastHeld){
+   const previous=supply053A.lastHeld;
+   supply053A.lastHeld=null;
+
+   supply053A.handCandidates.set(previous,{
+    until:supply053A.clock+12,
+    stable:0,
+    x:NaN,z:NaN
+   });
+  }
+ }

@@ -1,0 +1,18 @@
+Function: habitat049
+File ID: habitat049
+Kind: FunctionDeclaration
+Lines: 7591-7597
+Parent: startDivinity
+Bytes: 175
+Parts: 1
+
+Direct call names:
+.abs
+fishOK049
+landOK049
+
+Possible callers by name:
+canPlace046
+nearestHabitat049
+spawn049
+updateWildAgent049

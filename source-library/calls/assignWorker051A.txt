@@ -1,0 +1,21 @@
+Function: assignWorker051A
+File ID: assignWorker051A
+Kind: FunctionDeclaration
+Lines: 11181-11237
+Parent: startDivinity
+Bytes: 1417
+Parts: 1
+
+Direct call names:
+.filter
+.isFinite
+.set
+.slice
+.sort
+hour051
+lockHome051G3
+mealBusy051G4
+route051A
+
+Possible callers by name:
+updateLogistics051A

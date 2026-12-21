@@ -1,0 +1,29 @@
+function updateEquipment051B(p){
+  let equip=labor051B.equipment.get(p);
+
+  if(!equip||equip.job!==p.job){
+   if(equip)laborRoot051B.remove(equip.root);
+   equip=createEquipment051B(p);
+  }
+
+  const a=p.agent;
+
+  equip.root.visible=!(p.job===5&&a.builder053B?.phase==="work"&&a.builder053B?.hammer)&&!p.agent.leisure051G5&&!mealRecord051G4(p)?.held&&p.job!==7&&a.g.visible&&
+   !a.grabbed046&&!a.recovering047;
+
+  if(!equip.root.visible)return;
+
+  a.g.getWorldPosition(equip.root.position);
+  a.g.getWorldQuaternion(equip.root.quaternion);
+
+  const task=labor051B.workers.get(p);
+
+  if(task&&task.phase==="work"){
+   const wave=Math.sin(task.work*(p.job===0?5.8:5.2));
+   equip.tool.rotation.x=.28+wave*.9;
+   equip.tool.rotation.z=-.27+wave*.42;
+  }else{
+   equip.tool.rotation.x=.18;
+   equip.tool.rotation.z=-.27;
+  }
+ }

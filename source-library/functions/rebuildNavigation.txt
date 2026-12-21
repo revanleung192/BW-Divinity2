@@ -1,0 +1,39 @@
+function rebuildNavigation(){
+
+ clearance.fill(100);
+
+ for(let i=0;i<N;i++){
+
+  const x=cellX(i),z=cellZ(i);
+
+  const y=terrainPos.getY(i);
+
+  heightGrid[i]=y;
+
+  if(y<.52||y>32)clearance[i]=-1;
+ }
+
+ for(const o of obstacles){
+
+  const radius=o.r+4;
+
+  const minX=Math.max(-HW,Math.floor(o.x-radius));
+  const maxX=Math.min(HW,Math.ceil(o.x+radius));
+  const minZ=Math.max(-HH,Math.floor(o.z-radius));
+  const maxZ=Math.min(HH,Math.ceil(o.z+radius));
+
+  for(let z=minZ;z<=maxZ;z++){
+
+   for(let x=minX;x<=maxX;x++){
+
+    const i=indexOf(x,z);
+
+    const d=Math.hypot(
+     x-o.x,z-o.z
+    )-o.r;
+
+    clearance[i]=Math.min(clearance[i],d);
+   }
+  }
+ }
+}

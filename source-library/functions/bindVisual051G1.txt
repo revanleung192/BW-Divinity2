@@ -1,0 +1,11 @@
+function bindVisual051G1(o,data,parts){
+  const key=treeKey051B(o);
+  const old=timber051G1.visuals.get(key);
+  if(old?.stump)timberRoot051G1.remove(old.stump);
+
+  const stump=makeStump051G1(data);
+
+  timber051G1.visuals.set(key,{
+   o,parts,stump,key,x:data.x,z:data.z
+  });
+ }

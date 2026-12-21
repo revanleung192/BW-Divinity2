@@ -1,0 +1,17 @@
+Function: accept
+File ID: accept
+Kind: FunctionDeclaration
+Lines: 11979-11985
+Parent: wfPositions
+Bytes: 292
+Parts: 1
+
+Direct call names:
+.abs
+.isFinite
+.push
+.some
+suitable051C
+
+Possible callers by name:
+wfPositions

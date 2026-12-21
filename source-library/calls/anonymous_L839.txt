@@ -1,0 +1,12 @@
+Function: anonymous_L839
+File ID: anonymous_L839
+Kind: ArrowFunctionExpression
+Lines: 839-841
+Parent: notify
+Bytes: 36
+Parts: 1
+
+Direct call names:
+$
+
+Possible callers by name:

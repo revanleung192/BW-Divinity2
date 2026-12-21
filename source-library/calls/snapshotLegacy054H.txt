@@ -1,0 +1,16 @@
+Function: snapshotLegacy054H
+File ID: snapshotLegacy054H
+Kind: FunctionDeclaration
+Lines: 32818-32826
+Parent: startDivinity
+Bytes: 197
+Parts: 1
+
+Direct call names:
+.from
+.map
+.values
+getLegacy054H
+
+Possible callers by name:
+nativeSnapshot100B05

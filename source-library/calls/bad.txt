@@ -1,0 +1,14 @@
+Function: bad
+File ID: bad
+Kind: ArrowFunctionExpression
+Lines: 9642-9642
+Parent: adultRoster056B
+Bytes: 60
+Parts: 1
+
+Direct call names:
+Error
+
+Possible callers by name:
+adultRoster056B
+anonymous_L9657

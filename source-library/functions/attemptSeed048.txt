@@ -1,0 +1,76 @@
+function attemptSeed048(){
+  if(nature048.totalBorn>=32)return;
+  if(nature048.youngTrees.length>=12)return;
+  if(grab046.held||force047.flight)return;
+
+  const existing=obstacles.filter(o=>o.type==="tree"&&
+   !nature048.youngTrees.some(t=>t.obstacle===o));
+
+  if(!existing.length)return;
+
+  if(trunks.count>=trunks.instanceMatrix.count||
+     pines.count>=pines.instanceMatrix.count||
+     leaves.count>=leaves.instanceMatrix.count)return;
+
+  for(let attempt=0;attempt<15;attempt++){
+   const parent=existing[Math.floor(random048()*existing.length)];
+   const angle=random048()*Math.PI*2;
+   const distance=3.4+random048()*5.8;
+   const x=parent.x+Math.cos(angle)*distance;
+   const z=parent.z+Math.sin(angle)*distance;
+
+   if(Math.abs(x)>HW-5||Math.abs(z)>HH-5)continue;
+
+   const y=terrain(x,z);
+   if(y<1.3||y>10)continue;
+
+   if(villages.some(v=>Math.hypot(x-v.x,z-v.z)<19))continue;
+   if(insideFarm(x,z,2.5)||bridgeNear048(x,z,2.5))continue;
+
+   if(agents.some(a=>Math.hypot(a.x-x,a.z-z)<3))continue;
+   if(nearby(x,z,6).filter(o=>o.type==="tree").length>=5)continue;
+   if(blocked(x,z,1.3))continue;
+
+   const beforeCount=trunks.count;
+   const beforeObs=obstacles.length;
+
+   if(!plantTree(x,z))continue;
+   if(trunks.count<=beforeCount)return;
+
+   rebuildGrabIndex046();
+
+   const p=instancePos046(trunks,trunks.count-1);
+   const k=key046(p.x,p.z);
+   const crown=crown046.get(k);
+   const obstacle=obstacle046.get(k)||
+    obstacles.slice(beforeObs).find(o=>o.type==="tree");
+
+   if(!crown||crown.trunk===undefined||!obstacle){
+    navigation046();
+    return;
+   }
+
+   const parts=[
+    {batch:trunks,index:crown.trunk},
+    {batch:crown.batch,index:crown.i}
+   ];
+
+   const soil=terrain(p.x,p.z);
+
+   for(const part of parts){
+    part.original=getInstance046(part.batch,part.index);
+    part.batch.setMatrixAt(part.index,
+     treeGrowthMatrix048(part.original,soil,.18));
+    invalidate046(part.batch);
+   }
+
+   nature048.youngTrees.push({
+    obstacle,parts,x:p.x,z:p.z,
+    ground:soil,progress:0
+   });
+
+   nature048.totalBorn++;
+   navigation046();
+   return;
+  }
+ }

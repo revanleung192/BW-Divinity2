@@ -1,0 +1,37 @@
+function wfAdvanceBuild(tribe,step){
+ const site=supply053A.sites[tribe],pr=build053B.projects[tribe];
+ if(!site||!pr||pr.site!==site||pr.completed||
+    site.wood<12)return;
+ const crew=Array.from(build053B.jobs.values())
+  .filter(j=>j.tribe===tribe&&j.site===site);
+ const active=crew.filter(j=>{
+  const a=j.p?.agent;
+  if(j.phase!=="work"||!a||a.grabbed046||
+     a.recovering047||a.health<=0)return false;
+  const d=Math.hypot(a.x-site.x,a.z-site.z);
+  return d>=1.7&&d<=3.75&&
+   Math.hypot(a.x-j.target.x,a.z-j.target.z)<=.94;
+ });
+ const n=Math.min(5,active.length);
+ if(!n)return;
+ const previous=constructionUsed053B(site);
+ pr.seconds=Math.min(build053B.seconds,pr.seconds+((step*wfBuilderRates[n])*4/*rapid092*/));
+ const progress=constructionProgress053B(site);
+ const used=constructionUsed053B(site);
+ pr.model.setProgress(progress);
+ if(previous.wood!==used.wood||previous.stone!==used.stone){
+  site.visualKey="";
+  refreshSupplyVisual053A(site);
+ }
+ for(const j of active)
+  j.p.activity="住宅施工："+buildingStage053B(progress);
+ build053B.status[tribe]="協作施工 · "+n+"人 · "+
+  Math.round(wfBuilderRates[n]*100)+"%";
+ if(pr.seconds>=build053B.seconds){
+  pr.completed=true;
+  pr.model.setProgress(100);
+  for(const j of crew)stopBuilder053B(j.p);
+  build053B.status[tribe]="住宅施工完成，正在安全登記";
+  if(tribe===0)notify("🏠 新住宅施工完成，正在進行落成檢查。");
+ }
+}

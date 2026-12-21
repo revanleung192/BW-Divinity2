@@ -1,0 +1,42 @@
+function recalculate071(homes){
+ const d=domain070,c=center070(),n=d.sectors;
+ const additions=[];
+ if(d.options.dynamic){
+     const permanent074=registeredHomes074();
+     if(permanent074!==null){
+      for(const [key,h] of permanent074)
+       additions.push({key,x:h.x,z:h.z});
+     }else if(d.initial){
+      for(const [key,h] of homes)
+       if(!d.initial.has(key))additions.push({key,x:h.x,z:h.z});
+     }
+    }
+ additions.sort((a,b)=>a.key.localeCompare(b.key));
+ const signature=additions.map(h=>h.key).join("|");
+ if(d.signature===signature)return;
+ d.signature=signature;
+ const values=new Float64Array(n);
+ values.fill(65*65);
+ const weights=new Float64Array(n);
+ for(const h of additions){
+  const dx=h.x-c.x,dz=h.z-c.z;
+  const angle=Math.atan2(dz,dx);
+  const directional=Math.hypot(dx,dz)>.01?.70:0;
+  let sum=0;
+  for(let i=0;i<n;i++){
+   const w=Math.pow((1+Math.cos(i*TAU/n-angle))*.5,6);
+   weights[i]=w;sum+=w;
+  }
+  for(let i=0;i<n;i++){
+   values[i]+=350*((1-directional)+
+    directional*weights[i]*n/sum);
+  }
+ }
+ for(let i=0;i<n;i++){
+  d.target[i]=Math.sqrt(values[i]);
+  if(!d.options.smooth)d.current[i]=d.target[i];
+ }
+ d.added=additions.length;
+ d.dirty=true;
+ d.moving=d.options.smooth;
+}

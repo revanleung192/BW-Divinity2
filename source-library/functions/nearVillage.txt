@@ -1,0 +1,6 @@
+function nearVillage(x,z,r=15){
+
+ return villages.some(v=>
+  Math.hypot(x-v.x,z-v.z)<r
+ );
+}

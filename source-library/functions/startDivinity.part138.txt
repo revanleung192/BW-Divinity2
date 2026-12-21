@@ -1,0 +1,177 @@
+"depots","buildings","centers"]){
+    const list=storage051D[key];
+    if(Array.isArray(list))for(const v of list)add(v);
+   }
+  }
+
+  return points;
+ }
+
+ function inspectSite053(tribe,x,z,points,angle090=null){
+  if(!Number.isFinite(x)||!Number.isFinite(z))return null;
+  if(Math.abs(x)>HW-6||Math.abs(z)>HH-6)return null;
+
+  const center=villageCenter053(tribe);
+  const distance=Math.hypot(center.x-x,center.z-z);
+
+  if(distance<settlement074.minRadius||distance>settlement074.maxRadius)return null;
+
+  const rival=villageCenter053(1-tribe);
+
+  if(Math.hypot(x-rival.x,z-rival.z)<distance+8)return null;
+
+  const other=expansion053.plans[1-tribe];
+
+  if(other&&Math.hypot(other.x-x,other.z-z)<7)return null;
+
+  if(blocked(x,z,3.10))return null;
+
+  for(const h of home051G3.houses){
+   if(Math.hypot(h.x-x,h.z-z)<6.6)return null;
+
+   if(Number.isFinite(h.angle)){
+    const ex=h.x+Math.sin(h.angle)*3.5;
+    const ez=h.z+Math.cos(h.angle)*3.5;
+
+    if(Math.hypot(ex-x,ez-z)<3.7)return null;
+   }
+  }
+
+  for(const point of points){
+   if(Math.hypot(point.x-x,point.z-z)<point.r+3.25)return null;
+  }
+
+  const angle=Number.isFinite(angle090)?angle090:Math.atan2(center.x-x,center.z-z);
+  const co=Math.cos(angle),si=Math.sin(angle);
+
+  let min=Infinity,max=-Infinity;
+
+  for(const u of [-2.45,-1.2,0,1.2,2.45]){
+   for(const v of [-2.45,-1.2,0,1.2,2.45]){
+    const xx=x+u*co+v*si;
+    const zz=z-u*si+v*co;
+
+    if(!walkable051A(xx,zz,.38)||
+       insideFarm(xx,zz,.85))return null;
+
+    const y=terrain(xx,zz);
+
+    if(!Number.isFinite(y)||y<.70||y>23)return null;
+
+    min=Math.min(min,y);
+    max=Math.max(max,y);
+
+    if(max-min>.72)return null;
+   }
+  }
+
+  const entrance={
+   x:x+si*3.42,
+   z:z+co*3.42
+  };
+
+  if(!walkable051A(entrance.x,entrance.z,.56)||
+     insideFarm(entrance.x,entrance.z,.45))return null;
+
+  for(const d of [3.0,3.6,4.2,4.8]){
+   for(const side of [-.5,0,.5]){
+    const xx=x+si*d+co*side;
+    const zz=z+co*d-si*side;
+
+    if(!walkable051A(xx,zz,.3)||
+       insideFarm(xx,zz,.4))return null;
+   }
+  }
+
+  const slope=max-min;
+
+  const score=siteScore074(tribe,x,z,distance,slope);
+ if(score===null)return null;
+
+  return {x,z,angle,score,slope,entrance};
+ }
+
+ function accessibleSite053(tribe,site){
+  const center=villageCenter053(tribe);
+  const heading=Math.atan2(
+   site.x-center.x,site.z-center.z
+  );
+
+  for(const offset of [0,.65,-.65,1.25,-1.25]){
+   const a=heading+offset;
+
+   const start={
+    x:center.x+Math.sin(a)*5.1,
+    z:center.z+Math.cos(a)*5.1
+   };
+
+   if(!walkable051A(start.x,start.z,.38))continue;
+
+   const path=route051A(start,site.entrance,.70);
+
+   if(!Array.isArray(path)||path.length>260)continue;
+
+   if(path.some(q=>Math.hypot(
+    q.x-site.x,q.z-site.z
+   )<2.75))continue;
+
+   return access074(tribe,site);
+  }
+
+  return false;
+ }
+
+ function clearMarker053(tribe){
+  const root=expansion053.marker[tribe];
+
+  if(root){
+   planningRoot053.remove(root);
+   expansion053.marker[tribe]=null;
+  }
+ }
+
+ function drawMarker053(tribe){
+  clearMarker053(tribe);
+
+  const plan=expansion053.plans[tribe];
+
+  if(!plan)return;
+
+  const preview=plan.stage==="preview"&&!(tribe===0&&supply053A.early);
+
+  if(preview&&(tribe!==0||!expansion053.showPreview))return;
+
+  const g=new THREE.Group();
+  g.name=preview?"住宅預備土地":"住宅建築計劃";
+  g.userData.planning053=true;
+  g.userData.fixed=true;
+
+  const co=Math.cos(plan.angle);
+  const si=Math.sin(plan.angle);
+
+  function pos(u,v){
+   return {
+    x:plan.x+u*co+v*si,
+    z:plan.z-u*si+v*co
+   };
+  }
+
+  function item(u,v,height,w,h,d,color,opacity=1,bearing=0){
+   const pt=pos(u,v);
+   const y=terrain(pt.x,pt.z);
+
+   if(!Number.isFinite(y))return;
+
+   const mesh=new THREE.Mesh(
+    planningGeometry053,planningMaterial053(color,opacity)
+   );
+
+   mesh.position.set(pt.x,y+height,pt.z);
+   mesh.scale.set(w,h,d);
+   mesh.rotation.y=plan.angle+bearing;
+   mesh.userData.planning053=true;
+   mesh.raycast=()=>{};
+   mesh.castShadow=!preview&&h>.18;
+   mesh.receiveShadow=true;
+
+ 

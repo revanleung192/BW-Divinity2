@@ -1,0 +1,16 @@
+Function: laborStats051B
+File ID: laborStats051B
+Kind: FunctionDeclaration
+Lines: 12500-12521
+Parent: startDivinity
+Bytes: 964
+Parts: 1
+
+Direct call names:
+.filter
+.from
+.keys
+wfOverview
+
+Possible callers by name:
+renderOwnCivilization051A

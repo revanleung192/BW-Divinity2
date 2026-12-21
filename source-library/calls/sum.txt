@@ -1,0 +1,14 @@
+Function: sum
+File ID: sum
+Kind: ArrowFunctionExpression
+Lines: 21539-21539
+Parent: overviewFaith052C
+Bytes: 32
+Parts: 1
+
+Direct call names:
+.reduce
+
+Possible callers by name:
+mean__3
+overviewFaith052C

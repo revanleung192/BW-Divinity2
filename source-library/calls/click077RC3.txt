@@ -1,0 +1,23 @@
+Function: click077RC3
+File ID: click077RC3
+Kind: FunctionDeclaration
+Lines: 25143-25190
+Parent: startDivinity
+Bytes: 1503
+Parts: 1
+
+Direct call names:
+.closest
+.includes
+.isInteger
+.preventDefault
+.reduce
+.slice
+.stopImmediatePropagation
+Number
+capacity077RC3
+controls077RC3
+draw077RC2
+persist077RC2
+
+Possible callers by name:

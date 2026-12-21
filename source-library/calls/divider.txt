@@ -1,0 +1,13 @@
+Function: divider
+File ID: divider
+Kind: FunctionDeclaration
+Lines: 25728-25730
+Parent: runtime100B04
+Bytes: 93
+Parts: 1
+
+Direct call names:
+node
+
+Possible callers by name:
+mount__3

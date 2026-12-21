@@ -1,0 +1,24 @@
+function reactionAllowed052A(p){
+  if(!p||p.tribe!==0)return false;
+
+  const a=p.agent;
+  if(!a||a.type!=="human"||!a.g.visible||
+     a.grabbed046||a.recovering047||a.sleeping051G3||
+     (Number.isFinite(a.health)&&a.health<=0))return false;
+
+  const home=homeRecord051G3(p);
+  if(home?.inside||home?.hold)return false;
+
+  const meal=mealRecord051G4(p);
+
+  if(meal?.held||
+     meal&&meal.mode!=="idle"&&meal.mode!=="paused")return false;
+
+  const leisure=leisure051G5.records.get(p);
+
+  if(leisure&&leisure.mode!=="idle")return false;
+
+  if(typeof hasTask051G3==="function"&&hasTask051G3(p))return false;
+
+  return true;
+ }

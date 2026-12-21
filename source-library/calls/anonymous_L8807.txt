@@ -1,0 +1,12 @@
+Function: anonymous_L8807
+File ID: anonymous_L8807
+Kind: ArrowFunctionExpression
+Lines: 8807-8807
+Parent: applyWorld050
+Bytes: 37
+Parts: 1
+
+Direct call names:
+restoreAgent050
+
+Possible callers by name:

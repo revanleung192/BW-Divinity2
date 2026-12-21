@@ -1,0 +1,193 @@
+
+   p.agent.builder053B=null;
+   p.agent.buildSwing053B=0;
+  }
+
+  if(!data)return;
+
+  for(let i=0;i<2;i++){
+   const saved=data.projects[i];
+   const site=supply053A.sites[i];
+
+   if(saved&&site){
+    const pr=createBuild053B(site,saved.seconds);
+
+    build053B.status[i]=pr.completed?
+     "住宅施工完成，正在安全登記":
+     "恢復施工進度，等待建築工";
+   }
+  }
+ }
+
+
+// DIVINITY_PERMANENT_HOUSING_053C
+
+ const housing053C={
+  entries:[],
+  timer:0,
+  balanceTimer:0,
+  clock:0,
+  status:["",""],
+  errors:["",""],
+  processing:false,
+  nativeEffect:new WeakSet(),
+  transferred:new Set()
+ };
+
+ const housingSmokeRoot053C=new THREE.Group();
+ housingSmokeRoot053C.name="Permanent residential smoke 053C";
+ scene.add(housingSmokeRoot053C);
+
+ const housingSmokeGeo053C=new THREE.IcosahedronGeometry(1,0);
+
+ function dynamicHomes053C(tribe){
+  return home051G3.houses.filter(h=>
+   h.dynamic053C&&h.tribe===tribe
+  );
+ }
+
+ function removeEntry053C(entry){
+  if(!entry)return;
+
+  const {raw,h,obstacle,effect}=entry;
+
+  if(effect){
+   for(const item of effect.smoke){
+    if(item.m.parent)item.m.parent.remove(item.m);
+    item.m.material.dispose();
+   }
+  }
+
+  if(h){
+   for(const w of h.windows||[]){
+    if(w.private053C)w.material.dispose();
+   }
+  }
+
+  if(obstacle)removeObstacle046(obstacle);
+
+  if(raw?.g?.parent)raw.g.parent.remove(raw.g);
+
+  if(raw){
+   const ri=house.registered051G3.indexOf(raw);
+   if(ri>=0)house.registered051G3.splice(ri,1);
+  }
+
+  if(h){
+   const hi=home051G3.houses.indexOf(h);
+   if(hi>=0)home051G3.houses.splice(hi,1);
+  }
+
+  const index=housing053C.entries.indexOf(entry);
+  if(index>=0)housing053C.entries.splice(index,1);
+ }
+
+ function makeSmoke053C(h){
+  h.g.updateWorldMatrix(true,false);
+
+  const origin=h.g.localToWorld(
+   new THREE.Vector3(.78,3.25,-.45)
+  );
+
+  const e={
+   h,
+   origin,
+   intensity:0,
+   phase:Math.random()*Math.PI*2,
+   smoke:[]
+  };
+
+  for(let i=0;i<6;i++){
+   const mat=new THREE.MeshBasicMaterial({
+    color:0xe3e3dc,
+    opacity:0,
+    transparent:true,
+    depthWrite:false
+   });
+
+   const m=new THREE.Mesh(housingSmokeGeo053C,mat);
+   m.visible=false;
+   m.raycast=()=>{};
+   housingSmokeRoot053C.add(m);
+
+   e.smoke.push({
+    m,
+    phase:i/6,
+    seed:Math.random()*5
+   });
+  }
+
+  return e;
+ }
+
+ function createPermanent053C(record){
+  const tribe=record.tribe;
+  const village=villages[tribe];
+  const key=homeKey051G3(record.x,record.z);
+
+  if(home051G3.houses.some(h=>h.key===key)){
+   throw Error("住宅座標已經登記："+key);
+  }
+
+  if(!village||!Number.isFinite(village.color)){
+   throw Error("無法識別住宅所屬文明。");
+  }
+
+  const beforeRaw=house.registered051G3.length;
+  const beforeObstacle=obstacles.length;
+
+  const entry={
+   raw:null,h:null,obstacle:null,effect:null
+  };
+
+  try{
+   house(record.x,record.z,record.angle,village.color);
+
+   if(house.registered051G3.length!==beforeRaw+1){
+    throw Error("原有住宅生成函式沒有正常登記。");
+   }
+
+   const raw=house.registered051G3[beforeRaw];
+
+   entry.raw=raw;
+
+   const obstacle=obstacles.slice(beforeObstacle).find(o=>
+    o.type==="house"&&o.object===raw.g
+   );
+
+   if(!obstacle)throw Error("找不到新住宅永久碰撞。");
+
+   entry.obstacle=obstacle;
+
+   const windows=[];
+
+   raw.g.traverse(m=>{
+    if(!m.isMesh||!m.material||
+       Array.isArray(m.material)||!m.material.color)return;
+
+    if(Math.abs(Math.abs(m.position.x)-.85)>.02||
+       Math.abs(m.position.y-1.09)>.02||
+       Math.abs(m.position.z-1.15)>.02)return;
+
+    const mat=m.material.clone();
+    m.material=mat;
+
+    windows.push({
+     material:mat,
+     original:mat.color.clone(),
+     emissive:mat.emissive?.clone()||null,
+     intensity:Number.isFinite(mat.emissiveIntensity)?
+      mat.emissiveIntensity:0,
+     private053C:true
+    });
+   });
+
+   const h={
+    ...raw,
+    tribe,
+    key,
+    number:home051G3.houses.filter(q=>q.tribe===tribe).length+1,
+    capacity:4,
+    residents:[],
+    windows,
+    inside:0,

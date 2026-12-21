@@ -1,0 +1,250 @@
+earestCell(p.x,p.z,a.radius);
+
+  if(id<0)continue;
+
+  p.x=cellX(id);
+  p.z=cellZ(id);
+
+  if(a!==beast&&a.type==="human"&&i<9){
+      let density081=0;
+      for(const other081 of agents){
+        if(other081===a||other081.type!=="human"||
+           other081.grabbed046||other081.sleeping051G3)continue;
+        const d081=Math.hypot(other081.x-p.x,other081.z-p.z);
+        if(d081<1.6){density081=99;break;}
+        if(d081<3.4)density081++;
+      }
+      if(density081>=3)continue;
+      if(initialLots062A.some(q=>
+        Math.hypot(q.x-p.x,q.z-p.z)<q.r+1.7))continue;
+      if((house.registered051G3||[]).some(h=>
+        Math.hypot(h.x+Math.sin(h.angle)*3.5-p.x,
+                   h.z+Math.cos(h.angle)*3.5-p.z)<1.9))continue;
+    }
+    if(dist(a,p)>2){
+
+   a.target=p;
+   a.path=findPath(a,p);
+   a.wait=a.path.length?0:rnd(.7,1.8);
+
+   return;
+  }
+ }
+
+ a.wait=1;
+}
+
+function canStand(a,x,z){
+
+ if(terrain(x,z)<.45)return false;
+
+ if(blocked(x,z,a.radius))return false;
+
+ const oldY=terrain(a.x,a.z);
+ const newY=terrain(x,z);
+
+ if(Math.abs(newY-oldY)>.34)return false;
+
+ for(const b of agents){
+
+  if(a===b||b.grabbed046||b.sleeping051G3)continue;
+
+  const dx=x-b.x,dz=z-b.z;
+
+  const rr=a.radius+b.radius;
+
+  const old=(a.x-b.x)**2+(a.z-b.z)**2;
+  const next=dx*dx+dz*dz;
+
+  if(next<rr*rr&&next<old)return false;
+ }
+
+ return true;
+}
+
+let pathBudget=0;
+
+// ==========================================
+// V0.4.1 IMPROVED AGENT MOVEMENT
+// ==========================================
+
+function updateAgent(a,dt){
+if(a?.leisure051G5)return;
+
+if(a?.type==="human"&&mealAgentBusy051G4(a))return;
+
+    if(a?.sleeping051G3)return;
+    if(a&&a!==beast&&a.type==="human"&&
+       home051G3.ready&&wantsHome051G3(a)){
+     const homeRoute051G3=home051G3.peopleByAgent.get(a);
+     if(!homeRoute051G3||
+        homeRoute051G3.mode!=="return"||
+        !a.path?.length)return;
+    }
+   
+if(typeof logistics051A!=="undefined"&&
+     Array.prototype.some.call(arguments,x=>hasJob051A(x))){
+     return;
+    }
+
+    if(a.grabbed046||a.recovering047)return;
+
+ if(a.wait>0){
+
+  a.wait-=dt;
+  return;
+ }
+
+ if(!Number.isFinite(a.retry))
+  a.retry=0;
+
+ if(!a.path.length){
+
+  if(pathBudget<=0)return;
+
+  // Follow mode must retry failed paths
+
+  if(a===beast&&state.mode==="follow"){
+
+   if(!a.target)return;
+
+   if(dist(a,a.target)<1.25)return;
+
+   pathBudget--;
+
+   a.recovering=true;
+
+   a.path=findPath(a,a.target);
+
+   a.recovering=false;
+
+   if(!a.path.length){
+
+    a.followFailures=
+     (a.followFailures||0)+1;
+
+    if(a.followFailures>=4){
+
+     a.target=null;
+     a.followFailures=0;
+
+     notify("🐺 神獸找不到安全路線");
+
+    }else{
+
+     a.wait=.65;
+    }
+
+   }else{
+
+    a.followFailures=0;
+   }
+
+   return;
+  }
+
+  pathBudget--;
+
+  chooseTarget(a);
+
+  return;
+ }
+
+ const next=a.path[0];
+
+ const dx=next.x-a.x;
+ const dz=next.z-a.z;
+
+ const d=Math.hypot(dx,dz);
+
+ if(d<.16){
+
+  a.path.shift();
+
+  if(!a.path.length){
+
+   a.wait=a===beast ? .25 : rnd(.6,2.6);
+
+   a.retry=0;
+
+   // Food now comes from crops and miracles.
+  }
+
+  return;
+ }
+
+ const step=Math.min(
+  d,a.speed*dt
+ );
+
+ const ux=dx/d;
+ const uz=dz/d;
+
+ // Different agents prefer different passing sides
+
+ if(!a.avoidSide){
+
+  a.avoidSide=random()<.5?-1:1;
+ }
+
+ const side=a.avoidSide;
+
+ const angles=[
+  0,
+  .4*side,
+  -.4*side,
+  .8*side,
+  -.8*side,
+  1.25*side,
+  -1.25*side
+ ];
+
+ let moved=false;
+ let progress=false;
+
+ for(const angle of angles){
+
+  const cos=Math.cos(angle);
+  const sin=Math.sin(angle);
+
+  const vx=ux*cos-uz*sin;
+  const vz=ux*sin+uz*cos;
+
+  const x=a.x+vx*step;
+  const z=a.z+vz*step;
+
+  if(!canStand(a,x,z))continue;
+
+  const remaining=Math.hypot(
+   next.x-x,next.z-z
+  );
+
+  progress=remaining<d-step*.25;
+
+  a.x=x;
+  a.z=z;
+
+  a.g.rotation.y=Math.atan2(vx,vz);
+
+  moved=true;
+
+  break;
+ }
+
+ // Check actual progress, not just movement
+
+ if(!moved||!progress){
+
+  a.stuck+=dt;
+
+ }else{
+
+  a.stuck=Math.max(
+   0,a.stuck-dt*1.4
+  );
+ }
+
+ if(!a.progressAnchor){
+
+  a.progressAnchor={
+   x:a.x,z:

@@ -1,0 +1,15 @@
+Function: ball
+File ID: ball
+Kind: FunctionDeclaration
+Lines: 807-813
+Parent: startDivinity
+Bytes: 99
+Parts: 1
+
+Direct call names:
+mesh
+
+Possible callers by name:
+create
+makeReactionRig047
+uprightModel

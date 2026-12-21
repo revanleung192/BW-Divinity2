@@ -1,0 +1,8 @@
+function test(name,callback){
+    try{
+      callback();
+      lines.push("✓ "+name);passed++;
+    }catch(e){
+      lines.push("✗ "+name+"："+String(e?.message||e));failed++;
+    }
+  }

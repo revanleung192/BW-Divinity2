@@ -1,0 +1,162 @@
+people);
+
+  const g=getGeneration054B();
+
+  clearHearts054B();
+
+  g.people.clear();
+  g.relations.clear();
+  g.history=[];
+  g.day=0;
+  g.nextFamily=1;
+  g.previous=null;
+  g.timer=0;
+  g.housingTimer=0;
+  g.effectTimer=0;
+  g.error="";
+  g.ready=false;
+  g.open.clear();
+
+  if(data===undefined){
+   initializeLife054B();
+   return;
+  }
+
+  g.day=data.day;
+  g.nextFamily=data.nextFamily;
+  g.previous=Number(hour051());
+
+  for(const life of data.people){
+   g.people.set(String(life.id),{
+    ...life,events:life.events.map(e=>({...e}))
+   });
+  }
+
+  for(const r of data.relations){
+   g.relations.set(pairKey054B(r.a,r.b),{
+    ...r,heartCooldown:8
+   });
+  }
+
+  g.history=data.history.map(e=>({...e}));
+  g.ready=true;
+ }
+
+ function overviewGenerations054B(nodes,line,text){
+  initializeLife054B();
+
+  const g=getGeneration054B();
+
+  if(!g.ready)return;
+
+  const people=civ051.people.filter(p=>p.tribe===0);
+
+  const byId=new Map(people.map(p=>[p.id,p]));
+
+  const relations=Array.from(g.relations.values()).filter(r=>
+   byId.has(r.a)&&byId.has(r.b)
+  );
+
+  const married=relations.filter(r=>r.status===2);
+
+  function element(tag,content,css){
+   const e=document.createElement(tag);
+
+   if(content!==undefined)e.textContent=content;
+   if(css)e.style.cssText=css;
+
+   return e;
+  }
+
+  function section(label,id){
+   const d=element("details",undefined,
+    "margin:7px 0;padding:8px;border:1px solid #a9bc8944;border-radius:9px");
+
+   d.appendChild(element("summary",label,
+    "cursor:pointer;color:#e7cc96;font-size:12px;line-height:1.6"));
+
+   d.open=g.open.has(id);
+
+   d.addEventListener("toggle",()=>{
+    if(d.open)g.open.add(id);
+    else g.open.delete(id);
+   });
+
+   return d;
+  }
+
+  function info(parent,value,color="#c6dbc3"){
+   parent.appendChild(element("div",value,
+    "padding:4px 3px;font-size:11px;line-height:1.75;"+
+    "white-space:pre-line;color:"+color));
+  }
+
+  const root=section("👨‍👩‍👧‍👦 人生、關係及家庭","root");
+
+  const males=people.filter(p=>lifeRecord054B(p)?.sex==="M").length;
+
+  const average=people.reduce((sum,p)=>
+   sum+currentAge054B(lifeRecord054B(p)),0
+  )/Math.max(1,people.length);
+
+  info(root,"🗓️ 人生曆："+dateLife054B(g.day),"#ecd09b");
+  info(root,"👥 人口："+people.length+
+   " 人　男性："+males+"　女性："+(people.length-males));
+
+  info(root,"平均年齡："+average.toFixed(1)+" 歲");
+
+  const together=married.filter(r=>{
+   const a=homeRecord051G3(byId.get(r.a));
+   const b=homeRecord051G3(byId.get(r.b));
+
+   return a?.house&&a.house===b?.house;
+  }).length;
+
+  info(root,"❤️ 戀人："+relations.filter(r=>r.status===1).length+
+   " 對　💍 已婚："+married.length+" 對");
+
+  info(root,"🏠 共同居住："+together+" 戶");
+
+  const persons=section("👤 村民人生資料（"+people.length+"）","persons");
+
+  for(const p of people){
+   const life=lifeRecord054B(p);
+   const age=currentAge054B(life);
+
+   const individual=section(
+    (life.sex==="M"?"👨 ":"👩 ")+lifeName054B(p)+
+    " · "+age+" 歲","person"+p.id
+   );
+
+   const home=homeRecord051G3(p)?.house;
+
+   info(individual,
+    "性別："+(life.sex==="M"?"男性":"女性")+
+    "\n人生階段："+ageStage054B(age)+
+    "\n生日：每年第 "+(life.birthday+1)+" 日"+
+    "\n住所："+(home?"住宅 "+home.number:"暫無住宅")
+   );
+
+   const partner=byId.get(life.partner);
+
+   info(individual,life.family!==null?
+    "💍 配偶："+(partner?lifeName054B(partner):"未顯示"):
+    life.partner!==null?
+    "❤️ 戀人："+(partner?lifeName054B(partner):"未顯示"):
+    "目前單身","#e5b4af");
+
+   const friends=relations.filter(r=>
+    (r.a===p.id||r.b===p.id)&&r.friendship>=45
+   );
+
+   info(individual,"👥 朋友："+friends.length+" 人");
+
+   const personal=section("📜 人生記錄","events"+p.id);
+
+   for(const event of life.events.slice(-12).reverse()){
+    if(event.tribe===0){
+     info(personal,dateLife054B(event.day)+"\n"+event.message);
+    }
+   }
+
+   if(!life.

@@ -1,0 +1,54 @@
+function updateIndustry057(dt){
+ if(!Number.isFinite(dt)||dt<=0)return;
+ industry057.time+=dt;
+ industry057.timer+=dt;
+
+ for(const r of industry057.records){
+  if(!r)continue;
+  if(r.working){
+   r.hammer.rotation.z=-.83+.74*Math.sin(industry057.time*5.1);
+   r.hammer.rotation.x=.12*Math.cos(industry057.time*5.1);
+  }else{
+   r.hammer.rotation.z=-1.25;
+   r.hammer.rotation.x=0;
+  }
+ }
+ if(industry057.timer<.55)return;
+ industry057.timer=0;
+
+ for(let tribe=0;tribe<2;tribe++){
+  try{
+   const site=supply053A.sites[tribe];
+   const project=build053B.projects[tribe];
+   const active=site&&activeSupply053A(tribe)&&
+    !(project&&project.site===site&&project.completed);
+   let r=industry057.records[tribe];
+
+   if(r&&(!active||r.site!==site)){
+    disposeFactory057(tribe);
+    r=null;
+    industry057.failures[tribe]=0;
+   }
+   if(!active)continue;
+   if(!r){
+    if(industry057.failures[tribe]>industry057.time)continue;
+    const position=factoryPosition057(site,tribe);
+    if(!position){
+     industry057.failures[tribe]=industry057.time+12;
+     continue;
+    }
+    r=makeFactory057(site,tribe,position);
+    industry057.records[tribe]=r;
+   }
+   refreshFactory057(r);
+   industry057.errors[tribe]="";
+  }catch(e){
+   disposeFactory057(tribe);
+   industry057.failures[tribe]=industry057.time+12;
+   const message=String(e.message||e);
+   if(industry057.errors[tribe]!==message)
+    console.warn("Construction industry 057",e);
+   industry057.errors[tribe]=message;
+  }
+ }
+}

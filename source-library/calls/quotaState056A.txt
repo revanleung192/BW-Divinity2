@@ -1,0 +1,25 @@
+Function: quotaState056A
+File ID: quotaState056A
+Kind: FunctionDeclaration
+Lines: 33953-33965
+Parent: startDivinity
+Bytes: 254
+Parts: 1
+
+Direct call names:
+.slice
+getEconomy055C
+quotaCounts056A
+quotaPeople056A
+
+Possible callers by name:
+adjustWork055C
+adultJob056B
+onclick__21
+overviewEconomy055C
+quotaOpen056A
+quotaPanel056A
+quotaRestore056A
+quotaSet056A
+quotaSnapshot056A
+quotaUpdate056A

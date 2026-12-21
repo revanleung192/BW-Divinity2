@@ -1,0 +1,16 @@
+Function: undoTreeDisplay051G1
+File ID: undoTreeDisplay051G1
+Kind: FunctionDeclaration
+Lines: 14652-14663
+Parent: startDivinity
+Bytes: 317
+Parts: 1
+
+Direct call names:
+.clear
+.setMatrixAt
+
+Possible callers by name:
+onAfterRender
+onBeforeRender
+restoreTimber051G1

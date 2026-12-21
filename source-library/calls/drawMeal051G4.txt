@@ -1,0 +1,25 @@
+Function: drawMeal051G4
+File ID: drawMeal051G4
+Kind: FunctionDeclaration
+Lines: 16362-16401
+Parent: startDivinity
+Bytes: 882
+Parts: 1
+
+Direct call names:
+.cos
+.isFinite
+.max
+.min
+.pow
+.set
+.setScalar
+.sin
+foodModel051G4
+removeMealModel051G4
+terrain
+
+Possible callers by name:
+anonymous_L17093
+issueMeal051G4
+updateOneMeal051G4

@@ -1,0 +1,30 @@
+Function: receiveWitness052B
+File ID: receiveWitness052B
+Kind: FunctionDeclaration
+Lines: 20509-20568
+Parent: startDivinity
+Bytes: 1413
+Parts: 1
+
+Direct call names:
+.find
+.get
+.has
+.min
+.pow
+.push
+.round
+.set
+.slice
+.unshift
+bondWitness052B
+clampEmotion052
+emotionTime052
+friendWeight052B
+showIcon052A
+witnessName052B
+witnessRecord052B
+
+Possible callers by name:
+chatWitness052B
+publishWitness052B

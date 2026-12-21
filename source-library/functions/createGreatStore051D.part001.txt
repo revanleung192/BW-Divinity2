@@ -1,0 +1,143 @@
+function createGreatStore051D(tribe){
+  const p=findStoreSite051D(tribe);
+
+  if(!p){
+   console.warn("中央倉庫未找到合適位置，部族",tribe);
+   return null;
+  }
+
+  const g=new THREE.Group();
+  g.name=tribe===0?"曙光中央倉庫":"赤日中央倉庫";
+  g.position.set(p.x,p.y,p.z);
+  g.rotation.y=Math.atan2(p.dx,p.dz);
+
+  const scale=p.r/6;
+  g.scale.setScalar(scale);
+  storageRoot051D.add(g);
+
+  const sand=0xc9b990;
+  const dark=0x9e8a67;
+  const light=0xe0d0a5;
+  const roof=0xb6a17a;
+  const timber=0x795033;
+  const faction=tribe===0?0x397caa:0xb64232;
+
+  tube051D(g,0,-.41,0,12.1,.88,12.1,dark,floorGeo051D);
+  tube051D(g,0,.035,0,11.95,.11,11.95,sand,floorGeo051D);
+  tube051D(g,0,.096,0,11.4,.035,11.4,0xb7a47b,floorGeo051D);
+
+  const sides=24;
+  const length=2*5.84*Math.sin(Math.PI/sides)+.055;
+
+  for(let i=0;i<sides;i++){
+   const angle=(i+.5)/sides*Math.PI*2;
+   if(Math.cos(angle)>.915)continue;
+
+   const x=Math.sin(angle)*5.83;
+   const z=Math.cos(angle)*5.83;
+
+   const wall=block051D(g,x,.72,z,length,1.32,.34,
+    i%2?sand:0xc1ae86);
+   wall.rotation.y=angle;
+
+   const cap=block051D(g,x,1.415,z,length+.03,.12,.41,light);
+   cap.rotation.y=angle;
+
+   const base=block051D(g,x,.23,z,length+.03,.31,.44,dark);
+   base.rotation.y=angle;
+
+   if(i%3===0){
+    const pillar=block051D(g,x,.79,z,.43,1.54,.48,0xd3bf96);
+    pillar.rotation.y=angle;
+   }
+  }
+
+  for(const s of [-1,1]){
+   tube051D(g,s*2.25,1.1,5.37,.69,2.2,.69,sand);
+   tube051D(g,s*2.25,2.23,5.37,.84,.18,.84,light);
+   tube051D(g,s*2.25,.17,5.37,.88,.32,.88,dark);
+
+   block051D(g,s*2.25,3.05,5.37,.08,1.67,.08,timber);
+   block051D(g,s*2.25,3.24,5.4,.72,.89,.055,faction);
+   block051D(g,s*2.25,3.25,5.44,.115,.43,.035,0xe8c984);
+
+   const brace=block051D(g,s*2.98,.57,4.91,1.43,.2,.21,dark);
+   brace.rotation.y=s*.45;
+  }
+
+  block051D(g,0,.57,-2.17,.19,.93,6.24,0xc4af86);
+  block051D(g,0,1.06,-2.17,.25,.1,6.25,light);
+
+  for(const s of [-1,1]){
+   block051D(g,s*3.04,.48,1.29,3.91,.77,.2,sand);
+   block051D(g,s*3.04,.91,1.29,3.94,.09,.25,light);
+  }
+
+  tube051D(g,0,.37,-5.0,3.36,.72,3.36,dark);
+  tube051D(g,0,2.38,-5.0,3.05,4.18,3.05,sand);
+  tube051D(g,0,4.55,-5.0,3.28,.25,3.28,light);
+  tube051D(g,0,4.87,-5.0,2.8,.43,2.8,roof);
+  tube051D(g,0,5.13,-5.0,2.43,.15,2.43,light);
+
+  for(let i=0;i<8;i++){
+   const a=i/8*Math.PI*2;
+   const w=block051D(g,Math.sin(a)*1.49,3.42,
+    -5+Math.cos(a)*1.49,.30,.76,.07,0x554635);
+   w.rotation.y=a;
+  }
+
+  block051D(g,0,1.15,-3.48,1.1,2.1,.08,0x65472f);
+  block051D(g,0,2.29,-3.44,1.37,.22,.16,timber);
+  block051D(g,0,1.17,-3.41,.075,2.09,.04,0x97734a);
+
+  block051D(g,0,5.91,-5,.09,1.66,.09,timber);
+  const flag=block051D(g,.54,6.28,-5,1.08,.7,.06,faction);
+
+  for(const s of [-1,1]){
+   block051D(g,s*2.12,1.22,-4.52,1.43,2.38,1.66,sand);
+   block051D(g,s*2.12,2.5,-4.52,1.6,.19,1.84,light);
+   block051D(g,s*2.12,2.66,-4.52,1.25,.15,1.5,roof);
+   block051D(g,s*2.12,1.18,-3.67,.46,.75,.06,0x564437);
+  }
+
+  const grain=new THREE.Group();
+  grain.position.set(-2.52,.13,-1.1);
+  g.add(grain);
+
+  shape051D(grain,0,0,0,2.01,2.83,2.04,
+   0xd9b45c,grainGeo051D);
+  shape051D(grain,-.38,.5,.18,1.68,2.3,1.76,
+   0xe3c16a,pileGeo051D);
+
+  const grainSeed=new THREE.IcosahedronGeometry(.067,0);
+
+  for(let i=0;i<38;i++){
+   const a=i*2.399;
+   const f=.23+(i%13)/18;
+   const sx=Math.sin(a)*1.84*f;
+   const sz=Math.cos(a)*1.81*f;
+   const y=2.82*Math.sqrt(Math.max(0,1-f*f));
+
+   shape051D(grain,sx,y,sz,1.6,.7,1,
+    i%2?0xefd27f:0xc9a14b,grainSeed);
+  }
+
+  const logs=[];
+  for(let i=0;i<30;i++){
+   const layer=Math.floor(i/6),col=i%6;
+   const x=1.05+col*.55,y=.43+layer*.48,z=-1.34;
+   const pieces=[];
+
+   const body=tube051D(g,x,y,z,.48,3.48,.48,
+    i%2?0x795032:0x875936,logGeo051D);
+   body.rotation.x=Math.PI/2;
+   pieces.push(body);
+
+   for(const side of [-1,1]){
+    const cut=tube051D(g,x,y,z+side*1.75,.431,.035,.431,
+     0xd0a061,logGeo051D);
+    cut.rotation.x=Math.PI/2;
+    pieces.push(cut);
+   }
+
+   const core=tube051D(g,x,y,z+1.

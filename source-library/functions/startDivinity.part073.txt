@@ -1,0 +1,175 @@
+leisure051G5)return;
+
+if(mealBusy051G4(p))return;
+
+if(lockHome051G3(p))return;
+
+  const a=p.agent;
+  if(p.job!==0&&p.job!==1)return;
+  if(a.grabbed046||a.recovering047)return;
+  if(Number.isFinite(a.health)&&a.health<=0)return;
+  if(p.energy<22||p.hunger<20)return;
+  if(labor051B.workers.has(p)||logistics051A.workers.has(p))return;
+
+  const h=hour051();
+  if(!((h>=7&&h<12)||(h>=13&&h<17)))return;
+
+  const loose=looseCrops046.filter(o=>
+   !o.flower048&&!o.wood051B&&!o.resource051C&&owner051A(o)===p.tribe
+  ).length;
+
+  if(p.job===0&&(loose>=24||!logistics051A.depots[p.tribe]))return;
+
+  const options=p.job===0?findFarmWork051B(p):findWoodWork051B(p);
+
+  for(const task of options.slice(0,2)){
+   if(labor051B.budget<=0)return;
+   labor051B.budget--;
+
+   const reach=task.kind==="wood"?
+    Math.max(1.18,(task.object.r||.45)+.73):1.25;
+
+   const path=route051A(a,task,reach);
+   if(!path){wfRemember(wfLaborFailures,p,task.key);continue;}
+
+   task.reach=reach;
+   task.path=path;
+   task.phase="travel";
+   task.work=0;
+   task.elapsed=0;
+   task.hit=0;
+   task.blocked=0;
+   task.baseRotation=a.g.rotation.clone();
+
+   labor051B.claims.add(task.key);
+   labor051B.workers.set(p,task);
+
+   a.path=[];
+   a.target=null;
+   a.wait=0;
+   return;
+  }
+ }
+
+ function validLabor051B(task){
+  if(task.kind==="farm"){
+   return task.farm.growth>=.999&&task.farm.health>0&&
+    !task.farm.picked046?.has(task.index);
+  }
+
+  const o=task.object;
+  return obstacles.includes(o)&&
+   Math.hypot(o.x-task.x,o.z-task.z)<.08&&
+   grab046.held?.obstacle!==o&&
+   force047.flight?.h?.obstacle!==o&&
+   !nature048.youngTrees.some(t=>t.obstacle===o);
+ }
+
+ function completeLabor051B(p,task){
+  if(!validLabor051B(task))return;
+  const drop=openDrop051B(p.agent);
+  if(!drop)return;
+
+  if(task.kind==="farm"){
+   const f=task.farm;
+   if(!f.picked046)f.picked046=new Set();
+
+   if(f.picked046.has(task.index))return;
+   f.picked046.add(task.index);
+   refreshFarm(f);
+   makeWheat051B(drop.x,drop.z);
+   labor051B.harvested[p.tribe]++;
+  }else{
+   harvestTimber051G1(p,task,drop);
+   labor051B.collected[p.tribe]++;
+
+   labor051B.cooldown.set(task.key,labor051B.time+180);
+  }
+
+  p.energy=Math.max(0,p.energy-(task.kind==="wood"?3.2:1.6));
+  p.hunger=Math.max(0,p.hunger-.5);
+ }
+
+ function updateLaborWorker051B(p,task,dt){
+  const a=p.agent;
+
+  if(a.grabbed046||a.recovering047||
+     Number.isFinite(a.health)&&a.health<=0||
+     !validLabor051B(task)){
+   endLabor051B(p);
+   return;
+  }
+
+  task.elapsed+=dt;
+  if(task.elapsed>65){
+   endLabor051B(p);
+   return;
+  }
+
+  const dx=task.x-a.x,dz=task.z-a.z;
+  const dist=Math.hypot(dx,dz);
+
+  if(task.phase==="travel"&&dist<=task.reach+.08){
+   task.phase="work";
+   task.path=[];
+   a.g.rotation.y=Math.atan2(dx,dz);
+  }
+
+  if(task.phase==="travel"){
+   p.activity=task.kind==="farm"?"前往成熟農田":"前往成年樹木";
+
+   if(!task.path.length){
+    endLabor051B(p);
+    return;
+   }
+
+   const next=task.path[0];
+   const vx=next.x-a.x,vz=next.z-a.z;
+   const len=Math.hypot(vx,vz);
+
+   if(len<.065){
+    task.path.shift();
+    return;
+   }
+
+   const amount=Math.min(len,1.8*Math.min(dt,.09));
+   const x=a.x+vx/len*amount,z=a.z+vz/len*amount;
+
+   if(!walkable051A(x,z,.24)||
+      Math.abs(terrain(x,z)-terrain(a.x,a.z))>.45){
+    endLabor051B(p);
+    return;
+   }
+
+   const occupied=agents.some(b=>{
+    if(b===a||b.grabbed046||b.sleeping051G3)return false;
+    const before=Math.hypot(b.x-a.x,b.z-a.z);
+    const after=Math.hypot(b.x-x,b.z-z);
+    return after<.43&&after<before;
+   });
+
+   if(occupied){
+    task.blocked+=dt;
+    if(task.blocked>2.2){wfRemember(wfLaborFailures,p,task.key);endLabor051B(p);}
+    return;
+   }
+
+   task.blocked=0;
+   a.x=x;a.z=z;
+   a.g.position.set(x,terrain(x,z),z);
+   a.g.rotation.y=Math.atan2(vx,vz);
+
+   if(len<=amount+.065)task.path.shift();
+   return;
+  }
+
+  if(dist>task.reach+.5){
+   endLabor051B(p);return;
+  }
+
+  task.work+=dt;
+  task.hit+=dt;
+
+  const harvest=task.kind==="farm";
+
+  p.activity=harvest?"正

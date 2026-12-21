@@ -1,0 +1,14 @@
+function addObstacle(x,z,r,type,object=null){
+
+ const item={x,z,r,type,object};
+
+ obstacles.push(item);
+
+ const key=bucketKey(x,z);
+
+ if(!buckets.has(key))buckets.set(key,[]);
+
+ buckets.get(key).push(item);
+
+ return item;
+}

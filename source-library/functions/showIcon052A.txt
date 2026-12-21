@@ -1,0 +1,32 @@
+function showIcon052A(p,icon,duration=1.8){
+  if(!p||p.tribe!==0||!p.agent)return;
+
+  let entry=influence052A.icons.get(p);
+
+  if(!entry){
+   const mat=new THREE.SpriteMaterial({
+    transparent:true,
+    depthWrite:false,
+    depthTest:true,
+    toneMapped:false,
+    map:reactionTexture052A(icon)
+   });
+
+   const sprite=new THREE.Sprite(mat);
+   sprite.scale.setScalar(.89);
+   sprite.visible=false;
+
+   iconRoot052A.add(sprite);
+
+   entry={sprite,until:0,start:0,duration:0};
+   influence052A.icons.set(p,entry);
+  }
+
+  const now=influence052A.time;
+
+  entry.sprite.material.map=reactionTexture052A(icon);
+  entry.sprite.material.needsUpdate=true;
+  entry.start=now;
+  entry.duration=duration;
+  entry.until=now+duration;
+ }

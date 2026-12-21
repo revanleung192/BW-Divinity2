@@ -1,0 +1,14 @@
+Function: anonymous_L3966
+File ID: anonymous_L3966
+Kind: ArrowFunctionExpression
+Lines: 3966-3970
+Parent: startDivinity
+Bytes: 147
+Parts: 1
+
+Direct call names:
+.abs
+.cos
+.sin
+
+Possible callers by name:

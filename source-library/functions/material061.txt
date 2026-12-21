@@ -1,0 +1,9 @@
+function material061(color){
+ if(!village061.materials.has(color)){
+  village061.materials.set(color,
+   new THREE.MeshStandardMaterial({
+    color,flatShading:true,roughness:.96
+   }));
+ }
+ return village061.materials.get(color);
+}

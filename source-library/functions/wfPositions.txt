@@ -1,0 +1,55 @@
+function wfPositions(tribe,kind,main){
+ const cached=wfIndustrySites.get(main);
+ if(cached&&cached.tribe===tribe&&cached.kind===kind)
+  return cached.slots;
+ const slots=[];
+ function accept(site,gap){
+  if(!site||!Number.isFinite(site.x)||!Number.isFinite(site.z))return;
+  if(Math.abs(site.x)>HW-4||Math.abs(site.z)>HH-4)return;
+  if(!suitable051C(site.x,site.z,tribe))return;
+  if(slots.some(o=>Math.hypot(o.x-site.x,o.z-site.z)<gap))return;
+  slots.push(site);
+ }
+
+ if(kind==="fish"){
+  if(main.water)accept(main,3);
+  const shore=searchShore051C(tribe,true)||[];
+  for(const s of shore){
+   if(slots.length>=12)break;
+   if(!s.water||terrain(s.water.x,s.water.z)>=-.48)continue;
+   accept(s,3);
+  }
+ }else{
+  const ex=main.entranceX,ez=main.entranceZ;
+  const dx=main.dx,dz=main.dz;
+  const size=Math.hypot(dx,dz);
+  if([ex,ez,dx,dz,size].every(Number.isFinite)&&size>.8){
+   const fx=-dx/size,fz=-dz/size;
+   const sx=-dz/size,sz=dx/size;
+   const points=[
+    [-2.9,1.75],[2.9,1.75],
+    [-2.9,3.5],[2.9,3.5],
+    [-1.25,4.35],[1.25,4.35],
+    [-4.65,2.25],[4.65,2.25],
+    [-4.65,4.05],[4.65,4.05],
+    [-2.9,5.25],[2.9,5.25],
+    [-1.25,6.05],[1.25,6.05]
+   ];
+   for(const [side,front] of points){
+    if(slots.length>=10)break;
+    const x=ex+fx*front+sx*side;
+    const z=ez+fz*front+sz*side;
+    const y=terrain(x,z);
+    if(!Number.isFinite(y)||Math.abs(y-terrain(ex,ez))>1.8)continue;
+    if(!walkable051A(x,z,.42))continue;
+    if([[.3,0],[-.3,0],[0,.3],[0,-.3]].some(([u,v])=>
+     Math.abs(terrain(x+u,z+v)-y)>.38))continue;
+    accept({x,z,y,dx,dz,entranceX:ex,entranceZ:ez},1.6);
+   }
+  }
+  if(!slots.length&&walkable051A(main.x,main.z,.32)&&
+     owner051A(main)===tribe)slots.push(main);
+ }
+ wfIndustrySites.set(main,{tribe,kind,slots});
+ return slots;
+}

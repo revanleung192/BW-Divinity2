@@ -1,0 +1,14 @@
+Function: bar051
+File ID: bar051
+Kind: FunctionDeclaration
+Lines: 9583-9588
+Parent: startDivinity
+Bytes: 258
+Parts: 1
+
+Direct call names:
+.max
+.min
+
+Possible callers by name:
+renderOwnCivilization051A

@@ -1,0 +1,54 @@
+function chooseTarget(a){
+
+ const home=a===beast?
+  (state.mode==="guard"?guard:a):
+  a.home;
+
+ const radius=a===beast?
+     (state.mode==="guard"?5:13):(a.type==="human"?26:13);
+
+ for(let i=0;i<12;i++){
+
+  const angle=rnd(0,TAU);
+  const range=rnd(3,radius);
+
+  const p={
+   x:home.x+Math.sin(angle)*range,
+   z:home.z+Math.cos(angle)*range
+  };
+
+  const id=nearestCell(p.x,p.z,a.radius);
+
+  if(id<0)continue;
+
+  p.x=cellX(id);
+  p.z=cellZ(id);
+
+  if(a!==beast&&a.type==="human"&&i<9){
+      let density081=0;
+      for(const other081 of agents){
+        if(other081===a||other081.type!=="human"||
+           other081.grabbed046||other081.sleeping051G3)continue;
+        const d081=Math.hypot(other081.x-p.x,other081.z-p.z);
+        if(d081<1.6){density081=99;break;}
+        if(d081<3.4)density081++;
+      }
+      if(density081>=3)continue;
+      if(initialLots062A.some(q=>
+        Math.hypot(q.x-p.x,q.z-p.z)<q.r+1.7))continue;
+      if((house.registered051G3||[]).some(h=>
+        Math.hypot(h.x+Math.sin(h.angle)*3.5-p.x,
+                   h.z+Math.cos(h.angle)*3.5-p.z)<1.9))continue;
+    }
+    if(dist(a,p)>2){
+
+   a.target=p;
+   a.path=findPath(a,p);
+   a.wait=a.path.length?0:rnd(.7,1.8);
+
+   return;
+  }
+ }
+
+ a.wait=1;
+}

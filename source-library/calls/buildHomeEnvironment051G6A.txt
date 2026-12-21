@@ -1,0 +1,17 @@
+Function: buildHomeEnvironment051G6A
+File ID: buildHomeEnvironment051G6A
+Kind: FunctionDeclaration
+Lines: 18332-18429
+Parent: startDivinity
+Bytes: 2092
+Parts: 1
+
+Direct call names:
+.add
+.localToWorld
+.push
+.set
+.updateWorldMatrix
+
+Possible callers by name:
+anonymous_L18447

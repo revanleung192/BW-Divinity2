@@ -1,0 +1,11 @@
+function removeRanch058(tribe){
+ const r=village058.ranches[tribe];
+ if(!r)return;
+ village058.ranches[tribe]=null;
+ if(r.root.parent)r.root.parent.remove(r.root);
+ r.geometry.dispose();
+ r.stoneGeometry.dispose();
+ for(const m of r.mats.values())m.dispose();
+ r.mats.clear();
+ r.animals.length=0;
+}

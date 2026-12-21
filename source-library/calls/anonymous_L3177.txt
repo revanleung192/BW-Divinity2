@@ -1,0 +1,12 @@
+Function: anonymous_L3177
+File ID: anonymous_L3177
+Kind: ArrowFunctionExpression
+Lines: 3177-3177
+Parent: selectPower
+Bytes: 41
+Parts: 1
+
+Direct call names:
+.toggle
+
+Possible callers by name:

@@ -1,0 +1,28 @@
+Function: acceptHandSupply053A
+File ID: acceptHandSupply053A
+Kind: FunctionDeclaration
+Lines: 26115-26184
+Parent: startDivinity
+Bytes: 1551
+Parts: 1
+
+Direct call names:
+.abs
+.cos
+.delete
+.has
+.hypot
+.includes
+.indexOf
+.isFinite
+.remove
+.sin
+.splice
+activeSupply053A
+handBusyItem051A
+notify
+refreshSupplyVisual053A
+wantsSupply053A
+
+Possible callers by name:
+updateSupply053A

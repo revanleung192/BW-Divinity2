@@ -1,0 +1,17 @@
+function legacyEvent054H(tribe,message){
+  const s=getLegacy054H();
+  const g=getGeneration054B();
+
+  const record={
+   tribe,day:g.day,
+   message:String(message).slice(0,240)
+  };
+
+  s.history.push(record);
+
+  if(s.history.length>180)s.history.shift();
+
+  if(tribe===0){
+   try{notify(record.message)}catch(e){}
+  }
+ }

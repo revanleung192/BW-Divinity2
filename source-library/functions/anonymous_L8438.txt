@@ -1,0 +1,2 @@
+o=>
+   o.type==="tree"||o.type==="rock"

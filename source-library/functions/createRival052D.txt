@@ -1,0 +1,39 @@
+function createRival052D(){
+  if(sacred052D.guardian)return sacred052D.guardian;
+
+  sacred052D.temple=findRivalTemple052D();
+
+  if(!sacred052D.temple){
+   throw Error("未能辨識第二文明神殿。");
+  }
+
+  const spawn=guardianSpawn052D();
+
+  if(!spawn){
+   throw Error("第二文明神殿附近沒有安全出生位置。");
+  }
+
+  const model=buildGecko052D(THREE);
+
+  model.root.scale.setScalar(1.04);
+  model.root.position.set(spawn.x,terrain(spawn.x,spawn.z),spawn.z);
+
+  scene.add(model.root);
+
+  const g={
+   model,
+   x:spawn.x,
+   z:spawn.z,
+   energy:86,
+   action:"observe",
+   remaining:3,
+   path:[],
+   blocked:0,
+   yaw:0,
+   target:null
+  };
+
+  sacred052D.guardian=g;
+
+  return g;
+ }

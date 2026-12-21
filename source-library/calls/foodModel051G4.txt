@@ -1,0 +1,15 @@
+Function: foodModel051G4
+File ID: foodModel051G4
+Kind: FunctionDeclaration
+Lines: 16328-16355
+Parent: startDivinity
+Bytes: 750
+Parts: 1
+
+Direct call names:
+.add
+.set
+
+Possible callers by name:
+drawMeal051G4
+issueMeal051G4

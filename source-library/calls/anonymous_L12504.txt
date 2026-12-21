@@ -1,0 +1,11 @@
+Function: anonymous_L12504
+File ID: anonymous_L12504
+Kind: ArrowFunctionExpression
+Lines: 12504-12504
+Parent: laborStats051B
+Bytes: 25
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

@@ -1,0 +1,17 @@
+function shouldKeep055C(job,s){
+  if(job===0)return s.status.days<5;
+  if(job===1)return s.resources.wood<s.materials.targetWood;
+  if(job===2)return false;
+
+  if(job===4){
+   return s.planned&&
+    (s.materials.needWood>0);
+  }
+
+  if(job===5){
+   const pr=build053B.projects[s.people[0]?.tribe??0];
+   return !!s.site&&!pr?.completed;
+  }
+
+  return false;
+ }

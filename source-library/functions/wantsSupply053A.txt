@@ -1,0 +1,9 @@
+function wantsSupply053A(tribe,kind,except=null){
+if(kind!=="wood")return false;
+
+  const s=supply053A.sites[tribe];
+
+  return !!(s&&
+   s[kind]+reservedSupply053A(tribe,kind,except)<
+    expansion053.types.house[kind]);
+ }

@@ -1,0 +1,18 @@
+function checkMemories(list,limit){
+   if(!Array.isArray(list)||list.length>limit){
+    throw Error("個人記憶容量無效。");
+   }
+
+   for(const m of list){
+    if(!m||!Number.isSafeInteger(m.day)||m.day<0||m.day>1e9||
+       typeof m.relative!=="boolean"||
+       !Number.isInteger(m.minute)||m.minute<0||m.minute>=1440||
+       typeof m.text!=="string"||m.text.length>180||
+       !["meal","chat","walk","shade","sleep","hungry",
+        "grab","release","throw","heal","thunder","gift","prayer"].includes(m.kind)||
+       !Array.isArray(m.changes)||m.changes.length!==8||
+       !m.changes.every(n=>valid(n,-100,100))){
+     throw Error("村民事件記憶資料無效。");
+    }
+   }
+  }

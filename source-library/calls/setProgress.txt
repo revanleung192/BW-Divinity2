@@ -1,0 +1,15 @@
+Function: setProgress
+File ID: setProgress
+Kind: FunctionDeclaration
+Lines: 26603-26630
+Parent: buildHouseStages053B
+Bytes: 589
+Parts: 1
+
+Direct call names:
+.max
+.min
+.set
+
+Possible callers by name:
+buildHouseStages053B

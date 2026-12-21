@@ -1,0 +1,7 @@
+function policy100B04(tribe,wood,reserve,paused){
+ if(tribe!==0)return false;
+ if(paused)return true;
+ if(reserve===0)return false;
+ if(!Number.isFinite(wood)||wood<0)return true;
+ return wood<reserve+6;
+}

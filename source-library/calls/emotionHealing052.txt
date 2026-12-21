@@ -1,0 +1,19 @@
+Function: emotionHealing052
+File ID: emotionHealing052
+Kind: FunctionDeclaration
+Lines: 19020-19042
+Parent: startDivinity
+Bytes: 586
+Parts: 1
+
+Direct call names:
+.get
+.isFinite
+.map
+.max
+.min
+.round
+eventEmotion052
+
+Possible callers by name:
+cast

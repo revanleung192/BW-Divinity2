@@ -1,0 +1,27 @@
+function details(items,color,name){
+  const mesh=new T.InstancedMesh(
+   detailGeometry,
+   new T.MeshStandardMaterial({
+    color,
+    roughness:.95,
+    flatShading:true
+   }),
+   items.length
+  );
+
+  const dummy=new T.Object3D();
+
+  items.forEach((p,i)=>{
+   dummy.position.set(p.x,p.y,p.z);
+   dummy.scale.set(p.sx,p.sy,p.sz);
+   dummy.rotation.set(0,i*.71,0);
+   dummy.updateMatrix();
+   mesh.setMatrixAt(i,dummy.matrix);
+  });
+
+  mesh.name=name;
+  mesh.castShadow=false;
+  mesh.receiveShadow=true;
+  mesh.instanceMatrix.needsUpdate=true;
+  tail.add(mesh);
+ }

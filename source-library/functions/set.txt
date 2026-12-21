@@ -1,0 +1,5 @@
+function set(i,n){
+    draft[i]=Math.max(0,Math.min(9999,Math.trunc(n)||0));
+    entries[i].input.value=String(draft[i]);
+    render();
+  }

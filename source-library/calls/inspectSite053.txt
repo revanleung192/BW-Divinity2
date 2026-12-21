@@ -1,0 +1,28 @@
+Function: inspectSite053
+File ID: inspectSite053
+Kind: FunctionDeclaration
+Lines: 23028-23110
+Parent: startDivinity
+Bytes: 2036
+Parts: 1
+
+Direct call names:
+.abs
+.atan2
+.cos
+.hypot
+.isFinite
+.max
+.min
+.sin
+blocked
+insideFarm
+siteScore074
+terrain
+villageCenter053
+walkable051A
+
+Possible callers by name:
+reviewExpansion053
+stepScan053
+validate

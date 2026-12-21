@@ -1,0 +1,12 @@
+Function: anonymous_L1115
+File ID: anonymous_L1115
+Kind: ArrowFunctionExpression
+Lines: 1115-1116
+Parent: prepareLots062A
+Bytes: 41
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

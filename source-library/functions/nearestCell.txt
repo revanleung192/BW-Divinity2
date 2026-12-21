@@ -1,0 +1,41 @@
+function nearestCell(x,z,r){
+
+ const startX=Math.round(x);
+ const startZ=Math.round(z);
+
+ for(let ring=0;ring<=12;ring++){
+
+  let best=-1;
+  let score=Infinity;
+
+  for(let dz=-ring;dz<=ring;dz++){
+
+   for(let dx=-ring;dx<=ring;dx++){
+
+    if(Math.max(Math.abs(dx),Math.abs(dz))!==ring)
+     continue;
+
+    const xx=startX+dx;
+    const zz=startZ+dz;
+
+    if(Math.abs(xx)>=HW||Math.abs(zz)>=HH)
+     continue;
+
+    const i=indexOf(xx,zz);
+
+    if(clearance[i]<r+.15)continue;
+
+    const d=(xx-x)**2+(zz-z)**2;
+
+    if(d<score){
+     best=i;
+     score=d;
+    }
+   }
+  }
+
+  if(best!==-1)return best;
+ }
+
+ return -1;
+}

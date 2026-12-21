@@ -1,0 +1,23 @@
+function personalFaith052C(r){
+  const [joy,fear,trust,thanks,anger,sad,safe,faith]=r.values;
+
+  const love=clampEmotion052(
+   trust*.52+thanks*.28+safe*.12+joy*.08-anger*.18
+  );
+
+  const dread=clampEmotion052(
+   fear*.78+(100-safe)*.22
+  );
+
+  const will=clampEmotion052(
+   faith*.48+Math.max(love,dread)*.39+
+   safe*.08-anger*.10
+  );
+
+  const type=faith<25?"🌑 信仰薄弱":
+   dread>=55&&dread>love?"😨 畏懼型":
+   love>=55?"❤️ 愛戴型":
+   faith>=75?"✨ 虔誠型":"🙏 普通信奉";
+
+  return {love,dread,will,type,faith};
+ }

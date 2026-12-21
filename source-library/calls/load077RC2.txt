@@ -1,0 +1,20 @@
+Function: load077RC2
+File ID: load077RC2
+Kind: FunctionDeclaration
+Lines: 24768-24784
+Parent: startDivinity
+Bytes: 522
+Parts: 1
+
+Direct call names:
+.every
+.getItem
+.isArray
+.parse
+.slice
+count077RC2
+people077RC2
+
+Possible callers by name:
+anonymous_L25296
+toggle__2

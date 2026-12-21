@@ -1,0 +1,11 @@
+Function: anonymous_L9809
+File ID: anonymous_L9809
+Kind: ArrowFunctionExpression
+Lines: 9809-9810
+Parent: adultPromote056B
+Bytes: 41
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

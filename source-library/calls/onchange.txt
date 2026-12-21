@@ -1,0 +1,12 @@
+Function: onchange
+File ID: onchange
+Kind: ArrowFunctionExpression
+Lines: 9265-9270
+Parent: startDivinity
+Bytes: 171
+Parts: 1
+
+Direct call names:
+status050
+
+Possible callers by name:

@@ -1,0 +1,27 @@
+Function: stepFlight047
+File ID: stepFlight047
+Kind: FunctionDeclaration
+Lines: 6490-6553
+Parent: startDivinity
+Bytes: 1357
+Parts: 1
+
+Direct call names:
+.abs
+.addScaledVector
+.clone
+.copy
+.hypot
+.max
+.sin
+animateReaction047
+canPlace046
+clamp
+emotionFall052
+obstacleHit047
+particles
+settle047
+terrain
+
+Possible callers by name:
+updatePhysics047

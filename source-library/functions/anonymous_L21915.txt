@@ -1,0 +1,7 @@
+(p,i)=>{
+   dummy.position.set(p.x,p.y,p.z);
+   dummy.scale.set(p.sx,p.sy,p.sz);
+   dummy.rotation.set(0,i*.71,0);
+   dummy.updateMatrix();
+   mesh.setMatrixAt(i,dummy.matrix);
+  }

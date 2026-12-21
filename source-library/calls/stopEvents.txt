@@ -1,0 +1,13 @@
+Function: stopEvents
+File ID: stopEvents
+Kind: FunctionDeclaration
+Lines: 25707-25714
+Parent: runtime100B04
+Bytes: 287
+Parts: 1
+
+Direct call names:
+.addEventListener
+
+Possible callers by name:
+mount__3

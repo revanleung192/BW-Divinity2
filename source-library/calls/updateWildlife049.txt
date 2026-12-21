@@ -1,0 +1,14 @@
+Function: updateWildlife049
+File ID: updateWildlife049
+Kind: FunctionDeclaration
+Lines: 8103-8116
+Parent: startDivinity
+Bytes: 262
+Parts: 1
+
+Direct call names:
+updateWildAgent049
+updateWildPanel049
+
+Possible callers by name:
+animate

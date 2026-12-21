@@ -1,0 +1,25 @@
+Function: moveLeisure051G5
+File ID: moveLeisure051G5
+Kind: FunctionDeclaration
+Lines: 17560-17612
+Parent: startDivinity
+Bytes: 1062
+Parts: 1
+
+Direct call names:
+.abs
+.atan2
+.hypot
+.min
+.set
+.shift
+.some
+terrain
+walkable051A
+
+Possible callers by name:
+updateBuilder053B
+updateCarrier053A
+updateChat051G5
+updateSolo051G5
+updateVisit052D

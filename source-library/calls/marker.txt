@@ -1,0 +1,16 @@
+Function: marker
+File ID: marker
+Kind: FunctionDeclaration
+Lines: 4574-4588
+Parent: startDivinity
+Bytes: 180
+Parts: 1
+
+Direct call names:
+.arc
+.beginPath
+.fill
+.stroke
+
+Possible callers by name:
+drawMap

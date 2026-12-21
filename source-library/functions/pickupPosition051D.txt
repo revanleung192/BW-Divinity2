@@ -1,0 +1,19 @@
+function pickupPosition051D(store){
+  for(const d of [0,.65,1.2,1.8,2.4]){
+   for(const side of [0,.8,-.8,1.6,-1.6,2.4,-2.4]){
+    const x=store.pickupX+store.dx*d+store.dz*side;
+    const z=store.pickupZ+store.dz*d-store.dx*side;
+
+    if(!walkable051A(x,z,.24))continue;
+    if(insideFarm(x,z,.3))continue;
+    if(storage051D.sites.some(s=>s&&inStore051D({x,z},s)))continue;
+
+    if(looseCrops046.some(o=>
+     Number.isFinite(o.x)&&Math.hypot(o.x-x,o.z-z)<.68
+    ))continue;
+
+    return {x,z};
+   }
+  }
+  return null;
+ }

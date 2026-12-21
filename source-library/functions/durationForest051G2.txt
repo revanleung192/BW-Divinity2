@@ -1,0 +1,10 @@
+function durationForest051G2(x,z){
+  let d=20;
+
+  try{
+   const value=waterDistance(x,z);
+   if(Number.isFinite(value))d=value;
+  }catch(e){}
+
+  return (d<6?35:d<12?45:d<25?60:d<40?75:90)*60;
+ }

@@ -1,0 +1,15 @@
+Function: mean
+File ID: mean__3
+Kind: ArrowFunctionExpression
+Lines: 21540-21540
+Parent: overviewFaith052C
+Bytes: 22
+Parts: 1
+
+Direct call names:
+sum
+
+Possible callers by name:
+overviewFaith052C
+renderEmotions052
+uiOverview052A

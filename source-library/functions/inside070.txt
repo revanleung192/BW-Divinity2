@@ -1,0 +1,5 @@
+function inside070(x,z){
+ if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+ const c=center070(),dx=x-c.x,dz=z-c.z;
+ return Math.hypot(dx,dz)<=radiusAt071(Math.atan2(dz,dx))+.0001;
+}

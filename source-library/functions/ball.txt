@@ -1,0 +1,7 @@
+function ball(p,x,y,z,r,c){
+
+ return mesh(
+  new THREE.DodecahedronGeometry(r,0),
+  c,p,x,y,z
+ );
+}

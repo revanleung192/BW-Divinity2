@@ -1,0 +1,14 @@
+Function: hideConstructionMarker053C
+File ID: hideConstructionMarker053C
+Kind: FunctionDeclaration
+Lines: 29296-29310
+Parent: startDivinity
+Bytes: 283
+Parts: 1
+
+Direct call names:
+.warn
+drawMarker053
+
+Possible callers by name:
+finishHouse053C

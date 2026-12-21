@@ -1,0 +1,11 @@
+function entrance054E(home,c){
+  const offset=(seedLife054B(c.serial,122)-.5)*.62;
+
+  for(const side of [offset,0,.42,-.42,.80,-.80]){
+   const p=childPoint054E(home,home.angle+side,3.18);
+
+   if(childSafe054E(p.x,p.z))return p;
+  }
+
+  return null;
+ }

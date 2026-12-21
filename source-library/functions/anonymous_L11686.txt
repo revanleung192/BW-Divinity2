@@ -1,0 +1,2 @@
+o=>
+     !o.flower048&&Math.hypot(o.x-x,o.z-z)<.48

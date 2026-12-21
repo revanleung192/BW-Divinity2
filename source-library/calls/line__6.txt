@@ -1,0 +1,32 @@
+Function: line
+File ID: line__6
+Kind: FunctionDeclaration
+Lines: 18634-18647
+Parent: renderVillage051G6
+Bytes: 410
+Parts: 1
+
+Direct call names:
+.append
+.appendChild
+.createElement
+String
+
+Possible callers by name:
+anonymous_L19414
+mount__3
+overviewBuild053B
+overviewExpansion053
+overviewHousing053C
+overviewIndustry057
+overviewSacred052D
+overviewVillage058
+renderEmotions052
+renderForest051G2
+renderHome051G3
+renderLeisure051G5
+renderMeals051G4
+renderTimber051G1
+renderVillage051G6
+settlementOverview053D
+supplyOverview053A

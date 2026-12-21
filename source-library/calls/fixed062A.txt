@@ -1,0 +1,15 @@
+Function: fixed062A
+File ID: fixed062A
+Kind: FunctionDeclaration
+Lines: 28353-28360
+Parent: startDivinity
+Bytes: 188
+Parts: 1
+
+Direct call names:
+.traverse
+.updateMatrixWorld
+
+Possible callers by name:
+factory062A
+grave062A

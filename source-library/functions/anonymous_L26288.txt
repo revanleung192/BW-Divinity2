@@ -1,0 +1,11 @@
+()=>{
+     if(lockedBuild053B(0))return;
+if(!confirm("取消提前籌備？工地及運送中的材料將退回中央倉庫。"))return;
+
+     supply053A.early=false;
+
+     releaseSite053A(0);
+     drawMarker053(0);
+
+     renderLife051G();
+    }

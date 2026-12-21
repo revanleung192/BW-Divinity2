@@ -1,0 +1,17 @@
+function load077RC2(){
+ const w=workforce077RC2;
+ const p=people077RC2();
+ if(!p.length)return false;
+ w.targets=count077RC2(p);
+ try{
+  const saved=JSON.parse(localStorage.getItem(w.key)||"null");
+  if(saved&&saved.version===1&&Array.isArray(saved.targets)&&
+     saved.targets.length===6&&saved.targets.every(n=>
+      Number.isSafeInteger(n)&&n>=0&&n<=100000)){
+   w.targets=saved.targets.slice();
+   w.message="已讀取之前的目標配額；目前仍為自動模式";
+  }
+ }catch(e){}
+ w.ready=true;
+ return true;
+}

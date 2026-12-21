@@ -1,0 +1,20 @@
+Function: updateLife051G
+File ID: updateLife051G
+Kind: FunctionDeclaration
+Lines: 14095-14207
+Parent: startDivinity
+Bytes: 3293
+Parts: 1
+
+Direct call names:
+.forEach
+.isFinite
+.min
+.now
+.some
+lifeEntries051G
+renderLife051G
+syncLife051G
+
+Possible callers by name:
+animate

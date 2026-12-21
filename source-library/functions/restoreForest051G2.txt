@@ -1,0 +1,35 @@
+function restoreForest051G2(data){
+  validateForest051G2(data);
+
+  for(const r of forest051G2.records.values()){
+   if(r.decoration?.parent)r.decoration.parent.remove(r.decoration);
+  }
+
+  forest051G2.records.clear();
+  forest051G2.restored=data?.restored?.slice()||[0,0];
+  forest051G2.protection=data?.protection?.slice()||[false,false];
+  forest051G2.nextSearch=[0,0];
+  forest051G2.clock=0;
+  forest051G2.scan=0;
+  forest051G2.lastError="";
+
+  const saved=new Map((data?.trees||[]).map(r=>[r.key,r]));
+
+  syncForest051G2();
+
+  for(const [key,r] of forest051G2.records){
+   const old=saved.get(key);
+
+   if(old){
+    r.age=old.age;
+    r.progress=old.progress;
+    r.duration=old.duration;
+   }
+
+   const v=timber051G1.visuals.get(key);
+   const record=timber051G1.cut.get(key);
+   if(v&&record)decorateForest051G2(r,v,record);
+  }
+
+  calculateForest051G2();
+ }

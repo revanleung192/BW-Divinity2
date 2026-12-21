@@ -1,0 +1,11 @@
+function resetVillage058(){
+  resetInstant059();
+ for(let i=0;i<2;i++)removeRanch058(i);
+ village058.anchors=[null,null];
+ village058.nextFactory=[0,0];
+ village058.nextRanch=[0,0];
+ village058.errors=["",""];
+ village058.time=0;
+ village058.scan=0;
+ village058.turn=0;
+}

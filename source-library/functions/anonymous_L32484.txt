@@ -1,0 +1,2 @@
+c=>
+     c.name+"（"+childAge054E(c)+" 歲）"

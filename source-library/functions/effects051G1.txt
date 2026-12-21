@@ -1,0 +1,5 @@
+function effects051G1(x,y,z,color,n){
+  if(typeof particles==="function"){
+   try{particles(x,y,z,color,n)}catch(e){}
+  }
+ }

@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: uiMemories052A
+Parts: 2
+First: uiMemories052A.part001.txt
+Last: uiMemories052A.part002.txt
+Concatenate parts without inserting extra characters.

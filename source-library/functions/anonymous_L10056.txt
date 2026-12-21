@@ -1,0 +1,7 @@
+(s,i)=>{
+    const p=civ051.people[i];
+    p.tribe=s.tribe;p.job=s.job;
+    p.hunger=s.hunger;p.energy=s.energy;
+    p.lastMeal=s.lastMeal;
+    p.badge.material=badgeMaterials051[p.job];
+   }

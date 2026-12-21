@@ -1,0 +1,20 @@
+Function: legacyEvent054H
+File ID: legacyEvent054H
+Kind: FunctionDeclaration
+Lines: 32624-32640
+Parent: startDivinity
+Bytes: 320
+Parts: 1
+
+Direct call names:
+.push
+.shift
+.slice
+String
+getGeneration054B
+getLegacy054H
+notify
+
+Possible callers by name:
+checkMilestones054H
+moveIndependent054H

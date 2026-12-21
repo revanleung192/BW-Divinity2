@@ -1,0 +1,6 @@
+function actionButton050(text,style,func){
+  const b=document.createElement("button");
+  b.textContent=text;b.className=style||"";
+  b.onclick=func;
+  return b;
+ }

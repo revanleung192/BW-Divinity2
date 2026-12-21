@@ -1,0 +1,23 @@
+Function: startChat051G5
+File ID: startChat051G5
+Kind: FunctionDeclaration
+Lines: 17614-17667
+Parent: startDivinity
+Bytes: 1160
+Parts: 1
+
+Direct call names:
+.add
+.hypot
+.push
+.random
+.slice
+.sort
+.values
+leisureAvailable051G5
+planLeisure051G5
+score051G5
+startLeisure051G5
+
+Possible callers by name:
+chooseLeisure051G5

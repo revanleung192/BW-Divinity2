@@ -1,0 +1,24 @@
+Function: validateEconomy055C
+File ID: validateEconomy055C
+Kind: FunctionDeclaration
+Lines: 34583-34685
+Parent: startDivinity
+Bytes: 2819
+Parts: 1
+
+Direct call names:
+.add
+.every
+.get
+.has
+.includes
+.isArray
+.map
+fail
+integer
+number
+quotaValidate056A
+
+Possible callers by name:
+restoreEconomy055C
+validateCiv051

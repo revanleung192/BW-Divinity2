@@ -1,0 +1,14 @@
+Function: createNatureParticles048
+File ID: createNatureParticles048
+Kind: FunctionDeclaration
+Lines: 6915-6928
+Parent: startDivinity
+Bytes: 483
+Parts: 1
+
+Direct call names:
+.add
+.setAttribute
+
+Possible callers by name:
+startDivinity

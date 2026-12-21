@@ -1,0 +1,21 @@
+Function: processFood055C
+File ID: processFood055C
+Kind: FunctionDeclaration
+Lines: 33292-33338
+Parent: startDivinity
+Bytes: 965
+Parts: 1
+
+Direct call names:
+.floor
+.max
+.slice
+.sort
+childEconomy055C
+consumeMeal055C
+getEconomy055C
+lifeWorld054E
+mealSlots055C
+
+Possible callers by name:
+updateEconomy055C

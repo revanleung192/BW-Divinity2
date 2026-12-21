@@ -1,0 +1,25 @@
+Function: updateHand
+File ID: updateHand
+Kind: FunctionDeclaration
+Lines: 4152-4222
+Parent: startDivinity
+Bytes: 1969
+Parts: 1
+
+Direct call names:
+.copy
+.cos
+.exp
+.forEach
+.lerp
+.max
+.min
+.set
+.setHex
+.setScalar
+.sin
+clamp
+dist
+
+Possible callers by name:
+animate

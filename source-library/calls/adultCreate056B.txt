@@ -1,0 +1,24 @@
+Function: adultCreate056B
+File ID: adultCreate056B
+Kind: FunctionDeclaration
+Lines: 9711-9756
+Parent: startDivinity
+Bytes: 1497
+Parts: 1
+
+Direct call names:
+.add
+.clone
+.find
+.pop
+.push
+.remove
+Error
+adultState056B
+createVillager
+restoreAgent050
+tribeOf051
+
+Possible callers by name:
+adultPrepare056B
+adultPromote056B

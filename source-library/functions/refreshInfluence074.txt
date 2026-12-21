@@ -1,0 +1,12 @@
+function refreshInfluence074(){
+ try{
+  const entries=registeredHomes074();
+  if(!entries)return;
+  domain070.signature=null;
+  domain070.lastCheck=-Infinity;
+  recalculate071(homeKeys071());
+  domain070.dirty=true;
+ }catch(e){
+  console.warn("Settlement influence 074",e);
+ }
+}

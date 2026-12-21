@@ -1,0 +1,14 @@
+Function: effects051G1
+File ID: effects051G1
+Kind: FunctionDeclaration
+Lines: 14375-14379
+Parent: startDivinity
+Bytes: 124
+Parts: 1
+
+Direct call names:
+particles
+
+Possible callers by name:
+finishTimber051G1
+updateTimber051G1

@@ -1,0 +1,17 @@
+Function: restoreWitness052B
+File ID: restoreWitness052B
+Kind: FunctionDeclaration
+Lines: 20751-20777
+Parent: startDivinity
+Bytes: 603
+Parts: 1
+
+Direct call names:
+.clear
+.forEach
+.map
+trimWitness052B
+validateWitness052B
+
+Possible callers by name:
+restoreEmotions052

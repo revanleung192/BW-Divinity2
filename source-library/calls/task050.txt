@@ -1,0 +1,20 @@
+Function: task050
+File ID: task050
+Kind: FunctionDeclaration
+Lines: 9140-9150
+Parent: startDivinity
+Bytes: 194
+Parts: 1
+
+Direct call names:
+fn
+status050
+
+Possible callers by name:
+anonymous_L9189
+anonymous_L9197
+anonymous_L9206
+anonymous_L9220
+onchange__2
+onclick__5
+openMemory050

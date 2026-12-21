@@ -1,0 +1,12 @@
+Function: surplus
+File ID: surplus
+Kind: ArrowFunctionExpression
+Lines: 24908-24911
+Parent: apply077RC2
+Bytes: 75
+Parts: 1
+
+Direct call names:
+.indexOf
+
+Possible callers by name:

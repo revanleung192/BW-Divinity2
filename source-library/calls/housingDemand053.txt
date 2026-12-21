@@ -1,0 +1,22 @@
+Function: housingDemand053
+File ID: housingDemand053
+Kind: FunctionDeclaration
+Lines: 22924-22961
+Parent: startDivinity
+Bytes: 946
+Parts: 1
+
+Direct call names:
+.filter
+.max
+familyExtra054H
+
+Possible callers by name:
+draw077RC2
+familyPanel079
+housingOriginal079
+overviewExpansion053
+renderInfo091
+renderSettlement074
+reviewExpansion053
+stepScan053

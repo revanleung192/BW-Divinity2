@@ -1,0 +1,19 @@
+Function: updatePreview
+File ID: updatePreview
+Kind: FunctionDeclaration
+Lines: 24018-24027
+Parent: prepare
+Bytes: 512
+Parts: 1
+
+Direct call names:
+.atan2
+ground
+say
+showGhost
+validate
+villageCenter053
+
+Possible callers by name:
+anonymous_L24031
+anonymous_L24043

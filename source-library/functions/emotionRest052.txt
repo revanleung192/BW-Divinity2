@@ -1,0 +1,14 @@
+function emotionRest052(r,kind){
+  const e=emotion052.records.get(r.p);
+  if(!e)return;
+
+  if(kind==="walk"){
+   eventEmotion052(e,"walk","🚶 在村莊附近散步",
+    [r.trait===2?3:1,0,0,0,0,-.5,0,0],false,.5);
+  }
+
+  if(kind==="shade"){
+   eventEmotion052(e,"shade","🌳 在樹下乘涼",
+    [r.trait===5?5:2,-1,0,0,0,-1,1,0],false,.5);
+  }
+ }

@@ -1,0 +1,19 @@
+Function: checkMilestones054H
+File ID: checkMilestones054H
+Kind: FunctionDeclaration
+Lines: 32642-32690
+Parent: startDivinity
+Bytes: 951
+Parts: 1
+
+Direct call names:
+currentAge054B
+getGeneration054B
+getLegacy054H
+legacyEvent054H
+lifeName054B
+lifeRecord054B
+lifeWorld054E
+
+Possible callers by name:
+updateLegacy054H

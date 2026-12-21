@@ -1,0 +1,42 @@
+function growTrees048(dt){
+  for(let i=nature048.youngTrees.length-1;i>=0;i--){
+   const t=nature048.youngTrees[i];
+
+   if(grab046.held?.obstacle===t.obstacle||
+      force047.flight?.h?.obstacle===t.obstacle)continue;
+
+   if(!obstacles.includes(t.obstacle))continue;
+
+   const dx=t.obstacle.x-t.x;
+   const dz=t.obstacle.z-t.z;
+
+   if(Math.abs(dx)>.001||Math.abs(dz)>.001){
+    const y=terrain(t.obstacle.x,t.obstacle.z);
+    for(const part of t.parts){
+     part.original.elements[12]+=dx;
+     part.original.elements[13]+=y-t.ground;
+     part.original.elements[14]+=dz;
+    }
+    t.x=t.obstacle.x;
+    t.z=t.obstacle.z;
+    t.ground=y;
+   }
+
+   const wet=waterDistance(t.x,t.z)<12;
+   t.progress=Math.min(1,t.progress+dt/(wet?70:108));
+
+   const smooth=t.progress*t.progress*(3-2*t.progress);
+   const scale=.18+.82*smooth;
+
+   for(const part of t.parts){
+    part.batch.setMatrixAt(part.index,
+     treeGrowthMatrix048(part.original,t.ground,scale));
+    part.batch.instanceMatrix.needsUpdate=true;
+   }
+
+   if(t.progress>=1){
+    for(const part of t.parts)invalidate046(part.batch);
+    nature048.youngTrees.splice(i,1);
+   }
+  }
+ }

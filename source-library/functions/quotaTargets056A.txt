@@ -1,0 +1,4 @@
+function quotaTargets056A(target,n){
+  const total=target.reduce((a,b)=>a+b,0);
+  return [...target,Math.max(0,n-total)];
+}

@@ -1,0 +1,15 @@
+Function: disposeGhost
+File ID: disposeGhost
+Kind: FunctionDeclaration
+Lines: 23725-23730
+Parent: installDivineHousing090
+Bytes: 157
+Parts: 1
+
+Direct call names:
+.dispose
+.removeFromParent
+.traverse
+
+Possible callers by name:
+removeVisual

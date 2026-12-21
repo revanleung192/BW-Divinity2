@@ -1,0 +1,27 @@
+Function: load
+File ID: load
+Kind: FunctionDeclaration
+Lines: 4690-4794
+Parent: startDivinity
+Bytes: 2049
+Parts: 1
+
+Direct call names:
+.find
+.getItem
+.isArray
+.isFinite
+.max
+.parse
+.set
+.some
+.warn
+cellX
+cellZ
+clamp
+nearestCell
+refreshFarm
+terrain
+
+Possible callers by name:
+startDivinity

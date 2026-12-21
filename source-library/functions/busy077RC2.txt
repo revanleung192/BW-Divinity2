@@ -1,0 +1,27 @@
+function busy077RC2(p){
+ const a=p.agent;
+ if(!a||a.sleeping051G3||a.held||a.carried||
+    a.recovering||a.thrown||a.grabbed||p.held||
+    p.sleeping||p.eating||p.dead)return true;
+ if(a.path&&a.path.length)return true;
+ if(p.task||p.workTask||p.currentTask||p.carrying||
+    a.carrying||p.carry||a.carry)return true;
+ const keys=[p,a,p.id];
+ function has(m){
+  if(!m||typeof m.has!=="function")return false;
+  return keys.some(k=>k!=null&&m.has(k));
+ }
+ try{
+  if(has(labor051B.workers)||has(logistics051A.workers)||
+     has(supply053A.jobs)||has(build053B.jobs)||
+     has(industry051C.workers)||has(industry051C.jobs))
+   return true;
+ }catch(e){return true;}
+ const activity=String(p.activity||"");
+ if(!activity)return true;
+ if(!/等待|閒置|休息|短暫停留|自由活動|待命|沒有工作|散步/.test(activity))
+  return true;
+ if(/睡|進食|早餐|午餐|晚餐|搬運|運送|砍伐|伐木|採集|捕魚|施工|收割|祈禱/.test(activity))
+  return true;
+ return false;
+}

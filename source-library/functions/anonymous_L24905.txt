@@ -1,0 +1,3 @@
+(job,i)=>({
+  job,i,n:target[i]-counts[i]
+ })

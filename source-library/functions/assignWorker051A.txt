@@ -1,0 +1,57 @@
+function assignWorker051A(p){
+if(p?.agent?.construction053A)return;
+
+if(p?.agent?.leisure051G5)return;
+
+if(mealBusy051G4(p))return;
+
+if(lockHome051G3(p))return;
+
+  const a=p.agent;
+  const depot=logistics051A.depots[p.tribe];
+
+  if(a.grabbed046||a.recovering047)return;
+    if(!depot&&!labor051B.warehouses[p.tribe])return;
+  if(Number.isFinite(a.health)&&a.health<=0)return;
+  if(p.energy<20||p.hunger<18)return;
+
+  const h=hour051();
+  if(!((h>=7&&h<12)||(h>=13&&h<17)))return;
+
+  const list=looseCrops046.filter(item=>
+   isLooseFood051A(item)&&!unavailable051D(item)&&
+   !handBusyItem051A(item)&&
+   !logistics051A.claims.has(item)&&
+   owner051A(item)===p.tribe&&
+   (resourceDepot051B(p.tribe,item)&&
+     Math.hypot(
+      item.x-resourceDepot051B(p.tribe,item).x,
+      item.z-resourceDepot051B(p.tribe,item).z
+     )<(item.resource051C?48:30))&&
+   Math.hypot(item.x-a.x,item.z-a.z)<(item.resource051C?47:35)
+  );
+
+  list.sort((u,v)=>
+   Math.hypot(u.x-a.x,u.z-a.z)-Math.hypot(v.x-a.x,v.z-a.z)
+  );
+
+  for(const item of list.slice(0,3)){
+   if(logistics051A.routeBudget<=0)return;
+   logistics051A.routeBudget--;
+
+   const path=route051A(a,item,.92);
+   if(!path)continue;
+
+   logistics051A.claims.set(item,p);
+   logistics051A.workers.set(p,{
+    item,path,carry:false,
+    sourceX:item.x,sourceZ:item.z,
+    elapsed:0,step:0,waiting:0
+   });
+
+   a.path=[];
+   a.target=null;
+   a.wait=0;
+   return;
+  }
+ }

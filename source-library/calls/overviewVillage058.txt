@@ -1,0 +1,15 @@
+Function: overviewVillage058
+File ID: overviewVillage058
+Kind: FunctionDeclaration
+Lines: 27597-27616
+Parent: startDivinity
+Bytes: 919
+Parts: 1
+
+Direct call names:
+.filter
+line
+text
+
+Possible callers by name:
+overviewBuild053B

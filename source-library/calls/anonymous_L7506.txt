@@ -1,0 +1,12 @@
+Function: anonymous_L7506
+File ID: anonymous_L7506
+Kind: ArrowFunctionExpression
+Lines: 7506-7511
+Parent: animateWild049
+Bytes: 152
+Parts: 1
+
+Direct call names:
+.sin
+
+Possible callers by name:

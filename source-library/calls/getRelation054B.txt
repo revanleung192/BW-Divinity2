@@ -1,0 +1,18 @@
+Function: getRelation054B
+File ID: getRelation054B
+Kind: FunctionDeclaration
+Lines: 30447-30473
+Parent: startDivinity
+Bytes: 415
+Parts: 1
+
+Direct call names:
+.get
+.max
+.min
+.set
+getGeneration054B
+pairKey054B
+
+Possible callers by name:
+socialTick054B

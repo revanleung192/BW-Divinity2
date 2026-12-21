@@ -1,0 +1,17 @@
+Function: pickWild049
+File ID: pickWild049
+Kind: FunctionDeclaration
+Lines: 7941-7961
+Parent: startDivinity
+Bytes: 606
+Parts: 1
+
+Direct call names:
+.filter
+.intersectObject
+.intersectObjects
+.map
+prepareRay046
+
+Possible callers by name:
+pickAll046

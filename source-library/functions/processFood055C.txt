@@ -1,0 +1,47 @@
+function processFood055C(from,to){
+  if(to<=from)return;
+
+  const w=lifeWorld054E();
+  const e=getEconomy055C();
+
+  const children=w.children.slice().sort((a,b)=>{
+   const u=childEconomy055C(a,from);
+   const v=childEconomy055C(b,from);
+
+   return u.hunger-v.hunger||a.serial-b.serial;
+  });
+
+  const day=Math.floor(from/24);
+  const hours=[7,12,18];
+
+  for(const c of children){
+   const r=childEconomy055C(c,to);
+   const start=Math.max(from,r.lastTime,c.bornDay*24);
+
+   if(start>=to)continue;
+
+   if(r.day!==day){
+    r.day=day;
+    r.served=0;
+    r.missed=0;
+   }
+
+   const age=Math.max(0,Math.floor((day-c.bornDay)/30));
+   const slots=mealSlots055C(age);
+
+   let cursor=start;
+
+   for(const slot of slots){
+    const t=day*24+hours[slot];
+
+    if(t<=start||t>to)continue;
+
+    r.hunger=Math.max(0,r.hunger-(t-cursor)*1.25);
+    consumeMeal055C(c,r,day,slot,t);
+    cursor=t;
+   }
+
+   r.hunger=Math.max(0,r.hunger-(to-cursor)*1.25);
+   r.lastTime=to;
+  }
+ }

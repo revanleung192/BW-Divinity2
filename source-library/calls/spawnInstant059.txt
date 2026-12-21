@@ -1,0 +1,18 @@
+Function: spawnInstant059
+File ID: spawnInstant059
+Kind: FunctionDeclaration
+Lines: 27752-27777
+Parent: startDivinity
+Bytes: 844
+Parts: 1
+
+Direct call names:
+.now
+boot061
+setupFactory059
+setupRanch059
+worldReady059
+
+Possible callers by name:
+anonymous_L27853
+bootInstant059

@@ -1,0 +1,34 @@
+Function: refresh
+File ID: refresh__4
+Kind: FunctionDeclaration
+Lines: 25804-25848
+Parent: runtime100B04
+Bytes: 1981
+Parts: 1
+
+Direct call names:
+.forEach
+.isFinite
+.isInteger
+.max
+.min
+block
+stock
+transit
+warn
+
+Possible callers by name:
+anonymous_L25753__2
+anonymous_L25769
+mount
+mount__2
+onclick__12
+onclick__13
+refreshB05
+reset
+restore
+tick__2
+tick__3
+tick__4
+toggle__3
+writeB05

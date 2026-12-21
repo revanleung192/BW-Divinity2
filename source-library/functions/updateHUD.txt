@@ -1,0 +1,68 @@
+function updateHUD(){
+ updateFarmHUD();
+
+ $("mana").textContent=Math.floor(state.mana)+" / 100";
+
+ $("manaFill").style.width=state.mana+"%";
+
+ $("population").textContent=agents.filter(a=>a.type==="human").length;
+
+ $("treeCount").textContent=trunks.count;
+ $("rockCount").textContent=rocks.count;
+
+ $("food").textContent=Math.floor(state.food);
+
+ $("moral").textContent=
+  state.moral>20?"仁慈":
+  state.moral<-20?"邪惡":"中立";
+
+ $("beastState").textContent="目前："+mind.label;
+    $("beastMood").textContent="心情："+spiritMood();
+    $("beastLove").textContent="❤️ 親密度 "+Math.round(state.love)+"%";
+    $("beastEnergy").textContent="⚡ 精力 "+Math.round(mind.energy)+"%";
+    $("beastJoy").textContent="😊 快樂 "+Math.round(mind.happiness)+"%";
+    $("beastLonely").textContent="🥺 孤獨 "+Math.round(mind.loneliness)+"%";
+const hour=state.time%24;
+
+ $("time").textContent=
+ (hour>=6&&hour<19?"☀️ ":"🌙 ")+
+ "第 "+(Math.floor(state.time/24)+1)+" 日 "+
+ String(Math.floor(hour)).padStart(2,"0")+":"+
+ String(Math.floor(hour%1*60)).padStart(2,"0");
+
+ const v=villages.find(
+  v=>Math.hypot(focus.x-v.x,focus.z-v.z)<17
+ );
+
+ const y=terrain(focus.x,focus.z);
+
+ $("area").textContent=
+ v?v.name:
+ y<0?"海洋":
+ y<1.8?"海岸":
+ y>32?"雪山":
+ y>11?"高山":"艾瑟蘭平原";
+
+ if(state.showFPS){
+
+  $("debug").textContent=
+`DIVINITY 0.5.5c DEBUG
+
+FPS           ${fps}
+Draw Calls    ${renderer.info.render.calls}
+Triangles     ${renderer.info.render.triangles}
+Agents        ${agents.length}
+Obstacles     ${obstacles.length}
+Path Searches ${pathSearches}
+Collision     ${collisionChecks}
+Beast X       ${beast.x.toFixed(1)}
+Beast Z       ${beast.z.toFixed(1)}
+Camera X      ${focus.x.toFixed(1)}
+Camera Z      ${focus.z.toFixed(1)}
+
+F4: Collision View`;
+ }
+
+ pathSearches=0;
+ collisionChecks=0;
+}

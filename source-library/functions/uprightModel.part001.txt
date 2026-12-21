@@ -1,0 +1,135 @@
+function uprightModel(THREE,g){
+ const geo=new THREE.DodecahedronGeometry(1,0);
+ const cone=new THREE.ConeGeometry(1,1,7);
+ const oct=new THREE.OctahedronGeometry(1);
+ const mats=new Map();
+ const fur=0x788fa8,light=0xb4c9da,dark=0x405571;
+ const white=0xe0eef5,black=0x172636;
+
+ function mat(c){
+  if(c&&c.isMaterial)return c;
+  if(!mats.has(c)){
+   mats.set(c,new THREE.MeshStandardMaterial({
+    color:c,flatShading:true,roughness:.86
+   }));
+  }
+  return mats.get(c);
+ }
+
+ function node(p,x=0,y=0,z=0){
+  const q=new THREE.Group();
+  q.position.set(x,y,z);
+  p.add(q);return q;
+ }
+
+ function shape(p,geometry,x,y,z,w,h,d,c){
+  const o=new THREE.Mesh(geometry,mat(c));
+  o.position.set(x,y,z);
+  o.scale.set(w,h,d);
+  o.castShadow=true;
+  o.receiveShadow=true;
+  p.add(o);return o;
+ }
+
+ function ball(p,x,y,z,w,h,d,c){
+  return shape(p,geo,x,y,z,w,h,d,c);
+ }
+
+ const glow=new THREE.MeshStandardMaterial({
+  color:0x9defff,emissive:0x218ecf,
+  emissiveIntensity:1.6,flatShading:true
+ });
+
+ const visual=node(g);
+ const body=node(visual,0,1.35,0);
+
+ ball(body,0,.58,0,.66,.91,.47,fur);
+ ball(body,0,.97,0,.82,.64,.54,fur);
+ ball(body,0,.76,.3,.59,.78,.34,white);
+ ball(body,0,.27,.17,.46,.49,.36,light);
+ ball(body,0,.03,0,.57,.4,.43,dark);
+ ball(body,0,1.36,0,.55,.48,.46,light);
+
+ for(const side of [-1,1]){
+  ball(body,side*.65,1.06,0,.38,.39,.41,fur);
+  const tuft=shape(body,cone,side*.41,1,.31,.27,.83,.25,light);
+  tuft.rotation.z=Math.PI+side*.28;
+  const mane=shape(body,cone,side*.61,1.27,-.13,.28,.72,.27,dark);
+  mane.rotation.z=-side*.79;
+ }
+
+ const chestGem=shape(body,oct,0,1.04,.635,.145,.21,.089,glow);
+ const head=node(body,0,1.55,.08);
+
+ ball(head,0,.29,.04,.62,.62,.63,fur);
+ ball(head,0,.49,-.09,.55,.47,.53,dark);
+ ball(head,0,.12,.19,.58,.39,.46,light);
+
+ const ears=[],eyes=[];
+ for(const side of [-1,1]){
+  const ear=node(head,side*.376,.65,-.09);
+  ears.push(ear);
+  const outer=shape(ear,cone,0,.29,0,.269,.79,.23,dark);
+  outer.rotation.z=-side*.17;
+  const inner=shape(ear,cone,0,.26,.11,.155,.53,.13,0xb78f96);
+  inner.rotation.z=-side*.17;
+  const cheek=shape(head,cone,side*.48,.068,.085,.25,.62,.25,white);
+  cheek.rotation.z=Math.PI-side*.5;
+  ball(head,side*.25,.34,.54,.15,.12,.1,black);
+  const eye=ball(head,side*.25,.34,.602,.083,.088,.066,glow);
+  eyes.push(eye);
+  ball(head,side*.25,.35,.65,.029,.051,.026,black);
+  const brow=ball(head,side*.255,.49,.47,.185,.06,.11,light);
+  brow.rotation.z=side*.15;
+ }
+
+ ball(head,0,.13,.59,.335,.25,.48,light);
+ ball(head,0,.06,.75,.3,.175,.33,white);
+ ball(head,0,.16,.99,.22,.135,.15,black);
+ const jaw=node(head,0,.02,.37);
+ ball(jaw,0,-.036,.35,.25,.119,.33,black);
+ ball(jaw,0,-.1,.315,.265,.105,.35,white);
+ const gem=shape(head,oct,0,.58,.45,.113,.17,.088,glow);
+
+ const arms=[],elbows=[],hands=[],legs=[],knees=[],feet=[];
+ for(const side of [-1,1]){
+  const arm=node(body,side*.77,1.11,0);
+  arms.push(arm);
+  ball(arm,0,-.26,0,.274,.45,.29,fur);
+  const elbow=node(arm,0,-.56,0);
+  elbows.push(elbow);
+  ball(elbow,0,-.235,.04,.219,.405,.234,light);
+
+  const hand=node(elbow,0,-.57,.08);
+  hands.push(hand);
+  ball(hand,0,-.065,.01,.215,.237,.19,dark);
+  for(let n=-1;n<=1;n++){
+   ball(hand,n*.101,-.198,.08,.075,.134,.081,white);
+  }
+  ball(hand,-side*.16,-.053,.14,.09,.143,.1,light);
+
+  const leg=node(visual,side*.314,1.37,0);
+  legs.push(leg);
+  ball(leg,0,-.31,0,.31,.465,.335,fur);
+  const knee=node(leg,0,-.665,.015);
+  knees.push(knee);
+  ball(knee,0,-.244,0,.215,.37,.232,light);
+  const foot=node(knee,0,-.553,.085);
+  feet.push(foot);
+  ball(foot,0,-.015,.065,.264,.176,.375,dark);
+  for(let n=-1;n<=1;n++){
+   ball(foot,n*.13,-.036,.286,.107,.104,.145,white);
+  }
+ }
+
+ const tail=node(body,0,.13,-.37);
+ const tailParts=[];
+ let parent=tail;
+ for(let n=0;n<5;n++){
+  const part=node(parent,0,0,n?-.31:0);
+  const s=[.2,.26,.31,.267,.19][n];
+  ball(part,0,0,-.18,s,s*.94,.34,n===4?white:n===3?light:fur);
+  tailParts.push(part);
+  parent=part;
+ }
+ return {visual,body,head,ears,eyes,jaw,gem,ches

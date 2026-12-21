@@ -1,0 +1,56 @@
+function publishWitness052B(record,kind,delta){
+  if(!record||!Object.hasOwn(witnessDefs052B,kind))return;
+
+  const subject=record.p;
+  if(!subject?.agent?.g)return;
+
+  try{
+   trimWitness052B();
+
+   const def=witnessDefs052B[kind];
+
+   const scale=kind==="heal"?
+    Math.min(1,Math.abs(delta[3]||0)/24):
+    kind==="thunder"?
+    Math.min(1,Math.abs(delta[1]||0)/32):
+    Math.min(1,Math.max(.2,Math.abs(delta[1]||0)/33));
+
+   if(scale<=0)return;
+
+   const e={
+    id:witness052B.next++,
+    kind,
+    subject:subject.id,
+    at:emotion052.clock,
+    scale
+   };
+
+   witness052B.events.push(e);
+   trimWitness052B();
+
+   witnessRecord052B(subject).known.set(e.id,{hops:0});
+
+   const pos=new THREE.Vector3();
+   const other=new THREE.Vector3();
+
+   subject.agent.g.getWorldPosition(pos);
+
+   for(const p of civ051.people){
+    if(p===subject||!awakeWitness052B(p))continue;
+
+    p.agent.g.getWorldPosition(other);
+    const distance=pos.distanceTo(other);
+
+    if(distance>def.radius)continue;
+
+    if(!lineWitness052B(p,subject))continue;
+
+    const attenuation=1-.38*distance/def.radius;
+
+    receiveWitness052B(p,e,0,null,attenuation);
+   }
+  }catch(err){
+   witness052B.error=String(err.message||err);
+   console.warn("Witness event",err);
+  }
+ }

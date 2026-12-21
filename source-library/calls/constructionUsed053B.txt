@@ -1,0 +1,17 @@
+Function: constructionUsed053B
+File ID: constructionUsed053B
+Kind: FunctionDeclaration
+Lines: 26684-26686
+Parent: startDivinity
+Bytes: 97
+Parts: 1
+
+Direct call names:
+constructionProgress053B
+materialUse053B
+
+Possible callers by name:
+overviewBuild053B
+refreshFactory057
+refreshSupplyVisual053A
+wfAdvanceBuild

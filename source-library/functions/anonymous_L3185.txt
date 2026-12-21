@@ -1,0 +1,14 @@
+(p,i)=>{
+
+ const b=document.createElement("button");
+
+ b.innerHTML=`
+  <b>${p[0]}</b>
+  ${i+1} ${p[1]}
+  <small>${p[2]?"◆ "+p[2]:"互動"}</small>
+ `;
+
+ b.onclick=()=>selectPower(i);
+
+ $("tools").appendChild(b);
+}

@@ -1,0 +1,29 @@
+function renderEco072(){
+  const b=eco072.beast;
+  const lines=[
+   "DIVINITY · 0.7.2",
+   "自然生態初始化診斷",
+   "─────────────────",
+   "樹木："+eco072.trees+" / "+eco072.limits.treeTarget072,
+   "岩石："+eco072.rocks+" / "+eco072.limits.rockTarget072,
+   "草叢："+eco072.grass+" / "+eco072.limits.grassTarget072,
+   "瀑布："+eco072.falls+" / 2",
+   "自然資源生成："+eco072.generationMs.toFixed(0)+" ms",
+   "─────────────────"
+  ];
+  const own072=villages.findIndex(v=>v.faction==="player");
+  const ownResources072=eco072.starter[own072];
+  if(ownResources072){
+   lines.push("曙光村落初期木材："+ownResources072.trees);
+   
+  }
+  if(b)lines.push("神獸出生距離："+b.distance.toFixed(1));
+  lines.push("─────────────────");
+  for(const k of Object.keys(eco072.wildlife)){
+   lines.push((labels072[k]||k)+"："+eco072.wildlife[k]+
+    " / "+eco072.requested[k]);
+  }
+  lines.push("─────────────────");
+  lines.push("開局生成記錄 · F8 關閉");
+  ecoPanel072.textContent=lines.join("\n");
+ }

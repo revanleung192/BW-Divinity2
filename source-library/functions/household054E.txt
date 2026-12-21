@@ -1,0 +1,6 @@
+function household054E(mother,father){
+  const a=homeRecord051G3(mother)?.house;
+  const b=homeRecord051G3(father)?.house;
+
+  return a&&a===b?a:null;
+ }

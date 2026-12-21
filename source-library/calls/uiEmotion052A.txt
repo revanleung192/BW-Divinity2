@@ -1,0 +1,20 @@
+Function: uiEmotion052A
+File ID: uiEmotion052A
+Kind: FunctionDeclaration
+Lines: 20023-20049
+Parent: startDivinity
+Bytes: 948
+Parts: 1
+
+Direct call names:
+.append
+.appendChild
+moodEmotion052
+opinionEmotion052
+uiLine052A
+uiMeter052A
+uiNode052A
+uiSection052A
+
+Possible callers by name:
+renderLife051G

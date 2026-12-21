@@ -1,0 +1,16 @@
+function guardianSpawn052D(){
+  const t=sacred052D.temple;
+  if(!t)return null;
+
+  for(let radius=5;radius<=17;radius+=1.4){
+   for(let i=0;i<24;i++){
+    const angle=i*Math.PI/12+.35;
+    const x=t.x+Math.sin(angle)*radius;
+    const z=t.z+Math.cos(angle)*radius;
+
+    if(guardianClear052D(x,z))return {x,z};
+   }
+  }
+
+  return null;
+ }

@@ -1,0 +1,21 @@
+Function: node
+File ID: node
+Kind: FunctionDeclaration
+Lines: 2113-2118
+Parent: buildModelSystem
+Bytes: 110
+Parts: 1
+
+Direct call names:
+.add
+.set
+
+Possible callers by name:
+button__2
+create
+divider
+human
+line__10
+mount__3
+uprightModel
+wolf

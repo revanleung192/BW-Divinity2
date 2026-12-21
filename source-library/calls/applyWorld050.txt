@@ -1,0 +1,37 @@
+Function: applyWorld050
+File ID: applyWorld050
+Kind: FunctionDeclaration
+Lines: 8760-8896
+Parent: startDivinity
+Bytes: 3569
+Parts: 1
+
+Direct call names:
+.computeBoundingSphere
+.entries
+.filter
+.forEach
+.getElementById
+.keys
+.map
+.push
+.querySelectorAll
+.set
+.shift
+adultPrepare056B
+applyNumeric050
+applyWorldScale049A
+drawMap
+navigation046
+rebuildGrabIndex046
+removeObstacle046
+restoreAgent050
+restoreCiv051
+restoreLoose050
+restoreObstacle046
+updateHUD
+validateWorld050
+
+Possible callers by name:
+adultPromote056B
+loadWorld050

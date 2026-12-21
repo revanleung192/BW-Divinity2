@@ -1,0 +1,18 @@
+Function: reactionAllowed052A
+File ID: reactionAllowed052A
+Kind: FunctionDeclaration
+Lines: 19574-19597
+Parent: startDivinity
+Bytes: 626
+Parts: 1
+
+Direct call names:
+.get
+.isFinite
+hasTask051G3
+homeRecord051G3
+mealRecord051G4
+
+Possible callers by name:
+beginReaction052A
+updateInfluence052A

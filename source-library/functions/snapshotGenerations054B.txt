@@ -1,0 +1,21 @@
+function snapshotGenerations054B(){
+  initializeLife054B();
+
+  const g=getGeneration054B();
+
+  if(!g.ready)return undefined;
+
+  return {
+   version:1,
+   day:g.day,
+   nextFamily:g.nextFamily,
+   people:Array.from(g.people.values()).map(p=>({
+    ...p,events:p.events.map(e=>({...e}))
+   })),
+   relations:Array.from(g.relations.values()).map(r=>{
+    const {heartCooldown,...record}=r;
+    return record;
+   }),
+   history:g.history.map(e=>({...e}))
+  };
+ }

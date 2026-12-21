@@ -1,0 +1,4 @@
+tribe=>{
+      const r=e.ledger055E?.[tribe];
+      return ledgerValid055E(r)?ledgerCopy055E(r):null;
+    }

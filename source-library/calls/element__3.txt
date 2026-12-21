@@ -1,0 +1,18 @@
+Function: element
+File ID: element__3
+Kind: FunctionDeclaration
+Lines: 32916-32921
+Parent: overviewLegacy054H
+Bytes: 171
+Parts: 1
+
+Direct call names:
+.createElement
+
+Possible callers by name:
+info
+info__2
+info__3
+section__6
+section__7
+section__8

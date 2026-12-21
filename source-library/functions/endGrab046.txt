@@ -1,0 +1,95 @@
+function endGrab046(cancel=false,e=null,landing047=null){
+if(grab046.held?.type==="wildlife049"){
+     const wildHeld049=grab046.held;
+     if(e){
+      updatePointer(e);
+      prepareRay046(e);
+     }else{
+      prepareRay046();
+     }
+     const target049=landing047||hitGround046();
+     finishWild049(wildHeld049,target049,cancel);
+     return;
+    }
+
+  const h=grab046.held;
+  if(!h)return;
+
+  if(e){
+   updatePointer(e);
+   prepareRay046(e);
+  }else{
+   prepareRay046();
+  }
+
+  const point=landing047||hitGround046();
+  const valid=!cancel&&canPlace046(h,point);
+  const x=valid?point.x:h.x;
+  const z=valid?point.z:h.z;
+  const y=terrain(x,z);
+
+  if(h.type==="human"){
+   const a=h.agent;
+   a.x=x;a.z=z;
+   a.g.position.set(x,y,z);
+   a.grabbed046=false;
+emotionRelease052(h,valid,cancel);
+   a.wait=.65;
+   a.stuck=0;
+   a.progressAnchor=null;
+   a.animation?.sync();
+  }else if(h.type==="crop"){
+   if(valid){
+    h.proxy.position.set(x,y+.05,z);
+    looseCrops046.push({
+     g:h.proxy,x,z,label:"農作物"
+    });
+markGift052A(looseCrops046[looseCrops046.length-1]);
+   }else{
+    h.farm.picked046.delete(h.cropIndex);
+    for(const p of h.parts){
+     p.batch.setMatrixAt(p.index,p.matrix);
+     p.batch.instanceMatrix.needsUpdate=true;
+    }
+    h.proxy.children.forEach(o=>o.material.dispose());
+    scene.remove(h.proxy);
+   }
+  }else if(h.type==="looseCrop"){
+   h.proxy.position.set(x,y+.05,z);
+   h.loose.x=x;h.loose.z=z;
+if(valid&&!cancel)markGift052A(h.loose);
+else influence052A.gifts.delete(h.loose);
+  }else{
+   for(const p of h.parts){
+    const m=p.matrix.clone();
+    m.elements[12]+=x-h.x;
+    m.elements[13]+=y-h.originalY;
+    m.elements[14]+=z-h.z;
+    p.batch.setMatrixAt(p.index,m);
+    invalidate046(p.batch);
+   }
+   scene.remove(h.proxy);
+   if(h.obstacle){
+    restoreObstacle046(h.obstacle,x,z);
+    navigation046();
+   }
+   rebuildGrabIndex046();
+  }
+
+  grab046.held=null;
+  grab046.hover=null;
+  grabInfo046.style.display="none";
+  const id=grab046.pointerId;
+  grab046.pointerId=null;
+
+  if(id!==null&&canvas.hasPointerCapture(id)){
+   canvas.releasePointerCapture(id);
+  }
+
+  if(valid){
+   notify("🖐️ 已放下"+h.label);
+  }else{
+   notify(cancel?"已取消搬運，物件返回原位":
+    "無法在此放下，物件已返回原位");
+  }
+ }

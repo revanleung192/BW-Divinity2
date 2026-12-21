@@ -1,0 +1,13 @@
+Function: anonymous_L9423
+File ID: anonymous_L9423
+Kind: ArrowFunctionExpression
+Lines: 9423-9441
+Parent: startDivinity
+Bytes: 369
+Parts: 1
+
+Direct call names:
+.push
+tribeOf051
+
+Possible callers by name:

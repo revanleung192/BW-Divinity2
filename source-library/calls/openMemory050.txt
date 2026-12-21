@@ -1,0 +1,16 @@
+Function: openMemory050
+File ID: openMemory050
+Kind: FunctionDeclaration
+Lines: 9241-9256
+Parent: startDivinity
+Bytes: 376
+Parts: 1
+
+Direct call names:
+el050
+notify
+safeWorld050
+task050
+
+Possible callers by name:
+anonymous_L9310

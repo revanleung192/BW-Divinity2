@@ -1,0 +1,20 @@
+Function: warehouseSite051B
+File ID: warehouseSite051B
+Kind: FunctionDeclaration
+Lines: 11695-11727
+Parent: startDivinity
+Bytes: 789
+Parts: 1
+
+Direct call names:
+.abs
+.cos
+.sin
+.some
+bridgeNear048
+insideFarm
+terrain
+walkable051A
+
+Possible callers by name:
+createWarehouse051B

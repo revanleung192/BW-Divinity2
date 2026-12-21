@@ -1,0 +1,11 @@
+Function: constructor
+File ID: constructor
+Kind: FunctionExpression
+Lines: 1805-1805
+Parent: startDivinity
+Bytes: 16
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

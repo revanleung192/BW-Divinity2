@@ -1,0 +1,8 @@
+function section(parent,title){
+   const div=document.createElement("div");
+
+   div.style.cssText="border-top:1px solid #a9c39b44;margin:14px 0 9px;padding-top:10px;color:#ecd6a4;font-weight:bold;font-size:14px";
+
+   div.textContent=title;
+   parent.appendChild(div);
+  }

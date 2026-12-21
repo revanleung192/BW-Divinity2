@@ -1,0 +1,67 @@
+Function: animate
+File ID: animate
+Kind: FunctionDeclaration
+Lines: 5117-5273
+Parent: startDivinity
+Bytes: 2742
+Parts: 1
+
+Direct call names:
+.copy
+.cos
+.max
+.min
+.render
+.round
+.setScalar
+.sin
+.update
+clamp
+drawMap
+getGround
+manaRate052D
+moveCamera
+requestAnimationFrame
+save
+updateAgent
+updateBuild053B
+updateCivilization051
+updateDebugPath
+updateEconomy055C
+updateEmotions052
+updateEnvironment
+updateExpansion053
+updateFaith052C
+updateFarms
+updateForest051G2
+updateGenerations054B
+updateGrab046
+updateGrowth051E
+updateHUD
+updateHand
+updateHome051G3
+updateHousing053C
+updateIndustry051C
+updateInfluence052A
+updateLabor051B
+updateLegacy054H
+updateLeisure051G5
+updateLife051G
+updateLogistics051A
+updateMeals051G4
+updateMemory050
+updateNature048
+updateNewLife054E
+updateParticles
+updatePhysics047
+updateSacred052D
+updateSettlement053D
+updateSpirit
+updateStore051D
+updateSupply053A
+updateTimber051G1
+updateVillage051G6
+updateWildlife049
+
+Possible callers by name:
+simulate

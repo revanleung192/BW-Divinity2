@@ -1,0 +1,7 @@
+function warn(e){
+  const message=String(e.message||e);
+  if(message!==lastError){
+   lastError=message;
+   console.warn('DIVINITY B04',e);
+  }
+ }

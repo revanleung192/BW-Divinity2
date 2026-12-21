@@ -1,0 +1,51 @@
+function adaptivePanel055D(root,fold,info,s,e){
+  const t=trend055D(0);
+  const rows=scores055D(0,s);
+  const list=Array.from(e.temporary.values()).filter(r=>r.tribe===0);
+  const capacity=limit055D(s.people.length);
+  const signed=value=>value===null?"資料不足":
+    (value>0?"+":"")+value.toFixed(2)+"／日";
+
+  const trends=fold("📈 經濟趨勢及預測","trend055D");
+  info(trends,
+    "近 3 日糧食平均："+signed(t.food3)+
+    "\n近 7 日糧食平均："+signed(t.food7)+
+    "\n近 3 日木材平均："+signed(t.wood3)+
+    ""
+  );
+
+  const delta=t.food3;
+  let forecast="需要至少 3 日完整結餘。";
+  if(s.resources.food<=0&&s.daily>0){
+    forecast="目前糧食已耗盡。";
+  }else if(delta!==null){
+    forecast=delta<0?
+      "按近期淨消耗估算：約 "+
+      (s.resources.food/-delta).toFixed(1)+" 日後耗盡。":
+      "近期糧食淨變化非負，暫無下降趨勢。";
+  }
+  info(trends,forecast,"#e9c68d");
+  info(trends,"估算以每日淨變化為基礎，包含生產及消耗，不保證未來收成。","#93b4b9");
+  root.appendChild(trends);
+
+  const decisions=fold("🧠 文明自主決策","decisions055D");
+  info(decisions,"目前建議政策："+policy055D(s)+
+    "\n管理模式："+(e.enabled[0]?"自主調配":"手動管理")+
+    "\n正式工作名冊："+s.people.length+" 人"+
+    "\n臨時支援："+list.length+" / "+capacity+
+    "\n普通村民："+s.citizens+" 人"
+  );
+
+  for(const row of rows){
+    info(decisions,
+      jobs051[row.job].name+" · 需求 "+row.score+" / 100"+
+      "\n原因："+row.reason,
+      row.score>=90?"#f0aa82":"#d7dba1"
+    );
+  }
+  if(!rows.length)info(decisions,"目前沒有額外支援需求。");
+  if(!e.enabled[0])info(decisions,"目前只提供建議，不會自動新增調配。","#b5c9d6");
+  else if(s.citizens===0&&rows.length)
+    info(decisions,"普通村民不足，暫時未能增加支援人手。","#efae80");
+  root.appendChild(decisions);
+}

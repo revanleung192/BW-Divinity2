@@ -1,0 +1,111 @@
+
+ const selectLife051G=document.getElementById("lifeSelect051G");
+ const summaryLife051G=document.getElementById("lifeSummary051G");
+ const detailsLife051G=document.getElementById("lifeDetails051G");
+
+ function lineLife051G(parent,label,value){
+  const row=document.createElement("div");
+  row.style.cssText="display:flex;justify-content:space-between;gap:8px;margin:5px 0";
+  const a=document.createElement("span");
+  const b=document.createElement("span");
+  a.textContent=label;b.textContent=String(value);
+  b.style.color="#e7d8a6";
+  row.append(a,b);parent.appendChild(row);
+ }
+
+ function renderOriginalLife052A(){
+  const entries=lifeEntries051G();
+  const table=new Map(life051G.people.map(p=>[p.key,p]));
+  const own=entries.filter(e=>e.tribe===0&&table.has(e.key));
+
+  summaryLife051G.replaceChildren();
+  detailsLife051G.replaceChildren();
+
+  if(!own.length){
+   summaryLife051G.textContent="正在等待我方文明資料。";
+   return;
+  }
+
+  if(selectLife051G.options.length!==own.length){
+   selectLife051G.replaceChildren();
+
+   own.forEach((entry,i)=>{
+    const option=document.createElement("option");
+    option.value=String(i);
+    const p=entry.p;
+    const name=typeof p.name==="string"&&p.name.trim()?
+     p.name:"村民 "+String(entry.local+1).padStart(2,"0");
+    option.textContent=name;
+    selectLife051G.appendChild(option);
+   });
+  }
+
+  life051G.selected=Math.max(0,
+   Math.min(own.length-1,life051G.selected));
+  selectLife051G.value=String(life051G.selected);
+
+  const records=own.map(e=>table.get(e.key));
+  const average=records.reduce((a,r)=>a+r.energy,0)/records.length;
+
+  lineLife051G(summaryLife051G,"👥 我方人口",own.length+" 人");
+  lineLife051G(summaryLife051G,"🚶 移動中",
+   records.filter(r=>r.moving).length+" 人");
+  lineLife051G(summaryLife051G,"⚡ 平均精力",average.toFixed(1)+"%");
+  lineLife051G(summaryLife051G,"💤 疲倦",
+   records.filter(r=>r.energy<30).length+" 人");
+
+  const entry=own[life051G.selected];
+  const p=table.get(entry.key);
+  const source=entry.p;
+  const divider=document.createElement("div");
+  divider.style.cssText="margin:14px 0;border-top:1px solid #aac39b33";
+  detailsLife051G.appendChild(divider);
+
+  lineLife051G(detailsLife051G,"目前活動",p.mode);
+
+  const job=typeof source.job==="string"?
+   source.job:typeof source.jobName==="string"?source.jobName:null;
+
+  if(job)lineLife051G(detailsLife051G,"職業",job);
+
+  lineLife051G(detailsLife051G,"⚡ 活動精力",p.energy.toFixed(1)+"%");
+
+  const track=document.createElement("div");
+  track.style.cssText="height:7px;background:#071c14;border-radius:6px;overflow:hidden;margin:6px 0 12px";
+  const fill=document.createElement("div");
+  fill.style.cssText="height:100%;width:"+p.energy+"%;background:"+
+   (p.energy<25?"#e38e71":"#a4d188");
+  track.appendChild(fill);detailsLife051G.appendChild(track);
+
+  lineLife051G(detailsLife051G,"累積移動時間",timeLife051G(p.active));
+  lineLife051G(detailsLife051G,"靜止恢復時間",timeLife051G(p.resting));
+  lineLife051G(detailsLife051G,"移動距離",p.distance.toFixed(1));
+
+  const fields=[
+   ["health","❤️ 原有健康"],
+   ["hunger","🍞 原有飢餓值"],
+   ["happiness","😊 原有快樂"]
+  ];
+
+  for(const [field,label] of fields){
+   const n=source[field];
+   if(Number.isFinite(n)){
+    lineLife051G(detailsLife051G,label,n.toFixed(1));
+   }
+  }
+
+  const title=document.createElement("div");
+  title.style.cssText="margin-top:14px;color:#ebd6a3;font-weight:bold";
+  title.textContent="📖 最近活動紀錄";
+  detailsLife051G.appendChild(title);
+
+  for(const item of p.history.slice(0,5)){
+   const line=document.createElement("div");
+   line.style.cssText="font-size:11px;color:#b5cdb8;margin-top:5px";
+   line.textContent=timeLife051G(item.at)+"　"+item.text;
+   detailsLife051G.appendChild(line);
+  }
+  if(!p.history.length){
+   const empty=document.createElement("small");
+   empty.textContent="尚未記錄活動變化。";
+   detailsLife051G.appendChild

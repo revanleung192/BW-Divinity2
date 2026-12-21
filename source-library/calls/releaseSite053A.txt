@@ -1,0 +1,20 @@
+Function: releaseSite053A
+File ID: releaseSite053A
+Kind: FunctionDeclaration
+Lines: 24552-24573
+Parent: startDivinity
+Bytes: 413
+Parts: 1
+
+Direct call names:
+.from
+cancelSupply053A
+destroyBuild053B
+lockedBuild053B
+refreshStore051D
+removeSupplyVisual053A
+
+Possible callers by name:
+anonymous_L26288
+dispatch
+syncSupplySite053A

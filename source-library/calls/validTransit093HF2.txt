@@ -1,0 +1,14 @@
+Function: validTransit093HF2
+File ID: validTransit093HF2
+Kind: FunctionDeclaration
+Lines: 24518-24523
+Parent: startDivinity
+Bytes: 221
+Parts: 1
+
+Direct call names:
+.isArray
+.isSafeInteger
+
+Possible callers by name:
+validateSupply053A

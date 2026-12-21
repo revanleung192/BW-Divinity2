@@ -1,0 +1,60 @@
+function assignBuilder053B(tribe){
+ const site=supply053A.sites[tribe];
+ if(!site||!activeSupply053A(tribe)||site.wood<12){
+  build053B.status[tribe]="等待建築材料";return;
+ }
+ const pr=createBuild053B(site);
+ if(pr.completed){
+  build053B.status[tribe]="住宅施工完成，正在安全登記";return;
+ }
+ const crew=Array.from(build053B.jobs.values())
+  .filter(j=>j.tribe===tribe&&j.site===site);
+ if(crew.length>=5)return;
+ const population=civ051.people.filter(p=>
+  p.tribe===tribe&&isBuilder053B(p));
+ if(!population.length){
+  build053B.status[tribe]="文明目前沒有建築工";return;
+ }
+ const available=population.filter(p=>
+  !build053B.jobs.has(p)&&eligibleBuilder053B(p)
+ ).sort((a,b)=>
+  Math.hypot(a.agent.x-site.x,a.agent.z-site.z)-
+  Math.hypot(b.agent.x-site.x,b.agent.z-site.z));
+ if(!available.length){
+  if(!crew.length)build053B.status[tribe]="等待建築工或工作時段";
+  return;
+ }
+ let attempts=0,added=0;
+ for(const p of available){
+  if(attempts>=12||added>=3||crew.length>=5)break;
+  const a=p.agent;
+  for(const offset of [.48,-.48,1.57,-1.57,Math.PI,2.35,-2.35,0]){
+   const angle=site.angle+offset;
+   const target={
+    x:site.x+Math.sin(angle)*2.85,
+    z:site.z+Math.cos(angle)*2.85
+   };
+   if(!walkable051A(target.x,target.z,.38))continue;
+   if(crew.some(j=>Math.hypot(j.target.x-target.x,
+    j.target.z-target.z)<1.65))continue;
+   if(agents.some(b=>b!==a&&!b.grabbed046&&!b.sleeping051G3&&
+    Math.hypot(b.x-target.x,b.z-target.z)<.85))continue;
+   if(attempts>=12)break;
+   attempts++;
+   const path=route051A(a,target,.62);
+   if(!path)continue;
+   const job={p,tribe,site,target,path,
+    phase:"walk",age:0,blocked:0,swing:0,hammer:null};
+   build053B.jobs.set(p,job);
+   crew.push(job);added++;
+   a.construction053A=true;
+   a.builder053B=job;
+   a.path=[];a.target=null;a.wait=0;
+   p.activity="前往住宅工地";
+   break;
+  }
+ }
+ if(!crew.length)build053B.status[tribe]="等待可行走的施工位置";
+ else if(!crew.some(j=>j.phase==="work"))
+  build053B.status[tribe]="建築工正前往工地";
+}

@@ -1,0 +1,51 @@
+function render(){
+    const list=quotaPeople056A();
+    const n=list.length;
+    const counts=quotaCounts056A(list);
+    const total=draft.reduce((a,b)=>a+b,0);
+    const remaining=n-total;
+    const target=quotaTargets056A(draft,n);
+    const plan=quotaPlan056A(counts,target);
+    values[0].textContent=n;
+    values[1].textContent=total;
+    values[2].textContent=remaining<0?
+      "缺 "+(-remaining):String(remaining);
+    values[2].style.color=remaining<0?"#f0a77c":"#afdfb1";
+    mode.textContent=q.active?"👑 玩家指定職業人數":
+      e.enabled[0]?"🧠 原有自主經濟":"👤 未啟用固定配置";
+    bar.replaceChildren();
+    for(let i=0;i<8;i++){
+      const count=target[i];
+      if(count){
+        const segment=el("div");
+        const color="#"+jobs051[i].color.toString(16).padStart(6,"0");
+        segment.style.cssText="flex:"+count+";background:"+color;
+        segment.title=jobs051[i].name+"："+count;
+        bar.appendChild(segment);
+      }
+      entries[i].actual.textContent=counts[i];
+      entries[i].actual.style.color=counts[i]<target[i]?
+        "#f0b588":counts[i]>target[i]?"#a7c8e5":"#a8dbad";
+    }
+    entries[7].controls.textContent="自動："+target[7]+" 人";
+    const pending=plan.excess.reduce((a,b)=>a+b.count,0);
+    const h=hour051();
+    const lines=[
+      "按目前草稿需轉職："+pending+" 人",
+      "已完成職業轉換："+q.changes+" 次"
+    ];
+    if(remaining<0)lines.push("預留未來職業空缺："+(-remaining)+" 人");
+    if(h<7||h>=18)lines.push("目前非轉職時段，等待日間工作時間。");
+    if(q.active&&draft.some((v,i)=>v!==q.target[i]))
+      lines.push("目前為未確認的配置草稿。");
+    if(q.error)lines.push("轉職提示："+q.error);
+    summary.textContent=lines.join("\n");
+    const warnings=[];
+    if(draft[0]+draft[3]===0)
+      warnings.push("⚠ 未安排農夫或漁夫，請留意糧食供應。");
+    if(draft[4]===0)
+      warnings.push("⚠ 未安排搬運工，部分物資可能無法入庫。");
+    if(draft[5]===0)
+      warnings.push("⚠ 未安排建築工，住宅施工可能停頓。");
+    message.textContent=warnings.join("\n");
+  }

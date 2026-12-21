@@ -1,0 +1,7 @@
+(input,i)=>{
+     const k=keys[i];
+     if(!k)return;
+     input.value=animalRatios049A[k];
+     const label=input.parentElement.querySelector("strong");
+     if(label)label.textContent=animalRatios049A[k]+"%";
+    }

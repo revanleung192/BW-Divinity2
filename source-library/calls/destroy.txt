@@ -1,0 +1,14 @@
+Function: destroy
+File ID: destroy
+Kind: FunctionExpression
+Lines: 6187-6192
+Parent: makeReactionRig047
+Bytes: 118
+Parts: 1
+
+Direct call names:
+.dispose
+.forEach
+.remove
+
+Possible callers by name:

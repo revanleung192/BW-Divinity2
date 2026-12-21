@@ -1,0 +1,15 @@
+function updateNaturePanel048(){
+  const trees=obstacles.filter(o=>o.type==="tree").length;
+  const hour=state.time%24;
+  panel048.innerHTML=
+   '<strong style="color:#eed6a0;font-size:15px">🌿 自然世界</strong>'+
+   '<div>🌲 樹木總數：'+trees+'</div>'+
+   '<div>🌱 成長中：'+nature048.youngTrees.length+'</div>'+
+   '<div>🌳 自然繁殖：'+nature048.totalBorn+'</div>'+
+   '<div>🌷 野花：'+nature048.flowers.length+'</div>'+
+   '<div>🌉 木橋：'+nature048.bridges.length+'</div>'+
+   '<div>🌊 瀑布：'+nature048.waterfalls.length+'</div>'+
+   '<div>✨ 螢火蟲：'+
+   (hour>=19||hour<5?"活動中":"等待夜晚")+'</div>'+
+   '<div style="color:#91b8a3;margin-top:7px">N 關閉自然資訊</div>';
+ }

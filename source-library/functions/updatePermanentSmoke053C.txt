@@ -1,0 +1,26 @@
+function updatePermanentSmoke053C(dt){
+  for(const entry of housing053C.entries){
+   const e=entry.effect;
+   const h=entry.h;
+
+   if(!e||!h)continue;
+
+   if(h.nativeResidential053D===true){
+    for(const item of e.smoke)item.m.visible=false;
+    continue;
+   }
+
+   const count=h.residents.filter(r=>
+    r.inside&&r.house===h
+   ).length;
+
+   const target=count?Math.min(1,.76+count*.06):0;
+
+   e.intensity+=(target-e.intensity)*
+    (1-Math.exp(-dt*1.4));
+
+   if(e.intensity<.002)e.intensity=0;
+
+   updatePuffs051G6A(e,housing053C.clock);
+  }
+ }

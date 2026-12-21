@@ -1,0 +1,42 @@
+function updateExpansion053(dt){
+ try{getDivineHousing090().tick()}catch(e){if(!updateExpansion053.error090){updateExpansion053.error090=true;console.error('DIVINITY 090 integration',e)}}
+
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0)return;
+
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+
+  if(!home051G3.ready||
+     home051G3.records.size!==civ051.people.length)return;
+
+  expansion053.clock+=Math.min(dt,.2);
+  expansion053.timer+=Math.min(dt,.2);
+
+  if(expansion053.timer<.075)return;
+
+  expansion053.timer=0;
+
+  const tribe=expansion053.turn;
+  expansion053.turn=1-tribe;
+
+  try{
+   if(expansion053.scans[tribe]){
+    stepScan053(tribe);
+   }else if(expansion053.clock>=expansion053.next[tribe]){
+    reviewExpansion053(tribe);
+   }
+
+   expansion053.errors[tribe]="";
+
+  }catch(e){
+   const message=String(e.message||e);
+
+   if(expansion053.errors[tribe]!==message){
+    console.warn("Civilization expansion",e);
+   }
+
+   expansion053.errors[tribe]=message;
+   expansion053.scans[tribe]=null;
+   expansion053.next[tribe]=expansion053.clock+20;
+  }
+ }

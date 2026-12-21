@@ -1,0 +1,3 @@
+h=>
+        Math.hypot(h.x+Math.sin(h.angle)*3.5-p.x,
+                   h.z+Math.cos(h.angle)*3.5-p.z)<1.9

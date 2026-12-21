@@ -1,0 +1,152 @@
+value/60)).padStart(2,"0")+":"+
+   String(value%60).padStart(2,"0");
+ }
+
+ function renderForest051G2(){
+  const body=document.getElementById("timberBody051G1");
+  if(!body)return;
+
+  const s=forest051G2.stats[0];
+  if(!s)return;
+
+  const divider=document.createElement("div");
+  divider.style.cssText="border-top:1px solid #a7c69644;margin:15px 0 10px";
+  body.appendChild(divider);
+
+  const title=document.createElement("div");
+  title.textContent="🌱 附近森林生命";
+  title.style.cssText="color:#eed8a6;font-weight:bold;font-size:15px;margin-bottom:8px";
+  body.appendChild(title);
+
+  function line(label,value){
+   const row=document.createElement("div");
+   row.style.cssText="display:flex;justify-content:space-between;gap:8px;margin:5px 0";
+   const a=document.createElement("span");
+   const b=document.createElement("span");
+   a.textContent=label;b.textContent=String(value);
+   b.style.color="#e6d7a7";
+   row.append(a,b);body.appendChild(row);
+  }
+
+  line("🌲 成年樹木",s.mature+" 棵");
+  line("🌳 青年樹木",s.juvenile+" 棵");
+  line("🌿 幼樹",s.young+s.oldYoung+" 棵");
+  line("🌱 新生樹苗",s.sapling+" 棵");
+  line("🪵 腐化樹樁",s.stumps+" 個");
+
+  const ratio=s.total?s.ratio*100:0;
+
+  line("成熟森林比例",s.total?ratio.toFixed(1)+"%":"—");
+
+  const bar=document.createElement("div");
+  bar.style.cssText="height:7px;border-radius:8px;background:#071b13;overflow:hidden;margin:7px 0 10px";
+  const fill=document.createElement("div");
+  fill.style.cssText="height:100%;width:"+ratio+"%;background:"+
+   (ratio<30?"#dc8974":ratio<55?"#ddbe76":"#99ce82");
+
+  bar.appendChild(fill);body.appendChild(bar);
+
+  const mode=forest051G2.protection[0]?"🔴 森林保護期":
+   s.total<4?"⚪ 樣本不足":
+   s.ratio<.4?"🟠 限制砍伐":
+   s.ratio<.6?"🟡 減少砍伐":"🟢 正常伐木";
+
+  line("保護狀態",mode);
+  line("已完成再生",forest051G2.restored[0]+" 棵");
+  line("下一棵發芽",durationText051G2(s.germination));
+  line("下一棵成年",durationText051G2(s.next));
+
+  if(forest051G2.lastError){
+   const warning=document.createElement("div");
+   warning.style.color="#f0af8d";
+   warning.textContent="森林更新提示："+forest051G2.lastError;
+   body.appendChild(warning);
+  }
+ }
+
+ function updateForest051G2(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0)return;
+
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const step=Math.min(.25,dt);
+  forest051G2.clock+=step;
+  forest051G2.scan+=step;
+
+  if(forest051G2.scan<.5)return;
+
+  const delta=forest051G2.scan;
+  forest051G2.scan=0;
+
+  try{
+   syncForest051G2();
+
+   for(const [key,r] of Array.from(forest051G2.records)){
+    const v=timber051G1.visuals.get(key);
+    const data=timber051G1.cut.get(key);
+
+    if(!v||!data||busyTree051G1(v.o))continue;
+
+    let remaining=delta;
+
+    if(r.age<1800){
+     const d=Math.min(1800-r.age,remaining);
+     r.age+=d;
+     remaining-=d;
+    }
+
+    if(r.age>=1800){
+     r.progress=Math.min(1,r.progress+remaining/r.duration);
+    }
+
+    decorateForest051G2(r,v,data);
+
+    if(r.progress>=1){
+     finishForest051G2(key,data,r,v);
+    }
+   }
+
+   forest051G2.hud+=delta;
+
+   if(forest051G2.hud>=5||!forest051G2.initialized){
+    forest051G2.hud=0;
+    calculateForest051G2();
+    forest051G2.initialized=true;
+   }
+
+  }catch(e){
+   forest051G2.lastError=String(e.message||e);
+   console.warn("Living Forest update",e);
+  }
+ }
+
+ syncForest051G2();
+ calculateForest051G2();
+ forest051G2.initialized=true;
+
+
+// DIVINITY_HOME_SLEEP_051G3
+
+ const home051G3={
+  houses:[],
+  records:new Map(),
+  peopleByAgent:new Map(),
+  ready:false,
+  timer:0,
+  lightTimer:0,
+  error:"",
+  routeCursor:0
+ };
+
+ function homeKey051G3(x,z){
+  return Math.round(x*1000)+":"+Math.round(z*1000);
+ }
+
+ function homeHour051G3(h){
+  const n=((h%24)+24)%24;
+  return String(Math.floor(n)).padStart(2,"0")+":"+
+   String(Math.floor(n%1*60)).padStart(2,"0");
+ }
+
+ function registerHo

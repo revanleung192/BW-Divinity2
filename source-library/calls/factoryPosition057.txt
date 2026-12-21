@@ -1,0 +1,18 @@
+Function: factoryPosition057
+File ID: factoryPosition057
+Kind: FunctionDeclaration
+Lines: 26883-26891
+Parent: startDivinity
+Bytes: 243
+Parts: 1
+
+Direct call names:
+.set
+.warn
+String
+plot061
+
+Possible callers by name:
+permanentFactory058
+setupFactory059
+updateIndustry057

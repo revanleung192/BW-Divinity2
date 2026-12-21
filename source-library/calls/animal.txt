@@ -1,0 +1,17 @@
+Function: animal
+File ID: animal
+Kind: FunctionDeclaration
+Lines: 27308-27369
+Parent: createRanch058
+Bytes: 1867
+Parts: 1
+
+Direct call names:
+.add
+.push
+.set
+box
+ground
+
+Possible callers by name:
+createRanch058

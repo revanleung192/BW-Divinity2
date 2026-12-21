@@ -1,0 +1,6 @@
+function modelHeight049A(g){
+  g.updateWorldMatrix(true,true);
+  const bounds=new THREE.Box3().setFromObject(g,true);
+  const height=bounds.max.y-bounds.min.y;
+  return Number.isFinite(height)&&height>.001?height:0;
+ }

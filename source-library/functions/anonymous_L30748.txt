@@ -1,0 +1,5 @@
+()=>{
+      const x=clone(emotions);
+      x.faith052C=clone(faith);
+      validateEmotions052(x,roster,roster);
+    }

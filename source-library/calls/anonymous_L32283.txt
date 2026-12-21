@@ -1,0 +1,12 @@
+Function: anonymous_L32283
+File ID: anonymous_L32283
+Kind: ArrowFunctionExpression
+Lines: 32283-32283
+Parent: validateNewLife054E
+Bytes: 28
+Parts: 1
+
+Direct call names:
+.max
+
+Possible callers by name:

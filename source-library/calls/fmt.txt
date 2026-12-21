@@ -1,0 +1,19 @@
+Function: fmt
+File ID: fmt
+Kind: ArrowFunctionExpression
+Lines: 33500-33501
+Parent: ledgerPanel055E
+Bytes: 61
+Parts: 1
+
+Direct call names:
+.isFinite
+.toFixed
+Number
+String
+
+Possible callers by name:
+ledgerPanel055E
+meter
+showLedger
+sign

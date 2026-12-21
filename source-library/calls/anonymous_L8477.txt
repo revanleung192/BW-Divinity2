@@ -1,0 +1,11 @@
+Function: anonymous_L8477
+File ID: anonymous_L8477
+Kind: ArrowFunctionExpression
+Lines: 8477-8479
+Parent: captureWorld050
+Bytes: 45
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

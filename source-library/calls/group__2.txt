@@ -1,0 +1,20 @@
+Function: group
+File ID: group__2
+Kind: FunctionDeclaration
+Lines: 22040-22045
+Parent: buildGecko052D
+Bytes: 111
+Parts: 1
+
+Direct call names:
+.add
+.set
+
+Possible callers by name:
+buildGecko052D
+createFarm
+createGodHand
+createVillager
+createWolf
+house
+temple

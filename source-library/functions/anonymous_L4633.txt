@@ -1,0 +1,9 @@
+e=>{
+
+ const rect=map.getBoundingClientRect();
+
+ const x=(e.clientX-rect.left)/rect.width*W-HW;
+ const z=(e.clientY-rect.top)/rect.height*H-HH;
+
+ visit(x,z,Math.min(distance,85));
+}

@@ -1,0 +1,22 @@
+Function: makeFactory057
+File ID: makeFactory057
+Kind: FunctionDeclaration
+Lines: 26893-27017
+Parent: startDivinity
+Bytes: 3456
+Parts: 1
+
+Direct call names:
+.add
+.floor
+.push
+.set
+.sin
+box
+part
+
+Possible callers by name:
+factory062A
+permanentFactory058
+setupFactory059
+updateIndustry057

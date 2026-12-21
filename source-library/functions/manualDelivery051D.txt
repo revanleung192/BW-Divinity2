@@ -1,0 +1,32 @@
+function manualDelivery051D(){
+  if(grab046.held||force047.flight)return;
+
+  for(let i=looseCrops046.length-1;i>=0;i--){
+   const item=looseCrops046[i];
+
+   if(!isLooseFood051A(item)||
+      handBusyItem051A(item)||
+      logistics051A.claims.has(item))continue;
+
+   for(let tribe=0;tribe<2;tribe++){
+    const store=storage051D.sites[tribe];
+
+    if(!store||!inStore051D(item,store))continue;
+
+    const foodBeforeInfluence052A=Number(state.food);
+const ok=deliver051A(item,tribe);
+if(ok)deliveredGift052A(item,tribe,store,foodBeforeInfluence052A);
+
+    if(ok){
+     if(tribe===0){
+      notify("🏛️ "+resourceText051C(item)+
+       " 已存入中央倉庫，"+deliveryText051C(item));
+     }else{
+      notify("已向另一個部族交付資源");
+     }
+     refreshStore051D();
+    }
+    break;
+   }
+  }
+ }

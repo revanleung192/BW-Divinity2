@@ -1,0 +1,14 @@
+function residentAvailable053C(r){
+  const a=r.p?.agent;
+
+  if(!a||r.inside||r.hold||
+     r.mode!=="day"||
+     a.grabbed046||a.recovering047||
+     a.sleeping051G3||
+     a.construction053A||
+     a.praying052C||
+     a.reaction052A)return false;
+
+  return !unavailable051G3(a)&&
+   !hasTask051G3(r.p);
+ }

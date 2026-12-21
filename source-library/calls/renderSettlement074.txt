@@ -1,0 +1,25 @@
+Function: renderSettlement074
+File ID: renderSettlement074
+Kind: FunctionDeclaration
+Lines: 23408-23461
+Parent: startDivinity
+Bytes: 2014
+Parts: 1
+
+Direct call names:
+.filter
+.from
+.getElementById
+.hypot
+.join
+.push
+.toFixed
+.values
+constructionProgress053B
+housingDemand053
+registeredHomes074
+scanRadius074
+villageCenter053
+
+Possible callers by name:
+showSettlement074

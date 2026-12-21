@@ -1,0 +1,26 @@
+function moodEmotion052(r){
+  const p=r.p,a=p.agent;
+  const [joy,fear,trust,thanks,anger,sad,safe]=r.values;
+
+  if(a.health<=0)return "失去活動能力";
+  if(a.grabbed046)return "😨 突然受驚";
+  if(a.recovering047)return "😵 跌倒恢復";
+  if(homeRecord051G3(p)?.inside)return "💤 熟睡";
+  if(fear>=80)return "😱 驚恐";
+  if(anger>=72)return "😡 憤怒";
+  if(fear>=55)return "😨 害怕";
+  if(p.hunger<20)return "🍞 飢餓";
+  if(p.energy<15)return "😴 疲倦";
+  if(sad>=58)return "😢 難過";
+  if(safe<30)return "😟 不安";
+
+  const social=leisure051G5.records.get(p)?.social??60;
+
+  if(social<20)return "😔 孤單";
+  if(thanks>=65&&trust>=50)return "🙏 感激";
+  if(joy>=85&&safe>=60)return "😄 非常開心";
+  if(joy>=70)return "😊 開心";
+  if(joy>=55)return "🙂 滿足";
+
+  return "😐 平靜";
+ }

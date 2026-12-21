@@ -1,0 +1,41 @@
+function measure047(e){
+  if(!grab046.held||state.paused||force047.flight)return;
+  const now=performance.now();
+  const x=e.clientX,z=e.clientY;
+
+  if(force047.last){
+   const dt=(now-force047.last.time)/1000;
+   if(dt>.003&&dt<.15){
+    const dx=x-force047.last.x;
+    const dz=z-force047.last.z;
+    if(Math.hypot(dx,dz)>.18){
+     const pixelsPerSecond=Math.hypot(dx,dz)/dt;
+     const norm=Math.max(1,Math.hypot(dx,dz));
+
+     const right=new THREE.Vector3()
+      .setFromMatrixColumn(camera.matrixWorld,0);
+     const forward=new THREE.Vector3();
+     camera.getWorldDirection(forward);
+     forward.y=0;
+     if(forward.lengthSq()<.00001){
+      forward.set(-Math.sin(yaw),0,-Math.cos(yaw));
+     }
+     forward.normalize();
+     right.y=0;right.normalize();
+
+     const direction=right.multiplyScalar(dx/norm)
+      .addScaledVector(forward,-dz/norm).normalize();
+
+     const factor=1-Math.exp(-35*dt);
+     const normalized=clamp(
+      (pixelsPerSecond/Math.max(innerHeight,540)-.14)/1.45,0,1
+     );
+
+     force047.vx+=(direction.x*normalized-force047.vx)*factor;
+     force047.vz+=(direction.z*normalized-force047.vz)*factor;
+     force047.lastMove=now;
+    }
+   }
+  }
+  force047.last={x,z,time:now};
+ }

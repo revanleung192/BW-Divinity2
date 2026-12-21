@@ -1,0 +1,134 @@
+ad,0,.06,.75,.3,.175,.33,white);
+ ball(head,0,.16,.99,.22,.135,.15,black);
+ const jaw=node(head,0,.02,.37);
+ ball(jaw,0,-.036,.35,.25,.119,.33,black);
+ ball(jaw,0,-.1,.315,.265,.105,.35,white);
+ const gem=shape(head,oct,0,.58,.45,.113,.17,.088,glow);
+
+ const arms=[],elbows=[],hands=[],legs=[],knees=[],feet=[];
+ for(const side of [-1,1]){
+  const arm=node(body,side*.77,1.11,0);
+  arms.push(arm);
+  ball(arm,0,-.26,0,.274,.45,.29,fur);
+  const elbow=node(arm,0,-.56,0);
+  elbows.push(elbow);
+  ball(elbow,0,-.235,.04,.219,.405,.234,light);
+
+  const hand=node(elbow,0,-.57,.08);
+  hands.push(hand);
+  ball(hand,0,-.065,.01,.215,.237,.19,dark);
+  for(let n=-1;n<=1;n++){
+   ball(hand,n*.101,-.198,.08,.075,.134,.081,white);
+  }
+  ball(hand,-side*.16,-.053,.14,.09,.143,.1,light);
+
+  const leg=node(visual,side*.314,1.37,0);
+  legs.push(leg);
+  ball(leg,0,-.31,0,.31,.465,.335,fur);
+  const knee=node(leg,0,-.665,.015);
+  knees.push(knee);
+  ball(knee,0,-.244,0,.215,.37,.232,light);
+  const foot=node(knee,0,-.553,.085);
+  feet.push(foot);
+  ball(foot,0,-.015,.065,.264,.176,.375,dark);
+  for(let n=-1;n<=1;n++){
+   ball(foot,n*.13,-.036,.286,.107,.104,.145,white);
+  }
+ }
+
+ const tail=node(body,0,.13,-.37);
+ const tailParts=[];
+ let parent=tail;
+ for(let n=0;n<5;n++){
+  const part=node(parent,0,0,n?-.31:0);
+  const s=[.2,.26,.31,.267,.19][n];
+  ball(part,0,0,-.18,s,s*.94,.34,n===4?white:n===3?light:fur);
+  tailParts.push(part);
+  parent=part;
+ }
+ return {visual,body,head,ears,eyes,jaw,gem,chestGem,glow,
+  arms,elbows,hands,legs,knees,feet,tail,tailParts};
+}
+class AwakeningMotion{
+ constructor(a){
+  this.a=a;
+  this.t=0;this.phase=0;this.speed=0;
+  this.happy=0;
+  this.pose={rest:0,howl:0,stretch:0,alert:0,observe:0};
+  this.sync();
+ }
+
+ sync(){
+  this.lastX=this.a.x;this.lastZ=this.a.z;this.speed=0;
+ }
+
+ playHappy(){this.happy=1.8}
+
+ update(dt){
+  if(!Number.isFinite(dt)||dt<=0)return;
+  const a=this.a;
+  const t=this.t+=dt;
+  const k=1-Math.exp(-8*dt);
+  const v=Math.min(8,Math.hypot(
+   a.x-this.lastX,a.z-this.lastZ
+  )/dt);
+  this.lastX=a.x;this.lastZ=a.z;
+  this.speed+=(v-this.speed)*k;
+
+  const move=Math.min(1,this.speed/.8);
+  const run=Math.min(1,this.speed/4.4);
+  this.phase+=dt*(5+run*4.4);
+  const p=this.phase;
+  const action=a.mind?.action||"explore";
+  for(const key of Object.keys(this.pose)){
+   this.pose[key]+=((action===key?1:0)-this.pose[key])*k;
+  }
+
+  const {rest,howl,stretch,alert,observe}=this.pose;
+  this.happy=Math.max(0,this.happy-dt);
+  const joy=Math.min(1,this.happy*3);
+  const breath=Math.sin(t*2.1);
+  const swing=Math.sin(p)*move;
+
+  a.visual.position.y=
+   Math.abs(Math.sin(this.happy*Math.PI*2))*.31*joy+
+   Math.abs(Math.sin(p))*.064*move;
+
+  a.body.position.y=1.35-.59*rest+.023*breath;
+  a.body.scale.y=1+breath*.016;
+  a.body.rotation.x=.078*move-.119*howl-.09*stretch+.11*rest;
+  a.body.rotation.z=swing*.038;
+  a.body.rotation.y=-swing*.09;
+
+  a.head.rotation.y=Math.sin(t*.75)*(.15+.27*observe)*(1-move)*(1-howl);
+  a.head.rotation.x=-.92*howl+.19*rest+.034*breath-.09*alert;
+  a.head.rotation.z=Math.sin(t*.9)*.035+.15*joy;
+  a.jaw.rotation.x=.4*howl+.12*joy+.047*run;
+  a.gem.rotation.y=t*.64;
+  a.glow.emissiveIntensity=1.3+.27*Math.sin(t*2.5)+howl*2+joy;
+
+  const blink=Math.pow(Math.max(0,Math.cos(t*1.65)),118);
+  a.eyes.forEach(e=>{
+   e.scale.y=.088*(1-.9*blink)*(1-.56*rest);
+  });
+
+  a.ears.forEach((ear,i)=>{
+   const sign=i===0?-1:1;
+   ear.rotation.x=.12*Math.sin(t*1.3+i)-.29*alert+.27*rest;
+   ear.rotation.z=sign*(.075*Math.sin(t*2+i)+.22*joy);
+  });
+
+  a.tail.rotation.x=-.54+.32*move+.32*joy+.42*rest;
+  a.tail.rotation.y=Math.sin(t*(3.3+joy*6))*(.31+.58*joy+.1*move);
+  a.tailParts.forEach((q,i)=>{
+   q.rotation.x=.07+.037*Math.sin(t*2-i*.5);
+   q.rotation.y=.054*Math.sin(t*3-i*.57);
+  });
+
+  for(let i=0;i<2;i++){
+   const sign=i===0?-1:1;
+   const step=swing*sign;
+   const lift=Math.max(0,Math.cos(p)*sign)*move;
+   a.legs[i].position.y=1.37-.59*rest;
+   a.legs[i].rotation.x=step*(.36+.23*run)-1.32*rest;
+   a.

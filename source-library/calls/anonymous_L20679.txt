@@ -1,0 +1,14 @@
+Function: anonymous_L20679
+File ID: anonymous_L20679
+Kind: ArrowFunctionExpression
+Lines: 20679-20693
+Parent: saveWitness052B
+Bytes: 262
+Parts: 1
+
+Direct call names:
+.from
+.map
+witnessRecord052B
+
+Possible callers by name:

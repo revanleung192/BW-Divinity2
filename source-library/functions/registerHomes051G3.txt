@@ -1,0 +1,51 @@
+function registerHomes051G3(){
+  home051G3.houses=[];
+
+  for(const raw of house.registered051G3||[]){
+   if(!raw.g||!Number.isFinite(raw.x)||
+      !Number.isFinite(raw.z)||!Number.isFinite(raw.angle))continue;
+
+   const distances=villages051.slice(0,2).map(v=>
+    Math.hypot(v.x-raw.x,v.z-raw.z)
+   );
+
+   const tribe=distances[0]<=distances[1]?0:1;
+   const windows=[];
+
+   raw.g.traverse(o=>{
+    if(!o.isMesh||!o.material||
+       Array.isArray(o.material)||!o.material.color)return;
+
+    const q=o.position;
+
+    if(Math.abs(Math.abs(q.x)-.85)<.03&&
+       Math.abs(q.y-1.09)<.03&&
+       Math.abs(q.z-1.15)<.03){
+     const material=o.material.clone();
+     o.material=material;
+
+     windows.push({
+      mesh:o,
+      material,
+      original:material.color.clone(),
+      emissive:material.emissive?.clone()||null,
+      intensity:Number.isFinite(material.emissiveIntensity)?
+       material.emissiveIntensity:1
+     });
+    }
+   });
+
+   const index=home051G3.houses.filter(h=>h.tribe===tribe).length;
+
+   home051G3.houses.push({
+    ...raw,
+    tribe,
+    key:homeKey051G3(raw.x,raw.z),
+    number:index+1,
+    capacity:4,
+    residents:[],
+    windows,
+    inside:0
+   });
+  }
+ }

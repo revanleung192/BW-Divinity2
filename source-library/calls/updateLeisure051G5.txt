@@ -1,0 +1,34 @@
+Function: updateLeisure051G5
+File ID: updateLeisure051G5
+Kind: FunctionDeclaration
+Lines: 17963-18058
+Parent: startDivinity
+Bytes: 2469
+Parts: 1
+
+Direct call names:
+.delete
+.floor
+.from
+.get
+.isFinite
+.max
+.min
+.random
+.some
+.values
+.warn
+Number
+String
+cancelLeisure051G5
+chooseLeisure051G5
+hour051
+leisureAvailable051G5
+leisureHours051G5
+stopSession051G5
+syncLeisure051G5
+updateChat051G5
+updateSolo051G5
+
+Possible callers by name:
+animate

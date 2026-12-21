@@ -1,0 +1,5 @@
+function fallback(){
+  stopTimer();
+  if(document.hidden&&!bg.failed)
+   bg.timer=setInterval(pulse,250);
+ }

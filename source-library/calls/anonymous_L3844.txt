@@ -1,0 +1,14 @@
+Function: anonymous_L3844
+File ID: anonymous_L3844
+Kind: ArrowFunctionExpression
+Lines: 3844-3848
+Parent: farmSuitable
+Bytes: 136
+Parts: 1
+
+Direct call names:
+.abs
+.hypot
+.max
+
+Possible callers by name:

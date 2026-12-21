@@ -1,0 +1,18 @@
+function updateFarms(dt){
+  farmTimer+=dt;
+  if(farmTimer<.5)return;
+  const step=farmTimer;farmTimer=0;
+    updateIrrigation046(step);
+  for(const f of farms){
+   f.water=Math.max(.15,f.water-step*.0035);
+   f.health=Math.min(1,f.health+step*.001);
+   if(f.growth<1){
+    f.growth=Math.min(1,f.growth+
+     step*(.0045+.0055*f.water)*(.4+.6*f.health));
+   }else{
+    f.ripe+=step;
+    if(f.ripe>=25)collectFarm(f);
+   }
+   refreshFarm(f);
+  }
+ }

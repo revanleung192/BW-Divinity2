@@ -1,0 +1,25 @@
+function simulatePerson051(p,elapsed,h){
+  const a=p.agent;
+  p.activity=schedule051(p,h);
+
+  if(a.grabbed046||a.recovering047)return;
+  if(Number.isFinite(a.health)&&a.health<=0)return;
+
+  const sleep=h>=21||h<5;
+  const work=(h>=7&&h<12)||(h>=13&&h<17);
+  const resting=sleep||p.energy<15;
+
+  const hungerRate=sleep?.65:work&&p.job!==7?2.6:1.65;
+  const energyRate=sleep?9.7:
+   resting?6.5:work&&p.job!==7?-5.1:
+   h>=12&&h<13?2.4:-1.1;
+
+  p.hunger=Math.max(0,p.hunger-hungerRate*elapsed);
+  p.energy=Math.max(0,Math.min(100,p.energy+energyRate*elapsed));
+
+  
+    // DIVINITY 051G4: meals handled by physical store visits.
+    const mealRecordLocal051G4=mealRecord051G4(p);
+    const mealStatusLocal051G4=mealStatus051G4(mealRecordLocal051G4);
+    if(mealStatusLocal051G4)p.activity=mealStatusLocal051G4;
+   }

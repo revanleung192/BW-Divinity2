@@ -1,0 +1,20 @@
+function worldFingerprint050(){
+  const samples=[];
+  for(let i=0;i<7;i++){
+   for(let j=0;j<5;j++){
+    const x=(i/6-.5)*HW*1.68;
+    const z=(j/4-.5)*HH*1.68;
+    samples.push(Math.round(terrain(x,z)*100));
+   }
+  }
+  return JSON.stringify({
+   ecosystem072:"living-ecosystem-1",
+   hw:HW,hh:HH,
+   villages:villages.map(v=>[
+    Math.round(v.x*100),Math.round(v.z*100),v.faction
+   ]),
+   samples,
+   population:humans050.length,
+   farmCount:farms.length
+  });
+ }

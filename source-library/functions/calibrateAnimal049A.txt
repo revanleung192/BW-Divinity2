@@ -1,0 +1,28 @@
+function calibrateAnimal049A(a){
+  const kind=a.kind;
+  const root=a.g;
+
+  if(!a.baseScale049A){
+   a.baseScale049A=root.scale.clone();
+   const oldRotation=root.rotation.clone();
+
+   root.rotation.set(0,0,0);
+   root.updateWorldMatrix(true,true);
+   const height=modelHeight049A(root);
+
+   root.rotation.copy(oldRotation);
+   root.updateWorldMatrix(true,true);
+
+   a.baseHeight049A=height||1;
+  }
+
+  const target=animalRatios049A[kind]/100;
+  const desired=humanHeight049A*target;
+  const factor=Math.min(2.5,Math.max(.04,desired/a.baseHeight049A));
+
+  a.scaleFactor049A=factor;
+  root.scale.copy(a.baseScale049A).multiplyScalar(factor);
+  root.updateWorldMatrix(true,true);
+
+  measured049A[kind]=desired;
+ }

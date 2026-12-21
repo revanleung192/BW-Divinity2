@@ -1,0 +1,19 @@
+Function: syncEmotion052
+File ID: syncEmotion052
+Kind: FunctionDeclaration
+Lines: 18748-18760
+Parent: startDivinity
+Bytes: 323
+Parts: 1
+
+Direct call names:
+.get
+.set
+initialEmotion052
+
+Possible callers by name:
+adultPrepare056B
+adultPromote056B
+restoreEmotions052
+startDivinity
+updateEmotions052

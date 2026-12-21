@@ -1,0 +1,14 @@
+Function: populationButton056BP1
+File ID: populationButton056BP1
+Kind: FunctionDeclaration
+Lines: 30868-30880
+Parent: startDivinity
+Bytes: 459
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+
+Possible callers by name:
+quotaPanel056A

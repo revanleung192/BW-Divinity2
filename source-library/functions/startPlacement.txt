@@ -1,0 +1,8 @@
+function startPlacement(){
+  if(!domainCheck090){say("未確認原生神力範圍，不能放置。");return}
+  if(!ready()){say("請等待文明初始化完成。");return}
+  ui.placing=true;ui.turn=0;
+  ui.layer.style.display="block";
+  ui.place.textContent="取消放置";
+  say("移動滑鼠選址 · R旋轉 · 左鍵確認");
+ }

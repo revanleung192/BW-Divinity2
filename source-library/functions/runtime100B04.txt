@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: runtime100B04
+Parts: 3
+First: runtime100B04.part001.txt
+Last: runtime100B04.part003.txt
+Concatenate parts without inserting extra characters.

@@ -1,0 +1,23 @@
+Function: entrance051G3
+File ID: entrance051G3
+Kind: FunctionDeclaration
+Lines: 15743-15777
+Parent: startDivinity
+Bytes: 825
+Parts: 1
+
+Direct call names:
+.cos
+.floor
+.hypot
+.indexOf
+.isFinite
+.max
+.sin
+cellX
+cellZ
+nearestCell
+walkable051A
+
+Possible callers by name:
+planHome051G3

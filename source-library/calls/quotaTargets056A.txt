@@ -1,0 +1,15 @@
+Function: quotaTargets056A
+File ID: quotaTargets056A
+Kind: FunctionDeclaration
+Lines: 33967-33970
+Parent: startDivinity
+Bytes: 123
+Parts: 1
+
+Direct call names:
+.max
+.reduce
+
+Possible callers by name:
+quotaUpdate056A
+render

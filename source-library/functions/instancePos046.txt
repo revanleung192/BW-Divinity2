@@ -1,0 +1,4 @@
+function instancePos046(obj,i){
+  obj.getMatrixAt(i,matrix046);
+  return new THREE.Vector3().setFromMatrixPosition(matrix046);
+ }

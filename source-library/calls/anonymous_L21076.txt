@@ -1,0 +1,16 @@
+Function: anonymous_L21076
+File ID: anonymous_L21076
+Kind: ArrowFunctionExpression
+Lines: 21076-21093
+Parent: setupHotbar052B
+Bytes: 375
+Parts: 1
+
+Direct call names:
+.blur
+.dispatchEvent
+.preventDefault
+.stopPropagation
+.toLowerCase
+
+Possible callers by name:

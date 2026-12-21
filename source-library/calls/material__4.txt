@@ -1,0 +1,19 @@
+Function: material
+File ID: material__4
+Kind: FunctionDeclaration
+Lines: 26906-26913
+Parent: makeFactory057
+Bytes: 197
+Parts: 1
+
+Direct call names:
+.get
+.has
+.set
+
+Possible callers by name:
+batch
+makeReactionRig047
+mesh
+part__4
+piece

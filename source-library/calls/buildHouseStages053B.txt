@@ -1,0 +1,17 @@
+Function: buildHouseStages053B
+File ID: buildHouseStages053B
+Kind: FunctionDeclaration
+Lines: 26494-26641
+Parent: startDivinity
+Bytes: 3123
+Parts: 1
+
+Direct call names:
+.floor
+.forEach
+.isFinite
+piece
+setProgress
+
+Possible callers by name:
+createBuild053B

@@ -1,0 +1,35 @@
+Function: adjustWork055C
+File ID: adjustWork055C
+Kind: FunctionDeclaration
+Lines: 34366-34448
+Parent: startDivinity
+Bytes: 2404
+Parts: 1
+
+Direct call names:
+.delete
+.filter
+.find
+.from
+.get
+.isFinite
+.set
+.sort
+.values
+economicStats055C
+ensureAdaptive055D
+getEconomy055C
+getGeneration054B
+hour051
+jobAvailable055C
+lifeName054B
+limit055D
+notify
+quotaState056A
+scores055D
+setJob055C
+shouldKeep055C
+timeEconomy055C
+
+Possible callers by name:
+updateEconomy055C

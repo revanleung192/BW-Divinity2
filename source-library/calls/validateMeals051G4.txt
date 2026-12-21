@@ -1,0 +1,23 @@
+Function: validateMeals051G4
+File ID: validateMeals051G4
+Kind: FunctionDeclaration
+Lines: 17027-17070
+Parent: startDivinity
+Bytes: 1523
+Parts: 1
+
+Direct call names:
+.every
+.forEach
+.isArray
+.isSafeInteger
+.keys
+Error
+mealStats051G4
+
+Possible callers by name:
+anonymous_L30733
+anonymous_L30756
+anonymous_L30774
+restoreMeals051G4
+validateCiv051

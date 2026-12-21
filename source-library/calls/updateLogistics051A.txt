@@ -1,0 +1,21 @@
+Function: updateLogistics051A
+File ID: updateLogistics051A
+Kind: FunctionDeclaration
+Lines: 11372-11411
+Parent: startDivinity
+Bytes: 922
+Parts: 1
+
+Direct call names:
+.entries
+.filter
+.floor
+.from
+.isFinite
+.sin
+assignWorker051A
+scanResources051B
+updateWorker051A
+
+Possible callers by name:
+animate

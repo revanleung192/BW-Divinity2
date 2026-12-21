@@ -1,0 +1,12 @@
+Function: anonymous_L31043
+File ID: anonymous_L31043
+Kind: ArrowFunctionExpression
+Lines: 31043-31049
+Parent: joinHousehold054B
+Bytes: 131
+Parts: 1
+
+Direct call names:
+freeBed054H
+
+Possible callers by name:

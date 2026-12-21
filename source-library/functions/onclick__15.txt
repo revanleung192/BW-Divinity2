@@ -1,0 +1,4 @@
+()=>{
+  body.hidden=!body.hidden;
+  toggle.textContent=body.hidden?"＋":"－";
+ }

@@ -1,0 +1,50 @@
+tion.z=-s*.29;
+     for(let j=0;j<2;j++){
+      const tip=shape(antler,cube,
+       s*(.141+j*.046),.245+j*.164,.044,.044,.254,.045,0xa47a4a);
+      tip.rotation.z=-s*.65;
+      tip.rotation.x=.34;
+     }
+    }
+
+    if(cow){
+     const horn=shape(head,cone,s*.201,.244,-.014,
+      .088,.226,.083,0xe9d9a9);
+     horn.rotation.z=-s*.63;
+    }
+
+    if(boar){
+     const tusk=shape(head,cone,s*.187,-.107,.352,
+      .047,.183,.043,white);
+     tusk.rotation.z=-s*.24;
+    }
+   }
+
+   for(const side of [-1,1]){
+    for(const front of [-1,1]){
+     const leg=node(body,side*width*.61,-.177,front*length*.57);
+     legs.push(leg);
+     const h=bodyY-.177;
+     const w=rabbit&&front<0?.139:deer?.076:.104;
+     ball(leg,0,-h*.46,0,w,h*.57,w,
+      sheep?0x696459:deer?0x946544:faceColor);
+     ball(leg,0,-h+.05,.033,w*1.07,.082,w*1.31,
+      rabbit?white:dark);
+    }
+   }
+
+   tail=node(body,0,.096,-length*.88);
+   if(rabbit){
+    ball(tail,0,.025,-.034,.176,.164,.174,white);
+   }else if(cow){
+    ball(tail,0,-.22,-.076,.032,.29,.035,0x766656);
+    ball(tail,0,-.47,-.086,.079,.116,.084,dark);
+   }else{
+    ball(tail,0,.031,-.075,.105,.113,.206,
+     deer?white:faceColor);
+   }
+  }
+
+  return {kind,root,visual,body,head,tail,legs,ears,wings,
+   baseY:body.position.y,phase:variant*1.73};
+ }

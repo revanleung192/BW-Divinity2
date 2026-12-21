@@ -1,0 +1,159 @@
+1D=new THREE.DodecahedronGeometry(1,0);
+ const logGeo051D=new THREE.CylinderGeometry(.5,.5,1,9);
+ const grainGeo051D=new THREE.SphereGeometry(1,14,8,0,Math.PI*2,0,Math.PI*.5);
+
+ function block051D(g,x,y,z,w,h,d,color){
+  return mesh051A(g,wallGeo051D,x,y,z,w,h,d,color);
+ }
+
+ function tube051D(g,x,y,z,w,h,d,color,geo=towerGeo051D){
+  return mesh051A(g,geo,x,y,z,w,h,d,color);
+ }
+
+ function shape051D(g,x,y,z,w,h,d,color,geo=stoneGeo051D){
+  return mesh051A(g,geo,x,y,z,w,h,d,color);
+ }
+
+ function findStoreSite051D(tribe){
+  const v=villages051[tribe];
+  const candidates=[];
+  const radii=[6.4,5.6,4.8,4.15,3.55];
+
+  for(const r of radii){
+   for(let dist=9;dist<=26;dist+=2){
+    for(let i=0;i<40;i++){
+     const angle=i/40*Math.PI*2;
+     const x=v.x+Math.sin(angle)*dist;
+     const z=v.z+Math.cos(angle)*dist;
+
+     if(!walkable051A(x,z,.45))continue;
+     if(insideFarm(x,z,r+.7))continue;
+
+     if(typeof bridgeNear048==="function"&&
+        bridgeNear048(x,z,r+.7))continue;
+
+     const y=terrain(x,z);
+     if(y<1.35||y>21)continue;
+
+     let high=y,low=y,valid=true;
+
+     for(const f of [.45,.9,1.06]){
+      for(let j=0;j<16;j++){
+       const a=j/16*Math.PI*2;
+       const xx=x+Math.sin(a)*r*f;
+       const zz=z+Math.cos(a)*r*f;
+
+       if(!walkable051A(xx,zz,.22)){
+        valid=false;break;
+       }
+
+       const yy=terrain(xx,zz);
+       high=Math.max(high,yy);
+       low=Math.min(low,yy);
+
+       if(high-low>1.0){
+        valid=false;break;
+       }
+      }
+      if(!valid)break;
+     }
+
+     if(!valid)continue;
+
+     if(typeof obstacles!=="undefined"&&
+        Array.isArray(obstacles)&&obstacles.some(o=>
+         Number.isFinite(o.x)&&Number.isFinite(o.z)&&
+         Math.hypot(o.x-x,o.z-z)<r+(Number(o.r)||.25)
+        ))continue;
+
+     const dx=(v.x-x)/dist,dz=(v.z-z)/dist;
+     const entranceX=x+dx*r*.88;
+     const entranceZ=z+dz*r*.88;
+     const pickupX=x+dx*(r+2.4);
+     const pickupZ=z+dz*(r+2.4);
+
+     if(!walkable051A(entranceX,entranceZ,.4)||
+        !walkable051A(pickupX,pickupZ,.35))continue;
+
+     if(insideFarm(pickupX,pickupZ,.7))continue;
+
+     candidates.push({
+      x,z,r,dx,dz,
+      y:high+.035,
+      entranceX,entranceZ,pickupX,pickupZ,
+      score:r*8-Math.abs(dist-15)*.5-(high-low)*8
+     });
+    }
+   }
+
+   if(candidates.length>=3)break;
+  }
+
+  candidates.sort((a,b)=>b.score-a.score);
+
+  for(const p of candidates.slice(0,12)){
+   const person=civ051.people.find(q=>
+    q.tribe===tribe&&q.job===4
+   )||civ051.people.find(q=>q.tribe===tribe);
+
+   if(!person)return p;
+
+   if(route051A(person.agent,{
+    x:p.entranceX,z:p.entranceZ
+   },1.25))return p;
+  }
+
+  return null;
+ }
+
+ function createGreatStore051D(tribe){
+  const p=findStoreSite051D(tribe);
+
+  if(!p){
+   console.warn("中央倉庫未找到合適位置，部族",tribe);
+   return null;
+  }
+
+  const g=new THREE.Group();
+  g.name=tribe===0?"曙光中央倉庫":"赤日中央倉庫";
+  g.position.set(p.x,p.y,p.z);
+  g.rotation.y=Math.atan2(p.dx,p.dz);
+
+  const scale=p.r/6;
+  g.scale.setScalar(scale);
+  storageRoot051D.add(g);
+
+  const sand=0xc9b990;
+  const dark=0x9e8a67;
+  const light=0xe0d0a5;
+  const roof=0xb6a17a;
+  const timber=0x795033;
+  const faction=tribe===0?0x397caa:0xb64232;
+
+  tube051D(g,0,-.41,0,12.1,.88,12.1,dark,floorGeo051D);
+  tube051D(g,0,.035,0,11.95,.11,11.95,sand,floorGeo051D);
+  tube051D(g,0,.096,0,11.4,.035,11.4,0xb7a47b,floorGeo051D);
+
+  const sides=24;
+  const length=2*5.84*Math.sin(Math.PI/sides)+.055;
+
+  for(let i=0;i<sides;i++){
+   const angle=(i+.5)/sides*Math.PI*2;
+   if(Math.cos(angle)>.915)continue;
+
+   const x=Math.sin(angle)*5.83;
+   const z=Math.cos(angle)*5.83;
+
+   const wall=block051D(g,x,.72,z,length,1.32,.34,
+    i%2?sand:0xc1ae86);
+   wall.rotation.y=angle;
+
+   const cap=block051D(g,x,1.415,z,length+.03,.12,.41,light);
+   cap.rotation.y=angle;
+
+   const base=block051D(g,x,.23,z,length+.03,.31,.44,dark);
+   base.rotation.y=angle;
+
+   if(i%3===0){
+    const pillar=block051D(g,x,.79,z,.43,1.54,.48,0xd3bf96);
+    pill

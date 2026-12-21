@@ -1,0 +1,129 @@
+檢查通過，左鍵確認村民通行。":result.reason);
+  }
+  let raf=0;
+  layer.addEventListener("pointermove",e=>{
+   ui.mouse={clientX:e.clientX,clientY:e.clientY};
+   if(!raf)raf=requestAnimationFrame(()=>{
+    raf=0;
+    try{updatePreview()}catch(e){say(e.message)}
+   });
+  });
+  layer.addEventListener("pointerdown",e=>{
+   e.preventDefault();e.stopPropagation();
+   if(e.button===2){closePlacement();return}
+   if(e.button!==0||!ui.placing)return;
+   try{submit(ground(e),e.shiftKey)}catch(err){say(err.message)}
+  });
+  layer.addEventListener("contextmenu",e=>e.preventDefault());
+  window.addEventListener("keydown",e=>{
+   if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||
+      e.target?.matches?.("input,textarea,select,[contenteditable=true]"))return;
+   if(typeof memory050!=="undefined"&&memory050?.open)return;
+   if(e.code==="KeyG"&&ui.keyboardG){
+    e.preventDefault();e.stopImmediatePropagation();toggle();
+   }else if(ui.placing&&e.code==="KeyR"){
+    e.preventDefault();e.stopImmediatePropagation();
+    ui.turn=(ui.turn+1)%4;
+    try{updatePreview()}catch(err){say(err.message)}
+   }else if(e.code==="Escape"&&panel.style.display!=="none"){
+    e.preventDefault();e.stopImmediatePropagation();
+    if(ui.placing)closePlacement();else toggle();
+   }
+  },true);
+  ui.prepared=true;
+  say(domainCheck090?"🔵 選擇住宅，在神力範圍內規劃建築。":"原生神力邊界未確認，放置已鎖定。");
+  drawQueue();
+ }
+ return {tick,protect,clearSession,setKeyboard(v){ui.keyboardG=v}};
+};
+ const instance090=create090((x,z)=>inside070(x,z));
+ instance090.setKeyboard(true);
+ getDivineHousing090.instance=instance090;
+ }
+ return getDivineHousing090.instance;
+}
+function reviewExpansion053(tribe){
+ if(tribe===0&&getDivineHousing090().protect(tribe))return;
+ if(divinity100B05().pauseAuto(tribe))return;
+
+
+if(lockedBuild053B(tribe)){
+expansion053.next[tribe]=expansion053.clock+20;
+expansion053.reasons[tribe]="住宅工程已經開始";
+return;
+}
+
+  const demand=housingDemand053(tribe);
+  const plan=expansion053.plans[tribe];
+
+  if(demand.level===0){
+   expansion053.plans[tribe]=null;
+   expansion053.scans[tribe]=null;
+   expansion053.reasons[tribe]="住宅供應充裕";
+   expansion053.next[tribe]=expansion053.clock+12;
+   clearMarker053(tribe);
+   return;
+  }
+
+  if(plan){
+   const site=inspectSite053(
+    tribe,plan.x,plan.z,storePoints053()
+   );
+
+   if(!site||!accessibleSite053(tribe,site)){
+    expansion053.plans[tribe]=null;
+    clearMarker053(tribe);
+    expansion053.reasons[tribe]="原有土地受阻，重新勘察";
+    beginScan053(tribe);
+    return;
+   }
+
+   const stage=demand.level>=2?"planned":"preview";
+
+   if(stage!==plan.stage){
+    plan.stage=stage;
+    drawMarker053(tribe);
+
+    if(tribe===0&&stage==="planned"&&typeof notify==="function"){
+     notify("🏗️ 住宅需求增加，預備土地轉為正式建築計劃");
+    }
+   }else if(!expansion053.marker[tribe]&&
+     (stage==="planned"||tribe===0&&expansion053.showPreview)){
+    drawMarker053(tribe);
+   }
+
+   expansion053.reasons[tribe]=stage==="planned"?
+    "已建立住宅建築計劃":"已找到住宅預備土地";
+
+   expansion053.next[tribe]=expansion053.clock+20;
+   return;
+  }
+
+  if(!expansion053.scans[tribe])beginScan053(tribe);
+ }
+
+ function updateExpansion053(dt){
+ try{getDivineHousing090().tick()}catch(e){if(!updateExpansion053.error090){updateExpansion053.error090=true;console.error('DIVINITY 090 integration',e)}}
+
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0)return;
+
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+
+  if(!home051G3.ready||
+     home051G3.records.size!==civ051.people.length)return;
+
+  expansion053.clock+=Math.min(dt,.2);
+  expansion053.timer+=Math.min(dt,.2);
+
+  if(expansion053.timer<.075)return;
+
+  expansion053.timer=0;
+
+  const tribe=expansion053.turn;
+  expansion053.turn=1-tribe;
+
+  try{
+   if(expansion053.scans[tribe]){
+    stepScan053(tribe);
+   }else if(expansi

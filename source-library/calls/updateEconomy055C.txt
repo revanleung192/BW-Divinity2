@@ -1,0 +1,32 @@
+Function: updateEconomy055C
+File ID: updateEconomy055C
+Kind: FunctionDeclaration
+Lines: 34467-34554
+Parent: startDivinity
+Bytes: 1779
+Parts: 1
+
+Direct call names:
+.floor
+.isFinite
+.min
+.values
+.warn
+String
+adjustWork055C
+childEconomy055C
+closeEconomyDay055C
+economicStats055C
+getEconomy055C
+getGeneration054B
+initializeEconomy055C
+ledgerSafe055E
+lifeWorld054E
+notify
+processFood055C
+quotaUpdate056A
+resourceEconomy055C
+timeEconomy055C
+
+Possible callers by name:
+animate

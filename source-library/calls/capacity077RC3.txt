@@ -1,0 +1,17 @@
+Function: capacity077RC3
+File ID: capacity077RC3
+Kind: FunctionDeclaration
+Lines: 24852-24867
+Parent: startDivinity
+Bytes: 556
+Parts: 1
+
+Direct call names:
+.filter
+count077RC2
+roster078D3
+
+Possible callers by name:
+apply077RC2
+click077RC3
+draw077RC2

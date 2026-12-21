@@ -1,0 +1,12 @@
+Function: anonymous_L4833
+File ID: anonymous_L4833
+Kind: ArrowFunctionExpression
+Lines: 4833-4837
+Parent: onclick__4
+Bytes: 85
+Parts: 1
+
+Direct call names:
+.isArray
+
+Possible callers by name:

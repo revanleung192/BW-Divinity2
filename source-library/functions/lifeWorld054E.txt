@@ -1,0 +1,26 @@
+function lifeWorld054E(){
+  if(!newLife054E){
+   const root=new THREE.Group();
+   root.name="Family population 054E";
+   scene.add(root);
+
+   newLife054E={
+    root,
+    children:[],
+    pregnancies:[],
+    lastBirth:new Map(),
+    models:new Map(),
+    history:[],
+    opened:new Set(),
+    next:1,
+    lastDay:null,
+    timer:0,
+    clock:0,
+    error:"",
+    geometry:null,
+    materials:new Map()
+   };
+  }
+
+  return newLife054E;
+ }

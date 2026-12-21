@@ -1,0 +1,21 @@
+Function: updateSpirit
+File ID: updateSpirit
+Kind: FunctionDeclaration
+Lines: 4384-4419
+Parent: startDivinity
+Bytes: 909
+Parts: 1
+
+Direct call names:
+.max
+.min
+.random
+.some
+.update
+chooseSpiritAction
+clamp
+setSpiritAction
+updateAgent
+
+Possible callers by name:
+animate

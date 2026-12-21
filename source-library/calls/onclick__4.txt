@@ -1,0 +1,16 @@
+Function: onclick
+File ID: onclick__4
+Kind: ArrowFunctionExpression
+Lines: 4813-4843
+Parent: startDivinity
+Bytes: 531
+Parts: 1
+
+Direct call names:
+$
+.min
+.setPixelRatio
+.traverse
+notify
+
+Possible callers by name:

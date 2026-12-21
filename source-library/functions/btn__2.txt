@@ -1,0 +1,11 @@
+function btn(label,fn,main=false){
+    const b=el("button",label,
+      "font:inherit;font-size:12px;cursor:pointer;padding:8px 10px;"+
+      "border-radius:7px;border:1px solid "+
+      (main?"#e1bc79":"#517468")+";"+
+      "background:"+(main?"#e4bf83":"#24463c")+";"+
+      "color:"+(main?"#192d2b":"#e0eddd")+";"+
+      "line-height:1.4;min-height:32px");
+    b.type="button";b.onclick=fn;
+    return b;
+  }

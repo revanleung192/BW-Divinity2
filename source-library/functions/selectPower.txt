@@ -1,0 +1,12 @@
+function selectPower(n){
+
+ state.power=n;
+
+ document.querySelectorAll("#tools button")
+ .forEach((b,i)=>b.classList.toggle("active",i===n));
+
+ $("hint").textContent=
+  n===0?
+  "N 自然 · B 動物 · P 文明 · M 存檔":
+  powers[n][0]+" "+powers[n][1]+" · 點擊地面";
+}

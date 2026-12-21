@@ -1,0 +1,11 @@
+function button(parent,fn){
+  const b=document.createElement('button');
+  b.type='button';
+  b.style.cssText='display:block;width:100%;height:auto;margin:7px 0;padding:9px 8px;border:1px solid #50737e;border-radius:7px;background:#244550;color:#f2deaf;cursor:pointer;font:13px Microsoft JhengHei,sans-serif;line-height:1.5';
+  b.onclick=e=>{
+   e.stopPropagation();
+   try{fn();refresh()}catch(err){console.warn('DIVINITY B05',err)}
+  };
+  parent.append(b);
+  return b;
+ }

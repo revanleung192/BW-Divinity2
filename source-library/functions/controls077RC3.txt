@@ -1,0 +1,16 @@
+function controls077RC3(){
+ const w=workforce077RC2;
+ if(w.rc3Initialized)return;
+ w.rc3Initialized=true;
+ const current=count077RC2(people077RC2());
+ const valid=w.manual===true&&
+  Array.isArray(w.targets)&&w.targets.length===current.length&&
+  w.targets.every(n=>Number.isSafeInteger(n)&&n>=0)&&
+  w.targets.reduce((a,b)=>a+b,0)<=people077RC2().length;
+ w.manual=valid;
+ w.editing=valid;
+ w.targets=valid?w.targets.slice():current.slice();
+ w.draft=w.targets.slice();
+ w.changed=0;
+ w.message=valid?"已恢復現有職業配額。":"目前使用自動就業。";
+}

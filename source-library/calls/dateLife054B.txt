@@ -1,0 +1,17 @@
+Function: dateLife054B
+File ID: dateLife054B
+Kind: FunctionDeclaration
+Lines: 30348-30350
+Parent: startDivinity
+Bytes: 100
+Parts: 1
+
+Direct call names:
+.floor
+
+Possible callers by name:
+ledgerPanel055E
+overviewEconomy055C
+overviewGenerations054B
+overviewLegacy054H
+overviewNewLife054E

@@ -1,0 +1,14 @@
+Function: anonymous_L4633
+File ID: anonymous_L4633
+Kind: ArrowFunctionExpression
+Lines: 4633-4641
+Parent: startDivinity
+Bytes: 181
+Parts: 1
+
+Direct call names:
+.getBoundingClientRect
+.min
+visit
+
+Possible callers by name:

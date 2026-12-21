@@ -1,0 +1,7 @@
+function updatePointer(e){
+
+ pointer.x=e.clientX/innerWidth*2-1;
+ pointer.y=1-e.clientY/innerHeight*2;
+
+ hasPointer=true;
+}

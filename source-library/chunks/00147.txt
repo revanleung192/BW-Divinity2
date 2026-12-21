@@ -1,0 +1,112 @@
+Content=wood>=need?
+   "✅ 工地木材已到齊，等待建築工施工":
+   "📦 等待材料，尚欠 "+Math.max(0,need-wood)+" 木材";
+ }else if(plan?.stage==="preview"){
+  d.supply.textContent="📍 文明已找到住宅預備用地";
+ }else{
+  d.supply.textContent=h.label||"住宅規劃";
+ }
+}
+function drawQueue(){
+ try{renderInfo091()}catch(e){if(!ui.infoError091){ui.infoError091=true;console.warn('DIVINITY housing information',e)}}
+
+  if(!ui.box)return;
+  ui.box.replaceChildren();
+  const site=supply053A.sites[0];
+  const plan=expansion053.plans[0];
+  ui.activeText.textContent=site?
+   ((ui.active&&ui.active.plan===plan)?"神諭住宅":"村民自主建設")+
+   " · 木材 "+site.wood+"/"+expansion053.types.house.wood:
+   "目前沒有收料工地";
+  ui.count.textContent="待建藍圖 "+ui.queue.length+"/8";
+  for(const q of ui.queue){
+   const row=document.createElement("div");
+   row.style.cssText="padding:9px;background:#0a2428;border-radius:8px;margin:7px 0";
+   const title=document.createElement("div");
+   title.textContent="🏠 住宅 #"+q.id+" · "+(q.paused?"已暫停":q.reason);
+   title.style.cssText="font-size:12px;color:#dfd9b9;overflow-wrap:anywhere";
+   row.append(title);
+   const actions=document.createElement("div");
+   actions.style.cssText="display:flex;gap:5px;margin-top:7px";
+   function btn(text,fn){
+    const b=document.createElement("button");
+    b.textContent=text;b.onclick=fn;
+    b.style.cssText="padding:5px 7px;flex:1;font-size:11px";
+    actions.append(b);
+   }
+   btn("優先",()=>{
+    ui.queue.splice(ui.queue.indexOf(q),1);
+    ui.queue.unshift(q);drawQueue();
+   });
+   btn(q.paused?"繼續":"暫停",()=>{
+    q.paused=!q.paused;drawQueue();
+   });
+   btn("取消",()=>{
+    ui.queue.splice(ui.queue.indexOf(q),1);
+    removeVisual(q);drawQueue();
+   });
+   row.append(actions);ui.box.append(row);
+  }
+ }
+ function protect(tribe){
+  if(tribe!==0||!ui.active)return false;
+  const a=ui.active;
+  if(expansion053.plans[0]!==a.plan){
+   ui.active=null;return false;
+  }
+  a.plan.stage="planned";
+  expansion053.scans[0]=null;
+  expansion053.next[0]=expansion053.clock+10;
+  expansion053.reasons[0]="玩家指定住宅工程";
+  return true;
+ }
+ function dispatch(){
+  if(!ready())return;
+  if(ui.active){
+   if(expansion053.plans[0]===ui.active.plan)return;
+   ui.active=null;
+  }
+  if(!ui.queue.length)return;
+  const current=expansion053.plans[0];
+  if(lockedBuild053B(0)||supply053A.sites[0]||
+     current?.stage==="planned"||supply053A.early)return;
+  if([...supply053A.jobs.values()].some(j=>j.tribe===0))return;
+  for(const q of ui.queue){
+   if(q.paused)continue;
+   const result=validate(q.x,q.z,q.turn,q,true);
+   if(!result.spot){
+    q.reason=result.reason;continue;
+   }
+   const oldPlan=expansion053.plans[0];
+   const oldScan=expansion053.scans[0];
+   const oldReason=expansion053.reasons[0];
+   const oldNext=expansion053.next[0];
+   const plan={...result.spot,stage:"planned"};
+   try{
+    expansion053.scans[0]=null;
+    expansion053.plans[0]=plan;
+    ui.active={plan,id:q.id};
+    expansion053.next[0]=expansion053.clock+10;
+    expansion053.reasons[0]="玩家指定住宅工程";
+    syncSupplySite053A(0);
+    const site=supply053A.sites[0];
+    if(!site||Math.hypot(site.x-q.x,site.z-q.z)>.01)
+     throw Error("原生工地沒有正確登記");
+    ui.queue.splice(ui.queue.indexOf(q),1);
+    removeVisual(q);
+    say("住宅 #"+q.id+" 已建立工地，等待村民運送材料。");
+    drawQueue();return;
+   }catch(e){
+    const site=supply053A.sites[0];
+    if(site&&Math.hypot(site.x-q.x,site.z-q.z)<=.01){
+     try{releaseSite053A(0)}catch(_){}
+    }
+    ui.active=null;
+    expansion053.plans[0]=oldPlan;
+    expansion053.scans[0]=oldScan;
+    expansion053.reasons[0]=oldReason;
+    expansion053.next[0]=oldNext;
+    try{clearMarker053(0);if(oldPlan)drawMarker053(0)}catch(_){}
+    q.paused=true;q.reason=String(e.message||e);
+    say("工程已暫停："+q.reason);
+    console.error("DIVINITY 090"

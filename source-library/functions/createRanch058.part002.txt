@@ -1,0 +1,43 @@
+);
+    }
+   }
+   box(head,0,-.025,.14,.32,.32,.38,dark);
+   for(const side of [-1,1]){
+    box(head,side*.2,.04,.08,.15,.078,.12,dark);
+    box(head,side*.105,.012,.34,.035,.045,.03,0x232423);
+   }
+  }
+  for(const side of [-1,1]){
+   for(const end of [-1,1]){
+    const leg=new THREE.Group();
+    leg.position.set(side*(cow?.22:.15),cow?.56:.4,
+     end*(cow?.38:.24));
+    g.add(leg);
+    const h=cow?.54:.38;
+    box(leg,0,-h/2,0,cow?.11:.085,h,cow?.12:.09,dark);
+    box(leg,0,-h+.025,0,cow?.13:.095,.09,cow?.14:.11,0x45382c);
+    legs.push(leg);
+   }
+  }
+  g.position.set(x,ground(x,z),z);
+  g.rotation.y=index*1.7;
+  animals.push({
+   g,head,legs,kind,x,z,tx:x,tz:z,
+   mode:"rest",timer:1+index*.8,
+   phase:index*2.1,speed:cow?.47:.62,
+   radius:cow?.65:.47,
+   seed:(tribe+1)*4001+index*7919+17
+  });
+ }
+ animal("cow",-2.3,.5,0);
+ animal("cow",1.9,1.25,1);
+ animal("sheep",-.2,-1.25,2);
+ animal("sheep",-1.1,1.8,3);
+ animal("sheep",.75,.15,4);
+
+ scene.add(root);
+ return {
+  root,tribe,x:position.x,z:position.z,y:position.y,
+  animals,geometry,stoneGeometry,mats,ground
+ };
+}

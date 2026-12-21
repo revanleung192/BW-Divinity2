@@ -1,0 +1,1 @@
+fn=>all.reduce((n,x)=>n+fn(x),0)

@@ -1,0 +1,12 @@
+Function: anonymous_L12228
+File ID: anonymous_L12228
+Kind: ArrowFunctionExpression
+Lines: 12228-12229
+Parent: assignLabor051B
+Bytes: 73
+Parts: 1
+
+Direct call names:
+owner051A
+
+Possible callers by name:

@@ -1,0 +1,5 @@
+function safeWorld050(){
+  return !grab046.held&&!force047.flight&&
+   !force047.recoveries.length&&
+   !agents.some(a=>a.grabbed046||a.recovering047);
+ }

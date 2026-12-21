@@ -1,0 +1,15 @@
+Function: pickupPosition051D
+File ID: pickupPosition051D
+Kind: FunctionDeclaration
+Lines: 10731-10749
+Parent: startDivinity
+Bytes: 523
+Parts: 1
+
+Direct call names:
+.some
+insideFarm
+walkable051A
+
+Possible callers by name:
+withdrawStore051D

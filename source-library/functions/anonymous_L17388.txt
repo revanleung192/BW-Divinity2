@@ -1,0 +1,8 @@
+(p,i)=>{
+   const old=leisure051G5.records.get(p);
+   const r=old&&old.tribe===p.tribe?old:newLeisure051G5(p,i);
+
+   records.set(p,r);
+   byId.set(p.id,r);
+   byAgent.set(p.agent,r);
+  }

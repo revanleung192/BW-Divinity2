@@ -1,0 +1,9 @@
+function part(parent,name,x,y,z,sx,sy,sz,kind="main"){
+  const m=new T.Mesh(shapes[kind],mat(name));
+  m.position.set(x,y,z);
+  m.scale.set(sx,sy,sz);
+  m.castShadow=true;
+  m.receiveShadow=true;
+  parent.add(m);
+  return m;
+ }

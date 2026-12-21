@@ -1,0 +1,12 @@
+Function: anonymous_L19455
+File ID: anonymous_L19455
+Kind: ArrowFunctionExpression
+Lines: 19455-19457
+Parent: memories
+Bytes: 74
+Parts: 1
+
+Direct call names:
+.abs
+
+Possible callers by name:

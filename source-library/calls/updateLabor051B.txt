@@ -1,0 +1,24 @@
+Function: updateLabor051B
+File ID: updateLabor051B
+Kind: FunctionDeclaration
+Lines: 12523-12558
+Parent: startDivinity
+Bytes: 923
+Parts: 1
+
+Direct call names:
+.ceil
+.delete
+.entries
+.filter
+.from
+.isFinite
+.max
+.min
+assignLabor051B
+updateEquipment051B
+updateLaborWorker051B
+updateWarehouses051B
+
+Possible callers by name:
+animate

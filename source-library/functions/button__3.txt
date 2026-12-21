@@ -1,0 +1,9 @@
+function button(label,handler){
+  const b=document.createElement("button");
+  b.type="button";
+  b.textContent=label;
+  b.style.cssText="flex:1;padding:7px 5px;min-width:66px;font:inherit;cursor:pointer;color:#d9eedf;background:#285344;border:1px solid #608771;border-radius:6px";
+  b.onclick=handler;
+  buttons.append(b);
+  return b;
+ }

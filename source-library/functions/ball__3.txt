@@ -1,0 +1,7 @@
+function ball(p,x,y,z,w,h,d,mat){
+   const q=new THREE.Mesh(shapeGeo,mat);
+   q.scale.set(w,h,d);
+   q.position.set(x,y,z);
+   q.castShadow=true;q.receiveShadow=true;
+   p.add(q);return q;
+  }

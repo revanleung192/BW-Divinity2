@@ -1,0 +1,9 @@
+function quotaClearTemps056A(e){
+  for(const [id,r] of Array.from(e.temporary)){
+    if(r.tribe===0){
+      e.temporary.delete(id);
+      e.started055D?.delete(id);
+      e.cooldown055D?.delete(id);
+    }
+  }
+}

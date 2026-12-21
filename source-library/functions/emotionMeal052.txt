@@ -1,0 +1,16 @@
+function emotionMeal052(p,fish,before){
+  const r=emotion052.records.get(p);
+  if(!r)return;
+
+  const emergency=before<20;
+
+  eventEmotion052(
+   r,"meal",
+   (fish?"🐟 吃完一條魚":"🍞 吃完一份穀物")+
+    (emergency?"，終於不再捱餓":""),
+   [(fish?5:3)+(emergency?4:0),0,0,0,0,emergency?-4:-1,0,0],
+   false,.25
+  );
+
+  r.hungry=p.hunger<20;
+ }

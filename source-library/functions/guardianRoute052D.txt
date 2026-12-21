@@ -1,0 +1,15 @@
+function guardianRoute052D(g,target){
+  if(!guardianClear052D(target.x,target.z))return null;
+
+  const path=route051A(g,target,.90);
+
+  if(!path||path.length>65)return null;
+
+  if(path.some(q=>!guardianClear052D(q.x,q.z,false)))return null;
+
+  if(!path.length&&Math.hypot(g.x-target.x,g.z-target.z)>1){
+   return null;
+  }
+
+  return path;
+ }

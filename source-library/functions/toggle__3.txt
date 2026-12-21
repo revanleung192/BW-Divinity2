@@ -1,0 +1,7 @@
+function toggle(value){
+  if(!panel)mount();
+  if(!panel)return;
+  open=typeof value==='boolean'?value:!open;
+  panel.style.display=open?'block':'none';
+  if(open)refresh();
+ }

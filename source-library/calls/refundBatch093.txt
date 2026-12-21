@@ -1,0 +1,14 @@
+Function: refundBatch093
+File ID: refundBatch093
+Kind: FunctionDeclaration
+Lines: 24514-24517
+Parent: startDivinity
+Bytes: 126
+Parts: 1
+
+Direct call names:
+.isInteger
+
+Possible callers by name:
+cancelSupply053A
+updateCarrier053A

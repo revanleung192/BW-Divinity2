@@ -1,0 +1,19 @@
+function humanHeight051E(){
+  const heights=civ051.people.map(p=>{
+   if(!p||!p.agent)return 0;
+
+   if(Number.isFinite(p.height)&&p.height>.15&&p.height<8){
+    return p.height;
+   }
+
+   return finiteHeight051E(p.agent.g);
+  }).filter(h=>Number.isFinite(h)&&h>.15&&h<8);
+
+  if(!heights.length)return 0;
+
+  heights.sort((a,b)=>a-b);
+  const middle=Math.floor(heights.length/2);
+
+  return heights.length%2?
+   heights[middle]:(heights[middle-1]+heights[middle])/2;
+ }

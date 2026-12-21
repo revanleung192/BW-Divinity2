@@ -1,0 +1,9 @@
+function planar058(x,z,tribe,padding){
+ if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+ if(Math.abs(x)>HW-padding||Math.abs(z)>HH-padding)return false;
+ if(!walkable051A(x,z,.34))return false;
+ if(insideFarm(x,z,1.2))return false;
+ if(owner051A({x,z})!==tribe)return false;
+ if(typeof bridgeNear048==="function"&&bridgeNear048(x,z,1.5))return false;
+ return true;
+}

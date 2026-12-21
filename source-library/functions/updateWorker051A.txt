@@ -1,0 +1,132 @@
+function updateWorker051A(p,t,dt){
+  const a=p.agent;
+  const item=t.item;
+  const depot=resourceDepot051B(p.tribe,item);
+
+  if(!depot||!looseCrops046.includes(item)){
+   disableWorker051A(p,false);
+   return;
+  }
+
+  if(handBusyItem051A(item)){
+   disableWorker051A(p,false);
+   return;
+  }
+
+  if(a.grabbed046||a.recovering047||
+     Number.isFinite(a.health)&&a.health<=0){
+   disableWorker051A(p,true);
+   return;
+  }
+
+  if(!t.carry&&Math.hypot(
+   item.x-t.sourceX,item.z-t.sourceZ
+  )>.4){
+   disableWorker051A(p,false);
+   return;
+  }
+
+  t.elapsed+=dt;
+
+  if(t.elapsed>75){
+   disableWorker051A(p,true);
+   return;
+  }
+
+  const goal=t.carry?depot:item;
+  const reach=t.carry?1.36:1.0;
+  const distance=Math.hypot(goal.x-a.x,goal.z-a.z);
+
+  if(distance<=reach){
+   if(!t.carry){
+    const returnPath=route051A(a,depot,1.22);
+
+    if(!returnPath){
+     disableWorker051A(p,false);
+     return;
+    }
+
+    t.carry=true;
+    t.path=returnPath;
+    t.elapsed=0;
+    t.step=0;
+   }else{
+    const done=deliver051A(item,p.tribe);
+    disableWorker051A(p,!done);
+
+    if(done&&p.tribe===0){
+     notify("📦 "+p.name+" 已交付"+
+     resourceText051C(item)+"，"+deliveryText051C(item));
+    }
+    return;
+   }
+  }
+
+  if(t.path.length){
+   const next=t.path[0];
+   const dx=next.x-a.x,dz=next.z-a.z;
+   const len=Math.hypot(dx,dz);
+
+   if(len<.055){
+    t.path.shift();
+   }else{
+    const amount=Math.min(len,(t.carry?1.54:1.95)*Math.min(dt,.09));
+    const nx=a.x+dx/len*amount,nz=a.z+dz/len*amount;
+
+    if(!walkable051A(nx,nz,.24)||
+       Math.abs(terrain(nx,nz)-terrain(a.x,a.z))>.45){
+     disableWorker051A(p,true);
+     return;
+    }
+
+    let collision=false;
+
+    for(const other of agents){
+     if(other===a||other.grabbed046||other.sleeping051G3)continue;
+
+     const before=Math.hypot(other.x-a.x,other.z-a.z);
+     const after=Math.hypot(other.x-nx,other.z-nz);
+
+     if(after<.43&&after<before){
+      collision=true;
+      break;
+     }
+    }
+
+    if(collision){
+     t.waiting+=dt;
+     if(t.waiting>1.8)disableWorker051A(p,true);
+     return;
+    }
+
+    t.waiting=0;
+    a.x=nx;a.z=nz;
+    a.g.position.set(nx,terrain(nx,nz),nz);
+    const angle=Math.atan2(dx,dz);
+    a.g.rotation.y=angle;
+    t.step+=amount;
+
+    if(len<=amount+.055)t.path.shift();
+   }
+  }else if(distance>reach){
+   disableWorker051A(p,true);
+   return;
+  }
+
+  if(t.carry){
+   item.x=a.x;
+   item.z=a.z;
+   const y=terrain(a.x,a.z);
+
+   item.g.position.set(
+    a.x+Math.sin(a.g.rotation.y)*.24,
+    y+Math.max(.28,p.height*.52),
+    a.z+Math.cos(a.g.rotation.y)*.24
+   );
+   item.g.rotation.set(
+    .12*Math.sin(t.step*4),a.g.rotation.y,Math.PI*.34
+   );
+  }
+
+  p.activity=(t.carry?"搬運":"前往收集")+resourceText051C(item);
+ }

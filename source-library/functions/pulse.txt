@@ -1,0 +1,5 @@
+function pulse(){
+  if(!document.hidden||!bg.initialized||bg.failed)return;
+  account(performance.now());
+  simulate(40,24);
+ }

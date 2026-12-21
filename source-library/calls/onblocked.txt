@@ -1,0 +1,13 @@
+Function: onblocked
+File ID: onblocked
+Kind: ArrowFunctionExpression
+Lines: 8954-8954
+Parent: anonymous_L8922
+Bytes: 60
+Parts: 1
+
+Direct call names:
+Error
+reject
+
+Possible callers by name:

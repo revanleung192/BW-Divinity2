@@ -1,0 +1,10 @@
+function scanRadius074(tribe){
+ const c=villageCenter053(tribe);
+ const list=homes074(tribe);
+ let far=0;
+ for(const h of list){
+  far=Math.max(far,Math.hypot(h.x-c.x,h.z-c.z));
+ }
+ return Math.min(settlement074.maxRadius,
+  Math.max(32,far+14));
+}

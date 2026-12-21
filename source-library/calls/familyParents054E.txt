@@ -1,0 +1,16 @@
+Function: familyParents054E
+File ID: familyParents054E
+Kind: FunctionDeclaration
+Lines: 31568-31583
+Parent: startDivinity
+Bytes: 430
+Parts: 1
+
+Direct call names:
+lifeRecord054B
+personLife054B
+
+Possible callers by name:
+beginPregnancy054E
+overviewLegacy054H
+overviewNewLife054E

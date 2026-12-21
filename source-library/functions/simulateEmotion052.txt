@@ -1,0 +1,87 @@
+function simulateEmotion052(r,elapsed){
+  const p=r.p,a=p.agent;
+
+  if(!a||!Number.isFinite(a.health)||a.health<=0)return;
+
+  const home=homeRecord051G3(p);
+  const inside=!!home?.inside;
+  const socialRecord=leisure051G5.records.get(p);
+  const trait=socialRecord?.trait??1;
+  const social=clampEmotion052(socialRecord?.social??55);
+  const food=clampEmotion052(p.hunger);
+  const energy=clampEmotion052(p.energy);
+  const health=clampEmotion052(a.health);
+
+  if(inside&&!r.wasInside){
+   eventEmotion052(
+    r,"sleep","🏠 回到住宅內睡眠",
+    [2,-1,0,0,0,-1,3,0],false,8
+   );
+  }
+
+  r.wasInside=inside;
+
+  if(food<20&&!r.hungry){
+   eventEmotion052(
+    r,"hungry","🍞 我開始感到非常飢餓",
+    [-3,1,0,0,0,3,-2,0],false,5
+   );
+  }
+
+  if(food<20)r.hungry=true;
+  if(food>28)r.hungry=false;
+
+  if(elapsed<=0)return;
+
+  const v=r.values;
+
+  const lonely=Math.max(0,40-social)/40;
+  const hungry=Math.max(0,40-food)/40;
+  const tired=Math.max(0,35-energy)/35;
+  const hurt=Math.max(0,100-health)/100;
+
+  const lonelyFactor=trait===0?1.35:trait===1?.55:1;
+
+  const joyTarget=clampEmotion052(
+   31+food*.20+energy*.16+social*.18+
+   (home?.house?9:-5)+health*.08-
+   lonely*10*lonelyFactor-
+   hungry*18-tired*(trait===4?14:7)-
+   v[1]*.13-v[4]*.10-v[5]*.08
+  );
+
+  const securityTarget=clampEmotion052(
+   33+(home?.house?23:0)+(inside?12:0)+
+   health*.22+food*.08-
+   hungry*13-hurt*12-v[1]*.18
+  );
+
+  const sadTarget=clampEmotion052(
+   3+lonely*38*lonelyFactor+
+   hungry*23+tired*8+hurt*22+
+   (home?.house?0:8)
+  );
+
+  function approach(index,target,rate){
+   v[index]=clampEmotion052(
+    v[index]+(target-v[index])*(1-Math.exp(-rate*elapsed))
+   );
+  }
+
+  approach(0,joyTarget,.105);
+  approach(5,sadTarget,.060);
+  approach(6,securityTarget,.075);
+
+  if(!a.grabbed046&&!a.recovering047){
+   const normalFear=3+hurt*12+hungry*7;
+   approach(1,normalFear,inside?.115:.056);
+   approach(4,0,inside?.042:.025);
+  }
+
+  approach(3,4,.0075);
+
+  const faithTarget=faithGoal052C(r);
+approach(7,faithTarget,.008);
+
+  for(let i=0;i<8;i++)v[i]=clampEmotion052(v[i]);
+ }

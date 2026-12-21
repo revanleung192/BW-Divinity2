@@ -1,0 +1,15 @@
+Function: checkAgent
+File ID: checkAgent
+Kind: FunctionDeclaration
+Lines: 8553-8556
+Parent: validateWorld050
+Bytes: 159
+Parts: 1
+
+Direct call names:
+finite050
+invariant050
+validVector050
+
+Possible callers by name:
+validateWorld050

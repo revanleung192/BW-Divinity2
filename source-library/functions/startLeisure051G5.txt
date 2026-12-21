@@ -1,0 +1,17 @@
+function startLeisure051G5(r,mode){
+  const a=r.p.agent;
+
+  r.mode=mode;
+  r.clock=0;
+  r.blocked=0;
+  r.baseTilt=a.g.rotation.x;
+  r.path=[];
+  r.target=null;
+  r.tree=null;
+
+  a.leisure051G5=true;
+  a.path=[];
+  a.target=null;
+  a.wait=0;
+  a.stuck=0;
+ }

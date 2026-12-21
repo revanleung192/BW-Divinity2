@@ -1,0 +1,66 @@
+function validateEmotions052(data,peopleData,roster056BP1=civ051.people){
+  if(data===undefined)return true;
+
+  const valid=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
+
+  if(!data||data.version!==1||
+     !valid(data.clock,0,1e12)||
+     !Number.isSafeInteger(data.day)||data.day<1||data.day>1e9||
+     !Array.isArray(data.people)||
+     data.people.length!==roster056BP1.length){
+   throw Error("情緒及個人記憶存檔格式無效。");
+  }
+
+  validateWitness052B(data.witness052B,data.clock,roster056BP1);
+validateFaith052C(data.faith052C,data.clock,data.people,roster056BP1);
+function checkMemories(list,limit){
+   if(!Array.isArray(list)||list.length>limit){
+    throw Error("個人記憶容量無效。");
+   }
+
+   for(const m of list){
+    if(!m||!Number.isSafeInteger(m.day)||m.day<0||m.day>1e9||
+       typeof m.relative!=="boolean"||
+       !Number.isInteger(m.minute)||m.minute<0||m.minute>=1440||
+       typeof m.text!=="string"||m.text.length>180||
+       !["meal","chat","walk","shade","sleep","hungry",
+        "grab","release","throw","heal","thunder","gift","prayer"].includes(m.kind)||
+       !Array.isArray(m.changes)||m.changes.length!==8||
+       !m.changes.every(n=>valid(n,-100,100))){
+     throw Error("村民事件記憶資料無效。");
+    }
+   }
+  }
+
+  data.people.forEach((r,i)=>{
+   if(!r||r.id!==roster056BP1[i].id||
+      ![0,1].includes(r.tribe)||
+      peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
+      !valid(r.health,0,100)||
+      !Array.isArray(r.values)||r.values.length!==8||
+      !r.values.every(n=>valid(n,0,100))){
+    throw Error("村民情緒資料無效："+(i+1));
+   }
+
+   checkMemories(r.daily,24);
+   checkMemories(r.important,12);
+
+   if(!r.counts||!["throws","heals","thunder"].every(k=>
+    Number.isSafeInteger(r.counts[k])&&
+    r.counts[k]>=0&&r.counts[k]<1e9
+   )){
+    throw Error("村民神明互動統計無效。");
+   }
+
+   if(!r.cooldown||typeof r.cooldown!=="object"||
+      Array.isArray(r.cooldown)||
+      Object.keys(r.cooldown).some(k=>
+       !["meal","chat","walk","shade","sleep","hungry","healReward","gift"].includes(k)||
+       !valid(r.cooldown[k],0,data.clock)
+      )){
+    throw Error("村民情緒事件冷卻資料無效。");
+   }
+  });
+
+  return true;
+ }

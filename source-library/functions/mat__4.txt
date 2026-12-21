@@ -1,0 +1,18 @@
+function mat(name){
+  if(materials[name])return materials[name];
+
+  const m=new T.MeshStandardMaterial({
+   color:colors[name],
+   roughness:name==="black"?.20:.85,
+   metalness:0,
+   flatShading:true
+  });
+
+  if(name==="white"){
+   m.emissive.setHex(0x888877);
+   m.emissiveIntensity=.65;
+  }
+
+  materials[name]=m;
+  return m;
+ }

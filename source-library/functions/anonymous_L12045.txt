@@ -1,0 +1,4 @@
+o=>
+  !industry051C.claims.has(o.key)&&
+  !wfFailed(wfIndustryFailures,p,o.key)&&
+  suitable051C(o.site.x,o.site.z,tribe)

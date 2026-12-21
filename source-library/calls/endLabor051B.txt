@@ -1,0 +1,14 @@
+Function: endLabor051B
+File ID: endLabor051B
+Kind: FunctionDeclaration
+Lines: 12112-12128
+Parent: startDivinity
+Bytes: 327
+Parts: 1
+
+Direct call names:
+.delete
+.get
+
+Possible callers by name:
+updateLaborWorker051B

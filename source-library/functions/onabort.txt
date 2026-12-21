@@ -1,0 +1,1 @@
+()=>reject(tx.error||Error("存檔交易已取消。"))

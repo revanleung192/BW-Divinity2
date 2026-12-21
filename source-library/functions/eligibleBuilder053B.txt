@@ -1,0 +1,30 @@
+function eligibleBuilder053B(p){
+  const a=p?.agent;
+
+  if(!isBuilder053B(p)||!a||!a.g?.visible||
+     a.health<=0||a.grabbed046||a.recovering047||
+     a.sleeping051G3||a.praying052C||
+     a.reaction052A||p.energy<23||p.hunger<30)return false;
+
+  const hour=hour051();
+
+  if(!((hour>=7&&hour<12)||
+       (hour>=13&&hour<19)))return false;
+
+  if(supply053A.jobs.has(p)||
+     logistics051A.workers.has(p)||
+     labor051B.workers.has(p)||
+     industry051C.workers.has(p))return false;
+
+  if(mealBusy051G4(p)||mealNight051G4(p))return false;
+
+  const h=homeRecord051G3(p);
+
+  if(h&&(h.inside||h.hold||h.mode!=="day"))return false;
+
+  const l=leisure051G5.records.get(p);
+
+  if(l&&l.mode!=="idle")return false;
+
+  return true;
+ }

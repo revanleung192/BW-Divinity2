@@ -1,0 +1,47 @@
+Function: walkable051A
+File ID: walkable051A
+Kind: FunctionDeclaration
+Lines: 10217-10230
+Parent: startDivinity
+Bytes: 413
+Parts: 1
+
+Direct call names:
+.abs
+.isFinite
+blocked
+terrain
+
+Possible callers by name:
+access074
+accessibleSite053
+animalSpace058
+assignBuilder053B
+assignSupply053A
+canFinish053C
+clearLine051A
+depotSite051A
+diningPoint051G4
+entrance051G3
+findStoreSite051D
+finishTimber051G1
+guardianClear052D
+inspectSite053
+moveLeisure051G5
+moveMeal051G4
+openDrop051B
+opening051G4
+pickupPosition051D
+planar058
+plot061
+sacredSlots052D
+startRest051G5
+startShade051G5
+startWalk051G5
+suitable051C
+updateIndustryWorker051C
+updateLaborWorker051B
+updateVisit052D
+updateWorker051A
+warehouseSite051B
+wfPositions

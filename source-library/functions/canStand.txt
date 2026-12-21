@@ -1,0 +1,27 @@
+function canStand(a,x,z){
+
+ if(terrain(x,z)<.45)return false;
+
+ if(blocked(x,z,a.radius))return false;
+
+ const oldY=terrain(a.x,a.z);
+ const newY=terrain(x,z);
+
+ if(Math.abs(newY-oldY)>.34)return false;
+
+ for(const b of agents){
+
+  if(a===b||b.grabbed046||b.sleeping051G3)continue;
+
+  const dx=x-b.x,dz=z-b.z;
+
+  const rr=a.radius+b.radius;
+
+  const old=(a.x-b.x)**2+(a.z-b.z)**2;
+  const next=dx*dx+dz*dz;
+
+  if(next<rr*rr&&next<old)return false;
+ }
+
+ return true;
+}

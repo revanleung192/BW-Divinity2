@@ -1,0 +1,18 @@
+Function: eligibleFaith052C
+File ID: eligibleFaith052C
+Kind: FunctionDeclaration
+Lines: 21278-21309
+Parent: startDivinity
+Bytes: 770
+Parts: 1
+
+Direct call names:
+.get
+.isFinite
+hasTask051G3
+homeRecord051G3
+hour051
+mealRecord051G4
+
+Possible callers by name:
+updateFaith052C

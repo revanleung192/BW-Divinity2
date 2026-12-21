@@ -1,0 +1,6 @@
+function disposeGhost(g){
+  if(!g)return;
+  g.removeFromParent();
+  g.traverse(o=>{if(o.geometry)o.geometry.dispose()});
+  g.userData.material?.dispose();
+ }

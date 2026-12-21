@@ -1,0 +1,22 @@
+Function: mealBusy051G4
+File ID: mealBusy051G4
+Kind: FunctionDeclaration
+Lines: 16289-16292
+Parent: startDivinity
+Bytes: 90
+Parts: 1
+
+Direct call names:
+mealRecord051G4
+
+Possible callers by name:
+assignIndustry051C
+assignLabor051B
+assignWorker051A
+eligibleBuilder053B
+leisureAvailable051G5
+releaseLeisure051G5
+suitableCarrier053A
+tryVisit052D
+updateHome051G3
+updateVisit052D

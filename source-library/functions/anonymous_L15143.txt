@@ -1,0 +1,12 @@
+()=>({
+   total:0,
+   mature:0,
+   young:0,
+   sapling:0,
+   juvenile:0,
+   stumps:0,
+   oldYoung:0,
+   ratio:1,
+   next:Infinity,
+   germination:Infinity
+  })

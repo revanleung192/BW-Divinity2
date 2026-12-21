@@ -1,0 +1,15 @@
+Function: transit
+File ID: transit
+Kind: FunctionDeclaration
+Lines: 25789-25803
+Parent: runtime100B04
+Bytes: 463
+Parts: 1
+
+Direct call names:
+.isFinite
+.isInteger
+cargo093
+
+Possible callers by name:
+refresh__4

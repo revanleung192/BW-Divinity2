@@ -1,0 +1,10 @@
+function roadSafe053D(x,z){
+  if(!Number.isFinite(x)||!Number.isFinite(z)||
+     Math.abs(x)>HW-1||Math.abs(z)>HH-1)return false;
+
+  const y=terrain(x,z);
+
+  if(!Number.isFinite(y)||y<.72||y>25)return false;
+
+  return !blocked(x,z,.60);
+ }

@@ -1,0 +1,20 @@
+Function: restoreHousing053C
+File ID: restoreHousing053C
+Kind: FunctionDeclaration
+Lines: 29567-29608
+Parent: startDivinity
+Bytes: 794
+Parts: 1
+
+Direct call names:
+.clear
+.slice
+createPermanent053C
+rebuildNavigation
+refreshInfluence074
+removeEntry053C
+snapshotHousing053C
+validateHousing053C
+
+Possible callers by name:
+nativeRestore100B05

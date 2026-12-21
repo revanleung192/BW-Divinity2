@@ -1,0 +1,96 @@
+function updateLeisure051G5(dt){
+  const now=Number(state.time)||0;
+
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     typeof memory050!=="undefined"&&memory050?.open){
+   leisure051G5.previousTime=now;
+   return;
+  }
+
+  if(!leisure051G5.ready||
+     leisure051G5.records.size!==civ051.people.length||
+     civ051.people.some(p=>!leisure051G5.records.has(p)||
+      leisure051G5.records.get(p).tribe!==p.tribe)){
+   for(const s of Array.from(leisure051G5.sessions)){
+    stopSession051G5(s,false);
+   }
+
+   for(const r of leisure051G5.records.values()){
+    cancelLeisure051G5(r);
+   }
+
+   syncLeisure051G5();
+
+   for(const [key,bond] of leisure051G5.bonds){
+    const x=leisure051G5.byId.get(bond.a);
+    const y=leisure051G5.byId.get(bond.b);
+    if(!x||!y||x.tribe!==y.tribe)leisure051G5.bonds.delete(key);
+   }
+  }
+
+  let elapsed=now-leisure051G5.previousTime;
+  leisure051G5.previousTime=now;
+
+  if(!Number.isFinite(elapsed)||elapsed<0||elapsed>1)elapsed=0;
+
+  const step=Math.min(.2,dt);
+
+  leisure051G5.clock+=step;
+  leisure051G5.routeBudget=2;
+
+  for(const r of leisure051G5.records.values()){
+   r.retry=Math.max(0,r.retry-step);
+   r.social=Math.max(0,r.social-.8*elapsed);
+  }
+
+  for(const s of Array.from(leisure051G5.sessions)){
+   try{
+    updateChat051G5(s,step);
+   }catch(e){
+    leisure051G5.error=String(e.message||e);
+    stopSession051G5(s,false);
+    console.warn("Village chat",e);
+   }
+  }
+
+  for(const r of leisure051G5.records.values()){
+   if(r.session||r.mode==="idle")continue;
+
+   try{
+    updateSolo051G5(r,step);
+   }catch(e){
+    leisure051G5.error=String(e.message||e);
+    cancelLeisure051G5(r);
+    console.warn("Village leisure",e);
+   }
+  }
+
+  if(!leisureHours051G5(hour051()))return;
+
+  if(leisure051G5.clock>=leisure051G5.nextScan){
+   leisure051G5.nextScan=leisure051G5.clock+.55;
+
+   const list=Array.from(leisure051G5.records.values());
+   const offset=Math.floor(leisure051G5.clock*3)%Math.max(1,list.length);
+
+   let assignments=0;
+
+   for(let i=0;i<list.length&&assignments<3;i++){
+    const r=list[(offset+i)%list.length];
+
+    if(r.mode!=="idle"||r.retry>0||!leisureAvailable051G5(r))continue;
+    if(Math.random()>.72)continue;
+
+    try{
+     chooseLeisure051G5(r);
+     if(r.mode!=="idle")assignments++;
+    }catch(e){
+     leisure051G5.error=String(e.message||e);
+     cancelLeisure051G5(r);
+     r.retry=5;
+     console.warn("Leisure assignment",e);
+    }
+   }
+  }
+ }

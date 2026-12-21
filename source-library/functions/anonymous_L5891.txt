@@ -1,0 +1,4 @@
+f=>{
+      f.base.rotation.x=.72;
+      f.tip.rotation.x=.9;
+     }

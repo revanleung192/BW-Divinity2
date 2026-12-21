@@ -1,0 +1,6 @@
+function resourceText051C(item){
+  if(item.resource051C==="stone")return "石材";
+  if(item.resource051C==="fish")return "漁獲";
+  if(item.wood051B)return "木材";
+  return "農作物";
+ }

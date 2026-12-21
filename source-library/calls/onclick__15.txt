@@ -1,0 +1,11 @@
+Function: onclick
+File ID: onclick__15
+Kind: ArrowFunctionExpression
+Lines: 27862-27865
+Parent: createPanel059
+Bytes: 82
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

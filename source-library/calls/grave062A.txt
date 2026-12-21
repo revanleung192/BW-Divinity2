@@ -1,0 +1,18 @@
+Function: grave062A
+File ID: grave062A
+Kind: FunctionDeclaration
+Lines: 28405-28421
+Parent: startDivinity
+Bytes: 444
+Parts: 1
+
+Direct call names:
+.add
+.get
+.updateMatrixWorld
+Error
+cemetery061
+fixed062A
+getLot062A
+
+Possible callers by name:

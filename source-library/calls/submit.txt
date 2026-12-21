@@ -1,0 +1,20 @@
+Function: submit
+File ID: submit
+Kind: FunctionDeclaration
+Lines: 23757-23771
+Parent: installDivineHousing090
+Bytes: 592
+Parts: 1
+
+Direct call names:
+.push
+.set
+closePlacement
+drawQueue
+ghost
+say
+showGhost
+validate
+
+Possible callers by name:
+anonymous_L24036

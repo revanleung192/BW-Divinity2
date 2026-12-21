@@ -1,0 +1,15 @@
+function guardianClear052D(x,z,checkPeople=true){
+  if(!walkable051A(x,z,.77)||insideFarm(x,z,.55))return false;
+
+  if(checkPeople){
+   for(const a of agents){
+    if(a.grabbed046||a.sleeping051G3)continue;
+
+    if(Math.hypot(a.x-x,a.z-z)<.78+(a.radius||.32)){
+     return false;
+    }
+   }
+  }
+
+  return true;
+ }

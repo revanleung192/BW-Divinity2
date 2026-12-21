@@ -1,0 +1,5 @@
+p=>({
+        id:p.id,tribe:p.tribe,total:0,
+        templeTotal:0,mana:0,today:0,todayMana:0,
+        next:1,last:"尚未祈禱"
+      })

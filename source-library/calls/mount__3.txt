@@ -1,0 +1,22 @@
+Function: mount
+File ID: mount__3
+Kind: FunctionDeclaration
+Lines: 25731-25781
+Parent: runtime100B04
+Bytes: 3056
+Parts: 1
+
+Direct call names:
+.getElementById
+.map
+button
+divider
+line
+node
+stopEvents
+
+Possible callers by name:
+tick__2
+tick__3
+tick__4
+toggle__3

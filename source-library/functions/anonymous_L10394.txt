@@ -1,0 +1,3 @@
+o=>
+         Number.isFinite(o.x)&&Number.isFinite(o.z)&&
+         Math.hypot(o.x-x,o.z-z)<r+(Number(o.r)||.25)

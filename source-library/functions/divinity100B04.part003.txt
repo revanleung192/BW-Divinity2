@@ -1,0 +1,19 @@
+|e.metaKey||
+     e.target?.isContentEditable||
+     /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;
+  if(e.code==='F2'){
+   e.preventDefault();
+   try{toggle()}catch(error){warn(error)}
+  }
+ });
+ return {block,tick,reset,readB05(){return {reserve,paused}},writeB05(d){reserve=d.reserve;paused=d.paused;if(open)refresh()},refreshB05(){if(open)refresh()}};
+})(function policy100B04(tribe,wood,reserve,paused){
+ if(tribe!==0)return false;
+ if(paused)return true;
+ if(reserve===0)return false;
+ if(!Number.isFinite(wood)||wood<0)return true;
+ return wood<reserve+6;
+});
+ }
+ return divinity100B04.instance;
+}

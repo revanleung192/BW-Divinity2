@@ -1,0 +1,16 @@
+Function: settlementTime053D
+File ID: settlementTime053D
+Kind: FunctionDeclaration
+Lines: 30178-30186
+Parent: startDivinity
+Bytes: 268
+Parts: 1
+
+Direct call names:
+.floor
+.isFinite
+.padStart
+String
+
+Possible callers by name:
+settlementOverview053D

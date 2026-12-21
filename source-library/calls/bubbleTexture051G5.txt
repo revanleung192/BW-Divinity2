@@ -1,0 +1,23 @@
+Function: bubbleTexture051G5
+File ID: bubbleTexture051G5
+Kind: FunctionDeclaration
+Lines: 17247-17281
+Parent: startDivinity
+Bytes: 907
+Parts: 1
+
+Direct call names:
+.arc
+.beginPath
+.closePath
+.createElement
+.fill
+.getContext
+.lineTo
+.moveTo
+.rect
+.roundRect
+
+Possible callers by name:
+makeBubble051G5
+showBubble051G5

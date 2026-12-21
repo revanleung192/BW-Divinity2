@@ -1,0 +1,34 @@
+Function: renderOriginalLife052A
+File ID: renderOriginalLife052A
+Kind: FunctionDeclaration
+Lines: 13954-14065
+Parent: startDivinity
+Bytes: 3711
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+.filter
+.forEach
+.get
+.isFinite
+.map
+.max
+.min
+.reduce
+.replaceChildren
+.slice
+.toFixed
+String
+capturePanel052A
+lifeEntries051G
+lineLife051G
+renderHome051G3
+renderLeisure051G5
+renderMeals051G4
+renderVillage051G6
+timeLife051G
+
+Possible callers by name:
+renderLife051G

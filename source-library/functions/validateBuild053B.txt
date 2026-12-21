@@ -1,0 +1,24 @@
+function validateBuild053B(data,sites){
+  if(data===undefined)return true;
+
+  const fail=()=>{throw Error("住宅施工進度存檔格式無效。")};
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.projects)||
+     data.projects.length!==2)fail();
+
+  data.projects.forEach((pr,i)=>{
+   if(pr===null)return;
+
+   const s=sites?.[i];
+
+   if(!pr||!s||pr.tribe!==i||
+      !Number.isFinite(pr.x)||!Number.isFinite(pr.z)||
+      !Number.isFinite(pr.seconds)||
+      pr.seconds<0||pr.seconds>120||
+      Math.hypot(pr.x-s.x,pr.z-s.z)>.01||
+      s.wood!==12)fail();
+  });
+
+  return true;
+ }

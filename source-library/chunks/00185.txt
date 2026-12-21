@@ -1,0 +1,173 @@
+  tribe,
+    key,
+    number:home051G3.houses.filter(q=>q.tribe===tribe).length+1,
+    capacity:4,
+    residents:[],
+    windows,
+    inside:0,
+    dynamic053C:true
+   };
+
+   entry.h=h;
+h.completedHour053D=Number.isFinite(record.completedHour053D)?record.completedHour053D:null;
+
+   if(windows.length!==2){
+    throw Error("住宅窗戶識別數量不正確："+windows.length);
+   }
+
+   home051G3.houses.push(h);
+
+   entry.effect=makeSmoke053C(h);
+   housing053C.entries.push(entry);
+
+   raw.g.userData.fixed=true;
+   raw.g.userData.permanentHouse053C=true;
+
+   return entry;
+
+  }catch(error){
+   if(!entry.raw&&house.registered051G3.length>beforeRaw){
+    entry.raw=house.registered051G3[beforeRaw];
+   }
+
+   if(!entry.obstacle&&obstacles.length>beforeObstacle){
+    entry.obstacle=obstacles.slice(beforeObstacle).find(o=>
+     o.type==="house"&&(!entry.raw||o.object===entry.raw.g)
+    );
+   }
+
+   removeEntry053C(entry);
+   throw error;
+  }
+ }
+
+ function moveResident053C(r,destination){
+  if(!r||!destination||r.house===destination||
+     r.p.tribe!==destination.tribe||
+     freeBed054H(destination)<=0||
+     destination.residents.includes(r))return false;
+
+  const old=r.house;
+
+  if(old){
+   const i=old.residents.indexOf(r);
+   if(i<0)return false;
+   old.residents.splice(i,1);
+  }
+
+  r.house=destination;
+  destination.residents.push(r);
+
+  return true;
+ }
+
+ function residentAvailable053C(r){
+  const a=r.p?.agent;
+
+  if(!a||r.inside||r.hold||
+     r.mode!=="day"||
+     a.grabbed046||a.recovering047||
+     a.sleeping051G3||
+     a.construction053A||
+     a.praying052C||
+     a.reaction052A)return false;
+
+  return !unavailable051G3(a)&&
+   !hasTask051G3(r.p);
+ }
+
+ function balanceResidents053C(tribe){
+  const hour=hour051();
+
+  if(hour<7||hour>=18)return;
+  if(!home051G3.ready)return;
+
+  const homes=home051G3.houses.filter(h=>h.tribe===tribe);
+  const added=homes.filter(h=>h.dynamic053C);
+
+  if(!added.length)return;
+
+  const records=Array.from(home051G3.records.values()).filter(r=>
+   r.p.tribe===tribe
+  );
+
+  for(const r of records){
+   if(r.house||!residentAvailable053C(r))continue;
+
+   const a=r.p.agent;
+
+   const candidates=homes.filter(h=>
+    freeBed054H(h)>0
+   ).sort((u,v)=>
+    u.residents.length-v.residents.length||
+    Math.hypot(a.x-u.x,a.z-u.z)-
+    Math.hypot(a.x-v.x,a.z-v.z)
+   );
+
+   if(candidates.length){
+    moveResident053C(r,candidates[0]);
+   }
+  }
+
+  if(records.some(r=>!r.house))return;
+
+  const dest=added.filter(h=>freeBed054H(h)>0).sort((a,b)=>
+   a.residents.length-b.residents.length
+  )[0];
+
+  if(!dest||freeBed054H(dest)<=0)return;
+
+  const sources=homes.filter(h=>
+   h!==dest&&h.residents.length>=dest.residents.length+2
+  ).sort((a,b)=>b.residents.length-a.residents.length);
+
+  for(const source of sources){
+   const candidate=source.residents.filter(r=>
+    residentAvailable053C(r)&&
+    !housing053C.transferred.has(r)&&!keepCouple054B(r)
+   ).sort((a,b)=>
+    Math.hypot(a.p.agent.x-dest.x,a.p.agent.z-dest.z)-
+    Math.hypot(b.p.agent.x-dest.x,b.p.agent.z-dest.z)
+   )[0];
+
+   if(candidate&&moveResident053C(candidate,dest)){
+    housing053C.transferred.add(candidate);
+    break;
+   }
+  }
+ }
+
+ function canFinish053C(site){
+  if(!site||!Number.isFinite(site.x)||
+     !Number.isFinite(site.z)||!Number.isFinite(site.angle)){
+   return "住宅位置資料無效";
+  }
+
+  const y=terrain(site.x,site.z);
+
+  if(!Number.isFinite(y)||y<.52||y>25){
+   return "住宅地形不適合";
+  }
+
+  for(const o of obstacles){
+   if(Math.hypot(o.x-site.x,o.z-site.z)<
+      2.28+o.r+.03){
+    return "住宅範圍有其他障礙物";
+   }
+  }
+
+  const x=site.x+Math.sin(site.angle)*3.38;
+  const z=site.z+Math.cos(site.angle)*3.38;
+
+  if(!walkable051A(x,z,.32)){
+   return "住宅正門通道受到阻擋";
+  }
+
+  for(const a of agents){
+   if(!a||a.sleeping051G3||a.grabbed046||
+      !Number.isFinite(a.x)||!Number.isFinite(a.z))continue;
+
+   const radius=Number.isFinite(a.radius)?a.radius:.40;
+
+   if(Math.hypot(a.x-site.x,a.z-site.z)<
+     

@@ -1,0 +1,21 @@
+Function: ecoRock072
+File ID: ecoRock072
+Kind: FunctionDeclaration
+Lines: 1664-1680
+Parent: startDivinity
+Bytes: 475
+Parts: 1
+
+Direct call names:
+.isFinite
+addObstacle
+blocked
+ecoBounds072
+nearVillage
+placeInstance
+random
+rnd
+terrain
+
+Possible callers by name:
+startDivinity

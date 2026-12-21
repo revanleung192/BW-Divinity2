@@ -1,0 +1,26 @@
+Function: quotaUpdate056A
+File ID: quotaUpdate056A
+Kind: FunctionDeclaration
+Lines: 34011-34047
+Parent: startDivinity
+Bytes: 1161
+Parts: 1
+
+Direct call names:
+.filter
+.isFinite
+.min
+.sort
+.warn
+String
+getEconomy055C
+hour051
+quotaCounts056A
+quotaPeople056A
+quotaPlan056A
+quotaState056A
+quotaTargets056A
+setJob055C
+
+Possible callers by name:
+updateEconomy055C

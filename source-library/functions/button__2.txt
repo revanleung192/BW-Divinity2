@@ -1,0 +1,7 @@
+function button(parent,label,fn){
+  const e=node('button',parent,label,
+   'font:13px Microsoft JhengHei,sans-serif;color:#f4dfb6;background:#24434e;border:1px solid #52717b;padding:8px 10px;border-radius:7px;cursor:pointer;width:auto;height:auto;line-height:1.4');
+  e.type='button';
+  e.onclick=ev=>{ev.stopPropagation();try{fn()}catch(error){warn(error)}};
+  return e;
+ }

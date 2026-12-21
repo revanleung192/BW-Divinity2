@@ -1,0 +1,9 @@
+function snapshotStore051D(){
+  return {
+   version:1,
+   fish:[
+    normalizeFish051D(0),
+    normalizeFish051D(1)
+   ]
+  };
+ }

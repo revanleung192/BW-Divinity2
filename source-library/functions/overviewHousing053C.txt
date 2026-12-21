@@ -1,0 +1,91 @@
+function overviewHousing053C(nodes,line,text){
+  const homes=home051G3.houses.filter(h=>h.tribe===0);
+  const added=homes.filter(h=>h.dynamic053C);
+
+  const people=civ051.people.filter(p=>p.tribe===0);
+
+  const capacity=homes.reduce((n,h)=>n+h.capacity,0);
+
+  const assigned=homes.reduce((n,h)=>n+h.residents.length,0);
+
+  text("🏘️ 正式住宅及居民","#e6ce98");
+
+  line("自主興建住宅",added.length+" 座");
+  line("正式住宅容量",capacity+" 人");
+  line("已登記居民",assigned+" 人");
+  line("空置床位",Math.max(0,capacity-assigned)+" 個");
+
+  line("住宅使用率",capacity?
+   (people.length/capacity*100).toFixed(1)+"%":"—");
+
+  const root=document.createElement("details");
+
+  root.style.cssText=
+   "margin:8px 0;padding:9px;border:1px solid #a9bc8944;border-radius:9px";
+
+  const summary=document.createElement("summary");
+
+  summary.textContent="🏠 住宅資料（"+homes.length+"）";
+  summary.style.cssText="cursor:pointer;color:#e4c88c;font-size:12px";
+
+  root.appendChild(summary);
+
+  for(const h of homes){
+   const row=document.createElement("details");
+
+   row.style.cssText=
+    "padding:7px 2px;border-bottom:1px solid #9ab69b22;font-size:11px";
+
+   const title=document.createElement("summary");
+
+   title.style.cssText="cursor:pointer;color:#c6dec1";
+
+   title.textContent="住宅 "+String(h.number).padStart(2,"0")+
+    (h.dynamic053C?" 🆕":"")+
+    "　"+h.residents.length+" / "+h.capacity;
+
+   row.appendChild(title);
+
+   const inside=h.residents.filter(r=>r.inside&&r.house===h).length;
+
+   const info=document.createElement("div");
+
+   info.style.cssText="padding:6px;line-height:1.9;color:#b9ceba";
+
+   info.textContent=(h.dynamic053C?
+    "文明自主興建":"原有住宅")+" · 屋內 "+inside+" 人";
+
+   row.appendChild(info);
+
+   for(const r of h.residents){
+    const person=document.createElement("div");
+
+    person.style.cssText="padding:3px 7px;color:#c7d9c5";
+
+    person.textContent="👤 "+
+     String(r.p.name||("村民 "+r.p.id))+
+     (r.inside?" · 正在休息":" · 外出");
+
+    row.appendChild(person);
+   }
+
+   if(!h.residents.length){
+    const empty=document.createElement("div");
+    empty.textContent="暫時沒有居民";
+    empty.style.cssText="padding:5px;color:#b6bba5";
+    row.appendChild(empty);
+   }
+
+   root.appendChild(row);
+  }
+
+  nodes.push(root);
+
+  if(build053B.projects[0]?.completed&&housing053C.status[0]){
+   text("落成狀態："+housing053C.status[0],"#e7c88a");
+  }
+
+  if(housing053C.errors[0]){
+   text("住宅提示："+housing053C.errors[0],"#efae8a");
+  }
+ }

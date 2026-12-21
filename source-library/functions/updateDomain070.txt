@@ -1,0 +1,36 @@
+function updateDomain070(force=false){
+ const d=domain070;
+ const now=performance.now();
+ if(force||now-d.lastCheck>=650){
+  d.lastCheck=now;
+  baseline070();
+  if(d.initial)recalculate071(homeKeys071());
+ }
+ if(force||d.dirty||d.moving){
+  if(!force&&now-d.lastDraw<45)return;
+  const elapsed=d.previousTime?
+   Math.min(.15,Math.max(0,(now-d.previousTime)/1000)):.05;
+  d.previousTime=now;
+  d.lastDraw=now;
+  let moving=false;
+  if(d.options.smooth){
+   const blend=1-Math.exp(-elapsed*2.35);
+   for(let i=0;i<d.sectors;i++){
+    const diff=d.target[i]-d.current[i];
+    if(Math.abs(diff)<.02)d.current[i]=d.target[i];
+    else{
+     d.current[i]+=diff*blend;
+     moving=true;
+    }
+   }
+  }
+  d.moving=moving;
+  let sq=0;
+  for(const r of d.current)sq+=r*r;
+  d.radius=Math.sqrt(sq/d.sectors);
+  redraw071();
+  information071();
+ }else{
+  d.previousTime=now;
+ }
+}

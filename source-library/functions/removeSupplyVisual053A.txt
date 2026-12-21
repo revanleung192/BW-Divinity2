@@ -1,0 +1,7 @@
+function removeSupplyVisual053A(site){
+  if(site?.root){
+   supplyRoot053A.remove(site.root);
+   site.root=null;
+   site.visualKey="";
+  }
+ }

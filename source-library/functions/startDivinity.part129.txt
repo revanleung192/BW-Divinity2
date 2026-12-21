@@ -1,0 +1,177 @@
+052.clock+6+(p.id%5)*.45;
+
+  if(near)faith052C.pulse=1;
+
+  cancelFaith052C(p,f);
+
+  try{showIcon052A(p,"✨",1.5)}catch(e){}
+ }
+
+ function syncDayFaith052C(){
+  const day=emotionTime052().day;
+
+  if(day===faith052C.day)return;
+
+  faith052C.day=day;
+
+  for(const f of faith052C.records.values()){
+   f.today=0;
+   f.todayMana=0;
+  }
+ }
+
+ function updateFaith052C(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0)return;
+
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+
+  try{
+   const now=emotion052.clock;
+   let elapsed=now-faith052C.last;
+   faith052C.last=now;
+
+   if(!Number.isFinite(elapsed)||elapsed<0||elapsed>1)elapsed=0;
+
+   syncDayFaith052C();
+
+   if(!faith052C.temple)findTemple052C();
+
+   const step=Math.min(.2,dt);
+
+   faith052C.check+=elapsed;
+   faith052C.pulse=Math.max(0,faith052C.pulse-step*.8);
+
+   const check=faith052C.check>=.12;
+   const interval=check?Math.min(.5,faith052C.check):0;
+
+   if(check)faith052C.check=0;
+
+   let sum=0,count=0;
+
+   for(const p of civ051.people){
+    if(p.tribe!==0)continue;
+
+    const r=emotion052.records.get(p);
+
+    if(!r)continue;
+
+    const f=recordFaith052C(p);
+
+    sum+=r.values[7];
+    count++;
+
+    if(f.action?.sacred052D)continue;
+if(f.action){
+     const a=p.agent;
+
+     const moved=Math.hypot(
+      a.x-f.action.x,a.z-f.action.z
+     )>.12;
+
+     if(moved||!eligibleFaith052C(p)||
+        f.action.temple&&distanceTemple052C(p)>9){
+      f.last="祈禱中止";
+      cancelFaith052C(p,f);
+      f.next=now+.4;
+      continue;
+     }
+
+     if(elapsed<=0)continue;
+
+     f.action.elapsed+=step;
+
+     if(f.action.elapsed>=f.action.duration){
+      completeFaith052C(p,f,r);
+     }
+
+     continue;
+    }
+
+    if(!check||now<f.next||f.today>=3||
+       !eligibleFaith052C(p))continue;
+
+    const d=personalFaith052C(r);
+
+    if(d.faith<25||d.will<25)continue;
+
+    const distance=distanceTemple052C(p);
+    const near=distance>=3.15&&distance<=8.5;
+
+    const rate=(near?.90:.22)*(d.will/100);
+    const chance=1-Math.exp(-rate*interval);
+
+    if(Math.random()<chance){
+     beginFaith052C(p,f,d,near);
+    }
+   }
+
+   const gem=faith052C.temple?.gem;
+
+   if(gem?.material&&count){
+    const average=sum/count;
+
+    const target=.45+average*.028+
+     faith052C.pulse*2.15;
+
+    if(Number.isFinite(gem.material.emissiveIntensity)){
+     gem.material.emissiveIntensity+=
+      (target-gem.material.emissiveIntensity)*
+      (1-Math.exp(-step*4));
+    }
+   }
+  }catch(e){
+   const message=String(e.message||e);
+   if(faith052C.error!==message){
+    console.warn("Faith and Fear",e);
+   }
+
+   faith052C.error=message;
+  }
+ }
+
+ function poseFaith052C(a,target){
+  const action=a.praying052C;
+
+  if(!action||a.grabbed046||a.recovering047||
+     a.sleeping051G3||a.villagePose051G6||
+     a.reaction052A)return;
+
+  const t=action.elapsed;
+  const rate=Math.min(1,t*4,Math.max(0,action.duration-t)*4);
+
+  target.x0=target.x0*(1-rate)-1.12*rate;
+  target.x1=target.x1*(1-rate)-1.12*rate;
+  target.z0=target.z0*(1-rate)+.29*rate;
+  target.z1=target.z1*(1-rate)-.29*rate;
+  target.head=target.head*(1-rate)+
+   (.22+.035*Math.sin(t*3))*rate;
+ }
+
+ function overviewFaith052C(parent,own){
+  const people=own.filter(p=>p.tribe===0&&emotion052.records.has(p));
+
+  if(!people.length)return;
+
+  const all=people.map(p=>({
+   p,
+   d:personalFaith052C(emotion052.records.get(p)),
+   f:recordFaith052C(p)
+  }));
+
+  const sum=fn=>all.reduce((n,x)=>n+fn(x),0);
+  const mean=fn=>sum(fn)/all.length;
+
+  uiSection052A(parent,"🙏 文明信仰");
+
+  uiMeter052A(parent,"✨ 信仰",mean(x=>x.d.faith),"#e4c780");
+  uiLine052A(parent,"❤️ 平均愛戴",mean(x=>x.d.love).toFixed(1)+"%");
+  uiLine052A(parent,"😨 平均畏懼",mean(x=>x.d.dread).toFixed(1)+"%");
+
+  uiLine052A(parent,"🙏 正在祈禱",
+   all.filter(x=>x.f.action).length+" 人");
+
+  uiLine052A(parent,"🏛️ 神殿附近祈禱",
+   all.filter(x=>x.f.action?.temple).length+" 人");
+
+  uiLine052A(parent,"今日完成祈

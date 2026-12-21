@@ -1,0 +1,17 @@
+Function: faithGoal052C
+File ID: faithGoal052C
+Kind: FunctionDeclaration
+Lines: 21207-21228
+Parent: startDivinity
+Bytes: 481
+Parts: 1
+
+Direct call names:
+.max
+.min
+.reduce
+clampEmotion052
+personalFaith052C
+
+Possible callers by name:
+simulateEmotion052

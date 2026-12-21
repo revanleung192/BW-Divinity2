@@ -1,0 +1,19 @@
+function statusLeisure051G5(r){
+  if(!r)return "";
+
+  switch(r.mode){
+case "templeWalk052D":return "前往神殿朝拜";
+case "templePray052D":return "在神殿前朝拜";
+
+
+   case "meet":return "前往與村民交談";
+   case "wait":return "等待聊天同伴";
+   case "chat":return "與村民聊天";
+   case "walk":return "在村莊附近散步";
+   case "arrive":return "散步後短暫停留";
+   case "tree":return "前往樹下乘涼";
+   case "shade":return "在樹下休息";
+   case "rest":return "放鬆及休息";
+   default:return "";
+  }
+ }

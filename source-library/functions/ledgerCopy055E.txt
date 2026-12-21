@@ -1,0 +1,8 @@
+function ledgerCopy055E(r){
+  return {
+    day:r.day,partial:r.partial,
+    start:{...r.start},previous:{...r.previous},
+    incoming:{...r.incoming},outgoing:{...r.outgoing},
+    served:r.served,samples:r.samples
+  };
+}

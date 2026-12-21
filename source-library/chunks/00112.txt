@@ -1,0 +1,139 @@
+leisure051G5.bonds.clear();
+  leisure051G5.previousTime=Number(state.time)||0;
+  leisure051G5.clock=0;
+  leisure051G5.nextScan=0;
+  leisure051G5.error="";
+
+  syncLeisure051G5();
+
+  if(!data)return;
+
+  for(const p of data.people){
+   const r=leisure051G5.byId.get(p.id);
+
+   if(!r||r.tribe!==p.tribe)continue;
+
+   r.trait=p.trait;
+   r.social=p.social;
+   r.chats=p.chats;
+   r.walks=p.walks;
+   r.rests=p.rests;
+   r.last=p.last;
+  }
+
+  for(const b of data.bonds){
+   leisure051G5.bonds.set(
+    bondKey051G5(b.a,b.b),
+    {a:b.a,b:b.b,value:b.value,chats:b.chats}
+   );
+  }
+ }
+
+ function renderLeisure051G5(){
+  const summary=summaryLife051G;
+  const details=detailsLife051G;
+  const select=selectLife051G;
+
+  if(!summary||!details||!select)return;
+
+  const own=civ051.people.filter(p=>p.tribe===0);
+  const person=own[Number(select.value)||0];
+  const r=leisure051G5.records.get(person);
+
+  if(!r||!person||person.tribe!==0)return;
+
+  const records=own.map(p=>leisure051G5.records.get(p)).filter(Boolean);
+
+  function section(parent,title){
+   const div=document.createElement("div");
+
+   div.style.cssText="border-top:1px solid #a9c39b44;margin:14px 0 9px;padding-top:10px;color:#ecd6a4;font-weight:bold;font-size:14px";
+
+   div.textContent=title;
+   parent.appendChild(div);
+  }
+
+  function line(parent,label,value){
+   const row=document.createElement("div");
+   row.style.cssText="display:flex;justify-content:space-between;gap:8px;margin:5px 0";
+
+   const a=document.createElement("span");
+   const b=document.createElement("span");
+
+   a.textContent=label;
+   b.textContent=String(value);
+   b.style.cssText="color:#e8d5a6;text-align:right";
+
+   row.append(a,b);
+   parent.appendChild(row);
+  }
+
+  function bar(parent,n,color){
+   const track=document.createElement("div");
+   track.style.cssText="height:6px;background:#071b14;border-radius:8px;overflow:hidden;margin:6px 0 10px";
+
+   const fill=document.createElement("div");
+   fill.style.cssText="height:100%;width:"+
+    Math.max(0,Math.min(100,n))+"%;background:"+color;
+
+   track.appendChild(fill);
+   parent.appendChild(track);
+  }
+
+  section(summary,"👥 村莊休閒生活");
+
+  line(summary,"正在聊天",records.filter(q=>q.mode==="chat").length+" 人");
+  line(summary,"正在散步",records.filter(q=>q.mode==="walk").length+" 人");
+  line(summary,"正在休息",records.filter(q=>q.mode==="rest"||q.mode==="shade").length+" 人");
+  line(summary,"感到孤單",records.filter(q=>q.social<20).length+" 人");
+
+  const mean=records.length?
+   records.reduce((sum,q)=>sum+q.social,0)/records.length:0;
+
+  line(summary,"平均社交滿足度",mean.toFixed(1)+"%");
+
+  const ownIds=new Set(own.map(p=>p.id));
+
+  const friendships=Array.from(leisure051G5.bonds.values()).filter(b=>
+   ownIds.has(b.a)&&ownIds.has(b.b)&&b.value>=35
+  ).length;
+
+  line(summary,"朋友關係",friendships+" 對");
+
+  section(details,"🧠 性格及社交");
+
+  line(details,"個人性格",leisure051G5.traits[r.trait]);
+  line(details,"目前休閒活動",statusLeisure051G5(r)||"沒有");
+  line(details,"社交狀態",socialText051G5(r.social));
+  line(details,"社交滿足度",Math.round(r.social)+"%");
+
+  bar(details,r.social,r.social<25?"#df8c76":"#9ccf88");
+
+  line(details,"累計聊天",r.chats+" 次");
+  line(details,"完成散步",r.walks+" 次");
+  line(details,"完成休息",r.rests+" 次");
+  line(details,"最近休閒",r.last);
+
+  section(details,"🤝 人際關係");
+
+  const friends=own.filter(p=>p!==person)
+   .map(p=>({p,n:score051G5(person.id,p.id)}))
+   .filter(o=>o.n>0)
+   .sort((a,b)=>b.n-a.n);
+
+  if(!friends.length){
+   const tip=document.createElement("div");
+   tip.style.cssText="font-size:12px;color:#a9c4ac";
+   tip.textContent="尚未與其他村民建立友誼。";
+   details.appendChild(tip);
+  }
+
+  for(const f of friends){
+   line(details,f.p.name||"村民 "+f.p.id,
+    relation051G5(f.n)+" · "+f.n);
+
+   bar(details,f.n,
+    f.n>=85?"#e2b476":f.n>=60?"#a9d58c":"#80b8bd");
+  }
+
+  if(leisure051G5.error){

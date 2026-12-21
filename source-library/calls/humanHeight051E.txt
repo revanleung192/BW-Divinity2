@@ -1,0 +1,16 @@
+Function: humanHeight051E
+File ID: humanHeight051E
+Kind: FunctionDeclaration
+Lines: 13410-13428
+Parent: startDivinity
+Bytes: 465
+Parts: 1
+
+Direct call names:
+.filter
+.floor
+.map
+.sort
+
+Possible callers by name:
+initializeGrowth051E

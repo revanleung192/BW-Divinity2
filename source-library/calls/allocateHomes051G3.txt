@@ -1,0 +1,29 @@
+Function: allocateHomes051G3
+File ID: allocateHomes051G3
+Kind: FunctionDeclaration
+Lines: 15664-15741
+Parent: startDivinity
+Bytes: 1761
+Parts: 1
+
+Direct call names:
+.clear
+.filter
+.forEach
+.get
+.hypot
+.map
+.push
+.sort
+.values
+currentNight051G3
+hasTask051G3
+hideHome051G3
+showHome051G3
+unavailable051G3
+updateLights051G3
+
+Possible callers by name:
+restoreHome051G3
+startDivinity
+updateHome051G3

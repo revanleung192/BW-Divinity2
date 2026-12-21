@@ -1,0 +1,12 @@
+Function: closeMemory050
+File ID: closeMemory050
+Kind: FunctionDeclaration
+Lines: 9258-9263
+Parent: startDivinity
+Bytes: 173
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+anonymous_L9310

@@ -1,0 +1,22 @@
+Function: drawMap
+File ID: drawMap
+Kind: FunctionDeclaration
+Lines: 4590-4631
+Parent: startDivinity
+Bytes: 854
+Parts: 1
+
+Direct call names:
+.drawImage
+.fillRect
+.hypot
+.strokeRect
+center070
+drawInfluenceMap071
+marker
+updateDomain070
+
+Possible callers by name:
+animate
+applyWorld050
+startDivinity

@@ -1,0 +1,13 @@
+Function: anonymous_L8400
+File ID: anonymous_L8400
+Kind: ArrowFunctionExpression
+Lines: 8400-8400
+Parent: packBatch050
+Bytes: 23
+Parts: 1
+
+Direct call names:
+.toFixed
+Number
+
+Possible callers by name:

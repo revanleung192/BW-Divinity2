@@ -1,0 +1,27 @@
+Function: tryVisit052D
+File ID: tryVisit052D
+Kind: FunctionDeclaration
+Lines: 22266-22338
+Parent: startDivinity
+Bytes: 1530
+Parts: 1
+
+Direct call names:
+.filter
+.get
+.min
+.random
+.set
+.slice
+.sort
+hasTask051G3
+hour051
+mealBusy051G4
+personalFaith052C
+recordFaith052C
+route051A
+sacredSlots052D
+startLeisure051G5
+
+Possible callers by name:
+chooseLeisure051G5

@@ -1,0 +1,35 @@
+Function: eventEmotion052
+File ID: eventEmotion052
+Kind: FunctionDeclaration
+Lines: 18784-18817
+Parent: startDivinity
+Bytes: 801
+Parts: 1
+
+Direct call names:
+.isFinite
+.min
+.push
+.round
+.slice
+.unshift
+.warn
+Number
+String
+clampEmotion052
+emotionTime052
+eventIcon052A
+publishWitness052B
+
+Possible callers by name:
+completeFaith052C
+deliveredGift052A
+emotionChat052
+emotionGrab052
+emotionHealing052
+emotionMeal052
+emotionRelease052
+emotionRest052
+emotionSettle052
+emotionThunder052
+simulateEmotion052

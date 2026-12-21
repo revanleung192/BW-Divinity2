@@ -1,0 +1,13 @@
+function restoreStore051D(data){
+  validateStore051D(data);
+
+  storage051D.fish=data?.fish?.slice()||[0,0];
+  storage051D.withdrawn=new WeakMap();
+  storage051D.time=0;
+  storage051D.visualTimer=0;
+
+  normalizeFish051D(0);
+  normalizeFish051D(1);
+
+  refreshStore051D();
+ }

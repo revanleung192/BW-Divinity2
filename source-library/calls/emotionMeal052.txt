@@ -1,0 +1,14 @@
+Function: emotionMeal052
+File ID: emotionMeal052
+Kind: FunctionDeclaration
+Lines: 18861-18876
+Parent: startDivinity
+Bytes: 366
+Parts: 1
+
+Direct call names:
+.get
+eventEmotion052
+
+Possible callers by name:
+finishMeal051G4

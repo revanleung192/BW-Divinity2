@@ -1,0 +1,5 @@
+function toggleTimber051G1(show){
+  timber051G1.visible=show;
+  timberPanel051G1.style.display=show?"block":"none";
+  if(show)renderTimber051G1();
+ }

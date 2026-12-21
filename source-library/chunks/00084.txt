@@ -1,0 +1,123 @@
+nt>432000.001||
+     data.development>data.age*1.201+.01){
+   throw Error("神獸成長存檔資料無效。");
+  }
+
+  return true;
+ }
+
+ function restoreGrowth051E(data){
+  validateGrowth051E(data);
+
+  growth051E.age=data?.age??0;
+  growth051E.development=data?.development??0;
+  growth051E.previousFrame=performance.now();
+
+  const stage=growthAt051E(growth051E.development);
+
+  growth051E.lastStage=stage.index;
+  growth051E.scaleTimer=0;
+  growth051E.uiTimer=0;
+  growth051E.rate=rate051E();
+
+  if(initializeGrowth051E())applyScale051E();
+
+  if(growth051E.panelOpen)renderGrowth051E();
+ }
+
+ const panel051E=document.createElement("section");
+ panel051E.id="beastInformation051E";
+ panel051E.style.cssText=
+  "display:none;position:fixed;left:18px;top:50%;"+
+  "transform:translateY(-50%);width:min(345px,93vw);"+
+  "max-height:88vh;overflow:auto;z-index:115;"+
+  "pointer-events:auto;background:linear-gradient(160deg,#19394bf7,#0c2233f7);"+
+  "border:1px solid #9bc9e28c;border-radius:17px;"+
+  "padding:19px;color:#dcebf2;font-size:12px;"+
+  "font-family:Microsoft JhengHei,sans-serif;"+
+  "box-shadow:0 15px 48px #0008;line-height:1.7;";
+
+ panel051E.innerHTML=`
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <div>
+    <div style="font-size:21px;font-weight:bold;color:#e9d8b1">
+     🐺 月影狼
+    </div>
+    <div style="font-size:10px;letter-spacing:2px;color:#9fc8de">
+     MOONVEIL WOLF
+    </div>
+   </div>
+   <button id="closeGrowth051E" style="display:block;width:30px;
+    height:30px;padding:0;border-radius:50%;border:1px solid #99b5c955;
+    color:#d2e4ef;background:#2f5062;cursor:pointer">×</button>
+  </div>
+  <div id="growthContent051E"></div>
+  <div style="font-size:11px;color:#88aec3;margin-top:15px">
+   神獸具有獨立意志，不可直接指揮。<br>
+   K 關閉 · C 尋找神獸
+  </div>
+ `;
+
+ document.body.appendChild(panel051E);
+
+ function toggleGrowth051E(show){
+  growth051E.panelOpen=show;
+  panel051E.style.display=show?"block":"none";
+  if(show)renderGrowth051E();
+ }
+
+ document.getElementById("closeGrowth051E").onclick=()=>{
+  toggleGrowth051E(false);
+ };
+
+ for(const ev of [
+  "pointerdown","pointermove","pointerup","mousedown",
+  "mouseup","click","wheel","contextmenu"
+ ]){
+  panel051E.addEventListener(ev,e=>e.stopPropagation());
+ }
+
+ window.addEventListener("keydown",e=>{
+  if(e.code!=="KeyK"||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+
+  if(typeof memory050!=="undefined"&&memory050.open)return;
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||""))return;
+  if(e.target?.isContentEditable)return;
+
+  toggleGrowth051E(!growth051E.panelOpen);
+ });
+
+ function meter051E(value,color){
+  const v=Math.max(0,Math.min(100,value));
+  return '<div style="height:7px;background:#071c29;'+
+   'border-radius:8px;overflow:hidden;margin:4px 0 11px">'+
+   '<div style="height:100%;border-radius:8px;width:'+v+
+   '%;background:'+color+'"></div></div>';
+ }
+
+ function row051E(label,value){
+  return '<div style="display:flex;justify-content:space-between;'+
+   'gap:8px;margin:4px 0"><span>'+label+'</span>'+
+   '<span style="color:#c9e3ef">'+value+'</span></div>';
+ }
+
+ function renderGrowth051E(){
+  const data=growthAt051E(growth051E.development);
+  const content=document.getElementById("growthContent051E");
+  const percent=data.overall*100;
+
+  let html='<div style="padding:13px;margin:15px 0;'+
+   'background:#21465a;border:1px solid #8bc5e044;'+
+   'border-radius:12px">'+
+   '<div style="color:#e9d7a8;font-size:17px;font-weight:bold">'+
+   data.stage.name+'</div>'+
+   '<div style="font-size:12px;color:#bbd9e7;margin-top:5px">'+
+   data.stage.note+'</div></div>';
+
+  html+=row051E("⏳ 陪伴時間",formatDuration051E(growth051E.age));
+  html+=row051E("🌱 有效成長時間",formatDuration051E(growth051E.development));
+  html+=row051E("📏 目標身高",data.ratio.toFixed(3)+" 倍村民");
+  html+=row051E("👑 最大體型","15 倍村民");
+
+  if(growth051E.ready){
+   html+=row051E("村民

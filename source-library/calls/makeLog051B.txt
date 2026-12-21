@@ -1,0 +1,21 @@
+Function: makeLog051B
+File ID: makeLog051B
+Kind: FunctionDeclaration
+Lines: 11637-11646
+Parent: startDivinity
+Bytes: 250
+Parts: 1
+
+Direct call names:
+.add
+.push
+.random
+.set
+createLogModel051B
+terrain
+
+Possible callers by name:
+finishTimber051G1
+harvestTimber051G1
+restoreLabor051B
+withdrawStore051D

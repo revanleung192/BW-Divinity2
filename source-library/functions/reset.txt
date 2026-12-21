@@ -1,0 +1,5 @@
+function reset(){
+  reserve=0;paused=false;disabled=false;
+  elapsed=0;lastError='';
+  if(open)refresh();
+ }

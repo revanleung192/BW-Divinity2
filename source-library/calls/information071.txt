@@ -1,0 +1,19 @@
+Function: information071
+File ID: information071
+Kind: FunctionDeclaration
+Lines: 3435-3460
+Parent: startDivinity
+Bytes: 940
+Parts: 1
+
+Direct call names:
+.append
+.createElement
+.max
+.min
+.round
+.sqrt
+.toFixed
+
+Possible callers by name:
+updateDomain070

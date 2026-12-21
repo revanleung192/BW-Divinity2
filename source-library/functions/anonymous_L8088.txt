@@ -1,0 +1,14 @@
+e=>{
+  if(e.code!=="KeyB"||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||""))return;
+  wild049.show=!wild049.show;
+  wildPanel049.style.display=wild049.show?"block":"none";
+
+  if(wild049.show){
+   if(typeof nature048!=="undefined"){
+    nature048.show=false;
+    panel048.style.display="none";
+   }
+   updateWildPanel049();
+  }
+ }

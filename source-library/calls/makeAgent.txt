@@ -1,0 +1,20 @@
+Function: makeAgent
+File ID: makeAgent
+Kind: FunctionDeclaration
+Lines: 2070-2093
+Parent: startDivinity
+Bytes: 345
+Parts: 1
+
+Direct call names:
+.push
+.set
+cellX
+cellZ
+nearestCell
+rnd
+terrain
+
+Possible callers by name:
+createVillager
+createWolf

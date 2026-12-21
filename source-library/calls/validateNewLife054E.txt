@@ -1,0 +1,23 @@
+Function: validateNewLife054E
+File ID: validateNewLife054E
+Kind: FunctionDeclaration
+Lines: 32191-32301
+Parent: startDivinity
+Bytes: 2971
+Parts: 1
+
+Direct call names:
+.add
+.filter
+.has
+.includes
+.isArray
+.map
+.reduce
+fail
+integer
+validateParents
+
+Possible callers by name:
+restoreNewLife054E
+validateCiv051

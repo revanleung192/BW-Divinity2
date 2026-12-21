@@ -1,0 +1,15 @@
+Function: snapshotIndustry051C
+File ID: snapshotIndustry051C
+Kind: FunctionDeclaration
+Lines: 13097-13111
+Parent: startDivinity
+Bytes: 366
+Parts: 1
+
+Direct call names:
+.filter
+.map
+.slice
+
+Possible callers by name:
+nativeSnapshot100B05

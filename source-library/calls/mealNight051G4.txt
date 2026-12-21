@@ -1,0 +1,20 @@
+Function: mealNight051G4
+File ID: mealNight051G4
+Kind: FunctionDeclaration
+Lines: 16307-16319
+Parent: startDivinity
+Bytes: 279
+Parts: 1
+
+Direct call names:
+currentNight051G3
+homeRecord051G3
+hour051
+
+Possible callers by name:
+anonymous_L17093
+eligibleBuilder053B
+issueMeal051G4
+leisureAvailable051G5
+suitableCarrier053A
+updateOneMeal051G4

@@ -1,0 +1,2 @@
+o=>
+   o.resource051C==="fish"&&owner051A(o)===0

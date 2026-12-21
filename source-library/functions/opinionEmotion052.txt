@@ -1,0 +1,14 @@
+function opinionEmotion052(r){
+  const [joy,fear,trust,thanks,anger,sad,safe,faith]=r.values;
+
+  if(fear>=70&&trust<35)return "😨 畏懼神明";
+  if(anger>=65&&trust<40)return "😡 不滿神明";
+  if(trust>=80&&thanks>=45)return "❤️ 愛戴神明";
+  if(trust>=65&&fear<45)return "💙 信任神明";
+  if(faith>=75&&fear>=45)return "✨ 敬畏神明";
+  if(thanks>=50)return "🙏 感激神明";
+  if(trust<25)return "❔ 不信任神明";
+  if(fear>=40)return "😟 保持戒心";
+
+  return "😐 保持中立";
+ }

@@ -1,0 +1,31 @@
+function suitableCarrier053A(p){
+if(p?.agent?.builder053B)return false;
+
+  const a=p.agent;
+  const h=hour051();
+
+  if(!a||p.job!==4||p.tribe<0||p.tribe>1||
+     !a.g?.visible||a.grabbed046||
+     a.recovering047||a.sleeping051G3||
+     a.health<=0||p.energy<20||p.hunger<27||
+     a.leisure051G5||a.praying052C||
+     a.reaction052A)return false;
+
+  if(!((h>=7&&h<11.8)||(h>=13&&h<16.8)))return false;
+
+  if(logistics051A.workers.has(p)||
+     labor051B.workers.has(p)||
+     industry051C.workers.has(p))return false;
+
+  if(mealBusy051G4(p)||mealNight051G4(p))return false;
+
+  const home=homeRecord051G3(p);
+
+  if(home&&(home.inside||home.hold||home.mode!=="day"))return false;
+
+  const leisure=leisure051G5.records.get(p);
+
+  if(leisure&&leisure.mode!=="idle")return false;
+
+  return true;
+ }

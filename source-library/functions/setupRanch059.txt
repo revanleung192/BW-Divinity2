@@ -1,0 +1,28 @@
+function setupRanch059(tribe){
+ const status=instant059.status[tribe];
+ const errors=instant059.errors[tribe];
+ if(village058.ranches[tribe]){
+  status.ranch="已建立";
+  errors.ranch="";
+  return true;
+ }
+ try{
+  const position=ranchSite058(tribe);
+  if(!position){
+   status.ranch="未找到合適平地";
+   village058.nextRanch[tribe]=village058.time+12;
+   return false;
+  }
+  const ranch=createRanch058(tribe,position);
+  ranch.root.name="V059 初始畜牧場";
+  village058.ranches[tribe]=ranch;
+  status.ranch="已建立";
+  errors.ranch="";
+  return true;
+ }catch(e){
+  status.ranch="建立失敗";
+  errors.ranch=String(e.message||e);
+  console.warn("V059 ranch",e);
+  return false;
+ }
+}

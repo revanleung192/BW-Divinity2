@@ -1,0 +1,19 @@
+Function: prepareRay046
+File ID: prepareRay046
+Kind: FunctionDeclaration
+Lines: 5395-5405
+Parent: startDivinity
+Bytes: 212
+Parts: 1
+
+Direct call names:
+.copy
+.set
+.setFromCamera
+
+Possible callers by name:
+endGrab046
+pick046
+pickOriginal049
+pickWild049
+updateGrab046

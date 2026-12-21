@@ -1,0 +1,16 @@
+Function: createLife054B
+File ID: createLife054B
+Kind: FunctionDeclaration
+Lines: 30293-30305
+Parent: startDivinity
+Bytes: 263
+Parts: 1
+
+Direct call names:
+.floor
+Number
+seedLife054B
+
+Possible callers by name:
+adultPromote056B
+initializeLife054B

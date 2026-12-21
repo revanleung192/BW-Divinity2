@@ -1,0 +1,7 @@
+function meter051E(value,color){
+  const v=Math.max(0,Math.min(100,value));
+  return '<div style="height:7px;background:#071c29;'+
+   'border-radius:8px;overflow:hidden;margin:4px 0 11px">'+
+   '<div style="height:100%;border-radius:8px;width:'+v+
+   '%;background:'+color+'"></div></div>';
+ }

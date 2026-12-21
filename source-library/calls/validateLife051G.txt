@@ -1,0 +1,18 @@
+Function: validateLife051G
+File ID: validateLife051G
+Kind: FunctionDeclaration
+Lines: 13855-13884
+Parent: startDivinity
+Bytes: 900
+Parts: 1
+
+Direct call names:
+.add
+.has
+.isArray
+Error
+bounded
+
+Possible callers by name:
+restoreLife051G
+validateCiv051

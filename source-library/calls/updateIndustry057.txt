@@ -1,0 +1,21 @@
+Function: updateIndustry057
+File ID: updateIndustry057
+Kind: FunctionDeclaration
+Lines: 27064-27117
+Parent: startDivinity
+Bytes: 1483
+Parts: 1
+
+Direct call names:
+.cos
+.isFinite
+.sin
+.warn
+String
+activeSupply053A
+disposeFactory057
+factoryPosition057
+makeFactory057
+refreshFactory057
+
+Possible callers by name:

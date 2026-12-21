@@ -1,0 +1,4 @@
+(o,i)=>{
+    o.position.y=.14+.046*Math.sin(t*4+i);
+    o.scale.y=.11+.035*Math.sin(t*3.6+i);
+   }

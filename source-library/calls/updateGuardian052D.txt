@@ -1,0 +1,26 @@
+Function: updateGuardian052D
+File ID: updateGuardian052D
+Kind: FunctionDeclaration
+Lines: 22647-22725
+Parent: startDivinity
+Bytes: 1462
+Parts: 1
+
+Direct call names:
+.animate
+.atan2
+.cos
+.hypot
+.max
+.min
+.random
+.set
+.shift
+.sin
+chooseGuardian052D
+guardianClear052D
+guardianSpawn052D
+terrain
+
+Possible callers by name:
+updateSacred052D

@@ -1,0 +1,19 @@
+function updateFarmHUD(){
+  const own=farms.filter(f=>f.v.faction==="player");
+  const ready=own.filter(f=>f.growth>=1).length;
+  const label=document.getElementById("farmCount");
+  if(label)label.textContent=own.length+" 塊 · 成熟 "+ready;
+  const panel=document.getElementById("farmHint");
+  if(!panel)return;
+  const f=farmAtPointer(hasPointer?mousePoint:null);
+  panel.style.display=f&&!state.paused?"block":"none";
+  if(f){
+   const stage=f.growth>=1?"成熟":
+     f.growth>=.7?"結穗":f.growth>=.4?"成長":
+     f.growth>=.2?"發芽":"播種";
+   panel.textContent="🌾 "+f.v.name+" · "+stage+
+    " "+Math.floor(f.growth*100)+"% ｜ 水分 "+
+    Math.floor(f.water*100)+"%"+
+    (f.v.faction==="player"&&f.growth>=1?" ｜ E 收割":"");
+  }
+ }

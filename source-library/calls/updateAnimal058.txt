@@ -1,0 +1,21 @@
+Function: updateAnimal058
+File ID: updateAnimal058
+Kind: FunctionDeclaration
+Lines: 27405-27459
+Parent: startDivinity
+Bytes: 1410
+Parts: 1
+
+Direct call names:
+.atan2
+.cos
+.ground
+.hypot
+.min
+.set
+.sin
+animalSpace058
+random058
+
+Possible callers by name:
+updateVillage058

@@ -1,0 +1,23 @@
+function leisureAvailable051G5(r){
+if(r?.p?.agent?.construction053A)return false;
+
+  const p=r.p,a=p.agent;
+
+  if(!a||!a.g.visible||a.grabbed046||a.recovering047||
+     a.sleeping051G3||Number.isFinite(a.health)&&a.health<=0)return false;
+
+  if(p.hunger<25)return false;
+
+  if(logistics051A.workers.has(p)||
+     labor051B.workers.has(p)||
+     industry051C.workers.has(p))return false;
+
+  if(mealBusy051G4(p)||mealNight051G4(p))return false;
+
+  if(typeof homeRecord051G3==="function"){
+   const home=homeRecord051G3(p);
+   if(home&&home.mode!=="day")return false;
+  }
+
+  return leisureHours051G5(hour051());
+ }

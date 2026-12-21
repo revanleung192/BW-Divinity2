@@ -1,0 +1,25 @@
+Function: updateBuild053B
+File ID: updateBuild053B
+Kind: FunctionDeclaration
+Lines: 28761-28815
+Parent: startDivinity
+Bytes: 1258
+Parts: 1
+
+Direct call names:
+.from
+.isFinite
+.min
+.warn
+String
+assignBuilder053B
+bootInstant059
+destroyBuild053B
+stopBuilder053B
+updateBuilder053B
+updateDust053B
+updateVillage058
+wfAdvanceBuild
+
+Possible callers by name:
+animate

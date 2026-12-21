@@ -1,0 +1,20 @@
+function recordFaith052C(p){
+  let f=faith052C.records.get(p);
+
+  if(!f||f.tribe!==p.tribe){
+   f={
+    tribe:p.tribe,
+    total:0,
+    templeTotal:0,
+    mana:0,
+    today:0,
+    todayMana:0,
+    next:emotion052.clock+.15+(p.id*17%30)*.025,
+    action:null,
+    last:"尚未祈禱"
+   };
+   faith052C.records.set(p,f);
+  }
+
+  return f;
+ }

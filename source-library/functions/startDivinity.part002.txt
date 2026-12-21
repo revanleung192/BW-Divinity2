@@ -1,0 +1,239 @@
+eturn bg;
+}
+
+
+await loadStage(0,5);
+
+if(typeof THREE==="undefined"){
+
+ throw new Error(
+  "Three.js 未成功載入，請檢查網絡、CDN 或瀏覽器設定"
+ );
+}
+
+if(!THREE.WebGLRenderer){
+
+ throw new Error(
+  "目前載入的 Three.js 不支援 WebGLRenderer"
+ );
+}
+
+// ==========================================
+// DIVINITY V0.5.6a
+// CORE ENGINE
+// ==========================================
+
+const $=id=>document.getElementById(id);
+
+const W=1062,H=810;
+const HW=W/2,HH=H/2;
+const TAU=Math.PI*2;
+
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+
+let seed=473921;
+
+function random(){
+ seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+ return seed/4294967296;
+}
+
+function rnd(a,b){
+ return a+(b-a)*random();
+}
+
+const state={
+ mana:100,
+ love:35,
+ food:240,
+ moral:0,
+ time:8,
+ mode:"free",
+ power:0,
+ paused:false,
+ showBounds:false,
+ showFPS:false,
+ influence:true,
+ quality:2
+};
+
+const canvas=$("game");
+
+const renderer=new THREE.WebGLRenderer({
+ canvas,
+ antialias:true,
+ powerPreference:"high-performance"
+});
+
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+const scene=new THREE.Scene();
+
+scene.background=new THREE.Color(0xa7d9ee);
+scene.fog=new THREE.Fog(0xa7d9ee,105,310);
+
+const camera=new THREE.PerspectiveCamera(
+ 48,innerWidth/innerHeight,.15,900
+);
+
+const ambient=new THREE.HemisphereLight(
+ 0xdcefff,0x7d8151,1.8
+);
+
+scene.add(ambient);
+
+const sun=new THREE.DirectionalLight(0xffedc7,2.2);
+
+sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+
+Object.assign(sun.shadow.camera,{
+ left:-47,right:47,
+ top:47,bottom:-47,
+ near:1,far:200
+});
+
+sun.shadow.camera.updateProjectionMatrix();
+sun.shadow.normalBias=.08;
+sun.shadow.bias=-.00025;
+
+scene.add(sun,sun.target);
+
+const mats=new Map();
+
+function material(c){
+
+ if(!mats.has(c)){
+
+  mats.set(c,new THREE.MeshStandardMaterial({
+   color:c,flatShading:true,roughness:.91
+  }));
+ }
+
+ return mats.get(c);
+}
+
+function mesh(geo,c,parent=scene,x=0,y=0,z=0){
+
+ const m=new THREE.Mesh(
+  geo,c.isMaterial?c:material(c)
+ );
+
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ m.receiveShadow=true;
+ parent.add(m);
+
+ return m;
+}
+
+function box(p,x,y,z,w,h,d,c){
+
+ return mesh(
+  new THREE.BoxGeometry(w,h,d),
+  c,p,x,y,z
+ );
+}
+
+function ball(p,x,y,z,r,c){
+
+ return mesh(
+  new THREE.DodecahedronGeometry(r,0),
+  c,p,x,y,z
+ );
+}
+
+function cyl(p,x,y,z,a,b,h,c,n=8){
+
+ return mesh(
+  new THREE.CylinderGeometry(a,b,h,n),
+  c,p,x,y,z
+ );
+}
+
+function group(){
+
+ const g=new THREE.Group();
+ scene.add(g);
+ return g;
+}
+
+let msgTimer;
+
+function notify(s){
+
+ $("msg").textContent=s;
+ $("msg").style.opacity=1;
+
+ clearTimeout(msgTimer);
+
+ msgTimer=setTimeout(()=>{
+  $("msg").style.opacity=0;
+ },2700);
+}
+
+// ==========================================
+// PROCEDURAL CONTINENT
+// ==========================================
+
+// ==========================================
+// DIVINITY V0.5.6a
+// NATURAL CONTINENT
+// ==========================================
+
+// DIVINITY_WORLD_SCALE_070
+ const continentScale070=Math.sqrt(10);
+ const villages=[
+ {
+  x:-62*continentScale070,z:36*continentScale070,
+  name:"曙光部族",
+  color:0x397caa,
+  faction:"player"
+ },
+ {
+  x:69*continentScale070,z:-21*continentScale070,
+  name:"赤日部族",
+  color:0xb64232,
+  faction:"enemy"
+ }
+];
+
+const peaks=[
+ [-75,-61,38,18],
+ [-51,-70,48,20],
+ [-26,-66,53,17],
+ [-3,-57,37,16],
+ [16,-49,28,15],
+ [39,-58,31,14],
+ [105,-32,28,16],
+ [-112,22,23,14],
+ [68,59,27,18],
+ [91,67,32,15]
+];
+
+// Multiple overlapping land masses
+
+const landMasses=[
+ [-18,0,103,75],
+ [-74,24,67,63],
+ [59,-13,73,57],
+ [73,48,58,45],
+ [-58,-56,65,41],
+ [-116,-19,33,44],
+ [21,-57,57,38],
+ [-44,78,25,31],
+ [115,-17,35,24],
+ [103,50,35,35],
+ [-132,72,12,15],
+ [135,-76,13,10],
+ [26,104,15,10]
+];
+
+function originalTerrain046(x,z){
+   x/=continentScale070;
+   z/=continent

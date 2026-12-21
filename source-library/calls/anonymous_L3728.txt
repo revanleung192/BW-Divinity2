@@ -1,0 +1,22 @@
+Function: anonymous_L3728
+File ID: anonymous_L3728
+Kind: ArrowFunctionExpression
+Lines: 3728-3779
+Parent: startDivinity
+Bytes: 748
+Parts: 1
+
+Direct call names:
+.intersectObject
+.playHappy
+.setFromCamera
+.setPointerCapture
+cast
+clamp
+getGround
+notify
+particles
+spiritPet
+updatePointer
+
+Possible callers by name:

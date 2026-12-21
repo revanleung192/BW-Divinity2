@@ -1,0 +1,2 @@
+(sum,p)=>
+   sum+currentAge054B(lifeRecord054B(p))

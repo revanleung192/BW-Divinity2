@@ -1,0 +1,20 @@
+Function: emotionSettle052
+File ID: emotionSettle052
+Kind: FunctionDeclaration
+Lines: 18976-19018
+Parent: startDivinity
+Bytes: 1102
+Parts: 1
+
+Direct call names:
+.floor
+.get
+.max
+.min
+.round
+.toFixed
+Number
+eventEmotion052
+
+Possible callers by name:
+settle047

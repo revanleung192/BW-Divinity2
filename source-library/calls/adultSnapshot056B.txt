@@ -1,0 +1,14 @@
+Function: adultSnapshot056B
+File ID: adultSnapshot056B
+Kind: FunctionDeclaration
+Lines: 9698-9709
+Parent: startDivinity
+Bytes: 252
+Parts: 1
+
+Direct call names:
+.map
+adultState056B
+
+Possible callers by name:
+nativeSnapshot100B05

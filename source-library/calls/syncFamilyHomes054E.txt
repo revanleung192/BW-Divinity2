@@ -1,0 +1,17 @@
+Function: syncFamilyHomes054E
+File ID: syncFamilyHomes054E
+Kind: FunctionDeclaration
+Lines: 31758-31776
+Parent: startDivinity
+Bytes: 453
+Parts: 1
+
+Direct call names:
+availableBed054E
+household054E
+independent054H
+lifeWorld054E
+personLife054B
+
+Possible callers by name:
+updateNewLife054E

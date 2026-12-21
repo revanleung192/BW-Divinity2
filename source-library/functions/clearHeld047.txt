@@ -1,0 +1,9 @@
+function clearHeld047(){
+  if(force047.rig){
+   force047.rig.destroy();
+   force047.rig=null;
+  }
+  force047.active=null;
+  hidePanel047();
+  resetMeasure047();
+ }

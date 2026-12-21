@@ -1,0 +1,12 @@
+Function: spiritMood
+File ID: spiritMood
+Kind: FunctionDeclaration
+Lines: 4258-4268
+Parent: startDivinity
+Bytes: 384
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+updateHUD

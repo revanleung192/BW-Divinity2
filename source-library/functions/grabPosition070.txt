@@ -1,0 +1,19 @@
+function grabPosition070(item){
+ if(!item)return null;
+ const choices=[
+  item.agent,item.wild,item.animal,item.loose,
+  item.resource,item.obstacle,item.tree,item.rock,item,
+  item.point,item.position
+ ];
+ for(const p of choices){
+  if(p&&Number.isFinite(p.x)&&Number.isFinite(p.z))return p;
+ }
+ for(const o of [item.g,item.root,item.object,item.mesh]){
+  if(o&&typeof o.getWorldPosition==="function"&&!o.isInstancedMesh){
+   const p=new THREE.Vector3();
+   o.getWorldPosition(p);
+   if(Number.isFinite(p.x)&&Number.isFinite(p.z))return p;
+  }
+ }
+ return null;
+}

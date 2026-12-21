@@ -1,0 +1,26 @@
+Function: recalculate071
+File ID: recalculate071
+Kind: FunctionDeclaration
+Lines: 3370-3411
+Parent: startDivinity
+Bytes: 1221
+Parts: 1
+
+Direct call names:
+.atan2
+.cos
+.fill
+.has
+.hypot
+.join
+.map
+.pow
+.push
+.sort
+.sqrt
+center070
+registeredHomes074
+
+Possible callers by name:
+refreshInfluence074
+updateDomain070

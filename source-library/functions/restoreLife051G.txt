@@ -1,0 +1,20 @@
+function restoreLife051G(data){
+  validateLife051G(data);
+  const saved=new Map((data?.records||[]).map(r=>[r.key,r]));
+  life051G.elapsed=data?.elapsed||0;
+  life051G.people=lifeEntries051G().map(entry=>{
+   const fresh=createLife051G(entry);
+   const r=saved.get(entry.key);
+   if(r){
+    fresh.energy=r.energy;
+    fresh.distance=r.distance;
+    fresh.active=r.active;
+    fresh.resting=r.resting;
+    fresh.history=r.history.map(h=>({at:h.at,text:h.text}));
+   }
+   return fresh;
+  });
+  life051G.sample=0;
+  life051G.last=performance.now();
+  if(life051G.visible)renderLife051G();
+ }

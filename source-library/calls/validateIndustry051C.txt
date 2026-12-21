@@ -1,0 +1,19 @@
+Function: validateIndustry051C
+File ID: validateIndustry051C
+Kind: FunctionDeclaration
+Lines: 13113-13140
+Parent: startDivinity
+Bytes: 847
+Parts: 1
+
+Direct call names:
+.abs
+.every
+.includes
+.isArray
+.isFinite
+Error
+
+Possible callers by name:
+restoreIndustry051C
+validateCiv051

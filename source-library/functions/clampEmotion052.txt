@@ -1,0 +1,3 @@
+function clampEmotion052(n){
+  return Number.isFinite(n)?Math.max(0,Math.min(100,n)):0;
+ }

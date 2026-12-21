@@ -1,0 +1,1 @@
+f=>Math.abs(f.x-x)<7.2&&Math.abs(f.z-z)<5.8

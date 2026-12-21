@@ -1,0 +1,12 @@
+Function: anonymous_L2795
+File ID: anonymous_L2795
+Kind: ArrowFunctionExpression
+Lines: 2795-2796
+Parent: chooseTarget
+Bytes: 47
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

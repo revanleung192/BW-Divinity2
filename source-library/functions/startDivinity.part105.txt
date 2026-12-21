@@ -1,0 +1,192 @@
+ble||a.grabbed046||a.recovering047||
+     a.sleeping051G3||Number.isFinite(a.health)&&a.health<=0)return false;
+
+  if(p.hunger<25)return false;
+
+  if(logistics051A.workers.has(p)||
+     labor051B.workers.has(p)||
+     industry051C.workers.has(p))return false;
+
+  if(mealBusy051G4(p)||mealNight051G4(p))return false;
+
+  if(typeof homeRecord051G3==="function"){
+   const home=homeRecord051G3(p);
+   if(home&&home.mode!=="day")return false;
+  }
+
+  return leisureHours051G5(hour051());
+ }
+
+ function startLeisure051G5(r,mode){
+  const a=r.p.agent;
+
+  r.mode=mode;
+  r.clock=0;
+  r.blocked=0;
+  r.baseTilt=a.g.rotation.x;
+  r.path=[];
+  r.target=null;
+  r.tree=null;
+
+  a.leisure051G5=true;
+  a.path=[];
+  a.target=null;
+  a.wait=0;
+  a.stuck=0;
+ }
+
+ function releaseLeisure051G5(r,delay=2){
+releaseVisit052D(r);
+
+
+
+  disposeBubble051G5(r);
+  const a=r.p.agent;
+
+  if(r.baseTilt!==null&&
+     !a.grabbed046&&!a.recovering047&&
+     !workBusy051G4(r.p)){
+   a.g.rotation.x=r.baseTilt;
+  }
+
+  a.leisure051G5=false;
+  r.session=null;
+  r.mode="idle";
+  r.route=[];
+  r.path=[];
+  r.tree=null;
+  r.target=null;
+  r.clock=0;
+  r.blocked=0;
+  r.baseTilt=null;
+  r.retry=delay;
+
+  if(!a.grabbed046&&!a.recovering047&&
+     !a.sleeping051G3&&!workBusy051G4(r.p)&&
+     !mealBusy051G4(r.p)){
+   a.wait=.15;
+  }
+ }
+
+ function stopSession051G5(s,completed=false){
+  if(!s||!leisure051G5.sessions.has(s))return;
+
+  leisure051G5.sessions.delete(s);
+
+  const a=s.a,b=s.b;
+
+  if(completed){
+   const key=bondKey051G5(a.id,b.id);
+   const old=leisure051G5.bonds.get(key)||{
+    a:Math.min(a.id,b.id),
+    b:Math.max(a.id,b.id),
+    value:0,
+    chats:0
+   };
+
+   const bonus=3+Math.floor(Math.random()*4);
+   const gain=12+(old.value>=35?4:0);
+
+   old.value=Math.min(100,old.value+bonus);
+   old.chats++;
+   leisure051G5.bonds.set(key,old);
+emotionChat052(a,b,old.value);
+chatWitness052B(a.p,b.p);
+
+   a.social=Math.min(100,a.social+gain);
+   b.social=Math.min(100,b.social+gain);
+   a.chats++;
+   b.chats++;
+
+   a.last="與"+(b.p.name||"村民")+"聊天";
+   b.last="與"+(a.p.name||"村民")+"聊天";
+  }
+
+  releaseLeisure051G5(a,completed?8+Math.random()*8:2.5);
+  releaseLeisure051G5(b,completed?8+Math.random()*8:2.5);
+ }
+
+ function cancelLeisure051G5(r){
+  if(r?.session){
+   stopSession051G5(r.session,false);
+  }else if(r&&r.mode!=="idle"){
+   releaseLeisure051G5(r,2);
+  }
+ }
+
+ function planLeisure051G5(r,target,reach){
+  if(leisure051G5.routeBudget<=0)return null;
+  leisure051G5.routeBudget--;
+
+  const a=r.p.agent;
+
+  if(Math.hypot(a.x-target.x,a.z-target.z)<=reach)return [];
+
+  const path=route051A(a,target,reach);
+  return Array.isArray(path)?path:null;
+ }
+
+ function moveLeisure051G5(r,dt,speed,reach){
+  const a=r.p.agent,t=r.target;
+
+  if(!t)return -1;
+
+  const distance=Math.hypot(t.x-a.x,t.z-a.z);
+  if(distance<=reach)return 1;
+  if(!r.path.length)return -1;
+
+  const point=r.path[0];
+  const dx=point.x-a.x,dz=point.z-a.z;
+  const d=Math.hypot(dx,dz);
+
+  if(d<.065){
+   r.path.shift();
+   return 0;
+  }
+
+  const k=Math.min(d,speed*Math.min(dt,.1));
+  const x=a.x+dx/d*k;
+  const z=a.z+dz/d*k;
+
+  if(!walkable051A(x,z,.28)||
+     Math.abs(terrain(x,z)-terrain(a.x,a.z))>.4){
+   return -1;
+  }
+
+  const occupied=agents.some(b=>{
+   if(b===a||b.grabbed046||b.sleeping051G3)return false;
+
+   const old=Math.hypot(b.x-a.x,b.z-a.z);
+   const next=Math.hypot(b.x-x,b.z-z);
+   const radius=b.type==="human"?.68:
+    Math.max(.55,(Number(b.radius)||.4)+.25);
+
+   return next<radius&&next<old;
+  });
+
+  if(occupied){
+   r.blocked+=dt;
+   return r.blocked>2.2?-1:0;
+  }
+
+  r.blocked=0;
+  a.x=x;
+  a.z=z;
+  a.g.position.set(x,terrain(x,z),z);
+  a.g.rotation.y=Math.atan2(dx,dz);
+
+  if(d<=k+.065)r.path.shift();
+
+  return 0;
+ }
+
+ function startChat051G5(r){
+  const a=r.p.agent;
+  const options=[];
+
+  for(const other of leisure051G5.records.values()){
+   if(other===r||other.tribe!==r.tribe||
+      other.mode!=="idle"||other.retry>0||
+      other.p.energy<18||!leisureAvailable051G5(other))continue;
+
+   con

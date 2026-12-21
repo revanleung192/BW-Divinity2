@@ -1,0 +1,18 @@
+function jobAvailable055C(p){
+  const a=p?.agent;
+  const home=homeRecord051G3(p);
+
+  if(!a||!a.g?.visible||!home||
+     home.inside||home.hold||home.mode!=="day"||
+     a.grabbed046||a.recovering047||
+     a.sleeping051G3||a.construction053A||
+     a.builder053B||a.praying052C||
+     a.reaction052A||a.leisure051G5||
+     a.constructionCarry053A||
+     p.hunger<35||p.energy<35||
+     Number.isFinite(a.health)&&a.health<=0)return false;
+
+  if(hasTask051G3(p)||mealAgentBusy051G4(a))return false;
+
+  return true;
+ }

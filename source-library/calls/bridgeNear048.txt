@@ -1,0 +1,21 @@
+Function: bridgeNear048
+File ID: bridgeNear048
+Kind: FunctionDeclaration
+Lines: 6702-6705
+Parent: startDivinity
+Bytes: 93
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+attemptSeed048
+canPlace046
+depotSite051A
+findStoreSite051D
+makeFall048
+planar058
+plot061
+startDivinity
+suitable051C
+warehouseSite051B

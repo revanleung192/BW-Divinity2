@@ -1,0 +1,15 @@
+Function: scareWild049
+File ID: scareWild049
+Kind: FunctionDeclaration
+Lines: 7774-7786
+Parent: startDivinity
+Bytes: 295
+Parts: 1
+
+Direct call names:
+.atan2
+.hypot
+rand049
+
+Possible callers by name:
+cast

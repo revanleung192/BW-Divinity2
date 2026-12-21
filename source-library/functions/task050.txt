@@ -1,0 +1,11 @@
+async function task050(fn){
+  if(memory050.busy)return;
+  memory050.busy=true;
+  try{
+   await fn();
+  }catch(e){
+   status050("✗ "+e.message,true);
+  }finally{
+   memory050.busy=false;
+  }
+ }

@@ -1,0 +1,3 @@
+function buildStonePile051C(tribe){
+return;
+}

@@ -1,0 +1,4 @@
+function block(t){
+  if(disabled||t!==0)return false;
+  return divinity100B05().block(t,stock(),reserve,paused);
+ }

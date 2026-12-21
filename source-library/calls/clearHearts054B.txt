@@ -1,0 +1,15 @@
+Function: clearHearts054B
+File ID: clearHearts054B
+Kind: FunctionDeclaration
+Lines: 30568-30577
+Parent: startDivinity
+Bytes: 175
+Parts: 1
+
+Direct call names:
+.dispose
+.remove
+getGeneration054B
+
+Possible callers by name:
+restoreGenerations054B

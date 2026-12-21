@@ -1,0 +1,6 @@
+function closeMemory050(){
+  if(!memory050.open||memory050.busy)return;
+  overlay050.style.display="none";
+  memory050.open=false;
+  state.paused=memory050.previousPause;
+ }

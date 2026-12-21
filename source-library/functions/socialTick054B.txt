@@ -1,0 +1,22 @@
+function socialTick054B(){
+  const groups=[[],[]];
+
+  for(const p of civ051.people){
+   if((p.tribe===0||p.tribe===1)&&eligibleSocial054B(p)){
+    groups[p.tribe].push(p);
+   }
+  }
+
+  for(const people of groups){
+   for(let i=0;i<people.length;i++){
+    for(let j=i+1;j<people.length;j++){
+     const p=people[i],q=people[j];
+
+     if(!closeSocial054B(p,q))continue;
+
+     const r=getRelation054B(p,q);
+     progressRelation054B(p,q,r);
+    }
+   }
+  }
+ }

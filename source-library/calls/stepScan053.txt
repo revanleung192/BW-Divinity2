@@ -1,0 +1,22 @@
+Function: stepScan053
+File ID: stepScan053
+Kind: FunctionDeclaration
+Lines: 23520-23590
+Parent: startDivinity
+Bytes: 1642
+Parts: 1
+
+Direct call names:
+.min
+.push
+.shift
+.sort
+accessibleSite053
+drawMarker053
+housingDemand053
+inspectSite053
+notify
+storePoints053
+
+Possible callers by name:
+updateExpansion053

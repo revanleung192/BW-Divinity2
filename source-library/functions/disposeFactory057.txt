@@ -1,0 +1,10 @@
+function disposeFactory057(tribe){
+ const r=industry057.records[tribe];
+ if(!r)return;
+ industry057.records[tribe]=null;
+ if(r.root.parent)r.root.parent.remove(r.root);
+ for(const geo of r.geometries)geo.dispose();
+ for(const mat of r.materials.values())mat.dispose();
+ r.materials.clear();
+ r.geometries.clear();
+}

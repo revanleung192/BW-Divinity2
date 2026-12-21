@@ -1,0 +1,15 @@
+function openDrop051B(a){
+  for(const r of [.65,1,1.4,1.8,2.2]){
+   for(let i=0;i<12;i++){
+    const angle=i/12*Math.PI*2;
+    const x=a.x+Math.sin(angle)*r;
+    const z=a.z+Math.cos(angle)*r;
+    if(!walkable051A(x,z,.18))continue;
+    if(looseCrops046.some(o=>
+     !o.flower048&&Math.hypot(o.x-x,o.z-z)<.48
+    ))continue;
+    return {x,z};
+   }
+  }
+  return null;
+ }

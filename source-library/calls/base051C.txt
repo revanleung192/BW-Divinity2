@@ -1,0 +1,14 @@
+Function: base051C
+File ID: base051C
+Kind: FunctionDeclaration
+Lines: 12593-12596
+Parent: startDivinity
+Bytes: 118
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+assignIndustry051C
+deliverSpecial051C
+searchShore051C

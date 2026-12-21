@@ -1,0 +1,16 @@
+Function: statusLeisure051G5
+File ID: statusLeisure051G5
+Kind: FunctionDeclaration
+Lines: 17407-17425
+Parent: startDivinity
+Bytes: 557
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+anonymous_L14119
+renderLeisure051G5
+updateChat051G5
+updateCivilization051
+updateSolo051G5

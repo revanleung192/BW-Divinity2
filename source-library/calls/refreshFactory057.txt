@@ -1,0 +1,20 @@
+Function: refreshFactory057
+File ID: refreshFactory057
+Kind: FunctionDeclaration
+Lines: 27038-27062
+Parent: startDivinity
+Bytes: 621
+Parts: 1
+
+Direct call names:
+.floor
+.forEach
+.max
+.min
+.values
+Number
+constructionUsed053B
+
+Possible callers by name:
+permanentFactory058
+updateIndustry057

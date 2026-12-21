@@ -1,0 +1,3 @@
+h=>
+  h&&h.tribe===tribe&&!h.destroyed&&!h.removed&&
+  Number.isFinite(h.x)&&Number.isFinite(h.z)

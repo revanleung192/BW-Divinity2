@@ -1,0 +1,14 @@
+function snapshotExpansion053(){
+  return {
+   version:1,
+   showPreview:expansion053.showPreview,
+   plans:expansion053.plans.map(p=>p?{
+    kind:"house",
+    tribe:p.tribe,
+    stage:p.stage,
+    x:p.x,
+    z:p.z,
+    angle:p.angle
+   }:null)
+  };
+ }

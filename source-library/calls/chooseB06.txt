@@ -1,0 +1,13 @@
+Function: chooseB06
+File ID: chooseB06
+Kind: FunctionExpression
+Lines: 25647-25647
+Parent: extensionB05
+Bytes: 61
+Parts: 1
+
+Direct call names:
+.choose
+divinity100B06
+
+Possible callers by name:

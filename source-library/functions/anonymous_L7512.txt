@@ -1,0 +1,3 @@
+leg=>{
+   leg.rotation.x=rest?0:1.06;
+  }

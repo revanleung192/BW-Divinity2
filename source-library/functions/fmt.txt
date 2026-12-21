@@ -1,0 +1,2 @@
+n=>Number.isFinite(n)?
+    String(Number(n.toFixed(2))):"—"

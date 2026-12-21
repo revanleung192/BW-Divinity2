@@ -1,0 +1,16 @@
+function worldReady059(){
+ try{
+  return typeof THREE!=="undefined"&&
+   typeof scene!=="undefined"&&scene&&
+   typeof terrain==="function"&&
+   typeof walkable051A==="function"&&
+   typeof owner051A==="function"&&
+   typeof industry057!=="undefined"&&
+   typeof village058!=="undefined"&&
+   typeof supply053A!=="undefined"&&
+   Array.isArray(supply053A.sites)&&
+   typeof agents!=="undefined"&&Array.isArray(agents)&&
+   typeof looseCrops046!=="undefined"&&Array.isArray(looseCrops046)&&
+   !!centerVillage059(0);
+ }catch(e){return false;}
+}

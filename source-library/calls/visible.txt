@@ -1,0 +1,18 @@
+Function: visible
+File ID: visible
+Kind: FunctionDeclaration
+Lines: 20985-20990
+Parent: setupHotbar052B
+Bytes: 227
+Parts: 1
+
+Direct call names:
+.getClientRects
+Number
+getComputedStyle
+
+Possible callers by name:
+anonymous_L21032__2
+choose
+paint
+panels

@@ -1,0 +1,19 @@
+Function: clearMeal051G4
+File ID: clearMeal051G4
+Kind: FunctionDeclaration
+Lines: 16423-16450
+Parent: startDivinity
+Bytes: 481
+Parts: 1
+
+Direct call names:
+.release
+removeMealModel051G4
+workBusy051G4
+
+Possible callers by name:
+finishMeal051G4
+pauseMeal051G4
+retryMeal051G4
+updateMeals051G4
+updateOneMeal051G4

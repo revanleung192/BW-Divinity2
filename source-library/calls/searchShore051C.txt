@@ -1,0 +1,24 @@
+Function: searchShore051C
+File ID: searchShore051C
+Kind: FunctionDeclaration
+Lines: 12646-12700
+Parent: startDivinity
+Bytes: 1176
+Parts: 1
+
+Direct call names:
+.abs
+.cos
+.hypot
+.push
+.sin
+.slice
+.sort
+base051C
+route051A
+suitable051C
+terrain
+
+Possible callers by name:
+startDivinity
+wfPositions

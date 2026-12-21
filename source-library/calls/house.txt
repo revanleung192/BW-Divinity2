@@ -1,0 +1,20 @@
+Function: house
+File ID: house
+Kind: FunctionDeclaration
+Lines: 1309-1339
+Parent: startDivinity
+Bytes: 617
+Parts: 1
+
+Direct call names:
+.push
+.set
+addObstacle
+box
+group
+mesh
+terrain
+
+Possible callers by name:
+createPermanent053C
+startDivinity

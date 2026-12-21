@@ -1,0 +1,17 @@
+function cameraPair059(){
+ try{
+  const list=[];
+  if(typeof controls!=="undefined")list.push(controls);
+  if(typeof orbitControls!=="undefined")list.push(orbitControls);
+  if(typeof cameraControls!=="undefined")list.push(cameraControls);
+  for(const control of list){
+   if(!control||!control.target||!control.target.isVector3||
+      typeof control.update!=="function")continue;
+   const cam=control.object||
+    (typeof camera!=="undefined"?camera:null);
+   if(cam&&cam.isCamera&&cam.position&&cam.position.isVector3)
+    return {control,cam};
+  }
+ }catch(e){}
+ return null;
+}

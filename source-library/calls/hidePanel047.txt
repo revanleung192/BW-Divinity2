@@ -1,0 +1,13 @@
+Function: hidePanel047
+File ID: hidePanel047
+Kind: FunctionDeclaration
+Lines: 6265-6268
+Parent: startDivinity
+Bytes: 91
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+beginThrow047
+clearHeld047

@@ -1,0 +1,16 @@
+Function: materialChild054E
+File ID: materialChild054E
+Kind: FunctionDeclaration
+Lines: 31778-31788
+Parent: startDivinity
+Bytes: 241
+Parts: 1
+
+Direct call names:
+.get
+.has
+.set
+lifeWorld054E
+
+Possible callers by name:
+add__6

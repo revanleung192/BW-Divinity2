@@ -1,0 +1,21 @@
+Function: restoreLeisure051G5
+File ID: restoreLeisure051G5
+Kind: FunctionDeclaration
+Lines: 18132-18173
+Parent: startDivinity
+Bytes: 885
+Parts: 1
+
+Direct call names:
+.clear
+.get
+.set
+.values
+Number
+bondKey051G5
+disposeBubble051G5
+syncLeisure051G5
+validateLeisure051G5
+
+Possible callers by name:
+nativeRestore100B05

@@ -1,0 +1,20 @@
+Function: text
+File ID: text
+Kind: FunctionDeclaration
+Lines: 24187-24192
+Parent: overviewExpansion053
+Bytes: 180
+Parts: 1
+
+Direct call names:
+.push
+uiNode052A
+
+Possible callers by name:
+overviewBuild053B
+overviewExpansion053
+overviewHousing053C
+overviewIndustry057
+overviewVillage058
+settlementOverview053D
+supplyOverview053A

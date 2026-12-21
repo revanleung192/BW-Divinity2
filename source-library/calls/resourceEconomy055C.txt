@@ -1,0 +1,19 @@
+Function: resourceEconomy055C
+File ID: resourceEconomy055C
+Kind: FunctionDeclaration
+Lines: 33212-33220
+Parent: startDivinity
+Bytes: 193
+Parts: 1
+
+Direct call names:
+.max
+Number
+food051
+
+Possible callers by name:
+closeEconomyDay055C
+economicStats055C
+initializeEconomy055C
+ledgerObserve055E
+updateEconomy055C

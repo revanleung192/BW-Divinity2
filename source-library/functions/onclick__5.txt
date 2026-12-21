@@ -1,0 +1,7 @@
+()=>{
+  task050(async()=>{
+   const snapshot=captureWorld050();
+   exportWorld050(snapshot);
+   status050("✓ 已要求瀏覽器下載目前世界的 JSON 備份。");
+  });
+ }

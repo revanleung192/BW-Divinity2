@@ -1,0 +1,33 @@
+function createBuild053B(site,seconds=0){
+  const tribe=site.tribe;
+  const current=build053B.projects[tribe];
+
+  if(current&&current.site===site)return current;
+
+  destroyBuild053B(tribe);
+
+  const village=villageCenter053(tribe);
+
+  const model=buildHouseStages053B(
+   THREE,Number.isFinite(village.color)?
+    village.color:tribe===0?0x9e583a:0xb36d36
+  );
+
+  model.root.position.set(site.x,terrain(site.x,site.z),site.z);
+  model.root.rotation.y=site.angle;
+
+  buildRoot053B.add(model.root);
+
+  const pr={
+   site,model,seconds,
+   completed:seconds>=build053B.seconds
+  };
+
+  build053B.projects[tribe]=pr;
+  model.setProgress(constructionProgress053B(site));
+
+  site.visualKey="";
+  refreshSupplyVisual053A(site);
+
+  return pr;
+ }

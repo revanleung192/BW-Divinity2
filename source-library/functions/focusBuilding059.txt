@@ -1,0 +1,19 @@
+function focusBuilding059(kind){
+ const record=kind==="factory"?
+  industry057.records[0]:village058.ranches[0];
+ if(!record)return;
+ const pair=cameraPair059();
+ if(!pair)return;
+ try{
+  const {control,cam}=pair;
+  const offset=cam.position.clone().sub(control.target);
+  if(offset.lengthSq()<.01)offset.set(12,16,12);
+  offset.setLength(kind==="factory"?15:21);
+  const point=new THREE.Vector3(
+   record.x,terrain(record.x,record.z)+1,record.z
+  );
+  control.target.copy(point);
+  cam.position.copy(point).add(offset);
+  control.update();
+ }catch(e){console.warn("V059 focus",e);}
+}

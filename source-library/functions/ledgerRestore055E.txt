@@ -1,0 +1,26 @@
+function ledgerRestore055E(e,data){
+  e.ledger055E=[null,null];
+  for(let tribe=0;tribe<2;tribe++){
+    const list=e.history[tribe];
+    for(const entry of list){
+      const r=entry.ledger055E;
+      if(!r)continue;
+      if(!ledgerValid055E(r)||r.day!==entry.day||
+        r.served!==entry.served||
+        ["food","wood","stone"].some(k=>
+          Math.abs(entry[k]-(r.previous[k]-r.start[k]))>.001)){
+        delete entry.ledger055E;
+      }else{
+        entry.ledger055E=ledgerCopy055E(r);
+      }
+    }
+    const saved=data?.ledger055E?.[tribe];
+    if(ledgerValid055E(saved)&&
+      saved.day===Math.floor(e.lastHour/24)&&
+      saved.served===e.daily[tribe].served&&
+      ["food","wood","stone"].every(k=>
+        Math.abs(saved.start[k]-e.baseline[tribe][k])<.001)){
+      e.ledger055E[tribe]=ledgerCopy055E(saved);
+    }
+  }
+}

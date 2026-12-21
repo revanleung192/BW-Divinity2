@@ -1,0 +1,36 @@
+function metric051E(name){
+  const possibilities=[];
+
+  if(beast&&typeof beast==="object"){
+   possibilities.push(beast,beast.mind,beast.mind049,
+    beast.spirit,beast.stats,beast.needs);
+  }
+
+  if(typeof mind!=="undefined"&&mind&&typeof mind==="object"){
+   possibilities.push(mind);
+  }
+
+  if(typeof spirit!=="undefined"&&spirit&&typeof spirit==="object"){
+   possibilities.push(spirit);
+  }
+
+  for(const obj of possibilities){
+   if(!obj||typeof obj!=="object")continue;
+
+   const value=obj[name];
+
+   if(!Number.isFinite(value)||value<0||value>100)continue;
+
+   const maxKey="max"+name.charAt(0).toUpperCase()+name.slice(1);
+   const maximum=Number(obj[maxKey]);
+
+   if(Number.isFinite(maximum)&&maximum>0){
+    return Math.max(0,Math.min(100,value/maximum*100));
+   }
+
+   if(value>0&&value<=1)continue;
+   return value;
+  }
+
+  return null;
+ }

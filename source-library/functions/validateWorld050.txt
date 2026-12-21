@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: validateWorld050
+Parts: 2
+First: validateWorld050.part001.txt
+Last: validateWorld050.part002.txt
+Concatenate parts without inserting extra characters.

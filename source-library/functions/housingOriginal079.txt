@@ -1,0 +1,35 @@
+function housingOriginal079(){
+ let demand;
+ try{
+  demand=housingDemand053(0);
+ }catch(e){return "";}
+ if(!demand)return "";
+ const pop=Number(demand.population);
+ const beds=Number(demand.capacity);
+ const houses=Number(demand.houses);
+ if(!Number.isFinite(pop)||!Number.isFinite(beds)||
+    !Number.isFinite(houses)||pop<0||beds<0||houses<0)return "";
+ const rate=beds>0?100*pop/beds:0;
+ const remaining=Math.max(0,beds-pop);
+ const shortage=Math.max(0,pop-beds);
+ const trigger=Math.ceil(beds*0.8);
+ const need=Math.max(0,trigger-pop);
+ let color=rate>=100?"#ec9b83":rate>=80?"#e8c378":"#99cda5";
+ let desc=beds===0?"目前沒有可用住宅床位。":
+  shortage>0?"住宅床位不足："+shortage+"人。":
+  need>0?"距離80%使用率尚欠 "+need+" 人。":
+  "已達80%住宅使用率參考線。";
+ const rateText=beds>0?rate.toFixed(1)+"%":"—";
+ return '<div class="wf077card" id="housing078D4">'+
+  '<b style="color:#eed29c">🏠 住宅與人口發展</b>'+
+  '<div>住宅：'+houses+' 間</div>'+
+  '<div>住宅需求人口：'+pop+' 人</div>'+
+  '<div>總床位：'+beds+' 個</div>'+
+  '<div style="color:#a5dcb0">空置床位：'+remaining+' 個</div>'+
+  '<div style="margin-top:7px">住宅使用率：'+rateText+'</div>'+
+  '<div style="background:#071b20;height:8px;border-radius:8px;overflow:hidden;margin:7px 0">'+
+  '<div style="height:100%;background:'+color+';width:'+Math.min(100,Math.max(0,rate))+'%"></div></div>'+
+  '<div style="color:'+color+'">'+desc+'</div>'+
+  '<div style="font-size:11px;color:#9fbcb5;margin-top:6px">'+
+  '80%為擴建參考線，實際建屋仍由原生住宅規劃及供料系統決定。</div></div>';
+}

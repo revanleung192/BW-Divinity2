@@ -1,0 +1,4 @@
+function renderPanel051(){
+     civ051.selected=0;
+     renderOwnCivilization051A();
+    }

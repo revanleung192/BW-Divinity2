@@ -1,0 +1,8 @@
+function buildingStage053B(progress){
+ if(progress>=100)return "🏠 施工完成，正在安全登記";
+ if(progress>=80)return "🏠 屋頂、門窗及煙囪";
+ if(progress>=55)return "🧱 建立住宅牆壁";
+ if(progress>=30)return "🪵 搭建木製支架";
+ if(progress>=10)return "🔨 整理住宅地基";
+ return "🔨 整理土地";
+}

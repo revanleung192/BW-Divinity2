@@ -1,0 +1,6 @@
+(){
+    a.g.visible=oldVisible;
+    scene.remove(root);
+    shapeGeo.dispose();
+    mats.forEach(m=>m.dispose());
+   }

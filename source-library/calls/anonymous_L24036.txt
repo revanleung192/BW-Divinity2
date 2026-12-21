@@ -1,0 +1,17 @@
+Function: anonymous_L24036
+File ID: anonymous_L24036
+Kind: ArrowFunctionExpression
+Lines: 24036-24041
+Parent: prepare
+Bytes: 201
+Parts: 1
+
+Direct call names:
+.preventDefault
+.stopPropagation
+closePlacement
+ground
+say
+submit
+
+Possible callers by name:

@@ -1,0 +1,17 @@
+Function: validShadeTree051G5
+File ID: validShadeTree051G5
+Kind: FunctionDeclaration
+Lines: 17733-17748
+Parent: startDivinity
+Bytes: 416
+Parts: 1
+
+Direct call names:
+.has
+.includes
+.some
+treeKey051B
+
+Possible callers by name:
+startShade051G5
+updateSolo051G5

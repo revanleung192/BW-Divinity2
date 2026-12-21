@@ -1,0 +1,24 @@
+Function: refreshSupplyVisual053A
+File ID: refreshSupplyVisual053A
+Kind: FunctionDeclaration
+Lines: 24449-24495
+Parent: startDivinity
+Bytes: 1099
+Parts: 1
+
+Direct call names:
+.add
+.cos
+.floor
+.max
+.sin
+constructionUsed053B
+place
+removeSupplyVisual053A
+
+Possible callers by name:
+acceptHandSupply053A
+createBuild053B
+syncSupplySite053A
+updateCarrier053A
+wfAdvanceBuild

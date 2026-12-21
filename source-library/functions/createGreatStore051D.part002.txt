@@ -1,0 +1,63 @@
+775,.201,.026,.201,
+    0xab7643,logGeo051D);
+   core.rotation.x=Math.PI/2;
+   pieces.push(core);
+
+   logs.push(pieces);
+  }
+
+  const stonePile=[];
+
+  for(let i=0;i<24;i++){
+   const layer=Math.floor(i/8),n=i%8;
+   const x=1.03+(n%4)*.76+(layer%2)*.08;
+   const z=2.08+Math.floor(n/4)*.85;
+
+   const stone=shape051D(g,x,.44+layer*.56,z,
+    .438,.35,.436,
+    [0x909c99,0x7b8785,0xa1aaa3][i%3]);
+
+   stone.rotation.y=i*1.91;
+   stone.rotation.z=.08*Math.sin(i);
+   stonePile.push(stone);
+  }
+
+  const fishModels=[];
+
+  for(let i=0;i<3;i++){
+   const x=-1.18-i*1.12,z=2.47;
+   tube051D(g,x,.61,z,.87,.98,.87,0x996a40,logGeo051D);
+
+   for(const y of [.25,.92]){
+    tube051D(g,x,y,z,.95,.093,.95,0x545650,logGeo051D);
+   }
+
+   tube051D(g,x,1.12,z,.83,.045,.83,0x55422e,logGeo051D);
+
+   for(let j=0;j<3;j++){
+    const fish=shape051D(g,x+.06*Math.sin(j*2.1),
+     1.17+j*.082,z+(j-1)*.145,
+     .285,.105,.104,
+     j%2?0x9ec4c5:0x749daa);
+
+    fish.rotation.y=j*.62;
+    fishModels.push(fish);
+   }
+  }
+
+  const site={
+   g,tribe,
+   x:p.entranceX,z:p.entranceZ,
+   y:terrain(p.entranceX,p.entranceZ),
+   cx:p.x,cz:p.z,
+   buildingRadius:p.r,
+   radius:1.65,
+   flag,grain,logs,stonePile,fishModels,
+   pickupX:p.pickupX,pickupZ:p.pickupZ,
+   dx:p.dx,dz:p.dz,
+   pile:[]
+  };
+
+  storage051D.sites[tribe]=site;
+  return site;
+ }

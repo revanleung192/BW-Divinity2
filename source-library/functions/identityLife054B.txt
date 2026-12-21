@@ -1,0 +1,3 @@
+function identityLife054B(p){
+  return String(p.id);
+ }

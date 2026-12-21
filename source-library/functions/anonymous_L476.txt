@@ -1,0 +1,16 @@
+e=>{
+ const t=document.getElementById("loadingText");
+ if(t){
+
+ t.style.color="#ff9b8a";
+
+ t.style.userSelect="text";
+
+ t.textContent=
+  "載入錯誤："+e.message+
+  (e.lineno?
+   " ｜ 第 "+e.lineno+
+   " 行，第 "+e.colno+" 欄":"");
+}
+ console.error(e.message);
+}

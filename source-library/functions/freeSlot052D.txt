@@ -1,0 +1,11 @@
+function freeSlot052D(p,s){
+  if(sacred052D.slotOwners.has(s.index))return false;
+
+  for(const a of agents){
+   if(a===p.agent||a.grabbed046||a.sleeping051G3)continue;
+
+   if(Math.hypot(a.x-s.x,a.z-s.z)<1.05)return false;
+  }
+
+  return true;
+ }

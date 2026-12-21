@@ -1,0 +1,14 @@
+function tribeOf051(a){
+  if(a.faction==="player")return 0;
+  if(a.faction==="enemy")return 1;
+  if(a.village&&a.village===villages051[0])return 0;
+  if(a.village&&a.village===villages051[1])return 1;
+
+  const d0=Math.hypot(
+   a.x-villages051[0].x,a.z-villages051[0].z
+  );
+  const d1=Math.hypot(
+   a.x-villages051[1].x,a.z-villages051[1].z
+  );
+  return d0<=d1?0:1;
+ }

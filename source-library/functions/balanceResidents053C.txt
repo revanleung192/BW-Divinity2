@@ -1,0 +1,60 @@
+function balanceResidents053C(tribe){
+  const hour=hour051();
+
+  if(hour<7||hour>=18)return;
+  if(!home051G3.ready)return;
+
+  const homes=home051G3.houses.filter(h=>h.tribe===tribe);
+  const added=homes.filter(h=>h.dynamic053C);
+
+  if(!added.length)return;
+
+  const records=Array.from(home051G3.records.values()).filter(r=>
+   r.p.tribe===tribe
+  );
+
+  for(const r of records){
+   if(r.house||!residentAvailable053C(r))continue;
+
+   const a=r.p.agent;
+
+   const candidates=homes.filter(h=>
+    freeBed054H(h)>0
+   ).sort((u,v)=>
+    u.residents.length-v.residents.length||
+    Math.hypot(a.x-u.x,a.z-u.z)-
+    Math.hypot(a.x-v.x,a.z-v.z)
+   );
+
+   if(candidates.length){
+    moveResident053C(r,candidates[0]);
+   }
+  }
+
+  if(records.some(r=>!r.house))return;
+
+  const dest=added.filter(h=>freeBed054H(h)>0).sort((a,b)=>
+   a.residents.length-b.residents.length
+  )[0];
+
+  if(!dest||freeBed054H(dest)<=0)return;
+
+  const sources=homes.filter(h=>
+   h!==dest&&h.residents.length>=dest.residents.length+2
+  ).sort((a,b)=>b.residents.length-a.residents.length);
+
+  for(const source of sources){
+   const candidate=source.residents.filter(r=>
+    residentAvailable053C(r)&&
+    !housing053C.transferred.has(r)&&!keepCouple054B(r)
+   ).sort((a,b)=>
+    Math.hypot(a.p.agent.x-dest.x,a.p.agent.z-dest.z)-
+    Math.hypot(b.p.agent.x-dest.x,b.p.agent.z-dest.z)
+   )[0];
+
+   if(candidate&&moveResident053C(candidate,dest)){
+    housing053C.transferred.add(candidate);
+    break;
+   }
+  }
+ }

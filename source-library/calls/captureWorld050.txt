@@ -1,0 +1,26 @@
+Function: captureWorld050
+File ID: captureWorld050
+Kind: FunctionDeclaration
+Lines: 8434-8522
+Parent: startDivinity
+Bytes: 2225
+Parts: 1
+
+Direct call names:
+.entries
+.filter
+.fromEntries
+.map
+.toISOString
+invariant050
+numeric050
+packAgent050
+safeWorld050
+snapshotCiv051
+
+Possible callers by name:
+adultPromote056B
+anonymous_L9207
+anonymous_L9275
+loadWorld050
+updateMemory050

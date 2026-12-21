@@ -1,0 +1,2 @@
+p=>
+     p.id===r.id&&p.tribe===r.tribe&&p.job===r.job

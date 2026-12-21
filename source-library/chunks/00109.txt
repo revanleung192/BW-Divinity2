@@ -1,0 +1,179 @@
+ther.tribe!==r.tribe||
+      other.mode!=="idle"||other.retry>0||
+      other.p.energy<18||!leisureAvailable051G5(other))continue;
+
+   const b=other.p.agent;
+   const distance=Math.hypot(a.x-b.x,a.z-b.z);
+
+   if(distance<.75||distance>8)continue;
+
+   const bond=score051G5(r.id,other.id);
+
+   const preference=distance-
+    bond*(r.trait===3?.07:.018)+Math.random()*2;
+
+   options.push({other,distance,preference});
+  }
+
+  options.sort((a,b)=>a.preference-b.preference);
+
+  for(const option of options.slice(0,3)){
+   const other=option.other;
+   const b=other.p.agent;
+
+   const target={x:b.x,z:b.z};
+   const path=planLeisure051G5(r,target,1.4);
+
+   if(path===null)continue;
+
+   startLeisure051G5(r,"meet");
+   startLeisure051G5(other,"wait");
+
+   const session={
+    a:r,b:other,
+    phase:"meet",
+    clock:0,
+    duration:5.8+Math.random()*3.8
+   };
+
+   r.target=target;
+   r.path=path;
+   r.session=session;
+   other.session=session;
+
+   leisure051G5.sessions.add(session);
+   return true;
+  }
+
+  return false;
+ }
+
+ function updateChat051G5(s,dt){
+  const r=s.a,q=s.b;
+  const a=r.p.agent,b=q.p.agent;
+
+  if(!leisureAvailable051G5(r)||!leisureAvailable051G5(q)){
+   stopSession051G5(s,false);
+   return;
+  }
+
+  s.clock+=dt;
+
+  const dx=b.x-a.x,dz=b.z-a.z;
+  const d=Math.hypot(dx,dz);
+
+  if(s.phase==="meet"){
+   b.g.rotation.y=Math.atan2(-dx,-dz);
+
+   if(d<=1.53&&d>=.65){
+    s.phase="chat";
+    s.clock=0;
+    r.mode="chat";
+    q.mode="chat";
+    r.path=[];
+   }else{
+    const result=moveLeisure051G5(r,dt,1.35,1.45);
+
+    if(result<0||s.clock>10||d<.65){
+     stopSession051G5(s,false);
+     return;
+    }
+   }
+  }
+
+  if(s.phase==="chat"){
+   if(d>2.1||d<.5){
+    stopSession051G5(s,false);
+    return;
+   }
+
+   a.g.rotation.y=Math.atan2(dx,dz);
+   b.g.rotation.y=Math.atan2(-dx,-dz);
+
+   const turn=Math.floor(s.clock/1.65)%2;
+   const wave=Math.sin(s.clock*4.7);
+
+   a.g.rotation.x=(r.baseTilt||0)+wave*(turn===0?.045:.017);
+   b.g.rotation.x=(q.baseTilt||0)-wave*(turn===1?.045:.017);
+
+   showBubble051G5(r,turn===0,s.clock);
+   showBubble051G5(q,turn===1,s.clock);
+
+   r.p.activity="與"+(q.p.name||"村民")+"聊天";
+   q.p.activity="與"+(r.p.name||"村民")+"聊天";
+
+   if(s.clock>=s.duration){
+    stopSession051G5(s,true);
+    return;
+   }
+  }else{
+   r.p.activity=statusLeisure051G5(r);
+   q.p.activity=statusLeisure051G5(q);
+  }
+ }
+
+ function validShadeTree051G5(o){
+  if(!o||o.type!=="tree"||!obstacles.includes(o))return false;
+
+  if(grab046.held?.obstacle===o||
+     force047.flight?.h?.obstacle===o)return false;
+
+  if(nature048.youngTrees.some(t=>t.obstacle===o))return false;
+
+  const key=treeKey051B(o);
+
+  if(timber051G1.cut.has(key)||
+     timber051G1.active.has(key)||
+     labor051B.claims.has("wood:"+key))return false;
+
+  return true;
+ }
+
+ function startShade051G5(r){
+  const a=r.p.agent;
+  const v=villages051[r.tribe];
+
+  const nearbyTrees=obstacles.filter(o=>
+   o.type==="tree"&&
+   Math.hypot(o.x-a.x,o.z-a.z)<10&&
+   Math.hypot(o.x-v.x,o.z-v.z)<26&&
+   owner051A(o)===r.tribe
+  );
+
+  nearbyTrees.sort((u,v)=>
+   Math.hypot(u.x-a.x,u.z-a.z)-Math.hypot(v.x-a.x,v.z-a.z)
+  );
+
+  for(const tree of nearbyTrees.slice(0,8)){
+   if(!validShadeTree051G5(tree))continue;
+
+   const dx=a.x-tree.x,dz=a.z-tree.z;
+   const angle=Math.atan2(dx,dz);
+
+   for(const offset of [0,.8,-.8,1.6,-1.6]){
+    const distance=(tree.r||1.2)+.85;
+    const point={
+     x:tree.x+Math.sin(angle+offset)*distance,
+     z:tree.z+Math.cos(angle+offset)*distance
+    };
+
+    if(!walkable051A(point.x,point.z,.4))continue;
+    if(insideFarm(point.x,point.z,.35))continue;
+
+    if(Array.from(leisure051G5.records.values()).some(other=>
+     other!==r&&other.target&&
+     Math.hypot(other.target.x-point.x,other.target.z-point.z)<1
+    ))continue;
+
+    const path=planLeisure051G5(r,point,.7);
+
+    if(path===null)continue;
+
+    startLeisure051G5(r,path.length?"tree":"shade");
+    r.tree=tree;
+    r.target=point;
+    r.path=path;
+    r.duration=5+Math.random()*5;
+
+    return true;
+   }

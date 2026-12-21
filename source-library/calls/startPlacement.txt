@@ -1,0 +1,14 @@
+Function: startPlacement
+File ID: startPlacement
+Kind: FunctionDeclaration
+Lines: 23749-23756
+Parent: installDivineHousing090
+Bytes: 334
+Parts: 1
+
+Direct call names:
+ready
+say
+
+Possible callers by name:
+onclick__10

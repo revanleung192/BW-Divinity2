@@ -1,0 +1,15 @@
+function trimWitness052B(){
+  const now=emotion052.clock;
+
+  witness052B.events=witness052B.events.filter(e=>
+   now>=e.at&&now-e.at<=72
+  ).slice(-96);
+
+  const live=new Set(witness052B.events.map(e=>e.id));
+
+  for(const r of witness052B.records.values()){
+   for(const id of r.known.keys()){
+    if(!live.has(id))r.known.delete(id);
+   }
+  }
+ }

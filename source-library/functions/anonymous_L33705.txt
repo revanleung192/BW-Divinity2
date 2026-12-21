@@ -1,0 +1,1 @@
+()=>ledgerNext055E(e,tribe,day,end)

@@ -1,0 +1,11 @@
+Function: length
+File ID: length
+Kind: FunctionExpression
+Lines: 1860-1862
+Parent: startDivinity
+Bytes: 33
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

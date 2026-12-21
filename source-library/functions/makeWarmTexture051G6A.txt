@@ -1,0 +1,17 @@
+function makeWarmTexture051G6A(){
+  const el=document.createElement("canvas");
+  el.width=128;el.height=128;
+  const ctx=el.getContext("2d");
+  const gradient=ctx.createRadialGradient(64,64,0,64,64,64);
+  gradient.addColorStop(0,"rgba(255,199,103,.86)");
+  gradient.addColorStop(.38,"rgba(255,173,71,.47)");
+  gradient.addColorStop(.75,"rgba(255,141,47,.12)");
+  gradient.addColorStop(1,"rgba(255,124,30,0)");
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,128,128);
+
+  const texture=new THREE.CanvasTexture(el);
+  if(THREE.SRGBColorSpace)texture.colorSpace=THREE.SRGBColorSpace;
+  texture.needsUpdate=true;
+  return texture;
+ }

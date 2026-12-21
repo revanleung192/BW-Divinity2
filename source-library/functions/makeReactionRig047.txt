@@ -1,0 +1,102 @@
+function makeReactionRig047(a){
+  const root=new THREE.Group();
+  scene.add(root);
+
+  const shapeGeo=new THREE.DodecahedronGeometry(1,0);
+  const mats=[];
+  function material(color){
+   const m=new THREE.MeshStandardMaterial({
+    color,roughness:.85,flatShading:true
+   });
+   mats.push(m);
+   return m;
+  }
+
+  let fabric=a.home===villages[0]?0x467fac:0xb84c3d;
+  let best=0;
+
+  a.g.traverse(o=>{
+   if(!o.isMesh||!o.material||!o.material.color)return;
+   const col=o.material.color;
+   const hsl={};col.getHSL(hsl);
+   const score=hsl.s*(1-Math.abs(hsl.l-.5));
+   if(score>best&&(hsl.h>.12||hsl.h<.03)){
+    fabric=col.getHex();
+    best=score;
+   }
+  });
+
+  const skin=material(0xe2b086);
+  const cloth=material(fabric);
+  const pants=material(0x4a4a56);
+  const shoe=material(0x49352b);
+  const hair=material(0x51392c);
+  const face=material(0x332b2c);
+
+  function joint(p,x,y,z){
+   const q=new THREE.Group();
+   q.position.set(x,y,z);
+   p.add(q);return q;
+  }
+
+  function ball(p,x,y,z,w,h,d,mat){
+   const q=new THREE.Mesh(shapeGeo,mat);
+   q.scale.set(w,h,d);
+   q.position.set(x,y,z);
+   q.castShadow=true;q.receiveShadow=true;
+   p.add(q);return q;
+  }
+
+  const pivot=joint(root,0,.79,0);
+  const body=joint(pivot,0,0,0);
+  ball(body,0,.11,0,.25,.37,.18,cloth);
+  ball(body,0,-.18,0,.205,.16,.15,pants);
+
+  const head=joint(body,0,.48,0);
+  ball(head,0,.055,0,.208,.234,.203,skin);
+  ball(head,0,.184,-.037,.218,.156,.213,hair);
+  ball(head,0,.095,-.124,.202,.19,.106,hair);
+  for(const side of [-1,1]){
+   ball(head,side*.08,.066,.172,.027,.039,.025,face);
+  }
+  const mouth=ball(head,0,-.036,.192,.044,.055,.02,face);
+
+  const arms=[],forearms=[],legs=[],knees=[];
+  for(const side of [-1,1]){
+   const arm=joint(body,side*.22,.31,0);
+   arms.push(arm);
+   ball(arm,0,-.11,0,.086,.17,.089,cloth);
+
+   const fore=joint(arm,0,-.25,0);
+   forearms.push(fore);
+   ball(fore,0,-.095,0,.065,.134,.065,skin);
+   ball(fore,0,-.218,.005,.077,.079,.076,skin);
+
+   const leg=joint(body,side*.108,-.18,0);
+   legs.push(leg);
+   ball(leg,0,-.123,0,.101,.19,.104,pants);
+
+   const knee=joint(leg,0,-.29,0);
+   knees.push(knee);
+   ball(knee,0,-.105,0,.083,.16,.086,pants);
+   ball(knee,0,-.237,.041,.099,.076,.145,shoe);
+  }
+
+  const box=new THREE.Box3().setFromObject(a.g);
+  const measuredHeight=box.max.y-box.min.y;
+  const scale=clamp(measuredHeight/1.58,.65,1.6);
+  root.scale.setScalar(scale);
+  const oldVisible=a.g.visible;
+  a.g.visible=false;
+
+  return {
+   root,pivot,body,head,arms,forearms,legs,knees,
+   mouth,a,scale,
+   destroy(){
+    a.g.visible=oldVisible;
+    scene.remove(root);
+    shapeGeo.dispose();
+    mats.forEach(m=>m.dispose());
+   }
+  };
+ }

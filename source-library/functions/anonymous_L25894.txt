@@ -1,0 +1,2 @@
+p=>
+   p.tribe===tribe&&p.job===4

@@ -1,0 +1,166 @@
+function updateIndustryWorker051C(p,t,dt){
+  const a=p.agent;
+  const mine=t.kind==="stone";
+     if(t.wfMain&&(
+      p.tribe!==t.wfTribe||p.job!==(mine?2:3)||
+      (mine?industry051C.mines[p.tribe]:industry051C.shores[p.tribe])!==t.wfMain||
+      (mine&&industry051C.reserves[p.tribe]<=0)
+     )){
+      finishIndustry051C(p);return;
+     }
+
+  if(a.grabbed046||a.recovering047||
+     Number.isFinite(a.health)&&a.health<=0){
+   finishIndustry051C(p);
+   return;
+  }
+
+  t.elapsed+=dt;
+
+  if(t.elapsed>95){
+   finishIndustry051C(p);
+   return;
+  }
+
+  const dx=t.site.x-a.x,dz=t.site.z-a.z;
+  const distance=Math.hypot(dx,dz);
+
+  if(t.phase==="travel"&&distance<=t.reach+.08){
+   t.phase="work";
+   t.path=[];
+  }
+
+  if(t.phase==="travel"){
+   p.activity=mine?"前往山中礦洞":"前往水岸";
+
+   if(!t.path.length){
+    finishIndustry051C(p);
+    return;
+   }
+
+   const next=t.path[0];
+   const vx=next.x-a.x,vz=next.z-a.z;
+   const len=Math.hypot(vx,vz);
+
+   if(len<.06){
+    t.path.shift();return;
+   }
+
+   const amount=Math.min(len,1.81*Math.min(dt,.09));
+   const x=a.x+vx/len*amount,z=a.z+vz/len*amount;
+
+   if(!walkable051A(x,z,.24)||
+      Math.abs(terrain(x,z)-terrain(a.x,a.z))>.46){
+    finishIndustry051C(p);return;
+   }
+
+   const occupied=agents.some(b=>{
+    if(b===a||b.grabbed046||b.sleeping051G3)return false;
+    const before=Math.hypot(b.x-a.x,b.z-a.z);
+    const after=Math.hypot(b.x-x,b.z-z);
+    return after<.43&&after<before;
+   });
+
+   if(occupied){
+    t.blocked+=dt;
+    if(t.blocked>2.3){wfRemember(wfIndustryFailures,p,t.key);finishIndustry051C(p);}
+    return;
+   }
+
+   t.blocked=0;
+   a.x=x;a.z=z;
+   a.g.position.set(x,terrain(x,z),z);
+   a.g.rotation.y=Math.atan2(vx,vz);
+
+   if(len<=amount+.06)t.path.shift();
+   return;
+  }
+
+  if(distance>t.reach+.55){
+   finishIndustry051C(p);return;
+  }
+
+  t.work+=dt;
+  t.effect+=dt;
+
+  const goal=mine?
+   {x:t.site.entranceX,z:t.site.entranceZ}:t.site.water;
+
+  a.g.rotation.y=Math.atan2(goal.x-a.x,goal.z-a.z);
+
+  const equip=labor051B.equipment.get(p);
+
+  if(mine){
+   p.activity="正在礦洞採礦";
+
+   const wave=Math.sin(t.work*5.1);
+   a.g.rotation.x=.11+.13*wave;
+
+   if(equip){
+    equip.root.quaternion.copy(a.g.getWorldQuaternion(
+     new THREE.Quaternion()
+    ));
+    equip.tool.rotation.x=.42+wave*.95;
+    equip.tool.rotation.z=-.32+wave*.36;
+   }
+
+   if(t.effect>1.18){
+    t.effect=0;
+
+    if(typeof particles==="function"){
+     particles(goal.x,terrain(goal.x,goal.z)+.9,
+      goal.z,0x9da5a1,9);
+    }
+   }
+  }else{
+   p.activity=t.work<1.3?"拋出魚線":
+    t.work>8.9?"提起漁竿":"等待魚上鈎";
+
+   a.g.rotation.x=.045*Math.sin(t.work*1.6);
+
+   if(equip){
+    equip.root.quaternion.copy(a.g.getWorldQuaternion(
+     new THREE.Quaternion()
+    ));
+    equip.tool.rotation.x=t.work<1.3?
+     -.55+t.work*.86:
+     t.work>8.9?.58-(t.work-8.9)*.84:
+     .56+.055*Math.sin(t.work*2.1);
+    equip.tool.rotation.z=-.25;
+    equip.root.updateMatrixWorld(true);
+   }
+
+   fishingVisual051C(p,t);
+
+   if(t.work>8.7&&t.effect>.5){
+    t.effect=0;
+
+    if(typeof particles==="function"){
+     particles(goal.x,.12,goal.z,0x9ddde6,6);
+    }
+   }
+  }
+
+  const duration=mine?8.5:10.3;
+
+  if(t.work>=duration){
+   const drop=openDrop051B(a);
+
+   if(drop&&owner051A(drop)===p.tribe&&
+      (!mine||industry051C.reserves[p.tribe]>0)){
+    makeSpecial051C(t.kind,drop.x,drop.z);
+
+    if(mine){
+     industry051C.reserves[p.tribe]--;
+     industry051C.mined[p.tribe]++;
+    }else{
+     industry051C.caught[p.tribe]++;
+    }
+
+    p.energy=Math.max(0,p.energy-(mine?3.5:2.1));
+    p.hunger=Math.max(0,p.hunger-.65);
+   }
+
+   finishIndustry051C(p);
+  }
+ }

@@ -1,0 +1,7 @@
+e=>{
+  if(e.code!=="KeyN"||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  nature048.show=!nature048.show;
+  panel048.style.display=nature048.show?"block":"none";
+  if(nature048.show)updateNaturePanel048();
+ }

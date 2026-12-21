@@ -1,0 +1,4 @@
+p=>{
+  const i=w.ids.indexOf(p.job);
+  return i>=0&&counts[i]>target[i];
+ }

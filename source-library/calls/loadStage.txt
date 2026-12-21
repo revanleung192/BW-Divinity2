@@ -1,0 +1,13 @@
+Function: loadStage
+File ID: loadStage
+Kind: FunctionDeclaration
+Lines: 401-412
+Parent: GLOBAL
+Bytes: 216
+Parts: 1
+
+Direct call names:
+showLoad
+
+Possible callers by name:
+startDivinity

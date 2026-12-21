@@ -1,0 +1,19 @@
+Function: getLot062A
+File ID: getLot062A
+Kind: FunctionDeclaration
+Lines: 28344-28351
+Parent: startDivinity
+Bytes: 233
+Parts: 1
+
+Direct call names:
+.find
+.set
+terrain
+
+Possible callers by name:
+factory062A
+grave062A
+plot061
+ranch062A
+ranchSite058

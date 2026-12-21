@@ -1,0 +1,157 @@
+l;
+
+  let node=hit.object;
+  while(node&&!node.userData.wildlife049)node=node.parent;
+  const a=node?.userData.wildlife049;
+  if(!a)return null;
+
+  return {
+   type:"wildlife049",label:a.def.name,
+   animal:a,x:a.x,z:a.z,
+   hitDistance049:hit.distance
+  };
+ }
+
+ function grabWild049(item,e){
+  const a=item.animal;
+  if(!a||a.held||a.air)return false;
+
+  const h={
+   ...item,proxy:a.g,
+   original:a.g.position.clone(),
+   originalRotation049:a.g.rotation.clone(),
+   originalY:a.g.position.y,
+   parts:[]
+  };
+
+  a.held=true;
+  a.air=false;
+  a.speed=0;
+  a.mode="held";
+
+  grab046.held=h;
+  grab046.pointerId=e.pointerId;
+  canvas.setPointerCapture(e.pointerId);
+  handPress=.35;
+  notify(a.def.icon+" 已拿起"+a.def.name);
+  return true;
+ }
+
+ function finishWild049(h,p,cancel){
+  const a=h.animal;
+  let target=null;
+
+  if(!cancel&&p){
+   target=nearestHabitat049(a,p.x,p.z);
+  }
+
+  if(!target)target={x:h.x,z:h.z};
+
+  a.x=target.x;a.z=target.z;
+  a.homeX=a.x;a.homeZ=a.z;
+  a.held=false;a.air=false;
+  a.mode="flee";
+  a.panic=cancel?0:2.1;
+  a.timer=.8;
+  a.heading+=Math.PI*.6;
+  a.speed=0;
+  a.g.rotation.set(0,a.heading,0);
+
+  const ground=terrain(a.x,a.z);
+  const y=a.kind==="fish"?Math.max(-.32,ground+.15):
+   a.kind==="bird"?Math.max(.1,ground)+.5:ground;
+
+  a.g.position.set(a.x,y,a.z);
+
+  if(cancel&&h.original){
+   a.g.position.copy(h.original);
+  }
+
+  grab046.held=null;
+  grab046.hover=null;
+  grabInfo046.style.display="none";
+
+  const id=grab046.pointerId;
+  grab046.pointerId=null;
+  if(id!==null&&canvas.hasPointerCapture(id)){
+   canvas.releasePointerCapture(id);
+  }
+
+  if(cancel){
+   notify("已取消搬運，"+a.def.name+"返回原位");
+  }else if(a.kind==="fish"&&p&&
+    Math.hypot(a.x-p.x,a.z-p.z)>1.2){
+   notify("🐟 魚已返回合適水域");
+  }else{
+   notify(a.def.icon+" 已放下"+a.def.name);
+  }
+ }
+
+ function settleWild049(f){
+  const h=f.h;
+  const a=h.animal;
+  force047.flight=null;
+  a.air=false;
+
+  finishWild049(h,{x:f.position.x,z:f.position.z},false);
+
+  const y=a.g.position.y;
+  particles(a.x,y+.14,a.z,
+   a.kind==="fish"?0x9bdce6:0xc2a483,10);
+
+  a.panic=3.5;
+  a.mode="flee";
+  a.timer=.45;
+ }
+
+ const wildPanel049=document.createElement("div");
+ wildPanel049.style.cssText=
+  "display:none;position:absolute;right:18px;top:110px;"+
+  "width:218px;max-height:55vh;padding:16px;"+
+  "border:1px solid #a6c09266;border-radius:13px;"+
+  "background:#122c25ee;color:#d7e9d0;font-size:12px;"+
+  "line-height:1.84;pointer-events:none;z-index:11;"+
+  "box-shadow:0 7px 28px #0004";
+ document.getElementById("ui").appendChild(wildPanel049);
+
+ function updateWildPanel049(){
+  let html='<strong style="font-size:15px;color:#eed6a0">🦌 野生世界</strong>';
+
+  for(const kind of Object.keys(defs049)){
+   const def=defs049[kind];
+   const count=wild049.animals.filter(a=>a.kind===kind).length;
+   html+='<div style="display:flex;justify-content:space-between"><span>'+
+    def.icon+" "+def.name+'</span><b>'+count+'</b></div>';
+  }
+
+  html+='<hr style="border-color:#9ab79a33">';
+  html+='<div>動物總數：'+wild049.animals.length+'</div>';
+  html+='<div>正在逃跑：'+
+   wild049.animals.filter(a=>a.mode==="flee").length+'</div>';
+  html+='<div>正在休息：'+
+   wild049.animals.filter(a=>a.mode==="rest").length+'</div>';
+  html+='<div>正在覓食：'+
+   wild049.animals.filter(a=>a.mode==="eat").length+'</div>';
+  html+='<div style="color:#8db8a2;margin-top:6px">B 關閉野生世界資訊</div>';
+
+  wildPanel049.innerHTML=html;
+ }
+
+ window.addEventListener("keydown",e=>{
+  if(e.code!=="KeyB"||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||""))return;
+  wild049.show=!wild049.show;
+  wildPanel049.style.display=wild049.show?"block":"none";
+
+  if(wild049.show){
+   if(typeof nature048!=="undefined"){
+    nature048.show=false;
+    panel048.style.display="none";
+   }
+   updateWildPanel049();
+  }
+ });
+
+ function updateWildlife049(dt){
+  if(state.paused||dt<=0)return;
+  w

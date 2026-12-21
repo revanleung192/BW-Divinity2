@@ -1,0 +1,15 @@
+Function: identityLife054B
+File ID: identityLife054B
+Kind: FunctionDeclaration
+Lines: 30281-30283
+Parent: startDivinity
+Bytes: 55
+Parts: 1
+
+Direct call names:
+String
+
+Possible callers by name:
+anonymous_L30369
+initializeLife054B
+lifeRecord054B

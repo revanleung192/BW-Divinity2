@@ -1,0 +1,4 @@
+function bridgeNear048(x,z,margin=0){
+    // No preset bridges remain.
+    return false;
+   }

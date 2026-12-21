@@ -1,0 +1,5 @@
+function visible(p){
+  const a=p?.agent;
+  return !!a?.g?.visible&&!a.grabbed046&&!a.sleeping051G3&&
+   !(a.health<=0)&&Number.isFinite(a.x)&&Number.isFinite(a.z);
+ }

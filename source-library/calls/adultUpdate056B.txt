@@ -1,0 +1,24 @@
+Function: adultUpdate056B
+File ID: adultUpdate056B
+Kind: FunctionDeclaration
+Lines: 9883-9908
+Parent: startDivinity
+Bytes: 818
+Parts: 1
+
+Direct call names:
+.error
+.filter
+.isFinite
+.min
+String
+adultPromote056B
+adultState056B
+getGeneration054B
+hour051
+lifeWorld054E
+notify
+safeWorld050
+
+Possible callers by name:
+updateNewLife054E

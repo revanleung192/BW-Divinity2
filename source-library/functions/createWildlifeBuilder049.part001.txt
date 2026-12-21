@@ -1,0 +1,144 @@
+function createWildlifeBuilder049(T){
+ const sphere=new T.DodecahedronGeometry(1,0);
+ const cone=new T.ConeGeometry(1,1,6);
+ const cube=new T.BoxGeometry(1,1,1);
+ const materials=new Map();
+ const definitions=wildlifeDefinitions049();
+
+ function mat(color){
+  if(!materials.has(color)){
+   materials.set(color,new T.MeshStandardMaterial({
+    color,flatShading:true,roughness:.88
+   }));
+  }
+  return materials.get(color);
+ }
+
+ function node(parent,x=0,y=0,z=0){
+  const g=new T.Group();
+  g.position.set(x,y,z);
+  if(parent)parent.add(g);
+  return g;
+ }
+
+ function shape(parent,geo,x,y,z,w,h,d,color){
+  const o=new T.Mesh(geo,mat(color));
+  o.position.set(x,y,z);
+  o.scale.set(w,h,d);
+  o.castShadow=true;
+  o.receiveShadow=true;
+  parent.add(o);
+  return o;
+ }
+
+ function ball(parent,x,y,z,w,h,d,color){
+  return shape(parent,sphere,x,y,z,w,h,d,color);
+ }
+
+ function create(kind,variant=0){
+  const def=definitions[kind];
+  const root=node();
+  const visual=node(root);
+  const body=node(visual);
+  root.scale.setScalar(def.scale);
+  const dark=0x3d3432,black=0x171b21;
+  const white=0xf2ecdc;
+  const legs=[],ears=[],wings=[];
+  let head=null,tail=null;
+  const color=def.color;
+
+  if(kind==="fish"){
+   body.position.y=.12;
+   ball(body,0,0,0,.24,.285,.57,color);
+   ball(body,0,-.085,.06,.215,.19,.44,0xf3d59a);
+   for(const s of [-1,1]){
+    ball(body,s*.167,.072,.293,.045,.05,.051,black);
+    const fin=ball(body,s*.205,-.05,0,.13,.038,.19,0xc9783d);
+    fin.rotation.y=s*.4;
+   }
+   const dorsal=shape(body,cone,0,.253,-.05,.06,.24,.18,0xd28143);
+   dorsal.rotation.x=-.35;
+   tail=node(body,0,0,-.42);
+   for(const s of [-1,1]){
+    const fin=ball(tail,0,s*.115,-.2,.07,.155,.23,0xe68f46);
+    fin.rotation.x=s*.6;
+   }
+  }else if(kind==="bird"){
+   body.position.y=.39;
+   ball(body,0,0,0,.24,.255,.41,color);
+   ball(body,0,-.075,.04,.213,.182,.29,0xd5e1cc);
+   head=node(body,0,.207,.235);
+   ball(head,0,0,0,.193,.196,.2,0x537e95);
+   for(const s of [-1,1]){
+    ball(head,s*.125,.029,.14,.038,.04,.035,black);
+    const wing=node(body,s*.19,.02,.02);
+    wings.push(wing);
+    ball(wing,s*.255,0,-.02,.34,.068,.224,0x48758e);
+    ball(wing,s*.475,0,-.1,.265,.049,.17,0x34526b);
+    const leg=node(body,s*.09,-.16,.022);
+    legs.push(leg);
+    ball(leg,0,-.097,0,.026,.115,.025,0xc58d42);
+   }
+   const beak=shape(head,cone,0,-.014,.224,.066,.171,.061,0xe2a644);
+   beak.rotation.x=Math.PI/2;
+   tail=node(body,0,.02,-.28);
+   ball(tail,0,0,-.165,.139,.056,.242,0x304d61);
+  }else{
+   const deer=kind==="deer";
+   const rabbit=kind==="rabbit";
+   const boar=kind==="boar";
+   const sheep=kind==="sheep";
+   const cow=kind==="cow";
+
+   const legLength=deer?.85:rabbit?.37:boar?.43:cow?.68:.54;
+   const bodyY=legLength+.29;
+   const width=rabbit?.355:cow?.48:.405;
+   const length=rabbit?.53:cow?.86:.71;
+   body.position.y=bodyY;
+
+   ball(body,0,0,0,width,.4,length,color);
+
+   if(sheep){
+    for(let i=0;i<9;i++){
+     const a=i/9*Math.PI*2;
+     ball(body,Math.cos(a)*.25,.09,Math.sin(a)*.45,
+      .255,.27,.29,i%2?0xe7e3d7:0xf2eee1);
+    }
+   }
+
+   if(cow){
+    for(const s of [-1,1]){
+     ball(body,s*.379,.06,.18,.139,.25,.29,0x49413a);
+     ball(body,s*.346,.12,-.35,.126,.189,.24,0x49413a);
+    }
+   }
+
+   if(deer){
+    for(const s of [-1,1]){
+     for(let i=0;i<3;i++){
+      ball(body,s*.365,.07+i*.041,-.29+i*.22,
+       .047,.041,.059,0xead6a9);
+     }
+    }
+    const neck=ball(body,0,.32,.48,.236,.51,.226,color);
+    neck.rotation.x=.34;
+   }
+
+   if(boar){
+    for(let i=0;i<5;i++){
+     ball(body,0,.365,-.36+i*.165,.095,.116,.139,0x57382b);
+    }
+   }
+
+   const headY=deer?.65:rabbit?.24:boar?.025:.16;
+   const headZ=deer?.65:rabbit?.43:boar?.64:length*.86;
+   head=node(body,0,headY,headZ);
+
+   const faceColor=sheep?0x6c6258:color;
+   ball(head,0,0,0,rabbit?.314:.275,rabbit?.32:.291,
+    rabbit?.292:.326,faceColor);
+
+   const muzzle=boar?.343:.256;
+   ball(head,0,-.085,muzzle,
+    boar?.22:.19,.155,boar?.225:.163,
+    boar?0x9b6c5a:rabbit?white:cow?0xe1aa98:

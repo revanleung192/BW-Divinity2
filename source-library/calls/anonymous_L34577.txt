@@ -1,0 +1,11 @@
+Function: anonymous_L34577
+File ID: anonymous_L34577
+Kind: ArrowFunctionExpression
+Lines: 34577-34577
+Parent: snapshotEconomy055C
+Bytes: 11
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

@@ -1,0 +1,25 @@
+Function: deliver051A
+File ID: deliver051A
+Kind: FunctionDeclaration
+Lines: 11020-11047
+Parent: startDivinity
+Bytes: 742
+Parts: 1
+
+Direct call names:
+.delete
+.indexOf
+.max
+.remove
+.splice
+Number
+deliverSpecial051C
+deliverWood051B
+handBusyItem051A
+isLooseFood051A
+particles
+
+Possible callers by name:
+manualDelivery051D
+scanDelivery051A
+updateWorker051A

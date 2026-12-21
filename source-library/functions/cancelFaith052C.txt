@@ -1,0 +1,5 @@
+function cancelFaith052C(p,f){
+  f.action=null;
+
+  if(p.agent?.praying052C)p.agent.praying052C=null;
+ }

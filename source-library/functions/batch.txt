@@ -1,0 +1,15 @@
+function batch(geo,c,count){
+
+ const obj=new THREE.InstancedMesh(
+  geo,material(c),count
+ );
+
+ obj.count=0;
+ obj.castShadow=true;
+ obj.receiveShadow=true;
+ obj.frustumCulled=false;
+
+ scene.add(obj);
+
+ return obj;
+}

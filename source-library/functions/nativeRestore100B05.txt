@@ -1,0 +1,66 @@
+function nativeRestore100B05(data){
+ try{if(divinity100B04.instance)divinity100B04.instance.reset()}catch(err100B04){console.warn("DIVINITY B04 restore",err100B04)}
+
+restoreLogistics051A(data);
+
+  validateCiv051(data);
+
+  if(data){
+   data.people.forEach((s,i)=>{
+    const p=civ051.people[i];
+    p.tribe=s.tribe;p.job=s.job;
+    p.hunger=s.hunger;p.energy=s.energy;
+    p.lastMeal=s.lastMeal;
+    p.badge.material=badgeMaterials051[p.job];
+   });
+
+   civ051.stocks=data.stocks.map(s=>({
+    wood:s.wood,stone:s.stone
+   }));
+  }else{
+   const counts=[0,0];
+
+   civ051.people.forEach((p,i)=>{
+    p.tribe=tribeOf051(p.agent);
+    p.job=[0,1,3,4,5,7,0,1,4,3,5,6,0,1,4,7,0,3,5,6,1,4,0,7][counts[p.tribe]++%24];
+    p.hunger=80+(i*7)%19;
+    p.energy=78+(i*11)%21;
+    p.lastMeal=-1;
+    p.badge.material=badgeMaterials051[p.job];
+   });
+
+   civ051.stocks=[
+    {wood:0,stone:0},{wood:0,stone:0}
+   ];
+  }
+
+  restoreLabor051B(data?.labor051B);
+    restoreIndustry051C(data?.industry051C);
+     restoreStore051D(data?.store051D);
+    restoreGrowth051E(data?.growth051E);
+restoreTimber051G1(data?.timber051G1);
+restoreForest051G2(data?.forest051G2);
+restoreLife051G(data?.life051G);
+    civ051.previousTime=Number(state.time)||0;
+  for(const p of civ051.people){
+   p.activity=schedule051(p,hour051());
+  }
+  restoreHousing053C(data?.housing053C);
+restoreHome051G3(data?.home051G3);
+clearBuild053B();
+restoreExpansion053(data?.expansion053);
+restoreSupply053A(data?.supply053A);
+restoreBuild053B(data?.build053B);
+     restoreMeals051G4(data?.meals051G4);
+restoreLeisure051G5(data?.leisure051G5);
+restoreEmotions052(data?.emotions052);
+restoreGenerations054B(data?.generations054B);
+restoreNewLife054E(data?.newLife054E);
+restoreLegacy054H(data?.legacy054H);
+restoreEconomy055C(data?.economy055C);
+resetInfluence052A();
+resetVillage051G6();
+if(civ051.show)renderPanel051();
+ 
+ normalizeResources075();
+}

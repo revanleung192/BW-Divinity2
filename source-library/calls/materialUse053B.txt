@@ -1,0 +1,15 @@
+Function: materialUse053B
+File ID: materialUse053B
+Kind: FunctionDeclaration
+Lines: 26472-26492
+Parent: startDivinity
+Bytes: 335
+Parts: 1
+
+Direct call names:
+.floor
+.max
+.min
+
+Possible callers by name:
+constructionUsed053B

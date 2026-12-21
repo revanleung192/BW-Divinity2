@@ -1,0 +1,11 @@
+Function: anonymous_L7512
+File ID: anonymous_L7512
+Kind: ArrowFunctionExpression
+Lines: 7512-7514
+Parent: animateWild049
+Bytes: 41
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

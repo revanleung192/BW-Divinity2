@@ -1,0 +1,5 @@
+function validateEvent(e){
+   return !!e&&integer(e.day,0,data.day)&&
+    [0,1].includes(e.tribe)&&
+    typeof e.message==="string"&&e.message.length<=240;
+  }

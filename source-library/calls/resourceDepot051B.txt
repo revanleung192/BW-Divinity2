@@ -1,0 +1,13 @@
+Function: resourceDepot051B
+File ID: resourceDepot051B
+Kind: FunctionDeclaration
+Lines: 11794-11796
+Parent: startDivinity
+Bytes: 80
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+anonymous_L11201
+updateWorker051A

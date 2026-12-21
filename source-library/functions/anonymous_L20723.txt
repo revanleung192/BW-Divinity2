@@ -1,0 +1,26 @@
+(p,i)=>{
+   if(!p||p.id!==roster056BP1[i].id||
+      !Array.isArray(p.known)||p.known.length>96||
+      !Array.isArray(p.news)||p.news.length>20)fail();
+
+   const seen=new Set();
+
+   for(const k of p.known){
+    if(!k||!ids.has(k.id)||seen.has(k.id)||
+       !integer(k.hops,0,3))fail();
+    seen.add(k.id);
+   }
+
+   for(const n of p.news){
+    if(!n||!integer(n.id,1,data.next-1)||
+       !Object.hasOwn(witnessDefs052B,n.kind)||
+       !integer(n.hops,0,3)||
+       typeof n.text!=="string"||n.text.length>160||
+       !n.time||!integer(n.time.day,0,1e9)||
+       !integer(n.time.minute,0,1439)||
+       typeof n.time.relative!=="boolean"||
+       !ok(n.friend,0,100)||
+       !Array.isArray(n.changes)||n.changes.length!==8||
+       !n.changes.every(v=>ok(v,-100,100)))fail();
+   }
+  }

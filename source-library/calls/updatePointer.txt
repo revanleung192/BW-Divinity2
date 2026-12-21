@@ -1,0 +1,15 @@
+Function: updatePointer
+File ID: updatePointer
+Kind: FunctionDeclaration
+Lines: 3679-3685
+Parent: startDivinity
+Bytes: 123
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+anonymous_L3728
+anonymous_L3781
+anonymous_L5801
+endGrab046

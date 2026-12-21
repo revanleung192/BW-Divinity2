@@ -1,0 +1,163 @@
+    b.setAttribute("aria-pressed",String(active));
+    b.style.background=active?"#69522f":"transparent";
+    b.style.color=active?"#fff0c1":"#e6daba";
+    b.style.borderColor=active?"#e0b96b":"transparent";
+   }
+  }
+
+  function observeKey(key){
+   const before=panels();
+
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const after=panels();
+
+    const added=Array.from(after).filter(el=>!before.has(el));
+
+    added.sort((a,b)=>{
+     const x=a.getBoundingClientRect();
+     const y=b.getBoundingClientRect();
+     return y.width*y.height-x.width*x.height;
+    });
+
+    if(added.length){
+     tracked.set(key,added[0]);
+    }else if(tracked.has(key)&&!visible(tracked.get(key))){
+     tracked.delete(key);
+    }
+
+    paint();
+   }));
+  }
+
+  for(const [key,label] of definitions){
+   const button=document.createElement("button");
+   button.type="button";
+   button.textContent=key+" "+label;
+   button.title=label+"（"+key+"）";
+
+   button.style.cssText=
+    "box-sizing:border-box;display:block;margin:0;"+
+    "min-width:0;width:auto;height:auto;"+
+    "padding:5px clamp(4px,.65vw,9px);"+
+    "border:1px solid transparent;border-radius:6px;"+
+    "background:transparent;color:#e6daba;"+
+    "font:600 clamp(10px,1.1vw,12px) Microsoft JhengHei,sans-serif;"+
+    "line-height:1.35;cursor:pointer;pointer-events:auto;"+
+    "transition:background .12s,color .12s;";
+
+   button.addEventListener("mouseenter",()=>{
+    button.style.background="#725a38";
+    button.style.color="#fff1c9";
+   });
+
+   button.addEventListener("mouseleave",paint);
+
+   button.addEventListener("click",e=>{
+    e.preventDefault();
+    e.stopPropagation();
+
+    button.blur();
+
+    const options={
+     key:key.toLowerCase(),
+     code:"Key"+key,
+     bubbles:true,
+     cancelable:true,
+     composed:true,
+     repeat:false
+    };
+
+    document.body.dispatchEvent(new KeyboardEvent("keydown",options));
+    document.body.dispatchEvent(new KeyboardEvent("keyup",options));
+   });
+
+   buttons.set(key,button);
+   bar.appendChild(button);
+  }
+
+  for(const name of [
+   "pointerdown","pointerup","mousedown","mouseup",
+   "dblclick","contextmenu","touchstart","touchend","wheel"
+  ]){
+   bar.addEventListener(name,e=>e.stopPropagation());
+  }
+
+  if(original){
+   const oldStyle=getComputedStyle(original);
+   const position=oldStyle.position;
+
+   if(position==="fixed"||position==="absolute"){
+    bar.style.position=position;
+    bar.style.left="50%";
+    bar.style.transform="translateX(-50%)";
+
+    if(original.style.bottom||oldStyle.bottom!=="auto"){
+     bar.style.bottom=original.style.bottom||oldStyle.bottom;
+    }else{
+     bar.style.top=original.style.top||oldStyle.top;
+    }
+
+    bar.style.zIndex=oldStyle.zIndex==="auto"?"35":oldStyle.zIndex;
+   }else{
+    bar.style.margin="0 auto 6px";
+    bar.style.position="relative";
+   }
+
+   original.parentNode.insertBefore(bar,original);
+   original.style.setProperty("display","none","important");
+  }else{
+   bar.style.position="fixed";
+   bar.style.left="50%";
+   bar.style.transform="translateX(-50%)";
+   bar.style.bottom="108px";
+   bar.style.zIndex="35";
+   document.body.appendChild(bar);
+
+   console.warn("Witness: using fallback shortcut bar position.");
+  }
+
+  window.addEventListener("keydown",e=>{
+   if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+   const key=String(e.key||"").toUpperCase();
+
+   if(buttons.has(key))observeKey(key);
+  },true);
+
+  let last=0;
+
+  function refresh(now){
+   if(now-last>400){
+    last=now;
+    paint();
+   }
+   requestAnimationFrame(refresh);
+  }
+
+  witness052B.bar=bar;
+  paint();
+  requestAnimationFrame(refresh);
+ }
+
+ try{
+  setupHotbar052B();
+ }catch(err){
+  console.warn("Witness hotbar",err);
+  witness052B.error=String(err.message||err);
+ }
+
+
+// DIVINITY_FAITH_FEAR_052C
+
+ const faith052C={
+  records:new Map(),
+  temple:null,
+  day:emotionTime052().day,
+  last:emotion052.clock,
+  pulse:0,
+  check:0,
+  error:"",
+  manaCap:100
+ };
+
+ function personalFaith052C(r){
+  const [joy,fear,trust,thanks,

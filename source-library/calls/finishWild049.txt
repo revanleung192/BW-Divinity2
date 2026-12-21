@@ -1,0 +1,22 @@
+Function: finishWild049
+File ID: finishWild049
+Kind: FunctionDeclaration
+Lines: 7988-8036
+Parent: startDivinity
+Bytes: 1096
+Parts: 1
+
+Direct call names:
+.copy
+.hasPointerCapture
+.hypot
+.max
+.releasePointerCapture
+.set
+nearestHabitat049
+notify
+terrain
+
+Possible callers by name:
+endGrab046
+settleWild049

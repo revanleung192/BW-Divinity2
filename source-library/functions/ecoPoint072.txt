@@ -1,0 +1,5 @@
+function ecoPoint072(v,min,max){
+ const t=rnd(0,TAU);
+ const d=Math.sqrt(min*min+random()*(max*max-min*min));
+ return {x:v.x+Math.cos(t)*d,z:v.z+Math.sin(t)*d};
+}

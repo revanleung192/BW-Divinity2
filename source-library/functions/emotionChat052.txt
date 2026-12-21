@@ -1,0 +1,20 @@
+function emotionChat052(a,b,score){
+  for(const [x,y] of [[a,b],[b,a]]){
+   const r=emotion052.records.get(x.p);
+   if(!r||x.p.tribe!==y.p.tribe)continue;
+
+   const friend=score>=35;
+   const close=score>=60;
+
+   const gain=(close?7:friend?5:3)+
+    (x.trait===0?2:0)+(x.trait===3&&friend?2:0);
+
+   eventEmotion052(
+    r,"chat",
+    "👥 與"+(friend?"朋友":"村民")+
+     String(y.p.name||y.p.id).slice(0,50)+"聊天",
+    [gain,-.5,0,0,0,close?-5:-3,1,0],
+    false,.35
+   );
+  }
+ }

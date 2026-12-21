@@ -1,0 +1,11 @@
+item=>
+   isLooseFood051A(item)&&!unavailable051D(item)&&
+   !handBusyItem051A(item)&&
+   !logistics051A.claims.has(item)&&
+   owner051A(item)===p.tribe&&
+   (resourceDepot051B(p.tribe,item)&&
+     Math.hypot(
+      item.x-resourceDepot051B(p.tribe,item).x,
+      item.z-resourceDepot051B(p.tribe,item).z
+     )<(item.resource051C?48:30))&&
+   Math.hypot(item.x-a.x,item.z-a.z)<(item.resource051C?47:35)

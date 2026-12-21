@@ -1,0 +1,22 @@
+Function: adultInfo056B
+File ID: adultInfo056B
+Kind: FunctionDeclaration
+Lines: 9910-9940
+Parent: startDivinity
+Bytes: 1306
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+.filter
+.join
+.map
+.min
+.push
+adultState056B
+getGeneration054B
+lifeWorld054E
+
+Possible callers by name:
+quotaOpen056A

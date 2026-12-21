@@ -1,0 +1,6 @@
+function suspend(){
+  stopTimer();
+  bg.initialized=false;
+  bg.debt=0;
+  bg.active=false;
+ }

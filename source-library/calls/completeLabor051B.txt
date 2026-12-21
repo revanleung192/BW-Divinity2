@@ -1,0 +1,21 @@
+Function: completeLabor051B
+File ID: completeLabor051B
+Kind: FunctionDeclaration
+Lines: 12279-12302
+Parent: startDivinity
+Bytes: 621
+Parts: 1
+
+Direct call names:
+.add
+.has
+.max
+.set
+harvestTimber051G1
+makeWheat051B
+openDrop051B
+refreshFarm
+validLabor051B
+
+Possible callers by name:
+updateLaborWorker051B

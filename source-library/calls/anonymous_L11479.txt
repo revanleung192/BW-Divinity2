@@ -1,0 +1,11 @@
+Function: anonymous_L11479
+File ID: anonymous_L11479
+Kind: ArrowFunctionExpression
+Lines: 11479-11479
+Parent: renderOwnCivilization051A
+Bytes: 14
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

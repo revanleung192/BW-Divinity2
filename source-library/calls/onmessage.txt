@@ -1,0 +1,13 @@
+Function: onmessage
+File ID: onmessage
+Kind: ArrowFunctionExpression
+Lines: 600-605
+Parent: startTimer
+Bytes: 125
+Parts: 1
+
+Direct call names:
+.postMessage
+pulse
+
+Possible callers by name:

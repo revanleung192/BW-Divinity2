@@ -1,0 +1,19 @@
+Function: collectFarm
+File ID: collectFarm
+Kind: FunctionDeclaration
+Lines: 3990-4007
+Parent: startDivinity
+Bytes: 506
+Parts: 1
+
+Direct call names:
+.clear
+.max
+.round
+notify
+particles
+refreshFarm
+
+Possible callers by name:
+manualHarvest
+updateFarms

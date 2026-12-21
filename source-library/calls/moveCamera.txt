@@ -1,0 +1,23 @@
+Function: moveCamera
+File ID: moveCamera
+Kind: FunctionDeclaration
+Lines: 3108-3146
+Parent: startDivinity
+Bytes: 579
+Parts: 1
+
+Direct call names:
+.copy
+.cos
+.lookAt
+.max
+.set
+.sin
+.updateMatrixWorld
+.updateProjectionMatrix
+terrain
+
+Possible callers by name:
+animate
+startDivinity
+visit

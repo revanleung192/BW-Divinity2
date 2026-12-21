@@ -1,0 +1,12 @@
+Function: anonymous_L3383
+File ID: anonymous_L3383
+Kind: ArrowFunctionExpression
+Lines: 3383-3383
+Parent: recalculate071
+Bytes: 33
+Parts: 1
+
+Direct call names:
+.localeCompare
+
+Possible callers by name:

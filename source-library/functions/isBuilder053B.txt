@@ -1,0 +1,3 @@
+function isBuilder053B(p){
+  return !!p&&jobs051[p.job]?.id==="builder";
+ }

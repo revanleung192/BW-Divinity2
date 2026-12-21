@@ -1,0 +1,19 @@
+Function: tint
+File ID: tint
+Kind: FunctionDeclaration
+Lines: 21739-21768
+Parent: buildFlatTail052E
+Bytes: 601
+Parts: 1
+
+Direct call names:
+.abs
+.clone
+.cos
+.lerp
+.max
+.min
+.sin
+
+Possible callers by name:
+buildFlatTail052E

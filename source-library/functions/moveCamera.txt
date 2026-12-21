@@ -1,0 +1,39 @@
+function moveCamera(){
+
+ const targetY=Math.max(
+  .6,terrain(focus.x,focus.z)
+ );
+
+ focus.y=targetY+1;
+
+ const x=focus.x+
+ Math.sin(yaw)*Math.cos(pitch)*distance;
+
+ const z=focus.z+
+ Math.cos(yaw)*Math.cos(pitch)*distance;
+
+ const y=focus.y+Math.sin(pitch)*distance;
+
+ camera.position.set(
+  x,
+  Math.max(y,terrain(x,z)+2.5),
+  z
+ );
+
+ if(camera.far!==1800){
+    camera.far=1800;
+    camera.updateProjectionMatrix();
+   }
+
+ camera.lookAt(focus);
+
+ camera.updateMatrixWorld();
+
+ sun.target.position.copy(focus);
+
+ sun.position.set(
+  focus.x+45,
+  focus.y+75,
+  focus.z+35
+ );
+}

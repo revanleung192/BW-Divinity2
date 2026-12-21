@@ -1,0 +1,13 @@
+function mealNight051G4(p){
+  if(p.agent.sleeping051G3)return true;
+
+  if(typeof homeRecord051G3==="function"){
+   const r=homeRecord051G3(p);
+   if(r&&typeof currentNight051G3==="function"){
+    return currentNight051G3(r);
+   }
+  }
+
+  const h=hour051();
+  return h>=21||h<5;
+ }

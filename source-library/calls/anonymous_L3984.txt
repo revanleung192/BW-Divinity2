@@ -1,0 +1,12 @@
+Function: anonymous_L3984
+File ID: anonymous_L3984
+Kind: ArrowFunctionExpression
+Lines: 3984-3986
+Parent: insideFarm
+Bytes: 66
+Parts: 1
+
+Direct call names:
+.abs
+
+Possible callers by name:

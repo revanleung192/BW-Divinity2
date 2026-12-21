@@ -1,0 +1,12 @@
+entry=>{
+   const fresh=createLife051G(entry);
+   const r=saved.get(entry.key);
+   if(r){
+    fresh.energy=r.energy;
+    fresh.distance=r.distance;
+    fresh.active=r.active;
+    fresh.resting=r.resting;
+    fresh.history=r.history.map(h=>({at:h.at,text:h.text}));
+   }
+   return fresh;
+  }

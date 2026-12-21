@@ -1,0 +1,15 @@
+Function: anonymous_L21643
+File ID: anonymous_L21643
+Kind: ArrowFunctionExpression
+Lines: 21643-21656
+Parent: validateFaith052C
+Bytes: 463
+Parts: 1
+
+Direct call names:
+.includes
+Error
+integer
+valid
+
+Possible callers by name:

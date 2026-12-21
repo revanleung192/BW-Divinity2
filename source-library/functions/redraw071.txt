@@ -1,0 +1,21 @@
+function redraw071(){
+ const d=domain070;
+ if(!border||!border.geometry)return;
+ const points=domainPoints070();
+ const geo=border.geometry;
+ const pos=geo.getAttribute("position");
+ if(pos&&pos.count===points.length){
+  for(let i=0;i<points.length;i++){
+   const p=points[i];pos.setXYZ(i,p.x,p.y,p.z);
+  }
+  pos.needsUpdate=true;
+ }else{
+  border.geometry=new THREE.BufferGeometry().setFromPoints(points);
+  geo.dispose();
+ }
+ border.geometry.computeBoundingSphere();
+ if(typeof border.computeLineDistances==="function")
+  border.computeLineDistances();
+ border.visible=state.influence;
+ d.dirty=false;
+}

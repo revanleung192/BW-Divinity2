@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: populationTest056BP1
+Parts: 2
+First: populationTest056BP1.part001.txt
+Last: populationTest056BP1.part002.txt
+Concatenate parts without inserting extra characters.

@@ -1,0 +1,4 @@
+(a,b)=>
+   homeLoad054H(a).total-homeLoad054H(b).total||
+   Math.hypot(a.x-old.x,a.z-old.z)-
+   Math.hypot(b.x-old.x,b.z-old.z)

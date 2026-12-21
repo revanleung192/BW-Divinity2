@@ -1,0 +1,18 @@
+Function: pickAll046
+File ID: pickAll046
+Kind: FunctionDeclaration
+Lines: 5746-5773
+Parent: startDivinity
+Bytes: 890
+Parts: 1
+
+Direct call names:
+.distanceTo
+.isFinite
+pickOriginal049
+pickWild049
+terrain
+
+Possible callers by name:
+anonymous_L5801
+updateGrab046

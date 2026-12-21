@@ -1,0 +1,149 @@
+eturn;
+
+  if(!safeWorld050()){
+   notify("請先放下物件，等待飛行及跌倒動作結束。");
+   return;
+  }
+
+  memory050.previousPause=state.paused;
+  state.paused=true;
+  memory050.open=true;
+  overlay050.style.display="grid";
+  el050("mAuto050").checked=memory050.auto;
+
+  task050(refreshSlots050);
+ }
+
+ function closeMemory050(){
+  if(!memory050.open||memory050.busy)return;
+  overlay050.style.display="none";
+  memory050.open=false;
+  state.paused=memory050.previousPause;
+ }
+
+ el050("mAuto050").onchange=e=>{
+  memory050.auto=e.target.checked;
+  memory050.timer=0;
+  memory050.error=false;
+  status050(memory050.auto?"已啟用自動存檔。":"已停用自動存檔。");
+ };
+
+ el050("mClose050").onclick=closeMemory050;
+
+ el050("mExport050").onclick=()=>{
+  task050(async()=>{
+   const snapshot=captureWorld050();
+   exportWorld050(snapshot);
+   status050("✓ 已要求瀏覽器下載目前世界的 JSON 備份。");
+  });
+ };
+
+ el050("mImport050").onclick=()=>{
+  if(!memory050.busy)el050("mFile050").click();
+ };
+
+ el050("mFile050").onchange=e=>{
+  const file=e.target.files[0];
+  e.target.value="";
+  if(!file)return;
+
+  task050(async()=>{
+   invariant050(file.size<=50*1024*1024,
+    "存檔超過 50 MB 限制。");
+
+   const text=await file.text();
+   const d=JSON.parse(text);
+   validateWorld050(d);
+
+   if(!confirm("確認匯入世界？目前未保存的進度將會被取代。"))return;
+   loadWorld050(d);
+   status050("✓ JSON 世界匯入成功。請選擇手動存檔位置保存。");
+  });
+ };
+
+ for(const ev of ["pointerdown","pointerup","pointermove",
+  "mousedown","mouseup","click","wheel","contextmenu"]){
+  overlay050.addEventListener(ev,e=>e.stopPropagation());
+ }
+
+ window.addEventListener("keydown",e=>{
+  if(e.code==="KeyM"&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+   e.preventDefault();
+   e.stopImmediatePropagation();
+   if(memory050.open)closeMemory050();
+   else openMemory050();
+   return;
+  }
+
+  if(memory050.open){
+   if(e.code==="Escape"){
+    e.preventDefault();
+    closeMemory050();
+   }
+   e.stopImmediatePropagation();
+  }
+ },true);
+
+ function updateMemory050(dt){
+  if(!memory050.auto||memory050.open||memory050.busy||
+     state.paused||!Number.isFinite(dt)||dt<=0)return;
+
+  memory050.timer+=dt;
+
+  if(memory050.timer<memory050.interval)return;
+  if(!safeWorld050())return;
+
+  memory050.timer=0;
+  memory050.busy=true;
+
+  try{
+   const d=captureWorld050();
+   validateWorld050(d);
+
+   dbAction050("put","auto",d).then(()=>{
+    memory050.lastSaved=Date.now();
+    memory050.error=false;
+    notify("💾 世界已自動保存");
+   }).catch(err=>{
+    memory050.auto=false;
+    memory050.error=true;
+    notify("⚠ 自動存檔失敗，請按 M 匯出 JSON。");
+    console.warn("DIVINITY autosave",err);
+   }).finally(()=>{
+    memory050.busy=false;
+   });
+  }catch(err){
+   memory050.busy=false;
+   memory050.auto=false;
+   memory050.error=true;
+   notify("⚠ 世界快照檢查失敗，請按 M 查看。");
+   console.warn("DIVINITY snapshot",err);
+  }
+ }
+
+ console.info("DIVINITY V0.5.5c Living Memory initialized.");
+
+
+// DIVINITY_CIVILIZATION_051
+
+ const jobs051=[
+  {id:"farmer",name:"農夫",icon:"👨‍🌾",color:0xcba154},
+  {id:"wood",name:"伐木工",icon:"🪓",color:0x39784a},
+  {id:"miner",name:"礦工",icon:"⛏️",color:0x89949d},
+  {id:"fisher",name:"漁夫",icon:"🎣",color:0x63a6ce},
+  {id:"porter",name:"搬運工",icon:"📦",color:0xbd8244},
+  {id:"builder",name:"建築工",icon:"🔨",color:0xde873c},
+  {id:"priest",name:"信徒",icon:"🙏",color:0xe9dfbc},
+  {id:"citizen",name:"普通村民",icon:"🧑",color:0x657e89}
+ ];
+
+ const distribution051=[0,0,0,1,1,2,3,4,4,5,6,7,7];
+ const names051=[
+  "艾倫","莉亞","羅恩","艾莎","米洛","伊芙","奧林",
+  "諾亞","凱特","洛克","艾琳","傑克","露娜",
+  "凱恩","芙蕾","雷恩","希雅","莫爾","妮娜","里昂",
+  "索菲","安德","維娜","艾德","梅雅","卡爾"
+ ];
+
+ const civ051={
+  people:[],show:false,sel

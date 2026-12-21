@@ -1,0 +1,113 @@
+adding:12px;margin:9px 0;color:#b9dcc7;font-size:12px;line-height:1.9";
+  const lines=[
+    "👥 總人口："+(people.length+kids.length)+" 人",
+    "🧑 正式工作人口："+people.length+" 人",
+    "👶 未成年人口："+young.length+" 人",
+    "🤰 懷孕家庭："+w.pregnancies.filter(p=>p.tribe===0).length+" 戶",
+    "🎓 新世代工作人口："+s.members.filter(p=>p.tribe===0).length+" 人",
+    "🌱 下一名成年村民："+(next===null?"暫無":next+" 日後")
+  ];
+  if(waiting)lines.push("⏳ 等待成年交接："+waiting+" 人");
+  if(s.stopped){
+    lines.push("⚠ 成年轉換已暫停："+s.error);
+    box.style.color="#efb598";
+  }
+  box.textContent=lines.join("\n");
+  root.appendChild(box);
+}
+
+function nativeSnapshot100B05(){
+     return {
+     store051D:snapshotStore051D(),
+    growth051E:snapshotGrowth051E(),
+timber051G1:snapshotTimber051G1(),
+forest051G2:snapshotForest051G2(),
+life051G:snapshotLife051G(),
+meals051G4:snapshotMeals051G4(),
+leisure051G5:snapshotLeisure051G5(),
+emotions052:snapshotEmotions052(),
+home051G3:snapshotHome051G3(),
+expansion053:snapshotExpansion053(),
+supply053A:snapshotSupply053A(),
+build053B:snapshotBuild053B(),
+generations054B:snapshotGenerations054B(),
+newLife054E:getGeneration054B().ready?snapshotNewLife054E():undefined,
+economy055C:snapshotEconomy055C(),
+    adult056B:adultSnapshot056B(),
+legacy054H:getGeneration054B().ready?snapshotLegacy054H():undefined,
+housing053C:snapshotHousing053C(),
+     industry051C:snapshotIndustry051C(),
+     labor051B:snapshotLabor051B(),
+      delivered:logistics051A.delivered.slice(),
+   version:1,
+   stocks:civ051.stocks.map(s=>({
+    wood:s.wood,stone:s.stone
+   })),
+   people:civ051.people.map(p=>({
+    id:p.id,
+    tribe:p.tribe,
+    job:p.job,
+    hunger:p.hunger,
+    energy:p.energy,
+    lastMeal:p.lastMeal
+   }))
+  };
+ }
+ function snapshotCiv051(){
+ const d=nativeSnapshot100B05.apply(this,arguments);
+ if(!d||typeof d!=="object"||Array.isArray(d))return d;
+ try{return {...d,constructionPolicy100B05:divinity100B05().save()};}
+ catch(e){console.warn("DIVINITY B05 snapshot",e);return d;}
+ }
+
+
+ function validateCiv051(data){
+  const roster056B=adultRoster056B(data);
+validateGrowth051E(data?.growth051E);
+validateTimber051G1(data?.timber051G1);
+validateForest051G2(data?.forest051G2);
+validateLife051G(data?.life051G);
+validateMeals051G4(data?.meals051G4,data?.people,roster056B);
+validateLeisure051G5(data?.leisure051G5,data?.people,roster056B);
+validateEmotions052(data?.emotions052,data?.people,roster056B);
+validateHome051G3(data?.home051G3);
+validateGenerations054B(data?.generations054B,data?.people);
+validateNewLife054E(data?.newLife054E,data?.generations054B,data?.people);
+validateEconomy055C(data?.economy055C,data?.newLife054E,data?.generations054B,data?.people);
+validateLegacy054H(data?.legacy054H,data?.generations054B,data?.newLife054E);
+validateExpansion053(data?.expansion053);
+validateSupply053A(data?.supply053A,data?.expansion053?.plans);
+validateBuild053B(data?.build053B,data?.supply053A?.sites);
+validateHousing053C(data?.housing053C,data?.expansion053?.plans,data?.home051G3);
+
+validateStore051D(data?.store051D);
+
+validateIndustry051C(data?.industry051C);
+
+validateLabor051B(data?.labor051B);
+
+if(data?.delivered!==undefined){
+     if(!Array.isArray(data.delivered)||
+        data.delivered.length!==2||
+        !data.delivered.every(n=>Number.isInteger(n)&&n>=0&&n<1e9)){
+      throw Error("搬運統計資料無效。");
+     }
+    }
+
+  if(data===undefined)return true;
+  if(!data||data.version!==1||
+     !Array.isArray(data.people)||
+     data.people.length!==roster056B.length||
+     !Array.isArray(data.stocks)||data.stocks.length!==2){
+   throw Error("文明存檔格式不兼容。");
+  }
+
+  for(const s of data.stocks){
+   if(!s||!Number.isFinite(s.wood)||s.wood<0||s.wood>1e8||
+      !Number.isFinite(s.stone)||s.stone<0||s.stone>1e8){
+    throw Error("文明資源數值無效。");
+   }
+  }
+
+  data.people.forEach((p,i)=>{
+   

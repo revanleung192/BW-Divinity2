@@ -1,0 +1,15 @@
+Function: showLoad
+File ID: showLoad
+Kind: FunctionDeclaration
+Lines: 363-399
+Parent: GLOBAL
+Bytes: 665
+Parts: 1
+
+Direct call names:
+.getElementById
+.join
+.map
+
+Possible callers by name:
+loadStage

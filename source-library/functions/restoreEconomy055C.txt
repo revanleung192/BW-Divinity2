@@ -1,0 +1,35 @@
+function restoreEconomy055C(data){
+  if(data!==undefined){
+   validateEconomy055C(
+    data,snapshotNewLife054E(),
+    snapshotGenerations054B(),civ051.people
+   );
+  }
+
+  economy055C=undefined;
+
+  const e=getEconomy055C();
+
+  if(!data){
+   if(getGeneration054B().ready){
+    initializeEconomy055C(timeEconomy055C());
+   }
+   return;
+  }
+
+  e.enabled=[data.enabled,true];
+  e.lastHour=data.lastHour;
+  e.lastDay=Math.floor(data.lastHour/24);
+
+  e.children=new Map(data.children.map(c=>[c.id,{...c}]));
+
+  e.temporary=new Map(data.temporary.map(r=>[r.id,{...r}]));
+
+  e.history=data.history.map(list=>list.map(r=>({...r})));
+  e.baseline=data.baseline.map(r=>({...r}));
+  e.daily=data.daily.map(r=>({...r}));
+  e.adjustments=data.adjustments.slice();
+  e.initialized=true;
+  quotaRestore056A(data.quota056A);
+  ledgerSafe055E(e,()=>ledgerRestore055E(e,data));
+ }

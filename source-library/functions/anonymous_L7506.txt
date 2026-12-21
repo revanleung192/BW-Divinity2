@@ -1,0 +1,6 @@
+(wing,i)=>{
+   const s=i===0?-1:1;
+   wing.rotation.z=s*(rest?.12:
+    Math.sin(t*(panic?24:14)+model.phase)*.77);
+   wing.rotation.y=rest?s*1.03:0;
+  }

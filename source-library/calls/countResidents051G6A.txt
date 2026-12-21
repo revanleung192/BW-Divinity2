@@ -1,0 +1,12 @@
+Function: countResidents051G6A
+File ID: countResidents051G6A
+Kind: FunctionDeclaration
+Lines: 18466-18475
+Parent: startDivinity
+Bytes: 159
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+updateResidential051G6A

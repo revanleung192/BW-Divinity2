@@ -1,0 +1,13 @@
+Function: reactionPose052A
+File ID: reactionPose052A
+Kind: FunctionDeclaration
+Lines: 19656-19694
+Parent: startDivinity
+Bytes: 897
+Parts: 1
+
+Direct call names:
+.sin
+
+Possible callers by name:
+humanAnimation051G6

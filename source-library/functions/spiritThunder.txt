@@ -1,0 +1,6 @@
+function spiritThunder(p){
+  if(dist(beast,p)<15){
+   mind.happiness=Math.max(0,mind.happiness-7);
+   setSpiritAction("alert","警戒四周",5);
+  }
+ }

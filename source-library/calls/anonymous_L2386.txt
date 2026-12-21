@@ -1,0 +1,11 @@
+Function: anonymous_L2386
+File ID: anonymous_L2386
+Kind: ArrowFunctionExpression
+Lines: 2386-2386
+Parent: update
+Bytes: 30
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

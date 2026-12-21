@@ -1,0 +1,15 @@
+(resolve,reject)=>{
+   let tx;
+   try{
+    tx=db.transaction("worlds",type==="get"?"readonly":"readwrite");
+    const store=tx.objectStore("worlds");
+    const request=type==="put"?store.put(value,key):
+     type==="delete"?store.delete(key):store.get(key);
+
+    tx.oncomplete=()=>resolve(request.result);
+    tx.onerror=()=>reject(tx.error||Error("存檔交易失敗。"));
+    tx.onabort=()=>reject(tx.error||Error("存檔交易已取消。"));
+   }catch(e){
+    reject(e);
+   }
+  }

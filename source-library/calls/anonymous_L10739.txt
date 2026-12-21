@@ -1,0 +1,12 @@
+Function: anonymous_L10739
+File ID: anonymous_L10739
+Kind: ArrowFunctionExpression
+Lines: 10739-10739
+Parent: pickupPosition051D
+Bytes: 26
+Parts: 1
+
+Direct call names:
+inStore051D
+
+Possible callers by name:

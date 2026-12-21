@@ -1,0 +1,11 @@
+Function: raycast
+File ID: raycast__7
+Kind: ArrowFunctionExpression
+Lines: 29035-29035
+Parent: makeSmoke053C
+Bytes: 6
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

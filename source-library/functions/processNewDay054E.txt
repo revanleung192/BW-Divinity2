@@ -1,0 +1,31 @@
+function processNewDay054E(day){
+  const w=lifeWorld054E();
+  const g=getGeneration054B();
+
+  for(let i=w.pregnancies.length-1;i>=0;i--){
+   const p=w.pregnancies[i];
+
+   if(day>=p.due&&birth054E(p,day)){
+    w.pregnancies.splice(i,1);
+   }
+  }
+
+  for(const c of w.children){
+   const days=day-c.bornDay;
+
+   if(days<=0||days>54||days%3!==0)continue;
+    const age=days/3;
+
+   if([3,7,13,18].includes(age)){
+    recordNewLife054E(
+     c.tribe,
+     (age===18?"🎓 ":"🎂 ")+c.name+
+     " 已滿 "+age+" 歲，進入"+stage054E(age)+"階段。"
+    );
+   }
+  }
+
+  for(const r of g.relations.values()){
+   beginPregnancy054E(r,day);
+  }
+ }

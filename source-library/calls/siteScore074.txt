@@ -1,0 +1,20 @@
+Function: siteScore074
+File ID: siteScore074
+Kind: FunctionDeclaration
+Lines: 23275-23306
+Parent: startDivinity
+Bytes: 902
+Parts: 1
+
+Direct call names:
+.abs
+.atan2
+.cos
+.hypot
+.max
+.min
+homes074
+villageCenter053
+
+Possible callers by name:
+inspectSite053

@@ -1,0 +1,17 @@
+function poseFaith052C(a,target){
+  const action=a.praying052C;
+
+  if(!action||a.grabbed046||a.recovering047||
+     a.sleeping051G3||a.villagePose051G6||
+     a.reaction052A)return;
+
+  const t=action.elapsed;
+  const rate=Math.min(1,t*4,Math.max(0,action.duration-t)*4);
+
+  target.x0=target.x0*(1-rate)-1.12*rate;
+  target.x1=target.x1*(1-rate)-1.12*rate;
+  target.z0=target.z0*(1-rate)+.29*rate;
+  target.z1=target.z1*(1-rate)-.29*rate;
+  target.head=target.head*(1-rate)+
+   (.22+.035*Math.sin(t*3))*rate;
+ }

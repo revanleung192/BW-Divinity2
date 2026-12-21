@@ -1,0 +1,11 @@
+Function: anonymous_L15851
+File ID: anonymous_L15851
+Kind: ArrowFunctionExpression
+Lines: 15851-15851
+Parent: updateLights051G3
+Bytes: 24
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

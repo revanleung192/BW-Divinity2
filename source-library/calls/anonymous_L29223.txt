@@ -1,0 +1,11 @@
+Function: anonymous_L29223
+File ID: anonymous_L29223
+Kind: ArrowFunctionExpression
+Lines: 29223-29223
+Parent: balanceResidents053C
+Bytes: 11
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

@@ -1,0 +1,12 @@
+Function: row051E
+File ID: row051E
+Kind: FunctionDeclaration
+Lines: 13614-13618
+Parent: startDivinity
+Bytes: 209
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+renderGrowth051E

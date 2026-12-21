@@ -1,0 +1,12 @@
+function bestB06(list,p,crowd,book,clock){
+ let best=null;
+ for(let i=0;i<list.length;i++){
+  const pt=list[i];
+  if(!Number.isFinite(pt?.x)||!Number.isFinite(pt?.z))continue;
+  const s=scoreB06(p,pt.x,pt.z,crowd,book,clock,i);
+  if(!best||s.hard<best.s.hard||
+   (s.hard===best.s.hard&&s.soft<best.s.soft))
+   best={pt,s};
+ }
+ return best?best.pt:null;
+}

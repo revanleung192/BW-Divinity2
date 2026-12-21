@@ -1,0 +1,11 @@
+Function: anonymous_L3304
+File ID: anonymous_L3304
+Kind: ArrowFunctionExpression
+Lines: 3304-3304
+Parent: center070
+Bytes: 23
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

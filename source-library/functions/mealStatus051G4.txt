@@ -1,0 +1,15 @@
+function mealStatus051G4(r){
+  if(!r)return "";
+
+  switch(r.mode){
+   case "plan":return "尋找中央倉庫路線";
+   case "walk":return "前往中央倉庫取食";
+   case "queue":return "等待領取食物";
+   case "empty":return "中央倉庫糧食不足";
+   case "carry":return r.kind==="fish"?"手持漁獲":"手持穀物餐碗";
+   case "eat":return r.kind==="fish"?"正在吃魚":"正在吃穀物";
+   case "retry":return "重新尋找取食路線";
+   case "paused":return "保留已領取餐食";
+   default:return "";
+  }
+ }

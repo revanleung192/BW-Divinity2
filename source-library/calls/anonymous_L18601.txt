@@ -1,0 +1,11 @@
+Function: anonymous_L18601
+File ID: anonymous_L18601
+Kind: ArrowFunctionExpression
+Lines: 18601-18601
+Parent: updateVillage051G6
+Bytes: 32
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

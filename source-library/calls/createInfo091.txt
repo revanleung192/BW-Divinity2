@@ -1,0 +1,16 @@
+Function: createInfo091
+File ID: createInfo091
+Kind: FunctionDeclaration
+Lines: 23773-23807
+Parent: installDivineHousing090
+Bytes: 1749
+Parts: 1
+
+Direct call names:
+.append
+.createElement
+.insertBefore
+row
+
+Possible callers by name:
+renderInfo091

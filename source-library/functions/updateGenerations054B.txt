@@ -1,0 +1,39 @@
+function updateGenerations054B(dt){
+  if(!Number.isFinite(dt)||dt<=0||
+     state.paused||(document.hidden&&!living096?.active)||!home051G3.ready||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const g=getGeneration054B();
+
+  try{
+   initializeLife054B();
+   if(!g.ready)return;
+
+   const step=Math.min(.20,dt);
+
+   advanceCalendar054B();
+
+   g.timer+=step;
+   g.housingTimer+=step;
+   g.effectTimer+=step;
+
+   updateHearts054B(step);
+
+   if(g.timer>=1.25){
+    g.timer=0;
+    socialTick054B();
+   }
+
+   if(g.housingTimer>=6){
+    g.housingTimer=0;
+    householdTick054B();
+   }
+
+  }catch(e){
+   const msg=String(e.message||e);
+
+   if(g.error!==msg)console.warn("DIVINITY generations",e);
+
+   g.error=msg;
+  }
+ }

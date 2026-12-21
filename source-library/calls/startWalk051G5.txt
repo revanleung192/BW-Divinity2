@@ -1,0 +1,22 @@
+Function: startWalk051G5
+File ID: startWalk051G5
+Kind: FunctionDeclaration
+Lines: 17803-17836
+Parent: startDivinity
+Bytes: 724
+Parts: 1
+
+Direct call names:
+.cos
+.hypot
+.random
+.sin
+.some
+insideFarm
+owner051A
+planLeisure051G5
+startLeisure051G5
+walkable051A
+
+Possible callers by name:
+chooseLeisure051G5

@@ -1,0 +1,16 @@
+Function: anonymous_L29089
+File ID: anonymous_L29089
+Kind: ArrowFunctionExpression
+Lines: 29089-29108
+Parent: createPermanent053C
+Bytes: 526
+Parts: 1
+
+Direct call names:
+.abs
+.clone
+.isArray
+.isFinite
+.push
+
+Possible callers by name:

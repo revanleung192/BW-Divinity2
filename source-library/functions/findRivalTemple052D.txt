@@ -1,0 +1,20 @@
+function findRivalTemple052D(){
+  const temples=temple.faithTemples052C||[];
+  const other=typeof villages051!=="undefined"?villages051[1]:null;
+
+  if(other&&Number.isFinite(other.x)&&Number.isFinite(other.z)){
+   const near=temples.find(v=>
+    Math.hypot(v.x-other.x,v.z-other.z)<2
+   );
+
+   if(near)return near;
+  }
+
+  const home=faith052C.temple;
+  const possible=temples.filter(v=>v!==home&&
+   Number.isFinite(v.x)&&Number.isFinite(v.z)&&
+   Math.hypot(v.x+48,v.z-32)>12
+  );
+
+  return possible.length===1?possible[0]:null;
+ }

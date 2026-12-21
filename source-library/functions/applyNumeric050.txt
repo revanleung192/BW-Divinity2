@@ -1,0 +1,5 @@
+function applyNumeric050(obj,data,keys){
+  for(const k of keys){
+   if(Number.isFinite(data[k]))obj[k]=data[k];
+  }
+ }

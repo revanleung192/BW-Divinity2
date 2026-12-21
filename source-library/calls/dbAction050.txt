@@ -1,0 +1,16 @@
+Function: dbAction050
+File ID: dbAction050
+Kind: FunctionDeclaration
+Lines: 8958-8975
+Parent: startDivinity
+Bytes: 584
+Parts: 1
+
+Direct call names:
+openDB050
+
+Possible callers by name:
+anonymous_L9207
+anonymous_L9221
+refreshSlots050
+updateMemory050

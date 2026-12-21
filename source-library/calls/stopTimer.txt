@@ -1,0 +1,19 @@
+Function: stopTimer
+File ID: stopTimer
+Kind: FunctionDeclaration
+Lines: 522-537
+Parent: livingWorld096
+Bytes: 285
+Parts: 1
+
+Direct call names:
+.revokeObjectURL
+.terminate
+clearInterval
+
+Possible callers by name:
+fallback
+simulate
+startTimer
+suspend
+visibility

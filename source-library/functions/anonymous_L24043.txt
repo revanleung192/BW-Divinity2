@@ -1,0 +1,15 @@
+e=>{
+   if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||
+      e.target?.matches?.("input,textarea,select,[contenteditable=true]"))return;
+   if(typeof memory050!=="undefined"&&memory050?.open)return;
+   if(e.code==="KeyG"&&ui.keyboardG){
+    e.preventDefault();e.stopImmediatePropagation();toggle();
+   }else if(ui.placing&&e.code==="KeyR"){
+    e.preventDefault();e.stopImmediatePropagation();
+    ui.turn=(ui.turn+1)%4;
+    try{updatePreview()}catch(err){say(err.message)}
+   }else if(e.code==="Escape"&&panel.style.display!=="none"){
+    e.preventDefault();e.stopImmediatePropagation();
+    if(ui.placing)closePlacement();else toggle();
+   }
+  }

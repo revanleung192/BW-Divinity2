@@ -1,0 +1,77 @@
+.31,.087],[4,.24,.098],[5,-.51,.088],
+  [5,.54,.073],[6,.03,.119],[7,-.32,.092],
+  [7,.40,.096],[8,.08,.092],[9,-.50,.068],
+  [9,.33,.073],[10,-.04,.068]
+ ]){
+  const p=surface(i,factor);
+
+  patches.push({
+   x:p.x,y:p.y-.005,z:p.z,
+   sx:size,sy:.012,sz:size*.85
+  });
+ }
+
+ function details(items,color,name){
+  const mesh=new T.InstancedMesh(
+   detailGeometry,
+   new T.MeshStandardMaterial({
+    color,
+    roughness:.95,
+    flatShading:true
+   }),
+   items.length
+  );
+
+  const dummy=new T.Object3D();
+
+  items.forEach((p,i)=>{
+   dummy.position.set(p.x,p.y,p.z);
+   dummy.scale.set(p.sx,p.sy,p.sz);
+   dummy.rotation.set(0,i*.71,0);
+   dummy.updateMatrix();
+   mesh.setMatrixAt(i,dummy.matrix);
+  });
+
+  mesh.name=name;
+  mesh.castShadow=false;
+  mesh.receiveShadow=true;
+  mesh.instanceMatrix.needsUpdate=true;
+  tail.add(mesh);
+ }
+
+ details(spots,0xeed1aa,"Cream skin tubercles");
+ details(patches,0x864532,"Muted dorsal markings");
+
+ const knobMaterial=new T.MeshStandardMaterial({
+  color:0xab6849,
+  roughness:.89,
+  flatShading:true
+ });
+
+ const knob=new T.Mesh(
+  new T.IcosahedronGeometry(1,1),
+  knobMaterial
+ );
+
+ knob.name="Terminal knob";
+ knob.position.set(.015,-.256,-1.838);
+ knob.scale.set(.108,.092,.111);
+ knob.castShadow=true;
+ knob.receiveShadow=true;
+ tail.add(knob);
+
+ const tip=new T.Mesh(
+  detailGeometry,
+  new T.MeshStandardMaterial({
+   color:0xe5bc98,
+   flatShading:true,
+   roughness:.92
+  })
+ );
+
+ tip.position.set(.024,-.186,-1.856);
+ tip.scale.set(.046,.031,.044);
+ tail.add(tip);
+
+ return tail;
+}

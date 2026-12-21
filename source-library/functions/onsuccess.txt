@@ -1,0 +1,9 @@
+()=>{
+    const db=request.result;
+    memory050.db=db;
+    db.onversionchange=()=>{
+     db.close();
+     memory050.db=null;
+    };
+    resolve(db);
+   }

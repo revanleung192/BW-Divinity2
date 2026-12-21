@@ -1,0 +1,13 @@
+Function: onerror
+File ID: onerror
+Kind: ArrowFunctionExpression
+Lines: 606-610
+Parent: startTimer
+Bytes: 123
+Parts: 1
+
+Direct call names:
+.warn
+fallback
+
+Possible callers by name:

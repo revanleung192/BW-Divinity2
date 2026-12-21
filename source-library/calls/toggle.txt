@@ -1,0 +1,20 @@
+Function: toggle
+File ID: toggle
+Kind: FunctionDeclaration
+Lines: 24008-24013
+Parent: prepare
+Bytes: 165
+Parts: 1
+
+Direct call names:
+closePlacement
+drawQueue
+
+Possible callers by name:
+anonymous_L24043
+anonymous_L25255
+anonymous_L25288
+anonymous_L25734
+anonymous_L25745
+anonymous_L25857
+onclick__11

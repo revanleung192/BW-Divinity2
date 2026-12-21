@@ -1,0 +1,27 @@
+function cancelSupply053A(p,refund=true){
+  const j=supply053A.jobs.get(p);
+  if(!j)return;
+
+  supply053A.jobs.delete(p);
+
+  if(j.loaded&&refund){
+   refundBatch093(j,cargo093(j));
+   j.loaded=false;
+  }
+
+  if(j.model?.parent)j.model.parent.remove(j.model);
+
+  const a=p.agent;
+
+  if(a){
+   a.construction053A=false;
+   a.constructionCarry053A=false;
+
+   if(!a.grabbed046&&!a.recovering047&&
+      !a.sleeping051G3){
+    a.wait=.12;
+   }
+  }
+
+  if(refund)refreshStore051D();
+ }

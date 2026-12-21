@@ -1,0 +1,21 @@
+Function: growTrees048
+File ID: growTrees048
+Kind: FunctionDeclaration
+Lines: 7083-7124
+Parent: startDivinity
+Bytes: 1138
+Parts: 1
+
+Direct call names:
+.abs
+.includes
+.min
+.setMatrixAt
+.splice
+invalidate046
+terrain
+treeGrowthMatrix048
+waterDistance
+
+Possible callers by name:
+updateNature048

@@ -1,0 +1,12 @@
+Function: anonymous_L9893
+File ID: anonymous_L9893
+Kind: ArrowFunctionExpression
+Lines: 9893-9893
+Parent: adultUpdate056B
+Bytes: 22
+Parts: 1
+
+Direct call names:
+childAge054E
+
+Possible callers by name:

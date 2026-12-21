@@ -1,0 +1,11 @@
+Function: anonymous_L15708
+File ID: anonymous_L15708
+Kind: ArrowFunctionExpression
+Lines: 15708-15709
+Parent: allocateHomes051G3
+Bytes: 58
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

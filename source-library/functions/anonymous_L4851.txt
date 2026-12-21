@@ -1,0 +1,92 @@
+e=>{
+
+ keys[e.code]=true;
+
+ if(["Tab","Space","F3","F4"].includes(e.code))
+  e.preventDefault();
+
+ if(e.repeat)return;
+
+ if(e.key>="1"&&e.key<="5")
+  selectPower(Number(e.key)-1);
+
+ switch(e.code){
+
+  
+
+  
+
+  
+
+  case "KeyV":
+   showHand=!showHand;
+   godHand.root.visible=false;
+   notify(showHand?"🖐️ 神之手已顯示":"神之手已隱藏");
+   break;
+
+  case "KeyE":
+   manualHarvest();
+   break;
+
+  
+
+  
+
+  case "KeyC":
+   visit(beast.x,beast.z,20);
+   break;
+
+  case "Home":
+   visit(-48,32,47);
+   break;
+
+  case "Tab":
+
+   villageIndex=(villageIndex+1)%villages.length;
+
+   const v=villages[villageIndex];
+
+   visit(v.x,v.z,40);
+
+   notify("🏘️ "+v.name);
+
+   break;
+
+  case "KeyH":
+
+   state.influence=!state.influence;
+
+   border.visible=state.influence;
+
+   break;
+
+  case "Space":
+
+   state.paused=!state.paused;
+
+   $("pause").style.display=
+    state.paused?"block":"none";
+
+   break;
+
+  case "F3":
+
+   state.showFPS=!state.showFPS;
+
+   $("debug").style.display=
+    state.showFPS?"block":"none";
+
+   break;
+
+  case "F4":
+
+   state.showBounds=!state.showBounds;
+
+   debugGroup.visible=state.showBounds;
+
+   notify(state.showBounds?
+    "碰撞顯示已開啟":"碰撞顯示已關閉");
+
+   break;
+ }
+}

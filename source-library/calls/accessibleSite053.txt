@@ -1,0 +1,23 @@
+Function: accessibleSite053
+File ID: accessibleSite053
+Kind: FunctionDeclaration
+Lines: 23112-23140
+Parent: startDivinity
+Bytes: 605
+Parts: 1
+
+Direct call names:
+.atan2
+.cos
+.isArray
+.sin
+.some
+access074
+route051A
+villageCenter053
+walkable051A
+
+Possible callers by name:
+reviewExpansion053
+stepScan053
+validate

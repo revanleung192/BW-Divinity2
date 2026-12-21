@@ -1,0 +1,22 @@
+Function: startVillage062A
+File ID: startVillage062A
+Kind: FunctionDeclaration
+Lines: 28486-28518
+Parent: startDivinity
+Bytes: 821
+Parts: 1
+
+Direct call names:
+.delete
+.get
+.set
+.warn
+Error
+String
+attached062A
+display062A
+fn
+
+Possible callers by name:
+boot061
+onBeforeRender__2

@@ -1,0 +1,23 @@
+Function: renderGrowth051E
+File ID: renderGrowth051E
+Kind: FunctionDeclaration
+Lines: 13620-13694
+Parent: startDivinity
+Bytes: 2459
+Parts: 1
+
+Direct call names:
+.getElementById
+.max
+.round
+.toFixed
+formatDuration051E
+growthAt051E
+meter051E
+metric051E
+row051E
+
+Possible callers by name:
+restoreGrowth051E
+toggleGrowth051E
+updateGrowth051E

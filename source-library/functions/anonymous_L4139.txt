@@ -1,0 +1,3 @@
+o=>{
+   if(o.isMesh){o.castShadow=false;o.receiveShadow=false}
+  }

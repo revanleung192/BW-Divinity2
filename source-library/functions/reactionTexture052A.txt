@@ -1,0 +1,35 @@
+function reactionTexture052A(icon){
+  if(influence052A.textures.has(icon)){
+   return influence052A.textures.get(icon);
+  }
+
+  const canvas=document.createElement("canvas");
+  canvas.width=128;
+  canvas.height=128;
+
+  const ctx=canvas.getContext("2d");
+
+  ctx.fillStyle="rgba(15,35,29,.87)";
+  ctx.beginPath();
+  ctx.arc(64,60,47,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.lineWidth=3;
+  ctx.strokeStyle="rgba(240,213,150,.8)";
+  ctx.stroke();
+
+  ctx.fillStyle="#ffe7ae";
+  ctx.font='55px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.fillText(icon,64,62);
+
+  const texture=new THREE.CanvasTexture(canvas);
+
+  if(THREE.SRGBColorSpace)texture.colorSpace=THREE.SRGBColorSpace;
+
+  texture.needsUpdate=true;
+  influence052A.textures.set(icon,texture);
+
+  return texture;
+ }

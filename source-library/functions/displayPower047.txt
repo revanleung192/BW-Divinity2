@@ -1,0 +1,41 @@
+function displayPower047(h,p){
+  powerPanel047.style.display="block";
+
+  const percent=Math.round(p*100);
+  const color=p<.2?"#79df9e":p<.5?"#f2db75":
+     p<.8?"#f4a553":"#ff7266";
+
+  document.getElementById("p047name").textContent=
+   "🖐️ 正在拿取："+h.label;
+  document.getElementById("p047num").textContent=percent+"%";
+  document.getElementById("p047num").style.color=color;
+  document.getElementById("p047bar").style.width=percent+"%";
+  document.getElementById("p047bar").style.background=color;
+  document.getElementById("p047help").textContent=
+   p<.2?"放開左鍵：正常放下":"放開左鍵：拋出物件";
+
+  if(p<.2){
+   guide047.visible=false;
+   return;
+  }
+
+  guide047.visible=true;
+  const v=launchVector047(h);
+  const start=h.proxy.position;
+  let done=false;
+  for(let i=0;i<dots047.length;i++){
+   const t=(i+1)*.069;
+   const x=start.x+v.x*t;
+   const z=start.z+v.z*t;
+   const y=start.y+v.y*t-.5*gravity047*t*t;
+
+   if(done||Math.abs(x)>HW-1||Math.abs(z)>HH-1){
+    dots047[i].visible=false;
+    continue;
+   }
+   const ground=terrain(x,z);
+   dots047[i].visible=true;
+   dots047[i].position.set(x,Math.max(ground+.11,y),z);
+   if(y<=ground+.12)done=true;
+  }
+ }

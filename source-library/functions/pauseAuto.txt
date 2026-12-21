@@ -1,0 +1,6 @@
+function pauseAuto(t){
+  if(!opt.housing||!manual||t!==0)return false;
+  try{
+   return !expansion053.plans[0]&&!supply053A.sites[0]&&!build053B.projects[0];
+  }catch(e){return false}
+ }

@@ -1,0 +1,4 @@
+function paused(){
+  return !!state.paused||
+   (typeof memory050!=="undefined"&&!!memory050?.open);
+ }

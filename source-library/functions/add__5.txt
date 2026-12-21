@@ -1,0 +1,11 @@
+function add(key){
+   const mesh=new THREE.Mesh(
+    supplyGeo053A[key],supplyMat053A[key]
+   );
+
+   mesh.raycast=()=>{};
+   mesh.castShadow=true;
+   mesh.receiveShadow=true;
+   root.add(mesh);
+   return mesh;
+  }

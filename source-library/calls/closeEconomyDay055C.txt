@@ -1,0 +1,18 @@
+Function: closeEconomyDay055C
+File ID: closeEconomyDay055C
+Kind: FunctionDeclaration
+Lines: 33683-33713
+Parent: startDivinity
+Bytes: 729
+Parts: 1
+
+Direct call names:
+.push
+.shift
+.values
+getEconomy055C
+ledgerSafe055E
+resourceEconomy055C
+
+Possible callers by name:
+updateEconomy055C

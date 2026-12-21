@@ -1,0 +1,18 @@
+Function: initializeEconomy055C
+File ID: initializeEconomy055C
+Kind: FunctionDeclaration
+Lines: 34450-34465
+Parent: startDivinity
+Bytes: 308
+Parts: 1
+
+Direct call names:
+.floor
+childEconomy055C
+getEconomy055C
+lifeWorld054E
+resourceEconomy055C
+
+Possible callers by name:
+restoreEconomy055C
+updateEconomy055C

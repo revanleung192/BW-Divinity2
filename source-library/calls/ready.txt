@@ -1,0 +1,14 @@
+Function: ready
+File ID: ready
+Kind: FunctionDeclaration
+Lines: 23613-23617
+Parent: installDivineHousing090
+Bytes: 155
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+dispatch
+startPlacement
+validate

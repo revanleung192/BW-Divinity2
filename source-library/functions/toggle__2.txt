@@ -1,0 +1,8 @@
+()=>{
+  panel.style.display=panel.style.display==="none"?"block":"none";
+  button.style.display=panel.style.display==="none"?"block":"none";
+  if(panel.style.display==="block"){
+   if(!w.ready)load077RC2();
+   draw077RC2();
+  }
+ }

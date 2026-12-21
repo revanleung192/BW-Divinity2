@@ -1,0 +1,27 @@
+Function: refresh
+File ID: refresh
+Kind: FunctionDeclaration
+Lines: 21149-21155
+Parent: setupHotbar052B
+Bytes: 114
+Parts: 1
+
+Direct call names:
+paint
+requestAnimationFrame
+
+Possible callers by name:
+anonymous_L25753__2
+anonymous_L25769
+mount
+mount__2
+onclick__12
+onclick__13
+refreshB05
+reset
+restore
+tick__2
+tick__3
+tick__4
+toggle__3
+writeB05

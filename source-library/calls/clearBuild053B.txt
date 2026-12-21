@@ -1,0 +1,21 @@
+Function: clearBuild053B
+File ID: clearBuild053B
+Kind: FunctionDeclaration
+Lines: 28902-28919
+Parent: startDivinity
+Bytes: 437
+Parts: 1
+
+Direct call names:
+.from
+.keys
+.remove
+destroyBuild053B
+queueMicrotask
+resetIndustry057
+resetVillage058
+stopBuilder053B
+
+Possible callers by name:
+nativeRestore100B05
+restoreBuild053B

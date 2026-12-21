@@ -1,0 +1,14 @@
+function terrainColor(x,z,y){
+
+ if(y<-.6)return 0x498b99;
+ if(y<1.6)return 0xe8cd91;
+ if(y<2.05)return 0xc9c583;
+ if(y>36)return 0xe9f0f4;
+ if(y>24)return 0x8e9396;
+ if(y>13)return 0x788771;
+ if(y>7)return 0x65934e;
+
+ const n=Math.sin(x*.09)+Math.cos(z*.075);
+
+ return n>.4?0x8fbc62:0x7ca955;
+}

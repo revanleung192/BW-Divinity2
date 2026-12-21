@@ -1,0 +1,29 @@
+(r,i)=>{
+   if(!r||r.id!==roster056BP1[i].id||
+      ![0,1].includes(r.tribe)||
+      peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
+      !valid(r.health,0,100)||
+      !Array.isArray(r.values)||r.values.length!==8||
+      !r.values.every(n=>valid(n,0,100))){
+    throw Error("村民情緒資料無效："+(i+1));
+   }
+
+   checkMemories(r.daily,24);
+   checkMemories(r.important,12);
+
+   if(!r.counts||!["throws","heals","thunder"].every(k=>
+    Number.isSafeInteger(r.counts[k])&&
+    r.counts[k]>=0&&r.counts[k]<1e9
+   )){
+    throw Error("村民神明互動統計無效。");
+   }
+
+   if(!r.cooldown||typeof r.cooldown!=="object"||
+      Array.isArray(r.cooldown)||
+      Object.keys(r.cooldown).some(k=>
+       !["meal","chat","walk","shade","sleep","hungry","healReward","gift"].includes(k)||
+       !valid(r.cooldown[k],0,data.clock)
+      )){
+    throw Error("村民情緒事件冷卻資料無效。");
+   }
+  }

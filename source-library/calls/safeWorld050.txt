@@ -1,0 +1,17 @@
+Function: safeWorld050
+File ID: safeWorld050
+Kind: FunctionDeclaration
+Lines: 8365-8369
+Parent: startDivinity
+Bytes: 154
+Parts: 1
+
+Direct call names:
+.some
+
+Possible callers by name:
+adultUpdate056B
+captureWorld050
+loadWorld050
+openMemory050
+updateMemory050

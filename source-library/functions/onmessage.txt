@@ -1,0 +1,6 @@
+()=>{
+    if(bg.worker!==worker)return;
+    try{pulse()}finally{
+     if(bg.worker===worker)worker.postMessage(1);
+    }
+   }

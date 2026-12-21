@@ -1,0 +1,4 @@
+e=>{
+   e.stopPropagation();
+   try{fn();refresh()}catch(err){console.warn('DIVINITY B05',err)}
+  }

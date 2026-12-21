@@ -1,0 +1,37 @@
+function stopSession051G5(s,completed=false){
+  if(!s||!leisure051G5.sessions.has(s))return;
+
+  leisure051G5.sessions.delete(s);
+
+  const a=s.a,b=s.b;
+
+  if(completed){
+   const key=bondKey051G5(a.id,b.id);
+   const old=leisure051G5.bonds.get(key)||{
+    a:Math.min(a.id,b.id),
+    b:Math.max(a.id,b.id),
+    value:0,
+    chats:0
+   };
+
+   const bonus=3+Math.floor(Math.random()*4);
+   const gain=12+(old.value>=35?4:0);
+
+   old.value=Math.min(100,old.value+bonus);
+   old.chats++;
+   leisure051G5.bonds.set(key,old);
+emotionChat052(a,b,old.value);
+chatWitness052B(a.p,b.p);
+
+   a.social=Math.min(100,a.social+gain);
+   b.social=Math.min(100,b.social+gain);
+   a.chats++;
+   b.chats++;
+
+   a.last="與"+(b.p.name||"村民")+"聊天";
+   b.last="與"+(a.p.name||"村民")+"聊天";
+  }
+
+  releaseLeisure051G5(a,completed?8+Math.random()*8:2.5);
+  releaseLeisure051G5(b,completed?8+Math.random()*8:2.5);
+ }

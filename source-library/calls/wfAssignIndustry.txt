@@ -1,0 +1,22 @@
+Function: wfAssignIndustry
+File ID: wfAssignIndustry
+Kind: FunctionDeclaration
+Lines: 12030-12076
+Parent: startDivinity
+Bytes: 1406
+Parts: 1
+
+Direct call names:
+.add
+.clone
+.filter
+.map
+.set
+.some
+.sort
+route051A
+wfPositions
+wfRemember
+
+Possible callers by name:
+assignIndustry051C

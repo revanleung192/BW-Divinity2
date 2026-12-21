@@ -1,0 +1,12 @@
+Function: anonymous_L408
+File ID: anonymous_L408
+Kind: ArrowFunctionExpression
+Lines: 408-409
+Parent: anonymous_L407
+Bytes: 38
+Parts: 1
+
+Direct call names:
+requestAnimationFrame
+
+Possible callers by name:

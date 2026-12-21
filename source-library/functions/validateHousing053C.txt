@@ -1,0 +1,66 @@
+function validateHousing053C(data,plans,home){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.houses)||
+     data.houses.length>256){
+   throw Error("永久住宅存檔格式無效。");
+  }
+
+  const fixed=home051G3.houses.filter(h=>!h.dynamic053C);
+  const accepted=fixed.slice();
+  const keys=new Map(fixed.map(h=>[h.key,h.tribe]));
+
+  for(const h of data.houses){
+if(h&&h.completedHour053D!=null&&(!Number.isFinite(h.completedHour053D)||h.completedHour053D<0||h.completedHour053D>=24))throw Error("住宅落成時間資料無效。");
+
+   if(!h||![0,1].includes(h.tribe)||
+      !Number.isFinite(h.x)||!Number.isFinite(h.z)||
+      !Number.isFinite(h.angle)||
+      Math.abs(h.x)>HW-3||Math.abs(h.z)>HH-3||
+      Math.abs(h.angle)>100){
+    throw Error("新增住宅座標或角度無效。");
+   }
+
+   const y=terrain(h.x,h.z);
+
+   if(!Number.isFinite(y)||y<.52||y>25){
+    throw Error("新增住宅地形無效。");
+   }
+
+   const key=homeKey051G3(h.x,h.z);
+
+   if(keys.has(key)){
+    throw Error("永久住宅識別重複："+key);
+   }
+
+   if(accepted.some(q=>
+    Math.hypot(q.x-h.x,q.z-h.z)<4.56
+   )){
+    throw Error("永久住宅位置互相重疊。");
+   }
+
+   if((plans||[]).some(p=>
+    p&&Math.hypot(p.x-h.x,p.z-h.z)<4.56
+   )){
+    throw Error("永久住宅與施工計劃重疊。");
+   }
+
+   keys.set(key,h.tribe);
+   accepted.push(h);
+  }
+
+  for(const r of home?.people||[]){
+   if(!r.home)continue;
+
+   if(!keys.has(r.home)){
+    throw Error("村民所屬住宅不存在："+r.home);
+   }
+
+   if(String(r.key).split(":")[0]!==String(keys.get(r.home))){
+    throw Error("村民與住宅所屬文明不一致。");
+   }
+  }
+
+  return true;
+ }

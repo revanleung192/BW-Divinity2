@@ -1,0 +1,10 @@
+function updatePreview(){
+   if(!ui.placing||!ui.mouse)return;
+   const p=ground(ui.mouse);
+   if(!p){ui.preview.visible=false;say("找不到地面或遊戲相機。");return}
+   const result=validate(p.x,p.z,ui.turn,null,false);
+   const center=villageCenter053(0);
+   const angle=Math.atan2(center.x-p.x,center.z-p.z)+ui.turn*Math.PI/2;
+   showGhost(ui.preview,p.x,p.z,angle,result.spot?0x83f2a0:0xff6868);
+   say(result.spot?"🟢 地形及神力檢查通過，左鍵確認村民通行。":result.reason);
+  }

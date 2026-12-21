@@ -1,0 +1,46 @@
+function chooseLeisure051G5(r){
+  if(r.mode!=="idle"||r.retry>0||!leisureAvailable051G5(r))return;
+
+
+  const p=r.p;
+
+  if(p.energy<25){
+   if(!startShade051G5(r))startRest051G5(r);
+   return;
+  }
+
+  if(tryVisit052D(r))return;
+const weights=[
+   [65,12,14,9],
+   [14,17,42,27],
+   [21,57,12,10],
+   [68,12,10,10],
+   [15,12,23,50],
+   [15,29,46,10]
+  ][r.trait].slice();
+
+  if(r.social<40)weights[0]+=35;
+  if(r.social<20)weights[0]+=55;
+
+  let choice=Math.random()*weights.reduce((s,n)=>s+n,0);
+  let action=0;
+
+  for(let i=0;i<weights.length;i++){
+   choice-=weights[i];
+   if(choice<0){action=i;break}
+  }
+
+  let ok=false;
+
+  if(action===0)ok=startChat051G5(r);
+  if(action===1)ok=startWalk051G5(r);
+  if(action===2)ok=startShade051G5(r);
+  if(action===3)ok=startRest051G5(r);
+
+  if(!ok&&leisure051G5.routeBudget>0){
+   ok=startWalk051G5(r);
+  }
+
+  if(!ok)ok=startRest051G5(r);
+  if(!ok)r.retry=2.5;
+ }

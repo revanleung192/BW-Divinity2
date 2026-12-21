@@ -1,0 +1,7 @@
+p=>({
+        id:p.id,tribe:p.tribe,health:100,
+        values:Array(8).fill(50),
+        daily:[],important:[],
+        counts:{throws:0,heals:0,thunder:0},
+        cooldown:{}
+      })

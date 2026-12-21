@@ -1,0 +1,37 @@
+function assignIndustry051C(p){
+if(p?.agent?.leisure051G5)return;
+
+if(mealBusy051G4(p))return;
+
+if(lockHome051G3(p))return;
+
+  if(p.job!==3)return;
+  if(industry051C.workers.has(p))return;
+
+  const a=p.agent;
+  if(a.grabbed046||a.recovering047)return;
+  if(Number.isFinite(a.health)&&a.health<=0)return;
+  if(p.energy<22||p.hunger<20)return;
+
+  const hour=hour051();
+  if(!((hour>=7&&hour<12)||(hour>=13&&hour<17)))return;
+
+  const kind="fish";
+  const site=kind==="stone"?
+   industry051C.mines[p.tribe]:industry051C.shores[p.tribe];
+
+  if(!site||!base051C(p.tribe,kind))return;
+
+  if(kind==="stone"&&(
+   industry051C.reserves[p.tribe]<=0||
+   civ051.stocks[p.tribe].stone>=100
+  ))return;
+
+  const pending=looseCrops046.filter(o=>
+   o.resource051C===kind&&owner051A(o)===p.tribe
+  ).length;
+
+  if(pending>=12)return;
+
+  wfAssignIndustry(p,kind,site,pending);
+ }

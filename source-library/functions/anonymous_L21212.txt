@@ -1,0 +1,9 @@
+(sum,m)=>{
+    const age=(emotionTime052().day-m.day)*24+
+     hour051()-m.minute/60;
+
+    if(age<0||age>72)return sum;
+
+    return sum+(m.kind==="heal"?2.5:
+     m.kind==="thunder"?2:m.kind==="throw"?1:0);
+   }

@@ -1,0 +1,12 @@
+Function: anonymous_L2715
+File ID: anonymous_L2715
+Kind: ArrowFunctionExpression
+Lines: 2715-2715
+Parent: createVillager
+Bytes: 43
+Parts: 1
+
+Direct call names:
+dist
+
+Possible callers by name:

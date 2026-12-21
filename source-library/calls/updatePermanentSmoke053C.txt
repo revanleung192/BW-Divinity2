@@ -1,0 +1,16 @@
+Function: updatePermanentSmoke053C
+File ID: updatePermanentSmoke053C
+Kind: FunctionDeclaration
+Lines: 29405-29430
+Parent: startDivinity
+Bytes: 547
+Parts: 1
+
+Direct call names:
+.exp
+.filter
+.min
+updatePuffs051G6A
+
+Possible callers by name:
+updateHousing053C

@@ -1,0 +1,9 @@
+function mat(c){
+  if(c&&c.isMaterial)return c;
+  if(!mats.has(c)){
+   mats.set(c,new THREE.MeshStandardMaterial({
+    color:c,flatShading:true,roughness:.86
+   }));
+  }
+  return mats.get(c);
+ }

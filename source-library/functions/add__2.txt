@@ -1,0 +1,37 @@
+function add(obj,depth=0){
+   if(!obj||typeof obj!=="object"||depth>2)return;
+
+   if(Number.isFinite(obj.x)&&Number.isFinite(obj.z)){
+    points.push({
+     x:obj.x,
+     z:obj.z,
+     r:Math.max(.8,Math.min(6,
+      Number(obj.buildingRadius)||Number(obj.r)||1.2
+     ))
+    });
+   }
+
+   if(obj.position&&Number.isFinite(obj.position.x)&&
+      Number.isFinite(obj.position.z)){
+    points.push({
+     x:obj.position.x,z:obj.position.z,r:2.5
+    });
+   }
+
+   for(const key of [
+    "entrance","pickup","drop","front","center",
+    "door","point","target","building","g"
+   ]){
+    if(obj[key]&&obj[key]!==obj)add(obj[key],depth+1);
+   }
+
+   for(const [x,z] of [
+    ["entranceX","entranceZ"],
+    ["pickupX","pickupZ"],
+    ["frontX","frontZ"]
+   ]){
+    if(Number.isFinite(obj[x])&&Number.isFinite(obj[z])){
+     points.push({x:obj[x],z:obj[z],r:1.2});
+    }
+   }
+  }

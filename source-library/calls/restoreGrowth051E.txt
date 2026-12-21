@@ -1,0 +1,19 @@
+Function: restoreGrowth051E
+File ID: restoreGrowth051E
+Kind: FunctionDeclaration
+Lines: 13525-13542
+Parent: startDivinity
+Bytes: 454
+Parts: 1
+
+Direct call names:
+.now
+applyScale051E
+growthAt051E
+initializeGrowth051E
+rate051E
+renderGrowth051E
+validateGrowth051E
+
+Possible callers by name:
+nativeRestore100B05

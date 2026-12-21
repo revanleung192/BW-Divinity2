@@ -1,0 +1,84 @@
+function decorateForest051G2(r,v,data){
+  if(!v?.stump)return;
+
+  const stage=stepForest051G2(r);
+  const stump=v.stump;
+
+  if(r.stump!==stump){
+   r.stage=-1;
+   r.stump=stump;
+   r.decoration=null;
+  }
+
+  if(r.stage!==stage){
+   r.stage=stage;
+
+   if(r.decoration?.parent){
+    r.decoration.parent.remove(r.decoration);
+   }
+
+   r.decoration=null;
+
+   const base=stump.children[0];
+   const cut=stump.children[1];
+
+   if(base&&cut){
+    base.material=stage===0?matTimber051G1:
+     stage<3?agedWood051G2:rottenWood051G2;
+    cut.material=stage===0?matCut051G1:
+     stage<3?agedCut051G2:rottenCut051G2;
+   }
+
+   if(stage===2||stage===3){
+    const g=new THREE.Group();
+    g.name="Forest moss and fungi";
+    stump.add(g);
+    r.decoration=g;
+
+    for(let i=0;i<5;i++){
+     const a=i*1.2566;
+     const moss=new THREE.Mesh(mossGeo051G2,mossMat051G2);
+     moss.position.set(Math.cos(a)*.138,.345,Math.sin(a)*.138);
+     moss.scale.set(.069,.032,.05);
+     g.add(moss);
+    }
+
+    if(stage===3){
+     for(let i=0;i<3;i++){
+      const a=i*2.094+.6;
+      const size=.7+i*.16;
+      const mushroom=new THREE.Group();
+
+      mushroom.position.set(
+       Math.cos(a)*.245,.005,Math.sin(a)*.245
+      );
+      mushroom.scale.setScalar(size);
+      const stem=new THREE.Mesh(mushroomStem051G2,mushroomWhite051G2);
+      stem.position.y=.05;
+
+      const cap=new THREE.Mesh(mushroomCap051G2,mushroomMat051G2);
+      cap.position.y=.12;
+
+      mushroom.add(stem,cap);
+      g.add(mushroom);
+     }
+    }
+   }
+  }
+
+  if(stage<4){
+   const fraction=Math.max(0,Math.min(1,(r.age-1200)/600));
+   const height=1-fraction*.88;
+   const width=1-fraction*.38;
+
+   stump.scale.set(
+    data.s*width,
+    data.s*height,
+    data.s*width
+   );
+
+   stump.visible=!busyTree051G1(v.o);
+  }else{
+   stump.visible=false;
+  }
+ }

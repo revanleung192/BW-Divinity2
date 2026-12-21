@@ -1,0 +1,158 @@
+);
+
+  for(const event of ["pointerdown","pointerup","click","wheel"]){
+   root.addEventListener(event,e=>e.stopPropagation());
+  }
+
+  ui.nav={root,tabs,picker,buttons};
+  return ui.nav;
+ }
+
+ function capturePanel052A(key){
+  influence052A.cuts.push({
+   key,
+   summary:summaryLife051G.childNodes.length,
+   details:detailsLife051G.childNodes.length
+  });
+ }
+
+ function renderLife051G(){
+  const ui=influence052A;
+
+  const parent=summaryLife051G.parentElement;
+  const scroll=parent?.scrollTop||0;
+
+  ui.cuts=[];
+
+  renderOriginalLife052A();
+
+  const own=lifeEntries051G().filter(e=>
+   e.tribe===0&&e.p?.tribe===0&&
+   life051G.people.some(q=>q.key===e.key)
+  ).map(e=>e.p);
+
+  if(!own.length)return;
+
+  const person=own[life051G.selected]||own[0];
+  const r=emotion052.records.get(person);
+
+  if(!r)return;
+
+  const nav=ensureNav052A();
+
+  nav.buttons.forEach((b,i)=>{
+   b.style.background=i===ui.tab?"#80613a":"#294b39";
+   b.style.borderColor=i===ui.tab?"#d1b170":"#9ab88c44";
+   b.style.color=i===ui.tab?"#fff0c8":"#d7e6cf";
+  });
+
+  nav.picker.style.display=ui.tab===0?"none":"grid";
+
+  if(ui.lastPerson!==person.id){
+   ui.page=0;
+   ui.lastPerson=person.id;
+  }
+
+  const summaryNodes=Array.from(summaryLife051G.childNodes);
+  const detailNodes=Array.from(detailsLife051G.childNodes);
+
+  function subset(key,kind){
+   const index=ui.cuts.findIndex(c=>c.key===key);
+   if(index<0)return [];
+
+   const start=index===0?0:ui.cuts[index-1][kind];
+   const end=ui.cuts[index][kind];
+
+   return (kind==="summary"?summaryNodes:detailNodes).slice(start,end);
+  }
+
+  summaryLife051G.replaceChildren();
+  detailsLife051G.replaceChildren();
+
+  const body=detailsLife051G;
+
+  if(ui.tab===0){
+   uiOverview052A(summaryLife051G,own);
+overviewFaith052C(summaryLife051G,own);
+overviewSacred052D(summaryLife051G);
+overviewExpansion053(summaryLife051G);
+  }
+
+  if(ui.tab===1){
+   uiSection052A(body,"🏠 個人生活");
+
+   const life=life051G.people.find(q=>
+    q.key===lifeEntries051G().find(e=>e.p===person)?.key
+   );
+
+   uiLine052A(body,"目前活動",person.activity||life?.mode||"自由活動");
+
+   uiMeter052A(body,"❤️ 健康",person.agent.health,"#df8f82");
+   uiMeter052A(body,"⚡ 精力",person.energy,"#a6d18c");
+   uiMeter052A(body,"🍞 飽食度",person.hunger,"#e4bd72");
+
+   const home=homeRecord051G3(person);
+
+   uiLine052A(body,"固定住所",
+    home?.house?"住宅 "+String(home.house.number).padStart(2,"0"):"未分配");
+
+   uiLine052A(body,"住宅狀態",home?.inside?"在家睡眠":"外出中");
+
+   uiFold052A(body,"🏠 住宅及睡眠詳情",
+    subset("home","details"),"home");
+
+   uiFold052A(body,"🍞 個人用餐詳情",
+    subset("meals","details"),"meals");
+
+   uiFold052A(body,"📖 活動及移動紀錄",
+    subset("base","details"),"base");
+
+   uiFold052A(body,"🏘️ 村莊住宅及飲食統計",
+    [...subset("home","summary"),
+     ...subset("meals","summary"),
+     ...subset("village","summary")],"village");
+  }
+
+  if(ui.tab===2){
+   const social=subset("social","details");
+
+   if(social.length){
+    for(const el of social)body.appendChild(el);
+   }else{
+    const record=leisure051G5.records.get(person);
+
+    if(record){
+     uiLine052A(body,"個人性格",leisure051G5.traits[record.trait]);
+     uiMeter052A(body,"社交滿足",record.social,"#9bcf8b");
+     uiLine052A(body,"聊天次數",record.chats);
+    }
+   }
+
+   uiFold052A(body,"👥 村莊社交統計",
+    subset("social","summary"),"social");
+  }
+
+  if(ui.tab===3){uiEmotion052A(body,r);personalPanelFaith052C(body,r);}
+  if(ui.tab===4)uiMemories052A(body,r);
+
+  if(influence052A.error){
+   body.appendChild(uiNode052A("div",
+    "font-size:11px;color:#e9ad82;margin:8px 0",
+    "互動提示："+influence052A.error
+   ));
+  }
+
+  if(emotion052.error){
+   body.appendChild(uiNode052A("div",
+    "font-size:11px;color:#e9ad82;margin:8px 0",
+    "情緒提示："+emotion052.error
+   ));
+  }
+
+  if(parent)parent.scrollTop=scroll;
+ }
+
+
+// DIVINITY_WITNESS_052B
+
+ const witness052B={

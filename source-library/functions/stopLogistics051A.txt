@@ -1,0 +1,6 @@
+function stopLogistics051A(){
+  for(const p of Array.from(logistics051A.workers.keys())){
+   disableWorker051A(p,true);
+  }
+  logistics051A.claims.clear();
+ }

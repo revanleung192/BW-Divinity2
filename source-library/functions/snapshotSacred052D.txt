@@ -1,0 +1,14 @@
+function snapshotSacred052D(){
+  const g=sacred052D.guardian;
+
+  return {
+   version:1,
+   guardian:g?{
+    x:g.x,
+    z:g.z,
+    yaw:g.yaw,
+    energy:g.energy,
+    resting:g.action==="rest"
+   }:null
+  };
+ }

@@ -1,0 +1,7 @@
+(a){
+  this.a=a;
+  this.t=0;this.phase=0;this.speed=0;
+  this.happy=0;
+  this.pose={rest:0,howl:0,stretch:0,alert:0,observe:0};
+  this.sync();
+ }

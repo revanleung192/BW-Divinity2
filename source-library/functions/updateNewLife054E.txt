@@ -1,0 +1,63 @@
+function updateNewLife054E(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     !home051G3.ready||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const g=getGeneration054B();
+  if(!g.ready)return;
+
+  const w=lifeWorld054E();
+
+  try{
+      adultUpdate056B(dt);
+const step=Math.min(.15,dt);
+
+   w.clock+=step;
+   w.timer+=step;
+
+   if(w.lastDay===null)w.lastDay=g.day;
+
+   if(g.day>w.lastDay){
+    const previous=w.lastDay;
+    w.lastDay=g.day;
+
+    for(let day=previous+1;day<=g.day;day++){
+     processNewDay054E(day);
+    }
+   }
+
+   if(w.timer>=3){
+    w.timer=0;
+    syncFamilyHomes054E();
+   }
+
+   const hour=hour051();
+
+   for(const c of w.children){
+    const age=childAge054E(c);
+    const index=childIndex054E(age);
+
+    let m=w.models.get(c.id);
+
+    if(!m||m.index!==index){
+     if(m)w.root.remove(m.root);
+
+     m=buildChild054E(c,index);
+     w.models.set(c.id,m);
+    }
+
+    const home=home051G3.houses.find(h=>
+     h.key===c.home&&h.tribe===c.tribe
+    );
+
+    updateChild054E(c,m,home,step,hour);
+   }
+
+  }catch(e){
+   const msg=String(e.message||e);
+
+   if(w.error!==msg)console.warn("DIVINITY New Life",e);
+   w.error=msg;
+  }
+ }

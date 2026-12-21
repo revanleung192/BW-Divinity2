@@ -1,0 +1,4 @@
+function checkAgent(a){
+   invariant050(a&&finite050(a.x,-HW,HW)&&finite050(a.z,-HH,HH)&&
+    validVector050(a.rotation),"角色位置或朝向無效。");
+  }

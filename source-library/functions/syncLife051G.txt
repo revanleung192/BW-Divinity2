@@ -1,0 +1,6 @@
+function syncLife051G(){
+  const old=new Map(life051G.people.map(p=>[p.key,p]));
+  life051G.people=lifeEntries051G().map(entry=>
+   old.get(entry.key)||createLife051G(entry)
+  );
+ }

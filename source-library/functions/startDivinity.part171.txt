@@ -1,0 +1,133 @@
+n(dt,.1));
+   }catch(e){
+    village058.errors[tribe]=String(e.message||e);
+    removeRanch058(tribe);
+    village058.nextRanch[tribe]=village058.time+30;
+   }
+  }
+  const f=industry057.records[tribe];
+  if(f){
+   if(f.working){
+    f.hammer.rotation.z=-.83+.74*Math.sin(village058.time*5.1);
+    f.hammer.rotation.x=.12*Math.cos(village058.time*5.1);
+   }else{
+    f.hammer.rotation.z=-1.25;
+    f.hammer.rotation.x=0;
+   }
+  }
+ }
+ if(village058.scan<.7)return;
+ village058.scan=0;
+
+ const tribe=village058.turn;
+    village058.turn=1-tribe;
+    try{
+     if(industry057.records[tribe]){
+      permanentFactory058(tribe);
+     }else if(village058.time>=village058.nextFactory[tribe]){
+      if(instant059.config.factory&&
+         (tribe===0||instant059.config.both)){
+       setupFactory059(tribe);
+       village058.nextFactory[tribe]=village058.time+12;
+      }else{
+       permanentFactory058(tribe);
+      }
+     }
+    }catch(e){
+     instant059.errors[tribe].factory=String(e.message||e);
+     village058.nextFactory[tribe]=village058.time+20;
+    }
+
+    try{
+     if(!village058.ranches[tribe]&&
+        village058.time>=village058.nextRanch[tribe]){
+      village058.nextRanch[tribe]=village058.time+15;
+      setupRanch059(tribe);
+     }
+    }catch(e){
+     instant059.errors[tribe].ranch=String(e.message||e);
+     village058.nextRanch[tribe]=village058.time+20;
+    }
+   }
+
+   function overviewVillage058(nodes,line,text){
+ const ranch=village058.ranches[0];
+ const factory=industry057.records[0];
+ text("🏘️ 村莊發展 · V0.5.9","#e9ce94");
+ line("常設建築工場",factory?
+  factory.working?"正在配合施工":"已設立":"尋找合適位置");
+ line("畜牧場",ranch?"已設立":"尋找合適平地");
+
+ if(ranch){
+  const animals=ranch.animals;
+  line("🐄 牛隻",animals.filter(a=>a.kind==="cow").length+" 隻");
+  line("🐑 羊群",animals.filter(a=>a.kind==="sheep").length+" 隻");
+  line("低頭吃草",animals.filter(a=>a.mode==="graze").length+" 隻");
+  line("自由活動",animals.filter(a=>a.mode==="walk").length+" 隻");
+  line("休息中",animals.filter(a=>a.mode==="rest").length+" 隻");
+  text("牧場目前為生活模擬，尚未計算牲畜糧食產出。","#a6c9b1");
+ }
+ if(village058.errors[0])
+  text("設施提示："+village058.errors[0],"#ebbc86");
+}
+
+ 
+// DIVINITY_INSTANT_VILLAGE_059
+const instant059={
+ config:{"factory":true,"ranch":true,"both":true,"panel":true},
+ started:false,
+ generation:0,
+ nextAttempt:0,
+ attempts:0,
+ lastPanel:0,
+ scanning:false,
+ panel:null,
+ status:[
+  {factory:"等待初始化",ranch:"等待初始化"},
+  {factory:"等待初始化",ranch:"等待初始化"}
+ ],
+ errors:[
+  {factory:"",ranch:""},
+  {factory:"",ranch:""}
+ ]
+};
+
+function centerVillage059(tribe){
+ const options=[];
+ if(typeof labor051B!=="undefined"&&labor051B.warehouses)
+  options.push(labor051B.warehouses[tribe]);
+ if(typeof logistics051A!=="undefined"&&logistics051A.depots)
+  options.push(logistics051A.depots[tribe]);
+ if(typeof storage051D!=="undefined"&&storage051D.sites)
+  options.push(storage051D.sites[tribe]);
+ if(typeof villages051!=="undefined")
+  options.push(villages051[tribe]);
+ return options.find(v=>v&&Number.isFinite(v.x)&&Number.isFinite(v.z))||null;
+}
+
+function worldReady059(){
+ try{
+  return typeof THREE!=="undefined"&&
+   typeof scene!=="undefined"&&scene&&
+   typeof terrain==="function"&&
+   typeof walkable051A==="function"&&
+   typeof owner051A==="function"&&
+   typeof industry057!=="undefined"&&
+   typeof village058!=="undefined"&&
+   typeof supply053A!=="undefined"&&
+   Array.isArray(supply053A.sites)&&
+   typeof agents!=="undefined"&&Array.isArray(agents)&&
+   typeof looseCrops046!=="undefined"&&Array.isArray(looseCrops046)&&
+   !!centerVillage059(0);
+ }catch(e){return false;}
+}
+
+function setupFactory059(tribe){
+ const status=instant059.status[tribe];
+ const errors=instant059.errors[tribe];
+ if(industry057.records[tribe]){
+  status.factory="已建立";
+  errors.factory="";
+  return true;
+ }
+ co

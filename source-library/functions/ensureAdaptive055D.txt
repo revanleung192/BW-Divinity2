@@ -1,0 +1,4 @@
+function ensureAdaptive055D(e){
+  if(!e.cooldown055D)e.cooldown055D=new Map();
+  if(!e.started055D)e.started055D=new Map();
+}

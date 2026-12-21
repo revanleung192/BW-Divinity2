@@ -1,0 +1,4 @@
+(q,i)=>{
+   q.rotation.x=.07+.037*Math.sin(t*2-i*.5);
+   q.rotation.y=.054*Math.sin(t*3-i*.57);
+  }

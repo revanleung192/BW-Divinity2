@@ -1,0 +1,8 @@
+function element(tag,content,css){
+   const e=document.createElement(tag);
+
+   if(content!==undefined)e.textContent=content;
+   if(css)e.style.cssText=css;
+
+   return e;
+  }

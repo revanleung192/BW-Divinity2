@@ -1,0 +1,20 @@
+Function: el
+File ID: el__2
+Kind: FunctionDeclaration
+Lines: 34106-34111
+Parent: quotaOpen056A
+Bytes: 161
+Parts: 1
+
+Direct call names:
+.createElement
+
+Possible callers by name:
+btn__2
+fold
+human
+info__4
+overviewEconomy055C
+quotaOpen056A
+render
+wolf

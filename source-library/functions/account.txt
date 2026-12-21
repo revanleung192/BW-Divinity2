@@ -1,0 +1,11 @@
+function account(now){
+  const dt=Math.max(0,(now-bg.last)/1000);
+  bg.last=now;
+  if(paused()||!Number.isFinite(dt)){
+   bg.debt=0;
+   return;
+  }
+  const next=bg.debt+dt;
+  if(next>30)bg.dropped+=next-30;
+  bg.debt=Math.min(30,next);
+ }

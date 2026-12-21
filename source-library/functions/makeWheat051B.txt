@@ -1,0 +1,30 @@
+function makeWheat051B(x,z){
+  const g=new THREE.Group();
+  g.name="收割小麥";
+
+  for(const side of [-1,1]){
+   const stem=new THREE.Mesh(
+    stalkGeometry,
+    new THREE.MeshStandardMaterial({
+     color:0xcda34a,flatShading:true
+    })
+   );
+   const head=new THREE.Mesh(
+    headGeometry,
+    new THREE.MeshStandardMaterial({
+     color:0xf0ce6d,flatShading:true
+    })
+   );
+
+   stem.position.set(side*.06,.24,0);
+   stem.scale.set(.9,.72,.9);
+   head.position.set(side*.06,.52,0);
+   head.scale.set(.9,.82,.9);
+
+   g.add(stem,head);
+  }
+
+  g.position.set(x,terrain(x,z)+.025,z);
+  scene.add(g);
+  looseCrops046.push({g,x,z,label:"收割小麥"});
+ }

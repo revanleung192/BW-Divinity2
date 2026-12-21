@@ -1,0 +1,1 @@
+o=>!wfFailed(wfLaborFailures,p,o.key)

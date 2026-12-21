@@ -1,0 +1,33 @@
+Function: startGrab046
+File ID: startGrab046
+Kind: FunctionDeclaration
+Lines: 5540-5646
+Parent: startDivinity
+Bytes: 3038
+Parts: 1
+
+Direct call names:
+.add
+.clone
+.copy
+.decompose
+.get
+.has
+.push
+.set
+.setMatrixAt
+.setPointerCapture
+cancelLeisure051G5
+emotionGrab052
+getInstance046
+grabPosition070
+grabWild049
+inside070
+invalidate046
+navigation046
+notify
+removeObstacle046
+terrain
+
+Possible callers by name:
+anonymous_L5801

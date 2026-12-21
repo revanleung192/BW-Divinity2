@@ -1,0 +1,2 @@
+(a,b)=>
+   a.residents.length-b.residents.length

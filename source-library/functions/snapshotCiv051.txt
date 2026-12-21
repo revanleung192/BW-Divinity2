@@ -1,0 +1,6 @@
+function snapshotCiv051(){
+ const d=nativeSnapshot100B05.apply(this,arguments);
+ if(!d||typeof d!=="object"||Array.isArray(d))return d;
+ try{return {...d,constructionPolicy100B05:divinity100B05().save()};}
+ catch(e){console.warn("DIVINITY B05 snapshot",e);return d;}
+ }

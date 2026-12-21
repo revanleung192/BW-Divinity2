@@ -1,0 +1,15 @@
+Function: ageFromBirth079
+File ID: ageFromBirth079
+Kind: FunctionDeclaration
+Lines: 30307-30310
+Parent: startDivinity
+Bytes: 153
+Parts: 1
+
+Direct call names:
+.floor
+.max
+
+Possible callers by name:
+ageAtDay079
+childAge054E

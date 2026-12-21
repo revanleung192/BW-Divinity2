@@ -1,0 +1,22 @@
+Function: update
+File ID: update
+Kind: FunctionExpression
+Lines: 2340-2420
+Parent: buildModelSystem
+Bytes: 3242
+Parts: 1
+
+Direct call names:
+.abs
+.cos
+.exp
+.forEach
+.hypot
+.isFinite
+.max
+.min
+.pow
+.sin
+humanAnimation051G6
+
+Possible callers by name:

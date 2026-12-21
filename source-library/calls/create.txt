@@ -1,0 +1,18 @@
+Function: create
+File ID: create
+Kind: FunctionDeclaration
+Lines: 7291-7477
+Parent: createWildlifeBuilder049
+Bytes: 5292
+Parts: 2
+
+Direct call names:
+.cos
+.push
+.setScalar
+.sin
+ball
+node
+shape
+
+Possible callers by name:

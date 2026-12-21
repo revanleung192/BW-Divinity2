@@ -1,0 +1,10 @@
+event=>{
+   const button=event.target.closest("[data-withdraw051d]");
+   if(!button||!panel051.contains(button))return;
+
+   event.stopPropagation();
+
+   if(!button.disabled){
+    withdrawStore051D(button.dataset.withdraw051d);
+   }
+  }

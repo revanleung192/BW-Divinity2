@@ -1,0 +1,71 @@
+function updateHand(dt){
+ const h=godHand;
+ const visible=showHand&&hasPointer&&mousePoint&&
+   mousePoint.y>.1&&!state.paused;
+
+ if(!visible){
+  h.root.visible=false;
+  return;
+ }
+
+ const t=elapsed;
+ const size=clamp(distance*.029,.42,2.65);
+ const near=dist(mousePoint,beast)<2.3&&state.power===0;
+ const pet=petMotion>0;
+ const s=pet?Math.min(size,.86):size;
+ const target=handTarget;
+
+ if(pet){
+  target.set(
+   beast.x+Math.sin(yaw)*.64,
+   beast.g.position.y+4.19+Math.sin(t*10)*.11,
+   beast.z+Math.cos(yaw)*.64
+  );
+ }else{
+  target.copy(mousePoint);
+  target.y+=s*(.89+Math.sin(t*2.2)*.045)+(near?3.22:0);
+  target.x-=Math.sin(yaw)*s*.48;
+  target.z-=Math.cos(yaw)*s*.48;
+ }
+
+ if(!h.root.visible)h.root.position.copy(target);
+ h.root.visible=true;
+
+ const dx=target.x-h.root.position.x;
+ const dz=target.z-h.root.position.z;
+ const tilt=clamp((dx*Math.cos(yaw)-dz*Math.sin(yaw))*.024,-.13,.13);
+
+ h.root.position.lerp(target,1-Math.exp(-19*dt));
+ h.root.scale.setScalar(s);
+ h.root.rotation.y=yaw+Math.PI;
+
+ h.wrist.rotation.order="YXZ";
+ h.wrist.rotation.x=-Math.PI/2+.065+
+   Math.sin(t*1.8)*.018+(pet?Math.sin(t*9)*.11:0);
+ h.wrist.rotation.y=.08;
+ h.wrist.rotation.z+=(-tilt-h.wrist.rotation.z)*(1-Math.exp(-9*dt));
+
+ const colors=[0xffdc85,0x72cfff,0x88ef75,0xff8eae,0xb6aeff];
+ h.magic.color.setHex(colors[state.power]);
+ h.aura.material.color.setHex(colors[state.power]);
+ h.skin.emissive.setHex(colors[state.power]);
+ h.skin.emissiveIntensity=.095+.024*Math.sin(t*3);
+ h.crystal.rotation.y=t*1.35;
+ h.ring.rotation.z=t*.68;
+ h.aura.rotation.y=t*.53;
+
+ handPress=Math.max(0,handPress-dt);
+ petMotion=Math.max(0,petMotion-dt);
+
+ const flex=Math.min(1,handPress*5);
+ h.fingers.forEach((f,i)=>{
+  const bend=.085+i*.022+.024*Math.sin(t*1.7+i);
+  f.base.rotation.x=bend+flex*.22;
+  f.tip.rotation.x=bend*.83+flex*.26;
+  f.base.rotation.z=(i-1.5)*.056;
+ });
+
+ h.thumb.rotation.z=-.83+.1*flex;
+ h.thumb.rotation.x=.075;
+ h.thumbTip.rotation.x=.135+.14*flex;
+}

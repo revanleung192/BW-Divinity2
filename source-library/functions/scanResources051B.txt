@@ -1,0 +1,3 @@
+function scanResources051B(){
+manualDelivery051D();
+}

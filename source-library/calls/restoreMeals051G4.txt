@@ -1,0 +1,21 @@
+Function: restoreMeals051G4
+File ID: restoreMeals051G4
+Kind: FunctionDeclaration
+Lines: 17072-17115
+Parent: startDivinity
+Bytes: 923
+Parts: 1
+
+Direct call names:
+.clear
+.forEach
+.map
+.values
+mealDay051G4
+mealStats051G4
+removeMealModel051G4
+syncMeals051G4
+validateMeals051G4
+
+Possible callers by name:
+nativeRestore100B05

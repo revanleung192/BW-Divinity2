@@ -1,0 +1,2 @@
+(a,b)=>
+   Math.hypot(a.x+48,a.z-32)-Math.hypot(b.x+48,b.z-32)

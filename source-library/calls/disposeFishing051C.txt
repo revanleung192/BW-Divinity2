@@ -1,0 +1,15 @@
+Function: disposeFishing051C
+File ID: disposeFishing051C
+Kind: FunctionDeclaration
+Lines: 12858-12869
+Parent: startDivinity
+Bytes: 237
+Parts: 1
+
+Direct call names:
+.dispose
+.remove
+
+Possible callers by name:
+finishIndustry051C
+restoreIndustry051C

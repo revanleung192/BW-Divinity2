@@ -1,0 +1,16 @@
+function openMemory050(){
+  if(memory050.open||memory050.busy)return;
+
+  if(!safeWorld050()){
+   notify("請先放下物件，等待飛行及跌倒動作結束。");
+   return;
+  }
+
+  memory050.previousPause=state.paused;
+  state.paused=true;
+  memory050.open=true;
+  overlay050.style.display="grid";
+  el050("mAuto050").checked=memory050.auto;
+
+  task050(refreshSlots050);
+ }

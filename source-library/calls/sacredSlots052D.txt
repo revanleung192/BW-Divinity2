@@ -1,0 +1,19 @@
+Function: sacredSlots052D
+File ID: sacredSlots052D
+Kind: FunctionDeclaration
+Lines: 22203-22227
+Parent: startDivinity
+Bytes: 482
+Parts: 1
+
+Direct call names:
+.cos
+.push
+.sin
+.some
+insideFarm
+walkable051A
+
+Possible callers by name:
+overviewSacred052D
+tryVisit052D

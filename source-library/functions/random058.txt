@@ -1,0 +1,4 @@
+function random058(a){
+ a.seed=(Math.imul(a.seed,1664525)+1013904223)>>>0;
+ return a.seed/4294967296;
+}

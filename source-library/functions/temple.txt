@@ -1,0 +1,50 @@
+function temple(v){
+
+ const g=group();
+
+ for(let i=0;i<3;i++){
+
+  cyl(
+   g,0,.17+i*.34,0,
+   3-i*.3,3.1-i*.3,.35,
+   0xb7af99,8
+  );
+ }
+
+ for(let i=0;i<6;i++){
+
+  const a=i*TAU/6;
+
+  cyl(
+   g,Math.sin(a)*1.9,2.6,
+   Math.cos(a)*1.9,
+   .28,.35,3.25,
+   0xe3d9c2
+  );
+ }
+
+ cyl(g,0,4.28,0,2.6,2.65,.38,0xb9a171);
+
+ mesh(
+  new THREE.ConeGeometry(2.9,1.8,8),
+  v.color,g,0,5.3,0
+ );
+
+ const gem=mesh(
+  new THREE.OctahedronGeometry(.64),
+  new THREE.MeshStandardMaterial({
+   color:0xb5f5ff,
+   emissive:v.color,
+   emissiveIntensity:1.8
+  }),
+  g,0,7,0
+ );
+
+ v.gem=gem;
+if(!temple.faithTemples052C)temple.faithTemples052C=[];
+if(!temple.faithTemples052C.includes(v))temple.faithTemples052C.push(v);
+
+ g.position.set(v.x,terrain(v.x,v.z),v.z);
+
+ addObstacle(v.x,v.z,3.18,"temple",g);
+}

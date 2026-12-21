@@ -1,0 +1,55 @@
+function updateAnimal058(r,a,dt){
+ a.timer-=dt;
+ a.phase+=dt;
+ if(a.timer<=0){
+  const q=random058(a);
+  if(q<.5){
+   let found=false;
+   for(let i=0;i<10;i++){
+    const x=random058(a)*6.6-3.3;
+    const z=random058(a)*4.7-2.35;
+    if(!animalSpace058(r,a,x,z))continue;
+    a.tx=x;a.tz=z;a.mode="walk";
+    a.timer=12;found=true;break;
+   }
+   if(!found){a.mode="rest";a.timer=2;}
+  }else{
+   a.mode=q<.83?"graze":"rest";
+   a.timer=2.5+random058(a)*5;
+  }
+ }
+
+ if(a.mode==="walk"){
+  const dx=a.tx-a.x,dz=a.tz-a.z;
+  const d=Math.hypot(dx,dz);
+  if(d<.08){
+   a.mode="graze";
+   a.timer=2+random058(a)*4;
+  }else{
+   const step=Math.min(d,a.speed*dt);
+   const x=a.x+dx/d*step,z=a.z+dz/d*step;
+   if(animalSpace058(r,a,x,z)){
+    a.x=x;a.z=z;
+    a.g.position.set(x,r.ground(x,z),z);
+    const target=Math.atan2(dx,dz);
+    const delta=Math.atan2(
+     Math.sin(target-a.g.rotation.y),
+     Math.cos(target-a.g.rotation.y)
+    );
+    a.g.rotation.y+=delta*Math.min(1,dt*5);
+   }else{
+    a.mode="rest";a.timer=.8+random058(a)*1.5;
+   }
+  }
+ }
+ const walking=a.mode==="walk";
+ for(let i=0;i<a.legs.length;i++){
+  a.legs[i].rotation.x=walking?
+   Math.sin(a.phase*7+(i===0||i===3?0:Math.PI))*.33:0;
+ }
+ const desired=a.mode==="graze"?
+  .88+.08*Math.sin(a.phase*3):
+  .035*Math.sin(a.phase*1.8);
+ a.head.rotation.x+=(desired-a.head.rotation.x)*Math.min(1,dt*4);
+ a.head.rotation.y=.11*Math.sin(a.phase*1.4);
+}

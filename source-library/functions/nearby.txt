@@ -1,0 +1,21 @@
+function nearby(x,z,r=5){
+
+ const result=[];
+
+ const x0=Math.floor((x-r)/BUCKET);
+ const x1=Math.floor((x+r)/BUCKET);
+ const z0=Math.floor((z-r)/BUCKET);
+ const z1=Math.floor((z+r)/BUCKET);
+
+ for(let a=x0;a<=x1;a++){
+
+  for(let b=z0;b<=z1;b++){
+
+   const list=buckets.get(a+":"+b);
+
+   if(list)result.push(...list);
+  }
+ }
+
+ return result;
+}

@@ -1,0 +1,8 @@
+function constructionProgress053B(site){
+  if(!site)return 0;
+
+  const pr=build053B.projects[site.tribe];
+
+  return pr&&pr.site===site?
+   Math.max(0,Math.min(100,pr.seconds/build053B.seconds*100)):0;
+ }

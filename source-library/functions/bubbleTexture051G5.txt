@@ -1,0 +1,35 @@
+function bubbleTexture051G5(frame){
+  if(bubbleTextures051G5[frame])return bubbleTextures051G5[frame];
+
+  const el=document.createElement("canvas");
+  el.width=160;el.height=105;
+  const context=el.getContext("2d");
+  context.fillStyle="#fff9e9";
+  context.beginPath();
+  if(context.roundRect){
+   context.roundRect(8,8,144,69,25);
+  }else{
+   context.rect(8,8,144,69);
+  }
+  context.fill();
+  context.beginPath();
+  context.moveTo(60,70);
+  context.lineTo(77,97);
+  context.lineTo(91,68);
+  context.closePath();context.fill();
+
+  for(let i=0;i<3;i++){
+   context.fillStyle=i===frame?"#47764d":"#91a595";
+   context.beginPath();
+   context.arc(47+i*33,43,i===frame?9:6,0,Math.PI*2);
+   context.fill();
+  }
+
+  const texture=new THREE.CanvasTexture(el);
+
+  if(THREE.SRGBColorSpace)texture.colorSpace=THREE.SRGBColorSpace;
+  texture.needsUpdate=true;
+  bubbleTextures051G5[frame]=texture;
+
+  return texture;
+ }

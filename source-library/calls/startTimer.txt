@@ -1,0 +1,17 @@
+Function: startTimer
+File ID: startTimer
+Kind: FunctionDeclaration
+Lines: 592-615
+Parent: livingWorld096
+Bytes: 754
+Parts: 1
+
+Direct call names:
+.createObjectURL
+.warn
+Error
+fallback
+stopTimer
+
+Possible callers by name:
+visibility

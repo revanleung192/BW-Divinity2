@@ -1,0 +1,4 @@
+q=>
+    q!==r&&q.target&&q.p.tribe===r.p.tribe&&
+    (q.mode==="carry"||q.mode==="eat")&&
+    Math.hypot(q.target.x-x,q.target.z-z)<.85

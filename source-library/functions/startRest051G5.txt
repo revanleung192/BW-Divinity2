@@ -1,0 +1,12 @@
+function startRest051G5(r){
+  const a=r.p.agent;
+
+  if(!walkable051A(a.x,a.z,.22))return false;
+
+  if(storage051D.sites.some(s=>s&&
+     Math.hypot(a.x-s.x,a.z-s.z)<2.6))return false;
+
+  startLeisure051G5(r,"rest");
+  r.duration=4.5+Math.random()*4;
+  return true;
+ }

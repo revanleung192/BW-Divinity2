@@ -1,0 +1,6 @@
+function mealStats051G4(){
+  return {
+   breakfast:0,lunch:0,dinner:0,emergency:0,
+   grain:0,fish:0,units:0,completed:0
+  };
+ }

@@ -1,0 +1,6 @@
+(f,i)=>{
+  const bend=.085+i*.022+.024*Math.sin(t*1.7+i);
+  f.base.rotation.x=bend+flex*.22;
+  f.tip.rotation.x=bend*.83+flex*.26;
+  f.base.rotation.z=(i-1.5)*.056;
+ }

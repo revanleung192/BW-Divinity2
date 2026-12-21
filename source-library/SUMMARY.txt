@@ -1,0 +1,32 @@
+DIVINITY SOURCE LIBRARY V1
+Game: Divinity_V1.0.0_DEV_B06.html
+HTML bytes: 882884
+HTML lines: 34960
+SHA256: 7cc87bb9b5fe31943839b59c52af3c65814472379ba32ac5ef8f5cd4c8496995
+JavaScript blocks: 3
+Functions: 2118
+Full source chunks: 221
+Index pages: 28
+Syntax: PASS
+Source reconstruction: PASS
+Runtime game verification: NOT RUN
+
+FUNCTION SOURCE:
+functions/FUNCTION_NAME.txt
+
+CALL INFORMATION:
+calls/FUNCTION_NAME.txt
+
+PRIORITY FUNCTIONS:
+priority/SYSTEMS.txt
+
+COMPLETE HTML:
+chunks/00001.txt ...
+
+FUNCTION INDEX:
+INDEX_001.txt ...
+
+Maximum normal part size: 4000 UTF-8 bytes.
+Multi-part functions have a numbered manifest.
+Call names are static hints, not proof of runtime flow.
+Generated library only. Do not edit manually.

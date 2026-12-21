@@ -1,0 +1,15 @@
+Function: adultJob056B
+File ID: adultJob056B
+Kind: FunctionDeclaration
+Lines: 9625-9636
+Parent: startDivinity
+Bytes: 299
+Parts: 1
+
+Direct call names:
+quotaCounts056A
+quotaPeople056A
+quotaState056A
+
+Possible callers by name:
+adultPromote056B

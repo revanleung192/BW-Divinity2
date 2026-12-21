@@ -1,0 +1,21 @@
+Function: seedLife054B
+File ID: seedLife054B
+Kind: FunctionDeclaration
+Lines: 30276-30279
+Parent: startDivinity
+Bytes: 123
+Parts: 1
+
+Direct call names:
+.floor
+.sin
+
+Possible callers by name:
+beginPregnancy054E
+birth054E
+buildChild054E
+childName054E
+compatibility054B
+createLife054B
+entrance054E
+progressRelation054B

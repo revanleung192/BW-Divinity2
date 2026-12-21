@@ -1,0 +1,5 @@
+function toggleLife051G(show){
+  life051G.visible=show;
+  panelLife051G.style.display=show?"block":"none";
+  if(show)renderLife051G();
+ }

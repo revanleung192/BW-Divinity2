@@ -1,0 +1,3 @@
+function divider(){
+  node('div',panel,null,'border-top:1px solid #49616a;margin:13px 0');
+ }

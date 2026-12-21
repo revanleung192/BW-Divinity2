@@ -1,0 +1,5 @@
+o=>
+   o.type==="tree"&&
+   Math.hypot(o.x-a.x,o.z-a.z)<10&&
+   Math.hypot(o.x-v.x,o.z-v.z)<26&&
+   owner051A(o)===r.tribe

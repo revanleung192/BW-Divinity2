@@ -1,0 +1,11 @@
+Function: anonymous_L7665
+File ID: anonymous_L7665
+Kind: ArrowFunctionExpression
+Lines: 7665-7665
+Parent: spawn049
+Bytes: 18
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

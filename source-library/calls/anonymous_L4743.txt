@@ -1,0 +1,12 @@
+Function: anonymous_L4743
+File ID: anonymous_L4743
+Kind: ArrowFunctionExpression
+Lines: 4743-4745
+Parent: load
+Bytes: 71
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

@@ -1,0 +1,22 @@
+Function: eventLife054B
+File ID: eventLife054B
+Kind: FunctionDeclaration
+Lines: 30392-30417
+Parent: startDivinity
+Bytes: 488
+Parts: 1
+
+Direct call names:
+.push
+.shift
+.slice
+String
+getGeneration054B
+lifeRecord054B
+notify
+
+Possible callers by name:
+advanceCalendar054B
+joinHousehold054B
+progressRelation054B
+recordNewLife054E

@@ -1,0 +1,3 @@
+()=>{
+      validateFaith052C(faith,1,roster,roster);
+    }

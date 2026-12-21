@@ -1,0 +1,27 @@
+Function: validateGenerations054B
+File ID: validateGenerations054B
+Kind: FunctionDeclaration
+Lines: 31169-31279
+Parent: startDivinity
+Bytes: 3062
+Parts: 1
+
+Direct call names:
+.add
+.every
+.get
+.has
+.includes
+.isArray
+.isFinite
+.map
+.set
+.values
+fail
+integer
+pairKey054B
+score
+
+Possible callers by name:
+restoreGenerations054B
+validateCiv051

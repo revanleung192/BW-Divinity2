@@ -1,0 +1,70 @@
+function acceptHandSupply053A(dt){
+  const site=supply053A.sites[0];
+
+  for(const [item,record] of supply053A.handCandidates){
+   if(!looseCrops046.includes(item)||
+      supply053A.clock>record.until){
+    supply053A.handCandidates.delete(item);
+    continue;
+   }
+
+   if(!site||!activeSupply053A(0)||
+      grab046.held||force047.flight||
+      handBusyItem051A(item)||
+      logistics051A.claims.has(item))continue;
+
+   const kind=item.wood051B?"wood":null;
+
+   if(!kind||!wantsSupply053A(0,kind))continue;
+
+   const x=item.x,z=item.z;
+
+   if(!Number.isFinite(x)||!Number.isFinite(z))continue;
+
+   const g=item.g;
+
+   if(!g||!g.parent)continue;
+
+   const localX=(x-site.x)*Math.cos(site.angle)-
+    (z-site.z)*Math.sin(site.angle);
+
+   const localZ=(x-site.x)*Math.sin(site.angle)+
+    (z-site.z)*Math.cos(site.angle);
+
+   if(Math.abs(localX)>2.35||Math.abs(localZ)>2.35){
+    record.stable=0;
+    continue;
+   }
+
+   if(Number.isFinite(record.x)&&
+      Math.hypot(x-record.x,z-record.z)<.035){
+    record.stable+=dt;
+   }else{
+    record.stable=0;
+   }
+
+   record.x=x;
+   record.z=z;
+
+   if(record.stable<.35)continue;
+
+   const index=looseCrops046.indexOf(item);
+
+   if(index<0||handBusyItem051A(item)||
+      logistics051A.claims.has(item))continue;
+
+   looseCrops046.splice(index,1);
+   logistics051A.claims.delete(item);
+
+   if(g.parent)g.parent.remove(g);
+
+   site[kind]++;
+   site.handWood++;
+
+   supply053A.handCandidates.delete(item);
+
+   refreshSupplyVisual053A(site);
+
+   notify("🪵 神之手已向住宅工地提供木材 +1");
+  }
+ }

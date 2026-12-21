@@ -1,0 +1,14 @@
+Function: quotaSnapshot056A
+File ID: quotaSnapshot056A
+Kind: FunctionDeclaration
+Lines: 34049-34057
+Parent: startDivinity
+Bytes: 162
+Parts: 1
+
+Direct call names:
+.slice
+quotaState056A
+
+Possible callers by name:
+snapshotEconomy055C

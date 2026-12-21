@@ -1,0 +1,11 @@
+function quotaValidate056A(data){
+  if(data===undefined)return true;
+  if(!data||data.version!==1||
+    typeof data.active!=="boolean"||
+    !Array.isArray(data.target)||data.target.length!==7||
+    data.target.some(n=>!Number.isSafeInteger(n)||n<0||n>9999)||
+    !Number.isSafeInteger(data.changes)||data.changes<0){
+    throw Error("村莊職業目標存檔無效。");
+  }
+  return true;
+}

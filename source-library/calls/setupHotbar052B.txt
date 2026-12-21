@@ -1,0 +1,28 @@
+Function: setupHotbar052B
+File ID: setupHotbar052B
+Kind: FunctionDeclaration
+Lines: 20950-21160
+Parent: startDivinity
+Bytes: 5842
+Parts: 2
+
+Direct call names:
+.addEventListener
+.appendChild
+.createElement
+.filter
+.from
+.getElementById
+.insertBefore
+.querySelectorAll
+.set
+.setAttribute
+.setProperty
+.sort
+.warn
+getComputedStyle
+paint
+requestAnimationFrame
+
+Possible callers by name:
+startDivinity

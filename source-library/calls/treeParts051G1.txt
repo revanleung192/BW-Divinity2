@@ -1,0 +1,20 @@
+Function: treeParts051G1
+File ID: treeParts051G1
+Kind: FunctionDeclaration
+Lines: 14274-14308
+Parent: startDivinity
+Bytes: 833
+Parts: 1
+
+Direct call names:
+.filter
+.get
+.getMatrixAt
+.hypot
+.push
+indexTimber051G1
+treeKey051B
+
+Possible callers by name:
+restoreTimber051G1
+startTimber051G1

@@ -1,0 +1,16 @@
+Function: stableSettlement053D
+File ID: stableSettlement053D
+Kind: FunctionDeclaration
+Lines: 29748-29755
+Parent: startDivinity
+Bytes: 159
+Parts: 1
+
+Direct call names:
+.floor
+.round
+.sin
+
+Possible callers by name:
+buildRibbon053D
+decorateSettlement053D

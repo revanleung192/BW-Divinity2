@@ -1,0 +1,19 @@
+Function: baseTerrain062A
+File ID: baseTerrain062A
+Kind: FunctionDeclaration
+Lines: 1041-1064
+Parent: startDivinity
+Bytes: 698
+Parts: 1
+
+Direct call names:
+.hypot
+.max
+.min
+clamp
+originalTerrain046
+waterDistance
+
+Possible callers by name:
+prepareLots062A
+terrain

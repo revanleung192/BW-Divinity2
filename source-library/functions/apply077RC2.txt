@@ -1,0 +1,51 @@
+function apply077RC2(){
+ const w=workforce077RC2;
+ if(!w.manual||state.paused)return;
+ const h=hour051();
+ if(!((h>=7&&h<12)||(h>=13&&h<17))){
+  w.message="等待日間工作時段，不中斷進食或睡眠。";
+  return;
+ }
+ const data=capacity077RC3();
+ const counts=data.counts;
+ const target=w.targets;
+ if(target.reduce((a,b)=>a+b,0)>data.capacity){
+  w.message="人口已變動，請重新確認職業目標。";
+  w.manual=false;
+  return;
+ }
+ const missing=w.ids.map((job,i)=>({
+  job,i,n:target[i]-counts[i]
+ })).filter(q=>q.n>0).sort((a,b)=>b.n-a.n);
+ const surplus=p=>{
+  const i=w.ids.indexOf(p.job);
+  return i>=0&&counts[i]>target[i];
+ };
+ const idle=data.eligible.filter(p=>
+  eligibility077RC3(p)===true&&!busy077RC2(p));
+ let worker=null,to=7;
+ if(missing.length){
+  worker=idle.find(p=>p.job===7)||idle.find(surplus);
+  to=missing[0].job;
+ }else{
+  worker=idle.find(surplus);
+ }
+
+ if(!worker){
+  if(counts.every((v,i)=>v===target[i]))
+   w.message="實際職業已符合目前目標。";
+  else if(!data.eligible.length)
+   w.message="已保存目標，但原有成年資格尚未辨認，未強制轉職。";
+  else
+   w.message="已保存目標，等待有資格且閒置的村民。";
+  return;
+ }
+
+ if(![0,1,3,4,5,6,7].includes(worker.job)||
+    ![0,1,3,4,5,6,7].includes(to))return;
+ if(worker.job===to)return;
+ if(eligibility077RC3(worker)!==true||busy077RC2(worker))return;
+ worker.job=to;
+ w.changed++;
+ w.message="已調整一名合資格閒置村民，等候原有系統分派工作。";
+}

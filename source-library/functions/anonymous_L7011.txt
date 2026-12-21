@@ -1,0 +1,2 @@
+o=>o.type==="tree"&&
+   !nature048.youngTrees.some(t=>t.obstacle===o)

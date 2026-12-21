@@ -1,0 +1,15 @@
+Function: household054E
+File ID: household054E
+Kind: FunctionDeclaration
+Lines: 31585-31590
+Parent: startDivinity
+Bytes: 152
+Parts: 1
+
+Direct call names:
+homeRecord051G3
+
+Possible callers by name:
+beginPregnancy054E
+moveIndependent054H
+syncFamilyHomes054E

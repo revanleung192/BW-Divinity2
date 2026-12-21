@@ -1,0 +1,30 @@
+function finishMeal051G4(r){
+ if(divinity100B05.instance)divinity100B05.instance.release(r?.p);
+
+  if(!r.held||!r.kind)return;
+
+  const p=r.p;
+  const fish=r.kind==="fish";
+
+  const beforeMealEmotion052=p.hunger;
+p.hunger=100; /* warehouse095 */
+emotionMeal052(p,fish,beforeMealEmotion052);
+  p.energy=Math.min(100,p.energy+(fish?7:3));
+
+  r.lastKind=r.kind;
+  r.lastHour=hour051();
+  r.lastDay=mealDay051G4();
+
+  meals051G4.stats[p.tribe].completed++;
+
+  if(typeof particles==="function"){
+   try{
+    particles(p.agent.x,terrain(p.agent.x,p.agent.z)+.72,
+     p.agent.z,fish?0x9ec9cd:0xe6c577,3);
+   }catch(e){}
+  }
+
+  clearMeal051G4(r);
+  r.retry=8;
+  p.activity="完成進食";
+ }

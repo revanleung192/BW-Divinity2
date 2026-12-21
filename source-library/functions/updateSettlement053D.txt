@@ -1,0 +1,56 @@
+function updateSettlement053D(dt){
+  if(!home051G3.ready||settlement053D.disabled||
+     state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  try{
+   settlement053D.timer+=Math.min(.15,dt);
+
+   if(settlement053D.force||settlement053D.timer>=1.8){
+    settlement053D.timer=0;
+
+    const signature=home051G3.houses.map(h=>
+     h.tribe+":"+h.key+":"+h.angle
+    ).join("|");
+
+    if(settlement053D.force||
+       signature!==settlement053D.signature){
+     settlement053D.signature=signature;
+     settlement053D.force=false;
+     refreshSettlement053D();
+    }
+   }
+
+   if(!settlement053D.active&&settlement053D.queue.length){
+    const task=settlement053D.queue.shift();
+
+    settlement053D.active=roadJob053D(task);
+
+    if(!settlement053D.active){
+     settlement053D.skipped[task.tribe]++;
+     return;
+    }
+   }
+
+   const job=settlement053D.active;
+
+   if(job){
+    const result=advanceRoad053D(job,8);
+
+    if(result!==0){
+     const tribe=job.task.tribe;
+
+     if(result===1)settlement053D.counts[tribe]++;
+     else settlement053D.skipped[tribe]++;
+
+     settlement053D.active=null;
+    }
+   }
+
+  }catch(e){
+   settlement053D.disabled=true;
+   settlement053D.errors[0]=String(e.message||e);
+   console.warn("DIVINITY settlement presentation",e);
+  }
+ }

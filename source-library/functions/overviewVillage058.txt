@@ -1,0 +1,20 @@
+function overviewVillage058(nodes,line,text){
+ const ranch=village058.ranches[0];
+ const factory=industry057.records[0];
+ text("🏘️ 村莊發展 · V0.5.9","#e9ce94");
+ line("常設建築工場",factory?
+  factory.working?"正在配合施工":"已設立":"尋找合適位置");
+ line("畜牧場",ranch?"已設立":"尋找合適平地");
+
+ if(ranch){
+  const animals=ranch.animals;
+  line("🐄 牛隻",animals.filter(a=>a.kind==="cow").length+" 隻");
+  line("🐑 羊群",animals.filter(a=>a.kind==="sheep").length+" 隻");
+  line("低頭吃草",animals.filter(a=>a.mode==="graze").length+" 隻");
+  line("自由活動",animals.filter(a=>a.mode==="walk").length+" 隻");
+  line("休息中",animals.filter(a=>a.mode==="rest").length+" 隻");
+  text("牧場目前為生活模擬，尚未計算牲畜糧食產出。","#a6c9b1");
+ }
+ if(village058.errors[0])
+  text("設施提示："+village058.errors[0],"#ebbc86");
+}

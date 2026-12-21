@@ -1,0 +1,20 @@
+function homeLoad054H(h){
+  const w=lifeWorld054E();
+
+  const children=w.children.filter(c=>
+   c.tribe===h.tribe&&c.home===h.key
+  );
+
+  const reserved=w.pregnancies.filter(p=>
+   p.tribe===h.tribe&&p.home===h.key
+  );
+
+  const adults=h.residents.length;
+  const occupied=adults+children.length;
+  const total=occupied+reserved.length;
+
+  return {
+   children,reserved,adults,occupied,total,
+   free:h.capacity-total
+  };
+ }

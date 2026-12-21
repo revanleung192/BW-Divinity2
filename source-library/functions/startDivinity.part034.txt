@@ -1,0 +1,186 @@
+ration:1.55+f.power*.85
+   });
+   notify("🧑 村民跌倒了，正在恢復……");
+  }else{
+   notify("已落地："+h.label);
+  }
+ }
+
+ function obstacleHit047(f,old){
+  const p=f.position;
+  const h=f.h;
+  const radius=f.spec.r;
+
+  if(f.collisionTimer>0)return;
+
+  for(const o of nearby(p.x,p.z,5+radius)){
+   if(o===h.obstacle)continue;
+
+   const dx=p.x-o.x,dz=p.z-o.z;
+   const r=(o.r||.5)+radius;
+   const distance=Math.hypot(dx,dz);
+   if(distance>=r)continue;
+
+   const height=o.type==="temple"?7:
+    o.type==="house"?4.3:
+    o.type==="tree"?4:
+    o.type==="rock"?1.7:1.3;
+
+   if(p.y>terrain(o.x,o.z)+height)continue;
+
+   const nx=distance>.001?dx/distance:1;
+   const nz=distance>.001?dz/distance:0;
+   const v=f.velocity;
+   const dot=v.x*nx+v.z*nz;
+
+   if(dot<0){
+emotionCollision052(f,o,dot);
+    v.x=(v.x-1.6*dot*nx)*.61;
+    v.z=(v.z-1.6*dot*nz)*.61;
+    v.y=Math.max(v.y,.65);
+    p.x=old.x;p.z=old.z;
+    f.collisionTimer=.14;
+    particles(p.x,p.y,p.z,0xcab18c,5);
+   }
+   break;
+  }
+ }
+
+ function stepFlight047(f,dt){
+  const p=f.position,v=f.velocity;
+  const old=p.clone();
+
+  f.time+=dt;
+  f.collisionTimer=Math.max(0,f.collisionTimer-dt);
+
+  v.y-=gravity047*dt;
+  p.addScaledVector(v,dt);
+
+  if(Math.abs(p.x)>HW-2){
+   p.x=clamp(p.x,-HW+2,HW-2);
+   v.x*=-.34;
+  }
+  if(Math.abs(p.z)>HH-2){
+   p.z=clamp(p.z,-HH+2,HH-2);
+   v.z*=-.34;
+  }
+
+  obstacleHit047(f,old);
+
+  const ground=terrain(p.x,p.z);
+  if(ground>.62&&canPlace046(f.h,p)){
+   f.safe={x:p.x,z:p.z};
+  }
+
+  if(p.y<=Math.max(ground,0)&&v.y<0){
+emotionFall052(f,v.y);
+   p.y=Math.max(ground,0);
+   if(ground>.62&&f.spec.bounce>0&&
+      Math.abs(v.y)>3.3&&f.bounces<2){
+    v.y=-v.y*f.spec.bounce;
+    v.x*=.62;
+    v.z*=.62;
+    f.bounces++;
+    particles(p.x,p.y+.1,p.z,0xbda181,7);
+   }else{
+    settle047(f);
+    return false;
+   }
+  }
+
+  if(f.time>5){
+   settle047(f);
+   return false;
+  }
+
+  f.h.proxy.position.copy(p);
+
+  if(f.rig){
+   f.rig.root.position.copy(p);
+   f.rig.root.rotation.y=f.direction;
+   f.rig.pivot.rotation.x=f.time*f.spec.spin;
+   f.rig.pivot.rotation.z=.31*Math.sin(f.time*5);
+   animateReaction047(f.rig,"air",force047.clock,f.power);
+  }else{
+   const direction=Math.hypot(v.x,v.z)||1;
+   f.h.proxy.rotation.x+=dt*f.spec.spin*v.z/direction;
+   f.h.proxy.rotation.z-=dt*f.spec.spin*v.x/direction;
+   f.h.proxy.rotation.y+=dt*.65;
+  }
+
+  return true;
+ }
+
+ function updatePhysics047(dt){
+  if(state.paused)return;
+  force047.clock+=dt;
+
+  const h=grab046.held;
+  if(h){
+   prepareHeld047(h);
+   const power=strength047();
+   force047.power=power;
+   displayPower047(h,power);
+
+   if(force047.rig){
+    const rig=force047.rig;
+    rig.root.position.copy(h.proxy.position);
+    rig.root.rotation.y=h.agent.g.rotation.y;
+    animateReaction047(rig,"held",force047.clock,power);
+   }
+  }else if(force047.active){
+   clearHeld047();
+  }
+
+  const f=force047.flight;
+  if(f){
+   const steps=Math.max(1,Math.ceil(dt/(1/90)));
+   const step=dt/steps;
+   for(let i=0;i<steps;i++){
+    if(!stepFlight047(f,step))break;
+   }
+  }
+
+  for(let i=force047.recoveries.length-1;i>=0;i--){
+   const r=force047.recoveries[i];
+   r.time+=dt;
+
+   const t=clamp((r.time/r.duration-.44)/.56,0,1);
+   const smooth=t*t*(3-2*t);
+   const fall=1-smooth;
+
+   r.rig.root.position.set(
+    r.a.x,terrain(r.a.x,r.a.z),r.a.z
+   );
+
+   animateReaction047(r.rig,"fallen",force047.clock,0,fall);
+
+   if(r.time>=r.duration){
+    r.rig.destroy();
+    r.a.g.visible=true;
+    r.a.recovering047=false;
+    r.a.wait=.35;
+    r.a.animation?.sync();
+    force047.recoveries.splice(i,1);
+   }
+  }
+ }
+
+ canvas.addEventListener("pointermove",e=>{
+  if(grab046.held&&e.pointerId===grab046.pointerId){
+   measure047(e);
+  }
+ },true);
+
+ window.addEventListener("pointerdown",e=>{
+  if(e.target!==canvas||e.button!==0)return;
+  if(force047.flight&&state.power===0){
+   e.preventDefault();
+   e.stopImmediatePropagation();
+   notify("物件仍在飛行中，請稍候");
+   return;
+  }
+
+  resetMeasure047();
+  force047.last={
+   x:e.clien

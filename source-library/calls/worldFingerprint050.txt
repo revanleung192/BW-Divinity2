@@ -1,0 +1,17 @@
+Function: worldFingerprint050
+File ID: worldFingerprint050
+Kind: FunctionDeclaration
+Lines: 8371-8390
+Parent: startDivinity
+Bytes: 467
+Parts: 1
+
+Direct call names:
+.map
+.push
+.round
+.stringify
+terrain
+
+Possible callers by name:
+startDivinity

@@ -1,0 +1,12 @@
+Function: allowForest051G2
+File ID: allowForest051G2
+Kind: FunctionDeclaration
+Lines: 15222-15242
+Parent: startDivinity
+Bytes: 447
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+findWoodWork051B

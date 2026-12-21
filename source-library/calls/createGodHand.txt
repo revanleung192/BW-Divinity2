@@ -1,0 +1,22 @@
+Function: createGodHand
+File ID: createGodHand
+Kind: FunctionDeclaration
+Lines: 4066-4144
+Parent: startDivinity
+Bytes: 2264
+Parts: 1
+
+Direct call names:
+.add
+.cos
+.push
+.setAttribute
+.sin
+.traverse
+ell
+group
+joint
+mesh
+
+Possible callers by name:
+startDivinity

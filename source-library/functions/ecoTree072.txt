@@ -1,0 +1,16 @@
+function ecoTree072(x,z,local=false){
+ if(trunks.count>=treeTarget072||
+    pines.count>=capacity072(pines)||
+    leaves.count>=capacity072(leaves))return false;
+ if(!ecoBounds072(x,z)||nearVillage(x,z,32))return false;
+ const y=terrain(x,z);
+ if(!Number.isFinite(y)||y<2||y>20)return false;
+ if(!local){
+  const d=forestDensity072(x,z);
+  let chance=d>.75?.96:d>-.15?.69:d>-.95?.26:.065;
+  if(y>6&&y<15)chance=Math.min(1,chance+.17);
+  if(y>17)chance*=.33;
+  if(random()>chance)return false;
+ }
+ return plantTree(x,z);
+}

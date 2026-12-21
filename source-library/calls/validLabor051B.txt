@@ -1,0 +1,17 @@
+Function: validLabor051B
+File ID: validLabor051B
+Kind: FunctionDeclaration
+Lines: 12265-12277
+Parent: startDivinity
+Bytes: 381
+Parts: 1
+
+Direct call names:
+.has
+.hypot
+.includes
+.some
+
+Possible callers by name:
+completeLabor051B
+updateLaborWorker051B

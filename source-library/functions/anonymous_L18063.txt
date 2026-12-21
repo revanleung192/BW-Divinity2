@@ -1,0 +1,14 @@
+(p,i)=>{
+    const r=leisure051G5.records.get(p)||newLeisure051G5(p,i);
+
+    return {
+     id:p.id,
+     tribe:p.tribe,
+     trait:r.trait,
+     social:r.social,
+     chats:r.chats,
+     walks:r.walks,
+     rests:r.rests,
+     last:r.last
+    };
+   }

@@ -1,0 +1,6 @@
+function childBeds054E(key){
+  const w=lifeWorld054E();
+
+  return w.children.filter(c=>c.home===key).length+
+   w.pregnancies.filter(p=>p.home===key).length;
+ }

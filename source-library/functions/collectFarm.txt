@@ -1,0 +1,18 @@
+function collectFarm(f,manual=false){
+  if(f.growth<1)return false;
+  const available046=Math.max(0,24-(f.picked046?.size||0));
+    const amount=Math.round(18*f.health*available046/24);
+    if(f.picked046)f.picked046.clear();
+  if(f.v.faction==="player"){
+   state.food+=amount;
+  }else{
+   foodByFaction.enemy+=amount;
+  }
+  f.growth=.035;f.ripe=0;f.health=1;
+  refreshFarm(f);
+  if(manual){
+   particles(f.x,f.y+.9,f.z,0xf0d571,35);
+   notify("🌾 收割完成！糧食 +"+amount);
+  }
+  return true;
+ }

@@ -1,0 +1,26 @@
+Function: progressRelation054B
+File ID: progressRelation054B
+Kind: FunctionDeclaration
+Lines: 30883-30984
+Parent: startDivinity
+Bytes: 2205
+Parts: 1
+
+Direct call names:
+.max
+.min
+.random
+.test
+String
+compatibility054B
+currentAge054B
+eventLife054B
+getGeneration054B
+kinGuard056BP1
+lifeName054B
+lifeRecord054B
+seedLife054B
+spawnHeart054B
+
+Possible callers by name:
+socialTick054B

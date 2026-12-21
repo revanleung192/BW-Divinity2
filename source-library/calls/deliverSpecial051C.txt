@@ -1,0 +1,24 @@
+Function: deliverSpecial051C
+File ID: deliverSpecial051C
+Kind: FunctionDeclaration
+Lines: 12768-12804
+Parent: startDivinity
+Bytes: 1012
+Parts: 1
+
+Direct call names:
+.delete
+.indexOf
+.max
+.remove
+.splice
+.traverse
+Number
+base051C
+handBusyItem051A
+normalizeFish051D
+particles
+refreshStone051C
+
+Possible callers by name:
+deliver051A

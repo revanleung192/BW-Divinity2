@@ -1,0 +1,20 @@
+Function: destroyBuild053B
+File ID: destroyBuild053B
+Kind: FunctionDeclaration
+Lines: 26764-26776
+Parent: startDivinity
+Bytes: 285
+Parts: 1
+
+Direct call names:
+.dispose
+.from
+.remove
+stopBuilder053B
+
+Possible callers by name:
+clearBuild053B
+createBuild053B
+finishHouse053C
+releaseSite053A
+updateBuild053B

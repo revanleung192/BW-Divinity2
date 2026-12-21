@@ -1,0 +1,5 @@
+(a,b)=>
+   (site[a]+reservedSupply053A(tribe,a))/
+    expansion053.types.house[a]-
+   (site[b]+reservedSupply053A(tribe,b))/
+    expansion053.types.house[b]

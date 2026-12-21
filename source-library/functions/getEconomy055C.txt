@@ -1,0 +1,25 @@
+function getEconomy055C(){
+  if(!economy055C){
+   economy055C={
+    enabled:[false,true],
+    children:new Map(),
+    temporary:new Map(),
+    history:[[],[]],
+    baseline:[null,null],
+    daily:[
+     {served:0,missed:0},
+     {served:0,missed:0}
+    ],
+    lastDay:null,
+    lastHour:null,
+    adjustments:[0,0],
+    warnings:[-1,-1],
+    open:new Set(),
+    timer:0,
+    initialized:false,
+    error:""
+   };
+  }
+
+  return economy055C;
+ }

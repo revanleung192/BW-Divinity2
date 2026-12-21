@@ -1,0 +1,20 @@
+Function: simulateEmotion052
+File ID: simulateEmotion052
+Kind: FunctionDeclaration
+Lines: 19064-19150
+Parent: startDivinity
+Bytes: 2088
+Parts: 1
+
+Direct call names:
+.get
+.isFinite
+.max
+approach
+clampEmotion052
+eventEmotion052
+faithGoal052C
+homeRecord051G3
+
+Possible callers by name:
+updateEmotions052

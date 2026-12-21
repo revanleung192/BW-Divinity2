@@ -1,0 +1,25 @@
+function pickOriginal049(e){
+  const regular=pick046(e);
+  if(!looseCrops046.length)return regular;
+  prepareRay046(e);
+  const hit=pickRay046.intersectObjects(
+   looseCrops046.map(o=>o.g),true
+  )[0];
+
+  if(!hit)return regular;
+
+  const ground=pickRay046.intersectObject(land,false)[0];
+  if(ground&&ground.distance<hit.distance)return regular;
+
+  if(regular&&["building","beast","human"].includes(regular.type)){
+   return regular;
+  }
+
+  const loose=looseCrops046.find(o=>o.g===hit.object.parent);
+  return loose?{
+   type:"looseCrop",label:loose.resource051C?
+     (loose.resource051C==="stone"?"石材":"漁獲"):
+     loose.wood051B?"木材":loose.flower048?"野花":"農作物",loose,
+   x:loose.x,z:loose.z
+  }:regular;
+ }

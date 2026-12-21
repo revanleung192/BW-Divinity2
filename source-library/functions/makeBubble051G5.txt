@@ -1,0 +1,13 @@
+function makeBubble051G5(){
+  const material=new THREE.SpriteMaterial({
+   map:bubbleTexture051G5(0),
+   transparent:true,
+   opacity:.9,
+   depthWrite:false,
+   depthTest:true
+  });
+  const sprite=new THREE.Sprite(material);
+  sprite.scale.set(.95,.62,1);
+  leisureRoot051G5.add(sprite);
+  return sprite;
+ }

@@ -1,0 +1,12 @@
+Function: anonymous_L15266
+File ID: anonymous_L15266
+Kind: ArrowFunctionExpression
+Lines: 15266-15266
+Parent: validateForest051G2
+Bytes: 39
+Parts: 1
+
+Direct call names:
+.isSafeInteger
+
+Possible callers by name:

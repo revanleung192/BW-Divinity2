@@ -1,0 +1,15 @@
+function hideConstructionMarker053C(tribe){
+  for(const field of ["marker","markers"]){
+   const m=expansion053[field]?.[tribe];
+
+   if(m&&m.isObject3D){
+    m.visible=false;
+   }
+  }
+
+  try{
+   drawMarker053(tribe);
+  }catch(e){
+   console.warn("住宅工地標記清理",e);
+  }
+ }

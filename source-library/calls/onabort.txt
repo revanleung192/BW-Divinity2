@@ -1,0 +1,13 @@
+Function: onabort
+File ID: onabort
+Kind: ArrowFunctionExpression
+Lines: 8970-8970
+Parent: anonymous_L8960
+Bytes: 55
+Parts: 1
+
+Direct call names:
+Error
+reject
+
+Possible callers by name:

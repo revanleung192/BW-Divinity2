@@ -1,0 +1,27 @@
+Function: publishWitness052B
+File ID: publishWitness052B
+Kind: FunctionDeclaration
+Lines: 20570-20625
+Parent: startDivinity
+Bytes: 1252
+Parts: 1
+
+Direct call names:
+.abs
+.distanceTo
+.getWorldPosition
+.hasOwn
+.max
+.min
+.push
+.set
+.warn
+String
+awakeWitness052B
+lineWitness052B
+receiveWitness052B
+trimWitness052B
+witnessRecord052B
+
+Possible callers by name:
+eventEmotion052

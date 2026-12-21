@@ -1,0 +1,21 @@
+function showLedger(parent,r){
+    for(const k of keys){
+      const start=r.start[k];
+      const end=r.previous[k];
+      const incoming=r.incoming[k];
+      const outgoing=r.outgoing[k];
+      const family=k==="food"?r.served:0;
+      info(parent,
+        names[k]+
+        "\n日初："+fmt(start)+
+        "\n觀測增加：+"+fmt(incoming)+
+        "\n"+(k==="food"?"其他觀測減少":"觀測減少")+"：-"+fmt(outgoing)+
+        (k==="food"?"\n家庭實際供餐：-"+fmt(family):"")+
+        "\n結餘："+fmt(end)+"　淨變化："+sign(end-start),
+        end-start<0?"#e7b193":"#c4dec3"
+      );
+    }
+    if(r.partial){
+      info(parent,"⚠ 本日包含未完整觀測的時段，流入及流出只作參考。","#e7bd83");
+    }
+  }

@@ -1,0 +1,146 @@
+Mesh||!o.material||!o.material.color)return;
+   const col=o.material.color;
+   const hsl={};col.getHSL(hsl);
+   const score=hsl.s*(1-Math.abs(hsl.l-.5));
+   if(score>best&&(hsl.h>.12||hsl.h<.03)){
+    fabric=col.getHex();
+    best=score;
+   }
+  });
+
+  const skin=material(0xe2b086);
+  const cloth=material(fabric);
+  const pants=material(0x4a4a56);
+  const shoe=material(0x49352b);
+  const hair=material(0x51392c);
+  const face=material(0x332b2c);
+
+  function joint(p,x,y,z){
+   const q=new THREE.Group();
+   q.position.set(x,y,z);
+   p.add(q);return q;
+  }
+
+  function ball(p,x,y,z,w,h,d,mat){
+   const q=new THREE.Mesh(shapeGeo,mat);
+   q.scale.set(w,h,d);
+   q.position.set(x,y,z);
+   q.castShadow=true;q.receiveShadow=true;
+   p.add(q);return q;
+  }
+
+  const pivot=joint(root,0,.79,0);
+  const body=joint(pivot,0,0,0);
+  ball(body,0,.11,0,.25,.37,.18,cloth);
+  ball(body,0,-.18,0,.205,.16,.15,pants);
+
+  const head=joint(body,0,.48,0);
+  ball(head,0,.055,0,.208,.234,.203,skin);
+  ball(head,0,.184,-.037,.218,.156,.213,hair);
+  ball(head,0,.095,-.124,.202,.19,.106,hair);
+  for(const side of [-1,1]){
+   ball(head,side*.08,.066,.172,.027,.039,.025,face);
+  }
+  const mouth=ball(head,0,-.036,.192,.044,.055,.02,face);
+
+  const arms=[],forearms=[],legs=[],knees=[];
+  for(const side of [-1,1]){
+   const arm=joint(body,side*.22,.31,0);
+   arms.push(arm);
+   ball(arm,0,-.11,0,.086,.17,.089,cloth);
+
+   const fore=joint(arm,0,-.25,0);
+   forearms.push(fore);
+   ball(fore,0,-.095,0,.065,.134,.065,skin);
+   ball(fore,0,-.218,.005,.077,.079,.076,skin);
+
+   const leg=joint(body,side*.108,-.18,0);
+   legs.push(leg);
+   ball(leg,0,-.123,0,.101,.19,.104,pants);
+
+   const knee=joint(leg,0,-.29,0);
+   knees.push(knee);
+   ball(knee,0,-.105,0,.083,.16,.086,pants);
+   ball(knee,0,-.237,.041,.099,.076,.145,shoe);
+  }
+
+  const box=new THREE.Box3().setFromObject(a.g);
+  const measuredHeight=box.max.y-box.min.y;
+  const scale=clamp(measuredHeight/1.58,.65,1.6);
+  root.scale.setScalar(scale);
+  const oldVisible=a.g.visible;
+  a.g.visible=false;
+
+  return {
+   root,pivot,body,head,arms,forearms,legs,knees,
+   mouth,a,scale,
+   destroy(){
+    a.g.visible=oldVisible;
+    scene.remove(root);
+    shapeGeo.dispose();
+    mats.forEach(m=>m.dispose());
+   }
+  };
+ }
+
+ function animateReaction047(r,mode,t,p=0,fall=0){
+  const fast=t*(9.5+p*7);
+  const hang=mode==="held";
+  const air=mode==="air";
+  const down=mode==="fallen";
+
+  r.head.rotation.y=Math.sin(t*5)*.43;
+  r.head.rotation.x=hang?-.18+.13*Math.sin(t*7):.12;
+  r.body.rotation.z=hang?.14*Math.sin(t*5):.04*Math.sin(t*9);
+
+  if(hang){
+   r.pivot.rotation.set(
+    .18*Math.sin(t*4)-force047.vz*.32,
+    0,-force047.vx*.36
+   );
+  }
+
+  if(down){
+   r.pivot.rotation.set(
+    -Math.PI/2*fall,0,.12*fall
+   );
+   r.pivot.position.y=.79-.54*fall;
+   r.head.rotation.y=.3*fall;
+  }else{
+   r.pivot.position.y=.79;
+  }
+
+  for(let i=0;i<2;i++){
+   const side=i===0?-1:1;
+   const phase=fast+i*Math.PI;
+   if(hang){
+    r.arms[i].rotation.z=side*(1.85+.61*Math.sin(phase));
+    r.arms[i].rotation.x=.45*Math.cos(phase);
+    r.forearms[i].rotation.x=-.75+.55*Math.sin(phase*1.27);
+    r.legs[i].rotation.x=.68*Math.sin(phase);
+    r.legs[i].rotation.z=side*(.12+.1*Math.sin(phase));
+    r.knees[i].rotation.x=.46+.32*Math.cos(phase);
+   }else if(air){
+    r.arms[i].rotation.z=side*(1.38+.31*Math.sin(phase));
+    r.arms[i].rotation.x=.32*Math.cos(phase);
+    r.forearms[i].rotation.x=-.51+.39*Math.sin(phase);
+    r.legs[i].rotation.x=.57*Math.sin(phase);
+    r.legs[i].rotation.z=side*.29;
+    r.knees[i].rotation.x=.63+.36*Math.cos(phase);
+   }else{
+    r.arms[i].rotation.z=side*(.15+.9*fall);
+    r.arms[i].rotation.x=-.48*fall;
+    r.forearms[i].rotation.x=-.25*fall;
+    r.legs[i].rotation.x=.19*side*fall;
+    r.legs[i].rotation.z=.16*side*fall;
+    r.knees[i].rotation.x=.27*fall;
+   }
+  }
+
+  r.mouth.scale.y=down?.021:.054+.018*Math.sin(t*12);
+ }
+
+ function prepareHeld047(h){
+  if(force047.active===h)return;
+  if(force047.rig){
+   force047.rig

@@ -1,0 +1,14 @@
+Function: emotionRest052
+File ID: emotionRest052
+Kind: FunctionDeclaration
+Lines: 18899-18912
+Parent: startDivinity
+Bytes: 352
+Parts: 1
+
+Direct call names:
+.get
+eventEmotion052
+
+Possible callers by name:
+updateSolo051G5

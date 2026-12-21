@@ -1,0 +1,3 @@
+function vector050(v){
+  return [v.x,v.y,v.z].map(n=>Number(n.toFixed(6)));
+ }

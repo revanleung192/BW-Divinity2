@@ -1,0 +1,24 @@
+function uiMeter052A(parent,label,n,color){
+  n=Math.max(0,Math.min(100,Number(n)||0));
+
+  const row=uiNode052A("div",
+   "display:grid;grid-template-columns:78px minmax(0,1fr) 43px;align-items:center;gap:7px;margin:10px 0;font-size:12px"
+  );
+
+  const a=uiNode052A("span","color:#d3e0cc",label);
+  const track=uiNode052A("div",
+   "height:7px;background:#071b14;border-radius:9px;overflow:hidden"
+  );
+
+  const fill=uiNode052A("div",
+   "height:100%;border-radius:9px;background:"+color+";width:"+n+"%"
+  );
+
+  const value=uiNode052A("span",
+   "color:#ead5a3;text-align:right",Math.round(n)+"%"
+  );
+
+  track.appendChild(fill);
+  row.append(a,track,value);
+  parent.appendChild(row);
+ }

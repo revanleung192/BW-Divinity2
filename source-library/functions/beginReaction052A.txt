@@ -1,0 +1,47 @@
+function beginReaction052A(p){
+  const r=emotion052.records.get(p);
+
+  if(!r||!reactionAllowed052A(p))return;
+
+  const now=influence052A.time;
+  const next=influence052A.cooldown.get(p)||0;
+  if(now<next)return;
+
+  const opinion=opinionEmotion052(r);
+
+  let mode="look",icon="❔",duration=1.35;
+
+  if(opinion.includes("愛戴")){
+   mode="wave";
+   icon="❤️";
+   duration=2.1;
+  }else if(opinion.includes("信任")&&!opinion.includes("不信任")){
+   mode="wave";
+   icon="👋";
+   duration=1.7;
+  }else if(opinion.includes("感激")){
+   mode="thanks";
+   icon="🙏";
+   duration=1.9;
+  }else if(opinion.includes("不滿")){
+   mode="angry";
+   icon="😡";
+   duration=1.6;
+  }else if(opinion.includes("畏懼")||
+           opinion.includes("戒心")||
+           opinion.includes("不信任")||
+           r.values[1]>=55){
+   mode="fear";
+   icon="😨";
+   duration=1.8;
+  }
+
+  p.agent.reaction052A={
+   mode,
+   start:now,
+   until:now+duration
+  };
+
+  influence052A.cooldown.set(p,now+8);
+  showIcon052A(p,icon,duration);
+ }

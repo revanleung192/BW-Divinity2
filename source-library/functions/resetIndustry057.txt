@@ -1,0 +1,7 @@
+function resetIndustry057(){
+ for(let i=0;i<2;i++)disposeFactory057(i);
+ industry057.timer=0;
+ industry057.time=0;
+ industry057.failures=[0,0];
+ industry057.errors=["",""];
+}

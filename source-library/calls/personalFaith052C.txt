@@ -1,0 +1,20 @@
+Function: personalFaith052C
+File ID: personalFaith052C
+Kind: FunctionDeclaration
+Lines: 21183-21205
+Parent: startDivinity
+Bytes: 553
+Parts: 1
+
+Direct call names:
+.max
+clampEmotion052
+
+Possible callers by name:
+anonymous_L21533
+completeFaith052C
+faithGoal052C
+personalPanelFaith052C
+tryVisit052D
+updateFaith052C
+updateVisit052D

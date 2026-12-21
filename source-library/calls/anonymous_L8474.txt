@@ -1,0 +1,12 @@
+Function: anonymous_L8474
+File ID: anonymous_L8474
+Kind: ArrowFunctionExpression
+Lines: 8474-8474
+Parent: captureWorld050
+Bytes: 28
+Parts: 1
+
+Direct call names:
+packBatch050
+
+Possible callers by name:

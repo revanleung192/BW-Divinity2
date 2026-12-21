@@ -1,0 +1,14 @@
+function snapshotLife051G(){
+  return {
+   version:1,
+   elapsed:life051G.elapsed,
+   records:life051G.people.map(p=>({
+    key:p.key,
+    energy:p.energy,
+    distance:p.distance,
+    active:p.active,
+    resting:p.resting,
+    history:p.history.map(h=>({at:h.at,text:h.text}))
+   }))
+  };
+ }

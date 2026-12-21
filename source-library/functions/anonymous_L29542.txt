@@ -1,0 +1,2 @@
+p=>
+    p&&Math.hypot(p.x-h.x,p.z-h.z)<4.56

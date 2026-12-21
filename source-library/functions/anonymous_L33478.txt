@@ -1,0 +1,2 @@
+k=>
+        Math.abs(saved.start[k]-e.baseline[tribe][k])<.001

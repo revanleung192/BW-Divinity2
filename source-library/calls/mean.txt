@@ -1,0 +1,15 @@
+Function: mean
+File ID: mean
+Kind: FunctionDeclaration
+Lines: 19390-19392
+Parent: renderEmotions052
+Bytes: 90
+Parts: 1
+
+Direct call names:
+.reduce
+
+Possible callers by name:
+overviewFaith052C
+renderEmotions052
+uiOverview052A

@@ -1,0 +1,2 @@
+h=>
+    h.tribe===r.p.tribe&&h.residents.length<h.capacity

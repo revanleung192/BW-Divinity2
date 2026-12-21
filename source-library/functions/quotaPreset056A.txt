@@ -1,0 +1,7 @@
+function quotaPreset056A(n,ids){
+  const values=Array(7).fill(0);
+  ids.forEach((id,i)=>{
+    values[id]=Math.floor(n/ids.length)+(i<n%ids.length?1:0);
+  });
+  return values;
+}

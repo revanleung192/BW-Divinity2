@@ -1,0 +1,27 @@
+Function: updateSupply053A
+File ID: updateSupply053A
+Kind: FunctionDeclaration
+Lines: 26186-26241
+Parent: startDivinity
+Bytes: 1484
+Parts: 1
+
+Direct call names:
+.from
+.isFinite
+.min
+.tick
+.warn
+String
+acceptHandSupply053A
+assignSupply053A
+cancelSupply053A
+divinity100B04
+divinity100B05
+divinity100B06
+syncSupplySite053A
+trackHandSupply053A
+updateCarrier053A
+
+Possible callers by name:
+animate

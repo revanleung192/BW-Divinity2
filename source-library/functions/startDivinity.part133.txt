@@ -1,0 +1,180 @@
+.042,.064,"small");
+
+  const mouth=part(head,"brown",side*.301,-.185,1.018,.313,.019,.043,"small");
+  mouth.rotation.z=side*.08;
+
+  const arm=group(torso,side*.73,.63,0);
+  arms.push(arm);
+
+  const upper=part(arm,"skin",side*.10,-.32,.02,.225,.418,.225);
+  upper.rotation.z=side*.24;
+
+  const lower=part(arm,"light",side*.16,-.70,.10,.185,.363,.18);
+  lower.rotation.x=-.18;
+
+  part(arm,"belly",side*.175,-.985,.18,.216,.212,.20);
+
+  for(let j=-1;j<=1;j++){
+   const finger=part(arm,"cream",
+    side*(.17+j*.11),-1.12,.232,
+    .066,.158,.074,"small");
+
+   finger.rotation.z=side*j*.25;
+  }
+
+  const leg=group(root,side*.39,1.04,0);
+  legs.push(leg);
+
+  part(leg,"skin",0,-.236,-.012,.312,.43,.34);
+  part(leg,"light",side*.03,-.61,.008,.236,.392,.244);
+  part(leg,"belly",side*.025,-.887,.18,.323,.16,.439);
+
+  for(let j=-1;j<=1;j++){
+   part(leg,"cream",
+    side*.03+j*.148,-.929,.478,
+    .109,.092,.221,"small");
+  }
+
+  for(let j=0;j<4;j++){
+   part(head,"spot",
+    side*(.20+j*.15),.68-j*.046,-.06,
+    .057,.052,.062,"small");
+  }
+
+  for(let j=0;j<5;j++){
+   const y=.76-j*.26;
+   const x=side*(.57+.06*Math.sin(j));
+   part(torso,"spot",x,y,-.287,.068,.065,.072,"small");
+  }
+ }
+
+ for(let j=0;j<12;j++){
+  const x=((j%4)-1.5)*.26;
+  const y=.63-Math.floor(j/4)*.29;
+
+  part(torso,"spot",x,y,-.495,.063,.056,.062,"small");
+ }
+
+ const tail=buildFlatTail052E(T);
+tail.position.set(0,-.34,-.36);
+torso.add(tail);
+
+let phase=0,time=0;
+
+ function animate(dt,moving=false,resting=false){
+  dt=Math.min(.15,Math.max(0,dt));
+  time+=dt;
+  phase+=dt*(moving?6.4:1.1);
+
+  const stride=moving?Math.sin(phase):0;
+  const relax=resting?.22:0;
+
+  torso.position.y=1.43+
+   (moving?.055*Math.abs(Math.sin(phase)):.019*Math.sin(time*2.1))-relax*.55;
+
+  torso.rotation.x=.035+(resting?.12:0);
+  torso.rotation.z=stride*.045;
+  head.rotation.x=.025*Math.sin(time*1.8)+(resting?.17:0);
+  head.rotation.y=moving?.044*Math.sin(phase):.21*Math.sin(time*.95);
+  head.rotation.z=.035*Math.sin(time*1.3);
+
+  legs.forEach((leg,i)=>{
+   const s=i===0?1:-1;
+   leg.rotation.x=s*stride*.42-relax;
+  });
+
+  arms.forEach((arm,i)=>{
+   const s=i===0?1:-1;
+   arm.rotation.x=-s*stride*.39-.14-(resting?.24:0);
+   arm.rotation.z=-s*(.065+.025*Math.sin(time*2));
+  });
+
+  const blink=time%4.35;
+  const closing=blink<.16?Math.sin(blink/.16*Math.PI):0;
+
+  eyes.forEach(eye=>{
+   eye.scale.y=Math.max(.075,1-closing*.96-(resting?.24:0));
+  });
+
+  animateFlatTail052E(tail,time,moving,resting);
+
+ }
+
+ return {root,torso,head,eyes,arms,legs,tail,animate};
+}
+
+ const sacred052D={
+  ready:false,
+  error:"",
+  slotOwners:new Map(),
+  visits:new Map(),
+  guardian:null,
+  temple:null,
+  rate:.2,
+  clock:0,
+  routeWait:0
+ };
+
+ function manaRate052D(){
+  let faith=0;
+
+  for(const p of civ051.people){
+   if(p.tribe!==0||p.agent.health<=0)continue;
+   const r=emotion052.records.get(p);
+   if(!r||!Number.isFinite(r.values[7]))continue;
+   faith+=Math.max(0,Math.min(100,r.values[7]));
+  }
+
+  return Math.min(1.5,.20+faith*.0008);
+ }
+
+ function sacredSlots052D(){
+  const t=faith052C.temple;
+  if(!t)return [];
+
+  const result=[];
+
+  for(let i=0;i<8;i++){
+   const angle=i*Math.PI/4;
+
+   for(const radius of [4.7,5.4,6.1]){
+    const x=t.x+Math.sin(angle)*radius;
+    const z=t.z+Math.cos(angle)*radius;
+
+    if(!walkable051A(x,z,.48))continue;
+    if(insideFarm(x,z,.42))continue;
+
+    if(result.some(q=>Math.hypot(q.x-x,q.z-z)<1.75))continue;
+
+    result.push({index:i,x,z});
+    break;
+   }
+  }
+
+  return result;
+ }
+
+ function freeSlot052D(p,s){
+  if(sacred052D.slotOwners.has(s.index))return false;
+
+  for(const a of agents){
+   if(a===p.agent||a.grabbed046||a.sleeping051G3)continue;
+
+   if(Math.hypot(a.x-s.x,a.z-s.z)<1.05)return false;
+  }
+
+  return true;
+ }
+
+ function releaseVisit052D(r){
+  const visit=sacred052D.visits.get(r);
+  if(!visit)return;
+
+  sacred052D.visits.delete(r);
+
+  if(sacred052D.slotOwners.get(visit.slot.index)===r){
+   sacred052D.slotOwners.delete(visit.slot.index);
+  }
+
+  const p=r.p,a=p.agent;
+  const

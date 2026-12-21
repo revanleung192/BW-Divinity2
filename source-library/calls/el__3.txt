@@ -1,0 +1,20 @@
+Function: el
+File ID: el__3
+Kind: FunctionDeclaration
+Lines: 34732-34737
+Parent: overviewEconomy055C
+Bytes: 166
+Parts: 1
+
+Direct call names:
+.createElement
+
+Possible callers by name:
+btn__2
+fold
+human
+info__4
+overviewEconomy055C
+quotaOpen056A
+render
+wolf

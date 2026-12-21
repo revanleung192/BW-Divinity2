@@ -1,0 +1,13 @@
+Function: pop
+File ID: pop
+Kind: FunctionExpression
+Lines: 1828-1858
+Parent: startDivinity
+Bytes: 348
+Parts: 1
+
+Direct call names:
+.pop
+
+Possible callers by name:
+route051A

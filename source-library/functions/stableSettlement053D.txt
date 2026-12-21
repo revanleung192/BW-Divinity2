@@ -1,0 +1,8 @@
+function stableSettlement053D(x,z){
+  const n=Math.sin(
+   Math.round(x*100)*12.9898+
+   Math.round(z*100)*78.233
+  )*43758.5453;
+
+  return n-Math.floor(n);
+ }

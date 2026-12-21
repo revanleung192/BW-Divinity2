@@ -1,0 +1,4 @@
+(n,i)=>{
+   line(details,emotion052.icons[i]+" "+emotion052.labels[i],n.toFixed(1)+"%");
+   bar(details,n,emotion052.colors[i]);
+  }

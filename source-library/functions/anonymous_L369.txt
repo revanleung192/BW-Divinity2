@@ -1,0 +1,14 @@
+(name,i)=>{
+
+   const icon=
+    i<index?"✅":
+    i===index?"⏳":"⬜";
+
+   const cls=
+    i<index?"done":
+    i===index?"current":"";
+
+   return `<div class="loadStep ${cls}">
+    ${icon}　${name}
+   </div>`;
+  }

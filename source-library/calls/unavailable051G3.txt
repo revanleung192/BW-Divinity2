@@ -1,0 +1,17 @@
+Function: unavailable051G3
+File ID: unavailable051G3
+Kind: FunctionDeclaration
+Lines: 15568-15571
+Parent: startDivinity
+Bytes: 120
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:
+allocateHomes051G3
+householdReady054B
+residentAvailable053C
+showHome051G3
+updateHome051G3

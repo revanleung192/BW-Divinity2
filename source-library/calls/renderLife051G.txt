@@ -1,0 +1,54 @@
+Function: renderLife051G
+File ID: renderLife051G
+Kind: FunctionDeclaration
+Lines: 20221-20355
+Parent: startDivinity
+Bytes: 3589
+Parts: 1
+
+Direct call names:
+.appendChild
+.filter
+.find
+.forEach
+.from
+.get
+.map
+.padStart
+.replaceChildren
+String
+ensureNav052A
+homeRecord051G3
+lifeEntries051G
+overviewExpansion053
+overviewFaith052C
+overviewSacred052D
+personalPanelFaith052C
+renderOriginalLife052A
+subset
+uiEmotion052A
+uiFold052A
+uiLine052A
+uiMemories052A
+uiMeter052A
+uiNode052A
+uiOverview052A
+uiSection052A
+
+Possible callers by name:
+anonymous_L14073
+anonymous_L20061
+anonymous_L20122
+anonymous_L20127
+anonymous_L20164
+anonymous_L20803
+anonymous_L20829
+anonymous_L20918
+anonymous_L20923
+anonymous_L24247
+anonymous_L26267
+anonymous_L26288
+move
+restoreLife051G
+toggleLife051G
+updateLife051G

@@ -1,0 +1,3 @@
+(a,b)=>
+    Number(b.job===7)-Number(a.job===7)||
+    b.count-a.count||a.job-b.job

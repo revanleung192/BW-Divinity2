@@ -1,0 +1,16 @@
+Function: modelHeight049A
+File ID: modelHeight049A
+Kind: FunctionDeclaration
+Lines: 8132-8137
+Parent: startDivinity
+Bytes: 218
+Parts: 1
+
+Direct call names:
+.isFinite
+.setFromObject
+.updateWorldMatrix
+
+Possible callers by name:
+anonymous_L8141
+calibrateAnimal049A

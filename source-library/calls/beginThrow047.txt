@@ -1,0 +1,24 @@
+Function: beginThrow047
+File ID: beginThrow047
+Kind: FunctionDeclaration
+Lines: 6322-6372
+Parent: startDivinity
+Bytes: 1111
+Parts: 1
+
+Direct call names:
+.atan2
+.clone
+.hasPointerCapture
+.releasePointerCapture
+.round
+emotionLaunch052
+hidePanel047
+launchVector047
+notify
+prepareHeld047
+resetMeasure047
+strength047
+
+Possible callers by name:
+anonymous_L6631

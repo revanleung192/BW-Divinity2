@@ -1,0 +1,16 @@
+Function: restoreExpansion053
+File ID: restoreExpansion053
+Kind: FunctionDeclaration
+Lines: 24314-24347
+Parent: startDivinity
+Bytes: 754
+Parts: 1
+
+Direct call names:
+.atan2
+clearMarker053
+validateExpansion053
+villageCenter053
+
+Possible callers by name:
+nativeRestore100B05

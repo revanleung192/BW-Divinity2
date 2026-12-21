@@ -1,0 +1,10 @@
+e=>{
+    e.stopPropagation();
+    try{
+     const core=divinity100B04();
+     const old=core.readB05();
+     core.writeB05({reserve:n,paused:old.paused});
+     core.refreshB05();
+     refresh();
+    }catch(err){console.warn('DIVINITY B06 reserve',err)}
+   }

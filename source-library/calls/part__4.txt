@@ -1,0 +1,19 @@
+Function: part
+File ID: part__4
+Kind: FunctionDeclaration
+Lines: 26915-26923
+Parent: makeFactory057
+Bytes: 225
+Parts: 1
+
+Direct call names:
+.add
+.set
+material
+
+Possible callers by name:
+box__3
+buildGecko052D
+createLogModel051B
+makeFactory057
+makeSpecial051C

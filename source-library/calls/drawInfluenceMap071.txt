@@ -1,0 +1,23 @@
+Function: drawInfluenceMap071
+File ID: drawInfluenceMap071
+Kind: FunctionDeclaration
+Lines: 3499-3519
+Parent: startDivinity
+Bytes: 520
+Parts: 1
+
+Direct call names:
+.beginPath
+.closePath
+.cos
+.fill
+.lineTo
+.moveTo
+.restore
+.save
+.sin
+.stroke
+center070
+
+Possible callers by name:
+drawMap

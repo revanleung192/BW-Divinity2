@@ -1,0 +1,16 @@
+Function: farmMiracle
+File ID: farmMiracle
+Kind: FunctionDeclaration
+Lines: 4028-4045
+Parent: startDivinity
+Bytes: 389
+Parts: 1
+
+Direct call names:
+.max
+.min
+dist
+refreshFarm
+
+Possible callers by name:
+cast

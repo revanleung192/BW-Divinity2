@@ -1,0 +1,14 @@
+Function: cancelFaith052C
+File ID: cancelFaith052C
+Kind: FunctionDeclaration
+Lines: 21311-21315
+Parent: startDivinity
+Bytes: 103
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+completeFaith052C
+releaseVisit052D
+updateFaith052C

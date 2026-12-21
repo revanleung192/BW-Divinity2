@@ -1,0 +1,18 @@
+Function: indexTimber051G1
+File ID: indexTimber051G1
+Kind: FunctionDeclaration
+Lines: 14251-14272
+Parent: startDivinity
+Bytes: 623
+Parts: 1
+
+Direct call names:
+.get
+.getMatrixAt
+.isFinite
+.push
+.round
+.set
+
+Possible callers by name:
+treeParts051G1

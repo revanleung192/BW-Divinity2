@@ -1,0 +1,22 @@
+Function: recordFaith052C
+File ID: recordFaith052C
+Kind: FunctionDeclaration
+Lines: 21230-21249
+Parent: startDivinity
+Bytes: 339
+Parts: 1
+
+Direct call names:
+.get
+.set
+
+Possible callers by name:
+adultPromote056B
+anonymous_L21533
+anonymous_L21612
+anonymous_L21673
+personalPanelFaith052C
+startDivinity
+tryVisit052D
+updateFaith052C
+updateVisit052D

@@ -1,0 +1,15 @@
+function add(parent,shape,color,x,y,z,sx,sy,sz){
+   const m=new THREE.Mesh(
+    w.geometry[shape],materialChild054E(color)
+   );
+
+   m.position.set(x,y,z);
+   m.scale.set(sx,sy,sz);
+   m.castShadow=true;
+   m.receiveShadow=true;
+   m.raycast=()=>{};
+   m.userData.familyMember054E=true;
+   parent.add(m);
+
+   return m;
+  }

@@ -1,0 +1,16 @@
+Function: validateSacred052D
+File ID: validateSacred052D
+Kind: FunctionDeclaration
+Lines: 22770-22789
+Parent: startDivinity
+Bytes: 530
+Parts: 1
+
+Direct call names:
+.abs
+.isFinite
+Error
+
+Possible callers by name:
+restoreSacred052D
+validateFaith052C

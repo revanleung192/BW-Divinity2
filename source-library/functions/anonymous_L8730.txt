@@ -1,0 +1,3 @@
+o=>{
+    if(o.isMesh&&o.material)o.material.dispose();
+   }

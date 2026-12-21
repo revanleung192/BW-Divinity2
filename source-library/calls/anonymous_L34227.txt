@@ -1,0 +1,14 @@
+Function: anonymous_L34227
+File ID: anonymous_L34227
+Kind: ArrowFunctionExpression
+Lines: 34227-34228
+Parent: quotaOpen056A
+Bytes: 69
+Parts: 1
+
+Direct call names:
+install
+quotaPeople056A
+quotaPreset056A
+
+Possible callers by name:

@@ -1,0 +1,5 @@
+function timberSize051G1(o){
+  return Math.max(.65,Math.min(1.6,
+   (Number.isFinite(o.r)?o.r:1.28)/1.28
+  ));
+ }

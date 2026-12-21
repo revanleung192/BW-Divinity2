@@ -1,0 +1,38 @@
+function validateHome051G3(data){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.people)||data.people.length>10000){
+   throw Error("住宅存檔格式無效。");
+  }
+
+  const keys=new Set();
+  const occupancy=new Map();
+
+  for(const r of data.people){
+   if(!r||typeof r.key!=="string"||
+      r.key.length>120||keys.has(r.key)||
+      typeof r.inside!=="boolean"||
+      r.home!==null&&(
+       typeof r.home!=="string"||
+       r.home.length>60||
+       !/^-?\d+:-?\d+$/.test(r.home)
+      )){
+    throw Error("村民住宅分配資料無效。");
+   }
+
+   if(r.inside&&!r.home){
+    throw Error("睡眠村民缺少住宅紀錄。");
+   }
+
+   keys.add(r.key);
+
+   if(r.home){
+    const n=(occupancy.get(r.home)||0)+1;
+    if(n>4)throw Error("住宅入住人數超出容量。");
+    occupancy.set(r.home,n);
+   }
+  }
+
+  return true;
+ }

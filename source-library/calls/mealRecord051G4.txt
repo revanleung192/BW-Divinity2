@@ -1,0 +1,24 @@
+Function: mealRecord051G4
+File ID: mealRecord051G4
+Kind: FunctionDeclaration
+Lines: 16285-16287
+Parent: startDivinity
+Bytes: 67
+Parts: 1
+
+Direct call names:
+.get
+
+Possible callers by name:
+anonymous_L14119
+anonymous_L17008
+anonymous_L17093
+anonymous_L17129
+eligibleFaith052C
+mealBusy051G4
+reactionAllowed052A
+renderMeals051G4
+simulatePerson051
+updateEquipment051B
+updateHome051G3
+villagePose051G6

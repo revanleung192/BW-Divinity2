@@ -1,0 +1,12 @@
+Function: anonymous_L27649
+File ID: anonymous_L27649
+Kind: ArrowFunctionExpression
+Lines: 27649-27649
+Parent: centerVillage059
+Bytes: 48
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:

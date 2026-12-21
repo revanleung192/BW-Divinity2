@@ -1,0 +1,19 @@
+Function: registerHomes051G3
+File ID: registerHomes051G3
+Kind: FunctionDeclaration
+Lines: 15481-15531
+Parent: startDivinity
+Bytes: 1191
+Parts: 1
+
+Direct call names:
+.filter
+.isFinite
+.map
+.push
+.slice
+.traverse
+homeKey051G3
+
+Possible callers by name:
+startDivinity

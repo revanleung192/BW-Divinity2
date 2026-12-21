@@ -1,0 +1,12 @@
+Function: rank
+File ID: rank
+Kind: ArrowFunctionExpression
+Lines: 31052-31052
+Parent: anonymous_L31051
+Bytes: 33
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+anonymous_L31051

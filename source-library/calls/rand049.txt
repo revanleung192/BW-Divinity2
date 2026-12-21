@@ -1,0 +1,16 @@
+Function: rand049
+File ID: rand049
+Kind: FunctionDeclaration
+Lines: 7568-7571
+Parent: startDivinity
+Bytes: 121
+Parts: 1
+
+Direct call names:
+.imul
+
+Possible callers by name:
+decideWild049
+scareWild049
+spawn049
+updateWildAgent049

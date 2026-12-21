@@ -1,0 +1,12 @@
+Function: anonymous_L7668
+File ID: anonymous_L7668
+Kind: ArrowFunctionExpression
+Lines: 7668-7670
+Parent: spawn049
+Bytes: 90
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

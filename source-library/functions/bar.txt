@@ -1,0 +1,11 @@
+function bar(parent,n,color){
+   const track=document.createElement("div");
+   track.style.cssText="height:6px;background:#071b14;border-radius:8px;overflow:hidden;margin:6px 0 10px";
+
+   const fill=document.createElement("div");
+   fill.style.cssText="height:100%;width:"+
+    Math.max(0,Math.min(100,n))+"%;background:"+color;
+
+   track.appendChild(fill);
+   parent.appendChild(track);
+  }

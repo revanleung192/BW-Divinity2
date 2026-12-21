@@ -1,0 +1,21 @@
+Function: diningPoint051G4
+File ID: diningPoint051G4
+Kind: FunctionDeclaration
+Lines: 16518-16555
+Parent: startDivinity
+Bytes: 969
+Parts: 1
+
+Direct call names:
+.chooseB06
+.from
+.push
+.some
+.values
+divinity100B05
+inStore051D
+insideFarm
+walkable051A
+
+Possible callers by name:
+issueMeal051G4

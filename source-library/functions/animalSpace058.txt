@@ -1,0 +1,16 @@
+function animalSpace058(r,a,x,z){
+ if(Math.abs(x)>4.25-a.radius||Math.abs(z)>3.15-a.radius)
+  return false;
+ if(x>.68&&z<-.48)return false;
+ if(x<-1.7&&z<-1.55)return false;
+ const wx=r.x+x,wz=r.z+z;
+ if(!walkable051A(wx,wz,.24))return false;
+ if(Math.abs(r.ground(x,z)-r.ground(a.x,a.z))>.35)return false;
+ if(agents.some(p=>!p.grabbed046&&!p.sleeping051G3&&
+   Math.hypot(p.x-wx,p.z-wz)<a.radius+.23))return false;
+ for(const b of r.animals){
+  if(b===a)continue;
+  if(Math.hypot(b.x-x,b.z-z)<a.radius+b.radius+.08)return false;
+ }
+ return true;
+}

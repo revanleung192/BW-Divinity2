@@ -1,0 +1,16 @@
+Function: normalizeResources075
+File ID: normalizeResources075
+Kind: FunctionDeclaration
+Lines: 13208-13221
+Parent: startDivinity
+Bytes: 331
+Parts: 1
+
+Direct call names:
+.isArray
+.test
+
+Possible callers by name:
+nativeRestore100B05
+restoreIndustry051C
+updateIndustry051C

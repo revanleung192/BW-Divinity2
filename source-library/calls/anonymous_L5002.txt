@@ -1,0 +1,12 @@
+Function: anonymous_L5002
+File ID: anonymous_L5002
+Kind: ArrowFunctionExpression
+Lines: 5002-5002
+Parent: updateHUD
+Bytes: 41
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

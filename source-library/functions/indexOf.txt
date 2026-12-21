@@ -1,0 +1,7 @@
+function indexOf(x,z){
+
+ const ix=clamp(Math.round(x)+HW,0,W);
+ const iz=clamp(Math.round(z)+HH,0,H);
+
+ return ix+iz*GW;
+}

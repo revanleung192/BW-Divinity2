@@ -1,0 +1,30 @@
+Function: uiMemories052A
+File ID: uiMemories052A
+Kind: FunctionDeclaration
+Lines: 20779-20948
+Parent: startDivinity
+Bytes: 4124
+Parts: 2
+
+Direct call names:
+.append
+.appendChild
+.ceil
+.filter
+.floor
+.from
+.join
+.map
+.max
+.min
+.padStart
+.slice
+String
+originalMemories052B
+uiButton052A
+uiLine052A
+uiNode052A
+witnessRecord052B
+
+Possible callers by name:
+renderLife051G

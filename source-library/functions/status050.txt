@@ -1,0 +1,5 @@
+function status050(text,error=false){
+  const el=el050("mStatus050");
+  el.textContent=text;
+  el.style.color=error?"#ffb5a8":"#b5d9d1";
+ }

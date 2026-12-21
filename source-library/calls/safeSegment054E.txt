@@ -1,0 +1,19 @@
+Function: safeSegment054E
+File ID: safeSegment054E
+Kind: FunctionDeclaration
+Lines: 31928-31947
+Parent: startDivinity
+Bytes: 391
+Parts: 1
+
+Direct call names:
+.abs
+.ceil
+.hypot
+.max
+childSafe054E
+terrain
+
+Possible callers by name:
+childTarget054E
+updateChild054E

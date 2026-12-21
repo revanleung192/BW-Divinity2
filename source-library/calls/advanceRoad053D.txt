@@ -1,0 +1,25 @@
+Function: advanceRoad053D
+File ID: advanceRoad053D
+Kind: FunctionDeclaration
+Lines: 29956-30044
+Parent: startDivinity
+Bytes: 1748
+Parts: 1
+
+Direct call names:
+.abs
+.add
+.get
+.has
+.hypot
+.min
+.push
+.reverse
+.set
+.splice
+buildRibbon053D
+roadEdge053D
+terrain
+
+Possible callers by name:
+updateSettlement053D

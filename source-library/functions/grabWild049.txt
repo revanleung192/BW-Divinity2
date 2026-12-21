@@ -1,0 +1,24 @@
+function grabWild049(item,e){
+  const a=item.animal;
+  if(!a||a.held||a.air)return false;
+
+  const h={
+   ...item,proxy:a.g,
+   original:a.g.position.clone(),
+   originalRotation049:a.g.rotation.clone(),
+   originalY:a.g.position.y,
+   parts:[]
+  };
+
+  a.held=true;
+  a.air=false;
+  a.speed=0;
+  a.mode="held";
+
+  grab046.held=h;
+  grab046.pointerId=e.pointerId;
+  canvas.setPointerCapture(e.pointerId);
+  handPress=.35;
+  notify(a.def.icon+" 已拿起"+a.def.name);
+  return true;
+ }

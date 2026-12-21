@@ -1,0 +1,11 @@
+Function: anonymous_L29417
+File ID: anonymous_L29417
+Kind: ArrowFunctionExpression
+Lines: 29417-29418
+Parent: updatePermanentSmoke053C
+Bytes: 29
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

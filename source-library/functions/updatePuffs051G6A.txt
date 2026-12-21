@@ -1,0 +1,35 @@
+function updatePuffs051G6A(e,t){
+  const origin=e.origin;
+  const far=camera.position.distanceToSquared(origin)>110*110;
+
+  for(const item of e.smoke){
+   const m=item.m;
+
+   if(e.intensity<.015||far){
+    m.visible=false;
+    continue;
+   }
+
+   const f=(t*.176+item.phase)%1;
+   const wind=.49+.17*Math.sin(t*.23+e.phase);
+   const size=.085+.465*f;
+
+   m.visible=true;
+
+   m.position.set(
+    origin.x+wind*f*f+.105*Math.sin(f*5.7+item.seed)*f,
+    origin.y+.07+f*3.2,
+    origin.z+.18*Math.cos(t*.31+item.seed)*f+.22*f*f
+   );
+
+   m.scale.set(size*1.15,size*.88,size);
+
+   m.rotation.x=f*1.15+item.seed;
+   m.rotation.y=t*.175+item.seed;
+
+   m.material.opacity=
+    .53*e.intensity*
+    Math.min(1,f*10)*
+    Math.pow(1-f,.82);
+  }
+ }

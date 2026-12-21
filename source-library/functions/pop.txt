@@ -1,0 +1,31 @@
+(){
+
+  const a=this.data;
+  const result=a[0];
+  const last=a.pop();
+
+  if(a.length){
+
+   let i=0;
+
+   while(true){
+
+    let child=i*2+1;
+
+    if(child>=a.length)break;
+
+    if(child+1<a.length&&
+    a[child+1].f<a[child].f)child++;
+
+    if(a[child].f>=last.f)break;
+
+    a[i]=a[child];
+
+    i=child;
+   }
+
+   a[i]=last;
+  }
+
+  return result.id;
+ }

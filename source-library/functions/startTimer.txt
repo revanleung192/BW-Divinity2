@@ -1,0 +1,24 @@
+function startTimer(){
+  stopTimer();
+  try{
+   if(typeof Worker==="undefined")throw Error("Worker unavailable");
+   const code="let pending=false;onmessage=()=>{pending=false};setInterval(()=>{if(!pending){pending=true;postMessage(1)}},200);";
+   bg.url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
+   const worker=new Worker(bg.url);
+   bg.worker=worker;
+   worker.onmessage=()=>{
+    if(bg.worker!==worker)return;
+    try{pulse()}finally{
+     if(bg.worker===worker)worker.postMessage(1);
+    }
+   };
+   worker.onerror=e=>{
+    if(bg.worker!==worker)return;
+    console.warn("DIVINITY 096 HF1 Worker fallback",e.message);
+    fallback();
+   };
+  }catch(e){
+   console.warn("DIVINITY 096 HF1 timer fallback",e);
+   fallback();
+  }
+ }

@@ -1,0 +1,16 @@
+Function: resetVillage062A
+File ID: resetVillage062A
+Kind: FunctionDeclaration
+Lines: 28520-28536
+Parent: startDivinity
+Bytes: 532
+Parts: 1
+
+Direct call names:
+.clear
+.dispose
+.remove
+.values
+
+Possible callers by name:
+reset061

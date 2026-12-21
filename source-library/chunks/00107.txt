@@ -1,0 +1,181 @@
+scene.add(leisureRoot051G5);
+
+ const bubbleTextures051G5=[];
+
+ function bubbleTexture051G5(frame){
+  if(bubbleTextures051G5[frame])return bubbleTextures051G5[frame];
+
+  const el=document.createElement("canvas");
+  el.width=160;el.height=105;
+  const context=el.getContext("2d");
+  context.fillStyle="#fff9e9";
+  context.beginPath();
+  if(context.roundRect){
+   context.roundRect(8,8,144,69,25);
+  }else{
+   context.rect(8,8,144,69);
+  }
+  context.fill();
+  context.beginPath();
+  context.moveTo(60,70);
+  context.lineTo(77,97);
+  context.lineTo(91,68);
+  context.closePath();context.fill();
+
+  for(let i=0;i<3;i++){
+   context.fillStyle=i===frame?"#47764d":"#91a595";
+   context.beginPath();
+   context.arc(47+i*33,43,i===frame?9:6,0,Math.PI*2);
+   context.fill();
+  }
+
+  const texture=new THREE.CanvasTexture(el);
+
+  if(THREE.SRGBColorSpace)texture.colorSpace=THREE.SRGBColorSpace;
+  texture.needsUpdate=true;
+  bubbleTextures051G5[frame]=texture;
+
+  return texture;
+ }
+
+ function makeBubble051G5(){
+  const material=new THREE.SpriteMaterial({
+   map:bubbleTexture051G5(0),
+   transparent:true,
+   opacity:.9,
+   depthWrite:false,
+   depthTest:true
+  });
+  const sprite=new THREE.Sprite(material);
+  sprite.scale.set(.95,.62,1);
+  leisureRoot051G5.add(sprite);
+  return sprite;
+ }
+
+ function disposeBubble051G5(r){
+  const b=r.bubble;
+  if(!b)return;
+
+  if(b.parent)b.parent.remove(b);
+  b.material.dispose();
+  r.bubble=null;
+ }
+
+ function showBubble051G5(r,visible,t){
+  if(!visible){
+   if(r.bubble)r.bubble.visible=false;
+   return;
+  }
+
+  const a=r.p.agent;
+  if(!r.bubble)r.bubble=makeBubble051G5();
+
+  const b=r.bubble;
+  const height=Number.isFinite(r.p.height)?r.p.height:1.2;
+
+  b.position.set(
+   a.x,
+   terrain(a.x,a.z)+height+.73+.035*Math.sin(t*4),
+   a.z
+  );
+
+  const far=typeof camera!=="undefined"&&camera?.position?
+   camera.position.distanceTo(b.position)>74:false;
+
+  b.visible=!far&&a.g.visible&&!a.grabbed046&&!a.recovering047;
+
+  const texture=bubbleTexture051G5(Math.floor(t*3)%3);
+
+  if(b.material.map!==texture){
+   b.material.map=texture;
+   b.material.needsUpdate=true;
+  }
+ }
+
+ function bondKey051G5(a,b){
+  return a<b?a+":"+b:b+":"+a;
+ }
+
+ function score051G5(a,b){
+  return leisure051G5.bonds.get(bondKey051G5(a,b))?.value||0;
+ }
+
+ function relation051G5(n){
+  return n>=85?"親密好友":
+   n>=60?"好朋友":
+   n>=35?"朋友":
+   n>=15?"相識":
+   n>0?"見過面":"陌生人";
+ }
+
+ function socialText051G5(n){
+  return n>=80?"社交充足":
+   n>=60?"滿足":
+   n>=40?"普通":
+   n>=20?"希望有人陪伴":"孤單";
+ }
+
+ function newLeisure051G5(p,i){
+  return {
+   p,
+   id:p.id,
+   tribe:p.tribe,
+   trait:(i*5+Math.floor(i/3)+2)%6,
+   social:55+(i*13)%29,
+   chats:0,
+   walks:0,
+   rests:0,
+   mode:"idle",
+   session:null,
+   target:null,
+   tree:null,
+   path:[],
+   clock:0,
+   retry:(i*7)%5,
+   blocked:0,
+   duration:0,
+   bubble:null,
+   baseTilt:null,
+   last:"尚未進行休閒活動"
+  };
+ }
+
+ function syncLeisure051G5(){
+  const records=new Map(),byId=new Map(),byAgent=new Map();
+
+  civ051.people.forEach((p,i)=>{
+   const old=leisure051G5.records.get(p);
+   const r=old&&old.tribe===p.tribe?old:newLeisure051G5(p,i);
+
+   records.set(p,r);
+   byId.set(p.id,r);
+   byAgent.set(p.agent,r);
+  });
+
+  leisure051G5.records=records;
+  leisure051G5.byId=byId;
+  leisure051G5.byAgent=byAgent;
+  leisure051G5.ready=true;
+ }
+
+ function leisureHours051G5(h){
+  return h>=17&&h<18||h>=19&&h<20.5;
+ }
+
+ function statusLeisure051G5(r){
+  if(!r)return "";
+
+  switch(r.mode){
+case "templeWalk052D":return "前往神殿朝拜";
+case "templePray052D":return "在神殿前朝拜";
+
+
+   case "meet":return "前往與村民交談";
+   case "wait":return "等待聊天同伴";
+   case "chat":return "與村民聊天";
+   case "walk":return "在村莊附近散步";
+   case "arrive":return "散步後短暫停留";
+   case "tree":return "前往樹下乘涼";
+   case "shade":return "在樹下休息";
+   case "rest":return "放鬆及休息";
+   default:return ""

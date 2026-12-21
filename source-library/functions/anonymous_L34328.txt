@@ -1,0 +1,9 @@
+()=>{
+    if(!dlg.isConnected||e!==getEconomy055C()||
+      typeof memory050!=="undefined"&&memory050?.open){
+      clearInterval(tick);
+      if(dlg.isConnected)dlg.remove();
+      return;
+    }
+    render();
+  }

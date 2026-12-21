@@ -1,0 +1,59 @@
+function beginPregnancy054E(r,day){
+  const w=lifeWorld054E();
+
+  if(r.status!==2||!Number.isInteger(r.family))return;
+  if(day-r.since<3)return;
+
+  if(w.children.length+w.pregnancies.length>=128)return;
+  if(w.pregnancies.some(p=>p.family===r.family))return;
+  if(w.children.filter(c=>c.family===r.family).length+adultState056B().members.filter(p=>p.origin056B.family===r.family).length>=2)return;
+
+  const previous=w.lastBirth.get(r.family);
+
+  if(previous!==undefined&&day-previous<15)return;
+
+  const parents=familyParents054E(r);
+  if(!parents)return;
+
+  const {mother,father,tribe}=parents;
+
+  const m=lifeRecord054B(mother);
+  const f=lifeRecord054B(father);
+
+  const age=currentAge054B(m);
+
+  if(age<18||age>44||currentAge054B(f)<18||
+     r.friendship<75)return;
+
+  if(mother.hunger<40||father.hunger<40||
+     mother.energy<30||father.energy<30)return;
+
+  if(mother.agent?.health<=0||father.agent?.health<=0)return;
+
+  const h=household054E(mother,father);
+
+  if(!h||availableBed054E(h)<1)return;
+
+  const chance=seedLife054B(
+   r.family*104729+day,71
+  );
+
+  if(chance>.16)return;
+
+  w.pregnancies.push({
+   family:r.family,
+   tribe,
+   mother:mother.id,
+   father:father.id,
+   start:day,
+   due:day+8,
+   home:h.key
+  });
+
+  recordNewLife054E(
+   tribe,
+   "🤰 "+lifeName054B(mother)+" 與 "+
+   lifeName054B(father)+" 的家庭正在迎接新生命。",
+   [mother,father]
+  );
+ }

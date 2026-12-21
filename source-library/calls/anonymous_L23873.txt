@@ -1,0 +1,12 @@
+Function: anonymous_L23873
+File ID: anonymous_L23873
+Kind: ArrowFunctionExpression
+Lines: 23873-23875
+Parent: drawQueue
+Bytes: 46
+Parts: 1
+
+Direct call names:
+drawQueue
+
+Possible callers by name:

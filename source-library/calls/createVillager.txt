@@ -1,0 +1,25 @@
+Function: createVillager
+File ID: createVillager
+Kind: FunctionDeclaration
+Lines: 2706-2730
+Parent: startDivinity
+Bytes: 788
+Parts: 1
+
+Direct call names:
+.assign
+.cos
+.human
+.remove
+.sin
+.some
+cellX
+cellZ
+group
+makeAgent
+nearestCell
+rnd
+
+Possible callers by name:
+adultCreate056B
+startDivinity

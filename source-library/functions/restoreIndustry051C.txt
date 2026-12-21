@@ -1,0 +1,48 @@
+function restoreIndustry051C(data){
+ wfIndustrySites=new WeakMap();wfIndustryFailures=new WeakMap();
+  validateIndustry051C(data);
+
+  for(const t of industry051C.workers.values()){
+   disposeFishing051C(t);
+  }
+
+  industry051C.workers.clear();
+  industry051C.claims.clear();
+  industry051C.scan=0;
+
+  industry051C.reserves=[0,0];
+
+  for(const k of ["mined","caught","stoneDelivered","fishDelivered"]){
+   industry051C[k]=data?.[k]?.slice()||[0,0];
+  }
+
+  for(let i=looseCrops046.length-1;i>=0;i--){
+   const item=looseCrops046[i];
+   if(!item.resource051C)continue;
+
+   if(item.g.parent)item.g.parent.remove(item.g);
+   item.g.traverse(o=>{
+    if(o.isMesh&&o.material)o.material.dispose();
+   });
+   looseCrops046.splice(i,1);
+  }
+
+  if(data){
+   for(const s of data.resources){
+ if(s.kind!=="fish")continue;
+    const item=makeSpecial051C(s.kind,s.x,s.z);
+    item.g.rotation.y=s.rotation;
+   }
+  }
+
+  for(const p of civ051.people){
+   if(p.job===2||p.job===3){
+    p.agent.g.rotation.x=0;
+    p.agent.g.rotation.z=0;
+   }
+  }
+
+  industry051C.mined=[0,0];
+ industry051C.stoneDelivered=[0,0];
+ normalizeResources075();
+ }

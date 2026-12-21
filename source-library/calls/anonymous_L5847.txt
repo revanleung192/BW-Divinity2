@@ -1,0 +1,15 @@
+Function: anonymous_L5847
+File ID: anonymous_L5847
+Kind: ArrowFunctionExpression
+Lines: 5847-5856
+Parent: startDivinity
+Bytes: 220
+Parts: 1
+
+Direct call names:
+.preventDefault
+.stopImmediatePropagation
+.test
+endGrab046
+
+Possible callers by name:

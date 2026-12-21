@@ -1,0 +1,13 @@
+Function: hideTakenCrops046
+File ID: hideTakenCrops046
+Kind: FunctionDeclaration
+Lines: 5952-5960
+Parent: startDivinity
+Bytes: 260
+Parts: 1
+
+Direct call names:
+.setMatrixAt
+
+Possible callers by name:
+refreshFarm

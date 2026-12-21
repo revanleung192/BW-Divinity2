@@ -1,0 +1,14 @@
+Function: householdReady054B
+File ID: householdReady054B
+Kind: FunctionDeclaration
+Lines: 31024-31033
+Parent: startDivinity
+Bytes: 280
+Parts: 1
+
+Direct call names:
+hasTask051G3
+unavailable051G3
+
+Possible callers by name:
+joinHousehold054B

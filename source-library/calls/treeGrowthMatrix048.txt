@@ -1,0 +1,16 @@
+Function: treeGrowthMatrix048
+File ID: treeGrowthMatrix048
+Kind: FunctionDeclaration
+Lines: 6996-7004
+Parent: startDivinity
+Bytes: 270
+Parts: 1
+
+Direct call names:
+.compose
+.decompose
+.multiplyScalar
+
+Possible callers by name:
+attemptSeed048
+growTrees048

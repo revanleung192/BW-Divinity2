@@ -1,0 +1,12 @@
+function assignBatch093(tribe,kind,site){
+ if(kind!=="wood"||!site)return 0;
+ let pending=0;
+ for(const j of supply053A.jobs.values()){
+  if(j.tribe===tribe&&j.kind===kind&&!j.loaded)
+   pending+=cargo093(j);
+ }
+ const stock=Math.floor(Number(civ051.stocks[tribe][kind])||0);
+ const missing=expansion053.types.house[kind]-site[kind]-
+  reservedSupply053A(tribe,kind);
+ return Math.max(0,Math.min(3,stock-pending,Math.floor(missing)));
+}

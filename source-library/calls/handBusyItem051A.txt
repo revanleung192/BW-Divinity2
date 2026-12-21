@@ -1,0 +1,19 @@
+Function: handBusyItem051A
+File ID: handBusyItem051A
+Kind: FunctionDeclaration
+Lines: 11000-11008
+Parent: startDivinity
+Bytes: 192
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+acceptHandSupply053A
+anonymous_L11201
+deliver051A
+deliverSpecial051C
+deliverWood051B
+manualDelivery051D
+scanDelivery051A
+updateWorker051A

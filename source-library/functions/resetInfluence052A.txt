@@ -1,0 +1,20 @@
+function resetInfluence052A(){
+  influence052A.time=0;
+  influence052A.hover=null;
+  influence052A.dwell=0;
+  influence052A.reacted=false;
+  influence052A.cooldown.clear();
+  influence052A.gifts=new WeakMap();
+  influence052A.page=0;
+  influence052A.error="";
+  influence052A.selectedId=null;
+
+  for(const p of civ051.people){
+   p.agent.reaction052A=null;
+  }
+
+  for(const entry of influence052A.icons.values()){
+   entry.sprite.visible=false;
+   entry.until=0;
+  }
+ }

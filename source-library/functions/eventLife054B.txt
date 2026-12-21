@@ -1,0 +1,26 @@
+function eventLife054B(tribe,message,people=[],announce=false){
+  const g=getGeneration054B();
+
+  const event={
+   day:g.day,
+   tribe,
+   message:String(message).slice(0,240)
+  };
+
+  g.history.push(event);
+
+  if(g.history.length>180)g.history.shift();
+
+  for(const p of people){
+   const life=lifeRecord054B(p);
+
+   if(life){
+    life.events.push({...event});
+    if(life.events.length>32)life.events.shift();
+   }
+  }
+
+  if(tribe===0&&announce){
+   try{notify(message)}catch(e){}
+  }
+ }

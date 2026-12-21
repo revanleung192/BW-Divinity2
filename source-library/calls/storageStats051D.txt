@@ -1,0 +1,17 @@
+Function: storageStats051D
+File ID: storageStats051D
+Kind: FunctionDeclaration
+Lines: 10834-10883
+Parent: startDivinity
+Bytes: 1841
+Parts: 1
+
+Direct call names:
+.floor
+.max
+.round
+food051
+normalizeFish051D
+
+Possible callers by name:
+renderOwnCivilization051A

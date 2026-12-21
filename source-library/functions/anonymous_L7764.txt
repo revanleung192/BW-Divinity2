@@ -1,0 +1,8 @@
+e=>{
+  if(e.code!=="F8"||e.repeat)return;
+  e.preventDefault();
+  if(ecoPanel072.style.display==="none"){
+   renderEco072();
+   ecoPanel072.style.display="block";
+  }else ecoPanel072.style.display="none";
+ }

@@ -1,0 +1,106 @@
+function createPermanent053C(record){
+  const tribe=record.tribe;
+  const village=villages[tribe];
+  const key=homeKey051G3(record.x,record.z);
+
+  if(home051G3.houses.some(h=>h.key===key)){
+   throw Error("住宅座標已經登記："+key);
+  }
+
+  if(!village||!Number.isFinite(village.color)){
+   throw Error("無法識別住宅所屬文明。");
+  }
+
+  const beforeRaw=house.registered051G3.length;
+  const beforeObstacle=obstacles.length;
+
+  const entry={
+   raw:null,h:null,obstacle:null,effect:null
+  };
+
+  try{
+   house(record.x,record.z,record.angle,village.color);
+
+   if(house.registered051G3.length!==beforeRaw+1){
+    throw Error("原有住宅生成函式沒有正常登記。");
+   }
+
+   const raw=house.registered051G3[beforeRaw];
+
+   entry.raw=raw;
+
+   const obstacle=obstacles.slice(beforeObstacle).find(o=>
+    o.type==="house"&&o.object===raw.g
+   );
+
+   if(!obstacle)throw Error("找不到新住宅永久碰撞。");
+
+   entry.obstacle=obstacle;
+
+   const windows=[];
+
+   raw.g.traverse(m=>{
+    if(!m.isMesh||!m.material||
+       Array.isArray(m.material)||!m.material.color)return;
+
+    if(Math.abs(Math.abs(m.position.x)-.85)>.02||
+       Math.abs(m.position.y-1.09)>.02||
+       Math.abs(m.position.z-1.15)>.02)return;
+
+    const mat=m.material.clone();
+    m.material=mat;
+
+    windows.push({
+     material:mat,
+     original:mat.color.clone(),
+     emissive:mat.emissive?.clone()||null,
+     intensity:Number.isFinite(mat.emissiveIntensity)?
+      mat.emissiveIntensity:0,
+     private053C:true
+    });
+   });
+
+   const h={
+    ...raw,
+    tribe,
+    key,
+    number:home051G3.houses.filter(q=>q.tribe===tribe).length+1,
+    capacity:4,
+    residents:[],
+    windows,
+    inside:0,
+    dynamic053C:true
+   };
+
+   entry.h=h;
+h.completedHour053D=Number.isFinite(record.completedHour053D)?record.completedHour053D:null;
+
+   if(windows.length!==2){
+    throw Error("住宅窗戶識別數量不正確："+windows.length);
+   }
+
+   home051G3.houses.push(h);
+
+   entry.effect=makeSmoke053C(h);
+   housing053C.entries.push(entry);
+
+   raw.g.userData.fixed=true;
+   raw.g.userData.permanentHouse053C=true;
+
+   return entry;
+
+  }catch(error){
+   if(!entry.raw&&house.registered051G3.length>beforeRaw){
+    entry.raw=house.registered051G3[beforeRaw];
+   }
+
+   if(!entry.obstacle&&obstacles.length>beforeObstacle){
+    entry.obstacle=obstacles.slice(beforeObstacle).find(o=>
+     o.type==="house"&&(!entry.raw||o.object===entry.raw.g)
+    );
+   }
+
+   removeEntry053C(entry);
+   throw error;
+  }
+ }

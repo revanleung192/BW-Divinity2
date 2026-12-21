@@ -1,0 +1,3 @@
+function availableBed054E(h){
+  return h.capacity-h.residents.length-childBeds054E(h.key);
+ }

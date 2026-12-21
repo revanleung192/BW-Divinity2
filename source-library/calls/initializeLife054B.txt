@@ -1,0 +1,25 @@
+Function: initializeLife054B
+File ID: initializeLife054B
+Kind: FunctionDeclaration
+Lines: 30352-30382
+Parent: startDivinity
+Bytes: 684
+Parts: 1
+
+Direct call names:
+.clear
+.every
+.filter
+.get
+.set
+Number
+createLife054B
+getGeneration054B
+hour051
+identityLife054B
+
+Possible callers by name:
+overviewGenerations054B
+restoreGenerations054B
+snapshotGenerations054B
+updateGenerations054B

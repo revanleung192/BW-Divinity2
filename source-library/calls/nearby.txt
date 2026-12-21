@@ -1,0 +1,21 @@
+Function: nearby
+File ID: nearby
+Kind: FunctionDeclaration
+Lines: 1259-1279
+Parent: startDivinity
+Bytes: 341
+Parts: 1
+
+Direct call names:
+.floor
+.get
+.push
+
+Possible callers by name:
+attemptSeed048
+blocked
+chooseSpiritAction
+farmSuitable
+obstacleHit047
+spawn049
+startDivinity

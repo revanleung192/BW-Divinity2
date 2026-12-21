@@ -1,0 +1,17 @@
+Function: surface
+File ID: surface
+Kind: FunctionDeclaration
+Lines: 21856-21866
+Parent: buildFlatTail052E
+Bytes: 266
+Parts: 1
+
+Direct call names:
+.abs
+.max
+.pow
+.sign
+.sqrt
+
+Possible callers by name:
+buildFlatTail052E

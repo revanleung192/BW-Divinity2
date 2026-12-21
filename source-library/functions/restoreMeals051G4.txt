@@ -1,0 +1,44 @@
+function restoreMeals051G4(data){
+  validateMeals051G4(data);
+
+  for(const r of meals051G4.records.values()){
+   removeMealModel051G4(r);
+  }
+
+  meals051G4.records.clear();
+  meals051G4.byAgent.clear();
+  meals051G4.error="";
+  meals051G4.refresh=false;
+
+  syncMeals051G4();
+
+  meals051G4.day=data?.day??mealDay051G4();
+  meals051G4.stats=data?
+   data.stats.map(s=>({...s})):
+   [mealStats051G4(),mealStats051G4()];
+
+  if(!data)return;
+
+  data.people.forEach((saved,i)=>{
+   const p=civ051.people[i];
+   const r=mealRecord051G4(p);
+
+   r.served=saved.served;
+   r.lastKind=saved.lastKind;
+   r.lastHour=saved.lastHour;
+   r.lastDay=saved.lastDay;
+
+   if(saved.kind){
+    r.kind=saved.kind;
+    r.held=true;
+    r.slot=saved.slot;
+    r.stamp=saved.stamp;
+    r.eatTime=saved.eatTime;
+    r.mode=mealNight051G4(p)?"paused":"eat";
+
+    if(r.mode==="eat"&&!mealUnavailable051G4(p)){
+     drawMeal051G4(r);
+    }
+   }
+  });
+ }

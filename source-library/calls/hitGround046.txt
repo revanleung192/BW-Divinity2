@@ -1,0 +1,14 @@
+Function: hitGround046
+File ID: hitGround046
+Kind: FunctionDeclaration
+Lines: 5407-5410
+Parent: startDivinity
+Bytes: 111
+Parts: 1
+
+Direct call names:
+.intersectObject
+
+Possible callers by name:
+endGrab046
+updateGrab046

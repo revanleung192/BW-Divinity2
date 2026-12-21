@@ -1,0 +1,36 @@
+function updateLabor051B(dt){
+  if(state.paused||!Number.isFinite(dt)||dt<=0)return;
+  labor051B.time+=dt;
+
+  for(const [p,task] of Array.from(labor051B.workers.entries())){
+   updateLaborWorker051B(p,task,dt);
+  }
+
+  for(const p of civ051.people)updateEquipment051B(p);
+
+  labor051B.scan+=dt;
+
+  if(labor051B.scan>=.75){
+   labor051B.scan=0;
+   labor051B.budget=0;
+
+   for(const [key,until] of labor051B.cooldown){
+    if(until<=labor051B.time)labor051B.cooldown.delete(key);
+   }
+
+   updateWarehouses051B();
+
+   if(!grab046.held&&!force047.flight){
+    const list=civ051.people.filter(p=>p.job===0||p.job===1);
+
+    if(list.length){
+     labor051B.budget=Math.min(8,Math.max(2,Math.ceil(list.length/3)));
+ const offset=wfLaborCursor%list.length;
+     for(let i=0;i<list.length&&labor051B.budget>0;i++){
+      wfLaborCursor=(i+offset+1)%list.length;
+ assignLabor051B(list[(i+offset)%list.length]);
+     }
+    }
+   }
+  }
+ }

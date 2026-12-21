@@ -1,0 +1,2 @@
+c=>
+    childIndex054E(childAge054E(c))===index

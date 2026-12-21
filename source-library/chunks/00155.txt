@@ -1,0 +1,99 @@
+展</b>'+
+  '<div>住宅：'+houses+' 間</div>'+
+  '<div>住宅需求人口：'+pop+' 人</div>'+
+  '<div>總床位：'+beds+' 個</div>'+
+  '<div style="color:#a5dcb0">空置床位：'+remaining+' 個</div>'+
+  '<div style="margin-top:7px">住宅使用率：'+rateText+'</div>'+
+  '<div style="background:#071b20;height:8px;border-radius:8px;overflow:hidden;margin:7px 0">'+
+  '<div style="height:100%;background:'+color+';width:'+Math.min(100,Math.max(0,rate))+'%"></div></div>'+
+  '<div style="color:'+color+'">'+desc+'</div>'+
+  '<div style="font-size:11px;color:#9fbcb5;margin-top:6px">'+
+  '80%為擴建參考線，實際建屋仍由原生住宅規劃及供料系統決定。</div></div>';
+}
+
+function familyPanel079(){
+  try{
+    const w=lifeWorld054E();
+    const today=getGeneration054B().day;
+    const people=civ051.people.filter(p=>p.tribe===0);
+    const children=w.children.filter(c=>c.tribe===0);
+    const pregnancies=w.pregnancies.filter(p=>p.tribe===0);
+    const d=housingDemand053(0);
+    const families=new Set();
+    for(const p of people){
+      const life=lifeRecord054B(p);
+      if(Number.isInteger(life?.family))families.add(life.family);
+    }
+    let infant=0,toddler=0,kid=0,youth=0,waiting=0;
+    let nextAdult=Infinity,nextBirth=Infinity;
+    for(const c of children){
+      const age=childAge054E(c);
+      if(age<3)infant++;
+      else if(age<7)toddler++;
+      else if(age<13)kid++;
+      else if(age<18)youth++;
+      else waiting++;
+      if(age<18)nextAdult=Math.min(nextAdult,c.bornDay+54);
+    }
+    for(const p of pregnancies){
+      if(Number.isFinite(p.due))nextBirth=Math.min(nextBirth,p.due);
+    }
+    const date=t=>!Number.isFinite(t)?"暫無":
+     t<=today?"已到期，等待登記":"第 "+t+" 日（尚餘 "+(t-today)+" 日）";
+
+    return '<div class="wf077card" id="familyPanel079">'+
+     '<b style="color:#efd39a">👨‍👩‍👧 家庭與世代發展</b>'+
+     '<div>世界日期：第 '+today+' 日</div>'+
+     '<div>實際總人口：'+(people.length+children.length)+' 人</div>'+
+     '<div>正式村民：'+people.length+' 人</div>'+
+     '<div>已登記家庭：'+families.size+' 個</div>'+
+     '<div>未成年人口：'+(infant+toddler+kid+youth)+' 人</div>'+
+     '<div style="color:#b9d9c5">嬰兒 '+infant+' · 幼童 '+toddler+
+     ' · 兒童 '+kid+' · 少年 '+youth+'</div>'+
+     '<div>懷孕家庭：'+pregnancies.length+' 個</div>'+
+     '<div>最近預產日：'+date(nextBirth)+'</div>'+
+     '<div>最快成年：'+date(nextAdult)+'</div>'+
+     (waiting?'<div style="color:#efc582">等待成年登記：'+waiting+' 人</div>':'')+
+     '<div style="border-top:1px solid #ffffff22;margin-top:7px;padding-top:7px">'+
+     '住宅狀態：'+d.label+'</div>'+
+     '<div>未獲安置：'+d.homeless+' 人</div>'+
+     '<div>建築工：'+d.builders+' 人</div>'+
+     '</div>';
+  }catch(e){
+    return '<div class="wf077card">家庭資料尚未就緒。</div>';
+  }
+}
+
+function housingPanel078D4(){
+  return familyPanel079()+housingOriginal079();
+}
+
+
+function draw077RC2(){
+ const w=workforce077RC2;
+ if(!w.body||w.panel.style.display==="none")return;
+ controls077RC3();
+ const d=capacity077RC3();
+ const res=resource077RC2();
+ const counts=d.counts;
+ if(!w.editing&&!w.manual){
+  w.draft=counts.slice();
+  w.targets=counts.slice();
+ }
+ if(!Array.isArray(w.draft))w.draft=counts.slice();
+ const target=w.draft;
+ const used=target.reduce((a,b)=>a+b,0);
+ const remaining=d.capacity-used;
+ const disabled=!w.editing;
+ const scroll=w.panel.scrollTop;
+ let build="";
+ try{
+  const site=supply053A.sites[0];
+  const demand=housingDemand053(0);
+  const plan=expansion053.plans[0];
+  build='<div class="wf077card"><b>🏠 住宅發展</b>'+
+   '<div>住宅：'+demand.houses+' 間 · 床位：'+demand.capacity+'</div>'+
+   '<div>住宅需求：'+demand.population+'</div>'+
+   '<div>建築計劃：'+(!plan?"未建立":
+    plan.stage==="planned"?"正式建造":"預備用地")+'</div>'+
+   '<div>工地木材：'+(site?

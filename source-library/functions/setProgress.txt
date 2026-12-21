@@ -1,0 +1,28 @@
+function setProgress(value){
+  const p=Math.max(0,Math.min(100,value));
+
+  for(const item of parts){
+   const {m,axis,start,end,baseY,fullX,fullY,fullZ}=item;
+
+   const q=Math.max(0,Math.min(1,(p-start)/(end-start)));
+
+   m.visible=q>.001;
+
+   if(!m.visible)continue;
+
+   m.scale.set(fullX,fullY,fullZ);
+   m.position.y=baseY;
+
+   if(axis==="y"){
+    m.scale.y=fullY*q;
+    m.position.y=baseY-fullY*(1-q)/2;
+   }else if(axis==="x"){
+    m.scale.x=fullX*q;
+   }else if(axis==="z"){
+    m.scale.z=fullZ*q;
+   }else if(axis==="roof"){
+    m.scale.y=q;
+    m.position.y=2.03+.85*q;
+   }
+  }
+ }

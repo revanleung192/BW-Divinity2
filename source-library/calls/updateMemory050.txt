@@ -1,0 +1,22 @@
+Function: updateMemory050
+File ID: updateMemory050
+Kind: FunctionDeclaration
+Lines: 9328-9363
+Parent: startDivinity
+Bytes: 930
+Parts: 1
+
+Direct call names:
+.catch
+.finally
+.isFinite
+.then
+.warn
+captureWorld050
+dbAction050
+notify
+safeWorld050
+validateWorld050
+
+Possible callers by name:
+animate

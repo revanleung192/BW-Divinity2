@@ -1,0 +1,24 @@
+Function: onBeforeRender
+File ID: onBeforeRender
+Kind: FunctionExpression
+Lines: 14665-14708
+Parent: startDivinity
+Bytes: 1152
+Parts: 1
+
+Direct call names:
+.apply
+.from
+.makeRotationAxis
+.makeTranslation
+.multiply
+.values
+.warn
+String
+busyTree051G1
+displayForest051G2
+releaseTimber051G1
+undoTreeDisplay051G1
+writeVisual051G1
+
+Possible callers by name:

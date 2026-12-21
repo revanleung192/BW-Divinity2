@@ -1,0 +1,12 @@
+Function: anonymous_L1300
+File ID: anonymous_L1300
+Kind: ArrowFunctionExpression
+Lines: 1300-1301
+Parent: nearVillage
+Bytes: 31
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

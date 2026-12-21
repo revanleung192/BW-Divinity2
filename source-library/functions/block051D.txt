@@ -1,0 +1,3 @@
+function block051D(g,x,y,z,w,h,d,color){
+  return mesh051A(g,wallGeo051D,x,y,z,w,h,d,color);
+ }

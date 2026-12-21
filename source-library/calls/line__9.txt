@@ -1,0 +1,31 @@
+Function: line
+File ID: line__9
+Kind: FunctionDeclaration
+Lines: 24181-24185
+Parent: overviewExpansion053
+Bytes: 115
+Parts: 1
+
+Direct call names:
+.push
+uiLine052A
+uiNode052A
+
+Possible callers by name:
+anonymous_L19414
+mount__3
+overviewBuild053B
+overviewExpansion053
+overviewHousing053C
+overviewIndustry057
+overviewSacred052D
+overviewVillage058
+renderEmotions052
+renderForest051G2
+renderHome051G3
+renderLeisure051G5
+renderMeals051G4
+renderTimber051G1
+renderVillage051G6
+settlementOverview053D
+supplyOverview053A

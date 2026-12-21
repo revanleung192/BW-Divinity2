@@ -1,0 +1,4 @@
+function invalidate046(batch){
+  batch.instanceMatrix.needsUpdate=true;
+  batch.computeBoundingSphere();
+ }

@@ -1,0 +1,30 @@
+Function: withdrawStore051D
+File ID: withdrawStore051D
+Kind: FunctionDeclaration
+Lines: 10756-10832
+Parent: startDivinity
+Bytes: 1887
+Parts: 1
+
+Direct call names:
+.error
+.floor
+.from
+.includes
+.pop
+.remove
+.set
+Error
+food051
+makeLog051B
+makeSpecial051C
+makeWheat051B
+normalizeFish051D
+notify
+pickupPosition051D
+refreshStore051D
+renderPanel051
+resourceText051C
+
+Possible callers by name:
+anonymous_L10925

@@ -1,0 +1,3 @@
+(job,score,reason)=>{
+    if(score>0)list.push({job,score:Math.round(score),reason});
+  }

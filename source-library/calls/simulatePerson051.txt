@@ -1,0 +1,18 @@
+Function: simulatePerson051
+File ID: simulatePerson051
+Kind: FunctionDeclaration
+Lines: 9484-9508
+Parent: startDivinity
+Bytes: 812
+Parts: 1
+
+Direct call names:
+.isFinite
+.max
+.min
+mealRecord051G4
+mealStatus051G4
+schedule051
+
+Possible callers by name:
+updateCivilization051

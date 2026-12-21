@@ -1,0 +1,21 @@
+Function: cancelSupply053A
+File ID: cancelSupply053A
+Kind: FunctionDeclaration
+Lines: 24524-24550
+Parent: startDivinity
+Bytes: 477
+Parts: 1
+
+Direct call names:
+.delete
+.get
+.remove
+cargo093
+refreshStore051D
+refundBatch093
+
+Possible callers by name:
+releaseSite053A
+restoreSupply053A
+updateCarrier053A
+updateSupply053A

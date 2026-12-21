@@ -1,0 +1,2 @@
+p=>
+  p.tribe===tribe&&isBuilder053B(p)

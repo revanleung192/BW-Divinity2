@@ -1,0 +1,14 @@
+function line(parent,label,value){
+   const row=document.createElement("div");
+   row.style.cssText="display:flex;justify-content:space-between;gap:8px;margin:5px 0";
+
+   const a=document.createElement("span");
+   const b=document.createElement("span");
+
+   a.textContent=label;
+   b.textContent=String(value);
+   b.style.cssText="color:#e8d5a6;text-align:right";
+
+   row.append(a,b);
+   parent.appendChild(row);
+  }

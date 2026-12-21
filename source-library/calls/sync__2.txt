@@ -1,0 +1,11 @@
+Function: sync
+File ID: sync__2
+Kind: FunctionExpression
+Lines: 2573-2575
+Parent: startDivinity
+Bytes: 62
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

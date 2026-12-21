@@ -1,0 +1,17 @@
+Function: childSafe054E
+File ID: childSafe054E
+Kind: FunctionDeclaration
+Lines: 31919-31926
+Parent: startDivinity
+Bytes: 182
+Parts: 1
+
+Direct call names:
+.isFinite
+blocked
+terrain
+
+Possible callers by name:
+entrance054E
+safeSegment054E
+updateChild054E

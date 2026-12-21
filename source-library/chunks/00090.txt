@@ -1,0 +1,177 @@
+eturn g;
+ }
+
+ function axe051G1(){
+  const g=new THREE.Group();
+
+  const handle=new THREE.Mesh(geoAxe051G1,matTimber051G1);
+  handle.scale.set(.055,.68,.055);
+  handle.position.y=.29;
+  g.add(handle);
+
+  const head=new THREE.Mesh(geoAxe051G1,matIron051G1);
+  head.scale.set(.31,.18,.085);
+  head.position.set(.09,.57,0);
+  g.add(head);
+
+  timberRoot051G1.add(g);
+  return g;
+ }
+
+ function effects051G1(x,y,z,color,n){
+  if(typeof particles==="function"){
+   try{particles(x,y,z,color,n)}catch(e){}
+  }
+ }
+
+ function bindVisual051G1(o,data,parts){
+  const key=treeKey051B(o);
+  const old=timber051G1.visuals.get(key);
+  if(old?.stump)timberRoot051G1.remove(old.stump);
+
+  const stump=makeStump051G1(data);
+
+  timber051G1.visuals.set(key,{
+   o,parts,stump,key,x:data.x,z:data.z
+  });
+ }
+
+ function startTimber051G1(p,task,drop){
+  const o=task?.object;
+
+  if(!o||o.type!=="tree"||!obstacles.includes(o)||
+     !drop||!Number.isFinite(drop.x)||!Number.isFinite(drop.z)){
+   return false;
+  }
+
+  const key=treeKey051B(o);
+  if(timber051G1.active.has(key)||timber051G1.cut.has(key)){
+   return true;
+  }
+
+  if(!timber051G1.enabled||busyTree051G1(o)||
+     nature048.youngTrees.some(t=>t.obstacle===o)){
+   return false;
+  }
+
+  const parts=treeParts051G1(o);
+  if(!parts){
+   timber051G1.fallback++;
+   return false;
+  }
+
+  const size=timberSize051G1(o);
+  const ax=p?.agent?.x,az=p?.agent?.z;
+  let dx=o.x-(Number.isFinite(ax)?ax:o.x-1);
+  let dz=o.z-(Number.isFinite(az)?az:o.z);
+  const d=Math.hypot(dx,dz);
+
+  if(d>.001){dx/=d;dz/=d}else{dx=1;dz=0}
+
+  const y=terrain(o.x,o.z);
+  const axe=axe051G1();
+
+  const a={
+   key,o,parts,p,
+   x:o.x,z:o.z,y,
+   s:size,
+   tribe:p.tribe,
+   dx,dz,
+   drop:{x:drop.x,z:drop.z},
+   axis:new THREE.Vector3(dz,0,-dx).normalize(),
+   hits:0,total:timberHits051G1(size),
+   yield:timberYield051G1(size),
+   phase:"chop",clock:0,
+   angle:0,axe
+  };
+
+  axe.position.set(o.x-dx*.62,y+.57,o.z-dz*.62);
+  axe.rotation.y=Math.atan2(-dz,dx);
+
+  timber051G1.active.set(key,a);
+  return true;
+ }
+
+ function harvestTimber051G1(p,task,drop){
+  try{
+   if(startTimber051G1(p,task,drop))return;
+  }catch(e){
+   timber051G1.error=String(e.message||e);
+   console.warn("Timberfall fallback",e);
+  }
+
+  makeLog051B(drop.x,drop.z);
+ }
+
+ function releaseTimber051G1(a){
+  if(a.axe?.parent)a.axe.parent.remove(a.axe);
+  timber051G1.active.delete(a.key);
+ }
+
+ function finishTimber051G1(a){
+  if(!obstacles.includes(a.o)||busyTree051G1(a.o)||
+     treeKey051B(a.o)!==a.key){
+   releaseTimber051G1(a);
+   return;
+  }
+
+  const data={x:a.x,z:a.z,s:a.s,tribe:a.tribe};
+  const added=[];
+
+  try{
+   for(let i=0;i<a.yield;i++){
+    let position=null;
+
+    for(let k=0;k<18;k++){
+     const angle=i*2.399+k*.71;
+     const radius=i===0&&k===0?0:.4+(k%5)*.35+i*.12;
+     const x=a.drop.x+Math.cos(angle)*radius;
+     const z=a.drop.z+Math.sin(angle)*radius;
+
+     if(!Number.isFinite(terrain(x,z)))continue;
+
+     if(typeof walkable051A==="function"&&
+        !walkable051A(x,z,.15))continue;
+
+     if(typeof insideFarm==="function"&&insideFarm(x,z,.15))continue;
+
+     if(added.some(item=>Math.hypot(item.x-x,item.z-z)<.45))continue;
+
+     position={x,z};break;
+    }
+
+    if(!position)position={x:a.drop.x,z:a.drop.z};
+
+    const item=makeLog051B(position.x,position.z);
+
+    if(!item||!item.g||!item.wood051B||
+       !looseCrops046.includes(item)){
+     throw Error("木材生成接口不相符");
+    }
+    added.push(item);
+   }
+
+   bindVisual051G1(a.o,data,a.parts);
+   timber051G1.cut.set(a.key,data);
+   timber051G1.produced+=added.length;
+
+  }catch(e){
+   for(const item of added){
+    const i=looseCrops046.indexOf(item);
+    if(i>=0)looseCrops046.splice(i,1);
+    if(item.g?.parent)item.g.parent.remove(item.g);
+   }
+
+   timber051G1.error=String(e.message||e);
+   console.warn("Timberfall production",e);
+   releaseTimber051G1(a);
+   return;
+  }
+
+  releaseTimber051G1(a);
+
+  effects051G1(a.x,a.y+.35,a.z,0xd2ad79,8);
+ }
+
+ function updateTimber051G1(dt){
+  if(state.paused||!Number

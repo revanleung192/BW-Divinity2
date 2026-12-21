@@ -1,0 +1,12 @@
+Function: anonymous_L16537
+File ID: anonymous_L16537
+Kind: ArrowFunctionExpression
+Lines: 16537-16540
+Parent: diningPoint051G4
+Bytes: 135
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

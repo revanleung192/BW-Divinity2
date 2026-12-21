@@ -1,0 +1,3 @@
+function ranchSite058(tribe){
+    return getLot062A(tribe,"ranch");
+   }

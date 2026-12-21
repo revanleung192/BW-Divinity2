@@ -1,0 +1,2 @@
+p=>
+     p.job===4&&!logistics051A.workers.has(p)

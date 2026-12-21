@@ -1,0 +1,20 @@
+function piece(start,end,x,y,z,w,h,d,color,axis="y",geo=boxGeo){
+  const m=new T.Mesh(geo,material(color));
+
+  m.position.set(x,y,z);
+  m.scale.set(w,h,d);
+  m.castShadow=true;
+  m.receiveShadow=true;
+  m.raycast=()=>{};
+  m.userData.fixed=true;
+
+  root.add(m);
+
+  parts.push({
+   m,start,end,axis,
+   baseY:y,
+   fullX:w,fullY:h,fullZ:d
+  });
+
+  return m;
+ }

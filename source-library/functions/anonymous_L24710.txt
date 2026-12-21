@@ -1,0 +1,2 @@
+id=>
+  people.filter(p=>p.job===id).length

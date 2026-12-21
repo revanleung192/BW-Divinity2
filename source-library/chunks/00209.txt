@@ -1,0 +1,192 @@
+omy055C){
+   economy055C={
+    enabled:[false,true],
+    children:new Map(),
+    temporary:new Map(),
+    history:[[],[]],
+    baseline:[null,null],
+    daily:[
+     {served:0,missed:0},
+     {served:0,missed:0}
+    ],
+    lastDay:null,
+    lastHour:null,
+    adjustments:[0,0],
+    warnings:[-1,-1],
+    open:new Set(),
+    timer:0,
+    initialized:false,
+    error:""
+   };
+  }
+
+  return economy055C;
+ }
+
+ function timeEconomy055C(){
+  return getGeneration054B().day*24+hour051();
+ }
+
+ function resourceEconomy055C(tribe){
+  const stock=civ051.stocks[tribe];
+
+  return {
+   food:Math.max(0,Number(food051(tribe))||0),
+   wood:Math.max(0,Number(stock.wood)||0),
+   stone:0
+  };
+ }
+
+ function childEconomy055C(c,now){
+  const e=getEconomy055C();
+  let r=e.children.get(c.id);
+
+  if(!r){
+   r={
+    id:c.id,
+    hunger:85,
+    lastTime:now,
+    lastMeal:null,
+    lastStamp:-1,
+    day:Math.floor(now/24),
+    served:0,
+    missed:0
+   };
+
+   e.children.set(c.id,r);
+  }
+
+  return r;
+ }
+
+ function speedEconomy055C(c){
+  if(!economy055C)return 1;
+
+  const r=economy055C.children.get(c.id);
+
+  return !r?1:r.hunger<20?.65:r.hunger<40?.85:1;
+ }
+
+ function takeFamilyFood055C(tribe){
+  const food=Number(food051(tribe));
+
+  if(!Number.isFinite(food)||food<1)return false;
+
+  if(tribe===0){
+   state.food=food-1;
+  }else if(tribe===1){
+   foodByFaction.enemy=food-1;
+  }else{
+   return false;
+  }
+
+  return true;
+ }
+
+ function consumeMeal055C(c,r,day,slot,time){
+  const e=getEconomy055C();
+  const stamp=day*3+slot;
+
+  if(r.lastStamp>=stamp)return;
+
+  r.lastStamp=stamp;
+
+  const daily=e.daily[c.tribe];
+  const portions=mealSlots055C(
+   Math.max(0,Math.floor((day-c.bornDay)/30))
+  ).length;
+
+  if(takeFamilyFood055C(c.tribe)){
+   r.hunger=Math.min(100,r.hunger+30/portions);
+   r.lastMeal=time;
+   r.served++;
+   daily.served++;
+  }else{
+   r.missed++;
+   daily.missed++;
+  }
+ }
+
+ function processFood055C(from,to){
+  if(to<=from)return;
+
+  const w=lifeWorld054E();
+  const e=getEconomy055C();
+
+  const children=w.children.slice().sort((a,b)=>{
+   const u=childEconomy055C(a,from);
+   const v=childEconomy055C(b,from);
+
+   return u.hunger-v.hunger||a.serial-b.serial;
+  });
+
+  const day=Math.floor(from/24);
+  const hours=[7,12,18];
+
+  for(const c of children){
+   const r=childEconomy055C(c,to);
+   const start=Math.max(from,r.lastTime,c.bornDay*24);
+
+   if(start>=to)continue;
+
+   if(r.day!==day){
+    r.day=day;
+    r.served=0;
+    r.missed=0;
+   }
+
+   const age=Math.max(0,Math.floor((day-c.bornDay)/30));
+   const slots=mealSlots055C(age);
+
+   let cursor=start;
+
+   for(const slot of slots){
+    const t=day*24+hours[slot];
+
+    if(t<=start||t>to)continue;
+
+    r.hunger=Math.max(0,r.hunger-(t-cursor)*1.25);
+    consumeMeal055C(c,r,day,slot,t);
+    cursor=t;
+   }
+
+   r.hunger=Math.max(0,r.hunger-(to-cursor)*1.25);
+   r.lastTime=to;
+  }
+ }
+
+ // DIVINITY_LEDGER_055E
+function ledgerEmpty055E(day,base,partial){
+  return {
+    day,
+    partial:!!partial,
+    start:{food:base.food,wood:base.wood,stone:base.stone},
+    previous:{food:base.food,wood:base.wood,stone:base.stone},
+    incoming:{food:0,wood:0,stone:0},
+    outgoing:{food:0,wood:0,stone:0},
+    served:0,
+    samples:0
+  };
+}
+
+function ledgerValid055E(r){
+  if(!r||typeof r!=="object"||
+    !Number.isSafeInteger(r.day)||r.day<0||
+    typeof r.partial!=="boolean"||
+    !Number.isSafeInteger(r.samples)||r.samples<0||
+    !Number.isSafeInteger(r.served)||r.served<0||
+    r.served>10000)return false;
+  for(const name of ["start","previous","incoming","outgoing"]){
+    if(!r[name]||typeof r[name]!=="object")return false;
+    for(const key of ["food","wood","stone"]){
+      const n=r[name][key];
+      if(!Number.isFinite(n)||n<0||n>1e14)return false;
+    }
+  }
+  for(const key of ["food","wood","stone"]){
+    const actual=r.previous[key]-r.start[key];
+    const expected=r.incoming[key]-r.outgoing[key]-
+      (key==="food"?r.served:0);
+    if(Math.abs(expected-actual)>.0001*Math.max(1,Math.abs(actual)))
+      return false;
+  }

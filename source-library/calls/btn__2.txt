@@ -1,0 +1,14 @@
+Function: btn
+File ID: btn__2
+Kind: FunctionDeclaration
+Lines: 34112-34122
+Parent: quotaOpen056A
+Bytes: 411
+Parts: 1
+
+Direct call names:
+el
+
+Possible callers by name:
+drawQueue
+quotaOpen056A

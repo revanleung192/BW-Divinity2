@@ -1,0 +1,2 @@
+v=>
+    Math.hypot(v.x-other.x,v.z-other.z)<2

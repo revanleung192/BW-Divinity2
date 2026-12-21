@@ -1,0 +1,15 @@
+Function: validateGrowth051E
+File ID: validateGrowth051E
+Kind: FunctionDeclaration
+Lines: 13511-13523
+Parent: startDivinity
+Bytes: 378
+Parts: 1
+
+Direct call names:
+.isFinite
+Error
+
+Possible callers by name:
+restoreGrowth051E
+validateCiv051

@@ -1,0 +1,17 @@
+Function: removeVisual
+File ID: removeVisual
+Kind: FunctionDeclaration
+Lines: 23731-23734
+Parent: installDivineHousing090
+Bytes: 93
+Parts: 1
+
+Direct call names:
+.delete
+.get
+disposeGhost
+
+Possible callers by name:
+anonymous_L23876
+clearSession
+dispatch

@@ -1,0 +1,3 @@
+v=>
+   Number.isFinite(v.x)&&Number.isFinite(v.z)&&
+   v.gem?.material

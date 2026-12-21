@@ -1,0 +1,144 @@
+orld054E();
+  const g=getGeneration054B();
+
+  if(!g.ready)return;
+
+  const people=civ051.people.filter(p=>p.tribe===0);
+  const children=w.children.filter(c=>c.tribe===0);
+  const pregnancies=w.pregnancies.filter(p=>p.tribe===0);
+
+  const homes=home051G3.houses.filter(h=>h.tribe===0);
+
+  const capacity=homes.reduce((sum,h)=>sum+h.capacity,0);
+  const total=people.length+children.length;
+
+  function element(tag,value,style){
+   const e=document.createElement(tag);
+
+   if(value!==undefined)e.textContent=value;
+   if(style)e.style.cssText=style;
+
+   return e;
+  }
+
+  function section(label,key){
+   const d=element("details",undefined,
+    "margin:7px 0;padding:8px;border:1px solid #a9bc8944;border-radius:9px");
+
+   d.appendChild(element("summary",label,
+    "cursor:pointer;color:#e7cc96;font-size:12px;line-height:1.65"));
+
+   d.open=w.opened.has(key);
+
+   d.addEventListener("toggle",()=>{
+    if(d.open)w.opened.add(key);
+    else w.opened.delete(key);
+   });
+
+   return d;
+  }
+
+  function info(parent,value,color="#c6dbc3"){
+   parent.appendChild(element("div",value,
+    "padding:4px 3px;font-size:11px;line-height:1.8;"+
+    "white-space:pre-line;color:"+color));
+  }
+
+  const root=section("👶 新生命及人口發展","root");
+
+  info(root,"🗓️ "+dateLife054B(g.day),"#e3c78f");
+  info(root,"👥 文明總人口："+total+" 人");
+  info(root,"原有工作人口："+people.length+" 人");
+
+  const stages=["嬰兒","幼童","兒童","少年","成年"];
+
+  stages.forEach((label,index)=>{
+   const count=children.filter(c=>
+    childIndex054E(childAge054E(c))===index
+   ).length;
+
+   info(root,(index===4?"成年待就業":label)+"："+count+" 人");
+  });
+
+  info(root,"🤰 懷孕家庭："+pregnancies.length+" 戶");
+  info(root,"家庭人口及預留："+(total+pregnancies.length)+
+   " / "+capacity+" 床位");
+
+  const conflicts=homes.filter(h=>availableBed054E(h)<0);
+
+  if(conflicts.length){
+   info(root,"⚠ "+conflicts.length+
+    " 間住宅的家庭預留與原有居民分配衝突。","#e7ac80");
+  }
+
+  const maternity=section(
+   "🤰 懷孕及出生預期（"+pregnancies.length+"）","maternity"
+  );
+
+  for(const p of pregnancies){
+   const mother=personLife054B(p.mother);
+   const father=personLife054B(p.father);
+
+   if(!mother||!father)continue;
+
+   const elapsed=g.day-p.start;
+
+   info(maternity,
+    "家庭 "+p.family+" · "+lifeName054B(mother)+
+    " 與 "+lifeName054B(father)+
+    "\n進度："+elapsed+" / 22 日"+
+    "\n預期出生："+dateLife054B(p.due)+
+    "\n狀態："+(elapsed<7?"初期":elapsed<15?"中期":"後期")
+   );
+  }
+
+  if(!pregnancies.length)info(maternity,"目前沒有家庭正在懷孕。");
+
+  root.appendChild(maternity);
+
+  const persons=section(
+   "👶 子女人生資料（"+children.length+"）","children"
+  );
+
+  for(const c of children){
+   const age=childAge054E(c);
+   const mother=personLife054B(c.mother);
+   const father=personLife054B(c.father);
+   const model=w.models.get(c.id);
+
+   const d=section(
+    c.name+" · "+age+" 歲 · "+stage054E(age),c.id
+   );
+
+   info(d,
+    "性別："+(c.sex==="M"?"男性":"女性")+
+    "\n出生："+dateLife054B(c.bornDay)+
+    "\n家庭："+c.family+
+    "\n父親："+(father?lifeName054B(father):"未知")+
+    "\n母親："+(mother?lifeName054B(mother):"未知")+
+    "\n活動："+(model?.activity||"等待住宅初始化")
+   );
+
+   if(age>=7)info(d,"職業興趣："+c.aspiration,"#e3c78f");
+
+   if(age>=18)info(d,"成年身份已登記，等待正式工作系統。","#e6b580");
+
+   persons.appendChild(d);
+  }
+
+  if(!children.length)info(persons,"文明尚未迎來第一名子女。");
+
+  root.appendChild(persons);
+
+  const tree=section("👨‍👩‍👧‍👦 家庭族譜","tree");
+
+  const married=Array.from(g.relations.values()).filter(r=>
+   r.status===2&&personLife054B(r.a)?.tribe===0
+  );
+
+  for(const r of married){
+   const parents=familyParents054E(r);
+
+   if(!parents)continue;
+
+   const list=children.filter(c=>c.family===r.family)

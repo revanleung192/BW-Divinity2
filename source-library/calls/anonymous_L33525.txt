@@ -1,0 +1,11 @@
+Function: anonymous_L33525
+File ID: anonymous_L33525
+Kind: ArrowFunctionExpression
+Lines: 33525-33525
+Parent: averages
+Bytes: 19
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

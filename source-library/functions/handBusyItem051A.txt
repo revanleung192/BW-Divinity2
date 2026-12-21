@@ -1,0 +1,9 @@
+function handBusyItem051A(item){
+  const h=grab046.held;
+  const f=force047.flight?.h;
+
+  return !!(
+   h&&(h.loose===item||h.proxy===item.g)||
+   f&&(f.loose===item||f.proxy===item.g)
+  );
+ }

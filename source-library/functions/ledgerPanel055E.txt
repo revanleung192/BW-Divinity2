@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: ledgerPanel055E
+Parts: 2
+First: ledgerPanel055E.part001.txt
+Last: ledgerPanel055E.part002.txt
+Concatenate parts without inserting extra characters.

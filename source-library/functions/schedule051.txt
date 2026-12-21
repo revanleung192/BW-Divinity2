@@ -1,0 +1,18 @@
+function schedule051(p,h){
+  const a=p.agent;
+  if(a.grabbed046)return "被神之手拿起";
+  if(a.recovering047)return "跌倒恢復";
+  if(Number.isFinite(a.health)&&a.health<=0)return "失去活動能力";
+  if(h>=21||h<5)return "睡眠時段";
+  if(p.energy<15)return "疲倦休息";
+  if(p.hunger<20)return "尋找食物";
+
+  if(h<6)return "起床";
+  if(h<7)return "早餐";
+  if(h<12)return p.job===7?"自由活動":"上午工作時段";
+  if(h<13)return "午餐";
+  if(h<17)return p.job===7?"自由活動":"下午工作時段";
+  if(h<18)return "收工";
+  if(h<19)return "晚餐";
+  return p.job===6?"祈禱時段":"自由活動";
+ }

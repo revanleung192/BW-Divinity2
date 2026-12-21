@@ -1,0 +1,4 @@
+()=>{
+    ui.queue.splice(ui.queue.indexOf(q),1);
+    removeVisual(q);drawQueue();
+   }

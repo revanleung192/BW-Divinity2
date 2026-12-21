@@ -1,0 +1,29 @@
+function tick(){
+  try{
+   if(!ui.prepared)prepare();
+   if(!ui.prepared)return;
+   if(typeof memory050!=="undefined"&&memory050?.open){
+    ui.lastMemory=true;closePlacement();return;
+   }
+   if(ui.lastMemory){
+    ui.lastMemory=false;
+    if(ui.active&&expansion053.plans[0]!==ui.active.plan){
+     clearSession();
+    }
+   }
+   const t=performance.now();
+   if(t-ui.lastDraw>700){
+    ui.lastDraw=t;drawQueue();
+   }
+   if(state.paused||(document.hidden&&!living096?.active))return;
+   if(t-ui.lastCheck>1200){
+    ui.lastCheck=t;dispatch();
+   }
+  }catch(e){
+   if(ui.error!==String(e)){
+    ui.error=String(e);
+    say("建設系統："+e.message);
+    console.error("DIVINITY 090",e);
+   }
+  }
+ }

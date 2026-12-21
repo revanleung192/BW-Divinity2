@@ -1,0 +1,11 @@
+function siblingLabel054H(c,other){
+  if(c.bornDay===other.bornDay){
+   return other.sex==="M"?"同日出生兄弟":"同日出生姊妹";
+  }
+
+  const older=other.bornDay<c.bornDay;
+
+  return other.sex==="M"?
+   older?"兄長":"弟弟":
+   older?"姊姊":"妹妹";
+ }

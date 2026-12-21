@@ -1,0 +1,1 @@
+d=>Math.abs(d[k])

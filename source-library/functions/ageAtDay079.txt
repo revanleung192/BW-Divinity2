@@ -1,0 +1,8 @@
+function ageAtDay079(life,day){
+ if(life?.origin056B&&Number.isSafeInteger(life.origin056B.bornDay)){
+  return ageFromBirth079(life.origin056B.bornDay,day);
+ }
+ const birthday=Number.isSafeInteger(life.birthday)?life.birthday:0;
+ const phase=Math.floor(Math.max(0,Math.min(29,birthday))/3);
+ return life.initialAge+Math.floor((day+((10-phase)%10))/10);
+}

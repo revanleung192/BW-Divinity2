@@ -1,0 +1,30 @@
+Function: overviewBuild053B
+File ID: overviewBuild053B
+Kind: FunctionDeclaration
+Lines: 28817-28864
+Parent: startDivinity
+Bytes: 1552
+Parts: 1
+
+Direct call names:
+.filter
+.from
+.max
+.min
+.push
+.round
+.toFixed
+.values
+String
+buildingStage053B
+constructionProgress053B
+constructionUsed053B
+line
+overviewIndustry057
+overviewVillage058
+text
+uiMeter052A
+uiNode052A
+
+Possible callers by name:
+supplyOverview053A

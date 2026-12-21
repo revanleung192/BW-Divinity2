@@ -1,0 +1,15 @@
+Function: trend055D
+File ID: trend055D
+Kind: FunctionDeclaration
+Lines: 33801-33813
+Parent: startDivinity
+Bytes: 331
+Parts: 1
+
+Direct call names:
+average
+getEconomy055C
+
+Possible callers by name:
+adaptivePanel055D
+scores055D

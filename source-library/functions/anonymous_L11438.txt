@@ -1,0 +1,5 @@
+item=>
+   isLooseFood051A(item)&&!item.wood051B&&!item.resource051C&&
+   !logistics051A.claims.has(item)&&
+   owner051A(item)===0&&depot&&
+   Math.hypot(item.x-depot.x,item.z-depot.z)<30

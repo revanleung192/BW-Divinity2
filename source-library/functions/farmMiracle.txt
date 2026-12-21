@@ -1,0 +1,18 @@
+function farmMiracle(p,n){
+  for(const f of farms){
+   if(dist(f,p)>8)continue;
+   if(n===1){
+    f.water=1;
+    f.growth=Math.min(1,f.growth+.16);
+   }else if(n===2){
+    f.growth=Math.min(1,f.growth+.36);
+   }else if(n===3){
+    f.health=1;
+   }else if(n===4){
+    f.health=Math.max(.15,f.health-.55);
+    f.growth=Math.max(.02,f.growth-.32);
+    f.ripe=0;
+   }
+   refreshFarm(f);
+  }
+ }

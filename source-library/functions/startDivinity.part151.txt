@@ -1,0 +1,134 @@
+r"&&Number.isFinite(age)){
+  if(age<18)return false;
+  return true;
+ }
+ if(data.native!==null&&data.native.has(p)){
+  return false ? true : null;
+ }
+ return null;
+}
+
+function eligibility077RC3(p){
+ return eligibility078D3(p,roster078D3());
+}
+
+
+
+function capacity077RC3(){
+ const w=workforce077RC2;
+ const data=roster078D3();
+ const all=data.all;
+ const assigned=all.filter(p=>w.ids.includes(p.job));
+ const eligible=all.filter(p=>eligibility078D3(p,data)===true);
+ const freeAdults=eligible.filter(p=>p.job===7);
+ const unknown=all.filter(p=>eligibility078D3(p,data)===null);
+ w.native078D3=data.native!==null;
+ w.nativeCount078D3=data.native===null?0:data.native.size;
+ return {
+  all,assigned,eligible,freeAdults,unknown,
+  capacity:assigned.length+freeAdults.length,
+  counts:count077RC2(all)
+ };
+}
+
+
+
+function controls077RC3(){
+ const w=workforce077RC2;
+ if(w.rc3Initialized)return;
+ w.rc3Initialized=true;
+ const current=count077RC2(people077RC2());
+ const valid=w.manual===true&&
+  Array.isArray(w.targets)&&w.targets.length===current.length&&
+  w.targets.every(n=>Number.isSafeInteger(n)&&n>=0)&&
+  w.targets.reduce((a,b)=>a+b,0)<=people077RC2().length;
+ w.manual=valid;
+ w.editing=valid;
+ w.targets=valid?w.targets.slice():current.slice();
+ w.draft=w.targets.slice();
+ w.changed=0;
+ w.message=valid?"已恢復現有職業配額。":"目前使用自動就業。";
+}
+
+
+function apply077RC2(){
+ const w=workforce077RC2;
+ if(!w.manual||state.paused)return;
+ const h=hour051();
+ if(!((h>=7&&h<12)||(h>=13&&h<17))){
+  w.message="等待日間工作時段，不中斷進食或睡眠。";
+  return;
+ }
+ const data=capacity077RC3();
+ const counts=data.counts;
+ const target=w.targets;
+ if(target.reduce((a,b)=>a+b,0)>data.capacity){
+  w.message="人口已變動，請重新確認職業目標。";
+  w.manual=false;
+  return;
+ }
+ const missing=w.ids.map((job,i)=>({
+  job,i,n:target[i]-counts[i]
+ })).filter(q=>q.n>0).sort((a,b)=>b.n-a.n);
+ const surplus=p=>{
+  const i=w.ids.indexOf(p.job);
+  return i>=0&&counts[i]>target[i];
+ };
+ const idle=data.eligible.filter(p=>
+  eligibility077RC3(p)===true&&!busy077RC2(p));
+ let worker=null,to=7;
+ if(missing.length){
+  worker=idle.find(p=>p.job===7)||idle.find(surplus);
+  to=missing[0].job;
+ }else{
+  worker=idle.find(surplus);
+ }
+
+ if(!worker){
+  if(counts.every((v,i)=>v===target[i]))
+   w.message="實際職業已符合目前目標。";
+  else if(!data.eligible.length)
+   w.message="已保存目標，但原有成年資格尚未辨認，未強制轉職。";
+  else
+   w.message="已保存目標，等待有資格且閒置的村民。";
+  return;
+ }
+
+ if(![0,1,3,4,5,6,7].includes(worker.job)||
+    ![0,1,3,4,5,6,7].includes(to))return;
+ if(worker.job===to)return;
+ if(eligibility077RC3(worker)!==true||busy077RC2(worker))return;
+ worker.job=to;
+ w.changed++;
+ w.message="已調整一名合資格閒置村民，等候原有系統分派工作。";
+}
+
+
+function housingOriginal079(){
+ let demand;
+ try{
+  demand=housingDemand053(0);
+ }catch(e){return "";}
+ if(!demand)return "";
+ const pop=Number(demand.population);
+ const beds=Number(demand.capacity);
+ const houses=Number(demand.houses);
+ if(!Number.isFinite(pop)||!Number.isFinite(beds)||
+    !Number.isFinite(houses)||pop<0||beds<0||houses<0)return "";
+ const rate=beds>0?100*pop/beds:0;
+ const remaining=Math.max(0,beds-pop);
+ const shortage=Math.max(0,pop-beds);
+ const trigger=Math.ceil(beds*0.8);
+ const need=Math.max(0,trigger-pop);
+ let color=rate>=100?"#ec9b83":rate>=80?"#e8c378":"#99cda5";
+ let desc=beds===0?"目前沒有可用住宅床位。":
+  shortage>0?"住宅床位不足："+shortage+"人。":
+  need>0?"距離80%使用率尚欠 "+need+" 人。":
+  "已達80%住宅使用率參考線。";
+ const rateText=beds>0?rate.toFixed(1)+"%":"—";
+ return '<div class="wf077card" id="housing078D4">'+
+  '<b style="color:#eed29c">🏠 住宅與人口發展</b>'+
+  '<div>住宅：'+houses+' 間</div>'+
+  '<div>住宅需求人口：'+pop+' 人</div>'+
+  '<div>總床位：'+beds+' 個</div>'+
+  

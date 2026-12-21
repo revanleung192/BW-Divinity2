@@ -1,0 +1,16 @@
+Function: animateReaction047
+File ID: animateReaction047
+Kind: FunctionDeclaration
+Lines: 6196-6251
+Parent: startDivinity
+Bytes: 1640
+Parts: 1
+
+Direct call names:
+.cos
+.set
+.sin
+
+Possible callers by name:
+stepFlight047
+updatePhysics047

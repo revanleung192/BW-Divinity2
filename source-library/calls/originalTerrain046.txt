@@ -1,0 +1,21 @@
+Function: originalTerrain046
+File ID: originalTerrain046
+Kind: FunctionDeclaration
+Lines: 901-1002
+Parent: startDivinity
+Bytes: 1636
+Parts: 1
+
+Direct call names:
+.cos
+.exp
+.hypot
+.max
+.min
+.sin
+.sqrt
+clamp
+
+Possible callers by name:
+baseTerrain062A
+spawn049

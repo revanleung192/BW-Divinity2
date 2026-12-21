@@ -1,0 +1,10 @@
+function snapshotHousing053C(){
+  return {
+   version:1,
+   houses:housing053C.entries.map(({h})=>({
+    tribe:h.tribe,
+    x:h.x,z:h.z,
+    angle:h.angle,completedHour053D:Number.isFinite(h.completedHour053D)?h.completedHour053D:null
+   }))
+  };
+ }

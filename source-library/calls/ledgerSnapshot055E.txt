@@ -1,0 +1,13 @@
+Function: ledgerSnapshot055E
+File ID: ledgerSnapshot055E
+Kind: FunctionDeclaration
+Lines: 33485-33493
+Parent: startDivinity
+Bytes: 240
+Parts: 1
+
+Direct call names:
+ledgerSafe055E
+
+Possible callers by name:
+snapshotEconomy055C

@@ -1,0 +1,15 @@
+Function: scheduleInstant059
+File ID: scheduleInstant059
+Kind: FunctionDeclaration
+Lines: 27921-27936
+Parent: startDivinity
+Bytes: 421
+Parts: 1
+
+Direct call names:
+.now
+requestAnimationFrame
+
+Possible callers by name:
+anonymous_L28903
+startDivinity

@@ -1,0 +1,19 @@
+Function: suitable051C
+File ID: suitable051C
+Kind: FunctionDeclaration
+Lines: 12598-12611
+Parent: startDivinity
+Bytes: 385
+Parts: 1
+
+Direct call names:
+.hypot
+bridgeNear048
+insideFarm
+owner051A
+walkable051A
+
+Possible callers by name:
+accept
+anonymous_L12045
+searchShore051C

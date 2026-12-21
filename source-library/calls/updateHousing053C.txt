@@ -1,0 +1,19 @@
+Function: updateHousing053C
+File ID: updateHousing053C
+Kind: FunctionDeclaration
+Lines: 29432-29487
+Parent: startDivinity
+Bytes: 1228
+Parts: 1
+
+Direct call names:
+.isFinite
+.min
+.warn
+String
+balanceResidents053C
+finishHouse053C
+updatePermanentSmoke053C
+
+Possible callers by name:
+animate

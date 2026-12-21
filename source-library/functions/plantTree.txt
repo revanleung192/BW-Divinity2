@@ -1,0 +1,32 @@
+function plantTree(x,z){
+
+ if(trunks.count>=TREE_MAX)return false;
+
+ const y=terrain(x,z);
+ const s=rnd(.78,1.35);
+
+ if(y<2||y>20)return false;
+
+ if(blocked(x,z,1.4*s))return false;
+
+ placeInstance(
+  trunks,x,y+.82*s,z,s,s,s
+ );
+
+ if(random()<.54||y>8){
+
+  placeInstance(
+   pines,x,y+2.53*s,z,s,s,s,rnd(0,TAU)
+  );
+
+ }else{
+
+  placeInstance(
+   leaves,x,y+2.4*s,z,s,s,s,rnd(0,TAU)
+  );
+ }
+
+ addObstacle(x,z,1.28*s,"tree");
+
+ return true;
+}

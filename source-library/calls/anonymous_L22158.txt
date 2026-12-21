@@ -1,0 +1,12 @@
+Function: anonymous_L22158
+File ID: anonymous_L22158
+Kind: ArrowFunctionExpression
+Lines: 22158-22162
+Parent: animate__2
+Bytes: 141
+Parts: 1
+
+Direct call names:
+.sin
+
+Possible callers by name:

@@ -1,0 +1,182 @@
+;
+ margin-top:20px;
+}
+</style>
+
+<div id="loading">
+
+ <h1>DIVINITY</h1>
+
+ <p style="color:#d4bc8c">
+  THE GREAT LANDS
+ </p>
+
+ <div style="font-size:13px;color:#9eb4be">
+  眾神之境 · ALPHA 0.9.2 DEV
+ </div>
+
+ <div id="loadCard">
+
+  <div id="loadSteps"></div>
+
+  <div id="loadTrack">
+   <div id="loadProgress"></div>
+  </div>
+
+  <div id="loadPercent">0%</div>
+
+ </div>
+
+ <p id="loadingText">正在喚醒世界……</p>
+
+ <div id="loadTip">
+  提示：拿起物件後快速甩動滑鼠並放開，即可拋出物件。
+ </div>
+
+</div>
+
+<script>
+const loadingSteps=[
+ "載入 3D 遊戲引擎",
+ "生成世界地形",
+ "建立海洋及山脈",
+ "生成森林及岩石",
+ "建立碰撞系統",
+ "建立 AI 尋路網格",
+ "建立村莊及神獸",
+ "載入遊戲存檔"
+];
+
+function showLoad(index,percent){
+
+ const container=
+  document.getElementById("loadSteps");
+
+ container.innerHTML=loadingSteps.map(
+  (name,i)=>{
+
+   const icon=
+    i<index?"✅":
+    i===index?"⏳":"⬜";
+
+   const cls=
+    i<index?"done":
+    i===index?"current":"";
+
+   return `<div class="loadStep ${cls}">
+    ${icon}　${name}
+   </div>`;
+  }
+ ).join("");
+
+ document.getElementById(
+  "loadProgress"
+ ).style.width=percent+"%";
+
+ document.getElementById(
+  "loadPercent"
+ ).textContent=percent+"%";
+
+ document.getElementById(
+  "loadingText"
+ ).textContent=
+ index<loadingSteps.length?
+ "正在"+loadingSteps[index]+"……":
+ "世界已準備完成！";
+}
+
+async function loadStage(index,percent){
+
+ showLoad(index,percent);
+
+ // Give the browser time to paint progress.
+
+ await new Promise(resolve=>
+  requestAnimationFrame(()=>
+   requestAnimationFrame(resolve)
+  )
+ );
+}
+
+showLoad(0,0);
+</script>
+
+
+<div id="ui">
+
+ <div id="stats" class="panel">
+  <h1>DIVINITY</h1>
+  <div class="sub">眾神之境 · ALPHA 0.5.6b</div>
+  <div class="row">🔮 神力<span id="mana"></span></div>
+  <div class="bar"><div id="manaFill"></div></div>
+  <div class="row">👥 總人口<span id="population"></span></div>
+  <div class="row">🏘️ 村莊<span>2</span></div>
+  <div class="row">🌲 樹木<span id="treeCount"></span></div>
+  <div class="row">🪨 岩石<span id="rockCount"></span></div>
+    <div class="row">💧 內陸湖泊<span>2</span></div>
+  <div class="row">🍎 糧食<span id="food"></span></div>
+  <div class="row">🌾 農田<span id="farmCount"></span></div>
+  <div class="row">⚖️ 善惡<span id="moral"></span></div>
+ </div>
+
+ <div id="top" class="panel">
+  <span id="time"></span>　｜　
+  <span id="area"></span>
+ </div>
+
+ <div id="beast" class="panel">
+    <strong>🐺 月影狼</strong>
+    <div id="beastState"></div>
+    <div id="beastMood"></div>
+    <hr style="border-color:#88bde333">
+    <div id="beastLove"></div>
+    <div id="beastEnergy"></div>
+    <div id="beastJoy"></div>
+    <div id="beastLonely"></div>
+    <div id="beastPath" style="display:none"></div>
+    <hr style="border-color:#88bde333">
+    C 尋找神獸<br>V 神之手　E 收割
+   </div>
+<div id="settings" class="panel">
+  <button id="quality">畫質：高</button>
+  <button id="save">💾 存檔</button>
+  <button id="reset">重新開始</button>
+ </div>
+
+ <div id="tools" class="panel"></div>
+
+ <div id="mapPanel" class="panel">
+  <div class="caption">艾瑟蘭大陸</div>
+  <canvas id="map" width="336" height="256"></canvas>
+  <div class="caption">點擊地圖快速移動</div>
+ </div>
+
+ <div id="debug" class="panel"></div>
+ <div id="msg"></div>
+ <div id="hint">右鍵旋轉 · 滾輪縮放 · WASD 移動</div>
+ <div id="farmHint" class="panel"></div>
+  <div id="pause">時間暫停</div>
+
+</div>
+
+<script>
+window.addEventListener("error",e=>{
+ const t=document.getElementById("loadingText");
+ if(t){
+
+ t.style.color="#ff9b8a";
+
+ t.style.userSelect="text";
+
+ t.textContent=
+  "載入錯誤："+e.message+
+  (e.lineno?
+   " ｜ 第 "+e.lineno+
+   " 行，第 "+e.colno+" 欄":"");
+}
+ console.error(e.message);
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
+ onerro

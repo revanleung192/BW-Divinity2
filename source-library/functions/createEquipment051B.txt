@@ -1,0 +1,80 @@
+function createEquipment051B(p){
+  const root=new THREE.Group();
+  const tool=new THREE.Group();
+  root.add(tool);
+  root.name="職業裝備 "+p.name;
+
+  const height=Math.max(.65,Math.min(3.8,p.height||1.6));
+  const scale=height/1.6;
+  root.scale.setScalar(scale);
+
+  const job=p.job;
+
+  function box(parent,x,y,z,w,h,d,color){
+   return cube051A(parent,x,y,z,w,h,d,color);
+  }
+
+  if(job===0){
+   mesh051A(root,cylGeo051A,0,1.58,0,.72,.065,.72,0xd6b261);
+   mesh051A(root,cylGeo051A,0,1.69,0,.4,.19,.4,0xc99e4f);
+   mesh051A(root,cylGeo051A,0,1.626,0,.425,.044,.425,0x855d32);
+  }
+
+  if(job===4){
+   box(root,0,.85,-.25,.51,.59,.29,0x956338);
+   box(root,0,.59,-.25,.55,.07,.34,0x6a4429);
+   box(root,0,1.13,-.25,.55,.07,.34,0xbc8d50);
+
+   for(let i=0;i<4;i++){
+    box(root,-.18+i*.12,.85,-.408,.042,.48,.035,0xb68248);
+   }
+  }
+
+  tool.position.set(.32,.93,.12);
+
+  if([0,1,2,3,5,6].includes(job)){
+   const length=job===3?1.7:job===6?1.46:.96;
+   box(tool,0,.12,0,.049,length,.049,0x8a5e36);
+
+   if(job===0){
+    box(tool,.1,.56,0,.27,.07,.12,0x828d8d);
+    box(tool,.21,.49,0,.068,.16,.12,0x929f9d);
+   }
+
+   if(job===1){
+    box(tool,.075,.54,0,.29,.19,.088,0x9ca5a5);
+    box(tool,.22,.54,0,.068,.235,.11,0xc6d0cc);
+    box(tool,-.11,.54,0,.1,.095,.08,0x747f80);
+   }
+
+   if(job===2){
+    box(tool,0,.55,0,.54,.086,.081,0x8f999d);
+    for(const s of [-1,1]){
+     const tip=box(tool,s*.285,.5,0,.16,.065,.074,0xa7afae);
+     tip.rotation.z=-s*.6;
+    }
+   }
+
+   if(job===3){
+    box(tool,0,.9,0,.033,.54,.033,0xaf8654);
+    box(tool,.026,.82,.02,.012,.56,.012,0xd2d3b7);
+   }
+
+   if(job===5){
+    box(tool,0,.54,0,.34,.19,.15,0x778285);
+   }
+
+   if(job===6){
+    box(tool,0,.76,0,.09,.26,.09,0xe1bb60);
+    box(tool,0,.8,0,.28,.075,.085,0xe1bb60);
+   }
+
+   tool.rotation.z=-.27;
+   tool.rotation.x=.18;
+  }
+
+  laborRoot051B.add(root);
+  const equipment={root,tool,job};
+  labor051B.equipment.set(p,equipment);
+  return equipment;
+ }

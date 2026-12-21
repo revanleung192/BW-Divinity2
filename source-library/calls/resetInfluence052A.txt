@@ -1,0 +1,14 @@
+Function: resetInfluence052A
+File ID: resetInfluence052A
+Kind: FunctionDeclaration
+Lines: 19837-19856
+Parent: startDivinity
+Bytes: 469
+Parts: 1
+
+Direct call names:
+.clear
+.values
+
+Possible callers by name:
+nativeRestore100B05

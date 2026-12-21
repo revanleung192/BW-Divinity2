@@ -1,0 +1,19 @@
+Function: validateLabor051B
+File ID: validateLabor051B
+Kind: FunctionDeclaration
+Lines: 12423-12456
+Parent: startDivinity
+Bytes: 1053
+Parts: 1
+
+Direct call names:
+.abs
+.every
+.isArray
+.isFinite
+.test
+Error
+
+Possible callers by name:
+restoreLabor051B
+validateCiv051

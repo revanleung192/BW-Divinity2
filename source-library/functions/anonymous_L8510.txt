@@ -1,0 +1,7 @@
+a=>({
+     kind:a.kind,
+     mode:a.mode,
+     values:numeric050(a,animalKeys050),
+     position:vector050(a.g.position),
+     rotation:vector050(a.g.rotation)
+    })

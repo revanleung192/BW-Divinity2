@@ -1,0 +1,13 @@
+(h,i)=>{
+   if(!h.g||!h.g.isObject3D)return;
+
+   let e=old.get(h);
+
+   if(e){
+    old.delete(h);
+   }else{
+    e=buildHomeEnvironment051G6A(h,i);
+   }
+
+   list.push(e);
+  }

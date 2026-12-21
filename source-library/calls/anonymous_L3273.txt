@@ -1,0 +1,13 @@
+Function: anonymous_L3273
+File ID: anonymous_L3273
+Kind: ArrowFunctionExpression
+Lines: 3273-3279
+Parent: lightning
+Bytes: 92
+Parts: 1
+
+Direct call names:
+.dispose
+.remove
+
+Possible callers by name:

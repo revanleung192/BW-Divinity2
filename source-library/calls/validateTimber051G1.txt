@@ -1,0 +1,22 @@
+Function: validateTimber051G1
+File ID: validateTimber051G1
+Kind: FunctionDeclaration
+Lines: 14727-14754
+Parent: startDivinity
+Bytes: 741
+Parts: 1
+
+Direct call names:
+.abs
+.add
+.has
+.isArray
+.isFinite
+.isInteger
+.isSafeInteger
+Error
+treeKey051B
+
+Possible callers by name:
+restoreTimber051G1
+validateCiv051

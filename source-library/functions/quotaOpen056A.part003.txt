@@ -1,0 +1,41 @@
+已完成職業轉換："+q.changes+" 次"
+    ];
+    if(remaining<0)lines.push("預留未來職業空缺："+(-remaining)+" 人");
+    if(h<7||h>=18)lines.push("目前非轉職時段，等待日間工作時間。");
+    if(q.active&&draft.some((v,i)=>v!==q.target[i]))
+      lines.push("目前為未確認的配置草稿。");
+    if(q.error)lines.push("轉職提示："+q.error);
+    summary.textContent=lines.join("\n");
+    const warnings=[];
+    if(draft[0]+draft[3]===0)
+      warnings.push("⚠ 未安排農夫或漁夫，請留意糧食供應。");
+    if(draft[4]===0)
+      warnings.push("⚠ 未安排搬運工，部分物資可能無法入庫。");
+    if(draft[5]===0)
+      warnings.push("⚠ 未安排建築工，住宅施工可能停頓。");
+    message.textContent=warnings.join("\n");
+  }
+  for(const name of ["pointerdown","pointerup","mousedown",
+    "mouseup","click","dblclick","wheel","contextmenu","keyup"]){
+    dlg.addEventListener(name,event=>event.stopPropagation());
+  }
+  dlg.addEventListener("keydown",event=>{
+    event.stopPropagation();
+    if(event.key==="Escape")dlg.remove();
+  });
+  dlg.addEventListener("click",event=>{
+    if(event.target===dlg)dlg.remove();
+  });
+  document.body.appendChild(dlg);
+  render();
+  head.querySelector("button").focus();
+  const tick=setInterval(()=>{
+    if(!dlg.isConnected||e!==getEconomy055C()||
+      typeof memory050!=="undefined"&&memory050?.open){
+      clearInterval(tick);
+      if(dlg.isConnected)dlg.remove();
+      return;
+    }
+    render();
+  },700);
+}

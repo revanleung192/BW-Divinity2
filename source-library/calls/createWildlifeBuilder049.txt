@@ -1,0 +1,13 @@
+Function: createWildlifeBuilder049
+File ID: createWildlifeBuilder049
+Kind: FunctionDeclaration
+Lines: 7254-7480
+Parent: startDivinity
+Bytes: 6175
+Parts: 2
+
+Direct call names:
+wildlifeDefinitions049
+
+Possible callers by name:
+startDivinity

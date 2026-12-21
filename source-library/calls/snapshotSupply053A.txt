@@ -1,0 +1,15 @@
+Function: snapshotSupply053A
+File ID: snapshotSupply053A
+Kind: FunctionDeclaration
+Lines: 26345-26363
+Parent: startDivinity
+Bytes: 420
+Parts: 1
+
+Direct call names:
+.map
+.values
+cargo093
+
+Possible callers by name:
+nativeSnapshot100B05

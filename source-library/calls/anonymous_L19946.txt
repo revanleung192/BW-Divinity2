@@ -1,0 +1,13 @@
+Function: anonymous_L19946
+File ID: anonymous_L19946
+Kind: ArrowFunctionExpression
+Lines: 19946-19951
+Parent: uiFold052A
+Bytes: 137
+Parts: 1
+
+Direct call names:
+.add
+.delete
+
+Possible callers by name:

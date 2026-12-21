@@ -1,0 +1,170 @@
+function buildGecko052D(THREE){
+ const T=THREE;
+ const root=new T.Group();
+ root.name="Embertail · Knob-tailed Gecko";
+ root.userData.guardian052D=true;
+
+ const torso=new T.Group();
+ torso.position.y=1.43;
+ root.add(torso);
+
+ const colors={
+  skin:0xc9692a,
+  light:0xe58e3c,
+  dark:0x99451f,
+  amber:0xf1b04b,
+  belly:0xffdfa8,
+  cream:0xffedc5,
+  spot:0xffdf9c,
+  brown:0x63321d,
+  iris:0xe8a049,
+  black:0x100e12,
+  white:0xfffdf0
+ };
+
+ const materials={};
+
+ function mat(name){
+  if(materials[name])return materials[name];
+
+  const m=new T.MeshStandardMaterial({
+   color:colors[name],
+   roughness:name==="black"?.20:.85,
+   metalness:0,
+   flatShading:true
+  });
+
+  if(name==="white"){
+   m.emissive.setHex(0x888877);
+   m.emissiveIntensity=.65;
+  }
+
+  materials[name]=m;
+  return m;
+ }
+
+ const shapes={
+  main:new T.IcosahedronGeometry(1,1),
+  small:new T.IcosahedronGeometry(1,0),
+  eye:new T.SphereGeometry(1,16,12)
+ };
+
+ function part(parent,name,x,y,z,sx,sy,sz,kind="main"){
+  const m=new T.Mesh(shapes[kind],mat(name));
+  m.position.set(x,y,z);
+  m.scale.set(sx,sy,sz);
+  m.castShadow=true;
+  m.receiveShadow=true;
+  parent.add(m);
+  return m;
+ }
+
+ function group(parent,x,y,z){
+  const g=new T.Group();
+  g.position.set(x,y,z);
+  parent.add(g);
+  return g;
+ }
+
+ part(torso,"skin",0,.08,0,.77,.96,.57);
+ part(torso,"light",0,.60,-.03,.77,.58,.53);
+ part(torso,"belly",0,.03,.25,.64,.87,.40);
+ part(torso,"cream",0,.53,.28,.57,.46,.34);
+
+ const neck=part(torso,"light",0,.93,.005,.54,.48,.46);
+ const head=group(torso,0,1.34,.07);
+
+ part(head,"skin",0,.08,-.07,1.04,.70,.79);
+ part(head,"light",0,.04,.16,1.03,.65,.73);
+ part(head,"belly",0,-.24,.31,.92,.35,.72);
+ part(head,"light",0,-.015,.56,.82,.37,.59);
+ part(head,"cream",0,-.245,.65,.78,.19,.48);
+
+ const eyes=[],arms=[],legs=[];
+
+ for(const side of [-1,1]){
+  part(head,"amber",side*.67,.22,.49,.416,.434,.34);
+  const eye=group(head,side*.69,.22,.565);
+  eyes.push(eye);
+
+  part(eye,"iris",0,0,.045,.351,.38,.325,"eye");
+  part(eye,"black",side*.012,.005,.105,.303,.337,.296,"eye");
+  part(eye,"white",-.074,.136,.366,.069,.078,.037,"eye");
+  part(eye,"white",.093,-.06,.389,.027,.029,.015,"eye");
+
+  part(head,"dark",side*.29,.046,1.068,.063,.042,.064,"small");
+
+  const mouth=part(head,"brown",side*.301,-.185,1.018,.313,.019,.043,"small");
+  mouth.rotation.z=side*.08;
+
+  const arm=group(torso,side*.73,.63,0);
+  arms.push(arm);
+
+  const upper=part(arm,"skin",side*.10,-.32,.02,.225,.418,.225);
+  upper.rotation.z=side*.24;
+
+  const lower=part(arm,"light",side*.16,-.70,.10,.185,.363,.18);
+  lower.rotation.x=-.18;
+
+  part(arm,"belly",side*.175,-.985,.18,.216,.212,.20);
+
+  for(let j=-1;j<=1;j++){
+   const finger=part(arm,"cream",
+    side*(.17+j*.11),-1.12,.232,
+    .066,.158,.074,"small");
+
+   finger.rotation.z=side*j*.25;
+  }
+
+  const leg=group(root,side*.39,1.04,0);
+  legs.push(leg);
+
+  part(leg,"skin",0,-.236,-.012,.312,.43,.34);
+  part(leg,"light",side*.03,-.61,.008,.236,.392,.244);
+  part(leg,"belly",side*.025,-.887,.18,.323,.16,.439);
+
+  for(let j=-1;j<=1;j++){
+   part(leg,"cream",
+    side*.03+j*.148,-.929,.478,
+    .109,.092,.221,"small");
+  }
+
+  for(let j=0;j<4;j++){
+   part(head,"spot",
+    side*(.20+j*.15),.68-j*.046,-.06,
+    .057,.052,.062,"small");
+  }
+
+  for(let j=0;j<5;j++){
+   const y=.76-j*.26;
+   const x=side*(.57+.06*Math.sin(j));
+   part(torso,"spot",x,y,-.287,.068,.065,.072,"small");
+  }
+ }
+
+ for(let j=0;j<12;j++){
+  const x=((j%4)-1.5)*.26;
+  const y=.63-Math.floor(j/4)*.29;
+
+  part(torso,"spot",x,y,-.495,.063,.056,.062,"small");
+ }
+
+ const tail=buildFlatTail052E(T);
+tail.position.set(0,-.34,-.36);
+torso.add(tail);
+
+let phase=0,time=0;
+
+ function animate(dt,moving=false,resting=false){
+  dt=Math.min(.15,Math.max(0,dt));
+  time+=dt;
+  phase+=dt*(moving?6.4:1.1);
+
+  const stride=moving?Math.sin(phase):0;
+  const relax=resting?.22:0;
+
+  torso.position.y=1.43+
+   (moving?.055*Math.abs(Math.sin(phase)):.019*Math.sin(time*2.1))-relax*.55;
+
+  torso.rotation.x=.035+(resting?.12:0);
+ 

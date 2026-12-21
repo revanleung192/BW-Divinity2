@@ -1,0 +1,13 @@
+function snapshotHome051G3(){
+  return {
+   version:1,
+   people:civ051.people.map((p,i)=>{
+    const r=homeRecord051G3(p);
+    return {
+     key:personKey051G3(p,i),
+     home:r?.house?.key||null,
+     inside:!!r?.inside
+    };
+   })
+  };
+ }

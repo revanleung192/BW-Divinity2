@@ -1,0 +1,41 @@
+function validateSupply053A(data,plans){
+ if(data!==undefined&&data!==null&&(!Array.isArray(data.transit)||data.transit.length!==2||!validTransit093HF2(data.transit[0])||!validTransit093HF2(data.transit[1])))throw Error("建築在途材料數量無效。");
+
+  if(data===undefined)return true;
+
+  const integer=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+
+  const fail=()=>{throw Error("住宅工地及搬運材料存檔格式無效。")};
+
+  if(!data||data.version!==1||
+     typeof data.early!=="boolean"||
+     !Array.isArray(data.transit)||data.transit.length!==2||
+     !Array.isArray(data.sites)||data.sites.length!==2)fail();
+
+  if(data.early&&!plans?.[0])fail();
+
+  for(let i=0;i<2;i++){
+   const s=data.sites[i],t=data.transit[i];
+   const plan=plans?.[i];
+
+   if(!t||!integer(t.wood,6)||
+      !integer(t.stone,2)||t.wood+t.stone>6)fail();
+
+   if(s===null){
+    if(t.wood||t.stone)fail();
+    continue;
+   }
+
+   if(!plan||!s||s.tribe!==i||
+      !Number.isFinite(s.x)||!Number.isFinite(s.z)||
+      Math.hypot(s.x-plan.x,s.z-plan.z)>.01||
+      !integer(s.wood,12)||!integer(s.stone,6)||
+      !integer(s.handWood,s.wood)||
+      !integer(s.handStone,s.stone)||
+      s.wood+t.wood>12||s.stone+t.stone>6)fail();
+
+   if(plan.stage!=="planned"&&!(i===0&&data.early))fail();
+  }
+
+  return true;
+ }

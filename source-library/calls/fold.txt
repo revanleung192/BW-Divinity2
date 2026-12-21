@@ -1,0 +1,18 @@
+Function: fold
+File ID: fold
+Kind: FunctionDeclaration
+Lines: 34745-34760
+Parent: overviewEconomy055C
+Bytes: 397
+Parts: 1
+
+Direct call names:
+.addEventListener
+.appendChild
+.has
+el
+
+Possible callers by name:
+adaptivePanel055D
+ledgerPanel055E
+overviewEconomy055C

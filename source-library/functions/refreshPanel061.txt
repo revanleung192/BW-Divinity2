@@ -1,0 +1,67 @@
+function refreshPanel061(){
+ if(!village061.config.panel||!document.body)return;
+ if(!village061.ui){
+  const root=document.createElement("div");
+  root.id="divinityVillage061";
+  root.style.cssText="position:fixed;right:12px;top:145px;"+
+   "z-index:9488;background:#102932ed;border:1px solid #b99e64;"+
+   "border-radius:10px;color:#e2e9da;padding:9px;"+
+   "width:228px;max-height:40vh;overflow:auto;"+
+   "font:12px/1.7 Microsoft JhengHei,sans-serif;pointer-events:auto";
+  const head=document.createElement("button");
+  head.textContent="🏘️ 村莊建築 · V0.6.1 ＋";
+  head.style.cssText="width:100%;padding:7px;color:#edd39c";
+  const body=document.createElement("div");
+  body.hidden=true;
+  const info=document.createElement("div");
+  info.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0";
+  const retry=document.createElement("button");
+  retry.textContent="重新搜尋墳場位置";
+  retry.style.cssText="padding:7px;width:100%";
+  retry.onclick=()=>{
+   if(!village061.cemeteries[0])cemetery061(0);
+   refreshPanel061();
+  };
+  head.onclick=()=>{
+   body.hidden=!body.hidden;
+   head.textContent="🏘️ 村莊建築 · V0.6.1 "+(body.hidden?"＋":"－");
+   if(!body.hidden)refreshPanel061();
+  };
+  body.append(info,retry);
+  root.append(head,body);
+  for(const name of ["pointerdown","pointerup","mousedown","mouseup","click","wheel"])
+   root.addEventListener(name,e=>e.stopPropagation());
+  document.body.append(root);
+  village061.ui={root,info,retry};
+ }
+ const lines=["玩家文明設施",village061.config.mode,""];
+ for(const kind of ["factory","ranch","cemetery"]){
+  const key="0:"+kind;
+  const p=village061.reservations.get(key);
+  let existing=null;
+  if(kind==="factory"&&typeof industry057!=="undefined")
+   existing=industry057.records&&industry057.records[0];
+  if(kind==="ranch"&&typeof village058!=="undefined")
+   existing=village058.ranches&&village058.ranches[0];
+  if(kind==="cemetery")existing=village061.cemeteries[0];
+  const actual=point061(existing);
+  const err=village061.errors[0].get(kind);
+  const label=specs061[kind].label;
+  if(existing&&actual){
+   lines.push(label+"：有建築記錄");
+   lines.push("座標 "+actual.x.toFixed(1)+", "+actual.z.toFixed(1));
+  }else if(p){
+   lines.push(label+"：已選址，待確認");
+  }else{
+   lines.push(label+"："+(err||"等待初始化"));
+  }
+ }
+ const c=village061.cemeteries[0];
+ if(c){
+  lines.push("");
+  lines.push("預留墓位："+c.sites.length);
+  lines.push("死亡接駁：尚未啟用");
+ }
+ village061.ui.retry.disabled=!!c;
+ village061.ui.info.textContent=lines.join("\n");
+}

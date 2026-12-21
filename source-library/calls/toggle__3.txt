@@ -1,0 +1,20 @@
+Function: toggle
+File ID: toggle__3
+Kind: FunctionDeclaration
+Lines: 25782-25788
+Parent: runtime100B04
+Bytes: 176
+Parts: 1
+
+Direct call names:
+mount
+refresh
+
+Possible callers by name:
+anonymous_L24043
+anonymous_L25255
+anonymous_L25288
+anonymous_L25734
+anonymous_L25745
+anonymous_L25857
+onclick__11

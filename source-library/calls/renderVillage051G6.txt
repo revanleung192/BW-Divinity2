@@ -1,0 +1,20 @@
+Function: renderVillage051G6
+File ID: renderVillage051G6
+Kind: FunctionDeclaration
+Lines: 18623-18675
+Parent: startDivinity
+Bytes: 1704
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+.filter
+.padStart
+.reduce
+String
+line
+section
+
+Possible callers by name:
+renderOriginalLife052A

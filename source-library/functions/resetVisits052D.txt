@@ -1,0 +1,12 @@
+function resetVisits052D(){
+  for(const r of Array.from(sacred052D.visits.keys())){
+   releaseVisit052D(r);
+
+   if(r.mode==="templeWalk052D"||r.mode==="templePray052D"){
+    releaseLeisure051G5(r,1);
+   }
+  }
+
+  sacred052D.visits.clear();
+  sacred052D.slotOwners.clear();
+ }

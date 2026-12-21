@@ -1,0 +1,9 @@
+e=>{
+  if(e.code!=="KeyK"||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+
+  if(typeof memory050!=="undefined"&&memory050.open)return;
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||""))return;
+  if(e.target?.isContentEditable)return;
+
+  toggleGrowth051E(!growth051E.panelOpen);
+ }

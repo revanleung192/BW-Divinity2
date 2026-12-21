@@ -1,0 +1,37 @@
+function quotaUpdate056A(dt){
+  const q=quotaState056A();
+  if(!q.active||!Number.isFinite(dt)||dt<=0||
+     state.paused||(document.hidden&&!living096?.active)||!home051G3.ready||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+  q.timer+=Math.min(.2,dt);
+  if(q.timer<.8)return;
+  q.timer=0;
+  const hour=hour051();
+  if(hour<7||hour>=18)return;
+  try{
+    const e=getEconomy055C();
+    e.enabled[0]=false;
+    const people=quotaPeople056A();
+    const counts=quotaCounts056A(people);
+    const target=quotaTargets056A(q.target,people.length);
+    const plan=quotaPlan056A(counts,target);
+    if(!plan.shortages.length||!plan.excess.length)return;
+    const job=plan.shortages[0].job;
+    for(const item of plan.excess){
+      const eligible=people.filter(p=>
+        p.job===item.job&&jobAvailable055C(p)
+      ).sort((a,b)=>b.energy-a.energy||a.id-b.id);
+      for(const p of eligible){
+        if(setJob055C(p,job)){
+          q.changes++;
+          q.error="";
+          return;
+        }
+      }
+    }
+  }catch(err){
+    const msg=String(err?.message||err);
+    if(q.error!==msg)console.warn("DIVINITY Workforce",err);
+    q.error=msg;
+  }
+}

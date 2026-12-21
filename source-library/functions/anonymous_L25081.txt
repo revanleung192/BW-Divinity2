@@ -1,0 +1,8 @@
+(label,i)=>
+  '<div class="wf077job"><span>'+label+'</span>'+
+  '<b>'+counts[i]+'</b>'+
+  '<button data-i="'+i+'" data-d="-1" '+
+   (disabled||target[i]<=0?"disabled":"")+'>−</button>'+
+  '<strong>'+target[i]+'</strong>'+
+  '<button data-i="'+i+'" data-d="1" '+
+   (disabled||remaining<=0?"disabled":"")+'>＋</button></div>'

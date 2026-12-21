@@ -1,0 +1,26 @@
+Function: measure047
+File ID: measure047
+Kind: FunctionDeclaration
+Lines: 6032-6072
+Parent: startDivinity
+Bytes: 1216
+Parts: 1
+
+Direct call names:
+.addScaledVector
+.cos
+.exp
+.getWorldDirection
+.hypot
+.lengthSq
+.max
+.multiplyScalar
+.normalize
+.now
+.set
+.setFromMatrixColumn
+.sin
+clamp
+
+Possible callers by name:
+anonymous_L6610

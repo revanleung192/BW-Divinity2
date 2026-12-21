@@ -1,0 +1,5 @@
+o=>{
+
+  if(o.material&&!Array.isArray(o.material))
+   o.material.needsUpdate=true;
+ }

@@ -1,0 +1,3 @@
+message=>{
+   throw Error("世代傳承資料無效："+message);
+  }

@@ -1,0 +1,7 @@
+function awakeWitness052B(p){
+  const a=p?.agent;
+
+  return !!(a&&a.g&&a.g.visible&&
+   a.health>0&&!a.grabbed046&&!a.recovering047&&
+   !a.sleeping051G3&&!homeRecord051G3(p)?.inside);
+ }

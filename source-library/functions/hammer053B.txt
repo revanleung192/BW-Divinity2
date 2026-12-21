@@ -1,0 +1,21 @@
+function hammer053B(){
+  const g=new THREE.Group();
+
+  function piece(mat,x,y,z,w,h,d){
+   const m=new THREE.Mesh(
+    hammerGeo053B,hammerMat053B[mat]
+   );
+
+   m.position.set(x,y,z);
+   m.scale.set(w,h,d);
+   m.raycast=()=>{};
+   m.castShadow=true;
+   g.add(m);
+  }
+
+  piece("wood",0,.24,0,.065,.58,.065);
+  piece("head",0,.53,0,.14,.15,.34);
+
+  g.name="Builder hammer";
+  return g;
+ }

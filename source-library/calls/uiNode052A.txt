@@ -1,0 +1,34 @@
+Function: uiNode052A
+File ID: uiNode052A
+Kind: FunctionDeclaration
+Lines: 19858-19865
+Parent: startDivinity
+Bytes: 174
+Parts: 1
+
+Direct call names:
+.createElement
+String
+
+Possible callers by name:
+add
+ensureNav052A
+line__8
+line__9
+originalMemories052B
+overviewBuild053B
+overviewExpansion053
+overviewFaith052C
+overviewIndustry057
+overviewSacred052D
+renderLife051G
+supplyOverview053A
+text
+uiButton052A
+uiEmotion052A
+uiFold052A
+uiLine052A
+uiMemories052A
+uiMeter052A
+uiOverview052A
+uiSection052A

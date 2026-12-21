@@ -1,0 +1,10 @@
+e=>{
+  if(e.code!=="KeyP"||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(memory050.open)return;
+  if(/TEXTAREA|SELECT/.test(e.target?.tagName||""))return;
+
+  civ051.show=!civ051.show;
+  panel051.style.display=civ051.show?"block":"none";
+
+  if(civ051.show)renderPanel051();
+ }

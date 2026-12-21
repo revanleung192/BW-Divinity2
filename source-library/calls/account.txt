@@ -1,0 +1,17 @@
+Function: account
+File ID: account
+Kind: FunctionDeclaration
+Lines: 571-581
+Parent: livingWorld096
+Bytes: 238
+Parts: 1
+
+Direct call names:
+.isFinite
+.max
+.min
+paused
+
+Possible callers by name:
+pulse
+visibility

@@ -1,0 +1,15 @@
+Function: next
+File ID: next
+Kind: FunctionDeclaration
+Lines: 28291-28304
+Parent: boot061
+Bytes: 307
+Parts: 1
+
+Direct call names:
+.warn
+cemetery061
+refreshPanel061
+requestAnimationFrame
+
+Possible callers by name:

@@ -1,0 +1,15 @@
+Function: joint
+File ID: joint
+Kind: FunctionDeclaration
+Lines: 4089-4092
+Parent: createGodHand
+Bytes: 112
+Parts: 1
+
+Direct call names:
+.add
+.set
+
+Possible callers by name:
+createGodHand
+makeReactionRig047

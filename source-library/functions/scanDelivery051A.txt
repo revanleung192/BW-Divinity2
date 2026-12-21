@@ -1,0 +1,26 @@
+function scanDelivery051A(){
+  if(grab046.held||force047.flight)return;
+
+  for(let i=looseCrops046.length-1;i>=0;i--){
+   const item=looseCrops046[i];
+
+   if(!isLooseFood051A(item)||
+      logistics051A.claims.has(item)||handBusyItem051A(item))continue;
+
+   for(const depot of logistics051A.depots){
+    if(!depot)continue;
+
+    const distance=Math.hypot(item.x-depot.x,item.z-depot.z);
+
+    if(distance<=depot.radius){
+     const ok=deliver051A(item,depot.tribe);
+     if(ok){
+      notify(depot.tribe===0?
+       "🌾 曙光部族收到農作物，糧食 +1":
+       "🌾 已向另一個部族交付農作物");
+     }
+     break;
+    }
+   }
+  }
+ }

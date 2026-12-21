@@ -1,0 +1,6 @@
+(f,i)=>{
+   invariant050(finite050(f.x,-HW,HW)&&finite050(f.z,-HH,HH)&&
+    f.kind===nature048.flowers[i].kind&&
+    validVector050(f.position)&&validVector050(f.rotation),
+    "野花資料不兼容。");
+  }

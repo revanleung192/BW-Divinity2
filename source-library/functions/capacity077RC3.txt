@@ -1,0 +1,16 @@
+function capacity077RC3(){
+ const w=workforce077RC2;
+ const data=roster078D3();
+ const all=data.all;
+ const assigned=all.filter(p=>w.ids.includes(p.job));
+ const eligible=all.filter(p=>eligibility078D3(p,data)===true);
+ const freeAdults=eligible.filter(p=>p.job===7);
+ const unknown=all.filter(p=>eligibility078D3(p,data)===null);
+ w.native078D3=data.native!==null;
+ w.nativeCount078D3=data.native===null?0:data.native.size;
+ return {
+  all,assigned,eligible,freeAdults,unknown,
+  capacity:assigned.length+freeAdults.length,
+  counts:count077RC2(all)
+ };
+}

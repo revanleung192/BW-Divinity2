@@ -1,0 +1,5 @@
+o=>{
+   const dx=Math.max(0,Math.abs(o.x-x)-3.25);
+   const dz=Math.max(0,Math.abs(o.z-z)-2.4);
+   return Math.hypot(dx,dz)<o.r+.35;
+  }

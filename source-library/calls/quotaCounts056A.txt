@@ -1,0 +1,20 @@
+Function: quotaCounts056A
+File ID: quotaCounts056A
+Kind: FunctionDeclaration
+Lines: 33945-33951
+Parent: startDivinity
+Bytes: 182
+Parts: 1
+
+Direct call names:
+.fill
+.isInteger
+Array
+
+Possible callers by name:
+adultJob056B
+anonymous_L34229
+quotaOpen056A
+quotaState056A
+quotaUpdate056A
+render

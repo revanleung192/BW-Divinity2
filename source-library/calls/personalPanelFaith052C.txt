@@ -1,0 +1,18 @@
+Function: personalPanelFaith052C
+File ID: personalPanelFaith052C
+Kind: FunctionDeclaration
+Lines: 21586-21603
+Parent: startDivinity
+Bytes: 611
+Parts: 1
+
+Direct call names:
+.toFixed
+personalFaith052C
+recordFaith052C
+uiLine052A
+uiMeter052A
+uiSection052A
+
+Possible callers by name:
+renderLife051G

@@ -1,0 +1,98 @@
+付木材','delivered');
+  const track=node('div',panel,null,
+   'height:8px;background:#071822;border-radius:7px;overflow:hidden;margin:10px 0');
+  refs.fill=node('div',track,null,
+   'height:100%;width:0;background:linear-gradient(90deg,#498e85,#c7d286);transition:width .25s');
+  line(panel,'在途木材（可辨認）','transit');
+  line(panel,'尚欠木材','missing');
+  line(panel,'施工工作記錄','builders');
+  refs.pause=button(panel,'暫停新增建材供應',()=>{
+   paused=!paused;refresh();
+  });
+  refs.pause.style.width='100%';
+  refs.pause.style.marginTop='9px';
+  divider();
+  refs.status=node('div',panel,'正常供應',
+   'font-size:13px;text-align:center;border-radius:8px;padding:10px;background:#1b463b;color:#a7edbd');
+  node('div',panel,'只管理自己的文明。政策於重新讀檔後重設，不改寫世界存檔。',
+   'font-size:11px;color:#8fb0bc;margin-top:10px');
+  node('div',panel,'V1.0.0 DEV B04 · Candidate',
+   'font:10px monospace;letter-spacing:1px;color:#7298a5;margin-top:11px;text-align:center');
+ }
+ function toggle(value){
+  if(!panel)mount();
+  if(!panel)return;
+  open=typeof value==='boolean'?value:!open;
+  panel.style.display=open?'block':'none';
+  if(open)refresh();
+ }
+ function transit(){
+  let sum=0,known=true;
+  for(const [p,j] of supply053A.jobs){
+   if(!j)continue;
+   const t=Number.isInteger(j.tribe)?j.tribe:p?.tribe;
+   if(t!==0)continue;
+   if(j.kind!=='wood')continue;
+   if(typeof j.loaded!=='boolean'){known=false;continue}
+   if(!j.loaded)continue;
+   if(typeof cargo093!=='function'){known=false;continue}
+   const n=cargo093(j);
+   if(Number.isFinite(n)&&n>=0)sum+=n;else known=false;
+  }
+  return known?sum:null;
+ }
+ function refresh(){
+  if(!panel||!open)return;
+  try{
+   const wood=stock();
+   const plan=expansion053.plans?.[0];
+   const site=supply053A.sites?.[0];
+   const project=build053B.projects?.[0];
+   const cost=expansion053.types?.house?.wood;
+   const delivered=Number.isFinite(site?.wood)?site.wood:null;
+   const needed=Number.isFinite(cost)?cost:12;
+   refs.stock.textContent=wood??'—';
+   refs.reserve.textContent=reserve;
+   refs.available.textContent=wood==null?'—':Math.max(0,wood-reserve);
+   refs.stage.textContent=project?'施工中':
+    site?'材料供應中':plan?'已有計劃':'等待建築計劃';
+   refs.delivered.textContent=delivered==null?'—':delivered+' / '+needed;
+   refs.fill.style.width=(delivered==null?0:
+    Math.max(0,Math.min(100,delivered/needed*100)))+'%';
+   refs.transit.textContent=transit()??'—';
+   refs.missing.textContent=delivered==null?'—':Math.max(0,needed-delivered);
+   let workers=0,known=true;
+   for(const [p,j] of build053B.jobs){
+    const t=Number.isInteger(p?.tribe)?p.tribe:j?.tribe;
+    if(t==null)known=false;
+    if(t===0)workers++;
+   }
+   refs.builders.textContent=known?workers:'—';
+   buttons.forEach((b,i)=>{
+    const selected=levels[i]===reserve;
+    b.style.background=selected?'#806337':'#24434e';
+    b.style.borderColor=selected?'#e6c47c':'#52717b';
+    b.setAttribute('aria-pressed',String(selected));
+   });
+   refs.pause.textContent=paused?'恢復新增建材供應':'暫停新增建材供應';
+   refs.pause.style.background=paused?'#23594a':'#64483a';
+   const blocked=block(0);
+   refs.status.textContent=disabled?'政策已停用':
+    paused?'已暫停新增建材供應':
+    wood==null?'無法辨認木材庫存':
+    blocked?'等待木材補充（詳見文明發展政策）':
+    reserve===0?'原生供應模式':'儲備達標 · 允許原生派工';
+   refs.status.style.background=blocked?'#584329':'#1b463b';
+   refs.status.style.color=blocked?'#f0d08b':'#a7edbd';
+  }catch(e){warn(e)}
+ }
+ function tick(dt){
+  try{
+   if(!panel&&!document.getElementById('divinityB04Control'))mount();
+   if(!open||document.hidden)return;
+   if(Number.isFinite(dt)&&dt>0)elapsed+=dt;
+   if(elapsed>=.3){elapsed=0;refresh()}
+  }catch(e){warn(e)}
+ }
+ window.addEventListener('keydown',e=>{
+  if(e.repeat||e.ctrlKey||e.altKey|

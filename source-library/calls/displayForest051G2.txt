@@ -1,0 +1,20 @@
+Function: displayForest051G2
+File ID: displayForest051G2
+Kind: FunctionDeclaration
+Lines: 15069-15093
+Parent: startDivinity
+Bytes: 605
+Parts: 1
+
+Direct call names:
+.get
+.makeScale
+.makeTranslation
+.max
+.min
+.multiply
+terrain
+writeVisual051G1
+
+Possible callers by name:
+onBeforeRender

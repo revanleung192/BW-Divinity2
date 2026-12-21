@@ -1,0 +1,13 @@
+Function: ranchSite058
+File ID: ranchSite058
+Kind: FunctionDeclaration
+Lines: 27202-27204
+Parent: startDivinity
+Bytes: 72
+Parts: 1
+
+Direct call names:
+getLot062A
+
+Possible callers by name:
+setupRanch059

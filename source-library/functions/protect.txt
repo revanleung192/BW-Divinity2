@@ -1,0 +1,12 @@
+function protect(tribe){
+  if(tribe!==0||!ui.active)return false;
+  const a=ui.active;
+  if(expansion053.plans[0]!==a.plan){
+   ui.active=null;return false;
+  }
+  a.plan.stage="planned";
+  expansion053.scans[0]=null;
+  expansion053.next[0]=expansion053.clock+10;
+  expansion053.reasons[0]="玩家指定住宅工程";
+  return true;
+ }

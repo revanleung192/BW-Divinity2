@@ -1,0 +1,118 @@
+isFinite(x)||!Number.isFinite(z))
+   return false;
+  try{
+   for(const [other,c] of claims){
+    if(other!==p&&c.until>clock&&Math.hypot(c.x-x,c.z-z)<.9)return true;
+   }
+   for(const other of civ051.people){
+    if(other===p)continue;
+    const a=other?.agent;
+    if(!a?.g?.visible||a.grabbed046||a.sleeping051G3||a.health<=0)continue;
+    if(Number.isFinite(a.x)&&Number.isFinite(a.z)&&Math.hypot(a.x-x,a.z-z)<.75)
+     return true;
+   }
+  }catch(e){return false}
+  return false;
+ }
+ function reserve(p,x,z){
+  if(!opt.traffic||!p?.agent||!Number.isFinite(x)||!Number.isFinite(z))return;
+  claims.set(p,{x,z,until:clock+12});
+ }
+ function tick(dt){
+  if(!Number.isFinite(dt)||dt<=0||state.paused)return;
+  clock+=dt;acc+=dt;
+  if(acc<.4)return;
+  acc=0;
+  try{
+   if(!document.getElementById('divinityB05Policies'))mount();
+   if(statusNode&&statusNode.offsetParent!==null)refresh();
+   for(const [p,c] of claims){
+    const a=p?.agent;
+    if(!a||c.until<=clock||a.grabbed046||a.sleeping051G3||
+      a.health<=0||!a.g?.visible||!civ051.people.includes(p))
+     claims.delete(p);
+   }
+  }catch(e){
+   if(!tick.warned){
+    tick.warned=true;console.warn('DIVINITY B05 update',e);
+   }
+  }
+ }
+ return {block,pauseAuto,save,restore,tick,occupied,reserve,release,chooseB06(list,p){return divinity100B06().choose(list,p,claims,clock)}};
+})({"housing":true,"traffic":true},function economyB05(t,wood,reserve,paused,buffer,latch){
+ if(t!==0)return {blocked:false,latch:false};
+ if(paused)return {blocked:true,latch:!!latch};
+ if(reserve===0)return {blocked:false,latch:false};
+ if(!Number.isFinite(wood)||wood<0)return {blocked:true,latch:true};
+ const needed=reserve+((buffer&&latch)?12:6);
+ const blocked=wood<needed;
+ return {blocked,latch:buffer&&blocked};
+},function normalizeB05(data,housing){
+ const valid=data&&typeof data==='object'&&!Array.isArray(data)&&data.version===1;
+ return {
+  version:1,
+  reserve:valid&&[0,12,24,36,48,60].includes(data.reserve)?data.reserve:0,
+  paused:!!(valid&&data.paused===true),
+  buffer:!!(valid&&data.buffer===true),
+  manual:!!(valid&&housing&&data.manual===true),
+  latch:!!(valid&&data.buffer===true&&data.latch===true)
+ };
+});
+ }
+ return divinity100B05.instance;
+}
+
+function divinity100B04(){
+ if(!divinity100B04.instance){
+  divinity100B04.instance=(function runtime100B04(policy){
+ 'use strict';
+ const levels=[0,12,24,36,48,60];
+ let reserve=0,paused=false,open=false;
+ let panel=null,launcher=null,elapsed=0;
+ let lastError='',disabled=false;
+ let refs={},buttons=[];
+ function stock(){
+  const n=civ051.stocks?.[0]?.wood;
+  return Number.isFinite(n)?n:null;
+ }
+ function block(t){
+  if(disabled||t!==0)return false;
+  return divinity100B05().block(t,stock(),reserve,paused);
+ }
+ function reset(){
+  reserve=0;paused=false;disabled=false;
+  elapsed=0;lastError='';
+  if(open)refresh();
+ }
+ function warn(e){
+  const message=String(e.message||e);
+  if(message!==lastError){
+   lastError=message;
+   console.warn('DIVINITY B04',e);
+  }
+ }
+ function node(tag,parent,text,style){
+  const e=document.createElement(tag);
+  if(text!=null)e.textContent=text;
+  if(style)e.style.cssText=style;
+  if(parent)parent.append(e);
+  return e;
+ }
+ function stopEvents(e){
+  for(const n of ['pointerdown','pointerup','pointermove','mousedown','mouseup','click','dblclick','touchstart','touchend','wheel','contextmenu']){
+   e.addEventListener(n,ev=>{
+    ev.stopPropagation();
+    if(n==='contextmenu')ev.preventDefault();
+   });
+  }
+ }
+ function button(parent,label,fn){
+  const e=node('button',parent,label,
+   'font:13px Microsoft JhengHei,sans-serif;color:#f4dfb6;background:#24434e;border:1px solid #52717b;padding:8px 10px;border-radius:7px;cursor:pointer;width:auto;height:auto;line-height:1.4');
+  e.type='button';
+  e.onclick=ev=>{ev.stopPropagation();try{fn()}catch(error){warn(error)}};
+  return e;
+ }
+ function line(parent,label,key){
+  const row=node('div',parent,null,
+   'display:flex;justify-content:space-between;gap:10px;align-items:center;margin:7px 

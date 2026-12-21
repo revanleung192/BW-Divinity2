@@ -1,0 +1,16 @@
+Function: ghost
+File ID: ghost
+Kind: FunctionDeclaration
+Lines: 23696-23718
+Parent: installDivineHousing090
+Bytes: 720
+Parts: 1
+
+Direct call names:
+.add
+.traverse
+add
+
+Possible callers by name:
+prepare
+submit

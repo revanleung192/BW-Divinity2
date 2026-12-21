@@ -1,0 +1,27 @@
+function uiEmotion052A(parent,r){
+  const card=uiNode052A("div",
+   "text-align:center;background:linear-gradient(135deg,#284b3b,#203c31);border:1px solid #a3c19144;border-radius:11px;padding:14px 5px;margin:10px 0 13px"
+  );
+
+  card.append(
+   uiNode052A("div","color:#abc7ad;font-size:11px","對神明的看法"),
+   uiNode052A("div","color:#f0d5a1;font-weight:bold;font-size:19px;margin:9px 0",opinionEmotion052(r)),
+   uiNode052A("div","color:#cae0c4;font-size:12px","目前心情："+moodEmotion052(r))
+  );
+
+  parent.appendChild(card);
+
+  for(let i=0;i<8;i++){
+   uiMeter052A(
+    parent,
+    emotion052.icons[i]+" "+(i===7?"信仰":emotion052.labels[i]),
+    r.values[i],
+    emotion052.colors[i]
+   );
+  }
+
+  uiSection052A(parent,"🖐️ 神明互動");
+  uiLine052A(parent,"被神明拋擲",r.counts.throws+" 次");
+  uiLine052A(parent,"接受治療",r.counts.heals+" 次");
+  uiLine052A(parent,"受到神罰",r.counts.thunder+" 次");
+ }

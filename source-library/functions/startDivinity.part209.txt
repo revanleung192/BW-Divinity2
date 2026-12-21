@@ -1,0 +1,132 @@
+" 次"+
+    "\n飢餓家庭人口："+s.familyHungry+" 人",
+    e.daily[0].missed||s.familyHungry?"#f0a678":"#acd3ae");
+
+  const foodAverage=averages("food",7);
+  if(s.status.days<1){
+    info(per,"🚨 糧食不足一日，文明需要緊急補充糧食。","#ff9781");
+  }else if(s.status.days<2){
+    info(per,"⚠ 糧食不足兩日，請留意農業供應。","#f4b17c");
+  }else if(foodAverage!==null&&foodAverage<0){
+    info(per,"⚠ 最近七日糧食平均淨變化為負數。","#e6bc87");
+  }
+  root.appendChild(per);
+
+  const building=fold("🏗️ 工程供應進度","ledger-building055E");
+  if(s.planned){
+    const wood=s.site?.wood||0;
+    const stone=s.site?.stone||0;
+    meter(building,"🪵 到場木材",wood,12,"#c59862");
+
+    const delivered=Math.min(12,wood);
+    info(building,"材料到場進度："+(delivered/12*100).toFixed(1)+"%"+
+      "\n運輸中木材："+s.transitWood+
+      
+      "\n尚待安排木材："+s.materials.needWood+
+      "");
+    if(s.materials.missingWood){
+      info(building,"倉庫材料不足"+
+        "\n木材缺口："+s.materials.missingWood+
+        "","#ecac7c");
+    }else if(wood>=12){
+      info(building,"✅ 住宅建築材料已到齊。","#a7dcaa");
+    }else{
+      info(building,"現有庫存可供應餘下材料。","#b3d7ad");
+    }
+    info(building,"材料到場進度並不等同施工完成進度。","#93afb8");
+  }else{
+    info(building,"目前沒有正式住宅供應工程。");
+  }
+  root.appendChild(building);
+
+  const archive=fold("📚 每日資源帳簿","ledger-archive055E");
+  for(const day of list.slice(-14).reverse()){
+    const item=fold(dateLife054B(day.day)+" · 糧食 "+sign(day.food),
+      "ledger-day055E-"+day.day);
+    if(ledgerValid055E(day.ledger055E)){
+      showLedger(item,day.ledger055E);
+    }else{
+      info(item,"此日只有原有經濟結餘資料。"+
+        "\n🌾 糧食："+sign(day.food)+
+        "\n🪵 木材："+sign(day.wood)+
+        
+        "\n家庭供餐："+day.served+
+        "\n未能供餐："+day.missed);
+    }
+    archive.appendChild(item);
+  }
+  if(!list.length)info(archive,"尚未完成第一個經濟結算日。");
+  if(e.ledgerError055E){
+    info(archive,"帳目系統提示："+e.ledgerError055E,"#eea781");
+  }
+  root.appendChild(archive);
+}
+
+function closeEconomyDay055C(day){
+  const e=getEconomy055C();
+
+  for(let tribe=0;tribe<2;tribe++){
+   const end=resourceEconomy055C(tribe);
+   const start=e.baseline[tribe]||end;
+   const meals=e.daily[tribe];
+
+   e.history[tribe].push({
+    day,
+    food:end.food-start.food,
+    wood:end.wood-start.wood,
+    stone:end.stone-start.stone,
+    served:meals.served,
+    missed:meals.missed
+   });
+
+   ledgerSafe055E(e,()=>ledgerClose055E(e,tribe,day));
+if(e.history[tribe].length>14)e.history[tribe].shift();
+
+   e.baseline[tribe]=end;
+   e.daily[tribe]={served:0,missed:0};
+   ledgerSafe055E(e,()=>ledgerNext055E(e,tribe,day,end));
+  }
+
+  for(const r of e.children.values()){
+   r.day=day+1;
+   r.served=0;
+   r.missed=0;
+  }
+ }
+
+ function economicStats055C(tribe){
+  const e=getEconomy055C();
+  const w=lifeWorld054E();
+
+  const people=civ051.people.filter(p=>p.tribe===tribe);
+  const children=w.children.filter(c=>c.tribe===tribe);
+  const resources=resourceEconomy055C(tribe);
+
+  const familyDemand=children.reduce((sum,c)=>
+   sum+mealSlots055C(childAge054E(c)).length,0
+  );
+
+  const daily=people.length*3+familyDemand;
+  const status=foodLevel055C(resources.food,daily);
+
+  const site=supply053A.sites[tribe];
+  const plan=expansion053.plans[tribe];
+
+  let transitWood=0,transitStone=0;
+
+  for(const job of supply053A.jobs.values()){
+   if(job.tribe!==tribe||!job.loaded)continue;
+
+   if(job.kind==="wood")transitWood++;
+   if(job.kind==="stone")transitStone++;
+  }
+
+  const planned=!!site||plan?.stage==="planned";
+
+  const materials=budget055C(
+   resources.wood,resources.stone,
+   site?.wood||0,site?.stone||0,
+   transitWood,transitStone,planned
+  );
+
+  const count=job=>people.filter(p

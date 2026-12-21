@@ -1,0 +1,3 @@
+o=>
+   o.resource051C==="fish"&&owner051A(o)===0&&
+   !logistics051A.claims.has(o)

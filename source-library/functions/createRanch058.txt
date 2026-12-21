@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: createRanch058
+Parts: 2
+First: createRanch058.part001.txt
+Last: createRanch058.part002.txt
+Concatenate parts without inserting extra characters.

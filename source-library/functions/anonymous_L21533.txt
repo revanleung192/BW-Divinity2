@@ -1,0 +1,5 @@
+p=>({
+   p,
+   d:personalFaith052C(emotion052.records.get(p)),
+   f:recordFaith052C(p)
+  })

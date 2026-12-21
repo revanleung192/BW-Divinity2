@@ -1,0 +1,13 @@
+function ledgerClose055E(e,tribe,day){
+  const r=ledgerObserve055E(e,tribe,day);
+  if(!r||!ledgerValid055E(r))return;
+  const list=e.history[tribe];
+  const item=list[list.length-1];
+  if(!item||item.day!==day)return;
+  if(item.served!==r.served)return;
+  for(const k of ["food","wood","stone"]){
+    if(Math.abs(item[k]-(r.previous[k]-r.start[k]))>.001)
+      return;
+  }
+  item.ledger055E=ledgerCopy055E(r);
+}

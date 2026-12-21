@@ -1,0 +1,3 @@
+function independent054H(c){
+  return getLegacy054H().independent.has(c.id);
+ }

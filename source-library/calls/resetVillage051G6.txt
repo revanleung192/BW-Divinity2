@@ -1,0 +1,18 @@
+Function: resetVillage051G6
+File ID: resetVillage051G6
+Kind: FunctionDeclaration
+Lines: 18677-18697
+Parent: startDivinity
+Bytes: 409
+Parts: 1
+
+Direct call names:
+.warn
+String
+syncHomes051G6A
+updateLights051G3
+updateResidential051G6A
+
+Possible callers by name:
+nativeRestore100B05
+startDivinity

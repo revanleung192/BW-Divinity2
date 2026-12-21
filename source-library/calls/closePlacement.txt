@@ -1,0 +1,18 @@
+Function: closePlacement
+File ID: closePlacement
+Kind: FunctionDeclaration
+Lines: 23742-23748
+Parent: installDivineHousing090
+Bytes: 209
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+anonymous_L24036
+anonymous_L24043
+clearSession
+onclick__10
+submit
+tick
+toggle

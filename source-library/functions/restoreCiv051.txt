@@ -1,0 +1,8 @@
+function restoreCiv051(data){
+ const result=nativeRestore100B05.apply(this,arguments);
+ if(result!==false){
+ try{divinity100B05().restore(data?.constructionPolicy100B05);}
+ catch(e){console.warn("DIVINITY B05 restore",e);}
+ }
+ return result;
+ }

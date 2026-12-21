@@ -1,0 +1,15 @@
+Function: material051A
+File ID: material051A
+Kind: FunctionDeclaration
+Lines: 10194-10201
+Parent: startDivinity
+Bytes: 198
+Parts: 1
+
+Direct call names:
+.get
+.has
+.set
+
+Possible callers by name:
+mesh051A

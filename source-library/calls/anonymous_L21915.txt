@@ -1,0 +1,14 @@
+Function: anonymous_L21915
+File ID: anonymous_L21915
+Kind: ArrowFunctionExpression
+Lines: 21915-21921
+Parent: details
+Bytes: 180
+Parts: 1
+
+Direct call names:
+.set
+.setMatrixAt
+.updateMatrix
+
+Possible callers by name:

@@ -1,0 +1,185 @@
+ue;
+  for(const spec of definitions){
+   let best=null,bestScore=Infinity;
+   for(const scale of [1,.88,1.12,.78,1.25,1.4]){
+    for(let k=0;k<48;k++){
+     const step=k%2===0?k/2:-(k+1)/2;
+     const a=step*Math.PI/24;
+     const c=Math.cos(a),s=Math.sin(a);
+     const x=v.x+(spec.dx*c-spec.dz*s)*scale;
+     const z=v.z+(spec.dx*s+spec.dz*c)*scale;
+     const r=spec.r;
+     const d=Math.hypot(x-v.x,z-v.z);
+     if(d<17+r)continue;
+     if(Math.abs(x)>HW-r-5||Math.abs(z)>HH-r-5)continue;
+     if(other&&Math.hypot(x-other.x,z-other.z)<d+2*r)
+      continue;
+     if(initialLots062A.some(q=>
+      Math.hypot(q.x-x,q.z-z)<q.r+r+4))continue;
+     const y=baseTerrain062A(x,z);
+     if(!Number.isFinite(y)||y<1.05||y>15)continue;
+     if(waterDistance(x,z)<r+.7)continue;
+     let valid=true,variation=0;
+     for(let ring=1;ring<=3&&valid;ring++){
+      for(let j=0;j<20;j++){
+       const angle=j*Math.PI/10;
+       const px=x+Math.cos(angle)*(r+1.5)*ring/3;
+       const pz=z+Math.sin(angle)*(r+1.5)*ring/3;
+       const h=baseTerrain062A(px,pz);
+       if(!Number.isFinite(h)||h<.7||
+          waterDistance(px,pz)<.35){
+        valid=false;break;
+       }
+       variation=Math.max(variation,Math.abs(h-y));
+      }
+     }
+     if(!valid||variation>3.2)continue;
+     const score=variation*3+
+      Math.abs(scale-1)*22+Math.abs(step)*.22;
+     if(score<bestScore){
+      bestScore=score;
+      best={x,z,y,r,tribe,kind:spec.kind,
+       yaw:Math.atan2(v.x-x,v.z-z)};
+     }
+    }
+   }
+   if(best)initialLots062A.push(best);
+   else console.warn("V062a 無安全初始地皮",tribe,spec.kind);
+  }
+ }
+}
+
+function terrain(x,z){
+ const original=baseTerrain062A(x,z);
+ for(const p of initialLots062A){
+  const outer=p.r+3.5;
+  const dx=x-p.x,dz=z-p.z;
+  if(Math.abs(dx)>outer||Math.abs(dz)>outer)continue;
+  const d=Math.hypot(dx,dz);
+  if(d>=outer)continue;
+  if(waterDistance(x,z)<.3)return original;
+  if(d<=p.r)return p.y;
+  const t=clamp((d-p.r)/3.5,0,1);
+  return p.y+(original-p.y)*t*t*(3-2*t);
+ }
+ return original;
+}
+
+prepareLots062A();
+
+await loadStage(1,15);
+const terrainGeo=new THREE.PlaneGeometry(
+ W,H,W,H
+);
+
+terrainGeo.rotateX(-Math.PI/2);
+
+const terrainPos=terrainGeo.attributes.position;
+
+const terrainColors=[];
+
+for(let i=0;i<terrainPos.count;i++){
+
+ const x=terrainPos.getX(i);
+ const z=terrainPos.getZ(i);
+ const y=terrain(x,z);
+
+ terrainPos.setY(i,y);
+
+ const c=new THREE.Color(terrainColor(x,z,y));
+
+ c.multiplyScalar(rnd(.965,1.035));
+
+ terrainColors.push(c.r,c.g,c.b);
+}
+
+terrainGeo.setAttribute(
+ "color",
+ new THREE.Float32BufferAttribute(terrainColors,3)
+);
+
+terrainGeo.computeVertexNormals();
+
+const land=mesh(
+ terrainGeo,
+ new THREE.MeshStandardMaterial({
+  vertexColors:true,
+  flatShading:true
+ })
+);
+
+land.castShadow=false;
+
+await loadStage(2,35);
+const oceanGeo=new THREE.PlaneGeometry(W+400,H+400,180,150);
+
+oceanGeo.rotateX(-Math.PI/2);
+
+const ocean=mesh(
+ oceanGeo,
+ new THREE.MeshStandardMaterial({
+  color:0x268fab,
+  roughness:.38,
+  metalness:.09,
+  flatShading:true
+ })
+);
+
+ocean.castShadow=false;
+ocean.receiveShadow=false;
+
+const oceanPos=oceanGeo.attributes.position;
+
+// ==========================================
+// COLLISION SPATIAL HASH
+// ==========================================
+
+const obstacles=[];
+const buckets=new Map();
+const BUCKET=6;
+
+function bucketKey(x,z){
+
+ return Math.floor(x/BUCKET)+":"+Math.floor(z/BUCKET);
+}
+
+function addObstacle(x,z,r,type,object=null){
+
+ const item={x,z,r,type,object};
+
+ obstacles.push(item);
+
+ const key=bucketKey(x,z);
+
+ if(!buckets.has(key))buckets.set(key,[]);
+
+ buckets.get(key).push(item);
+
+ return item;
+}
+
+function nearby(x,z,r=5){
+
+ const result=[];
+
+ const x0=Math.floor((x-r)/BUCKET);
+ const x1=Math.floor((x+r)/BUCKET);
+ const z0=Math.floor((z-r)/BUCKET);
+ const z1=Math.floor((z+r)/BUCKET);
+
+ for(let a=x0;a<=x1;a++){
+
+  for(let b=z0;b<=z1;b++){
+
+   const list=buckets.get(a+":"+b);
+
+   if(list)result.push(...list);
+  }
+ }
+
+ return result;
+}
+
+let collisionChecks=0;
+
+function blocked(x,z,r)

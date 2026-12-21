@@ -1,0 +1,23 @@
+Function: manualDelivery051D
+File ID: manualDelivery051D
+Kind: FunctionDeclaration
+Lines: 10698-10729
+Parent: startDivinity
+Bytes: 814
+Parts: 1
+
+Direct call names:
+.has
+Number
+deliver051A
+deliveredGift052A
+deliveryText051C
+handBusyItem051A
+inStore051D
+isLooseFood051A
+notify
+refreshStore051D
+resourceText051C
+
+Possible callers by name:
+scanResources051B

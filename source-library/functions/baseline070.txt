@@ -1,0 +1,5 @@
+function baseline070(){
+ if(domain070.initial!==null)return;
+ const homes=homeKeys071();
+ if(homes.size)domain070.initial=new Set(homes.keys());
+}

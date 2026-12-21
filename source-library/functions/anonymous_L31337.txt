@@ -1,0 +1,2 @@
+r=>
+   byId.has(r.a)&&byId.has(r.b)

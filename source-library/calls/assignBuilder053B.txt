@@ -1,0 +1,25 @@
+Function: assignBuilder053B
+File ID: assignBuilder053B
+Kind: FunctionDeclaration
+Lines: 28559-28618
+Parent: startDivinity
+Bytes: 2070
+Parts: 1
+
+Direct call names:
+.cos
+.filter
+.from
+.push
+.set
+.sin
+.some
+.sort
+.values
+activeSupply053A
+createBuild053B
+route051A
+walkable051A
+
+Possible callers by name:
+updateBuild053B

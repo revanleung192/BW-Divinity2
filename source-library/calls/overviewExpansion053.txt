@@ -1,0 +1,32 @@
+Function: overviewExpansion053
+File ID: overviewExpansion053
+Kind: FunctionDeclaration
+Lines: 24173-24263
+Parent: startDivinity
+Bytes: 2405
+Parts: 1
+
+Direct call names:
+.floor
+.hypot
+.min
+.push
+.toFixed
+housingDemand053
+line
+overviewEconomy055C
+overviewGenerations054B
+overviewHousing053C
+overviewLegacy054H
+overviewNewLife054E
+settlementOverview053D
+supplyOverview053A
+text
+uiButton052A
+uiFold052A
+uiMeter052A
+uiNode052A
+villageCenter053
+
+Possible callers by name:
+renderLife051G

@@ -1,0 +1,4 @@
+function safeDomain(x,z){
+  if(!domainCheck090)return false;
+  try{return domainCheck090(x,z)===true}catch(e){return false}
+ }

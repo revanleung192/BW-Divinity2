@@ -1,0 +1,12 @@
+function debugRing(x,y,z,r,mat){
+
+ const m=new THREE.Mesh(circleGeo,mat);
+
+ m.position.set(x,y+.14,z);
+ m.rotation.x=-Math.PI/2;
+ m.scale.setScalar(r);
+
+ debugGroup.add(m);
+
+ debugRings.push(m);
+}

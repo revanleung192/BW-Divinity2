@@ -1,0 +1,11 @@
+Function: anonymous_L2412
+File ID: anonymous_L2412
+Kind: ArrowFunctionExpression
+Lines: 2412-2414
+Parent: update
+Bytes: 70
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

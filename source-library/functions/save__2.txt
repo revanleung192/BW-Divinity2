@@ -1,0 +1,7 @@
+function save(){
+  const old=core().readB05();
+  return normalize({
+   version:1,reserve:old.reserve,paused:old.paused,
+   buffer,manual,latch
+  },opt.housing);
+ }

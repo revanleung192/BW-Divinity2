@@ -1,0 +1,129 @@
+ery");
+  return true;
+ }catch(e){
+  village061.reservations.delete(key);
+  village061.errors[tribe].set("cemetery",String(e.message||e));
+  console.warn("DIVINITY 061 cemetery",e);
+  return false;
+ }
+}
+
+function refreshPanel061(){
+ if(!village061.config.panel||!document.body)return;
+ if(!village061.ui){
+  const root=document.createElement("div");
+  root.id="divinityVillage061";
+  root.style.cssText="position:fixed;right:12px;top:145px;"+
+   "z-index:9488;background:#102932ed;border:1px solid #b99e64;"+
+   "border-radius:10px;color:#e2e9da;padding:9px;"+
+   "width:228px;max-height:40vh;overflow:auto;"+
+   "font:12px/1.7 Microsoft JhengHei,sans-serif;pointer-events:auto";
+  const head=document.createElement("button");
+  head.textContent="🏘️ 村莊建築 · V0.6.1 ＋";
+  head.style.cssText="width:100%;padding:7px;color:#edd39c";
+  const body=document.createElement("div");
+  body.hidden=true;
+  const info=document.createElement("div");
+  info.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0";
+  const retry=document.createElement("button");
+  retry.textContent="重新搜尋墳場位置";
+  retry.style.cssText="padding:7px;width:100%";
+  retry.onclick=()=>{
+   if(!village061.cemeteries[0])cemetery061(0);
+   refreshPanel061();
+  };
+  head.onclick=()=>{
+   body.hidden=!body.hidden;
+   head.textContent="🏘️ 村莊建築 · V0.6.1 "+(body.hidden?"＋":"－");
+   if(!body.hidden)refreshPanel061();
+  };
+  body.append(info,retry);
+  root.append(head,body);
+  for(const name of ["pointerdown","pointerup","mousedown","mouseup","click","wheel"])
+   root.addEventListener(name,e=>e.stopPropagation());
+  document.body.append(root);
+  village061.ui={root,info,retry};
+ }
+ const lines=["玩家文明設施",village061.config.mode,""];
+ for(const kind of ["factory","ranch","cemetery"]){
+  const key="0:"+kind;
+  const p=village061.reservations.get(key);
+  let existing=null;
+  if(kind==="factory"&&typeof industry057!=="undefined")
+   existing=industry057.records&&industry057.records[0];
+  if(kind==="ranch"&&typeof village058!=="undefined")
+   existing=village058.ranches&&village058.ranches[0];
+  if(kind==="cemetery")existing=village061.cemeteries[0];
+  const actual=point061(existing);
+  const err=village061.errors[0].get(kind);
+  const label=specs061[kind].label;
+  if(existing&&actual){
+   lines.push(label+"：有建築記錄");
+   lines.push("座標 "+actual.x.toFixed(1)+", "+actual.z.toFixed(1));
+  }else if(p){
+   lines.push(label+"：已選址，待確認");
+  }else{
+   lines.push(label+"："+(err||"等待初始化"));
+  }
+ }
+ const c=village061.cemeteries[0];
+ if(c){
+  lines.push("");
+  lines.push("預留墓位："+c.sites.length);
+  lines.push("死亡接駁：尚未啟用");
+ }
+ village061.ui.retry.disabled=!!c;
+ village061.ui.info.textContent=lines.join("\n");
+}
+
+function boot061(){
+    startVillage062A();
+    return;
+  
+ if(village061.active||!instant059.started||!worldReady059())return;
+ village061.active=true;
+ const epoch=village061.epoch;
+ let tribe=0;
+ function next(){
+  if(epoch!==village061.epoch)return;
+  try{
+   if(!village061.cemeteries[tribe]){
+    village061.attempts[tribe]++;
+    cemetery061(tribe);
+   }
+   refreshPanel061();
+  }catch(e){
+   console.warn("DIVINITY 061 initialization",e);
+  }
+  tribe++;
+  if(tribe<2)requestAnimationFrame(next);
+ }
+ requestAnimationFrame(next);
+}
+
+function reset061(){
+    resetVillage062A();
+  
+ village061.epoch++;
+ village061.active=false;
+ village061.reservations.clear();
+ for(let i=0;i<2;i++){
+  const c=village061.cemeteries[i];
+  if(c&&c.root.parent)c.root.parent.remove(c.root);
+  village061.cemeteries[i]=null;
+  village061.errors[i].clear();
+  village061.attempts[i]=0;
+ }
+ if(village061.geometries){
+  for(const geo of Object.values(village061.geometries))geo.dispose();
+  village061.geometries=null;
+ }
+ for(const m of village061.materials.values())m.dispose();
+ village061.materials.clear();
+ if(village061.ui)village061.ui.root.remove();
+ village061.ui=null;
+}
+
+
+ 
+//

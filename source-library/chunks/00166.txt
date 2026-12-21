@@ -1,0 +1,153 @@
+iButton052A("🏗️ 提前籌備住宅材料",()=>{
+    if(expansion053.plans[0]!==plan)return;
+
+    supply053A.early=true;
+
+    syncSupplySite053A(0);
+    drawMarker053(0);
+
+    notify("🏗️ 已開啟我方住宅提前籌備");
+    renderLife051G();
+   });
+
+   start.style.width="100%";
+   start.style.margin="9px 0";
+   nodes.push(start);
+  }
+
+  if(supply053A.early){
+   text("已啟用提前籌備住宅材料","#e9ca86");
+
+   if(plan?.stage==="preview"&&!lockedBuild053B(0)){
+    const stop=uiButton052A("取消提前籌備及退回材料",()=>{
+     if(lockedBuild053B(0))return;
+if(!confirm("取消提前籌備？工地及運送中的材料將退回中央倉庫。"))return;
+
+     supply053A.early=false;
+
+     releaseSite053A(0);
+     drawMarker053(0);
+
+     renderLife051G();
+    });
+
+    stop.style.width="100%";
+    stop.style.margin="8px 0";
+    nodes.push(stop);
+   }
+  }
+
+  text(supply053A.status[0],"#b9dcae");
+
+  line("🪵 已交付木材",wood+" / "+type.wood);
+
+  const meter=uiNode052A("div","");
+
+  uiMeter052A(meter,"📦 材料總進度",
+   wood/type.wood*100,"#d6b16e"
+  );
+
+  nodes.push(meter);
+
+  line("👨 搬運工",workers.length+" 人");
+  line("前往倉庫",assigned.filter(j=>!j.loaded).length+" 人");
+  line("運送中木材",inWood+" 根");
+
+  line("🖐️ 神之手協助",
+   (site?.handWood||0)+" 次");
+
+  line("🏛️ 倉庫木材",Math.floor(stock.wood)+" 根");
+
+  const mw=Math.max(0,type.wood-wood-inWood-Math.floor(stock.wood));
+  const ms=Math.max(0,type.stone-stone-inStone-Math.floor(stock.stone));
+
+  if(mw){
+   text("尚需採集 "+mw+" 木材。","#e4b47e");
+  }else if(wood===type.wood){
+   text("✅ 所需建築材料已全部交付。","#a9db9c");
+  }else{
+   text("現有材料足夠，仍需完成實際運送。","#a9db9c");
+  }
+
+  if(supply053A.errors[0]){
+   text("建築搬運提示："+supply053A.errors[0],"#efaa88");
+  }
+ 
+overviewBuild053B(nodes,line,text);
+}
+
+ function snapshotSupply053A(){
+  const transit=[{wood:0,stone:0},{wood:0,stone:0}];
+
+  for(const j of supply053A.jobs.values()){
+   if(j.loaded)transit[j.tribe][j.kind]+=cargo093(j);
+  }
+
+  return {
+   version:1,
+   early:supply053A.early,
+   transit,
+   sites:supply053A.sites.map(s=>s?{
+    tribe:s.tribe,
+    x:s.x,z:s.z,
+    wood:s.wood,stone:s.stone,
+    handWood:s.handWood,handStone:s.handStone
+   }:null)
+  };
+ }
+
+ function validateSupply053A(data,plans){
+ if(data!==undefined&&data!==null&&(!Array.isArray(data.transit)||data.transit.length!==2||!validTransit093HF2(data.transit[0])||!validTransit093HF2(data.transit[1])))throw Error("建築在途材料數量無效。");
+
+  if(data===undefined)return true;
+
+  const integer=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+
+  const fail=()=>{throw Error("住宅工地及搬運材料存檔格式無效。")};
+
+  if(!data||data.version!==1||
+     typeof data.early!=="boolean"||
+     !Array.isArray(data.transit)||data.transit.length!==2||
+     !Array.isArray(data.sites)||data.sites.length!==2)fail();
+
+  if(data.early&&!plans?.[0])fail();
+
+  for(let i=0;i<2;i++){
+   const s=data.sites[i],t=data.transit[i];
+   const plan=plans?.[i];
+
+   if(!t||!integer(t.wood,6)||
+      !integer(t.stone,2)||t.wood+t.stone>6)fail();
+
+   if(s===null){
+    if(t.wood||t.stone)fail();
+    continue;
+   }
+
+   if(!plan||!s||s.tribe!==i||
+      !Number.isFinite(s.x)||!Number.isFinite(s.z)||
+      Math.hypot(s.x-plan.x,s.z-plan.z)>.01||
+      !integer(s.wood,12)||!integer(s.stone,6)||
+      !integer(s.handWood,s.wood)||
+      !integer(s.handStone,s.stone)||
+      s.wood+t.wood>12||s.stone+t.stone>6)fail();
+
+   if(plan.stage!=="planned"&&!(i===0&&data.early))fail();
+  }
+
+  return true;
+ }
+
+ function restoreSupply053A(data){
+  validateSupply053A(data,expansion053.plans);
+
+  for(const p of Array.from(supply053A.jobs.keys())){
+   cancelSupply053A(p,false);
+  }
+
+  for(const s of supply053A.sites)removeSupplyVisual053A(s);
+
+  supply053A.sites=[null,null];
+  supply053A.jobs.clear();
+  supply053A.handCandidates.clear();
+  

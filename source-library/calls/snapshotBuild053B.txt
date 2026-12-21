@@ -1,0 +1,13 @@
+Function: snapshotBuild053B
+File ID: snapshotBuild053B
+Kind: FunctionDeclaration
+Lines: 28866-28875
+Parent: startDivinity
+Bytes: 194
+Parts: 1
+
+Direct call names:
+.map
+
+Possible callers by name:
+nativeSnapshot100B05

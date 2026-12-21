@@ -1,0 +1,12 @@
+w.next=0;
+   w.message="目標已保存，等待安全工作轉換時段";
+   persist077RC2();
+  }
+  draw077RC2();
+ });
+ window.addEventListener("keydown",e=>{
+  if(e.code!=="F10"||e.repeat)return;
+  e.preventDefault();
+  toggle();
+ });
+}

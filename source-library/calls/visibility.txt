@@ -1,0 +1,21 @@
+Function: visibility
+File ID: visibility
+Kind: FunctionDeclaration
+Lines: 616-652
+Parent: livingWorld096
+Bytes: 895
+Parts: 1
+
+Direct call names:
+.info
+.now
+.toFixed
+Number
+account
+resetClocks
+simulate
+startTimer
+stopTimer
+
+Possible callers by name:
+start

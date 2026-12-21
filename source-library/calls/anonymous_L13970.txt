@@ -1,0 +1,16 @@
+Function: anonymous_L13970
+File ID: anonymous_L13970
+Kind: ArrowFunctionExpression
+Lines: 13970-13978
+Parent: renderOriginalLife052A
+Bytes: 303
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+.padStart
+.trim
+String
+
+Possible callers by name:

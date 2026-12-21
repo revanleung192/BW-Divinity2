@@ -1,0 +1,26 @@
+function initialEmotion052(p){
+  const i=p.id;
+
+  return {
+   p,
+   id:i,
+   tribe:p.tribe,
+   values:[
+    60+(i*7+3)%17,
+    5+(i*3)%8,
+    48+(i*5)%13,
+    8+(i*7)%9,
+    (i*7)%6,
+    3+(i*2)%7,
+    62+(i*11)%17,
+    45+(i*7)%16
+   ],
+   daily:[],
+   important:[],
+   cooldown:{},
+   counts:{throws:0,heals:0,thunder:0},
+   wasInside:!!homeRecord051G3(p)?.inside,
+   hungry:p.hunger<20,
+   held:false
+  };
+ }

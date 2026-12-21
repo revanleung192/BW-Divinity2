@@ -1,0 +1,5 @@
+function createBridge048(x,z,axis,length){
+    // DIVINITY_NO_PRESET_BRIDGES_073
+    // Preset bridge construction is disabled.
+    return false;
+   }

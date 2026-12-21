@@ -1,0 +1,4 @@
+function cargo093(j){
+ return Number.isInteger(j?.amount093)&&j.amount093>=1&&j.amount093<=3?
+  j.amount093:1;
+}

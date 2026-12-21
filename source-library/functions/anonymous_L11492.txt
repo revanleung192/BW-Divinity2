@@ -1,0 +1,5 @@
+(j,i)=>{
+   html+='<div><span style="color:#'+
+    j.color.toString(16).padStart(6,"0")+'">◆</span> '+
+    j.icon+' '+j.name+' '+people.filter(p=>p.job===i).length+'</div>';
+  }

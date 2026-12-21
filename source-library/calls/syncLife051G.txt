@@ -1,0 +1,17 @@
+Function: syncLife051G
+File ID: syncLife051G
+Kind: FunctionDeclaration
+Lines: 13813-13818
+Parent: startDivinity
+Bytes: 181
+Parts: 1
+
+Direct call names:
+.map
+lifeEntries051G
+
+Possible callers by name:
+adultPrepare056B
+adultPromote056B
+startDivinity
+updateLife051G

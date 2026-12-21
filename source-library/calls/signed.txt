@@ -1,0 +1,14 @@
+Function: signed
+File ID: signed
+Kind: ArrowFunctionExpression
+Lines: 33869-33870
+Parent: adaptivePanel055D
+Bytes: 82
+Parts: 1
+
+Direct call names:
+.toFixed
+
+Possible callers by name:
+adaptivePanel055D
+overviewEconomy055C

@@ -1,0 +1,28 @@
+function validateTimber051G1(data){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.cut)||data.cut.length>20000||
+     !Number.isSafeInteger(data.produced)||data.produced<0||
+     data.produced>100000000){
+   throw Error("森林砍伐資料無效。");
+  }
+
+  const keys=new Set();
+
+  for(const r of data.cut){
+   if(!r||!Number.isFinite(r.x)||!Number.isFinite(r.z)||
+      Math.abs(r.x)>10000||Math.abs(r.z)>10000||
+      !Number.isFinite(r.s)||r.s<.5||r.s>2||
+      !Number.isInteger(r.tribe)||r.tribe<0||r.tribe>100){
+    throw Error("樹樁存檔資料無效。");
+   }
+
+   const k=treeKey051B(r);
+
+   if(keys.has(k))throw Error("樹樁位置重複。");
+   keys.add(k);
+  }
+
+  return true;
+ }

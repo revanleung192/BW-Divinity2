@@ -1,0 +1,24 @@
+Function: updateCivilization051
+File ID: updateCivilization051
+Kind: FunctionDeclaration
+Lines: 10124-10170
+Parent: startDivinity
+Bytes: 1336
+Parts: 1
+
+Direct call names:
+.get
+.getWorldPosition
+.isFinite
+.set
+Number
+homeRecord051G3
+hour051
+renderPanel051
+simulateHome051G3
+simulatePerson051
+statusHome051G3
+statusLeisure051G5
+
+Possible callers by name:
+animate

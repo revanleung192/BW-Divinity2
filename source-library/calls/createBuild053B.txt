@@ -1,0 +1,23 @@
+Function: createBuild053B
+File ID: createBuild053B
+Kind: FunctionDeclaration
+Lines: 26778-26810
+Parent: startDivinity
+Bytes: 736
+Parts: 1
+
+Direct call names:
+.add
+.isFinite
+.set
+.setProgress
+buildHouseStages053B
+constructionProgress053B
+destroyBuild053B
+refreshSupplyVisual053A
+terrain
+villageCenter053
+
+Possible callers by name:
+assignBuilder053B
+restoreBuild053B

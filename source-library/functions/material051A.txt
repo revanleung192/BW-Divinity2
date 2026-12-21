@@ -1,0 +1,8 @@
+function material051A(color){
+  if(!mats051A.has(color)){
+   mats051A.set(color,new THREE.MeshStandardMaterial({
+    color,roughness:.89,flatShading:true
+   }));
+  }
+  return mats051A.get(color);
+ }

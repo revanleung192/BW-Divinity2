@@ -1,0 +1,3 @@
+(a,b)=>
+  Math.hypot(b.x-center.x,b.z-center.z)-
+  Math.hypot(a.x-center.x,a.z-center.z)

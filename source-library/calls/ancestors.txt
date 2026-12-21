@@ -1,0 +1,17 @@
+Function: ancestors
+File ID: ancestors
+Kind: FunctionDeclaration
+Lines: 30605-30624
+Parent: related056BP1
+Bytes: 539
+Parts: 1
+
+Direct call names:
+.add
+.has
+.isSafeInteger
+.push
+lookup
+
+Possible callers by name:
+related056BP1

@@ -1,0 +1,20 @@
+Function: box
+File ID: box__3
+Kind: FunctionDeclaration
+Lines: 26924-26926
+Parent: makeFactory057
+Bytes: 95
+Parts: 1
+
+Direct call names:
+part
+
+Possible callers by name:
+animal
+cemetery061
+createEquipment051B
+createFarm
+createRanch058
+fence
+house
+makeFactory057

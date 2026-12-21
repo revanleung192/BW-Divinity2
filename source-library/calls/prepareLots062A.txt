@@ -1,0 +1,25 @@
+Function: prepareLots062A
+File ID: prepareLots062A
+Kind: FunctionDeclaration
+Lines: 1085-1148
+Parent: startDivinity
+Bytes: 2052
+Parts: 1
+
+Direct call names:
+.abs
+.atan2
+.cos
+.find
+.hypot
+.isFinite
+.max
+.push
+.sin
+.some
+.warn
+baseTerrain062A
+waterDistance
+
+Possible callers by name:
+startDivinity

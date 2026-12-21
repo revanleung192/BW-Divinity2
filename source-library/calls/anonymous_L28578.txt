@@ -1,0 +1,12 @@
+Function: anonymous_L28578
+File ID: anonymous_L28578
+Kind: ArrowFunctionExpression
+Lines: 28578-28580
+Parent: assignBuilder053B
+Bytes: 104
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

@@ -1,0 +1,29 @@
+Function: exportWorld050
+File ID: exportWorld050
+Kind: FunctionDeclaration
+Lines: 8977-8997
+Parent: startDivinity
+Bytes: 670
+Parts: 1
+
+Direct call names:
+.appendChild
+.click
+.createElement
+.createObjectURL
+.getDate
+.getFullYear
+.getHours
+.getMinutes
+.getMonth
+.getSeconds
+.padStart
+.remove
+.stringify
+String
+setTimeout
+validateWorld050
+
+Possible callers by name:
+anonymous_L9198
+anonymous_L9275

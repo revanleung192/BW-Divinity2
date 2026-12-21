@@ -1,0 +1,21 @@
+Function: snapshotEconomy055C
+File ID: snapshotEconomy055C
+Kind: FunctionDeclaration
+Lines: 34556-34581
+Parent: startDivinity
+Bytes: 701
+Parts: 1
+
+Direct call names:
+.filter
+.from
+.map
+.slice
+.values
+getEconomy055C
+ledgerSnapshot055E
+lifeWorld054E
+quotaSnapshot056A
+
+Possible callers by name:
+nativeSnapshot100B05

@@ -1,0 +1,8 @@
+function normalizeFish051D(tribe){
+  const food=Math.max(0,Math.floor(food051(tribe)));
+  storage051D.fish[tribe]=Math.max(0,Math.min(
+   Math.floor(storage051D.fish[tribe]||0),
+   Math.floor(food/2)
+  ));
+  return storage051D.fish[tribe];
+ }

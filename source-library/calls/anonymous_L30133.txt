@@ -1,0 +1,11 @@
+Function: anonymous_L30133
+File ID: anonymous_L30133
+Kind: ArrowFunctionExpression
+Lines: 30133-30134
+Parent: updateSettlement053D
+Bytes: 38
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

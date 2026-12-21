@@ -1,0 +1,12 @@
+Function: anonymous_L3726
+File ID: anonymous_L3726
+Kind: ArrowFunctionExpression
+Lines: 3726-3726
+Parent: startDivinity
+Bytes: 21
+Parts: 1
+
+Direct call names:
+.preventDefault
+
+Possible callers by name:

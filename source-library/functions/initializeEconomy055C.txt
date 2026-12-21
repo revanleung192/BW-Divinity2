@@ -1,0 +1,16 @@
+function initializeEconomy055C(now){
+  const e=getEconomy055C();
+
+  e.lastHour=now;
+  e.lastDay=Math.floor(now/24);
+
+  for(let tribe=0;tribe<2;tribe++){
+   e.baseline[tribe]=resourceEconomy055C(tribe);
+  }
+
+  for(const c of lifeWorld054E().children){
+   childEconomy055C(c,now);
+  }
+
+  e.initialized=true;
+ }

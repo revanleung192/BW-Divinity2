@@ -1,0 +1,143 @@
+.rotation.y=random048()*Math.PI;
+   rock.rotation.z=(random048()-.5)*.3;
+  }
+
+  object048(g,geometry048.gem,0x647872,
+   0,fallHeight*.43,-1.13,2.13,fallHeight*.63,1.58);
+
+  box048(g,0,fallHeight-.15,-.65,2.95,.27,1.88,0x659797);
+
+  const streams=[];
+  for(let i=0;i<11;i++){
+   const x=(i-5)*.228;
+   const height=fallHeight+random048()*.12;
+   const strip=object048(g,geometry048.cube,
+    i%3===0?waterfallLight048:waterfallMat048,
+    x,height*.5,.29+random048()*.1,
+    .241,height,.19+random048()*.13);
+   strip.rotation.x=-.042;
+
+   const line=object048(g,geometry048.cube,
+    waterfallLight048,x,height*.72,.51,.065,.57,.035);
+
+   streams.push({line,offset:random048(),height});
+  }
+
+  const foam=[];
+  for(let i=0;i<20;i++){
+   const o=object048(g,geometry048.gem,foamMat048,
+    (random048()-.5)*3,.13,.5+random048(),
+    .22+random048()*.28,.1+random048()*.11,.3);
+   foam.push(o);
+  }
+
+  const splash=[];
+  for(let i=0;i<25;i++){
+   const o=object048(g,geometry048.drop,foamMat048,
+    0,0,0,.041,.055,.041);
+   splash.push({
+    o,offset:random048(),x:(random048()-.5)*2.5,
+    dx:(random048()-.5)*.8,
+    dz:.4+random048()*.9,
+    height:.2+random048()*.67
+   });
+  }
+
+  const rings=[];
+  for(let i=0;i<3;i++){
+   const mat=new THREE.MeshBasicMaterial({
+    color:0xc0edf0,transparent:true,opacity:.5,
+    side:THREE.DoubleSide,depthWrite:false
+   });
+   const o=new THREE.Mesh(geometry048.ring,mat);
+   o.rotation.x=-Math.PI/2;
+   o.position.set(0,.09,.97);
+   g.add(o);rings.push(o);
+  }
+
+  nature048.waterfalls.push({g,streams,foam,splash,rings});
+  return true;
+ }
+
+ if(makeFall048(-27*continentScale070,13*continentScale070,
+    12*continentScale070,9*continentScale070))eco072.falls++;
+ if(makeFall048(41*continentScale070,-5*continentScale070,
+    11*continentScale070,8*continentScale070))eco072.falls++;
+
+ const flowerColors048=[
+  0xf0ca5b,0xe2696c,0xb08ae0,0xf3ede1,0x87d8eb
+ ];
+
+ function makeFlower048(x,z,kind){
+  const y=terrain(x,z);
+  const g=new THREE.Group();
+  g.position.set(x,y+.025,z);
+  scene.add(g);
+  const h=.26+random048()*.25;
+
+  object048(g,geometry048.stem,0x5f923e,
+   0,h*.5,0,1,h,1);
+
+  const green=object048(g,geometry048.gem,0x6caa4d,
+   .048,h*.44,0,.092,.028,.044);
+  green.rotation.z=.58;
+
+  object048(g,geometry048.gem,flowerColors048[kind],
+   0,h,0,.128,.078,.125);
+
+  object048(g,geometry048.gem,
+   kind===0?0xae6f2a:0xf4cd5d,
+   0,h+.055,0,.055,.042,.055);
+
+  const info={
+   g,x,z,label:"野花",flower048:true,kind,
+   phase:random048()*Math.PI*2
+  };
+  looseCrops046.push(info);
+  nature048.flowers.push(info);
+ }
+
+ for(let cluster=0;cluster<130&&nature048.flowers.length<220;cluster++){
+  const cx=(random048()-.5)*(HW*2-18);
+  const cz=(random048()-.5)*(HH*2-18);
+  const height=terrain(cx,cz);
+
+  if(height<1.15||height>8.8)continue;
+  if(insideFarm(cx,cz,2)||bridgeNear048(cx,cz,2))continue;
+
+  const water=waterDistance(cx,cz);
+  const kind=water<7?4:
+   nearby(cx,cz,6).some(o=>o.type==="tree")?
+   2:Math.floor(random048()*4);
+
+  const n=3+Math.floor(random048()*5);
+
+  for(let i=0;i<n&&nature048.flowers.length<220;i++){
+   const x=cx+(random048()-.5)*4.8;
+   const z=cz+(random048()-.5)*4.8;
+   const y=terrain(x,z);
+   if(y<.95||y>9)continue;
+   if(blocked(x,z,.18)||insideFarm(x,z,.45))continue;
+   if(bridgeNear048(x,z,.35))continue;
+   if(Math.abs(terrain(x+.24,z)-y)>.24)continue;
+   makeFlower048(x,z,kind);
+  }
+ }
+
+ function createNatureParticles048(count,color,size){
+  const data=new Float32Array(count*3);
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute("position",
+   new THREE.BufferAttribute(data,3));
+  const mat=new THREE.PointsMaterial({
+   color,size,transparent:true,opacity:.8,
+   depthWrite:false,sizeAttenuation:true
+  });
+  const cloud=new THREE.Points(geometry,mat);
+  cloud.frustumCulled=false;
+  natureRoot048.add(cloud);
+  return {data,geometry,mat,cloud};
+ }
+
+ const leafCloud048=createNatureParticles048(72,0xc9b569,.113);
+ const lightCloud048=createNatureParticles048(112,0xf4ed

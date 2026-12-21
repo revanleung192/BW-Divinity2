@@ -1,0 +1,2 @@
+b=>b!==a&&!b.grabbed046&&!b.sleeping051G3&&
+   Math.hypot(b.x-site.x,b.z-site.z)<.5

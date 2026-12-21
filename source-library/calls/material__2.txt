@@ -1,0 +1,17 @@
+Function: material
+File ID: material__2
+Kind: FunctionDeclaration
+Lines: 6099-6105
+Parent: makeReactionRig047
+Bytes: 151
+Parts: 1
+
+Direct call names:
+.push
+
+Possible callers by name:
+batch
+makeReactionRig047
+mesh
+part__4
+piece

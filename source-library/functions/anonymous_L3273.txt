@@ -1,0 +1,7 @@
+()=>{
+
+  scene.remove(line,light);
+  line.geometry.dispose();
+  line.material.dispose();
+
+ }

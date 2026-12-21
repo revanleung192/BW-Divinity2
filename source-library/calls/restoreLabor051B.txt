@@ -1,0 +1,21 @@
+Function: restoreLabor051B
+File ID: restoreLabor051B
+Kind: FunctionDeclaration
+Lines: 12458-12498
+Parent: startDivinity
+Bytes: 984
+Parts: 1
+
+Direct call names:
+.clear
+.remove
+.set
+.slice
+.splice
+makeLog051B
+updateEquipment051B
+updateWarehouses051B
+validateLabor051B
+
+Possible callers by name:
+nativeRestore100B05

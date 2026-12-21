@@ -1,0 +1,49 @@
+function checkMilestones054H(){
+  const s=getLegacy054H();
+  const g=getGeneration054B();
+
+  if(s.lastDay===null){
+   s.lastDay=g.day;
+   return;
+  }
+
+  if(s.lastDay>=g.day)return;
+
+  s.lastDay=g.day;
+
+  const labels={
+   30:"進入成熟成年階段",
+   45:"進入中年階段",
+   65:"成為文明長者",
+   80:"進入高齡階段",
+   100:"迎來百歲生日"
+  };
+
+  for(const p of civ051.people){
+   const life=lifeRecord054B(p);
+
+   if(!life||life.birthday!==g.day%30)continue;
+
+   const age=currentAge054B(life);
+
+   if(labels[age]){
+    legacyEvent054H(p.tribe,
+     (age>=65?"🌳 ":"🎂 ")+lifeName054B(p)+
+     " 已滿 "+age+" 歲，"+labels[age]+"。"
+    );
+   }
+  }
+
+  for(const c of lifeWorld054E().children){
+   const days=g.day-c.bornDay;
+   if(days<=0||days%30!==0)continue;
+
+   const age=days/30;
+
+   if(labels[age]){
+    legacyEvent054H(c.tribe,
+     "🌳 "+c.name+" 已滿 "+age+" 歲，"+labels[age]+"。"
+    );
+   }
+  }
+ }

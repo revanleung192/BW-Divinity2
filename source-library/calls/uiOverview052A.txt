@@ -1,0 +1,25 @@
+Function: uiOverview052A
+File ID: uiOverview052A
+Kind: FunctionDeclaration
+Lines: 19956-20021
+Parent: startDivinity
+Bytes: 2169
+Parts: 1
+
+Direct call names:
+.append
+.appendChild
+.filter
+.get
+.map
+.round
+.set
+count
+mean
+opinionEmotion052
+uiLine052A
+uiNode052A
+uiSection052A
+
+Possible callers by name:
+renderLife051G

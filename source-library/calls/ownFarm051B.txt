@@ -1,0 +1,13 @@
+Function: ownFarm051B
+File ID: ownFarm051B
+Kind: FunctionDeclaration
+Lines: 12130-12134
+Parent: startDivinity
+Bytes: 151
+Parts: 1
+
+Direct call names:
+owner051A
+
+Possible callers by name:
+anonymous_L12140

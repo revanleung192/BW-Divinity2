@@ -1,0 +1,14 @@
+Function: batch
+File ID: batch
+Kind: FunctionDeclaration
+Lines: 1488-1502
+Parent: startDivinity
+Bytes: 215
+Parts: 1
+
+Direct call names:
+.add
+material
+
+Possible callers by name:
+startDivinity

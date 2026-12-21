@@ -1,0 +1,2 @@
+r=>
+    (r.a===p.id||r.b===p.id)&&r.friendship>=45

@@ -1,0 +1,19 @@
+Function: mat
+File ID: mat__5
+Kind: FunctionDeclaration
+Lines: 27215-27221
+Parent: createRanch058
+Bytes: 172
+Parts: 1
+
+Direct call names:
+.get
+.has
+.set
+
+Possible callers by name:
+box__4
+part__3
+shape
+shape__2
+shape__3

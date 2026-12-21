@@ -1,0 +1,32 @@
+function updateVillage051G6(dt){
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0)return;
+
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const step=Math.min(.2,dt);
+  village051G6.clock+=step;
+
+  try{
+   if(village051G6.homes.length!==home051G3.houses.length||
+      village051G6.homes.some((e,i)=>e.h!==home051G3.houses[i])){
+    syncHomes051G6A();
+   }
+
+   for(const e of village051G6.homes){
+    updateResidential051G6A(e,step,false);
+   }
+
+   for(const p of civ051.people){
+    villagePose051G6(p,village051G6.clock);
+   }
+  }catch(e){
+   const msg=String(e.message||e);
+
+   if(village051G6.error!==msg){
+    console.warn("Lights of Home",e);
+   }
+
+   village051G6.error=msg;
+  }
+ }

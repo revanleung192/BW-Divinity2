@@ -1,0 +1,24 @@
+Function: overviewFaith052C
+File ID: overviewFaith052C
+Kind: FunctionDeclaration
+Lines: 21528-21584
+Parent: startDivinity
+Bytes: 1832
+Parts: 1
+
+Direct call names:
+.appendChild
+.filter
+.map
+.toFixed
+add
+mean
+sum
+uiFold052A
+uiLine052A
+uiMeter052A
+uiNode052A
+uiSection052A
+
+Possible callers by name:
+renderLife051G

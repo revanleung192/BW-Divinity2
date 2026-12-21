@@ -1,0 +1,164 @@
+ta.people.length!==roster056BP1.length)fail();
+
+  const ids=new Set();
+  const people=new Set(roster056BP1.map(p=>p.id));
+
+  for(const e of data.events){
+   if(!e||!integer(e.id,1,data.next-1)||ids.has(e.id)||
+      !people.has(e.subject)||
+      !Object.hasOwn(witnessDefs052B,e.kind)||
+      !ok(e.at,0,clock)||!ok(e.scale,0,1))fail();
+
+   ids.add(e.id);
+  }
+
+  data.people.forEach((p,i)=>{
+   if(!p||p.id!==roster056BP1[i].id||
+      !Array.isArray(p.known)||p.known.length>96||
+      !Array.isArray(p.news)||p.news.length>20)fail();
+
+   const seen=new Set();
+
+   for(const k of p.known){
+    if(!k||!ids.has(k.id)||seen.has(k.id)||
+       !integer(k.hops,0,3))fail();
+    seen.add(k.id);
+   }
+
+   for(const n of p.news){
+    if(!n||!integer(n.id,1,data.next-1)||
+       !Object.hasOwn(witnessDefs052B,n.kind)||
+       !integer(n.hops,0,3)||
+       typeof n.text!=="string"||n.text.length>160||
+       !n.time||!integer(n.time.day,0,1e9)||
+       !integer(n.time.minute,0,1439)||
+       typeof n.time.relative!=="boolean"||
+       !ok(n.friend,0,100)||
+       !Array.isArray(n.changes)||n.changes.length!==8||
+       !n.changes.every(v=>ok(v,-100,100)))fail();
+   }
+  });
+ }
+
+ function restoreWitness052B(data){
+  validateWitness052B(data,emotion052.clock);
+
+  witness052B.next=data?.next??1;
+  witness052B.events=(data?.events||[]).map(e=>({...e}));
+  witness052B.records.clear();
+  witness052B.error="";
+  witness052B.newsMode=false;
+  witness052B.newsPage=0;
+
+  civ051.people.forEach((p,i)=>{
+   const r=witnessRecord052B(p);
+   const saved=data?.people?.[i];
+
+   if(!saved)return;
+
+   r.known=new Map(saved.known.map(k=>[k.id,{hops:k.hops}]));
+
+   r.news=saved.news.map(n=>({
+    ...n,
+    time:{...n.time},
+    changes:n.changes.slice()
+   }));
+  });
+
+  trimWitness052B();
+ }
+
+ function uiMemories052A(parent,r){
+  const w=witness052B;
+
+  if(w.newsPerson!==r.p.id){
+   w.newsPerson=r.p.id;
+   w.newsPage=0;
+  }
+
+  const news=witnessRecord052B(r.p).news;
+
+  if(!w.newsMode){
+   originalMemories052B(parent,r);
+
+   const tabs=parent.firstElementChild;
+
+   if(tabs){
+    tabs.style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
+    tabs.style.gap="4px";
+
+    const existing=Array.from(tabs.children);
+
+    if(existing[0])existing[0].textContent="⭐重要 "+r.important.length;
+    if(existing[1])existing[1].textContent="📖日常 "+r.daily.length;
+
+    const button=uiButton052A("👁️見聞 "+news.length,()=>{
+     w.newsMode=true;
+     w.newsPage=0;
+     renderLife051G();
+    });
+
+    tabs.appendChild(button);
+
+    for(const el of tabs.children){
+     el.style.fontSize="11px";
+     el.style.padding="7px 1px";
+    }
+   }
+
+   return;
+  }
+
+  const tabs=uiNode052A("div",
+   "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px 0"
+  );
+
+  for(const [kind,title,n] of [
+   ["important","⭐重要",r.important.length],
+   ["daily","📖日常",r.daily.length],
+   ["news","👁️見聞",news.length]
+  ]){
+   const button=uiButton052A(title+" "+n,()=>{
+    w.newsMode=kind==="news";
+    w.newsPage=0;
+
+    if(!w.newsMode){
+     influence052A.memoryType=kind;
+     influence052A.page=0;
+    }
+
+    renderLife051G();
+   });
+
+   button.style.fontSize="11px";
+   button.style.padding="7px 1px";
+
+   if(kind==="news"){
+    button.style.background="#795c35";
+    button.style.borderColor="#d2b476";
+   }
+
+   tabs.appendChild(button);
+  }
+
+  parent.appendChild(tabs);
+
+  uiLine052A(parent,"👁️ 親眼目擊",
+   news.filter(n=>n.hops===0).length+" 項");
+
+  uiLine052A(parent,"💬 聽聞消息",
+   news.filter(n=>n.hops>0).length+" 項");
+
+  const pages=Math.max(1,Math.ceil(news.length/4));
+  w.newsPage=Math.max(0,Math.min(pages-1,w.newsPage));
+
+  if(!news.length){
+   parent.appendChild(uiNode052A("div",
+    "font-size:12px;color:#aec9af;text-align:center;padding:20px 0",
+    "尚未目擊或聽聞相關事件。"
+   ));
+  }
+
+  for(const n of news.slice(w.newsPage*4,w.newsPage*4+4)){
+   const box=uiNode052A("div",
+    "padding:10px;background:#0c231a99

@@ -1,0 +1,11 @@
+function makeSite053A(tribe,plan){
+  return {
+   tribe,
+   x:plan.x,z:plan.z,
+   angle:plan.angle,
+   wood:0,stone:0,
+   handWood:0,handStone:0,
+   root:null,
+   visualKey:""
+  };
+ }

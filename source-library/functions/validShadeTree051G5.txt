@@ -1,0 +1,16 @@
+function validShadeTree051G5(o){
+  if(!o||o.type!=="tree"||!obstacles.includes(o))return false;
+
+  if(grab046.held?.obstacle===o||
+     force047.flight?.h?.obstacle===o)return false;
+
+  if(nature048.youngTrees.some(t=>t.obstacle===o))return false;
+
+  const key=treeKey051B(o);
+
+  if(timber051G1.cut.has(key)||
+     timber051G1.active.has(key)||
+     labor051B.claims.has("wood:"+key))return false;
+
+  return true;
+ }

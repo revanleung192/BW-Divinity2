@@ -1,0 +1,11 @@
+Function: anonymous_L12690
+File ID: anonymous_L12690
+Kind: ArrowFunctionExpression
+Lines: 12690-12690
+Parent: searchShore051C
+Bytes: 22
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

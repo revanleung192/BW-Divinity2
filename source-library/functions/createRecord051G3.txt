@@ -1,0 +1,22 @@
+function createRecord051G3(p,i){
+  return {
+   p,
+   key:personKey051G3(p,i),
+   house:null,
+   offset:(i*23+7)%61,
+   wake:5+((i*17+11)%60)/60,
+   bedtime:20.5+((i*23+7)%61)/60,
+   mode:"day",
+   inside:false,
+   timer:0,
+   retry:0,
+   failures:0,
+   target:null,
+   lastX:p.agent.x,
+   lastZ:p.agent.z,
+   stuck:0,
+   hold:false,
+   wasVisible:true,
+   lastStatus:""
+  };
+ }

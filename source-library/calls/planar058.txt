@@ -1,0 +1,17 @@
+Function: planar058
+File ID: planar058
+Kind: FunctionDeclaration
+Lines: 27192-27200
+Parent: startDivinity
+Bytes: 376
+Parts: 1
+
+Direct call names:
+.abs
+.isFinite
+bridgeNear048
+insideFarm
+owner051A
+walkable051A
+
+Possible callers by name:

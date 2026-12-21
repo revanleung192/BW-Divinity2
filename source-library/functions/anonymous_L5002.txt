@@ -1,0 +1,1 @@
+v=>Math.hypot(focus.x-v.x,focus.z-v.z)<17

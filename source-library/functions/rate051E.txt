@@ -1,0 +1,12 @@
+function rate051E(){
+  const health=metric051E("health");
+  const energy=metric051E("energy");
+  const happiness=metric051E("happiness");
+
+  const score=.70+
+   .1*(health===null?.75:health/100)+
+   .1*(energy===null?.75:energy/100)+
+   .1*(happiness===null?.75:happiness/100);
+
+  return Math.max(.84,Math.min(1.2,score*1.2));
+ }

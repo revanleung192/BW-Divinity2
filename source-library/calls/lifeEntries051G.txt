@@ -1,0 +1,19 @@
+Function: lifeEntries051G
+File ID: lifeEntries051G
+Kind: FunctionDeclaration
+Lines: 13785-13795
+Parent: startDivinity
+Bytes: 293
+Parts: 1
+
+Direct call names:
+.isArray
+.map
+
+Possible callers by name:
+anonymous_L20286
+renderLife051G
+renderOriginalLife052A
+restoreLife051G
+syncLife051G
+updateLife051G

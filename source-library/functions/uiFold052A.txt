@@ -1,0 +1,26 @@
+function uiFold052A(parent,title,nodes,key){
+  if(!nodes.length)return;
+
+  const d=uiNode052A("details",
+   "margin:10px 0;border:1px solid #a9c39b33;padding:9px;border-radius:8px;background:#0e241b77"
+  );
+
+  const s=uiNode052A("summary",
+   "cursor:pointer;color:#e7d3a0;font-size:12px;font-weight:bold",title
+  );
+
+  d.open=influence052A.openSections.has(key);
+
+  d.appendChild(s);
+
+  for(const node of nodes)d.appendChild(node);
+
+  d.addEventListener("toggle",()=>{
+   if(!d.isConnected)return;
+
+   if(d.open)influence052A.openSections.add(key);
+   else influence052A.openSections.delete(key);
+  });
+
+  parent.appendChild(d);
+ }

@@ -1,0 +1,12 @@
+(leg,i)=>{
+     const front=i<2;
+     const sign=(i===0||i===3)?1:-1;
+     const swing=Math.sin(p)*sign*gait;
+     const lift=Math.max(0,Math.cos(p)*sign)*gait;
+     leg.rotation.x=swing*(.38+.27*run)
+      +(front?-.08:.92)*seated+(front?-.36:.12)*stretch;
+     leg.position.y=1.15-(front?.02:.46)*seated;
+     leg.position.z=(front?.74:-.81)+(front?.12:.23)*seated;
+     a.knees[i].rotation.x=-lift*.37+(front?0:-1.12)*seated;
+     a.paws[i].rotation.x=-leg.rotation.x-a.knees[i].rotation.x;
+    }

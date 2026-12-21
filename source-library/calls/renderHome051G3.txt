@@ -1,0 +1,28 @@
+Function: renderHome051G3
+File ID: renderHome051G3
+Kind: FunctionDeclaration
+Lines: 16102-16182
+Parent: startDivinity
+Bytes: 3063
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+.filter
+.getElementById
+.join
+.map
+.padStart
+.round
+Number
+String
+homeHour051G3
+homeRecord051G3
+hour051
+line
+section
+statusHome051G3
+
+Possible callers by name:
+renderOriginalLife052A

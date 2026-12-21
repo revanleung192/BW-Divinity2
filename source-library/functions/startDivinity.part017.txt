@@ -1,0 +1,201 @@
+   "color:#a6e3ff;border-radius:18px;padding:5px 13px;"+
+   "font:12px Microsoft JhengHei,sans-serif;"+
+   "z-index:15;white-space:nowrap";
+  document.body.append(ui);d.ui=ui;
+ }
+ let minimum=Infinity,maximum=0,area=0;
+ for(const r of d.current){
+  minimum=Math.min(minimum,r);
+  maximum=Math.max(maximum,r);
+  area+=r*r;
+ }
+ d.radius=Math.sqrt(area/d.sectors);
+ const text="神力領域 "+minimum.toFixed(0)+"–"+
+  maximum.toFixed(0)+"　·　新增住宅 "+d.added+
+  "　·　面積 "+Math.round(area/d.sectors/4225*100)+"%";
+ if(d.ui.textContent!==text)d.ui.textContent=text;
+}
+
+function updateDomain070(force=false){
+ const d=domain070;
+ const now=performance.now();
+ if(force||now-d.lastCheck>=650){
+  d.lastCheck=now;
+  baseline070();
+  if(d.initial)recalculate071(homeKeys071());
+ }
+ if(force||d.dirty||d.moving){
+  if(!force&&now-d.lastDraw<45)return;
+  const elapsed=d.previousTime?
+   Math.min(.15,Math.max(0,(now-d.previousTime)/1000)):.05;
+  d.previousTime=now;
+  d.lastDraw=now;
+  let moving=false;
+  if(d.options.smooth){
+   const blend=1-Math.exp(-elapsed*2.35);
+   for(let i=0;i<d.sectors;i++){
+    const diff=d.target[i]-d.current[i];
+    if(Math.abs(diff)<.02)d.current[i]=d.target[i];
+    else{
+     d.current[i]+=diff*blend;
+     moving=true;
+    }
+   }
+  }
+  d.moving=moving;
+  let sq=0;
+  for(const r of d.current)sq+=r*r;
+  d.radius=Math.sqrt(sq/d.sectors);
+  redraw071();
+  information071();
+ }else{
+  d.previousTime=now;
+ }
+}
+
+function drawInfluenceMap071(){
+ const d=domain070;
+ if(!d.options.map||!state.influence)return;
+ const v=center070();
+ ctx.save();
+ ctx.beginPath();
+ for(let i=0;i<=d.sectors;i++){
+  const a=i*TAU/d.sectors;
+  const r=d.current[i%d.sectors];
+  const x=v.x+Math.cos(a)*r+HW;
+  const z=v.z+Math.sin(a)*r+HH;
+  if(!i)ctx.moveTo(x,z);else ctx.lineTo(x,z);
+ }
+ ctx.closePath();
+ ctx.fillStyle="rgba(47,170,255,.075)";
+ ctx.fill();
+ ctx.strokeStyle="rgba(102,218,255,.9)";
+ ctx.lineWidth=2.8;
+ ctx.stroke();
+ ctx.restore();
+}
+
+function grabPosition070(item){
+ if(!item)return null;
+ const choices=[
+  item.agent,item.wild,item.animal,item.loose,
+  item.resource,item.obstacle,item.tree,item.rock,item,
+  item.point,item.position
+ ];
+ for(const p of choices){
+  if(p&&Number.isFinite(p.x)&&Number.isFinite(p.z))return p;
+ }
+ for(const o of [item.g,item.root,item.object,item.mesh]){
+  if(o&&typeof o.getWorldPosition==="function"&&!o.isInstancedMesh){
+   const p=new THREE.Vector3();
+   o.getWorldPosition(p);
+   if(Number.isFinite(p.x)&&Number.isFinite(p.z))return p;
+  }
+ }
+ return null;
+}
+
+
+function cast(p){
+
+ const n=state.power;
+
+ if(!p||n===0||state.paused)return;
+
+ if(p.y<.45){
+  notify("請選擇陸地");
+  return;
+ }
+
+ if(!inside070(p.x,p.z)){
+
+  notify("超出神力影響範圍");
+  return;
+ }
+
+ if(state.mana<powers[n][2]){
+
+  notify("神力不足");
+  return;
+ }
+
+ state.mana-=powers[n][2];
+ farmMiracle(p,n);
+ if(n===4){
+     spiritThunder(p);
+     scareWild049(p,18);
+    }
+
+ if(n===1){
+
+  particles(p.x,p.y,p.z,0x95e4ff,210,true);
+
+  state.food+=3;
+  state.moral+=2;
+
+  notify("🌧️ 甘霖降臨！附近農田獲得灌溉，糧食 +3");
+ }
+
+ if(n===2){
+
+  let count=0;
+
+  for(let i=0;i<8;i++){
+
+   const x=p.x+rnd(-4,4);
+   const z=p.z+rnd(-4,4);
+
+   if(agents.some(a=>
+    Math.hypot(a.x-x,a.z-z)<a.radius+2.4
+   ))continue;
+
+   if(!insideFarm(x,z,1.5)&&plantTree(x,z))count++;
+  }
+
+  rebuildNavigation();
+
+  for(const a of agents){
+
+   a.path=[];
+   a.wait=rnd(0,.4);
+  }
+
+  lastFollow=null;
+
+  grabTreeIndexUpdate046();
+    particles(p.x,p.y,p.z,0xaaff7b,55);
+
+  state.moral+=2;
+
+  notify("🌱 森林復甦，新增 "+count+" 棵樹");
+ }
+
+ if(n===3){
+
+  let count=0;
+
+  for(const a of agents){
+
+   if(dist(a,p)<6){
+
+    const beforeHealEmotion052=a.health;
+a.health=100;
+emotionHealing052(a,beforeHealEmotion052);
+    count++;
+   }
+  }
+
+  particles(p.x,p.y,p.z,0xff9ab9,65);
+
+  state.moral+=3;
+
+  notify("❤️ 治療 "+count+" 個生命");
+ }
+
+ if(n===4){
+
+  lightning(p);
+
+  particles(p.x,p.y,p.z,0xff9c32,70);
+
+  for(co

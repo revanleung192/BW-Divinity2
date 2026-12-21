@@ -1,0 +1,106 @@
+function ledgerPanel055E(root,fold,info,s,e){
+  const names={
+    food:"🌾 糧食",wood:"🪵 木材",stone:"🪨 石材"
+  };
+  const keys=["food","wood"];
+  const fmt=n=>Number.isFinite(n)?
+    String(Number(n.toFixed(2))):"—";
+  const sign=n=>(n>0?"+":"")+fmt(n);
+  const list=e.history[0];
+  const today=e.ledger055E?.[0];
+
+  function meter(parent,label,value,total,color){
+    const track=document.createElement("div");
+    track.style.cssText="background:#06151c;border-radius:5px;"+
+      "height:7px;overflow:hidden;margin:4px 3px 10px";
+    const fill=document.createElement("div");
+    const ratio=total>0?Math.min(1,Math.max(0,value/total)):0;
+    fill.style.cssText="height:100%;border-radius:5px;background:"+color+
+      ";width:"+(ratio*100).toFixed(1)+"%";
+    track.appendChild(fill);
+    info(parent,label+"："+fmt(value)+" / "+fmt(total));
+    parent.appendChild(track);
+  }
+
+  function averages(key,n){
+    if(list.length<n)return null;
+    const rows=list.slice(-n);
+    for(let i=1;i<rows.length;i++){
+      if(rows[i].day!==rows[i-1].day+1)return null;
+    }
+    return rows.reduce((sum,d)=>sum+d[key],0)/n;
+  }
+
+  function showLedger(parent,r){
+    for(const k of keys){
+      const start=r.start[k];
+      const end=r.previous[k];
+      const incoming=r.incoming[k];
+      const outgoing=r.outgoing[k];
+      const family=k==="food"?r.served:0;
+      info(parent,
+        names[k]+
+        "\n日初："+fmt(start)+
+        "\n觀測增加：+"+fmt(incoming)+
+        "\n"+(k==="food"?"其他觀測減少":"觀測減少")+"：-"+fmt(outgoing)+
+        (k==="food"?"\n家庭實際供餐：-"+fmt(family):"")+
+        "\n結餘："+fmt(end)+"　淨變化："+sign(end-start),
+        end-start<0?"#e7b193":"#c4dec3"
+      );
+    }
+    if(r.partial){
+      info(parent,"⚠ 本日包含未完整觀測的時段，流入及流出只作參考。","#e7bd83");
+    }
+  }
+
+  const account=fold("📒 今日資源帳目","ledger-today055E");
+  if(ledgerValid055E(today)){
+    info(account,dateLife054B(today.day),"#e5c88c");
+    showLedger(account,today);
+  }else{
+    info(account,"正在等候經濟系統建立今日帳目。");
+  }
+  info(account,
+    "以庫存變化觀測，家庭供餐獨立列帳。"+
+    "\n同一觀測期間互相抵銷的交易可能未計入流入及流出。",
+    "#92b2bd");
+  root.appendChild(account);
+
+  const trends=fold("📊 文明資源趨勢","ledger-trends055E");
+  for(const k of keys){
+    const data=list.slice(-14);
+    const n3=averages(k,3),n7=averages(k,7),n14=averages(k,14);
+    const report=n=>n===null?"資料不足":sign(n)+"／日";
+    info(trends,names[k]+
+      "\n3 日平均："+report(n3)+
+      "\n7 日平均："+report(n7)+
+      "\n14 日平均："+report(n14),"#dce2bb");
+
+    if(data.length){
+      const chart=document.createElement("div");
+      chart.style.cssText="display:flex;gap:3px;align-items:stretch;"+
+        "height:66px;border-radius:7px;padding:4px;"+
+        "background:linear-gradient(to bottom,#091a23 49%,"+
+        "#58737a 49%,#58737a 51%,#091a23 51%);margin:4px 0 8px";
+      const max=Math.max(1,...data.map(d=>Math.abs(d[k])));
+      for(const d of data){
+        const cell=document.createElement("div");
+        cell.style.cssText="position:relative;flex:1;min-width:2px";
+        cell.title=dateLife054B(d.day)+"："+sign(d[k]);
+        const bar=document.createElement("div");
+        bar.style.cssText="position:absolute;width:100%;border-radius:2px;"+
+          "height:"+Math.max(1,Math.abs(d[k])/max*48)+"%;"+
+          (d[k]>=0?"bottom:50%;":"top:50%;")+
+          "background:"+(d[k]>0?"#77bda0":d[k]<0?"#da8d77":"#789497");
+        cell.appendChild(bar);
+        chart.appendChild(cell);
+      }
+      trends.appendChild(chart);
+      info(trends,"綠色：增加　橙色：減少　中央：零","#91b2bd");
+    }
+
+    if(n3!==null&&n3<0&&n7!==null&&n7<0){
+      info(trends,"⚠ "+names[k]+" 的短期及中期儲備均在下降。","#efa877");
+    }
+  }
+  if(!list.length

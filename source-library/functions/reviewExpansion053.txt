@@ -1,0 +1,59 @@
+function reviewExpansion053(tribe){
+ if(tribe===0&&getDivineHousing090().protect(tribe))return;
+ if(divinity100B05().pauseAuto(tribe))return;
+
+
+if(lockedBuild053B(tribe)){
+expansion053.next[tribe]=expansion053.clock+20;
+expansion053.reasons[tribe]="住宅工程已經開始";
+return;
+}
+
+  const demand=housingDemand053(tribe);
+  const plan=expansion053.plans[tribe];
+
+  if(demand.level===0){
+   expansion053.plans[tribe]=null;
+   expansion053.scans[tribe]=null;
+   expansion053.reasons[tribe]="住宅供應充裕";
+   expansion053.next[tribe]=expansion053.clock+12;
+   clearMarker053(tribe);
+   return;
+  }
+
+  if(plan){
+   const site=inspectSite053(
+    tribe,plan.x,plan.z,storePoints053()
+   );
+
+   if(!site||!accessibleSite053(tribe,site)){
+    expansion053.plans[tribe]=null;
+    clearMarker053(tribe);
+    expansion053.reasons[tribe]="原有土地受阻，重新勘察";
+    beginScan053(tribe);
+    return;
+   }
+
+   const stage=demand.level>=2?"planned":"preview";
+
+   if(stage!==plan.stage){
+    plan.stage=stage;
+    drawMarker053(tribe);
+
+    if(tribe===0&&stage==="planned"&&typeof notify==="function"){
+     notify("🏗️ 住宅需求增加，預備土地轉為正式建築計劃");
+    }
+   }else if(!expansion053.marker[tribe]&&
+     (stage==="planned"||tribe===0&&expansion053.showPreview)){
+    drawMarker053(tribe);
+   }
+
+   expansion053.reasons[tribe]=stage==="planned"?
+    "已建立住宅建築計劃":"已找到住宅預備土地";
+
+   expansion053.next[tribe]=expansion053.clock+20;
+   return;
+  }
+
+  if(!expansion053.scans[tribe])beginScan053(tribe);
+ }

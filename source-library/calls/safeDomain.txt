@@ -1,0 +1,13 @@
+Function: safeDomain
+File ID: safeDomain
+Kind: FunctionDeclaration
+Lines: 23609-23612
+Parent: installDivineHousing090
+Bytes: 126
+Parts: 1
+
+Direct call names:
+domainCheck090
+
+Possible callers by name:
+inside

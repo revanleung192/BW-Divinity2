@@ -1,0 +1,112 @@
+sity:1.3,flatShading:true
+  });
+  const visual=node(g);
+  const body=node(visual,0,1.18,0);
+  el(body,0,0,-.08,.61,.63,1.37,fur);
+  el(body,0,.25,-.22,.575,.43,1.13,dark);
+  el(body,0,-.22,.06,.51,.48,1.08,silver);
+  el(body,0,.05,.69,.66,.78,.68,silver);
+  el(body,0,-.12,.95,.51,.66,.49,white);
+  el(body,0,.05,-.83,.61,.63,.68,fur);
+  for(const side of [-1,1]){
+   const mane=shape(body,cone,side*.39,.14,.68,.29,.94,.4,silver);
+   mane.rotation.z=Math.PI+side*.18;
+   mane.rotation.x=.16;
+   const tuft=shape(body,cone,side*.24,-.33,.87,.24,.67,.27,white);
+   tuft.rotation.z=Math.PI+side*.1;
+  }
+  const neck=el(body,0,.43,.82,.52,.77,.56,fur);
+  neck.rotation.x=.36;
+  const head=node(body,0,.84,1.03);
+  el(head,0,.05,.05,.59,.57,.64,fur);
+  el(head,0,.23,-.07,.55,.42,.53,dark);
+  el(head,0,-.13,.18,.54,.38,.45,silver);
+  const ears=[],eyes=[];
+  for(const side of [-1,1]){
+   const ear=node(head,side*.35,.38,-.09);
+   ears.push(ear);
+   const outer=shape(ear,cone,0,.29,0,.255,.73,.225,dark);
+   outer.rotation.z=-side*.18;
+   const inner=shape(ear,cone,0,.265,.105,.148,.47,.13,0xbd8e94);
+   inner.rotation.z=-side*.18;
+   el(head,side*.43,-.07,.12,.26,.25,.33,silver);
+   const cheek=shape(head,cone,side*.48,-.13,.04,.23,.53,.23,white);
+   cheek.rotation.z=Math.PI-side*.56;
+   el(head,side*.245,.11,.505,.145,.117,.095,black);
+   const eye=el(head,side*.245,.115,.558,.082,.082,.073,blue);
+   eyes.push(eye);
+   el(head,side*.245,.13,.615,.028,.052,.026,black);
+   const brow=el(head,side*.255,.248,.46,.176,.06,.105,silver);
+   brow.rotation.z=side*.14;
+  }
+  el(head,0,-.105,.55,.33,.25,.48,silver);
+  el(head,0,-.175,.72,.31,.18,.34,white);
+  el(head,0,-.055,.965,.222,.145,.155,black);
+  const jaw=node(head,0,-.215,.32);
+  el(jaw,0,-.045,.342,.25,.105,.32,black);
+  el(jaw,0,-.101,.31,.26,.106,.36,white);
+  const gem=shape(head,oct,0,.34,.41,.105,.16,.086,blue);
+  gem.rotation.x=-.44;
+  const crystal=shape(body,oct,0,.13,1.43,.11,.18,.09,blue);
+  const tail=node(body,0,.18,-1.1);
+  const tailParts=[];
+  let parent=tail;
+  for(let i=0;i<5;i++){
+   const part=node(parent,0,0,i===0?0:-.32);
+   const s=[.2,.25,.31,.28,.19][i];
+   el(part,0,0,-.17,s,s*.92,.34,
+     i===4?white:i===3?silver:i===0?dark:fur);
+   tailParts.push(part);
+   parent=part;
+  }
+  const legs=[],knees=[],paws=[];
+  for(let i=0;i<4;i++){
+   const side=i%2===0?-1:1;
+   const front=i<2;
+   const leg=node(visual,side*.38,1.15,front?.74:-.81);
+   legs.push(leg);
+   el(leg,0,-.16,0,front?.236:.29,
+     front?.4:.45,front?.25:.35,fur);
+   const knee=node(leg,0,-.49,front?0:.08);
+   knees.push(knee);
+   const lower=el(knee,0,-.24,0,.145,.355,.15,silver);
+   lower.rotation.x=front?0:.12;
+   el(knee,0,-.47,.025,.146,.2,.155,white);
+   const paw=node(knee,0,-.535,.075);
+   paws.push(paw);
+   el(paw,0,0,.04,.195,.139,.27,white);
+   for(const n of [-1,1]){
+    el(paw,n*.08,-.018,.225,.073,.055,.079,dark);
+   }
+  }
+  return {visual,body,head,ears,eyes,jaw,gem,crystal,
+   tail,tailParts,legs,knees,paws,arms:[],blue};
+ }
+ function human(g,color,id){
+  const skin=[0xf2bc8a,0xe6ae7b,0xc98c60,0x9e674a][id%4];
+  const hair=[0x553821,0x372723,0x805334,0x302a2a,0xb78a51][id%5];
+  const visual=node(g);
+  const body=node(visual,0,.4,0);
+  shape(body,cylinder,0,.2,0,.26,.46,.26,color);
+  shape(body,cylinder,0,.035,0,.27,.065,.27,0x63452b);
+  const head=node(body,0,.57,0);
+  el(head,0,.02,0,.247,.262,.235,skin);
+  el(head,0,.15,-.05,.242,.175,.225,hair);
+  for(const side of [-1,1]){
+   el(head,side*.089,.033,.211,.024,.03,.018,0x322920);
+  }
+  const legs=[],arms=[];
+  for(const side of [-1,1]){
+   const leg=node(visual,side*.107,.4,0);
+   shape(leg,cube,0,-.18,0,.135,.34,.145,0x5a4636);
+   shape(leg,cube,0,-.35,.028,.15,.1,.205,0x3b302a);
+   legs.push(leg);
+   const arm=node(body,side*.258,.33,0);
+   el(arm,0,-.09,0,.086,.16,.086,color);
+   el(arm,0,-.262,0,.065,.13,.068,skin);
+   arms.push(arm);
+  }
+  return {visual,body,head,legs,arms};
+ }
+ function humanAnimation051G6(a,dt){
+ const pose=a.const

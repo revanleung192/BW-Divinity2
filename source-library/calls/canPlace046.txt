@@ -1,0 +1,25 @@
+Function: canPlace046
+File ID: canPlace046
+Kind: FunctionDeclaration
+Lines: 5500-5538
+Parent: startDivinity
+Bytes: 1106
+Parts: 1
+
+Direct call names:
+.abs
+.hypot
+.isFinite
+blocked
+bridgeNear048
+habitat049
+indexOf
+insideFarm
+terrain
+
+Possible callers by name:
+endGrab046
+safeLanding047
+settle047
+stepFlight047
+updateGrab046

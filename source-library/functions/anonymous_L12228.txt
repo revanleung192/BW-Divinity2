@@ -1,0 +1,2 @@
+o=>
+   !o.flower048&&!o.wood051B&&!o.resource051C&&owner051A(o)===p.tribe

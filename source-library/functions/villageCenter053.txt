@@ -1,0 +1,9 @@
+function villageCenter053(tribe){
+  const v=villages051[tribe];
+
+  if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.z)){
+   throw Error("未找到文明中心。");
+  }
+
+  return v;
+ }

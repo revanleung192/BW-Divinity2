@@ -1,0 +1,8 @@
+function bannedTree051G1(o){
+  if(!o||o.type!=="tree")return true;
+  const key=treeKey051B(o);
+
+  return timber051G1.cut.has(key)||
+   timber051G1.active.has(key)||
+   busyTree051G1(o);
+ }

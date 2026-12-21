@@ -1,0 +1,17 @@
+Function: planLeisure051G5
+File ID: planLeisure051G5
+Kind: FunctionDeclaration
+Lines: 17548-17558
+Parent: startDivinity
+Bytes: 286
+Parts: 1
+
+Direct call names:
+.hypot
+.isArray
+route051A
+
+Possible callers by name:
+startChat051G5
+startShade051G5
+startWalk051G5

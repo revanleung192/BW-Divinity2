@@ -1,0 +1,20 @@
+Function: showBubble051G5
+File ID: showBubble051G5
+Kind: FunctionDeclaration
+Lines: 17306-17335
+Parent: startDivinity
+Bytes: 675
+Parts: 1
+
+Direct call names:
+.distanceTo
+.floor
+.isFinite
+.set
+.sin
+bubbleTexture051G5
+makeBubble051G5
+terrain
+
+Possible callers by name:
+updateChat051G5

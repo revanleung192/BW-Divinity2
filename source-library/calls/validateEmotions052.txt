@@ -1,0 +1,22 @@
+Function: validateEmotions052
+File ID: validateEmotions052
+Kind: FunctionDeclaration
+Lines: 19227-19292
+Parent: startDivinity
+Bytes: 2253
+Parts: 1
+
+Direct call names:
+.forEach
+.isArray
+.isSafeInteger
+Error
+valid
+validateFaith052C
+validateWitness052B
+
+Possible callers by name:
+anonymous_L30742
+anonymous_L30748
+restoreEmotions052
+validateCiv051

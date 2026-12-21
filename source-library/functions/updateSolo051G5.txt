@@ -1,0 +1,64 @@
+function updateSolo051G5(r,dt){
+if(r.mode==="templeWalk052D"||r.mode==="templePray052D"){updateVisit052D(r,dt);return;}
+
+
+
+  if(!leisureAvailable051G5(r)){
+   releaseLeisure051G5(r,2);
+   return;
+  }
+
+  const a=r.p.agent;
+  r.clock+=dt;
+
+  if(r.tree&&!validShadeTree051G5(r.tree)){
+   releaseLeisure051G5(r,1);
+   return;
+  }
+
+  if(r.mode==="walk"||r.mode==="tree"){
+   const result=moveLeisure051G5(
+    r,dt,
+    r.mode==="walk"?Math.max(.65,a.speed*.65):1.15,
+    .8
+   );
+
+   if(result<0||r.clock>15){
+    releaseLeisure051G5(r,3);
+    return;
+   }
+
+   if(result===1){
+    r.mode=r.mode==="walk"?"arrive":"shade";
+    r.clock=0;
+    r.path=[];
+   }
+  }else if(r.mode==="rest"||r.mode==="shade"||r.mode==="arrive"){
+   a.g.rotation.x=(r.baseTilt||0)+.025*Math.sin(r.clock*1.8);
+
+   if(r.clock>=r.duration){
+    if(r.mode==="arrive"){
+     r.walks++;
+emotionRest052(r,"walk");
+     r.social=Math.min(100,r.social+2);
+     r.last="完成村莊散步";
+    }else{
+     r.rests++;
+     r.p.energy=Math.min(100,r.p.energy+(r.mode==="shade"?2.5:1.5));
+
+     if(r.mode==="shade"){
+      r.social=Math.min(100,r.social+2);
+      r.last="在樹下乘涼";
+emotionRest052(r,"shade");
+     }else{
+      r.last="短暫休息";
+     }
+    }
+
+    releaseLeisure051G5(r,5+Math.random()*6);
+    return;
+   }
+  }
+
+  if(r.mode!=="idle")r.p.activity=statusLeisure051G5(r);
+ }

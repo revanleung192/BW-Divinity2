@@ -1,0 +1,35 @@
+function obstacles061(ignoredKey){
+ const list=[];
+ if(typeof storage051D!=="undefined")
+  collect061(list,storage051D.sites,6.8);
+ if(typeof logistics051A!=="undefined")
+  collect061(list,logistics051A.depots,6.2);
+ if(typeof labor051B!=="undefined")
+  collect061(list,labor051B.warehouses,6.8);
+ if(typeof supply053A!=="undefined")
+  collect061(list,supply053A.sites,5.5);
+ if(typeof industry051C!=="undefined"){
+  collect061(list,industry051C.mines,5.5);
+  collect061(list,industry051C.shores,3.8);
+ }
+ if(typeof industry057!=="undefined")
+  collect061(list,industry057.records,3.8);
+ if(typeof village058!=="undefined")
+  collect061(list,village058.ranches,6.5);
+ if(typeof houses!=="undefined")
+  collect061(list,houses,3.6);
+ if(typeof homes!=="undefined")
+  collect061(list,homes,3.6);
+ if(typeof villages051!=="undefined"&&Array.isArray(villages051)){
+  collect061(list,villages051,7.2);
+  for(const v of villages051){
+   if(!v)continue;
+   collect061(list,v.houses,3.6);
+   collect061(list,v.homes,3.6);
+  }
+ }
+ for(const [key,p] of village061.reservations){
+  if(key!==ignoredKey)list.push({x:p.x,z:p.z,r:p.r});
+ }
+ return list;
+}

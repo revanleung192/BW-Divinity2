@@ -1,0 +1,39 @@
+function reactionPose052A(a,target){
+  const action=a.reaction052A;
+  if(!action)return;
+
+  const now=influence052A.time;
+
+  if(now>=action.until||a.villagePose051G6||
+     a.grabbed046||a.recovering047||
+     a.sleeping051G3||!a.g.visible){
+   a.reaction052A=null;
+   return;
+  }
+
+  const t=now-action.start;
+
+  if(action.mode==="wave"){
+   target.x1=-1.1-.19*Math.sin(t*7);
+   target.z1=-1.55-.37*Math.sin(t*8);
+   target.head=-.19;
+  }else if(action.mode==="fear"){
+   target.x0=-1.4+.08*Math.sin(t*16);
+   target.x1=-1.4-.08*Math.sin(t*16);
+   target.z0=.35;
+   target.z1=-.35;
+   target.head=.25;
+  }else if(action.mode==="thanks"){
+   target.x0=-.93;
+   target.x1=-.93;
+   target.z0=.25;
+   target.z1=-.25;
+   target.head=.20+.10*Math.sin(t*4);
+  }else if(action.mode==="angry"){
+   target.x1=-.7-.22*Math.sin(t*6);
+   target.z1=-.52;
+   target.head=-.08;
+  }else{
+   target.head=-.2;
+  }
+ }

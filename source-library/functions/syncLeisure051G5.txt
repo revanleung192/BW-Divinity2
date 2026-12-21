@@ -1,0 +1,17 @@
+function syncLeisure051G5(){
+  const records=new Map(),byId=new Map(),byAgent=new Map();
+
+  civ051.people.forEach((p,i)=>{
+   const old=leisure051G5.records.get(p);
+   const r=old&&old.tribe===p.tribe?old:newLeisure051G5(p,i);
+
+   records.set(p,r);
+   byId.set(p.id,r);
+   byAgent.set(p.agent,r);
+  });
+
+  leisure051G5.records=records;
+  leisure051G5.byId=byId;
+  leisure051G5.byAgent=byAgent;
+  leisure051G5.ready=true;
+ }

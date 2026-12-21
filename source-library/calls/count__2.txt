@@ -1,0 +1,14 @@
+Function: count
+File ID: count__2
+Kind: ArrowFunctionExpression
+Lines: 33750-33750
+Parent: economicStats055C
+Bytes: 41
+Parts: 1
+
+Direct call names:
+.filter
+
+Possible callers by name:
+economicStats055C
+uiOverview052A

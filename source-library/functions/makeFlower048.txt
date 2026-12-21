@@ -1,0 +1,28 @@
+function makeFlower048(x,z,kind){
+  const y=terrain(x,z);
+  const g=new THREE.Group();
+  g.position.set(x,y+.025,z);
+  scene.add(g);
+  const h=.26+random048()*.25;
+
+  object048(g,geometry048.stem,0x5f923e,
+   0,h*.5,0,1,h,1);
+
+  const green=object048(g,geometry048.gem,0x6caa4d,
+   .048,h*.44,0,.092,.028,.044);
+  green.rotation.z=.58;
+
+  object048(g,geometry048.gem,flowerColors048[kind],
+   0,h,0,.128,.078,.125);
+
+  object048(g,geometry048.gem,
+   kind===0?0xae6f2a:0xf4cd5d,
+   0,h+.055,0,.055,.042,.055);
+
+  const info={
+   g,x,z,label:"野花",flower048:true,kind,
+   phase:random048()*Math.PI*2
+  };
+  looseCrops046.push(info);
+  nature048.flowers.push(info);
+ }

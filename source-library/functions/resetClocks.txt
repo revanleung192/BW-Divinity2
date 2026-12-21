@@ -1,0 +1,7 @@
+function resetClocks(now){
+  previous=now;
+  if(typeof growth051E!=="undefined"&&growth051E)
+   growth051E.previousFrame=now;
+  if(typeof life051G!=="undefined"&&life051G)
+   life051G.last=now;
+ }

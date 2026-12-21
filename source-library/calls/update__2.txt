@@ -1,0 +1,22 @@
+Function: update
+File ID: update__2
+Kind: FunctionExpression
+Lines: 2579-2653
+Parent: startDivinity
+Bytes: 2516
+Parts: 1
+
+Direct call names:
+.abs
+.cos
+.exp
+.forEach
+.hypot
+.isFinite
+.keys
+.max
+.min
+.pow
+.sin
+
+Possible callers by name:

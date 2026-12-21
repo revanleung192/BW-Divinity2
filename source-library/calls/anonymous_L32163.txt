@@ -1,0 +1,11 @@
+Function: anonymous_L32163
+File ID: anonymous_L32163
+Kind: ArrowFunctionExpression
+Lines: 32163-32164
+Parent: updateNewLife054E
+Bytes: 42
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

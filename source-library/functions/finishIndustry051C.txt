@@ -1,0 +1,15 @@
+function finishIndustry051C(p){
+  const t=industry051C.workers.get(p);
+  if(!t)return;
+
+  disposeFishing051C(t);
+  industry051C.claims.delete(t.key);
+  industry051C.workers.delete(p);
+
+  const a=p.agent;
+  a.path=[];
+  a.target=null;
+  a.wait=.22;
+  a.g.rotation.x=t.rotation.x;
+  a.g.rotation.z=t.rotation.z;
+ }

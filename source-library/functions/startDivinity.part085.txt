@@ -1,0 +1,140 @@
+(empty);
+  }
+ 
+capturePanel052A("base");
+renderHome051G3();
+capturePanel052A("home");
+
+renderMeals051G4();
+capturePanel052A("meals");
+
+renderLeisure051G5();
+capturePanel052A("social");
+
+renderVillage051G6();
+capturePanel052A("village");
+// Emotion and memory pages rendered by Divine Influence.
+}
+
+ function toggleLife051G(show){
+  life051G.visible=show;
+  panelLife051G.style.display=show?"block":"none";
+  if(show)renderLife051G();
+ }
+
+ selectLife051G.addEventListener("change",()=>{
+  life051G.selected=Number(selectLife051G.value);
+  renderLife051G();
+ });
+
+ document.getElementById("lifeClose051G").onclick=()=>{
+  toggleLife051G(false);
+ };
+
+ for(const event of ["pointerdown","pointerup","pointermove",
+  "mousedown","mouseup","click","wheel","contextmenu"]){
+  panelLife051G.addEventListener(event,e=>e.stopPropagation());
+ }
+
+ window.addEventListener("keydown",e=>{
+  if(e.code!=="KeyL"||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||"")||
+     e.target?.isContentEditable)return;
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+  toggleLife051G(!life051G.visible);
+ });
+
+ function updateLife051G(dt){
+  const now=performance.now();
+  const elapsed=living096?.active?dt:(now-life051G.last)/1000;
+  life051G.last=now;
+
+  if(state.paused||(document.hidden&&!living096?.active)||!Number.isFinite(dt)||
+     dt<=0||elapsed<=0||elapsed>1.5)return;
+  if(typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const real=Math.min(.5,elapsed);
+  life051G.elapsed+=real;
+  life051G.sample+=real;
+  life051G.renderTimer+=real;
+
+  if(life051G.sample>=.5){
+   const step=life051G.sample;
+   life051G.sample=0;
+   const entries=lifeEntries051G();
+
+   if(entries.length!==life051G.people.length||
+      entries.some((e,i)=>life051G.people[i]?.key!==e.key)){
+    syncLife051G();
+   }
+
+   entries.forEach((entry,i)=>{
+    const r=life051G.people[i];
+    const pos=position051G(entry.p);
+    if(!r||!pos)return;
+     const residence051G3=homeRecord051G3(entry.p);
+     if(Number.isFinite(entry.p.energy)){
+      r.energy=Math.max(0,Math.min(100,entry.p.energy));
+     }
+     if(residence051G3?.inside){
+      r.pos=pos;
+      r.moving=false;
+      r.idle+=step;
+      r.resting+=step;
+      noteLife051G(r,"住宅內睡眠");
+      return;
+     }
+    const leisureLife051G5=leisure051G5.records.get(entry.p);
+     if(leisureLife051G5&&leisureLife051G5.mode!=="idle"){
+      const oldPosLeisure051G5=r.pos;
+      r.pos=pos;
+      const travelledLeisure051G5=oldPosLeisure051G5?
+       Math.hypot(pos.x-oldPosLeisure051G5.x,
+        pos.z-oldPosLeisure051G5.z):0;
+
+      r.moving=travelledLeisure051G5>.025;
+
+      if(r.moving&&travelledLeisure051G5<12){
+       r.distance+=travelledLeisure051G5;
+       r.active+=step;
+      }
+
+      if(leisureLife051G5.mode==="rest"||
+         leisureLife051G5.mode==="shade")r.resting+=step;
+
+      r.energy=entry.p.energy;
+
+      const leisureLabel051G5=statusLeisure051G5(leisureLife051G5);
+      if(leisureLabel051G5)noteLife051G(r,leisureLabel051G5);
+      return;
+     }
+     const previous=r.pos;
+    r.pos=pos;
+    if(!previous)return;
+
+    const activeMeal051G4=mealRecord051G4(entry.p);
+     if(activeMeal051G4&&activeMeal051G4.mode!=="idle"&&
+        activeMeal051G4.mode!=="paused"){
+      const movingMeal051G4=Math.hypot(
+       pos.x-previous.x,pos.z-previous.z
+      );
+      r.moving=movingMeal051G4>.025;
+      if(r.moving&&movingMeal051G4<12){
+       r.distance+=movingMeal051G4;
+       r.active+=step;
+      }
+      r.energy=entry.p.energy;
+      const labelMeal051G4=mealStatus051G4(activeMeal051G4);
+      if(labelMeal051G4)noteLife051G(r,labelMeal051G4);
+      return;
+     }
+     const distance=Math.hypot(pos.x-previous.x,pos.z-previous.z);
+    if(!Number.isFinite(distance)||distance>12)return;
+
+    r.moving=distance>.025;
+
+    if(r.moving){
+     r.distance+=distance;
+     r.active+=step;
+     r.idle=0;
+     r.energy=Number.isFinite(entry.p.energy)?entry.p.energy:r.energy

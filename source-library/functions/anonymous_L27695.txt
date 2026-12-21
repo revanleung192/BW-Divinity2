@@ -1,0 +1,2 @@
+q=>
+    q&&Math.hypot(q.x-p.x,q.z-p.z)<5.8

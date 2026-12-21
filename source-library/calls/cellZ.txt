@@ -1,0 +1,20 @@
+Function: cellZ
+File ID: cellZ
+Kind: FunctionDeclaration
+Lines: 1754-1754
+Parent: startDivinity
+Bytes: 45
+Parts: 1
+
+Direct call names:
+.floor
+
+Possible callers by name:
+chooseTarget
+createVillager
+createWolf
+entrance051G3
+findPath
+load
+makeAgent
+rebuildNavigation

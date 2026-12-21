@@ -1,0 +1,20 @@
+Function: el
+File ID: el
+Kind: FunctionDeclaration
+Lines: 2128-2130
+Parent: buildModelSystem
+Bytes: 72
+Parts: 1
+
+Direct call names:
+shape
+
+Possible callers by name:
+btn__2
+fold
+human
+info__4
+overviewEconomy055C
+quotaOpen056A
+render
+wolf

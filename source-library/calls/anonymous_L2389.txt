@@ -1,0 +1,12 @@
+Function: anonymous_L2389
+File ID: anonymous_L2389
+Kind: ArrowFunctionExpression
+Lines: 2389-2392
+Parent: update
+Bytes: 117
+Parts: 1
+
+Direct call names:
+.sin
+
+Possible callers by name:

@@ -1,0 +1,16 @@
+Function: divinity100B04
+File ID: divinity100B04
+Kind: FunctionDeclaration
+Lines: 25671-25876
+Parent: startDivinity
+Bytes: 8615
+Parts: 3
+
+Direct call names:
+
+Possible callers by name:
+assignSupply053A
+core
+onclick__12
+refresh__2
+updateSupply053A

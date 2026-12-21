@@ -1,0 +1,12 @@
+Function: anonymous_L7035
+File ID: anonymous_L7035
+Kind: ArrowFunctionExpression
+Lines: 7035-7035
+Parent: attemptSeed048
+Bytes: 28
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

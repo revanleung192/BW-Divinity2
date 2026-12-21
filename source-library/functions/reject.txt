@@ -1,0 +1,6 @@
+function reject(fn){
+    let error=null;
+    try{fn()}catch(e){error=e}
+    if(!error)throw Error("錯誤資料未被拒絕");
+    if(error.name!=="Error")throw error;
+  }

@@ -1,0 +1,10 @@
+o=>{
+   if(!o.isMesh||!o.material||!o.material.color)return;
+   const col=o.material.color;
+   const hsl={};col.getHSL(hsl);
+   const score=hsl.s*(1-Math.abs(hsl.l-.5));
+   if(score>best&&(hsl.h>.12||hsl.h<.03)){
+    fabric=col.getHex();
+    best=score;
+   }
+  }

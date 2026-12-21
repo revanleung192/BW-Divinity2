@@ -1,0 +1,11 @@
+()=>{
+    if(expansion053.plans[0]!==plan)return;
+
+    supply053A.early=true;
+
+    syncSupplySite053A(0);
+    drawMarker053(0);
+
+    notify("🏗️ 已開啟我方住宅提前籌備");
+    renderLife051G();
+   }

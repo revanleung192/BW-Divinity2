@@ -1,0 +1,18 @@
+Function: random
+File ID: random
+Kind: FunctionDeclaration
+Lines: 701-704
+Parent: startDivinity
+Bytes: 93
+Parts: 1
+
+Direct call names:
+.imul
+
+Possible callers by name:
+ecoPoint072
+ecoRock072
+ecoTree072
+plantTree
+rnd
+updateAgent

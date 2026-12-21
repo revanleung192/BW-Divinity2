@@ -1,0 +1,15 @@
+Function: disposeBubble051G5
+File ID: disposeBubble051G5
+Kind: FunctionDeclaration
+Lines: 17297-17304
+Parent: startDivinity
+Bytes: 146
+Parts: 1
+
+Direct call names:
+.dispose
+.remove
+
+Possible callers by name:
+releaseLeisure051G5
+restoreLeisure051G5

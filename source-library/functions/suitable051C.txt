@@ -1,0 +1,14 @@
+function suitable051C(x,z,tribe){
+  if(!walkable051A(x,z,.33))return false;
+  if(insideFarm(x,z,1.45))return false;
+  if(typeof bridgeNear048==="function"&&bridgeNear048(x,z,1.6))return false;
+
+  for(const o of [
+   ...logistics051A.depots,...labor051B.warehouses
+  ]){
+   if(o&&Math.hypot(x-o.x,z-o.z)<5)return false;
+  }
+
+  if(owner051A({x,z})!==tribe)return false;
+  return true;
+ }

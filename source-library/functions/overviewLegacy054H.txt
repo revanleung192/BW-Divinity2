@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: overviewLegacy054H
+Parts: 2
+First: overviewLegacy054H.part001.txt
+Last: overviewLegacy054H.part002.txt
+Concatenate parts without inserting extra characters.

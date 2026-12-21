@@ -1,0 +1,13 @@
+Function: budget055C
+File ID: budget055C
+Kind: FunctionDeclaration
+Lines: 33165-33178
+Parent: startDivinity
+Bytes: 327
+Parts: 1
+
+Direct call names:
+.max
+
+Possible callers by name:
+economicStats055C

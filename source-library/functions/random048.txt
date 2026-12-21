@@ -1,0 +1,4 @@
+function random048(){
+  nature048.seed=(Math.imul(nature048.seed,1664525)+1013904223)>>>0;
+  return nature048.seed/4294967296;
+ }

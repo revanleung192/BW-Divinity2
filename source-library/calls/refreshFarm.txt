@@ -1,0 +1,23 @@
+Function: refreshFarm
+File ID: refreshFarm
+Kind: FunctionDeclaration
+Lines: 3905-3935
+Parent: startDivinity
+Bytes: 1101
+Parts: 1
+
+Direct call names:
+.copy
+.forEach
+.lerp
+clamp
+hideTakenCrops046
+
+Possible callers by name:
+anonymous_L8809
+collectFarm
+completeLabor051B
+createFarm
+farmMiracle
+load
+updateFarms

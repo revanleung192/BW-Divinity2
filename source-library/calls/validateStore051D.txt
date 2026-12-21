@@ -1,0 +1,16 @@
+Function: validateStore051D
+File ID: validateStore051D
+Kind: FunctionDeclaration
+Lines: 10895-10905
+Parent: startDivinity
+Bytes: 310
+Parts: 1
+
+Direct call names:
+.every
+.isArray
+Error
+
+Possible callers by name:
+restoreStore051D
+validateCiv051

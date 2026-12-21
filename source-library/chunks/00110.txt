@@ -1,0 +1,190 @@
+  }
+
+  return false;
+ }
+
+ function startWalk051G5(r){
+  const a=r.p.agent;
+  const v=villages051[r.tribe];
+
+  for(let i=0;i<10;i++){
+   const angle=Math.random()*Math.PI*2;
+   const d=2.5+Math.random()*5;
+
+   const x=a.x+Math.sin(angle)*d;
+   const z=a.z+Math.cos(angle)*d;
+
+   if(Math.hypot(x-v.x,z-v.z)>17)continue;
+   if(owner051A({x,z})!==r.tribe)continue;
+   if(!walkable051A(x,z,.45)||insideFarm(x,z,.35))continue;
+
+   if(storage051D.sites.some(s=>s&&inStore051D({x,z},s))){
+    continue;
+   }
+
+   const target={x,z};
+   const path=planLeisure051G5(r,target,.7);
+
+   if(!path||!path.length)continue;
+
+   startLeisure051G5(r,"walk");
+   r.target=target;
+   r.path=path;
+   r.duration=2.5+Math.random()*2;
+
+   return true;
+  }
+
+  return false;
+ }
+
+ function startRest051G5(r){
+  const a=r.p.agent;
+
+  if(!walkable051A(a.x,a.z,.22))return false;
+
+  if(storage051D.sites.some(s=>s&&
+     Math.hypot(a.x-s.x,a.z-s.z)<2.6))return false;
+
+  startLeisure051G5(r,"rest");
+  r.duration=4.5+Math.random()*4;
+  return true;
+ }
+
+ function chooseLeisure051G5(r){
+  if(r.mode!=="idle"||r.retry>0||!leisureAvailable051G5(r))return;
+
+
+  const p=r.p;
+
+  if(p.energy<25){
+   if(!startShade051G5(r))startRest051G5(r);
+   return;
+  }
+
+  if(tryVisit052D(r))return;
+const weights=[
+   [65,12,14,9],
+   [14,17,42,27],
+   [21,57,12,10],
+   [68,12,10,10],
+   [15,12,23,50],
+   [15,29,46,10]
+  ][r.trait].slice();
+
+  if(r.social<40)weights[0]+=35;
+  if(r.social<20)weights[0]+=55;
+
+  let choice=Math.random()*weights.reduce((s,n)=>s+n,0);
+  let action=0;
+
+  for(let i=0;i<weights.length;i++){
+   choice-=weights[i];
+   if(choice<0){action=i;break}
+  }
+
+  let ok=false;
+
+  if(action===0)ok=startChat051G5(r);
+  if(action===1)ok=startWalk051G5(r);
+  if(action===2)ok=startShade051G5(r);
+  if(action===3)ok=startRest051G5(r);
+
+  if(!ok&&leisure051G5.routeBudget>0){
+   ok=startWalk051G5(r);
+  }
+
+  if(!ok)ok=startRest051G5(r);
+  if(!ok)r.retry=2.5;
+ }
+
+ function updateSolo051G5(r,dt){
+if(r.mode==="templeWalk052D"||r.mode==="templePray052D"){updateVisit052D(r,dt);return;}
+
+
+
+  if(!leisureAvailable051G5(r)){
+   releaseLeisure051G5(r,2);
+   return;
+  }
+
+  const a=r.p.agent;
+  r.clock+=dt;
+
+  if(r.tree&&!validShadeTree051G5(r.tree)){
+   releaseLeisure051G5(r,1);
+   return;
+  }
+
+  if(r.mode==="walk"||r.mode==="tree"){
+   const result=moveLeisure051G5(
+    r,dt,
+    r.mode==="walk"?Math.max(.65,a.speed*.65):1.15,
+    .8
+   );
+
+   if(result<0||r.clock>15){
+    releaseLeisure051G5(r,3);
+    return;
+   }
+
+   if(result===1){
+    r.mode=r.mode==="walk"?"arrive":"shade";
+    r.clock=0;
+    r.path=[];
+   }
+  }else if(r.mode==="rest"||r.mode==="shade"||r.mode==="arrive"){
+   a.g.rotation.x=(r.baseTilt||0)+.025*Math.sin(r.clock*1.8);
+
+   if(r.clock>=r.duration){
+    if(r.mode==="arrive"){
+     r.walks++;
+emotionRest052(r,"walk");
+     r.social=Math.min(100,r.social+2);
+     r.last="完成村莊散步";
+    }else{
+     r.rests++;
+     r.p.energy=Math.min(100,r.p.energy+(r.mode==="shade"?2.5:1.5));
+
+     if(r.mode==="shade"){
+      r.social=Math.min(100,r.social+2);
+      r.last="在樹下乘涼";
+emotionRest052(r,"shade");
+     }else{
+      r.last="短暫休息";
+     }
+    }
+
+    releaseLeisure051G5(r,5+Math.random()*6);
+    return;
+   }
+  }
+
+  if(r.mode!=="idle")r.p.activity=statusLeisure051G5(r);
+ }
+
+ function updateLeisure051G5(dt){
+  const now=Number(state.time)||0;
+
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     typeof memory050!=="undefined"&&memory050?.open){
+   leisure051G5.previousTime=now;
+   return;
+  }
+
+  if(!leisure051G5.ready||
+     leisure051G5.records.size!==civ051.people.length||
+     civ051.people.some(p=>!leisure051G5.records.has(p)||
+      leisure051G5.records.get(p).tribe!==p.tribe)){
+   for(const s of Array.from(leisure051G5.sessions)){
+    stopSession051G5(s,false);
+   }
+
+   for(const r of leisure051G5.records.values()){
+    cancelLeisure051G5(r);
+   }
+
+   syncLeisure051G5();
+
+   for(const [key,bond] of leisure051G5.bonds){

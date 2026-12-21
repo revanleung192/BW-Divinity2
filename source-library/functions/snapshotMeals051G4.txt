@@ -1,0 +1,23 @@
+function snapshotMeals051G4(){
+  return {
+   version:1,
+   day:meals051G4.day,
+   stats:meals051G4.stats.map(s=>({...s})),
+   people:civ051.people.map(p=>{
+    const r=mealRecord051G4(p);
+
+    return {
+     id:p.id,
+     tribe:p.tribe,
+     served:r?.served??-1,
+     kind:r?.held?r.kind:null,
+     slot:r?.held?r.slot:-1,
+     stamp:r?.held?r.stamp:-1,
+     eatTime:r?.held?Math.max(0,Math.min(5.4,r.eatTime)):0,
+     lastKind:r?.lastKind||"",
+     lastHour:r?.lastHour??-1,
+     lastDay:r?.lastDay??-1
+    };
+   })
+  };
+ }

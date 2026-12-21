@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: createGreatStore051D
+Parts: 2
+First: createGreatStore051D.part001.txt
+Last: createGreatStore051D.part002.txt
+Concatenate parts without inserting extra characters.

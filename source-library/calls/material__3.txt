@@ -1,0 +1,19 @@
+Function: material
+File ID: material__3
+Kind: FunctionDeclaration
+Lines: 26505-26514
+Parent: buildHouseStages053B
+Bytes: 203
+Parts: 1
+
+Direct call names:
+.get
+.has
+.set
+
+Possible callers by name:
+batch
+makeReactionRig047
+mesh
+part__4
+piece

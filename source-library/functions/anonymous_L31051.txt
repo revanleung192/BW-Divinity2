@@ -1,0 +1,6 @@
+(u,v)=>{
+   const rank=h=>(h===a.house||h===b.house)?0:1;
+
+   return rank(u)-rank(v)||
+    u.residents.length-v.residents.length;
+  }

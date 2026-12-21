@@ -1,0 +1,5 @@
+e=>{
+  if(e.code!=="F10"||e.repeat)return;
+  e.preventDefault();
+  toggle();
+ }

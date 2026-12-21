@@ -1,0 +1,15 @@
+Function: finishIndustry051C
+File ID: finishIndustry051C
+Kind: FunctionDeclaration
+Lines: 12871-12885
+Parent: startDivinity
+Bytes: 312
+Parts: 1
+
+Direct call names:
+.delete
+.get
+disposeFishing051C
+
+Possible callers by name:
+updateIndustryWorker051C

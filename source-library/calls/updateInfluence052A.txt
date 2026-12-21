@@ -1,0 +1,27 @@
+Function: updateInfluence052A
+File ID: updateInfluence052A
+Kind: FunctionDeclaration
+Lines: 19698-19784
+Parent: startDivinity
+Bytes: 2025
+Parts: 1
+
+Direct call names:
+.copy
+.distanceToSquared
+.get
+.getWorldPosition
+.isFinite
+.max
+.min
+.setScalar
+.sin
+.warn
+Number
+String
+beginReaction052A
+reactionAllowed052A
+updateDomain070
+
+Possible callers by name:
+animate

@@ -1,0 +1,26 @@
+function spawnInstant059(force=false,playerOnly=false){
+ if(instant059.scanning)return;
+ if(!worldReady059())return;
+ const now=performance.now();
+ if(!force&&instant059.started&&now<instant059.nextAttempt)return;
+ instant059.scanning=true;
+ try{
+  instant059.attempts++;
+  const end=playerOnly?1:(instant059.config.both?2:1);
+  let complete=true;
+  for(let tribe=0;tribe<end;tribe++){
+   if(instant059.config.factory){
+    if(!setupFactory059(tribe))complete=false;
+   }else instant059.status[tribe].factory="沿用正常建立";
+   if(instant059.config.ranch){
+    if(!setupRanch059(tribe))complete=false;
+   }else instant059.status[tribe].ranch="沿用正常建立";
+  }
+  instant059.started=true;
+    boot061();
+  instant059.nextAttempt=now+(complete?10000:
+   instant059.attempts<3?1800:15000);
+ }finally{
+  instant059.scanning=false;
+ }
+}

@@ -1,0 +1,20 @@
+Function: calibrateAnimal049A
+File ID: calibrateAnimal049A
+Kind: FunctionDeclaration
+Lines: 8156-8183
+Parent: startDivinity
+Bytes: 709
+Parts: 1
+
+Direct call names:
+.clone
+.copy
+.max
+.min
+.multiplyScalar
+.set
+.updateWorldMatrix
+modelHeight049A
+
+Possible callers by name:
+applyWorldScale049A

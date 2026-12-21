@@ -1,0 +1,20 @@
+Function: eligibleBuilder053B
+File ID: eligibleBuilder053B
+Kind: FunctionDeclaration
+Lines: 26841-26870
+Parent: startDivinity
+Bytes: 730
+Parts: 1
+
+Direct call names:
+.get
+.has
+homeRecord051G3
+hour051
+isBuilder053B
+mealBusy051G4
+mealNight051G4
+
+Possible callers by name:
+anonymous_L28576
+updateBuilder053B

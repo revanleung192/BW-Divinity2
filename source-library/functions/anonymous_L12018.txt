@@ -1,0 +1,2 @@
+([u,v])=>
+     Math.abs(terrain(x+u,z+v)-y)>.38

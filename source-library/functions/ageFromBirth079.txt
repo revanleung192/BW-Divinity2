@@ -1,0 +1,4 @@
+function ageFromBirth079(bornDay,day){
+ const elapsed=Math.max(0,day-bornDay);
+ return elapsed<54?Math.floor(elapsed/3):18+Math.floor((elapsed-54)/10);
+}

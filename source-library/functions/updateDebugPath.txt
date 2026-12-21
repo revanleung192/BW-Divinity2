@@ -1,0 +1,23 @@
+function updateDebugPath(){
+
+ beastRing.position.copy(beast.g.position);
+ beastRing.position.y+=.12;
+
+ const points=[
+  new THREE.Vector3(
+   beast.x,beast.g.position.y+.3,beast.z
+  )
+ ];
+
+ for(const p of beast.path){
+
+  points.push(new THREE.Vector3(
+   p.x,terrain(p.x,p.z)+.3,p.z
+  ));
+ }
+
+ debugPath.geometry.dispose();
+
+ debugPath.geometry=
+  new THREE.BufferGeometry().setFromPoints(points);
+}

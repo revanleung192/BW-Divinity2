@@ -1,0 +1,2 @@
+j=>
+  new THREE.MeshBasicMaterial({color:j.color})

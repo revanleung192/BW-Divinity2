@@ -1,0 +1,56 @@
+function createWarehouse051B(tribe){
+  const site=warehouseSite051B(tribe);
+  if(!site)return null;
+
+  const g=new THREE.Group();
+  g.name=tribe===0?"曙光木材倉庫":"赤日木材倉庫";
+
+  g.position.set(site.x,site.y+.035,site.z);
+  laborRoot051B.add(g);
+
+  cube051A(g,0,.055,0,2.95,.12,2.12,0x90643e);
+
+  for(const x of [-1.26,1.26]){
+   for(const z of [-.84,.84]){
+    cube051A(g,x,1.02,z,.135,2.03,.135,0x70482d);
+   }
+  }
+
+  for(const side of [-1,1]){
+   const roof=cube051A(
+    g,0,2.22,side*.61,3.36,.18,1.48,0x89603c
+   );
+   roof.rotation.x=side*.31;
+  }
+
+  cube051A(g,0,2.46,0,3.42,.17,.16,0x64432c);
+  cube051A(g,-1.24,2.18,-.87,.073,1.68,.073,0x64452e);
+  cube051A(g,-.91,2.79,-.87,.63,.35,.045,
+   tribe===0?0x397caa:0xb64232);
+
+  const pile=[];
+  for(let i=0;i<12;i++){
+   const row=Math.floor(i/4),col=i%4;
+   const wood=mesh051A(
+    g,logGeometry051B,
+    -.84+col*.55,.32+row*.34,-.18,
+    .32,1.32,.32,0x89562f
+   );
+   wood.rotation.x=Math.PI/2;
+
+   const cut=mesh051A(
+    g,logGeometry051B,
+    -.84+col*.55,.32+row*.34,.49,
+    .30,.025,.30,0xc99758
+   );
+   cut.rotation.x=Math.PI/2;
+
+   wood.visible=false;cut.visible=false;
+   pile.push([wood,cut]);
+  }
+
+  return {
+   g,tribe,pile,
+   x:site.x,z:site.z,y:site.y,radius:1.78
+  };
+ }

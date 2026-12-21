@@ -1,0 +1,17 @@
+Function: moveResident053C
+File ID: moveResident053C
+Kind: FunctionDeclaration
+Lines: 29155-29173
+Parent: startDivinity
+Bytes: 418
+Parts: 1
+
+Direct call names:
+.includes
+.indexOf
+.push
+.splice
+freeBed054H
+
+Possible callers by name:
+balanceResidents053C

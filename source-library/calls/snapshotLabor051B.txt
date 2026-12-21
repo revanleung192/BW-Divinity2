@@ -1,0 +1,17 @@
+Function: snapshotLabor051B
+File ID: snapshotLabor051B
+Kind: FunctionDeclaration
+Lines: 12407-12421
+Parent: startDivinity
+Bytes: 433
+Parts: 1
+
+Direct call names:
+.entries
+.filter
+.from
+.map
+.slice
+
+Possible callers by name:
+nativeSnapshot100B05

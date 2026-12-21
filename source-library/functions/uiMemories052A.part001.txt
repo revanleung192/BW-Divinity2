@@ -1,0 +1,165 @@
+function uiMemories052A(parent,r){
+  const w=witness052B;
+
+  if(w.newsPerson!==r.p.id){
+   w.newsPerson=r.p.id;
+   w.newsPage=0;
+  }
+
+  const news=witnessRecord052B(r.p).news;
+
+  if(!w.newsMode){
+   originalMemories052B(parent,r);
+
+   const tabs=parent.firstElementChild;
+
+   if(tabs){
+    tabs.style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
+    tabs.style.gap="4px";
+
+    const existing=Array.from(tabs.children);
+
+    if(existing[0])existing[0].textContent="⭐重要 "+r.important.length;
+    if(existing[1])existing[1].textContent="📖日常 "+r.daily.length;
+
+    const button=uiButton052A("👁️見聞 "+news.length,()=>{
+     w.newsMode=true;
+     w.newsPage=0;
+     renderLife051G();
+    });
+
+    tabs.appendChild(button);
+
+    for(const el of tabs.children){
+     el.style.fontSize="11px";
+     el.style.padding="7px 1px";
+    }
+   }
+
+   return;
+  }
+
+  const tabs=uiNode052A("div",
+   "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px 0"
+  );
+
+  for(const [kind,title,n] of [
+   ["important","⭐重要",r.important.length],
+   ["daily","📖日常",r.daily.length],
+   ["news","👁️見聞",news.length]
+  ]){
+   const button=uiButton052A(title+" "+n,()=>{
+    w.newsMode=kind==="news";
+    w.newsPage=0;
+
+    if(!w.newsMode){
+     influence052A.memoryType=kind;
+     influence052A.page=0;
+    }
+
+    renderLife051G();
+   });
+
+   button.style.fontSize="11px";
+   button.style.padding="7px 1px";
+
+   if(kind==="news"){
+    button.style.background="#795c35";
+    button.style.borderColor="#d2b476";
+   }
+
+   tabs.appendChild(button);
+  }
+
+  parent.appendChild(tabs);
+
+  uiLine052A(parent,"👁️ 親眼目擊",
+   news.filter(n=>n.hops===0).length+" 項");
+
+  uiLine052A(parent,"💬 聽聞消息",
+   news.filter(n=>n.hops>0).length+" 項");
+
+  const pages=Math.max(1,Math.ceil(news.length/4));
+  w.newsPage=Math.max(0,Math.min(pages-1,w.newsPage));
+
+  if(!news.length){
+   parent.appendChild(uiNode052A("div",
+    "font-size:12px;color:#aec9af;text-align:center;padding:20px 0",
+    "尚未目擊或聽聞相關事件。"
+   ));
+  }
+
+  for(const n of news.slice(w.newsPage*4,w.newsPage*4+4)){
+   const box=uiNode052A("div",
+    "padding:10px;background:#0c231a99;border-left:3px solid "+
+    (n.hops?"#77abc3":"#c8a266")+
+    ";margin:9px 0;border-radius:6px;font-size:12px;line-height:1.7"
+   );
+
+   const hh=String(Math.floor(n.time.minute/60)).padStart(2,"0");
+   const mm=String(n.time.minute%60).padStart(2,"0");
+
+   box.appendChild(uiNode052A("div",
+    "font-weight:bold;color:#ead4a0",
+    n.hops?"💬 聽聞消息":"👁️ 親眼目擊"
+   ));
+
+   box.appendChild(uiNode052A("div",
+    "font-size:11px;color:#9cbca3",
+    (n.time.relative?"情緒紀元 ":"遊戲日序 ")+
+    n.time.day+" · "+hh+":"+mm
+   ));
+
+   box.appendChild(uiNode052A("div",
+    "color:#e6e6d0;overflow-wrap:anywhere;margin:4px 0",
+    n.text
+   ));
+
+   if(n.hops){
+    box.appendChild(uiNode052A("div",
+     "font-size:11px;color:#9dbed1",
+     "消息轉述層級："+n.hops
+    ));
+   }
+
+   const changes=n.changes.map((value,i)=>
+    value?emotion052.labels[i]+(value>0?"+":"")+value:""
+   ).filter(Boolean).join(" · ");
+
+   box.appendChild(uiNode052A("div",
+    "font-size:11px;color:#9bcab5",changes
+   ));
+
+   parent.appendChild(box);
+  }
+
+  const nav=uiNode052A("div",
+   "display:grid;grid-template-columns:38px 1fr 38px;align-items:center;gap:6px;text-align:center;margin-top:12px"
+  );
+
+  const prev=uiButton052A("◀",()=>{
+   w.newsPage=Math.max(0,w.newsPage-1);
+   renderLife051G();
+  });
+
+  const next=uiButton052A("▶",()=>{
+   w.newsPage=Math.min(pages-1,w.newsPage+1);
+   renderLife051G();
+  });
+
+  prev.disabled=w.newsPage===0;
+  next.disabled=w.newsPage>=pages-1;
+  prev.style.opacity=prev.disabled?".35":"1";
+  next.style.opacity=next.disabled?".35":"1";
+
+  nav.append(
+   prev,
+   uiNode052A("span","font-size:12px;color:#ead3a0",
+    (w.newsPage+1)+" / "+pages),
+   next
+  );
+
+  parent.appendChild(nav);
+
+  if(w.error){
+   parent.appendC

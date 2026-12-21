@@ -1,0 +1,31 @@
+Function: updateVisit052D
+File ID: updateVisit052D
+Kind: FunctionDeclaration
+Lines: 22340-22451
+Parent: startDivinity
+Bytes: 2160
+Parts: 1
+
+Direct call names:
+.atan2
+.get
+.hypot
+.max
+.min
+.random
+.sin
+abort
+beginFaith052C
+completeFaith052C
+hasTask051G3
+hour051
+leisureAvailable051G5
+mealBusy051G4
+moveLeisure051G5
+personalFaith052C
+recordFaith052C
+releaseLeisure051G5
+walkable051A
+
+Possible callers by name:
+updateSolo051G5

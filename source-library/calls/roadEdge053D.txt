@@ -1,0 +1,18 @@
+Function: roadEdge053D
+File ID: roadEdge053D
+Kind: FunctionDeclaration
+Lines: 29835-29854
+Parent: startDivinity
+Bytes: 387
+Parts: 1
+
+Direct call names:
+.abs
+.ceil
+.hypot
+.max
+roadSafe053D
+terrain
+
+Possible callers by name:
+advanceRoad053D

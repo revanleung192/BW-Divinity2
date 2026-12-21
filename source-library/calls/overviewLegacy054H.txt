@@ -1,0 +1,40 @@
+Function: overviewLegacy054H
+File ID: overviewLegacy054H
+Kind: FunctionDeclaration
+Lines: 32907-33140
+Parent: startDivinity
+Bytes: 6181
+Parts: 2
+
+Direct call names:
+.appendChild
+.filter
+.find
+.from
+.get
+.max
+.padStart
+.push
+.slice
+.sort
+.toFixed
+.values
+String
+childAge054E
+currentAge054B
+dateLife054B
+familyParents054E
+getGeneration054B
+getLegacy054H
+homeLoad054H
+independent054H
+info
+lifeName054B
+lifeRecord054B
+lifeWorld054E
+population054H
+section
+siblingLabel054H
+
+Possible callers by name:
+overviewExpansion053

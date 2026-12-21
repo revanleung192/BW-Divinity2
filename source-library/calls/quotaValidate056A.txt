@@ -1,0 +1,17 @@
+Function: quotaValidate056A
+File ID: quotaValidate056A
+Kind: FunctionDeclaration
+Lines: 34059-34069
+Parent: startDivinity
+Bytes: 392
+Parts: 1
+
+Direct call names:
+.isArray
+.isSafeInteger
+.some
+Error
+
+Possible callers by name:
+quotaRestore056A
+validateEconomy055C

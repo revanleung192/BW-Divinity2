@@ -1,0 +1,4 @@
+()=>{
+    if(d.open)w.opened.add(key);
+    else w.opened.delete(key);
+   }

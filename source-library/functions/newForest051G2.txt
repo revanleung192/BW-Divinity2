@@ -1,0 +1,11 @@
+function newForest051G2(key,data){
+  return {
+   key,
+   age:0,
+   progress:0,
+   duration:durationForest051G2(data.x,data.z),
+   stage:-1,
+   decoration:null,
+   stump:null
+  };
+ }

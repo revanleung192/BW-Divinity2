@@ -1,0 +1,14 @@
+Function: closeSocial054B
+File ID: closeSocial054B
+Kind: FunctionDeclaration
+Lines: 30487-30502
+Parent: startDivinity
+Bytes: 302
+Parts: 1
+
+Direct call names:
+.hypot
+blocked
+
+Possible callers by name:
+socialTick054B

@@ -1,0 +1,25 @@
+function advanceCalendar054B(){
+  const g=getGeneration054B();
+  const raw=Number(hour051());
+  if(!Number.isFinite(raw))return;
+  const hour=((raw%24)+24)%24;
+  if(g.previous!==null){
+    const delta=(hour-g.previous+24)%24;
+    if(hour<g.previous&&g.previous>=18&&hour<6&&delta<6){
+      g.day++;
+      for(const p of civ051.people){
+        const life=lifeRecord054B(p);
+        if(!life)continue;
+        const age=ageAtDay079(life,g.day);
+        const previous=ageAtDay079(life,g.day-1);
+        if(age<=previous)continue;
+        eventLife054B(
+          p.tribe,
+          "🎂 "+lifeName054B(p)+" 今天滿 "+age+" 歲。",
+          [p],true
+        );
+      }
+    }
+  }
+  g.previous=hour;
+}

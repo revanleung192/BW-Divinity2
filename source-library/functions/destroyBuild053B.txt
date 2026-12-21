@@ -1,0 +1,13 @@
+function destroyBuild053B(tribe){
+  const pr=build053B.projects[tribe];
+
+  if(!pr)return;
+
+  for(const [p,j] of Array.from(build053B.jobs)){
+   if(j.tribe===tribe)stopBuilder053B(p);
+  }
+
+  buildRoot053B.remove(pr.model.root);
+  pr.model.dispose();
+  build053B.projects[tribe]=null;
+ }

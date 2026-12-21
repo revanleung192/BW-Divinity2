@@ -1,0 +1,23 @@
+Function: updateIndustry051C
+File ID: updateIndustry051C
+Kind: FunctionDeclaration
+Lines: 13227-13266
+Parent: startDivinity
+Bytes: 982
+Parts: 1
+
+Direct call names:
+.cos
+.entries
+.filter
+.floor
+.from
+.isFinite
+.sin
+assignIndustry051C
+normalizeResources075
+refreshStone051C
+updateIndustryWorker051C
+
+Possible callers by name:
+animate

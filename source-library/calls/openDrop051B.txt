@@ -1,0 +1,17 @@
+Function: openDrop051B
+File ID: openDrop051B
+Kind: FunctionDeclaration
+Lines: 11679-11693
+Parent: startDivinity
+Bytes: 370
+Parts: 1
+
+Direct call names:
+.cos
+.sin
+.some
+walkable051A
+
+Possible callers by name:
+completeLabor051B
+updateIndustryWorker051C

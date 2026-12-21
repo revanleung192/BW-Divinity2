@@ -1,0 +1,14 @@
+Function: snapshotHousing053C
+File ID: snapshotHousing053C
+Kind: FunctionDeclaration
+Lines: 29489-29498
+Parent: startDivinity
+Bytes: 249
+Parts: 1
+
+Direct call names:
+.map
+
+Possible callers by name:
+nativeSnapshot100B05
+restoreHousing053C

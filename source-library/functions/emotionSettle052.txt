@@ -1,0 +1,43 @@
+function emotionSettle052(f){
+  if(!f||f.h.type!=="human"||f.emotionSettled052)return;
+
+  f.emotionSettled052=true;
+
+  const r=emotion052.byAgent.get(f.h.agent);
+
+  if(!r)return;
+
+  r.held=false;
+  f.h.emotionThrow052=false;
+
+  const power=Math.max(0,Math.min(1,Number(f.power)||0));
+  const impact=Math.max(0,Number(f.emotionImpact052)||0);
+  const fall=Math.max(0,Number(f.emotionFall052)||0);
+
+  const severity=Math.min(1,
+   power*.78+
+   Math.min(.20,impact/60)+
+   Math.min(.12,Math.max(0,fall-7)/80)
+  );
+
+  const fear=Math.round(7+26*severity);
+  const anger=Math.round(2+14*severity);
+  const trust=Math.round(3+17*severity);
+
+  const message="💨 被神明拋出・力度 "+Math.round(power*100)+"%"+
+   (f.emotionHit052?"・撞到"+f.emotionHit052+
+     "（"+impact.toFixed(1)+"）":"")+
+   "・落地速度 "+fall.toFixed(1)+
+   "・反彈 "+Math.max(0,Math.floor(f.bounces||0))+" 次";
+
+  r.counts.throws++;
+
+  eventEmotion052(
+   r,"throw",message,
+   [-Math.round(3+12*severity),
+    fear,-trust,0,anger,
+    Math.round(2+5*severity),
+    -Math.round(6+18*severity),0],
+   true
+  );
+ }

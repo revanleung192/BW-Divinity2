@@ -1,0 +1,14 @@
+function getLegacy054H(){
+  if(!legacy054H){
+   legacy054H={
+    independent:new Map(),
+    history:[],
+    lastDay:null,
+    timer:0,
+    open:new Set(),
+    error:""
+   };
+  }
+
+  return legacy054H;
+ }

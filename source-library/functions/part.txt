@@ -1,0 +1,11 @@
+function part(geo,x,y,z,w,h,d,color){
+   const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({
+    color,roughness:.9,flatShading:true
+   }));
+   m.position.set(x,y,z);
+   m.scale.set(w,h,d);
+   m.castShadow=true;
+   m.receiveShadow=true;
+   g.add(m);
+   return m;
+  }

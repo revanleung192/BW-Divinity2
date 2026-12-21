@@ -1,0 +1,19 @@
+Function: spawnHeart054B
+File ID: spawnHeart054B
+Kind: FunctionDeclaration
+Lines: 30538-30566
+Parent: startDivinity
+Bytes: 573
+Parts: 1
+
+Direct call names:
+.add
+.push
+.set
+.setScalar
+getGeneration054B
+heartTexture054B
+terrain
+
+Possible callers by name:
+progressRelation054B

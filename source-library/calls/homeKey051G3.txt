@@ -1,0 +1,15 @@
+Function: homeKey051G3
+File ID: homeKey051G3
+Kind: FunctionDeclaration
+Lines: 15471-15473
+Parent: startDivinity
+Bytes: 82
+Parts: 1
+
+Direct call names:
+.round
+
+Possible callers by name:
+createPermanent053C
+registerHomes051G3
+validateHousing053C

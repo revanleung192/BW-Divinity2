@@ -1,0 +1,3 @@
+(a,b)=>
+   Math.hypot(a.agent.x-store.pickupX,a.agent.z-store.pickupZ)-
+   Math.hypot(b.agent.x-store.pickupX,b.agent.z-store.pickupZ)

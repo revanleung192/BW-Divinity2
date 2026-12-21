@@ -1,0 +1,19 @@
+Function: restoreObstacle046
+File ID: restoreObstacle046
+Kind: FunctionDeclaration
+Lines: 5374-5381
+Parent: startDivinity
+Bytes: 249
+Parts: 1
+
+Direct call names:
+.get
+.has
+.includes
+.push
+.set
+bucketKey
+
+Possible callers by name:
+applyWorld050
+endGrab046

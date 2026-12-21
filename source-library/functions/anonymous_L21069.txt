@@ -1,0 +1,4 @@
+()=>{
+    button.style.background="#725a38";
+    button.style.color="#fff1c9";
+   }

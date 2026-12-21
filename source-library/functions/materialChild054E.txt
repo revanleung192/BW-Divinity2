@@ -1,0 +1,11 @@
+function materialChild054E(color){
+  const w=lifeWorld054E();
+
+  if(!w.materials.has(color)){
+   w.materials.set(color,new THREE.MeshStandardMaterial({
+    color,roughness:.97,flatShading:true
+   }));
+  }
+
+  return w.materials.get(color);
+ }

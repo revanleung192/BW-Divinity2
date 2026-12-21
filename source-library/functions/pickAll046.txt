@@ -1,0 +1,28 @@
+function pickAll046(e){
+     const normal049=pickOriginal049(e);
+     const animal049=pickWild049(e);
+     if(!animal049)return normal049;
+     if(!normal049)return animal049;
+     if(normal049.type==="beast"||
+        normal049.type==="building"||
+        normal049.type==="human")return normal049;
+
+     let aim049=null;
+     if(normal049.type==="crop"&&normal049.farm){
+      const cell049=normal049.farm.cells[normal049.cropIndex];
+      aim049={
+       x:normal049.farm.x+cell049.x,
+       z:normal049.farm.z+cell049.z
+      };
+     }else{
+      aim049=normal049;
+     }
+     if(Number.isFinite(aim049.x)&&Number.isFinite(aim049.z)){
+      const ref049=new THREE.Vector3(
+       aim049.x,terrain(aim049.x,aim049.z)+.5,aim049.z
+      );
+      const d049=ref049.distanceTo(camera.position);
+      if(d049<animal049.hitDistance049-.45)return normal049;
+     }
+     return animal049;
+    }

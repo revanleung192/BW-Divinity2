@@ -1,0 +1,4 @@
+function ledgerNext055E(e,tribe,day,end){
+  if(!e.ledger055E)e.ledger055E=[null,null];
+  e.ledger055E[tribe]=ledgerEmpty055E(day+1,end,false);
+}

@@ -1,0 +1,24 @@
+Function: issueMeal051G4
+File ID: issueMeal051G4
+Kind: FunctionDeclaration
+Lines: 16570-16642
+Parent: startDivinity
+Bytes: 1440
+Parts: 1
+
+Direct call names:
+.hypot
+.isArray
+.isFinite
+chooseMeal051G4
+diningPoint051G4
+drawMeal051G4
+food051
+foodModel051G4
+mealNight051G4
+mealUnavailable051G4
+normalizeFish051D
+route051A
+
+Possible callers by name:
+updateOneMeal051G4

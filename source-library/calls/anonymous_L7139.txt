@@ -1,0 +1,11 @@
+Function: anonymous_L7139
+File ID: anonymous_L7139
+Kind: ArrowFunctionExpression
+Lines: 7139-7139
+Parent: updateNaturePanel048
+Bytes: 18
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

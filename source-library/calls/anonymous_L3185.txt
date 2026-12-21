@@ -1,0 +1,14 @@
+Function: anonymous_L3185
+File ID: anonymous_L3185
+Kind: ArrowFunctionExpression
+Lines: 3185-3198
+Parent: startDivinity
+Bytes: 215
+Parts: 1
+
+Direct call names:
+$
+.appendChild
+.createElement
+
+Possible callers by name:

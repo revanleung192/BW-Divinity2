@@ -1,0 +1,132 @@
+lete"?store.delete(key):store.get(key);
+
+    tx.oncomplete=()=>resolve(request.result);
+    tx.onerror=()=>reject(tx.error||Error("存檔交易失敗。"));
+    tx.onabort=()=>reject(tx.error||Error("存檔交易已取消。"));
+   }catch(e){
+    reject(e);
+   }
+  });
+ }
+
+ function exportWorld050(d){
+  validateWorld050(d);
+
+  const text=JSON.stringify(d);
+  const blob=new Blob([text],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  const now=new Date();
+  const stamp=now.getFullYear()+
+   String(now.getMonth()+1).padStart(2,"0")+
+   String(now.getDate()).padStart(2,"0")+"_"+ 
+   String(now.getHours()).padStart(2,"0")+
+   String(now.getMinutes()).padStart(2,"0")+
+   String(now.getSeconds()).padStart(2,"0");
+
+  a.href=url;
+  a.download="DIVINITY_World_"+stamp+".json";
+  document.body.appendChild(a);
+  a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }
+
+ const style050=document.createElement("style");
+ style050.textContent=`
+  #memory050{
+   position:fixed;inset:0;z-index:20000;
+   display:none;place-items:center;
+   background:#060b18bf;backdrop-filter:blur(5px);
+   font-family:"Microsoft JhengHei",sans-serif;
+   color:#e3e7f5;pointer-events:auto;
+   padding:15px;box-sizing:border-box
+  }
+  #memory050 *{box-sizing:border-box}
+  #memory050 .mframe{
+   width:min(670px,96vw);max-height:93vh;overflow:auto;
+   border-radius:20px;padding:23px;
+   background:linear-gradient(140deg,#29304d,#101a2c);
+   border:1px solid #d6b97b77;
+   box-shadow:0 20px 80px #0008;
+   scrollbar-width:thin
+  }
+  #memory050 h2{
+   margin:0;text-align:center;font:30px Georgia;
+   letter-spacing:7px;color:#f0d6a0
+  }
+  #memory050 .msub{
+   font-size:12px;letter-spacing:5px;
+   text-align:center;color:#c3bce3;margin:8px 0 19px
+  }
+  #memory050 .mslot{
+   padding:15px;border-radius:12px;
+   background:#111d33b8;border:1px solid #9ba5cc44;
+   margin:10px 0
+  }
+  #memory050 .mname{
+   font-size:15px;color:#f0d9a8;font-weight:bold
+  }
+  #memory050 .mdetail{
+   font-size:12px;line-height:1.8;
+   color:#b1c4dd;margin:7px 0
+  }
+  #memory050 .mactions{
+   display:flex;flex-wrap:wrap;gap:7px;margin-top:10px
+  }
+  #memory050 button{
+   border:1px solid #9ba8ca55;border-radius:8px;
+   padding:9px 15px;background:#304464;
+   color:#edf0f9;font-family:inherit;
+   cursor:pointer;min-width:65px;font-size:12px;
+   width:auto;display:inline-block
+  }
+  #memory050 button:hover{filter:brightness(1.25)}
+  #memory050 button:disabled{opacity:.35;cursor:not-allowed}
+  #memory050 .gold{
+   background:#78582e;border-color:#cbac71;color:#ffedbe
+  }
+  #memory050 .green{
+   background:#275d4d;border-color:#73ae91;color:#e0f3e2
+  }
+  #memory050 .danger{
+   background:#572f3a;border-color:#a45f6c;color:#ffd3ce
+  }
+  #memory050 .mstatus{
+   margin-top:14px;padding:12px;
+   background:#0a1528;border-radius:9px;
+   font-size:12px;line-height:1.8;color:#b5d9d1
+  }
+  #memory050 .mfoot{
+   color:#a5b5d0;font-size:11px;
+   line-height:1.8;margin-top:13px
+  }
+  #memory050 .mauto{
+   display:flex;align-items:center;gap:9px;
+   font-size:12px;color:#c1cde0;
+   margin:14px 0
+  }
+  #memory050 input{accent-color:#d6ba80}
+  #memory050 .mreturn{margin-left:auto}
+  @media(max-width:530px){
+   #memory050 .mframe{padding:14px}
+   #memory050 button{padding:9px 10px}
+  }
+ `;
+ document.head.appendChild(style050);
+
+ const overlay050=document.createElement("div");
+ overlay050.id="memory050";
+ overlay050.innerHTML=`
+  <section class="mframe">
+   <h2>DIVINITY</h2>
+   <div class="msub">世界記憶 · LIVING MEMORY</div>
+   <div id="mSlots050"></div>
+   <label class="mauto">
+    <input type="checkbox" id="mAuto050" checked>
+    每 120 秒自動保存世界
+   </label>
+   <div class="mactions">
+    <button class="green" id="mExport050">📤 匯出目前世界</button>
+    <button id="mImport050">📥 匯入世界</button>
+    <input type="file" id="mFile050" accept=".json,application/json" hidden>
+    <button class="gold mreturn" id="

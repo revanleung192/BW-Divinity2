@@ -1,0 +1,49 @@
+function economicStats055C(tribe){
+  const e=getEconomy055C();
+  const w=lifeWorld054E();
+
+  const people=civ051.people.filter(p=>p.tribe===tribe);
+  const children=w.children.filter(c=>c.tribe===tribe);
+  const resources=resourceEconomy055C(tribe);
+
+  const familyDemand=children.reduce((sum,c)=>
+   sum+mealSlots055C(childAge054E(c)).length,0
+  );
+
+  const daily=people.length*3+familyDemand;
+  const status=foodLevel055C(resources.food,daily);
+
+  const site=supply053A.sites[tribe];
+  const plan=expansion053.plans[tribe];
+
+  let transitWood=0,transitStone=0;
+
+  for(const job of supply053A.jobs.values()){
+   if(job.tribe!==tribe||!job.loaded)continue;
+
+   if(job.kind==="wood")transitWood++;
+   if(job.kind==="stone")transitStone++;
+  }
+
+  const planned=!!site||plan?.stage==="planned";
+
+  const materials=budget055C(
+   resources.wood,resources.stone,
+   site?.wood||0,site?.stone||0,
+   transitWood,transitStone,planned
+  );
+
+  const count=job=>people.filter(p=>p.job===job).length;
+
+  return {
+   people,children,resources,daily,familyDemand,status,
+   site,plan,materials,planned,transitWood,transitStone,
+   farmers:count(0),
+   builders:count(5),
+   porters:count(4),
+   citizens:count(7),
+   familyHungry:children.filter(c=>
+    (e.children.get(c.id)?.hunger??85)<40
+   ).length
+  };
+ }

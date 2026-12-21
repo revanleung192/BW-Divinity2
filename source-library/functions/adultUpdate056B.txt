@@ -1,0 +1,26 @@
+function adultUpdate056B(dt){
+  const s=adultState056B();
+  if(s.busy||s.stopped||state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||!home051G3.ready||
+     !getGeneration054B().ready||memory050.open)return;
+  s.timer+=Math.min(dt,.2);
+  if(s.timer<3)return;
+  s.timer=0;
+  const h=hour051();
+  if(h<7||h>=18||!safeWorld050()||s.members.length>=128)return;
+  const list=lifeWorld054E().children.filter(c=>childAge054E(c)>=18);
+  if(!list.length)return;
+  s.busy=true;
+  try{
+    for(const c of list){
+      if(adultPromote056B(c))break;
+    }
+  }catch(e){
+    s.error=String(e?.message||e);
+    s.stopped=true;
+    console.error("DIVINITY Adult Employment",e);
+    try{notify("⚠ 成年轉換暫停，請查看職業管理面板。")}catch(_){}
+  }finally{
+    s.busy=false;
+  }
+}

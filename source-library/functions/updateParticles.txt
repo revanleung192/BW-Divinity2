@@ -1,0 +1,30 @@
+function updateParticles(dt){
+
+ for(let i=effects.length-1;i>=0;i--){
+
+  const e=effects[i];
+
+  e.life-=dt;
+
+  const p=e.obj.geometry.attributes.position;
+
+  for(let j=0;j<p.array.length;j++){
+
+   p.array[j]+=e.velocity[j]*dt;
+  }
+
+  p.needsUpdate=true;
+
+  e.obj.material.opacity=Math.min(1,e.life);
+
+  if(e.life<=0){
+
+   scene.remove(e.obj);
+
+   e.obj.geometry.dispose();
+   e.obj.material.dispose();
+
+   effects.splice(i,1);
+  }
+ }
+}

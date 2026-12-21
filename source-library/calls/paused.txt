@@ -1,0 +1,13 @@
+Function: paused
+File ID: paused
+Kind: FunctionDeclaration
+Lines: 511-514
+Parent: livingWorld096
+Bytes: 103
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+account
+simulate

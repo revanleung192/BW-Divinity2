@@ -1,0 +1,19 @@
+function statsLogistics051A(){
+  const depot=logistics051A.depots[0];
+
+  const waiting=looseCrops046.filter(item=>
+   isLooseFood051A(item)&&!item.wood051B&&!item.resource051C&&
+   !logistics051A.claims.has(item)&&
+   owner051A(item)===0&&depot&&
+   Math.hypot(item.x-depot.x,item.z-depot.z)<30
+  ).length;
+
+  const carrying=Array.from(logistics051A.workers.entries())
+   .filter(([p,t])=>p.tribe===0&&t.carry).length;
+
+  return {
+   waiting,carrying,
+   delivered:logistics051A.delivered[0],
+   ready:!!depot
+  };
+ }

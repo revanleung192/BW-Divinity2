@@ -1,0 +1,38 @@
+function housingDemand053(tribe){
+  const people=civ051.people.filter(p=>p.tribe===tribe);
+
+  const houses=home051G3.houses.filter(h=>h.tribe===tribe);
+  const capacity=houses.length*4;
+  const population=people.length+familyExtra054H(tribe);
+
+  const homeless=people.filter(p=>
+   !homeRecord051G3(p)?.house
+  ).length;
+
+  const builders=people.filter(p=>
+   jobs051[p.job]?.id==="builder"
+  ).length;
+
+  const rate=capacity?population/capacity:
+   population?1:0;
+
+  let level=0,label="🟢 住宅充裕";
+
+  if(population>capacity||homeless>0){
+   level=4;label="🚨 需要安置村民";
+  }else if(population>0&&rate>=1){
+   level=3;label="🔴 住宅飽和";
+  }else if(rate>=.75){
+   level=2;label="🟠 住宅緊張";
+  }else if(rate>=.6){
+   level=1;label="🟡 預備擴張";
+  }
+
+  return {
+   houses:houses.length,
+   population,
+   capacity,
+   available:Math.max(0,capacity-population),
+   homeless,builders,rate,level,label
+  };
+ }

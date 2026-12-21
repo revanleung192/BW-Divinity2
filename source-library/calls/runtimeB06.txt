@@ -1,0 +1,12 @@
+Function: runtimeB06
+File ID: runtimeB06
+Kind: FunctionDeclaration
+Lines: 25370-25482
+Parent: startDivinity
+Bytes: 3979
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+divinity100B06

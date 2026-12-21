@@ -1,0 +1,11 @@
+Function: extensionB05
+File ID: extensionB05
+Kind: FunctionExpression
+Lines: 25489-25648
+Parent: divinity100B05
+Bytes: 5831
+Parts: 2
+
+Direct call names:
+
+Possible callers by name:

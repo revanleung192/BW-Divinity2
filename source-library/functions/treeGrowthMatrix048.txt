@@ -1,0 +1,9 @@
+function treeGrowthMatrix048(original,y,scale){
+  const p=new THREE.Vector3();
+  const q=new THREE.Quaternion();
+  const s=new THREE.Vector3();
+  original.decompose(p,q,s);
+  p.y=y+(p.y-y)*scale;
+  s.multiplyScalar(scale);
+  return new THREE.Matrix4().compose(p,q,s);
+ }

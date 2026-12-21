@@ -1,0 +1,1 @@
+c=>Math.max(0,c.bornDay+54-g.day)

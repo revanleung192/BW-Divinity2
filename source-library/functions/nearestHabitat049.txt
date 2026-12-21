@@ -1,0 +1,16 @@
+function nearestHabitat049(a,x,z){
+  if(habitat049(a.kind,x,z,a.def.r))return {x,z};
+
+  for(let ring=1;ring<=30;ring++){
+   const radius=ring*.65;
+   for(let i=0;i<18;i++){
+    const angle=i/18*Math.PI*2;
+    const xx=x+Math.sin(angle)*radius;
+    const zz=z+Math.cos(angle)*radius;
+    if(habitat049(a.kind,xx,zz,a.def.r)){
+     return {x:xx,z:zz};
+    }
+   }
+  }
+  return null;
+ }

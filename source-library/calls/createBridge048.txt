@@ -1,0 +1,12 @@
+Function: createBridge048
+File ID: createBridge048
+Kind: FunctionDeclaration
+Lines: 6707-6711
+Parent: startDivinity
+Bytes: 150
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+startDivinity

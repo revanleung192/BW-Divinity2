@@ -1,0 +1,1 @@
+k=>Number.isFinite(mind[k])

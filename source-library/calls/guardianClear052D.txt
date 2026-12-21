@@ -1,0 +1,19 @@
+Function: guardianClear052D
+File ID: guardianClear052D
+Kind: FunctionDeclaration
+Lines: 22487-22501
+Parent: startDivinity
+Bytes: 313
+Parts: 1
+
+Direct call names:
+.hypot
+insideFarm
+walkable051A
+
+Possible callers by name:
+anonymous_L22567
+guardianRoute052D
+guardianSpawn052D
+restoreSacred052D
+updateGuardian052D

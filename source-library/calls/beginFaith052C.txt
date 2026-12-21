@@ -1,0 +1,14 @@
+Function: beginFaith052C
+File ID: beginFaith052C
+Kind: FunctionDeclaration
+Lines: 21317-21333
+Parent: startDivinity
+Bytes: 320
+Parts: 1
+
+Direct call names:
+showIcon052A
+
+Possible callers by name:
+updateFaith052C
+updateVisit052D

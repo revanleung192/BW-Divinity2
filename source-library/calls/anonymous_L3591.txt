@@ -1,0 +1,12 @@
+Function: anonymous_L3591
+File ID: anonymous_L3591
+Kind: ArrowFunctionExpression
+Lines: 3591-3592
+Parent: cast
+Bytes: 44
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

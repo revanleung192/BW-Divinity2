@@ -1,0 +1,159 @@
+delete(key);
+   }
+  }
+
+  let elapsed=now-leisure051G5.previousTime;
+  leisure051G5.previousTime=now;
+
+  if(!Number.isFinite(elapsed)||elapsed<0||elapsed>1)elapsed=0;
+
+  const step=Math.min(.2,dt);
+
+  leisure051G5.clock+=step;
+  leisure051G5.routeBudget=2;
+
+  for(const r of leisure051G5.records.values()){
+   r.retry=Math.max(0,r.retry-step);
+   r.social=Math.max(0,r.social-.8*elapsed);
+  }
+
+  for(const s of Array.from(leisure051G5.sessions)){
+   try{
+    updateChat051G5(s,step);
+   }catch(e){
+    leisure051G5.error=String(e.message||e);
+    stopSession051G5(s,false);
+    console.warn("Village chat",e);
+   }
+  }
+
+  for(const r of leisure051G5.records.values()){
+   if(r.session||r.mode==="idle")continue;
+
+   try{
+    updateSolo051G5(r,step);
+   }catch(e){
+    leisure051G5.error=String(e.message||e);
+    cancelLeisure051G5(r);
+    console.warn("Village leisure",e);
+   }
+  }
+
+  if(!leisureHours051G5(hour051()))return;
+
+  if(leisure051G5.clock>=leisure051G5.nextScan){
+   leisure051G5.nextScan=leisure051G5.clock+.55;
+
+   const list=Array.from(leisure051G5.records.values());
+   const offset=Math.floor(leisure051G5.clock*3)%Math.max(1,list.length);
+
+   let assignments=0;
+
+   for(let i=0;i<list.length&&assignments<3;i++){
+    const r=list[(offset+i)%list.length];
+
+    if(r.mode!=="idle"||r.retry>0||!leisureAvailable051G5(r))continue;
+    if(Math.random()>.72)continue;
+
+    try{
+     chooseLeisure051G5(r);
+     if(r.mode!=="idle")assignments++;
+    }catch(e){
+     leisure051G5.error=String(e.message||e);
+     cancelLeisure051G5(r);
+     r.retry=5;
+     console.warn("Leisure assignment",e);
+    }
+   }
+  }
+ }
+
+ function snapshotLeisure051G5(){
+  return {
+   version:1,
+   people:civ051.people.map((p,i)=>{
+    const r=leisure051G5.records.get(p)||newLeisure051G5(p,i);
+
+    return {
+     id:p.id,
+     tribe:p.tribe,
+     trait:r.trait,
+     social:r.social,
+     chats:r.chats,
+     walks:r.walks,
+     rests:r.rests,
+     last:r.last
+    };
+   }),
+   bonds:Array.from(leisure051G5.bonds.values()).map(b=>({
+    a:b.a,b:b.b,value:b.value,chats:b.chats
+   }))
+  };
+ }
+
+ function validateLeisure051G5(data,peopleData,roster056BP1=civ051.people){
+  if(data===undefined)return true;
+
+  if(!data||data.version!==1||
+     !Array.isArray(data.people)||
+     data.people.length!==roster056BP1.length||
+     !Array.isArray(data.bonds)||
+     data.bonds.length>data.people.length*(data.people.length-1)/2){
+   throw Error("村民社交存檔格式無效。");
+  }
+
+  const people=new Map();
+
+  data.people.forEach((r,i)=>{
+   if(!r||r.id!==roster056BP1[i].id||
+      ![0,1].includes(r.tribe)||
+      peopleData?.[i]&&r.tribe!==peopleData[i].tribe||
+      !Number.isInteger(r.trait)||r.trait<0||r.trait>=6||
+      !Number.isFinite(r.social)||r.social<0||r.social>100||
+      ![r.chats,r.walks,r.rests].every(n=>
+       Number.isSafeInteger(n)&&n>=0&&n<1e9
+      )||
+      typeof r.last!=="string"||r.last.length>300){
+    throw Error("村民社交資料無效："+(i+1));
+   }
+
+   people.set(r.id,r);
+  });
+
+  const seen=new Set();
+
+  for(const b of data.bonds){
+   if(!b||!Number.isInteger(b.a)||!Number.isInteger(b.b)||
+      b.a>=b.b||!people.has(b.a)||!people.has(b.b)||
+      people.get(b.a).tribe!==people.get(b.b).tribe||
+      !Number.isInteger(b.value)||b.value<1||b.value>100||
+      !Number.isSafeInteger(b.chats)||b.chats<1||b.chats>1e9){
+    throw Error("人際關係資料無效。");
+   }
+
+   const key=bondKey051G5(b.a,b.b);
+
+   if(seen.has(key))throw Error("人際關係紀錄重複。");
+   seen.add(key);
+  }
+
+  return true;
+ }
+
+ function restoreLeisure051G5(data){
+  validateLeisure051G5(data);
+
+  for(const r of leisure051G5.records.values()){
+   disposeBubble051G5(r);
+   r.p.agent.leisure051G5=false;
+  }
+
+  leisure051G5.sessions.clear();
+  leisure051G5.records.clear();
+  leisure051G5.byId.clear();
+  leisure051G5.byAgent.clear();
+  leisure051G5.bonds.clear();
+  leisure051G5.previousTime=Number(state.time)||0;
+  leisure051G5.clock=0;
+  leisure051G5.nextScan=0;
+  leisur

@@ -1,0 +1,20 @@
+Function: childEconomy055C
+File ID: childEconomy055C
+Kind: FunctionDeclaration
+Lines: 33222-33242
+Parent: startDivinity
+Bytes: 301
+Parts: 1
+
+Direct call names:
+.floor
+.get
+.set
+getEconomy055C
+
+Possible callers by name:
+anonymous_L33298
+anonymous_L34569
+initializeEconomy055C
+processFood055C
+updateEconomy055C

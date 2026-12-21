@@ -1,0 +1,27 @@
+Function: assignLabor051B
+File ID: assignLabor051B
+Kind: FunctionDeclaration
+Lines: 12211-12263
+Parent: startDivinity
+Bytes: 1299
+Parts: 1
+
+Direct call names:
+.add
+.clone
+.filter
+.has
+.isFinite
+.max
+.set
+.slice
+findFarmWork051B
+findWoodWork051B
+hour051
+lockHome051G3
+mealBusy051G4
+route051A
+wfRemember
+
+Possible callers by name:
+updateLabor051B

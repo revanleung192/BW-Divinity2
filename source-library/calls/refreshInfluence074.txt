@@ -1,0 +1,17 @@
+Function: refreshInfluence074
+File ID: refreshInfluence074
+Kind: FunctionDeclaration
+Lines: 23346-23357
+Parent: startDivinity
+Bytes: 278
+Parts: 1
+
+Direct call names:
+.warn
+homeKeys071
+recalculate071
+registeredHomes074
+
+Possible callers by name:
+finishHouse053C
+restoreHousing053C

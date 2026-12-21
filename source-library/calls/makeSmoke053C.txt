@@ -1,0 +1,17 @@
+Function: makeSmoke053C
+File ID: makeSmoke053C
+Kind: FunctionDeclaration
+Lines: 29010-29046
+Parent: startDivinity
+Bytes: 607
+Parts: 1
+
+Direct call names:
+.add
+.localToWorld
+.push
+.random
+.updateWorldMatrix
+
+Possible callers by name:
+createPermanent053C

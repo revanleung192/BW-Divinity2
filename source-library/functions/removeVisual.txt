@@ -1,0 +1,4 @@
+function removeVisual(q){
+  disposeGhost(ui.visuals.get(q.id));
+  ui.visuals.delete(q.id);
+ }

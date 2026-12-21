@@ -1,0 +1,11 @@
+function manualHarvest(){
+  if(state.paused)return;
+  const f=farmAtPointer(hasPointer?getGround():null);
+  if(!f){notify("🌾 請將滑鼠指向農田");return}
+  if(f.v.faction!=="player"){
+   notify("這不是你的農田");return;
+  }
+  if(!collectFarm(f,true)){
+   notify("🌱 作物生長中："+Math.floor(f.growth*100)+"%");
+  }
+ }

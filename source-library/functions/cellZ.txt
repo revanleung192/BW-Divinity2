@@ -1,0 +1,1 @@
+function cellZ(i){return Math.floor(i/GW)-HH}

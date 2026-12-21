@@ -1,0 +1,28 @@
+function foodModel051G4(kind){
+  const g=new THREE.Group();
+  g.name=kind==="fish"?"村民漁獲餐食":"村民穀物餐食";
+
+  if(kind==="fish"){
+   const fish=new THREE.Mesh(mealGeo051G4.fish,mealMat051G4.fish);
+   fish.scale.set(1.75,.76,.7);
+   g.add(fish);
+
+   const tail=new THREE.Mesh(mealGeo051G4.tail,mealMat051G4.tail);
+   tail.position.x=-.19;
+   tail.rotation.z=-Math.PI/2;
+   g.add(tail);
+  }else{
+   const bowl=new THREE.Mesh(mealGeo051G4.bowl,mealMat051G4.bowl);
+   g.add(bowl);
+
+   for(let i=0;i<3;i++){
+    const grain=new THREE.Mesh(mealGeo051G4.grain,mealMat051G4.grain);
+    grain.position.set((i-1)*.055,.067,i===1?.023:-.014);
+    grain.scale.set(.62,.46,.61);
+    g.add(grain);
+   }
+  }
+
+  mealRoot051G4.add(g);
+  return g;
+ }

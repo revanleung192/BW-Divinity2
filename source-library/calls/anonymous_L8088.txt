@@ -1,0 +1,13 @@
+Function: anonymous_L8088
+File ID: anonymous_L8088
+Kind: ArrowFunctionExpression
+Lines: 8088-8101
+Parent: startDivinity
+Bytes: 386
+Parts: 1
+
+Direct call names:
+.test
+updateWildPanel049
+
+Possible callers by name:

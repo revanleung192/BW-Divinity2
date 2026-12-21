@@ -1,0 +1,3 @@
+o=>{
+  if(o.isMesh)o.userData.fixed=true;
+ }

@@ -1,0 +1,18 @@
+Function: applyScale051E
+File ID: applyScale051E
+Kind: FunctionDeclaration
+Lines: 13465-13489
+Parent: startDivinity
+Bytes: 675
+Parts: 1
+
+Direct call names:
+.isFinite
+.set
+.updateMatrixWorld
+growthAt051E
+
+Possible callers by name:
+restoreGrowth051E
+startDivinity
+updateGrowth051E

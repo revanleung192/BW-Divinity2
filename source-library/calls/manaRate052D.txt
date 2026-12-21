@@ -1,0 +1,19 @@
+Function: manaRate052D
+File ID: manaRate052D
+Kind: FunctionDeclaration
+Lines: 22190-22201
+Parent: startDivinity
+Bytes: 305
+Parts: 1
+
+Direct call names:
+.get
+.isFinite
+.max
+.min
+
+Possible callers by name:
+animate
+overviewSacred052D
+startDivinity
+updateSacred052D

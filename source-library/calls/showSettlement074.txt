@@ -1,0 +1,16 @@
+Function: showSettlement074
+File ID: showSettlement074
+Kind: FunctionDeclaration
+Lines: 23389-23406
+Parent: startDivinity
+Bytes: 730
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+.getElementById
+renderSettlement074
+
+Possible callers by name:
+anonymous_L23464

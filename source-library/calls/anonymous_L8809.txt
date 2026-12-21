@@ -1,0 +1,12 @@
+Function: anonymous_L8809
+File ID: anonymous_L8809
+Kind: ArrowFunctionExpression
+Lines: 8809-8817
+Parent: applyWorld050
+Bytes: 170
+Parts: 1
+
+Direct call names:
+refreshFarm
+
+Possible callers by name:

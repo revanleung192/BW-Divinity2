@@ -1,0 +1,4 @@
+r=>{
+    const {heartCooldown,...record}=r;
+    return record;
+   }

@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: overviewGenerations054B
+Parts: 2
+First: overviewGenerations054B.part001.txt
+Last: overviewGenerations054B.part002.txt
+Concatenate parts without inserting extra characters.

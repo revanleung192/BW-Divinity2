@@ -1,0 +1,4 @@
+function releaseTimber051G1(a){
+  if(a.axe?.parent)a.axe.parent.remove(a.axe);
+  timber051G1.active.delete(a.key);
+ }

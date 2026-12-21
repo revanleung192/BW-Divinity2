@@ -1,0 +1,33 @@
+function startVillage062A(){
+ if(village062A.busy||village062A.complete)return;
+ village062A.busy=true;
+ try{
+  village062A.attempts++;
+  const builders=[
+   ["factory",factory062A],
+   ["ranch",ranch062A],
+   ["cemetery",grave062A]
+  ];
+  let made=0;
+  for(let tribe=0;tribe<2;tribe++){
+   for(const [kind,fn] of builders){
+    try{
+     const r=fn(tribe);
+     if(!r||!attached062A(r.root))
+      throw Error("模型沒有加入場景");
+     village062A.errors[tribe].delete(kind);
+     made++;
+    }catch(e){
+     const message=String(e.message||e);
+     if(village062A.errors[tribe].get(kind)!==message)
+      console.warn("DIVINITY 062a",tribe,kind,message);
+     village062A.errors[tribe].set(kind,message);
+    }
+   }
+  }
+  village062A.complete=made===6;
+  display062A();
+ }finally{
+  village062A.busy=false;
+ }
+}

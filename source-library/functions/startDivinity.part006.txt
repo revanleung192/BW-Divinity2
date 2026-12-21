@@ -1,0 +1,194 @@
+new THREE.InstancedMesh(
+  geo,material(c),count
+ );
+
+ obj.count=0;
+ obj.castShadow=true;
+ obj.receiveShadow=true;
+ obj.frustumCulled=false;
+
+ scene.add(obj);
+
+ return obj;
+}
+
+const trunks=batch(
+ new THREE.CylinderGeometry(.16,.25,1.7,6),
+ 0x795033,TREE_MAX
+);
+
+const pines=batch(
+ new THREE.ConeGeometry(1.24,3.4,7),
+ 0x327a49,TREE_MAX
+);
+
+const leaves=batch(
+ new THREE.DodecahedronGeometry(1.28,0),
+ 0x4f9345,TREE_MAX
+);
+
+const rocks=batch(
+ new THREE.DodecahedronGeometry(1,0),
+ 0x92928a,ROCK_MAX
+);
+
+const grass=batch(
+ new THREE.ConeGeometry(.09,.48,4),
+ 0x608f40,9000
+);
+
+grass.castShadow=false;
+
+const temporary=new THREE.Object3D();
+
+function placeInstance(
+ batch,x,y,z,sx,sy,sz,angle=0
+){
+
+ temporary.position.set(x,y,z);
+
+ temporary.scale.set(sx,sy,sz);
+
+ temporary.rotation.set(0,angle,0);
+
+ temporary.updateMatrix();
+
+ batch.setMatrixAt(
+  batch.count++,temporary.matrix
+ );
+
+ batch.instanceMatrix.needsUpdate=true;
+}
+
+function plantTree(x,z){
+
+ if(trunks.count>=TREE_MAX)return false;
+
+ const y=terrain(x,z);
+ const s=rnd(.78,1.35);
+
+ if(y<2||y>20)return false;
+
+ if(blocked(x,z,1.4*s))return false;
+
+ placeInstance(
+  trunks,x,y+.82*s,z,s,s,s
+ );
+
+ if(random()<.54||y>8){
+
+  placeInstance(
+   pines,x,y+2.53*s,z,s,s,s,rnd(0,TAU)
+  );
+
+ }else{
+
+  placeInstance(
+   leaves,x,y+2.4*s,z,s,s,s,rnd(0,TAU)
+  );
+ }
+
+ addObstacle(x,z,1.28*s,"tree");
+
+ return true;
+}
+
+
+// DIVINITY_LIVING_ECOSYSTEM_072
+const eco072={
+ config:{"trees":6000,"rocks":1350,"grass":24000,"starter":true,"diagnostic":true},
+ trees:0,rocks:0,grass:0,
+ starter:[],beast:null,falls:0,
+ wildlife:{},requested:{},
+ started:performance.now()
+};
+
+function capacity072(batch){
+ const c=batch?.instanceMatrix?.count;
+ if(!Number.isFinite(c)||c<1)
+  throw Error("V0.7.2 無法讀取模型容量");
+ return Math.floor(c);
+}
+
+function forestDensity072(x,z){
+ const a=Math.sin(x*.031+Math.cos(z*.015)*1.5);
+ const b=Math.cos(z*.038+Math.sin(x*.018)*1.3);
+ const c=Math.sin((x+z)*.061)*.42;
+ const e=Math.cos((x-z)*.087)*.23;
+ return a+b+c+e;
+}
+
+function ecoPoint072(v,min,max){
+ const t=rnd(0,TAU);
+ const d=Math.sqrt(min*min+random()*(max*max-min*min));
+ return {x:v.x+Math.cos(t)*d,z:v.z+Math.sin(t)*d};
+}
+
+function ecoBounds072(x,z){
+ return Math.abs(x)<HW-5&&Math.abs(z)<HH-5;
+}
+
+const treeTarget072=Math.max(0,Math.min(
+ eco072.config.trees,
+ Math.floor(TREE_MAX*.84),
+ Math.floor(capacity072(trunks)*.84),
+ Math.floor(capacity072(pines)*.84),
+ Math.floor(capacity072(leaves)*.84)
+));
+const rockTarget072=Math.max(0,Math.min(
+ eco072.config.rocks,
+ Math.floor(capacity072(rocks)*.96),
+ 29000-treeTarget072
+));
+const grassTarget072=Math.min(
+ eco072.config.grass,capacity072(grass)
+);
+
+eco072.limits={
+ treeTarget072,rockTarget072,grassTarget072,
+ treeCapacity:capacity072(trunks),
+ rockCapacity:capacity072(rocks),
+ grassCapacity:capacity072(grass)
+};
+
+const ecoTreeStart072=trunks.count;
+const ecoRockStart072=rocks.count;
+const ecoGrassStart072=grass.count;
+
+function ecoTree072(x,z,local=false){
+ if(trunks.count>=treeTarget072||
+    pines.count>=capacity072(pines)||
+    leaves.count>=capacity072(leaves))return false;
+ if(!ecoBounds072(x,z)||nearVillage(x,z,32))return false;
+ const y=terrain(x,z);
+ if(!Number.isFinite(y)||y<2||y>20)return false;
+ if(!local){
+  const d=forestDensity072(x,z);
+  let chance=d>.75?.96:d>-.15?.69:d>-.95?.26:.065;
+  if(y>6&&y<15)chance=Math.min(1,chance+.17);
+  if(y>17)chance*=.33;
+  if(random()>chance)return false;
+ }
+ return plantTree(x,z);
+}
+
+function ecoRock072(x,z,local=false){
+ if(rocks.count>=rockTarget072)return false;
+ if(!ecoBounds072(x,z)||nearVillage(x,z,35))return false;
+ const y=terrain(x,z);
+ if(!Number.isFinite(y)||y<.65||y>42)return false;
+ if(!local){
+  const chance=y>13?.95:y>7?.76:y>4?.42:.15;
+  if(random()>chance)return false;
+ }
+ const s=rnd(.48,1.65);
+ if(blocked(x,z,s+.18))return false;
+ placeInstance(
+  rocks,x,y+s*.4,z,s,s*.87,s,rnd(0,TAU)
+ );
+ addObstacle(x,z,s,"rock");
+ return true;
+}
+
+if(eco072.config.starter){
+ const tv=Math.min(90,Math.floor(t

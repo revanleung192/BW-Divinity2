@@ -1,0 +1,19 @@
+function installSceneHook062A(){
+ if(!scene||scene.userData.hook062A)return;
+ const previous=scene.onBeforeRender;
+ scene.onBeforeRender=function(){
+  if(typeof previous==="function")
+   previous.apply(this,arguments);
+  try{
+   if(village062A.complete||village062A.busy||
+     village062A.attempts>=3)return;
+   const now=performance.now();
+   if(now<village062A.nextCheck)return;
+   village062A.nextCheck=now+250;
+   startVillage062A();
+  }catch(e){
+   console.warn("DIVINITY 062a render initialization",e);
+  }
+ };
+ scene.userData.hook062A=true;
+}

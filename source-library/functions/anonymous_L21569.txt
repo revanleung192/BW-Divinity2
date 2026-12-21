@@ -1,0 +1,1 @@
+x=>x.d.type.includes("愛戴")

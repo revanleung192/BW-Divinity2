@@ -1,0 +1,4 @@
+function base051C(tribe,kind){
+  return kind==="stone"?
+   labor051B.warehouses[tribe]:logistics051A.depots[tribe];
+ }

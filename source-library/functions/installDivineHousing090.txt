@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: installDivineHousing090
+Parts: 5
+First: installDivineHousing090.part001.txt
+Last: installDivineHousing090.part005.txt
+Concatenate parts without inserting extra characters.

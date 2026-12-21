@@ -1,0 +1,3 @@
+function childAge054E(c){
+  return ageFromBirth079(c.bornDay,getGeneration054B().day);
+}

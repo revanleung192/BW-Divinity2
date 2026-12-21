@@ -1,0 +1,3 @@
+()=>{
+  growth051E.previousFrame=performance.now();
+ }

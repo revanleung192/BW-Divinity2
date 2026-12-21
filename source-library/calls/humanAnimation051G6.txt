@@ -1,0 +1,22 @@
+Function: humanAnimation051G6
+File ID: humanAnimation051G6
+Kind: FunctionDeclaration
+Lines: 2249-2317
+Parent: buildModelSystem
+Bytes: 1756
+Parts: 1
+
+Direct call names:
+.exp
+.keys
+.map
+.max
+.min
+.pow
+.sin
+builderPose053B
+poseFaith052C
+reactionPose052A
+
+Possible callers by name:
+update

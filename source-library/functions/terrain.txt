@@ -1,0 +1,15 @@
+function terrain(x,z){
+ const original=baseTerrain062A(x,z);
+ for(const p of initialLots062A){
+  const outer=p.r+3.5;
+  const dx=x-p.x,dz=z-p.z;
+  if(Math.abs(dx)>outer||Math.abs(dz)>outer)continue;
+  const d=Math.hypot(dx,dz);
+  if(d>=outer)continue;
+  if(waterDistance(x,z)<.3)return original;
+  if(d<=p.r)return p.y;
+  const t=clamp((d-p.r)/3.5,0,1);
+  return p.y+(original-p.y)*t*t*(3-2*t);
+ }
+ return original;
+}

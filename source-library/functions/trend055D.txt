@@ -1,0 +1,13 @@
+function trend055D(tribe){
+  const list=getEconomy055C().history[tribe];
+  function average(key,n){
+    if(list.length<n)return null;
+    return list.slice(-n).reduce((sum,d)=>sum+d[key],0)/n;
+  }
+  return {
+    food3:average("food",3),
+    food7:average("food",7),
+    wood3:average("wood",3),
+    stone3:average("stone",3)
+  };
+}

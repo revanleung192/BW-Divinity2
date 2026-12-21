@@ -1,0 +1,5 @@
+p=>({
+      batch:batchName050(p.batch),
+      index:p.index,
+      matrix:p.original.toArray()
+     })

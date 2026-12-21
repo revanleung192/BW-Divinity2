@@ -1,0 +1,23 @@
+Function: uiLine052A
+File ID: uiLine052A
+Kind: FunctionDeclaration
+Lines: 19892-19902
+Parent: startDivinity
+Bytes: 389
+Parts: 1
+
+Direct call names:
+.append
+.appendChild
+uiNode052A
+
+Possible callers by name:
+add
+line__8
+line__9
+overviewFaith052C
+personalPanelFaith052C
+renderLife051G
+uiEmotion052A
+uiMemories052A
+uiOverview052A

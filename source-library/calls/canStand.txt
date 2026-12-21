@@ -1,0 +1,15 @@
+Function: canStand
+File ID: canStand
+Kind: FunctionDeclaration
+Lines: 2814-2840
+Parent: startDivinity
+Bytes: 467
+Parts: 1
+
+Direct call names:
+.abs
+blocked
+terrain
+
+Possible callers by name:
+updateAgent

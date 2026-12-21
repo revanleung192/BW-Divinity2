@@ -1,0 +1,22 @@
+Function: section
+File ID: section__3
+Kind: FunctionDeclaration
+Lines: 18190-18197
+Parent: renderLeisure051G5
+Bytes: 271
+Parts: 1
+
+Direct call names:
+.appendChild
+.createElement
+
+Possible callers by name:
+memories
+overviewGenerations054B
+overviewLegacy054H
+overviewNewLife054E
+renderEmotions052
+renderHome051G3
+renderLeisure051G5
+renderMeals051G4
+renderVillage051G6

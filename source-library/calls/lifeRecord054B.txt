@@ -1,0 +1,27 @@
+Function: lifeRecord054B
+File ID: lifeRecord054B
+Kind: FunctionDeclaration
+Lines: 30384-30386
+Parent: startDivinity
+Bytes: 92
+Parts: 1
+
+Direct call names:
+.get
+getGeneration054B
+identityLife054B
+
+Possible callers by name:
+advanceCalendar054B
+anonymous_L31377
+anonymous_L31379
+beginPregnancy054E
+checkMilestones054H
+eventLife054B
+familyPanel079
+familyParents054E
+keepCouple054B
+overviewGenerations054B
+overviewLegacy054H
+population054H
+progressRelation054B

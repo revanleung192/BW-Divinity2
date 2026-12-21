@@ -1,0 +1,16 @@
+Function: getGround
+File ID: getGround
+Kind: FunctionDeclaration
+Lines: 3687-3694
+Parent: startDivinity
+Bytes: 137
+Parts: 1
+
+Direct call names:
+.intersectObject
+.setFromCamera
+
+Possible callers by name:
+animate
+anonymous_L3728
+manualHarvest

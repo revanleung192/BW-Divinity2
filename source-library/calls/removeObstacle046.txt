@@ -1,0 +1,19 @@
+Function: removeObstacle046
+File ID: removeObstacle046
+Kind: FunctionDeclaration
+Lines: 5361-5372
+Parent: startDivinity
+Bytes: 290
+Parts: 1
+
+Direct call names:
+.delete
+.get
+.indexOf
+.splice
+bucketKey
+
+Possible callers by name:
+applyWorld050
+removeEntry053C
+startGrab046

@@ -1,0 +1,19 @@
+Function: cellX
+File ID: cellX
+Kind: FunctionDeclaration
+Lines: 1753-1753
+Parent: startDivinity
+Bytes: 33
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+chooseTarget
+createVillager
+createWolf
+entrance051G3
+findPath
+load
+makeAgent
+rebuildNavigation

@@ -1,0 +1,4 @@
+(leg,i)=>{
+   const s=i===0?1:-1;
+   leg.rotation.x=s*stride*.42-relax;
+  }

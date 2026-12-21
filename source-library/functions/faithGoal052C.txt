@@ -1,0 +1,22 @@
+function faithGoal052C(r){
+  const d=personalFaith052C(r);
+  const v=r.values;
+
+  const experience=Math.min(10,
+   r.important.reduce((sum,m)=>{
+    const age=(emotionTime052().day-m.day)*24+
+     hour051()-m.minute/60;
+
+    if(age<0||age>72)return sum;
+
+    return sum+(m.kind==="heal"?2.5:
+     m.kind==="thunder"?2:m.kind==="throw"?1:0);
+   },0)
+  );
+
+  return clampEmotion052(
+   18+Math.max(d.love,d.dread)*.65+
+   Math.min(d.love,d.dread)*.08+
+   experience-v[4]*.045
+  );
+ }

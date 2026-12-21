@@ -1,0 +1,10 @@
+function clearHearts054B(){
+  const g=getGeneration054B();
+
+  for(const e of g.hearts){
+   scene.remove(e.sprite);
+   e.sprite.material.dispose();
+  }
+
+  g.hearts.length=0;
+ }

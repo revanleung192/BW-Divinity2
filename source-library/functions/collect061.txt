@@ -1,0 +1,10 @@
+function collect061(list,items,r){
+ if(!items)return;
+ let source=items;
+ if(items instanceof Map)source=items.values();
+ if(typeof source[Symbol.iterator]!=="function")return;
+ for(const item of source){
+  const p=point061(item);
+  if(p)list.push({x:p.x,z:p.z,r});
+ }
+}

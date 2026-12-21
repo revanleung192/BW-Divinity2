@@ -1,0 +1,23 @@
+Function: refreshSlots050
+File ID: refreshSlots050
+Kind: FunctionDeclaration
+Lines: 9152-9239
+Parent: startDivinity
+Bytes: 2490
+Parts: 1
+
+Direct call names:
+.append
+.appendChild
+.createElement
+.slice
+.toLocaleString
+actionButton050
+dbAction050
+el050
+status050
+summary050
+
+Possible callers by name:
+anonymous_L9207
+anonymous_L9221

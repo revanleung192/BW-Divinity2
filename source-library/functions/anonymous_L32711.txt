@@ -1,0 +1,3 @@
+h=>
+   h.tribe===c.tribe&&h!==old&&h!==familyHome&&
+   freeBed054H(h)>0

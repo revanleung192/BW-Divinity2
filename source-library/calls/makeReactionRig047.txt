@@ -1,0 +1,21 @@
+Function: makeReactionRig047
+File ID: makeReactionRig047
+Kind: FunctionDeclaration
+Lines: 6093-6194
+Parent: startDivinity
+Bytes: 2667
+Parts: 1
+
+Direct call names:
+.add
+.push
+.setFromObject
+.setScalar
+.traverse
+ball
+clamp
+joint
+material
+
+Possible callers by name:
+prepareHeld047

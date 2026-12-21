@@ -1,0 +1,17 @@
+function grave062A(tribe){
+ let c=village061.cemeteries[tribe];
+ if(c&&c.root){
+  if(!c.root.parent)scene.add(c.root);
+  c.root.updateMatrixWorld(true);
+  return c;
+ }
+ if(!getLot062A(tribe,"cemetery"))
+  throw Error("未能配置墳場乾土地皮");
+ cemetery061(tribe);
+ c=village061.cemeteries[tribe];
+ if(!c||!c.root)
+  throw Error(village061.errors[tribe].get("cemetery")||
+   "墳場模型建立失敗");
+ fixed062A(c.root);
+ return c;
+}

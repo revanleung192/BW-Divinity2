@@ -1,0 +1,4 @@
+function busyTree051G1(o){
+  return grab046.held?.obstacle===o||
+   force047.flight?.h?.obstacle===o;
+ }

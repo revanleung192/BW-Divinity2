@@ -1,0 +1,14 @@
+Function: statusHome051G3
+File ID: statusHome051G3
+Kind: FunctionDeclaration
+Lines: 15830-15843
+Parent: startDivinity
+Bytes: 440
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+renderHome051G3
+updateCivilization051
+updateHome051G3

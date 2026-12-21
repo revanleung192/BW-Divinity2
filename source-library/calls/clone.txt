@@ -1,0 +1,19 @@
+Function: clone
+File ID: clone
+Kind: FunctionDeclaration
+Lines: 30669-30672
+Parent: populationTest056BP1
+Bytes: 126
+Parts: 1
+
+Direct call names:
+.parse
+.stringify
+structuredClone
+
+Possible callers by name:
+anonymous_L30748
+anonymous_L30753
+anonymous_L30758
+anonymous_L30763
+anonymous_L30768

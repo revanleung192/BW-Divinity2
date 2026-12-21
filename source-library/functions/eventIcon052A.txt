@@ -1,0 +1,8 @@
+function eventIcon052A(r,kind){
+  if(!r||r.p.tribe!==0)return;
+
+  if(kind==="heal")showIcon052A(r.p,"💗",2);
+  if(kind==="thunder")showIcon052A(r.p,"⚡",2);
+  if(kind==="throw")showIcon052A(r.p,"💥",2.8);
+  if(kind==="gift")showIcon052A(r.p,"🙏",1.9);
+ }

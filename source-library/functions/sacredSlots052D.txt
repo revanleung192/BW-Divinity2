@@ -1,0 +1,25 @@
+function sacredSlots052D(){
+  const t=faith052C.temple;
+  if(!t)return [];
+
+  const result=[];
+
+  for(let i=0;i<8;i++){
+   const angle=i*Math.PI/4;
+
+   for(const radius of [4.7,5.4,6.1]){
+    const x=t.x+Math.sin(angle)*radius;
+    const z=t.z+Math.cos(angle)*radius;
+
+    if(!walkable051A(x,z,.48))continue;
+    if(insideFarm(x,z,.42))continue;
+
+    if(result.some(q=>Math.hypot(q.x-x,q.z-z)<1.75))continue;
+
+    result.push({index:i,x,z});
+    break;
+   }
+  }
+
+  return result;
+ }

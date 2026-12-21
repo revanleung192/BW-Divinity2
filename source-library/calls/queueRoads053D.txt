@@ -1,0 +1,23 @@
+Function: queueRoads053D
+File ID: queueRoads053D
+Kind: FunctionDeclaration
+Lines: 30046-30095
+Parent: startDivinity
+Bytes: 1112
+Parts: 1
+
+Direct call names:
+.abs
+.filter
+.hypot
+.isFinite
+.push
+.slice
+.splice
+buildRibbon053D
+localSettlement053D
+roadSafe053D
+terrain
+
+Possible callers by name:
+refreshSettlement053D

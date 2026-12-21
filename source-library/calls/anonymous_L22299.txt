@@ -1,0 +1,12 @@
+Function: anonymous_L22299
+File ID: anonymous_L22299
+Kind: ArrowFunctionExpression
+Lines: 22299-22299
+Parent: tryVisit052D
+Bytes: 20
+Parts: 1
+
+Direct call names:
+freeSlot052D
+
+Possible callers by name:

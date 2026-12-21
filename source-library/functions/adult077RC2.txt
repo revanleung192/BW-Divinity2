@@ -1,0 +1,5 @@
+function adult077RC2(p){
+ const age=age077RC2(p);
+ return age!==null&&age>=18&&p.child!==true&&
+  p.isChild!==true&&p.infant!==true&&p.dead!==true;
+}

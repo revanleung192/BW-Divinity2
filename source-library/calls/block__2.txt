@@ -1,0 +1,15 @@
+Function: block
+File ID: block__2
+Kind: FunctionDeclaration
+Lines: 25684-25687
+Parent: runtime100B04
+Bytes: 115
+Parts: 1
+
+Direct call names:
+.block
+divinity100B05
+stock
+
+Possible callers by name:
+refresh__4

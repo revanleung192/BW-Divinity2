@@ -1,0 +1,88 @@
+function updateEconomy055C(dt){
+  if(!Number.isFinite(dt)||dt<=0||
+     state.paused||(document.hidden&&!living096?.active)||
+     !home051G3.ready||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  const g=getGeneration054B();
+
+  if(!g.ready)return;
+
+  const e=getEconomy055C();
+
+  try{
+   const now=timeEconomy055C();
+
+   if(!Number.isFinite(now))return;
+
+   if(!e.initialized){
+    initializeEconomy055C(now);
+   }
+
+   for(const c of lifeWorld054E().children){
+    childEconomy055C(c,now);
+   }
+
+   if(now<e.lastHour||now-e.lastHour>48){
+    e.ledger055E=[null,null];
+    e.lastHour=now;
+    e.lastDay=Math.floor(now/24);
+
+    for(const r of e.children.values()){
+     r.lastTime=now;
+    }
+
+    for(let tribe=0;tribe<2;tribe++){
+     e.baseline[tribe]=resourceEconomy055C(tribe);
+    }
+   }
+
+   let cursor=e.lastHour;
+
+   while(cursor<now){
+    const day=Math.floor(cursor/24);
+    const midnight=(day+1)*24;
+    const end=Math.min(now,midnight);
+
+    processFood055C(cursor,end);
+    cursor=end;
+
+    if(cursor===midnight){
+     closeEconomyDay055C(day);
+    }
+   }
+
+   e.lastHour=now;
+   e.lastDay=Math.floor(now/24);
+
+   ledgerSafe055E(e,()=>ledgerSample055E(e));
+quotaUpdate056A(dt);
+e.timer+=Math.min(.2,dt);
+
+   if(e.timer>=10){
+    e.timer=0;
+
+    for(let tribe=0;tribe<2;tribe++){
+     adjustWork055C(tribe);
+
+     const s=economicStats055C(tribe);
+     const level=s.status.level;
+
+     if(tribe===0&&level>=3&&
+        (e.warnings[tribe]<3||level>e.warnings[tribe])){
+      notify(s.status.label+"！請留意文明糧食供應。");
+     }
+
+     e.warnings[tribe]=level;
+    }
+   }
+  }catch(error){
+   const message=String(error.message||error);
+
+   if(e.error!==message){
+    console.warn("DIVINITY Economy",error);
+   }
+
+   e.error=message;
+  }
+ }

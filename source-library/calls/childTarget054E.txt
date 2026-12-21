@@ -1,0 +1,18 @@
+Function: childTarget054E
+File ID: childTarget054E
+Kind: FunctionDeclaration
+Lines: 31968-31996
+Parent: startDivinity
+Bytes: 653
+Parts: 1
+
+Direct call names:
+.hypot
+.random
+.values
+childPoint054E
+lifeWorld054E
+safeSegment054E
+
+Possible callers by name:
+updateChild054E

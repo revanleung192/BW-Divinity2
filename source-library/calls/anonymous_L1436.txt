@@ -1,0 +1,12 @@
+Function: anonymous_L1436
+File ID: anonymous_L1436
+Kind: ArrowFunctionExpression
+Lines: 1436-1436
+Parent: houseSafe081
+Bytes: 28
+Parts: 1
+
+Direct call names:
+.hypot
+
+Possible callers by name:

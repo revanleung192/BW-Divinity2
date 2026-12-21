@@ -1,0 +1,185 @@
+function buildFlatTail052E(T){
+ const tail=new T.Group();
+ tail.name="Embertail · flattened knob tail";
+ tail.userData.tail052E=true;
+
+ const rings=[
+  [0,.245,.150,.000],
+  [.105,.322,.157,-.022],
+  [.225,.485,.164,-.055],
+  [.375,.670,.174,-.093],
+  [.555,.785,.179,-.129],
+  [.740,.840,.180,-.168],
+  [.930,.833,.177,-.198],
+  [1.105,.785,.171,-.226],
+  [1.255,.690,.160,-.250],
+  [1.385,.558,.145,-.271],
+  [1.485,.397,.119,-.285],
+  [1.550,.232,.092,-.296],
+  [1.590,.120,.068,-.301],
+  [1.645,.068,.055,-.298],
+  [1.720,.054,.048,-.285],
+  [1.780,.052,.047,-.267]
+ ];
+
+ const N=18;
+ const positions=[],colors=[],indices=[];
+
+ const skin=new T.Color(0xb95c32);
+ const dark=new T.Color(0x793e32);
+ const light=new T.Color(0xdf8650);
+ const edge=new T.Color(0xe9aa79);
+ const cream=new T.Color(0xecc5a5);
+ const belly=new T.Color(0xe4ad83);
+
+ function tint(i,j,s,c){
+  const q=i/(rings.length-1);
+
+  const noise=.5+.5*Math.sin(
+   i*1.72+j*.91+Math.sin(i*.74+j*1.27)
+  );
+
+  const blend=.5+.5*Math.cos(i*1.25+j*.55);
+
+  let color=skin.clone();
+
+  if(s<-.23){
+   color=belly.clone().lerp(cream,Math.min(.8,-s*.62));
+  }else if(Math.abs(c)>.945){
+   color=edge.clone().lerp(cream,.28+noise*.30);
+  }else{
+   color.lerp(light,noise*.30);
+
+   const patch=Math.max(0,
+    Math.sin(i*1.05+j*.67)*.58+
+    Math.cos(i*.72-j*.8)*.34
+   );
+
+   color.lerp(dark,Math.min(.72,patch*.64+blend*.12));
+
+   if(q>.72)color.lerp(dark,.24);
+  }
+
+  return color;
+ }
+
+ for(let i=0;i<rings.length;i++){
+  const [length,width,height,centerY]=rings[i];
+
+  for(let j=0;j<N;j++){
+   const angle=j*Math.PI*2/N;
+   const c=Math.cos(angle),s=Math.sin(angle);
+
+   const rounded=c===0?0:
+    Math.sign(c)*Math.pow(Math.abs(c),.91);
+
+   const flat=s===0?0:
+    Math.sign(s)*Math.pow(Math.abs(s),.79);
+
+   const irregular=1+.014*Math.sin(i*2.12+j*1.6);
+
+   const x=rounded*width*irregular;
+   const y=centerY+flat*height;
+   const z=-length;
+
+   positions.push(x,y,z);
+
+   const color=tint(i,j,s,c);
+   colors.push(color.r,color.g,color.b);
+  }
+ }
+
+ for(let i=0;i<rings.length-1;i++){
+  for(let j=0;j<N;j++){
+   const a=i*N+j;
+   const b=i*N+(j+1)%N;
+   const c=(i+1)*N+j;
+   const d=(i+1)*N+(j+1)%N;
+
+   indices.push(a,c,b,b,c,d);
+  }
+ }
+
+ const firstCenter=positions.length/3;
+ positions.push(0,rings[0][3],0);
+ colors.push(skin.r,skin.g,skin.b);
+
+ const lastCenter=positions.length/3;
+ const last=rings[rings.length-1];
+
+ positions.push(0,last[3],-last[0]);
+ colors.push(dark.r,dark.g,dark.b);
+
+ for(let j=0;j<N;j++){
+  const k=(j+1)%N;
+  indices.push(firstCenter,j,k);
+
+  const a=(rings.length-1)*N;
+  indices.push(lastCenter,a+k,a+j);
+ }
+
+ const geometry=new T.BufferGeometry();
+
+ geometry.setAttribute("position",
+  new T.Float32BufferAttribute(positions,3));
+
+ geometry.setAttribute("color",
+  new T.Float32BufferAttribute(colors,3));
+
+ geometry.setIndex(indices);
+ geometry.computeVertexNormals();
+ geometry.computeBoundingBox();
+ geometry.computeBoundingSphere();
+
+ const material=new T.MeshStandardMaterial({
+  vertexColors:true,
+  flatShading:true,
+  roughness:.91,
+  metalness:0
+ });
+
+ const body=new T.Mesh(geometry,material);
+ body.name="Flat fleshy paddle";
+ body.castShadow=true;
+ body.receiveShadow=true;
+ tail.add(body);
+
+ const detailGeometry=new T.IcosahedronGeometry(1,0);
+
+ const spots=[];
+ const patches=[];
+
+ function surface(i,factor){
+  const [length,width,height,centerY]=rings[i];
+  const c=Math.sign(factor)*Math.pow(Math.abs(factor),1/.91);
+  const s=Math.sqrt(Math.max(0,1-c*c));
+
+  return {
+   x:width*factor,
+   y:centerY+height*Math.pow(s,.79),
+   z:-length
+  };
+ }
+
+ for(let i=2;i<=11;i++){
+  const factors=i%2?
+   [-.76,-.35,.08,.51,.78]:
+   [-.64,-.16,.30,.67];
+
+  for(let j=0;j<factors.length;j++){
+   if((i+j*3)%7===0)continue;
+
+   const f=factors[j]+.034*Math.sin(i*1.4+j*.6);
+   const p=surface(i,f);
+
+   const rad=.024+.016*(.5+.5*Math.sin(i*2.62+j*1.41));
+
+   spots.push({
+    x:p.x,y:p.y+.004,z:p.z,
+    sx:rad,sy:rad*.65,sz:rad*.95
+   });
+  }
+ }
+
+ for(const [i,factor,size] of [
+  [3,-

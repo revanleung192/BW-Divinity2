@@ -1,0 +1,33 @@
+function wfOverview(){
+ const counts=Array.from({length:4},()=>({total:0,work:0,travel:0}));
+ for(const p of civ051.people){
+  if(p.tribe!==0||!Number.isInteger(p.job)||p.job<0||p.job>3)continue;
+  const c=counts[p.job];
+  c.total++;
+  const task=p.job<2?labor051B.workers.get(p):industry051C.workers.get(p);
+  if(task?.phase==="work")c.work++;
+  if(task?.phase==="travel")c.travel++;
+ }
+ const labels=["🌾 農夫","🪓 伐木工","停用職業","🎣 漁夫"];
+ let html='<div style="margin-top:12px;padding:10px;border:1px solid #c0a86a55;border-radius:8px;background:#102d3233">';
+ html+='<div style="color:#e8ce94;margin-bottom:7px">文明生產效率</div>';
+ html+='<table style="width:100%;font-size:12px;text-align:right;color:#cfdfcf"><tr><th style="text-align:left">職業</th><th>現有</th><th>工作</th><th>前往</th></tr>';
+ counts.forEach((c,i)=>{
+  html+='<tr><td style="text-align:left">'+labels[i]+'</td><td>'+c.total+'</td><td style="color:#a7dfad">'+c.work+'</td><td>'+c.travel+'</td></tr>';
+ });
+ html+='</table>';
+ const pending={stone:0,fish:0,wood:0};
+ for(const item of looseCrops046){
+  if(owner051A(item)!==0)continue;
+  if(item.resource051C==="stone")pending.stone++;
+  else if(item.resource051C==="fish")pending.fish++;
+  else if(item.wood051B)pending.wood++;
+ }
+ html+='<div style="margin-top:8px;color:#bbd6ce">地面物資：木材 '+pending.wood+' · 魚獲 '+pending.fish+'</div>';
+ if(pending.wood>=18||pending.fish>=12)
+  html+='<div style="color:#efc17c">物流積壓：部分生產暫停接單</div>';
+ if(industry051C.reserves[0]<=0)
+  ;
+ html+='</div>';
+ return html;
+}

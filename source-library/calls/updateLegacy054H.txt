@@ -1,0 +1,24 @@
+Function: updateLegacy054H
+File ID: updateLegacy054H
+Kind: FunctionDeclaration
+Lines: 32760-32804
+Parent: startDivinity
+Bytes: 914
+Parts: 1
+
+Direct call names:
+.filter
+.isFinite
+.min
+.sort
+.warn
+String
+checkMilestones054H
+getGeneration054B
+getLegacy054H
+hour051
+lifeWorld054E
+moveIndependent054H
+
+Possible callers by name:
+animate

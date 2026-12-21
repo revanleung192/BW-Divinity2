@@ -1,0 +1,6 @@
+f=>({
+     x:f.x,z:f.z,
+     kind:f.kind,
+     position:vector050(f.g.position),
+     rotation:vector050(f.g.rotation)
+    })

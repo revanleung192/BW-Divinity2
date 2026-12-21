@@ -1,0 +1,11 @@
+Function: anonymous_L4139
+File ID: anonymous_L4139
+Kind: ArrowFunctionExpression
+Lines: 4139-4141
+Parent: createGodHand
+Bytes: 66
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

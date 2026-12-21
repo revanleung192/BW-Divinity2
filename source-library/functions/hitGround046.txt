@@ -1,0 +1,4 @@
+function hitGround046(){
+  const hit=pickRay046.intersectObject(land,false)[0];
+  return hit?hit.point:null;
+ }

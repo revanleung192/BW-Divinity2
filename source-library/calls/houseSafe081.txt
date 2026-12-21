@@ -1,0 +1,21 @@
+Function: houseSafe081
+File ID: houseSafe081
+Kind: ArrowFunctionExpression
+Lines: 1430-1449
+Parent: startDivinity
+Bytes: 780
+Parts: 1
+
+Direct call names:
+.abs
+.atan2
+.cos
+.isFinite
+.sin
+.some
+blocked
+terrain
+waterDistance
+
+Possible callers by name:
+startDivinity

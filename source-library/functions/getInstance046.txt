@@ -1,0 +1,5 @@
+function getInstance046(obj,i){
+  const m=new THREE.Matrix4();
+  obj.getMatrixAt(i,m);
+  return m;
+ }

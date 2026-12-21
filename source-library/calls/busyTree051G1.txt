@@ -1,0 +1,19 @@
+Function: busyTree051G1
+File ID: busyTree051G1
+Kind: FunctionDeclaration
+Lines: 14310-14313
+Parent: startDivinity
+Bytes: 104
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+bannedTree051G1
+decorateForest051G2
+finishForest051G2
+finishTimber051G1
+onBeforeRender
+startTimber051G1
+updateForest051G2
+updateTimber051G1

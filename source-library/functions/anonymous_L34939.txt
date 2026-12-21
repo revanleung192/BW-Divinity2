@@ -1,0 +1,16 @@
+error=>{
+
+ console.error(error);
+
+ const loading=document.getElementById("loading");
+
+ loading.style.display="flex";
+
+ const text=document.getElementById("loadingText");
+
+ text.style.color="#ff9484";
+
+ text.textContent=
+  "❌ 世界建立失敗："+error.message+
+  "。請按 F12 查看詳細資料。";
+}

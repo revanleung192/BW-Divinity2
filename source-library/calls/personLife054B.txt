@@ -1,0 +1,21 @@
+Function: personLife054B
+File ID: personLife054B
+Kind: FunctionDeclaration
+Lines: 30388-30390
+Parent: startDivinity
+Bytes: 74
+Parts: 1
+
+Direct call names:
+.find
+
+Possible callers by name:
+anonymous_L32469
+anonymous_L32987
+birth054E
+familyParents054E
+householdTick054B
+keepCouple054B
+moveIndependent054H
+overviewNewLife054E
+syncFamilyHomes054E

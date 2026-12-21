@@ -1,0 +1,3 @@
+function lifeRecord054B(p){
+  return getGeneration054B().people.get(identityLife054B(p));
+ }

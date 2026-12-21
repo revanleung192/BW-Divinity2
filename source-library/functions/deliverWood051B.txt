@@ -1,0 +1,25 @@
+function deliverWood051B(item,tribe){
+  const index=looseCrops046.indexOf(item);
+  if(index<0||!item.wood051B||handBusyItem051A(item))return false;
+
+  const warehouse=labor051B.warehouses[tribe];
+  if(!warehouse)return false;
+
+  looseCrops046.splice(index,1);
+  logistics051A.claims.delete(item);
+
+  if(item.g.parent)item.g.parent.remove(item.g);
+  item.g.traverse(o=>{
+   if(o.isMesh&&o.material)o.material.dispose();
+  });
+
+  civ051.stocks[tribe].wood++;
+  labor051B.delivered[tribe]++;
+  updateWarehouses051B();
+
+  if(typeof particles==="function"){
+   particles(warehouse.x,warehouse.y+.32,warehouse.z,0xb78752,6);
+  }
+
+  return true;
+ }

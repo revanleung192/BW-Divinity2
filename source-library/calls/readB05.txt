@@ -1,0 +1,11 @@
+Function: readB05
+File ID: readB05
+Kind: FunctionExpression
+Lines: 25866-25866
+Parent: runtime100B04
+Bytes: 27
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:

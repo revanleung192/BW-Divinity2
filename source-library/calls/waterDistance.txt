@@ -1,0 +1,26 @@
+Function: waterDistance
+File ID: waterDistance
+Kind: FunctionDeclaration
+Lines: 1007-1039
+Parent: startDivinity
+Bytes: 768
+Parts: 1
+
+Direct call names:
+.abs
+.cos
+.hypot
+.max
+.min
+.sin
+
+Possible callers by name:
+baseTerrain062A
+durationForest051G2
+growTrees048
+houseSafe081
+prepareLots062A
+spawn049
+startDivinity
+terrain
+updateIrrigation046

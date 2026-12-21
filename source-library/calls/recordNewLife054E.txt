@@ -1,0 +1,22 @@
+Function: recordNewLife054E
+File ID: recordNewLife054E
+Kind: FunctionDeclaration
+Lines: 31555-31566
+Parent: startDivinity
+Bytes: 288
+Parts: 1
+
+Direct call names:
+.push
+.shift
+.slice
+String
+eventLife054B
+getGeneration054B
+lifeWorld054E
+
+Possible callers by name:
+adultPromote056B
+beginPregnancy054E
+birth054E
+processNewDay054E

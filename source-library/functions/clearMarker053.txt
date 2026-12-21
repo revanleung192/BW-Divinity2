@@ -1,0 +1,8 @@
+function clearMarker053(tribe){
+  const root=expansion053.marker[tribe];
+
+  if(root){
+   planningRoot053.remove(root);
+   expansion053.marker[tribe]=null;
+  }
+ }

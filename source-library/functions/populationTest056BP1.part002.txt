@@ -1,0 +1,23 @@
+56B:{mother:4,father:3}}],
+        [7,{origin056B:{mother:0,father:2}}]
+      ]);
+      const lookup=id=>relatives.get(id);
+      require(related056BP1(0,4,lookup),"父母未受保護");
+      require(related056BP1(4,5,lookup),"兄弟姊妹未受保護");
+      require(related056BP1(0,6,lookup),"祖父母未受保護");
+      require(related056BP1(4,7,lookup),"同母親屬未受保護");
+      require(!related056BP1(1,2,lookup),"非親屬被誤判");
+    });
+    test("正式工作名冊未被替換",()=>{
+      require(civ051.people===original&&
+        civ051.people.length===initialLength,
+        "正式名冊出現意外變化");
+    });
+  }catch(e){
+    failed++;
+    lines.push("✗ 測試初始化："+String(e?.message||e));
+  }
+  lines.push("","通過："+passed+"　失敗："+failed);
+  lines.push("此為資料驗證測試，不代表已完成成年就業。");
+  return {lines,passed,failed};
+}

@@ -1,0 +1,55 @@
+function updateBuild053B(dt){
+    try{bootInstant059();}
+    catch(e){console.warn("Instant village initialization",e);}
+  if(state.paused||(document.hidden&&!living096?.active)||
+     !Number.isFinite(dt)||dt<=0||
+     typeof memory050!=="undefined"&&memory050?.open)return;
+
+  if(!home051G3.ready)return;
+
+  const step=Math.min(.15,dt);
+
+  updateDust053B(step);
+  updateVillage058(step);
+
+  for(let i=0;i<2;i++){
+   const pr=build053B.projects[i];
+
+   if(pr&&pr.site!==supply053A.sites[i]){
+    destroyBuild053B(i);
+   }
+  }
+
+  for(const [p,j] of Array.from(build053B.jobs)){
+   try{
+    updateBuilder053B(p,j,step);
+   }catch(e){
+    stopBuilder053B(p);
+    build053B.errors[j.tribe]=String(e.message||e);
+    console.warn("Builder work",e);
+   }
+  }
+
+  for(let wfTribe=0;wfTribe<2;wfTribe++){
+     try{wfAdvanceBuild(wfTribe,step);}
+     catch(e){
+      build053B.errors[wfTribe]=String(e.message||e);
+      console.warn("Shared construction",e);
+     }
+    }
+    build053B.timer+=step;
+
+  if(build053B.timer>=1.10){
+   build053B.timer=0;
+
+   const tribe=build053B.turn;
+   build053B.turn=1-tribe;
+
+   try{
+    assignBuilder053B(tribe);
+   }catch(e){
+    build053B.errors[tribe]=String(e.message||e);
+    console.warn("Builder assignment",e);
+   }
+  }
+ }

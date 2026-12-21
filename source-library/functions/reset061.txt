@@ -1,0 +1,22 @@
+function reset061(){
+    resetVillage062A();
+  
+ village061.epoch++;
+ village061.active=false;
+ village061.reservations.clear();
+ for(let i=0;i<2;i++){
+  const c=village061.cemeteries[i];
+  if(c&&c.root.parent)c.root.parent.remove(c.root);
+  village061.cemeteries[i]=null;
+  village061.errors[i].clear();
+  village061.attempts[i]=0;
+ }
+ if(village061.geometries){
+  for(const geo of Object.values(village061.geometries))geo.dispose();
+  village061.geometries=null;
+ }
+ for(const m of village061.materials.values())m.dispose();
+ village061.materials.clear();
+ if(village061.ui)village061.ui.root.remove();
+ village061.ui=null;
+}

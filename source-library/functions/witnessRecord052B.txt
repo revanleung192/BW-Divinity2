@@ -1,0 +1,8 @@
+function witnessRecord052B(p){
+  let r=witness052B.records.get(p);
+  if(!r){
+   r={known:new Map(),news:[]};
+   witness052B.records.set(p,r);
+  }
+  return r;
+ }

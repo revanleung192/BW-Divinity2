@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: extensionB05
+Parts: 2
+First: extensionB05.part001.txt
+Last: extensionB05.part002.txt
+Concatenate parts without inserting extra characters.

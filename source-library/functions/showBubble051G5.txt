@@ -1,0 +1,30 @@
+function showBubble051G5(r,visible,t){
+  if(!visible){
+   if(r.bubble)r.bubble.visible=false;
+   return;
+  }
+
+  const a=r.p.agent;
+  if(!r.bubble)r.bubble=makeBubble051G5();
+
+  const b=r.bubble;
+  const height=Number.isFinite(r.p.height)?r.p.height:1.2;
+
+  b.position.set(
+   a.x,
+   terrain(a.x,a.z)+height+.73+.035*Math.sin(t*4),
+   a.z
+  );
+
+  const far=typeof camera!=="undefined"&&camera?.position?
+   camera.position.distanceTo(b.position)>74:false;
+
+  b.visible=!far&&a.g.visible&&!a.grabbed046&&!a.recovering047;
+
+  const texture=bubbleTexture051G5(Math.floor(t*3)%3);
+
+  if(b.material.map!==texture){
+   b.material.map=texture;
+   b.material.needsUpdate=true;
+  }
+ }

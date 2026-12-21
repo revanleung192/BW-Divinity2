@@ -1,0 +1,14 @@
+Function: get051
+File ID: get051
+Kind: ArrowFunctionExpression
+Lines: 9573-9573
+Parent: startDivinity
+Bytes: 31
+Parts: 1
+
+Direct call names:
+.getElementById
+
+Possible callers by name:
+renderOwnCivilization051A
+startDivinity

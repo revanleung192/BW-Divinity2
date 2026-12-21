@@ -1,0 +1,17 @@
+Function: updateFarms
+File ID: updateFarms
+Kind: FunctionDeclaration
+Lines: 4009-4026
+Parent: startDivinity
+Bytes: 446
+Parts: 1
+
+Direct call names:
+.max
+.min
+collectFarm
+refreshFarm
+updateIrrigation046
+
+Possible callers by name:
+animate

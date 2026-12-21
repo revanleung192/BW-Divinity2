@@ -1,0 +1,17 @@
+Function: resetVisits052D
+File ID: resetVisits052D
+Kind: FunctionDeclaration
+Lines: 22453-22464
+Parent: startDivinity
+Bytes: 274
+Parts: 1
+
+Direct call names:
+.clear
+.from
+.keys
+releaseLeisure051G5
+releaseVisit052D
+
+Possible callers by name:
+restoreSacred052D

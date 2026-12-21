@@ -1,0 +1,9 @@
+e=>{
+  if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||
+     e.target?.isContentEditable||
+     /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;
+  if(e.code==='F2'){
+   e.preventDefault();
+   try{toggle()}catch(error){warn(error)}
+  }
+ }

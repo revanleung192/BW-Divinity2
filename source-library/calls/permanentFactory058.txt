@@ -1,0 +1,18 @@
+Function: permanentFactory058
+File ID: permanentFactory058
+Kind: FunctionDeclaration
+Lines: 27485-27533
+Parent: startDivinity
+Bytes: 1393
+Parts: 1
+
+Direct call names:
+.some
+activeSupply053A
+centerVillage059
+factoryPosition057
+makeFactory057
+refreshFactory057
+
+Possible callers by name:
+updateVillage058

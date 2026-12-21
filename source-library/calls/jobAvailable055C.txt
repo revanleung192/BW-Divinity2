@@ -1,0 +1,18 @@
+Function: jobAvailable055C
+File ID: jobAvailable055C
+Kind: FunctionDeclaration
+Lines: 33765-33782
+Parent: startDivinity
+Bytes: 517
+Parts: 1
+
+Direct call names:
+.isFinite
+hasTask051G3
+homeRecord051G3
+mealAgentBusy051G4
+
+Possible callers by name:
+adjustWork055C
+anonymous_L34031
+anonymous_L34427

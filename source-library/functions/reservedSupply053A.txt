@@ -1,0 +1,9 @@
+function reservedSupply053A(tribe,kind,except=null){
+  let count=0;
+
+  for(const [p,j] of supply053A.jobs){
+   if(p!==except&&j.tribe===tribe&&j.kind===kind)count+=cargo093(j);
+  }
+
+  return count;
+ }

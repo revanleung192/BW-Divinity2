@@ -1,0 +1,18 @@
+Function: activeSupply053A
+File ID: activeSupply053A
+Kind: FunctionDeclaration
+Lines: 24422-24427
+Parent: startDivinity
+Bytes: 146
+Parts: 1
+
+Direct call names:
+
+Possible callers by name:
+acceptHandSupply053A
+assignBuilder053B
+assignSupply053A
+permanentFactory058
+syncSupplySite053A
+updateCarrier053A
+updateIndustry057

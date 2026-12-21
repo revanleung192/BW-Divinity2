@@ -1,0 +1,16 @@
+Function: lineLife051G
+File ID: lineLife051G
+Kind: FunctionDeclaration
+Lines: 13944-13952
+Parent: startDivinity
+Bytes: 380
+Parts: 1
+
+Direct call names:
+.append
+.appendChild
+.createElement
+String
+
+Possible callers by name:
+renderOriginalLife052A

@@ -1,0 +1,24 @@
+Function: findWoodWork051B
+File ID: findWoodWork051B
+Kind: FunctionDeclaration
+Lines: 12166-12209
+Parent: startDivinity
+Bytes: 1195
+Parts: 1
+
+Direct call names:
+.filter
+.get
+.has
+.hypot
+.map
+.push
+.slice
+.sort
+allowForest051G2
+bannedTree051G1
+owner051A
+treeKey051B
+
+Possible callers by name:
+assignLabor051B

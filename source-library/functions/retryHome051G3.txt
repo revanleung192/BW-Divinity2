@@ -1,0 +1,9 @@
+function retryHome051G3(r){
+  clearRoute051G3(r);
+
+  r.failures++;
+  r.mode=r.failures>=8?"outdoor":"retry";
+  r.retry=r.mode==="outdoor"?15:1.2+r.failures*.6;
+  r.hold=true;
+  r.timer=0;
+ }

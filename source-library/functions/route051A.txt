@@ -1,0 +1,88 @@
+function route051A(a,target,reach){
+  const distance=Math.hypot(target.x-a.x,target.z-a.z);
+  if(distance<=reach)return [];
+  if(distance>48)return null;
+
+  const step=.85;
+  const key=(x,z)=>x+","+z;
+  const start={i:0,j:0,x:a.x,z:a.z,cost:0,parent:null};
+  const heap=[];
+  const best=new Map();
+  const closed=new Set();
+
+  function push(n){
+   let i=heap.length;
+   heap.push(n);
+   while(i>0){
+    const p=(i-1)>>1;
+    if(heap[p].score<=n.score)break;
+    heap[i]=heap[p];i=p;
+   }
+   heap[i]=n;
+  }
+
+  function pop(){
+   const top=heap[0];
+   const end=heap.pop();
+   if(heap.length){
+    let i=0;
+    while(true){
+     let child=i*2+1;
+     if(child>=heap.length)break;
+     if(child+1<heap.length&&heap[child+1].score<heap[child].score)child++;
+     if(heap[child].score>=end.score)break;
+     heap[i]=heap[child];i=child;
+    }
+    heap[i]=end;
+   }
+   return top;
+  }
+
+  start.score=distance;
+  push(start);best.set("0,0",0);
+
+  const dirs=[
+   [1,0],[-1,0],[0,1],[0,-1],
+   [1,1],[-1,1],[1,-1],[-1,-1]
+  ];
+
+  let attempts=0;
+
+  while(heap.length&&attempts++<850){
+   const n=pop();
+   const id=key(n.i,n.j);
+   if(closed.has(id))continue;
+   closed.add(id);
+
+   if(Math.hypot(n.x-target.x,n.z-target.z)<=reach){
+    const path=[];
+    let p=n;
+    while(p.parent){
+     path.push({x:p.x,z:p.z});
+     p=p.parent;
+    }
+    return path.reverse();
+   }
+
+   for(const [di,dj] of dirs){
+    const i=n.i+di,j=n.j+dj;
+    const k=key(i,j);
+    if(closed.has(k))continue;
+
+    const x=a.x+i*step,z=a.z+j*step;
+    const length=Math.hypot(di,dj)*step;
+    const cost=n.cost+length;
+
+    if(cost>distance*1.75+9)continue;
+    if(best.has(k)&&best.get(k)<=cost)continue;
+    if(!clearLine051A(n.x,n.z,x,z))continue;
+
+    const remaining=Math.hypot(x-target.x,z-target.z);
+    const next={i,j,x,z,cost,parent:n,score:cost+remaining};
+
+    best.set(k,cost);
+    push(next);
+   }
+  }
+  return null;
+ }

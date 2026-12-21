@@ -1,0 +1,40 @@
+function updateLogistics051A(dt){
+  if(state.paused||!logistics051A.enabled||
+     !Number.isFinite(dt)||dt<=0)return;
+
+  logistics051A.time+=dt;
+
+  for(const depot of logistics051A.depots){
+   if(depot){
+    depot.flag.rotation.y=.085*Math.sin(
+     logistics051A.time*2.2+depot.tribe
+    );
+   }
+  }
+
+  for(const [p,task] of Array.from(logistics051A.workers.entries())){
+   updateWorker051A(p,task,dt);
+  }
+
+  logistics051A.scan+=dt;
+
+  if(logistics051A.scan>=.7){
+   logistics051A.scan=0;
+   scanResources051B();
+
+   if(!grab046.held&&!force047.flight){
+    logistics051A.routeBudget=2;
+
+    const candidates=civ051.people.filter(p=>
+     p.job===4&&!logistics051A.workers.has(p)
+    );
+
+    if(candidates.length){
+     const offset=Math.floor(logistics051A.time/.7)%candidates.length;
+     for(let i=0;i<candidates.length;i++){
+      assignWorker051A(candidates[(i+offset)%candidates.length]);
+     }
+    }
+   }
+  }
+ }

@@ -1,0 +1,15 @@
+Function: wolf
+File ID: wolf
+Kind: FunctionDeclaration
+Lines: 2131-2222
+Parent: buildModelSystem
+Bytes: 3249
+Parts: 1
+
+Direct call names:
+.push
+el
+node
+shape
+
+Possible callers by name:

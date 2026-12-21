@@ -1,0 +1,15 @@
+Function: restoreBuild053B
+File ID: restoreBuild053B
+Kind: FunctionDeclaration
+Lines: 28921-28945
+Parent: startDivinity
+Bytes: 521
+Parts: 1
+
+Direct call names:
+clearBuild053B
+createBuild053B
+validateBuild053B
+
+Possible callers by name:
+nativeRestore100B05

@@ -1,0 +1,12 @@
+function launchVector047(h){
+  const p=strength047();
+  const s=h.type==="wildlife049"?
+     h.animal.def.physics:(specs047[h.type]||specs047.rock);
+  const d=Math.max(.00001,Math.hypot(force047.vx,force047.vz));
+  const magnitude=s.speed*(.18+p*.82);
+  return new THREE.Vector3(
+   force047.vx/d*magnitude,
+   s.lift*(.29+p*.71),
+   force047.vz/d*magnitude
+  );
+ }

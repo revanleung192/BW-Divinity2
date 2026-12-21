@@ -1,0 +1,35 @@
+function refreshStore051D(){
+  for(let i=0;i<2;i++){
+   const store=storage051D.sites[i];
+   if(!store)continue;
+
+   const fish=normalizeFish051D(i);
+   const grainFood=Math.max(0,food051(i)-fish*2);
+   const wood=Math.max(0,civ051.stocks[i].wood);
+   const stone=0;
+   const ratio=Math.min(1,grainFood/500);
+
+   store.grain.visible=grainFood>0;
+   store.grain.scale.set(
+    .23+.77*Math.pow(ratio,.32),
+    .09+.91*Math.pow(ratio,.61),
+    .23+.77*Math.pow(ratio,.32)
+   );
+
+   const logCount=wood>0?Math.min(30,Math.ceil(wood/5)):0;
+   store.logs.forEach((pieces,n)=>{
+    for(const m of pieces)m.visible=n<logCount;
+   });
+
+   const stoneCount=stone>0?Math.min(24,Math.ceil(stone/5)):0;
+
+   store.stonePile.forEach((m,n)=>{
+    m.visible=n<stoneCount;
+   });
+
+   const fishCount=fish>0?Math.min(9,Math.ceil(fish/3)):0;
+   store.fishModels.forEach((m,n)=>{
+    m.visible=n<fishCount;
+   });
+  }
+ }

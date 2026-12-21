@@ -1,0 +1,5 @@
+n=>({
+      ...n,
+      changes:n.changes.slice(),
+      time:{...n.time}
+     })

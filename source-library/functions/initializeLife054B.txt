@@ -1,0 +1,31 @@
+function initializeLife054B(){
+  const g=getGeneration054B();
+
+  if(g.ready||!home051G3.ready||
+     !civ051.people.length)return;
+
+  g.people.clear();
+
+  for(const p of civ051.people){
+   g.people.set(identityLife054B(p),createLife054B(p));
+  }
+
+  for(let tribe=0;tribe<2;tribe++){
+   const people=civ051.people.filter(p=>p.tribe===tribe);
+
+   if(people.length>=2){
+    const first=g.people.get(identityLife054B(people[0]));
+    const same=people.every(p=>
+     g.people.get(identityLife054B(p)).sex===first.sex
+    );
+
+    if(same){
+     g.people.get(identityLife054B(people[1])).sex=
+      first.sex==="M"?"F":"M";
+    }
+   }
+  }
+
+  g.previous=Number(hour051());
+  g.ready=true;
+ }

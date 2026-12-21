@@ -1,0 +1,16 @@
+Function: showGhost
+File ID: showGhost
+Kind: FunctionDeclaration
+Lines: 23719-23724
+Parent: installDivineHousing090
+Bytes: 164
+Parts: 1
+
+Direct call names:
+.set
+.setHex
+terrain
+
+Possible callers by name:
+submit
+updatePreview

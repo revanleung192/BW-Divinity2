@@ -1,0 +1,23 @@
+Function: memories
+File ID: memories
+Kind: FunctionDeclaration
+Lines: 19424-19463
+Parent: renderEmotions052
+Bytes: 1271
+Parts: 1
+
+Direct call names:
+.append
+.appendChild
+.createElement
+.filter
+.floor
+.join
+.map
+.padStart
+.slice
+String
+section
+
+Possible callers by name:
+renderEmotions052

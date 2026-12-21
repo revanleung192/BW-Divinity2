@@ -1,0 +1,17 @@
+Function: ledgerRestore055E
+File ID: ledgerRestore055E
+Kind: FunctionDeclaration
+Lines: 33458-33483
+Parent: startDivinity
+Bytes: 838
+Parts: 1
+
+Direct call names:
+.every
+.floor
+.some
+ledgerCopy055E
+ledgerValid055E
+
+Possible callers by name:
+anonymous_L34720

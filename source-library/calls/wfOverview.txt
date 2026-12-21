@@ -1,0 +1,17 @@
+Function: wfOverview
+File ID: wfOverview
+Kind: FunctionDeclaration
+Lines: 12078-12110
+Parent: startDivinity
+Bytes: 1614
+Parts: 1
+
+Direct call names:
+.forEach
+.from
+.get
+.isInteger
+owner051A
+
+Possible callers by name:
+laborStats051B

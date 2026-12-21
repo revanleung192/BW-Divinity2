@@ -1,0 +1,26 @@
+Function: rebuildNavigation
+File ID: rebuildNavigation
+Kind: FunctionDeclaration
+Lines: 1756-1794
+Parent: startDivinity
+Bytes: 653
+Parts: 1
+
+Direct call names:
+.ceil
+.fill
+.floor
+.getY
+.hypot
+.max
+.min
+cellX
+cellZ
+indexOf
+
+Possible callers by name:
+cast
+finishHouse053C
+navigation046
+restoreHousing053C
+startDivinity

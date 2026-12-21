@@ -1,0 +1,21 @@
+Function: createRival052D
+File ID: createRival052D
+Kind: FunctionDeclaration
+Lines: 22520-22558
+Parent: startDivinity
+Bytes: 704
+Parts: 1
+
+Direct call names:
+.add
+.set
+.setScalar
+Error
+buildGecko052D
+findRivalTemple052D
+guardianSpawn052D
+terrain
+
+Possible callers by name:
+restoreSacred052D
+startDivinity

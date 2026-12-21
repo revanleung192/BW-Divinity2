@@ -1,0 +1,13 @@
+Function: bounded
+File ID: bounded
+Kind: ArrowFunctionExpression
+Lines: 13857-13857
+Parent: validateLife051G
+Bytes: 41
+Parts: 1
+
+Direct call names:
+.isFinite
+
+Possible callers by name:
+validateLife051G

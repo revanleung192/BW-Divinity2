@@ -1,0 +1,18 @@
+Function: animate
+File ID: animate__2
+Kind: FunctionDeclaration
+Lines: 22136-22173
+Parent: buildGecko052D
+Bytes: 1027
+Parts: 1
+
+Direct call names:
+.abs
+.forEach
+.max
+.min
+.sin
+animateFlatTail052E
+
+Possible callers by name:
+simulate

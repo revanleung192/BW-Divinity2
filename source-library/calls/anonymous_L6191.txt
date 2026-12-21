@@ -1,0 +1,12 @@
+Function: anonymous_L6191
+File ID: anonymous_L6191
+Kind: ArrowFunctionExpression
+Lines: 6191-6191
+Parent: destroy
+Bytes: 14
+Parts: 1
+
+Direct call names:
+.dispose
+
+Possible callers by name:

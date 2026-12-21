@@ -1,0 +1,137 @@
+ild049.time+=dt;
+
+  for(const a of wild049.animals){
+   updateWildAgent049(a,dt);
+  }
+
+  wild049.hud+=dt;
+  if(wild049.hud>.55){
+   wild049.hud=0;
+   if(wild049.show)updateWildPanel049();
+  }
+ }
+
+// DIVINITY_ANIMAL_SCALE_049A_BEGIN
+const animalRatios049A={"cow":80,"deer":85,"boar":48,"sheep":48,"rabbit":21,"bird":13,"fish":11};
+
+ const originalScale049A={};
+ const measured049A={};
+ const originalRadius049A={};
+ const originalPhysics049A={};
+ const originalSpeed049A={};
+
+ const speedFactor049A={
+  cow:.86,deer:.95,boar:.91,
+  sheep:.88,rabbit:.88,bird:1,fish:.94
+ };
+
+ function modelHeight049A(g){
+  g.updateWorldMatrix(true,true);
+  const bounds=new THREE.Box3().setFromObject(g,true);
+  const height=bounds.max.y-bounds.min.y;
+  return Number.isFinite(height)&&height>.001?height:0;
+ }
+
+ const humanHeights049A=agents
+  .filter(a=>a.type==="human"&&a.g)
+  .map(a=>modelHeight049A(a.g))
+  .filter(h=>h>.35&&h<10)
+  .sort((a,b)=>a-b);
+
+ const humanHeight049A=humanHeights049A.length?
+  humanHeights049A[Math.floor(humanHeights049A.length/2)]:1.58;
+
+ for(const key of Object.keys(defs049)){
+  const d=defs049[key];
+  originalScale049A[key]=d.scale;
+  originalRadius049A[key]=d.r;
+  originalPhysics049A[key]=d.physics.r;
+  originalSpeed049A[key]=d.speed;
+ }
+
+ function calibrateAnimal049A(a){
+  const kind=a.kind;
+  const root=a.g;
+
+  if(!a.baseScale049A){
+   a.baseScale049A=root.scale.clone();
+   const oldRotation=root.rotation.clone();
+
+   root.rotation.set(0,0,0);
+   root.updateWorldMatrix(true,true);
+   const height=modelHeight049A(root);
+
+   root.rotation.copy(oldRotation);
+   root.updateWorldMatrix(true,true);
+
+   a.baseHeight049A=height||1;
+  }
+
+  const target=animalRatios049A[kind]/100;
+  const desired=humanHeight049A*target;
+  const factor=Math.min(2.5,Math.max(.04,desired/a.baseHeight049A));
+
+  a.scaleFactor049A=factor;
+  root.scale.copy(a.baseScale049A).multiplyScalar(factor);
+  root.updateWorldMatrix(true,true);
+
+  measured049A[kind]=desired;
+ }
+
+ function applyWorldScale049A(){
+  for(const a of wild049.animals){
+   calibrateAnimal049A(a);
+  }
+
+  for(const key of Object.keys(defs049)){
+   const d=defs049[key];
+   const members=wild049.animals.filter(a=>a.kind===key);
+   const factors=members.map(a=>a.scaleFactor049A).sort((a,b)=>a-b);
+
+   const factor=factors.length?
+    factors[Math.floor(factors.length/2)]:1;
+
+   d.scale=originalScale049A[key]*factor;
+   d.r=Math.max(.065,originalRadius049A[key]*factor);
+   d.physics.r=Math.max(.055,originalPhysics049A[key]*factor);
+   d.speed=originalSpeed049A[key]*(speedFactor049A[key]||1);
+  }
+ }
+
+ applyWorldScale049A();
+
+ const scalePanel049A=document.createElement("div");
+ scalePanel049A.id="scalePanel049A";
+ scalePanel049A.style.cssText=
+  "display:none;position:fixed;right:18px;top:50%;"+
+  "transform:translateY(-50%);width:min(300px,92vw);"+
+  "max-height:85vh;overflow:auto;z-index:100;"+
+  "pointer-events:auto;background:#102920f7;"+
+  "border:1px solid #c5ad7377;border-radius:15px;"+
+  "padding:18px;color:#d8e8d0;font-size:12px;"+
+  "box-shadow:0 10px 40px #0007;";
+
+ scalePanel049A.innerHTML=
+  '<div style="font-size:16px;font-weight:bold;color:#ecd4a3;margin-bottom:9px">📏 世界尺寸</div>'+
+  '<div style="color:#9ebfa7;margin-bottom:13px">以村民身高為 100%</div>'+
+  '<div id="scaleRows049A"></div>'+
+  '<div style="font-size:11px;color:#a2c4ab;margin-top:14px;line-height:1.8">'+
+  '村民模型高度：'+humanHeight049A.toFixed(2)+'<br>'+
+  '即時調整 · J 關閉面板<br>本次調整不改寫 HTML 原始檔。</div>';
+
+ document.body.appendChild(scalePanel049A);
+
+ const rows049A=scalePanel049A.querySelector("#scaleRows049A");
+
+ const limits049A={
+  cow:[30,120],deer:[30,125],boar:[17,90],
+  sheep:[17,85],rabbit:[7,55],bird:[5,40],fish:[4,40]
+ };
+
+ for(const key of ["cow","deer","boar","sheep","rabbit","bird","fish"]){
+  const d=defs049[key];
+  const row=document.createElement("div");
+  row.style.cssText="margin-bottom:12px;";
+
+  const title=document.createElement("div");
+  

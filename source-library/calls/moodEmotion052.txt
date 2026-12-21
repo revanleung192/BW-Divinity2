@@ -1,0 +1,15 @@
+Function: moodEmotion052
+File ID: moodEmotion052
+Kind: FunctionDeclaration
+Lines: 18819-18844
+Parent: startDivinity
+Bytes: 855
+Parts: 1
+
+Direct call names:
+.get
+homeRecord051G3
+
+Possible callers by name:
+renderEmotions052
+uiEmotion052A

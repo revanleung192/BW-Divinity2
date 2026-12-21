@@ -1,0 +1,11 @@
+function piece(mat,x,y,z,w,h,d){
+   const m=new THREE.Mesh(
+    hammerGeo053B,hammerMat053B[mat]
+   );
+
+   m.position.set(x,y,z);
+   m.scale.set(w,h,d);
+   m.raycast=()=>{};
+   m.castShadow=true;
+   g.add(m);
+  }

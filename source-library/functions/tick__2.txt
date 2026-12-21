@@ -1,0 +1,14 @@
+function tick(dt){
+  if(!Number.isFinite(dt)||dt<=0)return;
+  lastMount+=dt;
+  if(lastMount<.5)return;
+  lastMount=0;
+  try{
+   if(!panelInfo?.isConnected)mount();
+   if(panelInfo?.offsetParent!==null&&panelInfo)refresh();
+  }catch(e){
+   if(!tick.warned){
+    tick.warned=true;console.warn('DIVINITY B06 UI',e);
+   }
+  }
+ }

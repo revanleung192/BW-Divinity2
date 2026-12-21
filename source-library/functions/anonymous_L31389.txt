@@ -1,0 +1,6 @@
+r=>{
+   const a=homeRecord051G3(byId.get(r.a));
+   const b=homeRecord051G3(byId.get(r.b));
+
+   return a?.house&&a.house===b?.house;
+  }

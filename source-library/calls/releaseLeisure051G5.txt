@@ -1,0 +1,21 @@
+Function: releaseLeisure051G5
+File ID: releaseLeisure051G5
+Kind: FunctionDeclaration
+Lines: 17469-17500
+Parent: startDivinity
+Bytes: 553
+Parts: 1
+
+Direct call names:
+disposeBubble051G5
+mealBusy051G4
+releaseVisit052D
+workBusy051G4
+
+Possible callers by name:
+abort
+cancelLeisure051G5
+resetVisits052D
+stopSession051G5
+updateSolo051G5
+updateVisit052D

@@ -1,0 +1,5 @@
+function strength047(){
+  const age=(performance.now()-force047.lastMove)/1000;
+  const decay=age<.065?1:Math.exp(-(age-.065)*17);
+  return clamp(Math.hypot(force047.vx,force047.vz)*decay,0,1);
+ }

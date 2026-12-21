@@ -1,0 +1,30 @@
+Function: refresh
+File ID: refresh__2
+Kind: FunctionDeclaration
+Lines: 25409-25425
+Parent: runtimeB06
+Bytes: 788
+Parts: 1
+
+Direct call names:
+.floor
+.isFinite
+.max
+.readB05
+divinity100B04
+
+Possible callers by name:
+anonymous_L25753__2
+anonymous_L25769
+mount
+mount__2
+onclick__12
+onclick__13
+refreshB05
+reset
+restore
+tick__2
+tick__3
+tick__4
+toggle__3
+writeB05

@@ -1,0 +1,12 @@
+Function: anonymous_L3829
+File ID: anonymous_L3829
+Kind: ArrowFunctionExpression
+Lines: 3829-3832
+Parent: anonymous_L3827
+Bytes: 86
+Parts: 1
+
+Direct call names:
+.imul
+
+Possible callers by name:

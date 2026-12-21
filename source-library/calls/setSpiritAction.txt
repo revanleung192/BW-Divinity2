@@ -1,0 +1,15 @@
+Function: setSpiritAction
+File ID: setSpiritAction
+Kind: FunctionDeclaration
+Lines: 4270-4290
+Parent: startDivinity
+Bytes: 491
+Parts: 1
+
+Direct call names:
+findPath
+
+Possible callers by name:
+chooseSpiritAction
+spiritThunder
+updateSpirit

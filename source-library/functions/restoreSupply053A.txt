@@ -1,0 +1,53 @@
+function restoreSupply053A(data){
+  validateSupply053A(data,expansion053.plans);
+
+  for(const p of Array.from(supply053A.jobs.keys())){
+   cancelSupply053A(p,false);
+  }
+
+  for(const s of supply053A.sites)removeSupplyVisual053A(s);
+
+  supply053A.sites=[null,null];
+  supply053A.jobs.clear();
+  supply053A.handCandidates.clear();
+  supply053A.lastHeld=null;
+  supply053A.early=data?.early??false;
+  supply053A.timer=0;
+  supply053A.clock=0;
+  supply053A.turn=0;
+  supply053A.errors=["",""];
+
+  for(const p of civ051.people){
+   p.agent.construction053A=false;
+   p.agent.constructionCarry053A=false;
+  }
+
+  if(data){
+   for(let i=0;i<2;i++){
+    const p=expansion053.plans[i];
+    const saved=data.sites[i];
+    const transit=data.transit[i];
+
+    civ051.stocks[i].wood+=transit.wood;
+    civ051.stocks[i].stone=0;
+
+    if(saved&&p){
+     const s=makeSite053A(i,p);
+
+     s.wood=saved.wood;
+     s.stone=0;
+     s.handWood=saved.handWood;
+     s.handStone=0;
+
+     supply053A.sites[i]=s;
+    }
+   }
+  }
+
+  refreshStore051D();
+
+  for(let i=0;i<2;i++){
+   syncSupplySite053A(i);
+   drawMarker053(i);
+  }
+ }

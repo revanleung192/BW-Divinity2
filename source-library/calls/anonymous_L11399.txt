@@ -1,0 +1,12 @@
+Function: anonymous_L11399
+File ID: anonymous_L11399
+Kind: ArrowFunctionExpression
+Lines: 11399-11400
+Parent: updateLogistics051A
+Bytes: 49
+Parts: 1
+
+Direct call names:
+.has
+
+Possible callers by name:

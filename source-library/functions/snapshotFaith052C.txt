@@ -1,0 +1,24 @@
+function snapshotFaith052C(){
+  syncDayFaith052C();
+
+  return {
+   version:1,
+   day:faith052C.day,
+sacred052D:snapshotSacred052D(),
+   people:civ051.people.map(p=>{
+    const f=recordFaith052C(p);
+
+    return {
+     id:p.id,
+     tribe:p.tribe,
+     total:f.total,
+     templeTotal:f.templeTotal,
+     mana:f.mana,
+     today:f.today,
+     todayMana:f.todayMana,
+     next:f.next,
+     last:f.action?"祈禱未完成":f.last
+    };
+   })
+  };
+ }

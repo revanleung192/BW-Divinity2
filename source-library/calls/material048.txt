@@ -1,0 +1,15 @@
+Function: material048
+File ID: material048
+Kind: FunctionDeclaration
+Lines: 6679-6686
+Parent: startDivinity
+Bytes: 230
+Parts: 1
+
+Direct call names:
+.get
+.has
+.set
+
+Possible callers by name:
+object048

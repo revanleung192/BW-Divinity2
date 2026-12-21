@@ -1,0 +1,9 @@
+function subset(key,kind){
+   const index=ui.cuts.findIndex(c=>c.key===key);
+   if(index<0)return [];
+
+   const start=index===0?0:ui.cuts[index-1][kind];
+   const end=ui.cuts[index][kind];
+
+   return (kind==="summary"?summaryNodes:detailNodes).slice(start,end);
+  }

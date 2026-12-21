@@ -1,0 +1,4 @@
+()=>{
+  life051G.selected=Number(selectLife051G.value);
+  renderLife051G();
+ }

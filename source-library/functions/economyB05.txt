@@ -1,0 +1,9 @@
+function economyB05(t,wood,reserve,paused,buffer,latch){
+ if(t!==0)return {blocked:false,latch:false};
+ if(paused)return {blocked:true,latch:!!latch};
+ if(reserve===0)return {blocked:false,latch:false};
+ if(!Number.isFinite(wood)||wood<0)return {blocked:true,latch:true};
+ const needed=reserve+((buffer&&latch)?12:6);
+ const blocked=wood<needed;
+ return {blocked,latch:buffer&&blocked};
+}

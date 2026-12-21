@@ -1,0 +1,38 @@
+function restoreSacred052D(data){
+  validateSacred052D(data);
+  resetVisits052D();
+
+  sacred052D.temple=findRivalTemple052D();
+
+  try{
+   const g=sacred052D.guardian||createRival052D();
+   const saved=data?.guardian;
+
+   const valid=saved&&guardianClear052D(saved.x,saved.z)&&
+    Math.hypot(
+     saved.x-sacred052D.temple.x,
+     saved.z-sacred052D.temple.z
+    )<=30;
+
+   const position=valid?saved:guardianSpawn052D();
+
+   if(!position)throw Error("找不到神獸安全讀檔位置。");
+
+   g.x=position.x;
+   g.z=position.z;
+   g.energy=saved?.energy??86;
+   g.yaw=saved?.yaw??0;
+   g.action=saved?.resting?"rest":"observe";
+   g.remaining=3;
+   g.path=[];
+   g.target=null;
+   g.blocked=0;
+
+   g.model.root.position.set(g.x,terrain(g.x,g.z),g.z);
+   g.model.root.rotation.y=g.yaw;
+
+  }catch(e){
+   sacred052D.error=String(e.message||e);
+   console.warn("Guardian restore",e);
+  }
+ }

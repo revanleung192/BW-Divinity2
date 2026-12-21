@@ -1,0 +1,34 @@
+Function: nativeSnapshot100B05
+File ID: nativeSnapshot100B05
+Kind: FunctionDeclaration
+Lines: 9942-9978
+Parent: startDivinity
+Bytes: 1118
+Parts: 1
+
+Direct call names:
+.map
+.slice
+adultSnapshot056B
+getGeneration054B
+snapshotBuild053B
+snapshotEconomy055C
+snapshotEmotions052
+snapshotExpansion053
+snapshotForest051G2
+snapshotGenerations054B
+snapshotGrowth051E
+snapshotHome051G3
+snapshotHousing053C
+snapshotIndustry051C
+snapshotLabor051B
+snapshotLegacy054H
+snapshotLeisure051G5
+snapshotLife051G
+snapshotMeals051G4
+snapshotNewLife054E
+snapshotStore051D
+snapshotSupply053A
+snapshotTimber051G1
+
+Possible callers by name:

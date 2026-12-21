@@ -1,0 +1,12 @@
+Function: adult077RC2
+File ID: adult077RC2
+Kind: FunctionDeclaration
+Lines: 24703-24707
+Parent: startDivinity
+Bytes: 149
+Parts: 1
+
+Direct call names:
+age077RC2
+
+Possible callers by name:

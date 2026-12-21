@@ -1,0 +1,22 @@
+function releaseSite053A(tribe){
+if(lockedBuild053B(tribe))return;
+destroyBuild053B(tribe);
+
+  const site=supply053A.sites[tribe];
+
+  for(const [p,j] of Array.from(supply053A.jobs)){
+   if(j.tribe===tribe)cancelSupply053A(p,true);
+  }
+
+  if(site){
+   const stock=civ051.stocks[tribe];
+
+   stock.wood+=site.wood;
+   
+
+   removeSupplyVisual053A(site);
+   supply053A.sites[tribe]=null;
+
+   refreshStore051D();
+  }
+ }

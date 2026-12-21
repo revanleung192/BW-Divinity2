@@ -1,0 +1,6 @@
+DIVINITY MULTIPART SOURCE
+Name: uprightModel
+Parts: 2
+First: uprightModel.part001.txt
+Last: uprightModel.part002.txt
+Concatenate parts without inserting extra characters.

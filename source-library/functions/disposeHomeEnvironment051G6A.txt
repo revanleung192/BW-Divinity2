@@ -1,0 +1,11 @@
+function disposeHomeEnvironment051G6A(e){
+  if(e.root.parent)e.root.parent.remove(e.root);
+  e.windowMat.dispose();
+  e.doorMat.dispose();
+  e.floorMat.dispose();
+
+  for(const o of e.smoke){
+   if(o.m.parent)o.m.parent.remove(o.m);
+   o.m.material.dispose();
+  }
+ }

@@ -1,0 +1,21 @@
+Function: birth054E
+File ID: birth054E
+Kind: FunctionDeclaration
+Lines: 31681-31724
+Parent: startDivinity
+Bytes: 972
+Parts: 1
+
+Direct call names:
+.floor
+.push
+.set
+childName054E
+lifeName054B
+lifeWorld054E
+personLife054B
+recordNewLife054E
+seedLife054B
+
+Possible callers by name:
+processNewDay054E

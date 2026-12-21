@@ -1,0 +1,11 @@
+function spiritMood(){
+  if(mind.action==="alert")return "受驚";
+  if(mind.energy<20)return "疲倦";
+  if(mind.loneliness>65)return "孤獨";
+  if(mind.happiness>85)return "非常開心";
+  if(mind.action==="rest")return "放鬆";
+  if(mind.action==="howl")return "陶醉";
+  if(mind.action==="observe")return "好奇";
+  if(mind.happiness<30)return "低落";
+  return "平靜";
+ }

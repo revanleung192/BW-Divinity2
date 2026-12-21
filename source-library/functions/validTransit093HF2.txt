@@ -1,0 +1,6 @@
+function validTransit093HF2(t){
+ return !!t&&typeof t==="object"&&!Array.isArray(t)&&
+  Number.isSafeInteger(t.wood)&&t.wood>=0&&t.wood<=6&&
+  Number.isSafeInteger(t.stone)&&t.stone>=0&&t.stone<=2&&
+  t.wood+t.stone<=6;
+}

@@ -1,0 +1,26 @@
+Function: uiMeter052A
+File ID: uiMeter052A
+Kind: FunctionDeclaration
+Lines: 19904-19927
+Parent: startDivinity
+Bytes: 688
+Parts: 1
+
+Direct call names:
+.append
+.appendChild
+.max
+.min
+.round
+Number
+uiNode052A
+
+Possible callers by name:
+overviewBuild053B
+overviewExpansion053
+overviewFaith052C
+overviewIndustry057
+personalPanelFaith052C
+renderLife051G
+supplyOverview053A
+uiEmotion052A
