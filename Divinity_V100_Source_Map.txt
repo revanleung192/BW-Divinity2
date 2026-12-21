@@ -1,0 +1,309 @@
+﻿DIVINITY V1.0.0 INTEGRATION SOURCE MAP
+BASE: V0.9.6 DEV HF1
+HTML KB: 840.33
+LINES: 34366
+FUNCTIONS: 2057
+SELECTED: 205
+NOTE: Line numbers refer to original HTML.
+
+[EXPECTED FUNCTIONS]
+27768-27789 factory062A(tribe) [startDivinity]
+26299-26423 makeFactory057(site,tribe,position) [startDivinity]
+27075-27127 setupFactory059(tribe) [startDivinity]
+26289-26297 factoryPosition057(site,tribe) [startDivinity]
+26444-26468 refreshFactory057(r) [startDivinity]
+10926-10936 updateStore051D(dt) [startDivinity]
+10624-10630 inStore051D(item,store) [startDivinity]
+10641-10675 refreshStore051D() [startDivinity]
+11071-11158 route051A(a,target,reach) [startDivinity]
+10196-10209 walkable051A(x,z,r=.32) [startDivinity]
+17523-17575 moveLeisure051G5(r,dt,speed,reach) [startDivinity]
+3980-3984 insideFarm(x,z,margin=0) [startDivinity]
+16268-16271 mealBusy051G4(p) [startDivinity]
+16286-16298 mealNight051G4(p) [startDivinity]
+15512-15514 homeRecord051G3(p) [startDivinity]
+24390-24400 makeSite053A(tribe,plan) [startDivinity]
+24513-24534 releaseSite053A(tribe) [startDivinity]
+24383-24388 activeSupply053A(tribe) [startDivinity]
+24577-24585 reservedSupply053A(tribe,kind,except=null) [startDivinity]
+25293-25385 assignSupply053A(tribe) [startDivinity]
+24597-24627 suitableCarrier053A(p) [startDivinity]
+24463-24474 assignBatch093(tribe,kind,site) [startDivinity]
+24459-24462 cargo093(j) [startDivinity]
+24033-24089 reviewExpansion053(tribe) [startDivinity]
+23556-24032 getDivineHousing090() [startDivinity]
+24226-24239 snapshotExpansion053() [startDivinity]
+24275-24308 restoreExpansion053(data) [startDivinity]
+10038-10101 restoreCiv051(data) [startDivinity]
+8521-8704 validateWorld050(d) [startDivinity]
+8895-8914 loadWorld050(d) [startDivinity]
+8974-8994 exportWorld050(d) [startDivinity]
+3312-3316 inside070(x,z) [startDivinity]
+13206-13245 updateIndustry051C(dt) [startDivinity]
+12625-12679 searchShore051C(tribe,wfAll=false) [startDivinity]
+
+[VARIABLES]
+500 living096 [startDivinity] living096=null
+707 state [startDivinity] state={ mana:100, love:35, food:240, moral:0, time:8, mode:"free", power:0, paused:false, showBounds:false, showFPS:false, influence:true, quality:2 }
+4644 SAVEKEY [startDivinity] SAVEKEY="divinity_v072_world"
+9386 civ051 [startDivinity] civ051={ people:[],show:false,selected:0, previousTime:Number(state.time)||0, hudTimer:0,showBadges:false, stocks:[ {wood:100,stone:0}, {wood:0,stone:0} ] }
+10154 logistics051A [startDivinity] logistics051A={ depots:[], workers:new Map(), claims:new Map(), delivered:[0,0], scan:0, time:0, routeBudget:0, enabled:true }
+10293 storage051D [startDivinity] storage051D={ sites:[null,null], fish:[0,0], withdrawn:new WeakMap(), time:0,visualTimer:0, active:false, restored:false }
+11567 labor051B [startDivinity] labor051B={ time:0,scan:0, workers:new Map(), claims:new Set(), cooldown:new Map(), warehouses:[], equipment:new Map(), harvested:[0,0], collected:[0,0], delivered:[0,0] }
+12550 industry051C [startDivinity] industry051C={ mines:[null,null],shores:[null,null], workers:new Map(),claims:new Set(), reserves:[600,600], mined:[0,0],caught:[0,0], stoneDelivered:[0,0],fishDelivered:[0,0], time:0,scan:0,budget:0,
+15439 home051G3 [startDivinity] home051G3={ houses:[], records:new Map(), peopleByAgent:new Map(), ready:false, timer:0, lightTimer:0, error:"", routeCursor:0 }
+17189 leisure051G5 [startDivinity] leisure051G5={ records:new Map(), byId:new Map(), byAgent:new Map(), bonds:new Map(), sessions:new Set(), traits:["外向","安靜","活躍","友善","悠閒","自然型"], clock:0, nextScan:0, previousTime:Number(state.time)|
+22839 expansion053 [startDivinity] expansion053={ version:1, showPreview:true, timer:0, turn:0, types:{ house:{ name:"普通住宅", capacity:4, wood:12, stone:0, radius:2.28 } }, plans:[null,null], scans:[null,null], next:[0,0], reasons:["等待評
+24313 supply053A [startDivinity] supply053A={ jobs:new Map(), sites:[null,null], early:false, timer:0, turn:0, clock:0, lastHeld:null, handCandidates:new Map(), errors:["",""], status:["等待建築計劃","等待建築計劃"], ready:true }
+26049 build053B [startDivinity] build053B={ projects:[null,null], jobs:new Map(), errors:["",""], status:["等待材料","等待材料"], timer:0, turn:0, seconds:120 }
+26281 industry057 [startDivinity] industry057={ records:[null,null], timer:0, time:0, failures:[0,0], errors:["",""] }
+27291 state [refreshPanel059] state=instant059.status[0]
+27740 village062A [startDivinity] village062A={ factories:[null,null], busy:false, complete:false, attempts:0, errors:[new Map(),new Map()], panel:null, nextCheck:0 }
+29111 settlement053D [startDivinity] settlement053D={ root:new THREE.Group(), signature:"", timer:0, force:true, queue:[], active:null, counts:[0,0], skipped:[0,0], errors:["",""], disabled:false }
+
+[MODULE FUNCTIONS]
+
+A1 · 倉庫與物流
+10418 createGreatStore051D(tribe)
+10624 inStore051D(item,store)
+10641 refreshStore051D()
+10677 manualDelivery051D()
+10735 withdrawStore051D(kind)
+10864 snapshotStore051D()
+10874 validateStore051D(data)
+10886 restoreStore051D(data)
+10900 startStore051D()
+10926 updateStore051D(dt)
+10967 stopLogistics051A()
+11028 scanDelivery051A()
+11351 updateLogistics051A(dt)
+11414 statsLogistics051A()
+11545 restoreLogistics051A(data)
+
+A2 · 領餐與生活
+15450 homeKey051G3(x,z)
+15454 homeHour051G3(h)
+15460 registerHomes051G3()
+15512 homeRecord051G3(p)
+15560 lockHome051G3(p)
+15569 wantsHome051G3(a)
+15576 hideHome051G3(r)
+15599 showHome051G3(r)
+15643 allocateHomes051G3(saved=null)
+15758 planHome051G3(r)
+15799 retryHome051G3(r)
+15809 statusHome051G3(r)
+15860 simulateHome051G3(p,before,elapsed)
+15874 updateHome051G3(dt)
+16022 snapshotHome051G3()
+16036 validateHome051G3(data)
+16075 restoreHome051G3(data)
+16081 renderHome051G3()
+16199 mealStats051G4()
+16206 mealDay051G4()
+16210 mealSlot051G4(h)
+16217 newMealRecord051G4(p,i)
+16245 syncMeals051G4()
+16264 mealRecord051G4(p)
+16268 mealBusy051G4(p)
+16273 mealAgentBusy051G4(a)
+16278 workBusy051G4(p)
+16286 mealNight051G4(p)
+16300 mealUnavailable051G4(p)
+16307 foodModel051G4(kind)
+16336 removeMealModel051G4(r)
+16341 drawMeal051G4(r)
+16382 mealName051G4(slot)
+16386 mealStatus051G4(r)
+16402 clearMeal051G4(r)
+16429 pauseMeal051G4(r)
+16445 requestMeal051G4(r,slot,stamp)
+16464 opening051G4(r,store)
+16493 diningPoint051G4(r,store)
+16522 chooseMeal051G4(p)
+16535 issueMeal051G4(r,store)
+16609 finishMeal051G4(r)
+16638 moveMeal051G4(r,dt)
+16696 retryMeal051G4(r)
+16720 updateOneMeal051G4(r,dt,h,day)
+16917 updateMeals051G4(dt)
+16966 snapshotMeals051G4()
+16990 validateMeals051G4(data,peopleData,roster056BP1=civ051.people)
+17035 restoreMeals051G4(data)
+17080 renderMeals051G4()
+17323 newLeisure051G5(p,i)
+17348 syncLeisure051G5()
+17366 leisureHours051G5(h)
+17370 statusLeisure051G5(r)
+17390 leisureAvailable051G5(r)
+17414 startLeisure051G5(r,mode)
+17432 releaseLeisure051G5(r,delay=2)
+17503 cancelLeisure051G5(r)
+17511 planLeisure051G5(r,target,reach)
+17523 moveLeisure051G5(r,dt,speed,reach)
+17814 chooseLeisure051G5(r)
+17926 updateLeisure051G5(dt)
+18023 snapshotLeisure051G5()
+18046 validateLeisure051G5(data,peopleData,roster056BP1=civ051.people)
+18095 restoreLeisure051G5(data)
+18138 renderLeisure051G5()
+
+A3 · 舊工場及初始設施
+26289 factoryPosition057(site,tribe)
+26299 makeFactory057(site,tribe,position)
+26425 disposeFactory057(tribe)
+26436 resetIndustry057()
+26444 refreshFactory057(r)
+26470 updateIndustry057(dt)
+26525 overviewIndustry057(nodes,line,text)
+26891 permanentFactory058(tribe)
+27075 setupFactory059(tribe)
+27158 spawnInstant059(force=false,playerOnly=false)
+27317 bootInstant059()
+27327 scheduleInstant059()
+27344 resetInstant059()
+27768 factory062A(tribe)
+27892 startVillage062A()
+27926 resetVillage062A()
+
+A4 · 移動及背景世界
+501 livingWorld096()
+10196 walkable051A(x,z,r=.32)
+11071 route051A(a,target,reach)
+17523 moveLeisure051G5(r,dt,speed,reach)
+
+B1 · 自主住宅規劃
+23556 getDivineHousing090()
+23558 installDivineHousing090(domainCheck090)
+24033 reviewExpansion053(tribe)
+24091 updateExpansion053(dt)
+24134 overviewExpansion053(parent)
+24226 snapshotExpansion053()
+24241 validateExpansion053(data)
+24275 restoreExpansion053(data)
+
+B2 · 工地材料及建築
+24383 activeSupply053A(tribe)
+24390 makeSite053A(tribe,plan)
+24459 cargo093(j)
+24463 assignBatch093(tribe,kind,site)
+24475 refundBatch093(j,amount)
+24485 cancelSupply053A(p,refund=true)
+24513 releaseSite053A(tribe)
+24536 syncSupplySite053A(tribe)
+24577 reservedSupply053A(tribe,kind,except=null)
+24587 wantsSupply053A(tribe,kind,except=null)
+25293 assignSupply053A(tribe)
+25505 trackHandSupply053A()
+25526 acceptHandSupply053A(dt)
+25597 updateSupply053A(dt)
+25751 snapshotSupply053A()
+25771 validateSupply053A(data,plans)
+25813 restoreSupply053A(data)
+26094 lockedBuild053B(tribe)
+26170 destroyBuild053B(tribe)
+26184 createBuild053B(site,seconds=0)
+28167 updateBuild053B(dt)
+28223 overviewBuild053B(nodes,line,text)
+28272 snapshotBuild053B()
+28283 validateBuild053B(data,sites)
+28308 clearBuild053B()
+28327 restoreBuild053B(data)
+
+C1 · 農業與糧食
+3832 farmSuitable(x,z)
+3853 createFarm(v,x,z)
+3902 refreshFarm(f)
+3980 insideFarm(x,z,margin=0)
+3987 collectFarm(f,manual=false)
+4006 updateFarms(dt)
+4025 farmMiracle(p,n)
+4044 farmAtPointer(p)
+4051 manualHarvest()
+4226 updateFarmHUD()
+12109 ownFarm051B(f,tribe)
+12115 findFarmWork051B(p)
+14428 harvestTimber051G1(p,task,drop)
+
+C2 · 文明經濟及職業
+32747 ledgerEmpty055E(day,base,partial)
+32760 ledgerValid055E(r)
+32784 ledgerCopy055E(r)
+32793 ledgerObserve055E(e,tribe,day)
+32824 ledgerSample055E(e)
+32832 ledgerClose055E(e,tribe,day)
+32846 ledgerNext055E(e,tribe,day,end)
+32851 ledgerSafe055E(e,fn)
+32864 ledgerRestore055E(e,data)
+32891 ledgerSnapshot055E(e)
+32901 ledgerPanel055E(root,fold,info,s,e)
+32934 showLedger(parent,r)
+33203 limit055D(n)
+33207 trend055D(tribe)
+33221 policy055D(s)
+33228 scores055D(tribe,s)
+33265 ensureAdaptive055D(e)
+33270 adaptivePanel055D(root,fold,info,s,e)
+33347 quotaPeople056A()
+33351 quotaCounts056A(people)
+33359 quotaState056A()
+33373 quotaTargets056A(target,n)
+33378 quotaPlan056A(counts,target)
+33393 quotaClearTemps056A(e)
+33403 quotaSet056A(values)
+33417 quotaUpdate056A(dt)
+33455 quotaSnapshot056A()
+33465 quotaValidate056A(data)
+33477 quotaRestore056A(data)
+33495 quotaPreset056A(n,ids)
+33503 quotaOpen056A()
+33745 quotaPanel056A(root,info)
+
+D1 · 存檔及驗證
+4646 save(manual=false)
+4687 load()
+8521 validateWorld050(d)
+8895 loadWorld050(d)
+8974 exportWorld050(d)
+9939 snapshotCiv051()
+9977 validateCiv051(data)
+10038 restoreCiv051(data)
+24226 snapshotExpansion053()
+24241 validateExpansion053(data)
+24275 restoreExpansion053(data)
+25751 snapshotSupply053A()
+25771 validateSupply053A(data,plans)
+25813 restoreSupply053A(data)
+28272 snapshotBuild053B()
+28283 validateBuild053B(data,sites)
+28327 restoreBuild053B(data)
+28895 snapshotHousing053C()
+28906 validateHousing053C(data,plans,home)
+28973 restoreHousing053C(data)
+
+D2 · 神力及玩家權限
+3312 inside070(x,z)
+3518 grabPosition070(item)
+
+[CRITICAL CALLS]
+5246 animate -> updateStore051D(dt)
+8889 applyWorld050 -> restoreCiv051(d.civilization051)
+10074 restoreCiv051 -> restoreStore051D(data?.store051D)
+23897 dispatch -> releaseSite053A(0)
+24116 updateExpansion053 -> reviewExpansion053(tribe)
+24543 syncSupplySite053A -> releaseSite053A(tribe)
+24554 syncSupplySite053A -> releaseSite053A(tribe)
+24560 syncSupplySite053A -> makeSite053A(tribe,plan)
+25700 <anonymous@25694> -> releaseSite053A(0)
+25847 restoreSupply053A -> makeSite053A(i,p)
+26504 updateIndustry057 -> factoryPosition057(site,tribe)
+26509 updateIndustry057 -> makeFactory057(site,tribe,position)
+26512 updateIndustry057 -> refreshFactory057(r)
+26910 permanentFactory058 -> factoryPosition057(anchor,tribe)
+26923 permanentFactory058 -> makeFactory057(anchor,tribe,position)
+26931 permanentFactory058 -> refreshFactory057(r)
+26980 updateVillage058 -> setupFactory059(tribe)
+27097 setupFactory059 -> factoryPosition057(anchor,tribe)
+27111 setupFactory059 -> makeFactory057(anchor,tribe,selected)
+27170 spawnInstant059 -> setupFactory059(tribe)
+27781 factory062A -> makeFactory057(anchor,tribe,p)
