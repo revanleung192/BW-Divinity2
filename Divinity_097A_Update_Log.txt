@@ -1,0 +1,6 @@
+﻿DIVINITY 0.9.7 DEV A
+正在讀取GitHub main分支……
+✓ 已讀取完整HTML：840.33 KB
+✓ 已辨認 V0.9.6 DEV HF1
+✓ 已找到25個必要名稱（文字檢查）
+✓ Acorn語法分析器已載入
